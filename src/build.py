@@ -95,6 +95,23 @@ FIRST_ROUND = {
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-17.jpg",
     ],
     "RAD-066": [PATROL / "2026-11-28-r13/thread/KanagawaWave_1y7p7d2_prdz175jkd4i1.jpeg"],
+    "RAD-067": [
+        PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-1.jpg",
+        PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-2.jpg",
+        PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-4.jpg",
+    ],
+    "RAD-068": [
+        PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-1.jpg",
+        PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-2.jpg",
+        PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-3.jpg",
+    ],
+    "RAD-069": [
+        PATROL / "2026-11-29-r14/pulse/Pavotttt-2126709136805208500-1.jpg",
+    ],
+    "RAD-070": [
+        PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-1.jpg",
+        PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-2.jpg",
+    ],
 }
 
 # Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
