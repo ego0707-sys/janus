@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>清澜书</title>
+  <link rel="icon" href="__SEAL_URI__" type="image/svg+xml" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #EFECE6;
+      color: #12141A;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC",
+        "Microsoft YaHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.47;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body { min-height: 100vh; }
+    a { color: #1A3A5C; text-decoration: none; }
+    a:hover { color: #8E7340; text-decoration: underline; }
+    button, input { font-family: inherit; }
+
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 48px 48px 128px; }
+
+    .mast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(196, 163, 90, 0.48);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .seal { width: 72px; height: 72px; display: block; flex: 0 0 72px; }
+    .brand-text { display: flex; flex-direction: column; gap: 7px; padding-top: 2px; min-width: 0; }
+    .wordmark { height: 28px; width: auto; display: block; }
+    .org { height: 14px; width: auto; display: block; }
+    .updated {
+      font-size: 14px;
+      color: #7A7368;
+      letter-spacing: -0.01em;
+      flex: 0 0 auto;
+      text-align: right;
+    }
+    .updated b {
+      display: block;
+      font-weight: 600;
+      color: #12141A;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .toolbar { margin: 32px 0 8px; }
+    .search {
+      display: block;
+      width: 100%;
+      border: 0;
+      background: #F7F4EE;
+      border: 1px solid rgba(18, 20, 26, 0.08);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 17px;
+      color: #12141A;
+      outline: none;
+    }
+    .search::placeholder { color: #9A9388; }
+    .search:focus { border-color: rgba(196, 163, 90, 0.7); background: #FFFcf7; }
+    .list { margin-top: 16px; border-top: 1px solid rgba(18, 20, 26, 0.08); }
+    .row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .row:hover { text-decoration: none; }
+    .row:hover .row-title { color: #1A3A5C; }
+
+    .thumb-wrap { position: relative; }
+    .thumb {
+      width: 220px;
+      height: 292px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #E3DDD3;
+      display: block;
+    }
+    .thumb-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9A9388;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+    .more {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 26, 43, 0.78);
+      color: #F7F4EE;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      border-radius: 980px;
+      padding: 3px 8px;
+    }
+
+    .row-id {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.08em;
+    }
+    .row-title {
+      margin-top: 4px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: #12141A;
+      transition: color 0.15s ease;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 28px;
+      margin-top: 18px;
+    }
+    .field { min-width: 0; }
+    .field.span-2 { grid-column: span 2; }
+    .k {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .v {
+      font-size: 15px;
+      color: #12141A;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+    }
+    .v a { font-size: 15px; }
+
+    .plat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+      max-width: 100%;
+    }
+    .plat svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      display: block;
+      overflow: visible;
+    }
+    .plat svg.mark-xhs {
+      width: 20px;
+      height: 20px;
+      flex-basis: 20px;
+    }
+    .plat-name { min-width: 0; overflow-wrap: break-word; }
+    .plat-sep { color: #7A7368; margin: 0 1px; }
+    .plat-inline { margin-right: 1px; }
+
+
+    .status {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      padding: 1px 0;
+    }
+    .status-pending { color: #8E7340; }
+
+    .empty { padding: 64px 0; color: #7A7368; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 17px;
+      color: #1A3A5C;
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .back:hover { text-decoration: none; opacity: 0.7; }
+
+    .detail-id { margin-top: 32px; font-size: 13px; color: #7A7368; letter-spacing: 0.08em; }
+    .detail-title {
+      margin-top: 6px;
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .detail-summary {
+      margin-top: 16px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #3A3834;
+      max-width: 52em;
+    }
+    .detail-body {
+      display: grid;
+      grid-template-columns: 520px minmax(0, 1fr);
+      gap: 28px 56px;
+      margin-top: 36px;
+      align-items: start;
+    }
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      max-height: 640px;
+      object-fit: contain;
+      background: #E3DDD3;
+      border-radius: 12px;
+      cursor: zoom-in;
+    }
+    .gallery-empty {
+      min-height: 240px;
+      border-radius: 12px;
+      background: #E3DDD3;
+      color: #7A7368;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.08em;
+    }
+    .section { margin-top: 36px; }
+    .section:first-child { margin-top: 0; }
+    .section h2 {
+      font-size: 13px;
+      font-weight: 400;
+      color: #7A7368;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .section p { font-size: 17px; line-height: 1.65; letter-spacing: -0.01em; }
+    .section p + p { margin-top: 12px; }
+    .detail-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+    }
+    .links { list-style: none; }
+    .links li { margin: 8px 0; }
+
+    .add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: #E3DDD3;
+      color: #12141A;
+      border-radius: 980px;
+      padding: 8px 16px 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .add:hover { background: #d8d1c6; }
+    .added { margin-top: 14px; font-size: 15px; color: #7A7368; }
+    .added div { margin-top: 4px; }
+
+    .history { list-style: none; }
+    .history li {
+      font-size: 15px;
+      color: #5C574F;
+      line-height: 1.6;
+      padding: 10px 0;
+    }
+    .history li + li { border-top: 1px solid rgba(18, 20, 26, 0.08); }
+    .history time {
+      display: block;
+      font-size: 13px;
+      color: #9A9388;
+      margin-bottom: 2px;
+    }
+    .history time:empty { display: none; margin: 0; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 16, 25, 0.88);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      cursor: zoom-out;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+    @media (max-width: 1100px) {
+      .wrap { padding: 40px 28px 108px; }
+      .detail-body { grid-template-columns: 400px minmax(0, 1fr); gap: 24px 36px; }
+      .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .field.span-2 { grid-column: span 1; }
+    }
+    @media (max-width: 800px) {
+      .wrap { padding: 28px 20px 96px; }
+      .seal { width: 56px; height: 56px; flex-basis: 56px; }
+      .wordmark { height: 22px; }
+      .org { height: 12px; }
+      .row, .detail-body, .detail-fields, .fields { grid-template-columns: 1fr; }
+      .field.span-2 { grid-column: auto; }
+      .thumb { width: 100%; height: 240px; }
+      .detail-title { font-size: 26px; }
+      .mast { align-items: flex-start; }
+      .updated, .back { padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <div class="lightbox" id="lightbox"><img alt="" /></div>
+  <script>
+    const IMAGES = __IMAGES__;
+    const CLUES = __CLUES__;
+    const PLATFORMS = __PLATFORMS__;
+    const META = __META__;
+    let query = "";
+    let composing = false;
+    const added = {};
+
+    const FOUND_TIP = "该组第一条境外样本被发现的时刻";
+
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    const currentId = () => decodeURIComponent((location.hash || "").replace(/^#/, ""));
+
+    function matchPlatform(name) {
+      const raw = String(name || "");
+      const lower = raw.toLowerCase();
+      let best = null;
+      let bestLen = -1;
+      for (const p of PLATFORMS) {
+        for (const k of p.keys) {
+          const key = k.toLowerCase();
+          let hit = false;
+          if (key.length <= 1) {
+            hit = lower === key || lower.startsWith(key + " ") || lower.startsWith(key + "·") || lower.startsWith(key + " ·");
+          } else {
+            hit = lower === key || lower.includes(key);
+          }
+          if (hit && key.length > bestLen) {
+            best = p;
+            bestLen = key.length;
+          }
+        }
+      }
+      return best;
+    }
+
+    function platOne(name) {
+      const p = matchPlatform(name);
+      if (!p) return esc(name);
+      return `<span class="plat">${p.svg}<span class="plat-name">${esc(name)}</span></span>`;
+    }
+
+    function plat(name) {
+      const parts = String(name || "").split(/[、,，/]/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length > 1) {
+        return parts.map((part) => platOne(part)).join('<span class="plat-sep">、</span>');
+      }
+      return platOne(name);
+    }
+
+    function escapeRegExp(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function decorateText(raw) {
+      let s = esc(raw);
+      const slots = [];
+      // Keep URLs intact so latin keys like douyin/weibo are not injected mid-link.
+      s = s.replace(/https?:\/\/[^\s<]+/gi, function (m) {
+        const token = "\u0000" + slots.length + "\u0000";
+        slots.push(m);
+        return token;
+      });
+      const items = [];
+      for (const p of PLATFORMS) {
+        for (const k of p.keys) {
+          if (!k || k.length <= 1) continue;
+          items.push({ key: k, svg: p.svg });
+        }
+      }
+      items.sort((a, b) => b.key.length - a.key.length);
+      for (const { key, svg } of items) {
+        const needle = esc(key);
+        const isLatin = /[a-z]/i.test(key);
+        const body = escapeRegExp(needle);
+        const source = isLatin ? "(^|[^a-zA-Z0-9])(" + body + ")(?![a-zA-Z0-9])" : body;
+        const re = new RegExp(source, isLatin ? "gi" : "g");
+        s = s.replace(re, function () {
+          const args = Array.from(arguments);
+          const m = isLatin ? args[2] : args[0];
+          const prefix = isLatin ? args[1] : "";
+          const token = "\u0000" + slots.length + "\u0000";
+          slots.push('<span class="plat plat-inline">' + svg + '<span class="plat-name">' + m + "</span></span>");
+          return prefix + token;
+        });
+      }
+      return s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return slots[Number(i)]; });
+    }
+
+    function linkLabel(label, href) {
+      const p = matchPlatform(label);
+      const text = `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+      if (!p) return text;
+      return `<span class="plat">${p.svg}${text}</span>`;
+    }
+
+    function statusHtml(s) {
+      return `<span class="status status-pending">${esc(s)}</span>`;
+    }
+
+    function fieldsHtml(c, compact) {
+      const items = [
+        ["状态", statusHtml(c.status), "", ""],
+        ["平台", plat(c.foundPlatform), "", ""],
+        ["发现时间", esc(c.foundAt), "", FOUND_TIP],
+        ["账号", esc(c.account), "", ""],
+        ["回查平台", plat(c.lookupPlatform), "", ""],
+        ["境内结果", esc(c.domestic), "", ""],
+        ["境外原帖", `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel)}</a>`, ""],
+        ["关键原句", esc(c.quote), "span-2", ""]
+      ];
+      return `<div class="${compact ? "fields" : "detail-fields"}">${
+        items.map(([k,v,cls,tip]) => {
+          const label = tip
+            ? `<div class="k" title="${esc(tip)}">${esc(k)}</div>`
+            : `<div class="k">${esc(k)}</div>`;
+          return `<div class="field${cls ? " " + cls : ""}">${label}<div class="v">${v}</div></div>`;
+        }).join("")
+      }</div>`;
+    }
+
+    function brandHtml() {
+      return `<a class="brand" href="#" aria-label="JANUS 清澜书">
+        <img class="seal" src="__SEAL_URI__" alt="" />
+        <div class="brand-text">
+          <img class="wordmark" src="__WORDMARK_URI__" alt="JANUS" />
+          <img class="org" src="__SUBTITLE_URI__" alt="清澜书" />
+        </div>
+      </a>`;
+    }
+
+    function parseFound(s) {
+      const m = String(s || "").match(/(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (!m) return 0;
+      const pad = (n) => String(n ?? "0").padStart(2, "0");
+      return Date.parse(`2026-${pad(m[1])}-${pad(m[2])}T${pad(m[3] || "00")}:${pad(m[4] || "00")}:${pad(m[5] || "00")}+08:00`) || 0;
+    }
+    function radNum(id) {
+      const m = String(id || "").match(/RAD-(\d+)/i);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function filteredClues() {
+      const q = query.trim().toLowerCase();
+      const rows = CLUES.filter((c) => {
+        if (!q) return true;
+        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt].join(" ").toLowerCase();
+        return blob.includes(q);
+      });
+      return rows.slice().sort((a, b) => {
+        const dt = parseFound(b.foundAt) - parseFound(a.foundAt);
+        if (dt !== 0) return dt;
+        return radNum(b.id) - radNum(a.id);
+      });
+    }
+
+    function listRowsHtml() {
+      const rows = filteredClues();
+      if (!rows.length) return `<div class="empty">没有匹配的记录</div>`;
+      return rows.map((c) => {
+        const key = (c.images && c.images[0]) || "";
+        const src = key && IMAGES[key];
+        const thumb = src
+          ? `<img class="thumb" src="${src}" alt="${esc(c.title)} 的境外截图" />`
+          : `<div class="thumb thumb-empty">待补图</div>`;
+        const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
+        return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
+          <div class="thumb-wrap">${thumb}${more}</div>
+          <div>
+            <div class="row-id">${esc(c.id)}</div>
+            <div class="row-title">${esc(c.title)}</div>
+            ${fieldsHtml(c, true)}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderListChrome() {
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="updated"><b>共 ${CLUES.length} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
+        </header>
+        <div class="toolbar">
+          <input class="search" type="search" placeholder="搜索编号、标题、原句或账号" autocomplete="off" />
+        </div>
+        <div class="list" id="clue-list"></div>`;
+    }
+
+    function refreshList() {
+      const list = document.getElementById("clue-list");
+      if (list) list.innerHTML = listRowsHtml();
+    }
+
+    function bindSearch(input) {
+      if (!input || input.dataset.bound === "1") return;
+      input.dataset.bound = "1";
+      input.addEventListener("compositionstart", function () {
+        composing = true;
+      });
+      input.addEventListener("compositionend", function (e) {
+        composing = false;
+        query = e.target.value;
+        refreshList();
+      });
+      input.addEventListener("input", function (e) {
+        if (composing || e.isComposing) return;
+        query = e.target.value;
+        refreshList();
+      });
+    }
+
+    function renderDetail(c) {
+      const imgs = (c.images || []).map((key) =>
+        IMAGES[key] ? `<img src="${IMAGES[key]}" alt="${esc(c.title)} 的境外截图" data-full="${key}" />` : ""
+      ).join("");
+      const gallery = imgs || `<div class="gallery-empty">待补图</div>`;
+      const quotes = (c.quotes || []).map((t) => `<p>${decorateText(t)}</p>`).join("");
+      const links = (c.links || []).map((l) =>
+        `<li>${linkLabel(l.label, l.href)}</li>`
+      ).join("");
+      const hist = (c.history || []).map((h) =>
+        `<li><time>${esc(h.time)}</time>${decorateText(h.text)}</li>`
+      ).join("");
+      const names = added[c.id] || [];
+      const addedHtml = names.length
+        ? `<div class="added">${names.map((n) => `<div>${esc(n)}</div>`).join("")}<div>已在本机选中，确认后的产品里会写入这条记录。</div></div>`
+        : "";
+      const note = c.imageNote ? `<p style="margin-top:12px;color:#7A7368;font-size:15px">${esc(c.imageNote)}</p>` : "";
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <a class="back" href="#">
+            <svg width="12" height="20" viewBox="0 0 12 20" fill="none" aria-hidden="true">
+              <path d="M10.5 1.5 2 10l8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            列表
+          </a>
+        </header>
+        <div class="detail-id">${esc(c.id)}</div>
+        <h1 class="detail-title">${esc(c.title)}</h1>
+        ${c.summary ? `<p class="detail-summary">${decorateText(c.summary)}</p>` : ""}
+        <div class="detail-body">
+          <div class="gallery">${gallery}${note}</div>
+          <div class="detail-main">
+            <section class="section">
+              <h2>记录</h2>
+              ${fieldsHtml(c, false)}
+            </section>
+            <section class="section">
+              <h2>原句</h2>
+              ${quotes}
+            </section>
+            <section class="section">
+              <h2>境外入口</h2>
+              <ul class="links">${links}</ul>
+            </section>
+            <section class="section">
+              <h2>境内</h2>
+              <p>${decorateText(c.domesticDetail)}</p>
+              <div style="margin-top:18px">
+                <button class="add" type="button" data-add="${esc(c.id)}">添加图片</button>
+                <input id="file-${esc(c.id)}" type="file" accept="image/*" multiple hidden />
+                ${addedHtml}
+              </div>
+            </section>
+            <section class="section">
+              <h2>跟进</h2>
+              <ul class="history">${hist}</ul>
+            </section>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const id = currentId();
+      const clue = id && CLUES.find((c) => c.id === id);
+      const app = document.getElementById("app");
+      if (!clue) {
+        document.title = "清澜书";
+        if (app.querySelector("#clue-list") && app.querySelector(".search")) {
+          refreshList();
+          return;
+        }
+        app.innerHTML = renderListChrome();
+        const input = app.querySelector(".search");
+        if (input) {
+          input.value = query;
+          bindSearch(input);
+        }
+        refreshList();
+      } else {
+        document.title = clue.title + " — 清澜书";
+        app.innerHTML = renderDetail(clue);
+      }
+    }
+
+    document.getElementById("app").addEventListener("click", function (e) {
+      if (e.target.closest("[data-stop]")) e.stopPropagation();
+      const open = e.target.closest("[data-open]");
+      if (open && !e.target.closest("a, button, input, [data-stop], [data-full], [data-add]")) {
+        location.hash = encodeURIComponent(open.getAttribute("data-open"));
+        return;
+      }
+      const full = e.target.closest("[data-full]");
+      if (full) {
+        const box = document.getElementById("lightbox");
+        box.querySelector("img").src = IMAGES[full.getAttribute("data-full")];
+        box.classList.add("show");
+        return;
+      }
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-add");
+      const input = document.getElementById("file-" + id);
+      if (input) input.click();
+    });
+
+    document.getElementById("app").addEventListener("change", function (e) {
+      const input = e.target;
+      if (!input || input.type !== "file") return;
+      const id = (input.id || "").replace(/^file-/, "");
+      const names = Array.from(input.files || []).map((f) => f.name);
+      if (!id || !names.length) return;
+      added[id] = (added[id] || []).concat(names);
+      input.value = "";
+      render();
+    });
+
+    document.getElementById("lightbox").addEventListener("click", function () {
+      this.classList.remove("show");
+      this.querySelector("img").src = "";
+    });
+
+    document.getElementById("app").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const open = e.target.closest("[data-open]");
+      if (!open || e.target.closest("a, button, input")) return;
+      e.preventDefault();
+      location.hash = encodeURIComponent(open.getAttribute("data-open"));
+    });
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>

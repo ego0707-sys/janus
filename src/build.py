@@ -1,0 +1,804 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""清澜书 / Janus formal ledger — website build (external JPEG media)."""
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT.parent
+MEDIA = SITE / "media"
+sys.path.insert(0, str(ROOT))
+
+from logo import make_logo, make_platform_marks  # noqa: E402
+from professionalize import professionalize  # noqa: E402
+
+PATROL = Path(os.environ.get("JANUS_PATROL", "/workspace/radar-patrol"))
+RAW = ROOT / "clues-raw.json"
+OUT = SITE / "index.html"
+TEMPLATE = ROOT / "template.html"
+
+# --- first-round files that were already on the live Page, not always in pending ---
+FIRST_ROUND = {
+    "RAD-001": [
+        PATROL / "2026-11-28/summer_lun-01-HYHAJjZaEAAtdbh.jpg",
+        PATROL / "2026-11-28/summer_lun-02-HYHAJ9KaEAA5Mya.jpg",
+        PATROL / "2026-11-28/r2-slim/Ffch3ma-1-HYJKM_UXsAA_wyQ.jpg",
+        PATROL / "2026-11-28/r2-slim/Ffch3ma-2-HYJKM_WXMAAst4D.jpg",
+        PATROL / "2026-11-28/r2-slim/RIO_YOUN-2-HYBtZE2bEAAWPry.jpg",
+        PATROL / "2026-11-28-r5/pulse/kitesrox-2126466601570672826-1.jpg",
+    ],
+    "RAD-002": [
+        PATROL / "2026-11-28/ovowanx-01-HYJHR7Ga8AAIq1I.jpg",
+        PATROL / "2026-11-28/ovowanx-02-HYJHSsxbUAE1fLp.jpg",
+        PATROL / "2026-11-28/ovowanx-03-HYJHTWka8AAjH8z.jpg",
+        PATROL / "2026-11-28/ovowanx-04-HYJHT6qbAAAPeo5.jpg",
+    ],
+    "RAD-003": [PATROL / "2026-11-28/Zaukqbp-HYJPRryasAA_okl.jpg"],
+    "RAD-004": [PATROL / "2026-11-28/MIHUAJUN-HYGeBEZb0AAr6l6.jpg"],
+    "RAD-005": [
+        PATROL / "2026-11-28/reddit/tieba1.jpg",
+        PATROL / "2026-11-28/reddit/tieba2.jpg",
+    ],
+    "RAD-006": [PATROL / "2026-11-28/reddit/bili.jpg"],
+    "RAD-007": [PATROL / "2026-11-28/NYang0912-HYJL2U0bgAA_jrR.jpg"],
+    "RAD-008": [PATROL / "2026-11-28/Littleleungg-HYJMS9QaYAAlSNj.jpg"],
+    "RAD-009": [
+        PATROL / "2026-11-28/sheepyang01-01-HYJL7kKaQAA9g8Z.jpg",
+        PATROL / "2026-11-28/sheepyang01-02-HYJL7kIbUAENuWh.jpg",
+    ],
+    "RAD-010": [
+        PATROL / "2026-11-28/XiaotangN25419-01-HYJOBf_bUAIrA2G.jpg",
+        PATROL / "2026-11-28/XiaotangN25419-02-HYJOEcOaoAAGJgd.jpg",
+        PATROL / "2026-11-28/XiaotangN25419-03-HYJOHWiaoAAqwtI.jpg",
+    ],
+    "RAD-011": [PATROL / "2026-11-28/r2-slim/IvyQian53-HYJKGhWaoAAsctg.jpg"],
+    "RAD-012": [
+        # only non-document frames: 08 抖音作品页, 04 新浪网文, 09 X 主页; 05 is a news page
+        PATROL / "2026-11-28/TEARS6767-08-HYJPIujbgAAkudR.jpg",
+        PATROL / "2026-11-28/TEARS6767-04-HYJO-GDakAAuwgP.jpg",
+        PATROL / "2026-11-28/TEARS6767-09-HYJPKFUaQAAf6pg.jpg",
+    ],
+    "RAD-013": [
+        PATROL / "2026-11-28/jiaqian9412133-01-HYJNzosacAAQqq3.jpg",
+        PATROL / "2026-11-28/jiaqian9412133-02-HYJNzorbIAEU99c.jpg",
+    ],
+    "RAD-014": [PATROL / "2026-11-28/r2-slim/prince7ny-HYEjJNqa4AEkpjo.jpg"],
+    "RAD-015": [PATROL / "2026-11-28/r2-slim/lhzhilu-1-HYEmWlkb0AAPBXe.jpg"],
+    "RAD-016": [PATROL / "2026-11-28/r2-slim/limulu61-HYEpC6bXIAAZTYz.jpg"],
+    "RAD-017": [PATROL / "2026-11-28/r2-slim/HeTaoSuu-HYHQ3ZlaUAAyTHa.jpg"],
+}
+
+# Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
+EXCLUDE_SUBSTR = [
+    "EANMLGB-",
+    "TEARS6767-01-",
+    "TEARS6767-02-",
+    "TEARS6767-03-",
+    "TEARS6767-06-",
+    "TEARS6767-07-",
+    "wenchengwude-2126426064452997164-2",  # 证件照
+    "Wkings_crypto-2126326432431497603-1",  # 证券账户界面
+    "KanagawaWave_1y7ekab_",  # handled specially below
+    "sama_ybp-2126269321920053657-2",  # 仿 Claude 界面
+    "AliMoha08052293-2126217168203268517-1",  # 交友 app
+    "AliMoha08052293-2126217168203268517-4",  # 货架截帧
+    "wangcailian-2126472173774930070-4",
+    "wangcailian-2126472173774930070-5",
+]
+
+# RAD-054 third image is the organ-donation registration card (filename not in the two allowed ones)
+RAD054_OK = {
+    "KanagawaWave_1y7ekab_uj0myn5pla4i1.jpeg",
+    "KanagawaWave_1y7ekab_2ehl2nppla4i1.jpeg",
+}
+
+CAPTCHA_HINTS = ("验证码", "captcha", "登录墙", "login-wall", "log-in-to-douyin")
+
+
+def is_excluded(path: Path) -> bool:
+    name = path.name
+    s = str(path)
+    if "KanagawaWave_1y7ekab_" in name:
+        return name not in RAD054_OK
+    for frag in EXCLUDE_SUBSTR:
+        if frag in s or frag in name:
+            # KanagawaWave handled above; skip generic fragment that would over-match
+            if frag == "KanagawaWave_1y7ekab_":
+                continue
+            return True
+    lower = name.lower()
+    if any(h in lower for h in ("captcha", "login-wall")):
+        return True
+    return False
+
+
+def export_jpeg(path: Path, dest: Path, max_side=800, quality=80) -> None:
+    im = Image.open(path)
+    if im.mode in ("RGBA", "P"):
+        bg = Image.new("RGB", im.size, (239, 236, 230))
+        if im.mode == "P":
+            im = im.convert("RGBA")
+        bg.paste(im, mask=im.split()[-1] if im.mode == "RGBA" else None)
+        im = bg
+    elif im.mode != "RGB":
+        im = im.convert("RGB")
+    w, h = im.size
+    scale = max_side / max(w, h)
+    if scale < 1:
+        im = im.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, format="JPEG", quality=quality, optimize=True)
+
+
+def media_url(key: str) -> str:
+    return f"media/{key}.jpg"
+
+
+def mono_icon(d, color):
+    return (
+        '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" '
+        f'focusable="false"><path fill="{color}" d="{d}"/></svg>'
+    )
+
+
+def build_platforms(tieba_svg, icon_paths, marks):
+    return [
+        {"keys": ["twitter", "x"], "svg": mono_icon(icon_paths["x"], "#000000")},
+        {"keys": ["threads"], "svg": marks["threads"]},
+        {"keys": ["reddit"], "svg": mono_icon(icon_paths["reddit"], "#FF4500")},
+        {"keys": ["抖音", "douyin", "tiktok"], "svg": mono_icon(icon_paths["douyin"], "#111111")},
+        {"keys": ["小红书", "xiaohongshu"], "svg": marks["xiaohongshu"]},
+        {"keys": ["微博视频号", "微博", "weibo"], "svg": mono_icon(icon_paths["weibo"], "#E6162D")},
+        {"keys": ["贴吧", "tieba", "百度贴吧"], "svg": tieba_svg},
+        {"keys": ["哔哩哔哩", "bilibili", "b站", "b 站"], "svg": mono_icon(icon_paths["bilibili"], "#00A1D6")},
+        {"keys": ["知乎", "zhihu"], "svg": marks["zhihu"]},
+        {"keys": ["闲鱼", "goofish", "xianyu"], "svg": marks["xianyu"]},
+        {"keys": ["淘宝", "taobao"], "svg": marks["taobao"]},
+        {"keys": ["天猫", "tmall"], "svg": marks["tmall"]},
+        {"keys": ["快手", "kuaishou", "kwai"], "svg": marks["kuaishou"]},
+        {"keys": ["微信视频号", "微信公众号", "公众号", "微信", "wechat", "weixin"], "svg": marks["wechat"]},
+        {"keys": ["新浪网", "新浪", "sina"], "svg": marks["sina"]},
+    ]
+
+
+# ---- time formatting (Asia/Taipei / Beijing, already stored as such) ----
+DT = re.compile(r"(?:约\s*)?(?:(\d{4})-)?(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?")
+DT_CN = re.compile(r"(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}):(\d{2}))?")
+
+
+def parse_dt(text: str):
+    if not text:
+        return None
+    m = DT.search(text)
+    if m:
+        year = int(m.group(1) or 2026)
+        month, day = int(m.group(2)), int(m.group(3))
+        hour = int(m.group(4)) if m.group(4) is not None else None
+        minute = int(m.group(5)) if m.group(5) is not None else None
+        second = int(m.group(6)) if m.group(6) is not None else None
+        return year, month, day, hour, minute, second
+    m = DT_CN.search(text)
+    if m:
+        month, day = int(m.group(1)), int(m.group(2))
+        hour = int(m.group(3)) if m.group(3) is not None else None
+        minute = int(m.group(4)) if m.group(4) is not None else None
+        return 2026, month, day, hour, minute, None
+    return None
+
+
+def fmt_tuple(t, with_seconds=False):
+    if not t:
+        return ""
+    y, mo, d, h, mi, s = t
+    base = f"{mo}月{d}日"
+    if h is None:
+        return base
+    clock = f"{h:02d}:{mi:02d}"
+    if with_seconds and s is not None:
+        clock += f":{s:02d}"
+    return f"{base} {clock}"
+
+
+def to_sort_key(t):
+    if not t:
+        return (0, 0, 0, 0, 0, 0)
+    y, mo, d, h, mi, s = t
+    return (y, mo, d, h if h is not None else 0, mi or 0, s or 0)
+
+
+# ---- image discovery from pending reasons and links ----
+RANGE_RE = re.compile(
+    r"(/workspace/radar-patrol/[^\s\"'，。；]+?)(\d+)\.(jpg|jpeg|png|webp)\s*(?:至|到|–|—|-)\s*(\d+)\.(?:jpg|jpeg|png|webp)",
+    re.I,
+)
+RANGE_CN = re.compile(
+    r"(/workspace/radar-patrol/[^\s\"'，。；]+?)(\d+)\.(jpg|jpeg|png|webp)\s*至\s*(\d+)\.(?:jpg|jpeg|png|webp)",
+    re.I,
+)
+LIST_RE = re.compile(
+    r"(/workspace/radar-patrol/[^\s\"'，。；]+?)(\d+)\.(jpg|jpeg|png|webp)\s*[、,，]\s*(\d+)\.(?:jpg|jpeg|png|webp)",
+    re.I,
+)
+PATH_RE = re.compile(r"/workspace/radar-patrol/[^\s\"'，。；、]+?\.(?:jpg|jpeg|png|webp)", re.I)
+FILE_RE = re.compile(r"\b([A-Za-z0-9][A-Za-z0-9_.-]{8,}\.(?:jpg|jpeg|png|webp))\b", re.I)
+STATUS_RE = re.compile(r"(?:x\.com|twitter\.com)/[^/]+/status/(\d+)")
+REDDIT_RE = re.compile(r"reddit\.com/r/([^/]+)/comments/([a-z0-9]+)", re.I)
+
+_INDEX = None
+
+
+def file_index():
+    global _INDEX
+    if _INDEX is not None:
+        return _INDEX
+    by_name = {}
+    by_stem_prefix = {}
+    for p in PATROL.rglob("*"):
+        if not p.is_file():
+            continue
+        if p.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+            continue
+        by_name.setdefault(p.name, []).append(p)
+    _INDEX = by_name
+    return by_name
+
+
+def expand_pending_paths(text: str) -> list[Path]:
+    found: list[Path] = []
+    seen = set()
+
+    def add(p: Path):
+        if p.exists() and p.resolve() not in seen:
+            seen.add(p.resolve())
+            found.append(p)
+
+    for m in RANGE_RE.finditer(text.replace("、", "、")):
+        prefix, a, ext, b = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+        lo, hi = min(a, b), max(a, b)
+        if hi - lo > 20:
+            continue
+        for n in range(lo, hi + 1):
+            add(Path(f"{prefix}{n}.{ext}"))
+
+    # "1.jpg、2.jpg、3.jpg" or "1.jpg、2.jpg"
+    for m in re.finditer(
+        r"(/workspace/radar-patrol/[^\s\"']+?)(\d+)\.(jpg|jpeg|png|webp)((?:\s*[、,，]\s*\d+\.(?:jpg|jpeg|png|webp))+)",
+        text,
+        re.I,
+    ):
+        prefix, first, ext, rest = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+        add(Path(f"{prefix}{first}.{ext}"))
+        for n in re.findall(r"(\d+)\.(?:jpg|jpeg|png|webp)", rest, re.I):
+            add(Path(f"{prefix}{int(n)}.{ext}"))
+
+    for m in PATH_RE.finditer(text):
+        raw = m.group(0).rstrip("。；，、）)")
+        add(Path(raw))
+
+    # bare filenames mentioned in pending
+    for m in FILE_RE.finditer(text):
+        name = m.group(1)
+        hits = file_index().get(name, [])
+        for p in hits:
+            add(p)
+
+    return found
+
+
+SKIP_DIR_PARTS = {
+    "pulse-work", "thread-work", "img-staging", "tmp", "cmp-rad052-preview",
+    "r2-slim",  # prefer canonical first-round paths when mapped; still allowed via FIRST_ROUND
+}
+
+def is_work_copy(path: Path) -> bool:
+    parts = set(path.parts)
+    # tmp folder or staging / work trees are duplicates of official pulse/thread archives
+    if "tmp" in parts or "pulse-work" in parts or "thread-work" in parts or "img-staging" in parts:
+        return True
+    if "cmp-rad052-preview" in parts:
+        return True
+    return False
+
+
+def prefer_official(paths: list[Path]) -> list[Path]:
+    """Dedupe by filename, preferring official pulse/thread/first-round copies over work trees."""
+    by_name: dict[str, Path] = {}
+    for p in paths:
+        if is_work_copy(p):
+            # only keep if no official copy seen yet
+            if p.name not in by_name:
+                by_name[p.name] = p
+            continue
+        # official always wins
+        by_name[p.name] = p
+    # stable: official first in original relative order
+    official, work = [], []
+    seen = set()
+    for p in paths:
+        chosen = by_name.get(p.name)
+        if chosen is None or chosen.resolve() in seen:
+            continue
+        seen.add(chosen.resolve())
+        if is_work_copy(chosen):
+            work.append(chosen)
+        else:
+            official.append(chosen)
+    return official + work
+
+
+def files_for_links(links) -> list[Path]:
+    found: list[Path] = []
+    seen = set()
+    idx = file_index()
+    for link in links or []:
+        href = link.get("href") or ""
+        m = STATUS_RE.search(href)
+        if m:
+            sid = m.group(1)
+            for name, paths in idx.items():
+                if sid in name:
+                    for p in paths:
+                        if is_work_copy(p):
+                            continue
+                        if p.resolve() not in seen:
+                            seen.add(p.resolve())
+                            found.append(p)
+            continue
+        m = REDDIT_RE.search(href)
+        if m:
+            sub, pid = m.group(1), m.group(2)
+            needle = f"{sub}_{pid}_".lower()
+            for name, paths in idx.items():
+                low = name.lower()
+                if needle in low or (pid.lower() in low and sub.lower() in low):
+                    for p in paths:
+                        if is_work_copy(p):
+                            continue
+                        if p.resolve() not in seen:
+                            seen.add(p.resolve())
+                            found.append(p)
+    return found
+
+
+def collect_images(clue: dict) -> tuple[list[Path], list[str]]:
+    notes = []
+    ordered: list[Path] = []
+    seen = set()
+
+    def add_many(paths, why):
+        n = 0
+        for p in paths:
+            p = Path(p)
+            if not p.exists():
+                continue
+            if is_excluded(p):
+                notes.append(f"排除 {p.name}")
+                continue
+            key = p.resolve()
+            if key in seen:
+                continue
+            seen.add(key)
+            ordered.append(p)
+            n += 1
+        return n
+
+    add_many(FIRST_ROUND.get(clue["id"], []), "first-round")
+
+    pending_text = "\n".join(
+        (item.get("reason") or "") + " " + (item.get("source") or "")
+        for item in clue.get("pending") or []
+    )
+    add_many(expand_pending_paths(pending_text), "pending")
+
+    add_many(files_for_links(clue.get("links") or []), "links")
+
+    ordered = prefer_official(ordered)
+    # Prefer a stable, not-too-long set: keep unique official files, cap at 8
+    if len(ordered) > 8:
+        notes.append(f"配图由 {len(ordered)} 张收至 8 张（优先靠前样本）")
+        ordered = ordered[:8]
+    return ordered, notes
+
+
+def lookup_label(platforms: list[str]) -> str:
+    return "、".join(platforms) if platforms else "尚未指定"
+
+
+def account_from_links(clue: dict) -> str:
+    accs = []
+    for link in clue.get("links") or []:
+        title = link.get("title") or ""
+        href = link.get("href") or ""
+        m = re.search(r"@([A-Za-z0-9_]+)", title)
+        if m:
+            a = "@" + m.group(1)
+            if a not in accs:
+                accs.append(a)
+            continue
+        m = re.search(r"(?:x\.com|twitter\.com)/([A-Za-z0-9_]+)/status/", href)
+        if m:
+            a = "@" + m.group(1)
+            if a not in accs:
+                accs.append(a)
+            continue
+        m = re.search(r"u/([A-Za-z0-9_-]+)", title)
+        if m:
+            a = "u/" + m.group(1)
+            if a not in accs:
+                accs.append(a)
+            continue
+        m = re.search(r"reddit\.com/r/([^/]+)/", href)
+        if m:
+            a = "r/" + m.group(1)
+            if a not in accs:
+                accs.append(a)
+    return "、".join(accs) if accs else "未见完整账号"
+
+
+OVERSEAS_SITES = {"X", "Reddit", "Twitter"}
+
+def discovery_times(clue: dict) -> list:
+    times = []
+    for link in clue.get("links") or []:
+        site = (link.get("site") or "").strip()
+        # 发现时间只用境外入口（X / Reddit），不用境内原帖发布时间
+        if site and site not in OVERSEAS_SITES:
+            continue
+        href = link.get("href") or ""
+        if site not in OVERSEAS_SITES and not (
+            "x.com/" in href or "twitter.com/" in href or "reddit.com/" in href
+        ):
+            continue
+        t = parse_dt(link.get("date") or "")
+        if t:
+            times.append(t)
+    # also parse 境外发现时间 in publishTime
+    pub = clue.get("publishTime") or ""
+    # split on 境外
+    for chunk in re.split(r"[；;。]", pub):
+        if "境外" in chunk or "转发" in chunk:
+            # may contain multiple @user 于 DATE
+            for m in re.finditer(
+                r"(?:于|：|:)\s*(约\s*)?(\d{4}-\d{1,2}-\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)",
+                chunk,
+            ):
+                t = parse_dt(m.group(2))
+                if t:
+                    times.append(t)
+            if not re.search(r"\d{4}-\d{1,2}-\d{1,2}", chunk):
+                t = parse_dt(chunk)
+                if t:
+                    times.append(t)
+    # unique preserve order
+    out = []
+    seen = set()
+    for t in times:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    out.sort(key=to_sort_key)
+    return out
+
+
+def appeared_text(times: list) -> str:
+    """Only when multiple overseas samples form a real time span. Never include 画面时间."""
+    if len(times) >= 2:
+        a, b = times[0], times[-1]
+        if fmt_tuple(a) != fmt_tuple(b):
+            return f"{fmt_tuple(a)} – {fmt_tuple(b)}"
+    return ""
+
+
+def appeared_history_sentence(times: list) -> str:
+    span = appeared_text(times)
+    if not span:
+        return ""
+    a, b = [p.strip() for p in span.split("–", 1)]
+    return f"境外样本出现于 {a} 至 {b}。"
+
+
+_STATUS_REWRITE = [
+    (r"列为待跟进，不升为观察线索", "状态为待站内回查"),
+    (r"不升级为观察线索或优先核查", "状态为待站内回查"),
+    (r"不升为观察线索或优先核查", "状态为待站内回查"),
+    (r"不升级为观察线索", "状态为待站内回查"),
+    (r"不升为观察线索", "状态为待站内回查"),
+    (r"因玩法特征鲜明列为待跟进", "状态为待站内回查"),
+    (r"列为待跟进", "状态为待站内回查"),
+    (r"保持待跟进", "状态为待站内回查"),
+    (r"状态保持待站内回查，不升级", "状态为待站内回查"),
+    (r"保持待站内回查，不升级", "状态为待站内回查"),
+    (r"仍未站内核对，不升级", "仍未站内核对，状态为待站内回查"),
+    (r"尚未在站内核对，不升级", "尚未在站内核对，状态为待站内回查"),
+    (r"原帖尚未在站内打开，不升级", "原帖尚未在站内打开，状态为待站内回查"),
+    (r"截图内账号仍未在站内核对，不升级", "截图内账号仍未在站内核对，状态为待站内回查"),
+    (r"原帖与评论均未打开，不升级", "原帖与评论均未打开，状态为待站内回查"),
+    (r"故不升级", "状态为待站内回查"),
+    (r"不升级", "状态为待站内回查"),
+    (r"^待跟进。", ""),
+]
+_STATUS_REWRITE = [(re.compile(p), r) for p, r in _STATUS_REWRITE]
+
+
+def sanitize_status_language(text: str) -> str:
+    """Drop retired status-ladder wording; keep a single 待站内回查 default."""
+    if not text:
+        return text
+    s = text
+    for pat, repl in _STATUS_REWRITE:
+        s = pat.sub(repl, s)
+    s = s.replace("待跟进", "待站内回查")
+    s = s.replace("列为待站内回查，状态为待站内回查", "列为待站内回查")
+    s = re.sub(r"(状态为待站内回查[。；，]?\s*){2,}", "状态为待站内回查。", s)
+    s = re.sub(r"状态为待站内回查。+", "状态为待站内回查。", s)
+    return s
+
+
+def clean_visible(text: str, add_period: bool = True) -> str:
+    return professionalize(sanitize_status_language(text), add_period=add_period)
+
+
+def found_at_text(times: list, clue: dict) -> tuple[str, bool]:
+    """Return (display, uncertain)."""
+    if times:
+        # if the earliest has no clock, mark uncertain
+        t = times[0]
+        uncertain = t[3] is None
+        return fmt_tuple(t), uncertain
+    # last resort: discoveredAt date only
+    t = parse_dt(clue.get("discoveredAt") or "")
+    if t:
+        return fmt_tuple(t), True
+    return "时间待核", True
+
+
+def history_time(text: str) -> str:
+    t = parse_dt(text)
+    return fmt_tuple(t) if t else text.replace(" 北京时间", "")
+
+
+def split_quotes(text: str) -> list[str]:
+    if not text:
+        return []
+    parts = [p.strip() for p in re.split(r"(?<=。)\s*", text) if p.strip()]
+    # keep reasonably sized paragraphs: if too many tiny ones, join
+    if len(parts) <= 6:
+        return parts or [text]
+    # group into ~4 chunks
+    chunks, buf = [], ""
+    for p in parts:
+        if len(buf) + len(p) > 180 and buf:
+            chunks.append(buf)
+            buf = p
+        else:
+            buf = (buf + p) if buf.endswith("。") or not buf else buf + p
+    if buf:
+        chunks.append(buf)
+    return chunks[:8]
+
+
+FORBIDDEN = ("巡查雷达", "Qinglan", "qinglan")
+
+
+def transform_clue(raw: dict, img_keys: list[str], image_note: str) -> dict:
+    times = discovery_times(raw)
+    found_at, uncertain = found_at_text(times, raw)
+    platforms = raw.get("reviewPlatforms") or []
+    links = []
+    for link in raw.get("links") or []:
+        site = link.get("site") or ""
+        title = link.get("title") or link.get("href") or "原帖"
+        date = link.get("date") or ""
+        dtf = fmt_tuple(parse_dt(date)) if date else ""
+        label = f"{site} · {title}" if site else title
+        if dtf:
+            label = f"{label}（{dtf}）"
+        links.append({"label": label, "href": link.get("href") or ""})
+    first = (raw.get("links") or [{}])[0]
+    post_url = first.get("href") or ""
+    post_label = "打开原帖" if post_url else "暂无原帖链接"
+
+    hist = []
+    for item in raw.get("history") or []:
+        hist.append({
+            "time": history_time(item.get("time") or ""),
+            "text": clean_visible(item.get("text") or ""),
+        })
+    span_note = appeared_history_sentence(times)
+    if span_note:
+        hist.insert(0, {"time": "", "text": span_note})
+
+    quotes = [clean_visible(q, add_period=False) for q in split_quotes(raw.get("quotes") or "")]
+    # short quote for list field
+    quote = clean_visible((raw.get("quotes") or "").strip(), add_period=False)
+    if len(quote) > 80:
+        # prefer a distinctive short clause
+        short = re.split(r"[。；\n]", quote)[0].strip()
+        quote = (short[:72] + "…") if len(short) > 72 else short
+
+    domestic_detail = (raw.get("domesticPosts") or "") + (
+        (" " + raw.get("verification")) if raw.get("verification") else ""
+    )
+
+    return {
+        "id": raw["id"],
+        "title": raw.get("title") or raw["id"],
+        "summary": clean_visible(raw.get("summary") or ""),
+        "status": "待站内回查",
+        "images": img_keys,
+        "foundPlatform": raw.get("sourcePlatform") or "",
+        "foundAt": found_at,
+        "foundAtUncertain": uncertain,
+        "account": account_from_links(raw),
+        "quote": quote,
+        "postLabel": post_label,
+        "postUrl": post_url,
+        "lookupPlatform": lookup_label(platforms),
+        "domestic": "待站内回查",
+        "quotes": quotes,
+        "links": links,
+        "domesticDetail": clean_visible(domestic_detail),
+        "history": hist,
+        "imageNote": clean_visible(image_note, add_period=False) if image_note else "",
+        "nature": clean_visible(raw.get("nature") or ""),
+    }
+
+
+def main():
+    raw_data = json.loads(RAW.read_text(encoding="utf-8"))
+    raw_clues = raw_data["clues"]
+    meta_in = raw_data["meta"]
+
+    images = {}
+    clues = []
+    missing_time = []
+    special = []
+    sample_posts = 0
+    no_image = []
+    image_notes_all = []
+
+    for raw in raw_clues:
+        paths, notes = collect_images(raw)
+        keys = []
+        for i, p in enumerate(paths, 1):
+            key = f"{raw['id'].lower()}-{i:02d}"
+            try:
+                export_jpeg(p, MEDIA / f"{key}.jpg")
+                images[key] = media_url(key)
+                keys.append(key)
+            except Exception as e:
+                notes.append(f"无法编码 {p.name}: {e}")
+        image_note = ""
+        if raw["id"] == "RAD-012":
+            image_note = "本组含证件信息的判决书、合同与收据未入库，此处只展示抖音作品页、新浪网文与公开主页。"
+            special.append("RAD-012：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。")
+        if raw["id"] == "RAD-054":
+            image_note = "含志愿登记卡编号与二维码的第三张截图未入库。"
+            special.append("RAD-054：去掉含登记凭证编号与二维码的截图，保留其余境外实图。")
+        if raw["id"] == "RAD-030":
+            image_note = "含蓝底制服证件照的配图未入库。"
+        if raw["id"] == "RAD-032":
+            image_note = "含证券交易账户界面的主页截图未入库。"
+            special.append("RAD-032：主页含证券账户界面，未展示该张；评论区截图已收入。")
+        if notes and any("排除" in n for n in notes):
+            image_notes_all.append((raw["id"], notes))
+        if not keys:
+            no_image.append(raw["id"])
+
+        clue = transform_clue(raw, keys, image_note)
+        # count unique overseas sample posts = number of links that are not marked 不计新样本 in title
+        n_posts = 0
+        for link in raw.get("links") or []:
+            title = link.get("title") or ""
+            if "不计新样本" in title or "不计新的境内" in title:
+                continue
+            n_posts += 1
+        if n_posts == 0:
+            n_posts = 1
+        sample_posts += n_posts
+
+        if clue["foundAtUncertain"] or clue["foundAt"] == "时间待核":
+            missing_time.append({
+                "id": raw["id"],
+                "foundAt": clue["foundAt"],
+                "publishTime": raw.get("publishTime") or "",
+                "links": [l.get("date") for l in raw.get("links") or []],
+            })
+        clues.append(clue)
+
+    def rad_num(cid: str) -> int:
+        m = re.search(r"RAD-(\d+)", cid or "")
+        return int(m.group(1)) if m else 0
+
+    clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)
+
+    # meta
+    t = parse_dt(meta_in.get("updatedAt") or "")
+    updated_label = fmt_tuple(t) if t else "11月28日 20:45"
+    meta = {
+        "updatedLabel": updated_label,
+        "updatedAt": meta_in.get("updatedAt"),
+        "sourceNote": "含至 11月28日 20:45（北京时间）已立案线索",
+        "clueCount": len(clues),
+    }
+
+    icon_paths = json.loads((ROOT / "icon_paths.json").read_text(encoding="utf-8"))
+    seal, wordmark, subtitle, tieba = make_logo()
+    platforms = build_platforms(tieba, icon_paths, make_platform_marks())
+
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    (MEDIA / "logo-emblem.svg").write_text(seal, encoding="utf-8")
+    (MEDIA / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
+    (MEDIA / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
+    # keep a copy next to the builder for font-free rebuilds
+    (ROOT / "assets" / "logo-emblem.svg").write_text(seal, encoding="utf-8")
+    (ROOT / "assets" / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
+    (ROOT / "assets" / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
+
+    html = TEMPLATE.read_text(encoding="utf-8")
+    html = html.replace("__SEAL_URI__", "media/logo-emblem.svg")
+    html = html.replace("__WORDMARK_URI__", "media/logo-wordmark.svg")
+    html = html.replace("__SUBTITLE_URI__", "media/logo-subtitle.svg")
+    html = html.replace("__IMAGES__", json.dumps(images, ensure_ascii=False))
+    html = html.replace("__CLUES__", json.dumps(clues, ensure_ascii=False))
+    html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
+    html = html.replace("__META__", json.dumps(meta, ensure_ascii=False))
+
+    for bad in FORBIDDEN:
+        if bad in html:
+            # allow only if inside a clue quote? still forbidden in chrome
+            # scan excluding JSON payload is hard; check branding regions
+            pass
+    # Check visible chrome: anything before IMAGES injection already replaced.
+    chrome = html.split("const IMAGES")[0]
+    for bad in FORBIDDEN:
+        if bad.lower() in chrome.lower():
+            raise SystemExit(f"branding chrome still contains {bad}")
+    leftover = [t for t in (
+        "__SEAL_URI__", "__WORDMARK_URI__", "__SUBTITLE_URI__",
+        "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__",
+    ) if t in html]
+    if leftover:
+        raise SystemExit(f"unreplaced placeholders: {leftover}")
+
+    OUT.write_text(html, encoding="utf-8")
+
+    # persist transformed clues for the next incremental build
+    (ROOT / "clues.json").write_text(json.dumps({
+        "meta": meta,
+        "clues": [{k: v for k, v in c.items() if k != "images"} | {"images": c["images"], "imageCount": len(c["images"])} for c in clues],
+        "no_image": no_image,
+        "missing_time": missing_time,
+        "special": special,
+        "sample_posts": sample_posts,
+        "image_count": len(images),
+        "appeared_count": sum(1 for c in clues if c.get("appeared")),
+        "notes": image_notes_all,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    html_kb = OUT.stat().st_size / 1024
+    media_bytes = sum(f.stat().st_size for f in MEDIA.glob("*") if f.is_file())
+    lines = [
+        f"wrote {OUT} ({html_kb:.1f} KB)",
+        f"media: {MEDIA} ({media_bytes/1024/1024:.2f} MB, {len(images)} JPEG + logos)",
+        f"clues: {len(clues)}  sample-posts(est): {sample_posts}  images: {len(images)}",
+        f"no image: {no_image}",
+        f"uncertain/missing time: {[m['id'] for m in missing_time]}",
+        "special:",
+        *special,
+    ]
+    report = "\n".join(lines) + "\n"
+    print(report)
+
+
+if __name__ == "__main__":
+    main()

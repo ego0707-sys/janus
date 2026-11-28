@@ -1,0 +1,3425 @@
+{
+  "meta": {
+    "source": "/workspace/radar-patrol/2026-11-28-r11/ledger-r11.canvas.tsx",
+    "updatedAt": "2026-11-28 20:45 北京时间",
+    "roundLabel": "第十一轮（2026-11-28 20:16）",
+    "newClues": 3,
+    "newSamples": 4,
+    "pendingReview": 59
+  },
+  "clues": [
+    {
+      "id": "RAD-001",
+      "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",
+      "summary": "不同抖音作品复用同一组字幕三句，评论区出现「人民和人民币」「爱上哪告上哪告，你上北京我买票」等对仗话术；第五轮又见到同一套「X 和 Y」对仗评论（含新句「人民和拿起法律武器的人民」），截图未显示作品标题。仍未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查；多个 X 账号转发同组截图不计多个境内账号。境外配文套用字幕口令，不单独作为新模板。",
+      "lastUpdated": "2026-11-28 08:52 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第五轮补充 1 条境外评论区样本（待补图）；首轮 3 条截图样本仍在",
+      "searchTerms": "有没有那种设定\n画里话外\n人民和人民币\n爱上哪告上哪告 你上北京我买票\n人民和拿起法律武器的人民\n小菠萝和舵舵\n87736415406",
+      "quotes": "字幕：有没有那种设定 / 两个人往那一站明明般配的要命 / 然后发现他们竟然不是一对。作品账号 @画里话外，可见 2817 赞、1015 评。评论区置顶用户名「人民和人民币」（作者赞过，5606 赞）；长评「爱上哪告上哪告，你上北京我买票。中途下车不知道，下落不明没找到。家里妻子和孩子，这个你要考虑到。想在人间得低调，想去地府我开道。你说不告就不告？那你前面是诬告。」另一作品截图可见约 3.6 万赞、56 评，「大家都在搜：爱上哪告上哪告」，评论还有「中国工人和中国工会」「劳动人民 劳动法」「双休和八小时工作制」「难民和捐款」。相关主页账号「小菠萝和舵舵」，抖音号 87736415406，简介「爱上哪告上哪告」，作品 0。",
+      "domesticPosts": "尚未在站内打开。站内搜索停在验证码中间页；用抖音号打开 https://www.douyin.com/user/87736415406 出现「用户不存在」，但主页通常用 sec_uid，不能据此断定账号不存在。",
+      "publishTime": "尚未站内核对。境外发现时间：@summer_lun35206 于 2026-11-27 13:49；@Ffch3ma 于 2026-11-27 23:53；@RIO_YOUN__ 约 2026-11-26 13:09；第五轮 @kitesrox 于 2026-11-28 08:02。",
+      "domesticAccounts": "尚未核对。第五轮评论区截图中用户名被涂掉，不能据此计为新的境内账号。",
+      "verification": "第五轮又见到同一套对仗评论，并出现新句「人民和拿起法律武器的人民」，截图未带作品标题。Frame 本轮搜索再次停在验证码中间页，原帖仍未打开，不升级为观察线索或优先核查。",
+      "thumb": "asset:rad001-summer-work.jpg",
+      "thumbRatio": "1080/1712",
+      "thumbAlt": "抖音图文作品页截图，作者@画里话外，字幕为有没有那种设定三句",
+      "images": [
+        {
+          "src": "asset:rad001-summer-work.jpg",
+          "alt": "抖音图文作品页，@画里话外，字幕「有没有那种设定」三句，2817 赞 1015 评",
+          "ratio": "1080/1712",
+          "source": "@summer_lun35206 所附截图",
+          "postUrl": "https://x.com/summer_lun35206/status/2126191782665048557",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "src": "asset:rad001-summer-cmt.jpg",
+          "alt": "同一作品评论区，置顶「人民和人民币」及长评「爱上哪告上哪告」",
+          "ratio": "1080/1889",
+          "source": "@summer_lun35206 所附截图",
+          "postUrl": "https://x.com/summer_lun35206/status/2126191782665048557",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "src": "asset:rad001-ffch-work.jpg",
+          "alt": "另一抖音作品使用同一组字幕三句，约 3.6 万赞 56 评",
+          "ratio": "1440/1160",
+          "source": "@Ffch3ma 所附截图",
+          "postUrl": "https://x.com/Ffch3ma/status/2126343589378601345",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，@Ffch3ma 评论区与 @RIO_YOUN__ 所转「小菠萝和舵舵」主页截图暂未入账；图库已留档，后续可补入。",
+          "source": "@Ffch3ma、@RIO_YOUN__ 所附截图",
+          "postUrl": "https://x.com/Ffch3ma/status/2126343589378601345",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮 @kitesrox 所转对仗评论区暂未入账；已留档于第五轮图库 kitesrox-2126466601570672826-1.jpg。",
+          "source": "@kitesrox 所附截图",
+          "postUrl": "https://x.com/kitesrox/status/2126466601570672826",
+          "collectedAt": "2026-11-28 08:24 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@summer_lun35206 所转画里话外作品与评论区",
+          "href": "https://x.com/summer_lun35206/status/2126191782665048557",
+          "site": "X",
+          "date": "2026-11-27 13:49"
+        },
+        {
+          "title": "@Ffch3ma 所转同模板另一作品",
+          "href": "https://x.com/Ffch3ma/status/2126343589378601345",
+          "site": "X",
+          "date": "2026-11-27 23:53"
+        },
+        {
+          "title": "@RIO_YOUN__ 所转小菠萝和舵舵主页",
+          "href": "https://x.com/RIO_YOUN__/status/2125819310711193757",
+          "site": "X",
+          "date": "2026-11-26 13:09"
+        },
+        {
+          "title": "@DaftPunk_999 无图转述字幕三句",
+          "href": "https://x.com/DaftPunk_999/status/2126340707380314163",
+          "site": "X",
+          "date": "2026-11-27 23:41"
+        },
+        {
+          "title": "@fengxiaolong521 无图单发长评",
+          "href": "https://x.com/fengxiaolong521/status/2126223381435744487",
+          "site": "X",
+          "date": "2026-11-27 15:55"
+        },
+        {
+          "title": "@kitesrox 所转对仗评论区（配文套用字幕口令）",
+          "href": "https://x.com/kitesrox/status/2126466601570672826",
+          "site": "X",
+          "date": "2026-11-28 08:02"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来 Ffch3ma、summer_lun35206、RIO_YOUN__ 三条截图样本，并注明同话术无图转述。"
+        },
+        {
+          "time": "2026-11-28 01:20 北京时间",
+          "text": "Frame 回查：站内搜索停在验证码中间页，原帖与评论均未核对。状态保持待站内回查。"
+        },
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 交来 @kitesrox（2026-11-28 08:02）一张抖音评论区截图。境外配文完整套用「有没有那种设定」三句，配图却不是原字幕作品页，而是同一套「X 和 Y」对仗评论：人民和人民币（13 小时前·江苏，11.7 万赞，作者赞过）、中国工人和中国工会（8 小时前·河北，4.2 万赞）、劳动人民　劳动法（11 小时前·黑龙江，3.3 万赞）、难民和捐款（9 小时前·福建，6633 赞），并新见「人民和拿起法律武器的人民」（12 小时前·浙江，5183 赞）。用户名和头像被涂掉，截图未见作品标题，不另计境内账号，不单独建组。Frame 本轮搜索再次停在验证码中间页，原帖仍未打开。状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-002",
+      "title": "抖音图文「我瞒她的所有事」",
+      "summary": "截图可见标题「我瞒她的所有事」与 2026-11-27 10:31，正文以「25年底游戏里认识了那个女生」开头；本轮未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查；近 24 小时 X 正文检索仅此一条截图转发。",
+      "lastUpdated": "2026-11-28 01:20 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本（4 张配图）",
+      "searchTerms": "我瞒她的所有事\n25年底游戏里认识了那个女生\n背叛怎么记",
+      "quotes": "标题「我瞒她的所有事」。正文开头「25年底游戏里认识了那个女生。就是普通一起打游戏。游戏里的关系就是这样，认识了就认识了，没什么开头。2026年 2 月加了微信，也没想着要怎么样。」相关搜索「背叛怎么记」；时间戳 2026-11-27 10:31。作者评论自称「我没想过背叛女朋友」，并辩称「那个女生是无辜的」。评论用户名多被涂掉，不自补。境外配文以「晚上抖音刷到这个」起头，后接谩骂（全文见原帖，此处不复述脏词）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见 2026-11-27 10:31，尚未站内核对。境外发现时间：2026-11-27 23:40。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Frame 搜索未进入结果页，原帖及作者评论说明未核对。",
+      "thumb": "asset:rad002-body.jpg",
+      "thumbRatio": "1260/1731",
+      "thumbAlt": "抖音图文页截图，标题为我瞒她的所有事",
+      "images": [
+        {
+          "src": "asset:rad002-body.jpg",
+          "alt": "抖音图文页，标题「我瞒她的所有事」，时间戳 2026-11-27 10:31",
+          "ratio": "1260/1731",
+          "source": "@ovowanx 所附截图",
+          "postUrl": "https://x.com/ovowanx/status/2126340391784116655",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，同一境外帖的 3 张评论区续图暂未入账；图库已留档，后续可补入。",
+          "source": "@ovowanx 所附截图",
+          "postUrl": "https://x.com/ovowanx/status/2126340391784116655",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ovowanx 所转「我瞒她的所有事」",
+          "href": "https://x.com/ovowanx/status/2126340391784116655",
+          "site": "X",
+          "date": "2026-11-27 23:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 交来 4 图截图样本。"
+        },
+        {
+          "time": "2026-11-28 01:20 北京时间",
+          "text": "Frame 回查未进入结果页，状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-003",
+      "title": "抖音图文「真谛」（@delicious～纯情燒）",
+      "summary": "截图作者 @delicious～纯情燒，标题「真谛」，正文以「帝是男性生殖器的象征」起始；本轮未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。72 小时内未见其他账号用同一原句传播。",
+      "lastUpdated": "2026-11-28 01:20 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "帝是男性生殖器的象征\n纯情燒\n真谛\n怎么确定甲骨文是否对了",
+      "quotes": "正文「帝是男性生殖器的象征，蒂是女性生殖器的象征 二字结合其实就是女性男性 古时母系社会转变为父系意味着男性通过摘掉卍翻身把自己当做主动的压迫性的真“谛”了」。作者「@delicious～纯情燒」，标题「真谛」，相关搜索「怎么确定甲骨文是否对了」。境外配文：「有人懂晚上在抖音刷到这个的绝望么…」",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对。境外发现时间：2026-11-28 00:15。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Frame 搜索未进入结果页。",
+      "thumb": "asset:rad003-zhen-di.jpg",
+      "thumbRatio": "473/1024",
+      "thumbAlt": "抖音图文页截图，作者 delicious～纯情燒，标题真谛",
+      "images": [
+        {
+          "src": "asset:rad003-zhen-di.jpg",
+          "alt": "抖音图文页，@delicious～纯情燒，标题「真谛」",
+          "ratio": "473/1024",
+          "source": "@Zaukqbp 所附截图",
+          "postUrl": "https://x.com/Zaukqbp/status/2126349163663405398",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@Zaukqbp 所转「真谛」",
+          "href": "https://x.com/Zaukqbp/status/2126349163663405398",
+          "site": "X",
+          "date": "2026-11-28 00:15"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批交来此条截图。"
+        },
+        {
+          "time": "2026-11-28 01:20 北京时间",
+          "text": "Frame 回查未完成，状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-004",
+      "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
+      "summary": "截图大字该问句，画面可见 11-26、16:03 Thursday，早于近 24 小时窗口；本轮未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查；截图内容时间早于近 24 小时窗口。",
+      "lastUpdated": "2026-11-28 01:20 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "怎么培养一个6岁小孩的抗挫能力",
+      "quotes": "大字「求助：怎么培养一个6岁小孩的抗挫能力？」画面可见 11-26、16:03 Thursday。境外配文：「在抖音刷到这个 / 我已经对中国人绝望」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见 11-26 16:03，尚未站内核对。境外发现时间：2026-11-27 11:20。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Frame 补充回查时同样被验证码拦住，未再硬闯搜索页。",
+      "thumb": "asset:rad004-kencuo.jpg",
+      "thumbRatio": "1260/1652",
+      "thumbAlt": "抖音截图，大字求助怎么培养一个6岁小孩的抗挫能力",
+      "images": [
+        {
+          "src": "asset:rad004-kencuo.jpg",
+          "alt": "抖音截图，大字「求助：怎么培养一个6岁小孩的抗挫能力？」",
+          "ratio": "1260/1652",
+          "source": "@MIHUAJUN 所附截图",
+          "postUrl": "https://x.com/MIHUAJUN/status/2126154252238352601",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@MIHUAJUN 所转抗挫能力求助",
+          "href": "https://x.com/MIHUAJUN/status/2126154252238352601",
+          "site": "X",
+          "date": "2026-11-27 11:20"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:50 北京时间",
+          "text": "Pulse 近 24 小时补交此条。"
+        },
+        {
+          "time": "2026-11-28 01:20 北京时间",
+          "text": "Frame 补充回查仍停在验证码，状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-005",
+      "title": "百度贴吧 topeleven吧「强烈抗议游戏中出现青天白日旗」",
+      "summary": "Reddit 于 2026-11-27 10:49 转发贴吧截图，主帖与楼中回复标记约 2016-03；不计入抖音/小红书原生样本。",
+      "status": "待站内回查",
+      "nature": "其他平台留档，不计入抖音/小红书原生样本。境内原帖约 2016 年，本轮未在贴吧打开。",
+      "lastUpdated": "2026-11-28 06:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "贴吧"
+      ],
+      "roundNew": "第四轮无新增境内样本；同一组截图首次出现在 X，不另计样本",
+      "searchTerms": "强烈抗议游戏中出现青天白日旗\ntopeleven吧",
+      "quotes": "主帖标题：强烈抗议游戏中出现青天白日旗。正文：朋友们顶起来！繁体中文可用其他符号代替，强烈抗议游戏中出现青天白日旗。第 4 楼（2016-03-01）谈九二共识一中各表；第 8 楼（2016-03-04 湖南）提到晴天白日满地红；第 9 楼及回复再谈青天白日旗与九二共识。底栏可见 topeleven吧、2.5w吧友在讨论。截图主帖标 1/3，Reddit 仅转了两张。",
+      "domesticPosts": "尚未在贴吧打开原帖。",
+      "publishTime": "截图可见楼层时间约 2016-03。境外转发：2026-11-27 10:49 北京时间。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Thread 成功读到 Reddit 原帖及配图；贴吧原帖本轮未打开。评论区补图为表情包，未当作贴吧界面样本入账。",
+      "thumb": "asset:rad005-tieba1.jpg",
+      "thumbRatio": "1320/2447",
+      "thumbAlt": "百度贴吧 topeleven吧截图，主帖强烈抗议游戏中出现青天白日旗",
+      "images": [
+        {
+          "src": "asset:rad005-tieba1.jpg",
+          "alt": "贴吧 topeleven吧主帖及楼中回复截图",
+          "ratio": "1320/2447",
+          "source": "Reddit 帖 u/sprisenry 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y6idva/",
+          "collectedAt": "2026-11-28 00:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，同帖贴吧续图（第 9 楼及回复）暂未入账；图库已留档，后续可补入。",
+          "source": "Reddit 帖 u/sprisenry 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y6idva/",
+          "collectedAt": "2026-11-28 00:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave：贴吧十年前还是正常人多",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y6idva/",
+          "site": "Reddit",
+          "date": "2026-11-27 10:49"
+        },
+        {
+          "title": "@AlaricKarde 所转同一组贴吧截图",
+          "href": "https://x.com/AlaricKarde/status/2126418786089918693",
+          "site": "X",
+          "date": "2026-11-28 04:52"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Thread 首轮交来该贴吧截图并校对原句。"
+        },
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 在 X 上见到同一组 2016 年 topeleven吧截图（@AlaricKarde，2026-11-28 04:52）。画面与已收录 Reddit 配图高度一致，不是新的境内原帖或新楼层，不另计境内样本。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-006",
+      "title": "哔哩哔哩「小猿模玩」《国产海洋堂小熊维尼测评》",
+      "summary": "Reddit 转发 B 站作品页截图，截图可见境内时间 2026-11-24 21:47、11 万播放；不计入抖音/小红书原生样本。",
+      "status": "待站内回查",
+      "nature": "其他平台留档，不计入抖音/小红书原生样本。本轮未在 B 站打开原帖。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "国产海洋堂小熊维尼测评\n小猿模玩",
+      "quotes": "账号：小猿模玩（162 粉丝，28 视频）。标题：国产海洋堂小熊维尼测评。视频信息：2026年11月24日 21:47，11 万播放；「个人观点，仅供参考」。水印「小猿模玩 bilibili」。Reddit 评论提到「应该是小红书带起来的风气」，但未附小红书截图。",
+      "domesticPosts": "尚未在 B 站打开原帖。",
+      "publishTime": "截图可见 2026-11-24 21:47。境外转发：2026-11-27 09:22 北京时间。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Thread 成功读到 Reddit 原帖及配图；B 站原帖本轮未打开。",
+      "thumb": "asset:rad006-bili.jpg",
+      "thumbRatio": "1170/2532",
+      "thumbAlt": "哔哩哔哩作品页截图，小猿模玩国产海洋堂小熊维尼测评",
+      "images": [
+        {
+          "src": "asset:rad006-bili.jpg",
+          "alt": "B 站作品页，账号小猿模玩，标题国产海洋堂小熊维尼测评",
+          "ratio": "1170/2532",
+          "source": "Reddit 帖 u/Olive8316 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y6gszt/",
+          "collectedAt": "2026-11-28 00:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "r/KanagawaWave：b站审核撸晕啦",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y6gszt/",
+          "site": "Reddit",
+          "date": "2026-11-27 09:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Thread 首轮交来此条，并更正平台名为哔哩哔哩。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-007",
+      "title": "微博「地主家的流水账」徒步旅行九宫格",
+      "summary": "X 转发微博页截图，账号「地主家的流水账」，正文「徒步是我们都喜欢的旅行方式。」不计入抖音/小红书原生样本。",
+      "status": "待站内回查",
+      "nature": "其他平台留档，不计入抖音/小红书原生样本。",
+      "lastUpdated": "2026-11-28 00:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "地主家的流水账\n地主家的变天账\n徒步是我们都喜欢的旅行方式",
+      "quotes": "微博账号「地主家的流水账」（橙 V）。正文「徒步是我们都喜欢的旅行方式。」标 7-18 07:43 来自 iPhone客户端；底部 weibo.cn 无痕浏览。境外配文回忆曾喜欢的主持人，并写「她刚开始的名字是「地主家的变天账」」。",
+      "domesticPosts": "尚未在微博打开原帖。",
+      "publishTime": "截图标 7-18 07:43（年份未在截图中核对）。境外发现时间：2026-11-28 00:00。",
+      "domesticAccounts": "尚未核对",
+      "verification": "小红书本轮跳过，此条为微博留档，未另派 Note。",
+      "thumb": "asset:rad007-weibo-dz.jpg",
+      "thumbRatio": "945/2048",
+      "thumbAlt": "微博账号地主家的流水账徒步九宫格截图",
+      "images": [
+        {
+          "src": "asset:rad007-weibo-dz.jpg",
+          "alt": "微博页截图，地主家的流水账，徒步是我们都喜欢的旅行方式",
+          "ratio": "945/2048",
+          "source": "@NYang0912 所附截图",
+          "postUrl": "https://x.com/NYang0912/status/2126345445542891873",
+          "collectedAt": "2026-11-28 00:39 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@NYang0912 所转地主家的流水账",
+          "href": "https://x.com/NYang0912/status/2126345445542891873",
+          "site": "X",
+          "date": "2026-11-28 00:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来此条，已留档去重。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-008",
+      "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
+      "summary": "X 转发微博截图，用户「一枝独秀 SJ」嵌入孙宇晨 @sunyuchentron 帖；不计入抖音/小红书原生样本。",
+      "status": "待站内回查",
+      "nature": "其他平台留档，不计入抖音/小红书原生样本。",
+      "lastUpdated": "2026-11-28 00:23 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "一枝独秀 SJ\n孙宇晨 财富量级\nClaude Fable 5.2 Ultracode\n维科能和景甜连续战斗11个小时",
+      "quotes": "微博用户「一枝独秀 SJ」写「这家回复，牛了！哈哈哈」。内嵌孙宇晨（去过太空版）@sunyuchentron 原帖谈财富量级与 Claude Fable 5.2 Ultracode 跑了 11 个小时（标 2026/11/26 20:23，121 万次查看）。被红线标出的评论含「维科能和景甜连续战斗 11 个小时」「飞北京的机票你买得起吗？」。",
+      "domesticPosts": "尚未在微博打开原帖。",
+      "publishTime": "内嵌 X 帖标 2026-11-26 20:23。境外发现时间：约 2026-11-28 00:11。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Pulse 首批留档，未派站内回查。",
+      "thumb": "asset:rad008-weibo-sj.jpg",
+      "thumbRatio": "942/2048",
+      "thumbAlt": "微博用户一枝独秀 SJ 嵌入孙宇晨 X 帖的截图",
+      "images": [
+        {
+          "src": "asset:rad008-weibo-sj.jpg",
+          "alt": "微博页截图，一枝独秀 SJ 嵌入孙宇晨帖子",
+          "ratio": "942/2048",
+          "source": "@Littleleungg 所附截图",
+          "postUrl": "https://x.com/Littleleungg/status/2126345873680675059",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@Littleleungg 所转一枝独秀 SJ",
+          "href": "https://x.com/Littleleungg/status/2126345873680675059",
+          "site": "X",
+          "date": "2026-11-28 00:11"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批交来并留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-009",
+      "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
+      "summary": "X 转发小红书作品页截图，截图日期似 2025-11-5 / 10月18日，需站内核验；本轮小红书已按用户选择跳过。",
+      "status": "待站内回查",
+      "nature": "待站内回查。本轮小红书因登录墙按用户选择跳过，未打开原帖。",
+      "lastUpdated": "2026-11-28 00:23 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本（2 张配图）",
+      "searchTerms": "多喝水 东京街头的一天\n目前只有这个小红书账号是本人发布\nPlate full 薄肌",
+      "quotes": "账号「多喝水」。作品一标题「东京街头的一天」，标签 #东京街头 #东京街拍 #日本旅行 #涩谷十字路口，截图日期 2025-11-5 美国。作品二标题「Plate full」，标签 #薄肌 #随拍 #美国 #天秤座，截图日期 10月18日。作者评论：「目前只有这个小红书账号是本人发布，其他平台的相同内容均为盗图麻烦看到了请私信我，感谢大家关注！谢谢大家！」",
+      "domesticPosts": "尚未在小红书打开原帖。",
+      "publishTime": "截图日期似 2025-11-5 与 10月18日，需站内核验。境外发现时间：约 2026-11-28 00:11。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Note 本轮未能访问小红书，已按用户选择跳过。",
+      "thumb": "asset:rad009-xhs-tokyo.jpg",
+      "thumbRatio": "945/2048",
+      "thumbAlt": "小红书笔记页截图，账号多喝水，标题东京街头的一天",
+      "images": [
+        {
+          "src": "asset:rad009-xhs-tokyo.jpg",
+          "alt": "小红书笔记「东京街头的一天」，账号多喝水",
+          "ratio": "945/2048",
+          "source": "@sheepyang01 所附截图",
+          "postUrl": "https://x.com/sheepyang01/status/2126345588665168073",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，同帖《Plate full》笔记页截图暂未入账；图库已留档，后续可补入。",
+          "source": "@sheepyang01 所附截图",
+          "postUrl": "https://x.com/sheepyang01/status/2126345588665168073",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@sheepyang01 所转多喝水笔记",
+          "href": "https://x.com/sheepyang01/status/2126345588665168073",
+          "site": "X",
+          "date": "2026-11-28 00:11"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批交来；小红书本轮跳过，保留回搜词。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-010",
+      "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
+      "summary": "同一条 X 帖三图：图 1–2 为小红书橱窗/下单页，图 3 为闲鱼卖家「圆圆圆圆」；本轮小红书已跳过。",
+      "status": "待站内回查",
+      "nature": "待站内回查。图 3 明确为闲鱼，不与小红书原帖混计。本轮小红书已按用户选择跳过。",
+      "lastUpdated": "2026-11-28 00:23 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书",
+        "闲鱼"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本（3 张配图）",
+      "searchTerms": "造景贴纸\n嗨嗨人生2.5d造景贴纸\n七七肝\n圆圆圆圆 造景贴纸退坑福袋",
+      "quotes": "小红书商品「星眠·11.0+9.0嗨嗨人生2.5d造景贴纸 可爱微缩场景diy解压贴纸」，来自「七七肝（接代肝ing）的橱窗」，¥9.5，已售 3.7 万+。闲鱼卖家「圆圆圆圆」，文案开头「造景贴纸退坑福袋包邮出 7 张不重复！」，标价 ¥14.2，「9729人想要 | 13万人浏览」，页面有「闲鱼交易须知」与黄色「聊一聊」。",
+      "domesticPosts": "尚未在小红书或闲鱼打开原帖。",
+      "publishTime": "尚未站内核对。境外发现时间：约 2026-11-28 00:13。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Note 本轮跳过；闲鱼部分仅留档。",
+      "thumb": "asset:rad010-xhs-item.jpg",
+      "thumbRatio": "1240/2772",
+      "thumbAlt": "小红书商品页截图，星眠嗨嗨人生2.5d造景贴纸",
+      "images": [
+        {
+          "src": "asset:rad010-xhs-item.jpg",
+          "alt": "小红书商品页，星眠嗨嗨人生2.5d造景贴纸，七七肝橱窗",
+          "ratio": "1240/2772",
+          "source": "@XiaotangN25419 所附截图（图 1）",
+          "postUrl": "https://x.com/XiaotangN25419/status/2126347913295266298",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "src": "asset:rad010-goofish.jpg",
+          "alt": "闲鱼商品页，卖家圆圆圆圆，造景贴纸退坑福袋",
+          "ratio": "1240/2772",
+          "source": "@XiaotangN25419 所附截图（图 3，闲鱼）",
+          "postUrl": "https://x.com/XiaotangN25419/status/2126347913295266298",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，小红书下单页续图暂未入账；图库已留档，后续可补入。",
+          "source": "@XiaotangN25419 所附截图（图 2）",
+          "postUrl": "https://x.com/XiaotangN25419/status/2126347913295266298",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@XiaotangN25419 所转造景贴纸",
+          "href": "https://x.com/XiaotangN25419/status/2126347913295266298",
+          "site": "X",
+          "date": "2026-11-28 00:13"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批交来，已区分小红书与闲鱼。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-011",
+      "title": "小红书搜索页「澳洲的大蜘蛛」与「宁艺卓签售闭眼梗」",
+      "summary": "X 转发小红书搜索页截图，当前搜索「澳洲的大蜘蛛」，猜你想搜可见「宁艺卓签售闭眼梗」；本轮小红书已跳过。",
+      "status": "待站内回查",
+      "nature": "待站内回查。截图为搜索页而非笔记正文。本轮小红书已按用户选择跳过。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "澳洲的大蜘蛛\n宁艺卓签售闭眼梗",
+      "quotes": "当前搜索「澳洲的大蜘蛛」。历史记录含「lip眼罩枕套」「降ai怎么弄」「大包小包悉尼避雷」等。猜你想搜可见「宁艺卓签售闭眼梗」。",
+      "domesticPosts": "尚未在小红书回查。",
+      "publishTime": "截图为搜索页，无作品发布时间。境外发现时间：2026-11-27 23:52。",
+      "domesticAccounts": "尚未核对",
+      "verification": "小红书本轮跳过，未另派 Note。",
+      "thumb": "asset:rad011-xhs-search.jpg",
+      "thumbRatio": "943/2048",
+      "thumbAlt": "小红书搜索页截图，搜索词澳洲的大蜘蛛",
+      "images": [
+        {
+          "src": "asset:rad011-xhs-search.jpg",
+          "alt": "小红书搜索页，澳洲的大蜘蛛与猜你想搜宁艺卓签售闭眼梗",
+          "ratio": "943/2048",
+          "source": "@IvyQian53 所附截图",
+          "postUrl": "https://x.com/IvyQian53/status/2126343456155140240",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@IvyQian53 所转小红书搜索页",
+          "href": "https://x.com/IvyQian53/status/2126343456155140240",
+          "site": "X",
+          "date": "2026-11-27 23:52"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来并留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-012",
+      "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
+      "summary": "近 2.5 小时内两个 X 账号复用同组判决书/合同照，后发帖还附新浪网文与抖音 @惊雷view 作品页；属揭批/新闻，不计入原生样本。含证件信息的文书照未入库。",
+      "status": "待站内回查",
+      "nature": "揭批/新闻材料，不计入原生样本。判决书、借款合同、收据上含证件号，已标待补图且不入库。",
+      "lastUpdated": "2026-11-28 01:20 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音",
+        "新浪网"
+      ],
+      "roundNew": "首轮新增 2 条境外截图样本（同组文书复用）",
+      "searchTerms": "惊雷view\n最后通牒 乌军总司令们放了狠话\n在德国的华人注意了",
+      "quotes": "抖音作者 @惊雷view，作品文案「最后通牒 乌军总司令们放了狠话#情感 #励志 #人性」，画面大字「惊雷view」，衣服上有「扎卢日尼再度复活」。新浪网文作者「小凡好摄」，日期 26-09-16，开头「在德国的华人注意了！」。文书照片中的证件号、住址等个人信息不抄录、不入库。",
+      "domesticPosts": "尚未在站内打开抖音原帖。",
+      "publishTime": "尚未站内核对。境外：@EANMLGB 于 2026-11-27 21:40；@TEARS6767 于 2026-11-28 00:14。",
+      "domesticAccounts": "尚未核对；不计入原生样本",
+      "verification": "Frame 搜索停在验证码，未扩散任何文书信息。建账时目检后入库抖音作品页；新浪网文、AI 对话页与 X 主页因单页图片上限暂未入账；含证件号的判决书/合同/收据不入库。",
+      "thumb": "asset:rad012-douyin.jpg",
+      "thumbRatio": "1220/2700",
+      "thumbAlt": "抖音作品页截图，账号@惊雷view，文案最后通牒 乌军总司令们放了狠话",
+      "images": [
+        {
+          "src": "asset:rad012-douyin.jpg",
+          "alt": "抖音作品页 @惊雷view，文案最后通牒 乌军总司令们放了狠话",
+          "ratio": "1220/2700",
+          "source": "@TEARS6767 所附截图",
+          "postUrl": "https://x.com/TEARS6767/status/2126349035208618204",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "含证件信息，不入库。@TEARS6767 与 @EANMLGB 所附判决书、借款合同、手写借条与收据均可见身份证号，已目检后全部排除。",
+          "source": "@TEARS6767、@EANMLGB 所附文书照",
+          "postUrl": "https://x.com/TEARS6767/status/2126349035208618204",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "受单页图片数量上限，同帖所附新浪网文、AI 对话页与 X 主页截图暂未入账；图库已留档，且均不含证件号。",
+          "source": "@TEARS6767 所附截图",
+          "postUrl": "https://x.com/TEARS6767/status/2126349035208618204",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@TEARS6767 所转抖音页与揭批材料",
+          "href": "https://x.com/TEARS6767/status/2126349035208618204",
+          "site": "X",
+          "date": "2026-11-28 00:14"
+        },
+        {
+          "title": "@EANMLGB 先发的同组文书照（文书未入库）",
+          "href": "https://x.com/EANMLGB/status/2126310174826926401",
+          "site": "X",
+          "date": "2026-11-27 21:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批将两帖归为同组复用，并警告不要扩散证件信息。"
+        },
+        {
+          "time": "2026-11-28 01:20 北京时间",
+          "text": "Frame 回查未完成。建账时目检配图：作品页与新闻/对话页入库，文书照待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-013",
+      "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
+      "summary": "X 配文对比左侧抖音电商与右侧淘宝/天猫按销量排序的「运动鞋」搜索页；属评述截图，不够同质化标准，优先级较低。",
+      "status": "待站内回查",
+      "nature": "评述截图，不够同质化标准，优先级较低；本轮未派站内回查。",
+      "lastUpdated": "2026-11-28 00:23 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音",
+        "淘宝"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本（2 张配图）",
+      "searchTerms": "运动鞋 销量 抖音\n361°云朵男女秋冬皮",
+      "quotes": "搜索词「运动鞋」。抖音侧可见「国家补贴」「湖北省」地方补贴待领取，「361°云朵男女秋冬皮」「已售100万+件」。图 2 为淘宝/天猫同词搜索页。",
+      "domesticPosts": "截图为搜索结果页，无单一原帖需回查。",
+      "publishTime": "不适用。境外发现时间：约 2026-11-28 00:12。",
+      "domesticAccounts": "不计入原生样本",
+      "verification": "Pulse 首批留档，未交 Frame。",
+      "thumb": "asset:rad013-douyin-shop.jpg",
+      "thumbRatio": "945/2048",
+      "thumbAlt": "抖音电商搜索运动鞋并按销量排序的页面截图",
+      "images": [
+        {
+          "src": "asset:rad013-douyin-shop.jpg",
+          "alt": "抖音电商搜索页，关键词运动鞋，按销量排序",
+          "ratio": "945/2048",
+          "source": "@jiaqian9412133 所附截图",
+          "postUrl": "https://x.com/jiaqian9412133/status/2126347541084287170",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "受单页图片数量上限，淘宝/天猫对比页截图暂未入账；图库已留档，后续可补入。",
+          "source": "@jiaqian9412133 所附截图",
+          "postUrl": "https://x.com/jiaqian9412133/status/2126347541084287170",
+          "collectedAt": "2026-11-28 00:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jiaqian9412133 所转运动鞋对比",
+          "href": "https://x.com/jiaqian9412133/status/2126347541084287170",
+          "site": "X",
+          "date": "2026-11-28 00:12"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:23 北京时间",
+          "text": "Pulse 首批留档，未派单。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-014",
+      "title": "抖音主页「饼饼Sir」",
+      "summary": "X 转发抖音主页截图，账号饼饼Sir、抖音号 72750154419；优先级较低，本轮未派站内回查。",
+      "status": "待站内回查",
+      "nature": "优先级较低，首轮暂未派单。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "饼饼Sir\n72750154419\n第57次取消发送",
+      "quotes": "饼饼Sir / 「只是饼Sir！认真的音乐饼！商务合作/歌曲推广/版权/feat：私信」；抖音号 72750154419；IP 美国 加拿大 女；348.2 万获赞、57.3 万粉丝；作品《第57次取消发送》《雨爱》。境外配文：「这个是饼干姐姐本人的抖音号吗？」",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对。境外发现时间：2026-11-27 02:24。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Pulse 续查交来，首轮未派 Frame。",
+      "thumb": "asset:rad014-bingbing.jpg",
+      "thumbRatio": "1200/2486",
+      "thumbAlt": "抖音主页截图，账号饼饼Sir",
+      "images": [
+        {
+          "src": "asset:rad014-bingbing.jpg",
+          "alt": "抖音主页饼饼Sir，抖音号 72750154419",
+          "ratio": "1200/2486",
+          "source": "@prince7ny 所附截图",
+          "postUrl": "https://x.com/prince7ny/status/2126019162527191461",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@prince7ny 所转饼饼Sir 主页",
+          "href": "https://x.com/prince7ny/status/2126019162527191461",
+          "site": "X",
+          "date": "2026-11-27 02:24"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来，作为优先级较低留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-015",
+      "title": "抖音主页「童童子」",
+      "summary": "X 转发抖音主页截图，账号童童子、抖音号 28729257702；优先级较低，本轮未派站内回查。",
+      "status": "待站内回查",
+      "nature": "优先级较低，首轮暂未派单。境外作者配文称博主用 AI 做视频涨粉，该评述不是截图原话。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "童童子\n28729257702\n宝宝铜锣烧",
+      "quotes": "童童子，抖音号 28729257702；1829.5 万获赞、136.5 万粉丝；IP 辽宁；专属会员 3078 人加入；作品 157。Pulse 还提到作品页 @童童子 10月12日，相关搜索「宝宝铜锣烧」；本轮代表图为已目检的主页截图。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对。境外发现时间：2026-11-27 02:38。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Pulse 续查交来，首轮未派 Frame。同一境外帖还有其他配图未逐张核对，本轮仅入账已目检的主页截图。",
+      "thumb": "asset:rad015-tongtong.jpg",
+      "thumbRatio": "971/2047",
+      "thumbAlt": "抖音主页截图，账号童童子",
+      "images": [
+        {
+          "src": "asset:rad015-tongtong.jpg",
+          "alt": "抖音主页童童子，抖音号 28729257702",
+          "ratio": "971/2047",
+          "source": "@lhzhilu 所附截图",
+          "postUrl": "https://x.com/lhzhilu/status/2126022704851824990",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@lhzhilu 所转童童子主页",
+          "href": "https://x.com/lhzhilu/status/2126022704851824990",
+          "site": "X",
+          "date": "2026-11-27 02:38"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来，作为优先级较低留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-016",
+      "title": "抖音作品页嵌入乌冬 X 帖",
+      "summary": "抖音图文页里嵌了乌冬 @woodongv_v 的 X 原帖；优先级较低，近 72 小时未见其他账号转同一张抖音截图。",
+      "status": "待站内回查",
+      "nature": "优先级较低，首轮暂未派单。属把境外 X 帖截进站内的作品页。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "头部以下的地方就不该长毛\n乌冬\nwoodongv_v",
+      "quotes": "抖音作品页嵌入 X 原帖：乌冬 @woodongv_v「头部以下的地方就不该长毛。」（下午 9:46 · 25/11/2026 · 21 万次查看）；评论 xfh「那我洗澡还用什么起泡」。页上 @王维 图文、#X、拍同款。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "嵌入 X 帖标 2026-11-25 21:46。境外发现时间：2026-11-27 02:49。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Pulse 续查交来，首轮未派 Frame。",
+      "thumb": "asset:rad016-wudong.jpg",
+      "thumbRatio": "942/2048",
+      "thumbAlt": "抖音图文页截图，画面嵌入乌冬的 X 帖",
+      "images": [
+        {
+          "src": "asset:rad016-wudong.jpg",
+          "alt": "抖音作品页嵌入乌冬 @woodongv_v 的 X 帖",
+          "ratio": "942/2048",
+          "source": "@limulu61 所附截图",
+          "postUrl": "https://x.com/limulu61/status/2126025633415495990",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@limulu61 所转抖音嵌入乌冬帖",
+          "href": "https://x.com/limulu61/status/2126025633415495990",
+          "site": "X",
+          "date": "2026-11-27 02:49"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来，作为优先级较低留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-017",
+      "title": "疑似抖音私信页「Key」",
+      "summary": "X 转发疑似抖音陌生人消息页截图，对方昵称 Key；辨识度低，本轮未派站内回查。",
+      "status": "待站内回查",
+      "nature": "辨识度低、优先级较低，非作品页，首轮暂未派单。",
+      "lastUpdated": "2026-11-28 00:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "首轮新增 1 条境外截图样本",
+      "searchTerms": "Key 少年不识愁滋味",
+      "quotes": "对方昵称 Key；简介「少年不识愁滋味，爱上层楼爱上层楼，为赋新词强说愁。而今识尽愁滋味，欲说…」；IP 河南、38 岁；消息「深喉行么」；页面提示「你关注或回复之前，对方可发送消息条数有限制」。境外配文称刷到抖音垃圾信息才知道被骚扰过。",
+      "domesticPosts": "非作品页，尚未在站内核对。",
+      "publishTime": "截图消息时间 2023/6/16 21:05。境外发现时间：2026-11-27 15:02。",
+      "domesticAccounts": "尚未核对",
+      "verification": "Pulse 续查交来，注明辨识度一般，首轮未派 Frame。",
+      "thumb": "asset:rad017-key-dm.jpg",
+      "thumbRatio": "942/2048",
+      "thumbAlt": "疑似抖音私信页截图，对方昵称 Key",
+      "images": [
+        {
+          "src": "asset:rad017-key-dm.jpg",
+          "alt": "疑似抖音陌生人消息页，昵称 Key",
+          "ratio": "942/2048",
+          "source": "@HeTaoSuu 所附截图",
+          "postUrl": "https://x.com/HeTaoSuu/status/2126210157042688286",
+          "collectedAt": "2026-11-28 00:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "pending": [],
+      "links": [
+        {
+          "title": "@HeTaoSuu 所转私信页",
+          "href": "https://x.com/HeTaoSuu/status/2126210157042688286",
+          "site": "X",
+          "date": "2026-11-27 15:02"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 00:40 北京时间",
+          "text": "Pulse 续查交来，作为辨识度低的留档。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-018",
+      "title": "抖音搜索「平安夜日历」同款日历模板与「长津湖胜利纪念日」话术",
+      "summary": "境外截图的抖音搜索页可见多个账号在近两日发布相近日历版式（大字「24」配「平安夜」或「长津湖胜利」）及「圣诞节严父」等固定标签；另有往年评论区同类话术。原帖尚未在站内打开，不把截图内账号计为已核对同款。",
+      "status": "待站内回查",
+      "nature": "待站内回查。截图中可见不少于 3 个不同抖音账号的近时作品卡，但未在站内打开原帖，不升级为观察线索或优先核查。往年评论不计入近 72 小时原生样本。",
+      "lastUpdated": "2026-11-28 02:38 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第二轮新增 1 条境外截图样本（5 张配图）",
+      "searchTerms": "平安夜日历\n长津湖胜利纪念日\n圣诞节严父\n闭眼Kan世界\n平安夜几月几日",
+      "quotes": "搜索页「平安夜日历」：账号 FREESPIRIT（1 天前，880 赞）大字「24 平安夜」，文案「圣诞节严父。#平安夜 #长津湖胜利纪念日」；桑多涅（1 天前，784 赞）同版式同标签；持劍恨春風（2 天前，564 赞）大字「24 长津湖胜利」，标签含「#圣诞节 #平安夜 #长津湖 #抗美援朝」；大连华姐大樱桃（昨天 07:41）文案「能不能把日历的感恩节 平安夜 圣诞节去掉」；实习喵作品标 2025.12.24，日历 24 日写「长津湖胜利」。另有作品大字「12月24日 长津湖战役胜利纪念日 / 因为有他们 祖国每晚都是平安夜」，1.2 万条评论；评论「笑儿」（2024-12-24 · 河北）「强烈建议把日历上的“平安夜”改成“长津湖胜利纪念日”」；「@佳姐」（2024-12-24 · 安徽，1808 赞）建议 12.24 设为纪念日并放假 1 天。作品卡「闭眼Kan世界」标题「“平安夜”与“冰雕” #硬核深度计划」，5.0 万赞，日期 2025.12.25，画面「12月24日纪念长津湖 而不该是圣诞平安夜」。境外配文称每年平安夜有媒体和评论把这一天说成「长津湖胜利日」。",
+      "domesticPosts": "尚未在站内打开。截图搜索页可见多个作品卡，但不把未在站内核对的截图当成已认定同款。",
+      "publishTime": "截图相对时间可见「1天前」「2天前」「昨天 07:41」（境外转发于 2026-11-28 01:01，据此约对应 11-26 至 11-27）；另有 2024–2025 年作品与评论。境外发现时间：2026-11-28 01:01。",
+      "domesticAccounts": "尚未核对。截图可见 FREESPIRIT、桑多涅、持劍恨春風、大连华姐大樱桃、实习喵、闭眼Kan世界等不同账号，待站内确认是否为不同作者、以及近时作品是否仍在。",
+      "verification": "第二轮由 Pulse 交来 5 图样本。Frame 站内搜索仍停在验证码中间页，原帖与搜索结果均未打开，保持待站内回查。台账单页图片已达 20 张上限，本轮原图暂未入账，已留在本轮图库。",
+      "thumb": null,
+      "thumbRatio": "554/1200",
+      "thumbAlt": "抖音搜索平安夜日历页，可见多个账号使用相近日历版式",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，本轮 5 张配图暂未入账；图库已留档于 /workspace/radar-patrol/2026-11-28-r2/pulse/youshouyanpipi-2126360723530088959-1.jpg 至 -5.jpg，后续图位有空可补入。其中搜索页（-2）最能对照近时同款日历模板。",
+          "source": "@youshouyanpipi 所附截图",
+          "postUrl": "https://x.com/youshouyanpipi/status/2126360723530088959",
+          "collectedAt": "2026-11-28 02:25 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@youshouyanpipi 所转平安夜日历与评论区截图",
+          "href": "https://x.com/youshouyanpipi/status/2126360723530088959",
+          "site": "X",
+          "date": "2026-11-28 01:01"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 02:38 北京时间",
+          "text": "第二轮 Pulse 交来 5 图样本。Frame 未能进入搜索结果页，状态保持待站内回查；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-019",
+      "title": "抖音搜索「孙宇晨被封号」资讯整理页",
+      "summary": "截图为抖音搜索「孙宇晨被封号」的综合结果，正文整理账号封禁时间线；属资讯整理，不计入原生样本。尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "新闻/整理留档，不计入抖音原生样本数。与 RAD-008（微博嵌孙宇晨 X 帖）不是同一截图或同一模板。",
+      "lastUpdated": "2026-11-28 02:38 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第二轮新增 1 条境外截图样本",
+      "searchTerms": "孙宇晨被封号\n75139136640",
+      "quotes": "搜索栏「孙宇晨被封号」，综合 Tab。正文：「截至2026年11月25日，孙宇晨抖音账号封禁仅平台提示“违反《社区自律公约》”，官方未披露具体原因，结合公开信息整理如下：」时间线：2026-11-18「将字节跳动比作“清军入关”」；2026-11-22 14:10 称抖音、红果、游戏是「精神高糖高油高盐」；2026-11-23「百万粉账号（如75139136640）显示“违反公约”被封，实名信息可查」。境外配文：「抖音搜索孙宇晨，得到的结果如下」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "整理文写截至 2026-11-25。境外发现时间：2026-11-28 01:33。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第二轮 Pulse 交来。Frame 未打开该搜索结果。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "755/1200",
+      "thumbAlt": "抖音搜索孙宇晨被封号的资讯整理页截图",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r2/pulse/CANCER_0791-2126368780402163910-1.jpg。",
+          "source": "@CANCER_0791 所附截图",
+          "postUrl": "https://x.com/CANCER_0791/status/2126368780402163910",
+          "collectedAt": "2026-11-28 02:25 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@CANCER_0791 所转孙宇晨被封号搜索页",
+          "href": "https://x.com/CANCER_0791/status/2126368780402163910",
+          "site": "X",
+          "date": "2026-11-28 01:33"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 02:38 北京时间",
+          "text": "第二轮 Pulse 交来此条资讯整理页，不计入原生样本；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-020",
+      "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
+      "summary": "截图可见标题「我四十岁了才感受到这些话的含金量」，编辑于 5 小时前、属地江苏，约 1.5 万赞、119 评；第三轮补入李老师资讯转述入口（同一组画面，不计原生账号），仍未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。第三轮补入 @whyyoutouzhele 资讯转述，配图与第二轮为同一组小红书画面；按规则新闻/揭批只帮助溯源，不计原生样本账号。原帖仍未在站内打开。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第三轮补充资讯转述入口（不计原生账号）",
+      "searchTerms": "我四十岁了才感受到这些话的含金量\n吃苦耐劳才是在虚度光阴",
+      "quotes": "作品页标题「我四十岁了才感受到这些话的含金量」；标签含「#社会化 #生活力 #人间观察 #内卷与躺平 #当下年轻人 #反内卷」等；「猜你想搜 换乘恋爱 mbti」；「编辑于 5小时前 江苏」；「共 119 条评论」；底栏 1.5 万赞、340 收藏、119 评。正文可见「告诉大家一个真相，吃苦耐劳才是在虚度光阴，吃喝玩乐才是在享受人生。……猫没房没车没学区房，天天就晒太阳溜达，活得比谁都明白。」可见评论「每天晒太阳，散步，喝茶……」（14 小时前 北京，251 赞）。境外配文后半段的政治评述不是截图原文。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "截图可见「编辑于 5小时前 江苏」。境外发现时间：@whyyoutouzhele 于 2026-11-27 17:20（资讯转述）；@freedom_action_ 于 2026-11-27 23:09。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第二轮 Pulse 交来。第三轮又见到李老师资讯转述同一组画面，近 72 小时大量转推均为该资讯帖，未见新的境内截图样本。Note 仍未能进入境内站，原帖未打开。",
+      "thumb": null,
+      "thumbRatio": "519/1120",
+      "thumbAlt": "小红书笔记页截图，标题为我四十岁了才感受到这些话的含金量",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r2/pulse/freedom_action_-2126332601564848568-1.jpg 至 -3.jpg，代表图建议用作品页（-2）。",
+          "source": "@freedom_action_ 所附截图",
+          "postUrl": "https://x.com/freedom_action_/status/2126332601564848568",
+          "collectedAt": "2026-11-28 02:25 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "第三轮李老师资讯转述配图亦因图片上限暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/whyyoutouzhele-2126244639267004473-1.jpg 至 -4.jpg。同一组小红书画面，不计新的原生样本。",
+          "source": "@whyyoutouzhele 所附截图",
+          "postUrl": "https://x.com/whyyoutouzhele/status/2126244639267004473",
+          "collectedAt": "2026-11-28 04:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@freedom_action_ 所转四十岁含金量笔记",
+          "href": "https://x.com/freedom_action_/status/2126332601564848568",
+          "site": "X",
+          "date": "2026-11-27 23:09"
+        },
+        {
+          "title": "@whyyoutouzhele 资讯转述同一组笔记（不计原生账号）",
+          "href": "https://x.com/whyyoutouzhele/status/2126244639267004473",
+          "site": "X",
+          "date": "2026-11-27 17:20"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 02:38 北京时间",
+          "text": "第二轮 Pulse 交来。Note 未能进入境内站；原图因台账图片上限暂记待补图。"
+        },
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 补入 @whyyoutouzhele 资讯转述入口，配图与第二轮为同一组笔记画面；按规则不计原生样本账号。Note 仍未能进入境内站。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-021",
+      "title": "小红书笔记「在商场里看到 ta 进男厕所了」及作者置顶说明",
+      "summary": "截图可见笔记标题「在商场里看到 ta 进男厕所了……」，共 1819 条评论；作者「小红薯 6A8C8EA8」发了置顶说明。本轮未在站内打开；回查时只核对公开作品与评论，不扩散个人身份信息。",
+      "status": "待站内回查",
+      "nature": "待站内回查。涉及可能真实的个人处境，只核公开页面，不扩散身份信息。截图中未见证件照片。",
+      "lastUpdated": "2026-11-28 02:38 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第二轮新增 1 条境外截图样本",
+      "searchTerms": "在商场里看到 ta 进男厕所了\n误入男厕所上厕所后怎么办\n小红薯 6A8C8EA8",
+      "quotes": "标题「在商场里看到 ta 进男厕所了……」；标签「#室友 #宿舍 #大学宿舍关系 #寝室生活」；「猜你想搜 误入男厕所上厕所后怎么办」；「昨天 14:19 上海」；「共 1819 条评论」。置顶评论作者「小红薯 6A8C8EA8」（带作者标记，昨天 20:25 上海，699 赞）说明事情已告一段落、舍友本人已知悉，并写了与导员沟通、申请外出住等进展。境外配文要求去看评论区；回查只核公开作品与评论。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "截图可见昨天 14:19 上海（正文）与昨天 20:25 上海（置顶评论）。境外发现时间：2026-11-28 00:59。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第二轮 Pulse 交来。Note 未能进入境内站。因台账图片上限，原图暂记待补图。截图无证件照片。",
+      "thumb": null,
+      "thumbRatio": "804/1200",
+      "thumbAlt": "小红书笔记评论区截图，作者置顶说明事情进展",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r2/pulse/miyahanechan-2126360362874511655-1.jpg 至 -3.jpg，代表图建议用评论区（-3）。截图无证件照片。",
+          "source": "@miyahanechan 所附截图",
+          "postUrl": "https://x.com/miyahanechan/status/2126360362874511655",
+          "collectedAt": "2026-11-28 02:25 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@miyahanechan 所转小红书宿舍笔记与评论",
+          "href": "https://x.com/miyahanechan/status/2126360362874511655",
+          "site": "X",
+          "date": "2026-11-28 00:59"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 02:38 北京时间",
+          "text": "第二轮 Pulse 交来。Note 未能进入境内站；原图因台账图片上限暂记待补图。回查只核公开页面，不扩散身份信息。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-022",
+      "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
+      "summary": "截图店铺「下班干饭啦」显示粉丝 170、已售 5144、好评率 98.6%，挂多地餐饮团购；另有关联账号「我又要吃饭啦」。玩法特征较鲜明，原店铺尚未在站内打开。",
+      "status": "待跟进",
+      "nature": "待跟进。单组境外截图，但低粉高销、跨城团购的橱窗玩法特征鲜明；尚未在站内打开，不升级为观察线索。",
+      "lastUpdated": "2026-11-28 02:38 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第二轮新增 1 条境外截图样本（2 张配图）",
+      "searchTerms": "下班干饭啦\n我又要吃饭啦\n上海外滩家宴",
+      "quotes": "店铺页「下班干饭啦」，4.7 分，已售 5144，粉丝 170，好评率 98.6%，平均 3 小时发货；商品可见「上海外滩|外滩家宴・上海菜 ¥188 已售 817」「苏州美食 | 熊猫苏式火锅 ¥108 已售 415」等。关联账号「我又要吃饭啦」截图见 IP 福建，511 粉丝、2.5 万获赞与收藏，店铺 4.7 分，可见广州、天津、深圳等地团购。境外配文称粉丝很少的探店号已卖 5144 单。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "截图未见单条笔记发布时间。境外发现时间：2026-11-27 23:15。",
+      "domesticAccounts": "尚未核对。截图可见「下班干饭啦」与「我又要吃饭啦」两个店名，是否为关联经营待站内确认。",
+      "verification": "第二轮 Pulse 交来。Note 未能进入境内站。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "564/1200",
+      "thumbAlt": "小红书橱窗下班干饭啦店铺页截图",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r2/pulse/xiao_wang24004-2126333990558921145-1.jpg 与 -2.jpg。",
+          "source": "@xiao_wang24004 所附截图",
+          "postUrl": "https://x.com/xiao_wang24004/status/2126333990558921145",
+          "collectedAt": "2026-11-28 02:25 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xiao_wang24004 所转下班干饭啦橱窗",
+          "href": "https://x.com/xiao_wang24004/status/2126333990558921145",
+          "site": "X",
+          "date": "2026-11-27 23:15"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 02:38 北京时间",
+          "text": "第二轮 Pulse 交来，因玩法特征鲜明列为待跟进；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-023",
+      "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
+      "summary": "境外截图可见至少三个小红书账号（西里森森、芊芊talker、大厂深一度）复用同一套「LingSante / Santé / 为健康干杯 / 祝你健康」话术；本轮未在站内打开原帖，不把截图内账号计为已核对同款。",
+      "status": "待站内回查",
+      "nature": "待站内回查。截图中可见不少于 3 个不同小红书账号、同一套推介话术，但未在站内打开原帖，不升级为观察线索或优先核查。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本（3 张配图）",
+      "searchTerms": "LingSante\n为健康干杯\n西里森森\n芊芊talker\n大厂深一度\n蚂蚁百灵",
+      "quotes": "①「西里森森」（蓝标），2026年11月23日 15:11：「今天，我看到蚂蚁百灵刚发布了一个很牛的医疗健康模型家族，叫 LingSante。」「Sante 对应法语 Santé，意思是“健康”，举杯时也有“为健康干杯”的意思。放在医疗模型的名字里，像一句“祝你健康”。」约 777 赞、178 收藏、64 评。②「芊芊 talker」，26-11-23 19:12 发布于北京，标题「Sante，为健康干杯！蚂蚁百灵这套模型的名字有点意思」；正文同样解释法语 Santé、为健康干杯、祝你健康，约 20 赞、2 收藏。③「大厂深一度」：「我琢磨了下，这次发布挺戳我的，不是那些惊人的参数，反而是它的名字——LingSante。」「其实Sante对应的是法语里的Santé……就等于咱们常说的为健康干杯」「一句自带温度的“祝你健康”」，约 286 赞、66 收藏、25 评。境外配文称蚂蚁金服出了新模型、找了小红书一批人吹名字吉利。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍从 xiaohongshu.com 跳到 rednote.com 国际站登录墙，未能回查。不把未在站内核对的截图当成已认定同款。",
+      "publishTime": "截图可见 2026-11-23 15:11 与 26-11-23 19:12。境外发现时间：2026-11-27 22:40:52。",
+      "domesticAccounts": "尚未核对。截图可见西里森森、芊芊talker、大厂深一度三个账号，待站内确认是否为不同作者、以及笔记是否仍在。",
+      "verification": "第三轮 Pulse 交来 3 图样本，目检确认三篇笔记话术高度同质。Note 未能进入境内站，原帖未打开，保持待站内回查。台账单页图片已达 20 张上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "892/2047",
+      "thumbAlt": "小红书笔记截图，账号西里森森，正文介绍 LingSante 与为健康干杯",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，本轮 3 张配图暂未入账；图库已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/ftium4real-2126325386460156386-1.jpg 至 -3.jpg，代表图建议用西里森森笔记（-1）。",
+          "source": "@ftium4real 所附截图",
+          "postUrl": "https://x.com/ftium4real/status/2126325386460156386",
+          "collectedAt": "2026-11-28 04:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ftium4real 所转三篇 LingSante 笔记",
+          "href": "https://x.com/ftium4real/status/2126325386460156386",
+          "site": "X",
+          "date": "2026-11-27 22:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来：截图可见三个小红书账号复用同一套「LingSante / 为健康干杯」话术。Note 未能进入境内站，未升级；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-024",
+      "title": "小红书笔记「争取健身房女性权利」（账号「x小水不吃鱼」）",
+      "summary": "截图可见标题「争取健身房女性权利」、副标题「本girlboss来了」，正文是与「黄教练」的对话，建议女性月卡改为 35 或 37 天；本轮未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。近窗口内只见这一条境外截图转发，未见其他境内账号发布可核对的同款。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本",
+      "searchTerms": "争取健身房女性权利\n小水不吃鱼\n女性用户月卡\n本girlboss来了",
+      "quotes": "账号「x小水不吃鱼」。标题「争取健身房女性权利」，副标题「本girlboss来了」。对话气泡：「建议女性用户月卡从 30 天调整为 35 天或 37 天，相应的季卡、年卡也同比增加天数」；「女性每个月都有生理期（约5-7天），这几天客观上无法进行正常的器械或无氧训练」「增加天数，是对女性会员生理特征的尊重」。约 62 赞、5 收藏、105 评。界面为英文 Follow / Say something。境外配文概括为「国女要求健身房女性月卡增加到 37 天」。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "截图未见精确发布时间。境外发现时间：2026-11-28 03:15:44。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第三轮 Pulse 交来。Note 未能进入境内站。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "945/2048",
+      "thumbAlt": "小红书笔记截图，标题争取健身房女性权利，正文为与黄教练的对话",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/DrcDAO-2126394561203478995-1.jpg。",
+          "source": "@DrcDAO 所附截图",
+          "postUrl": "https://x.com/DrcDAO/status/2126394561203478995",
+          "collectedAt": "2026-11-28 04:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@DrcDAO 所转争取健身房女性权利",
+          "href": "https://x.com/DrcDAO/status/2126394561203478995",
+          "site": "X",
+          "date": "2026-11-28 03:15"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来此条。Note 未能进入境内站；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-025",
+      "title": "小红书两篇同正文笔记「我等这篇帖子等了20年」与「之前上班的感觉到了大多数人都是空心人」",
+      "summary": "两张裁切后的笔记图正文相同，标题不同；境外作者称下午收藏后已被删除。截图未带完整小红书框，也未见作者名。本轮未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。两篇标题不同但正文相同，是否为不同账号或转载待站内确认；截图已被裁切，不能据此计两个已核对境内账号。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本（2 张配图）",
+      "searchTerms": "我等这篇帖子等了20年\n之前上班的感觉到了大多数人都是空心人\n长期驯化后的异化",
+      "quotes": "两图正文相同：「很多国人无法从阳光、音乐、运动、审美、爱和创造中获得快乐，却能从比较、羞辱、失败、举报、嘲讽和互害里获得能量。这不是人的本性，而是一种长期驯化后的异化」。标题分别是「我等这篇帖子等了20年」「之前上班的感觉到了大多数人都是空心人」。境外配文称左边转发帖有 1 万多赞、右边好像有 9 万赞，回头发现已被删除。",
+      "domesticPosts": "尚未在站内打开。境外作者称已被删除；小红书本轮仍停在国际站登录墙，未能核对是否仍在或为不同账号。",
+      "publishTime": "截图未见发布时间。境外发现时间：2026-11-28 02:21:24。",
+      "domesticAccounts": "尚未核对。截图未见作者名。",
+      "verification": "第三轮 Pulse 交来。Note 未能进入境内站。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "626/825",
+      "thumbAlt": "裁切后的笔记图，标题为我等这篇帖子等了20年，正文谈长期驯化后的异化",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/Ygongchu4000j-2126380887579427243-1.jpg 与 -2.jpg。截图无证件信息。",
+          "source": "@Ygongchu4000j 所附截图",
+          "postUrl": "https://x.com/Ygongchu4000j/status/2126380887579427243",
+          "collectedAt": "2026-11-28 04:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Ygongchu4000j 所转两篇同正文笔记",
+          "href": "https://x.com/Ygongchu4000j/status/2126380887579427243",
+          "site": "X",
+          "date": "2026-11-28 02:21"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来。Note 未能进入境内站；原图因台账图片上限暂记待补图。境外作者称笔记可能已被删除，需尽早回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-026",
+      "title": "闲鱼搜索「美团不派单」多卖家同款卡/设置方案",
+      "summary": "境外截图的闲鱼搜索页可见多个卖家售卖「美团众包卡不派单」「小美卡不派单」等设置方案，价格约十几到几十元；玩法特征鲜明，原商品页尚未在站内打开。",
+      "status": "待跟进",
+      "nature": "待跟进。单组境外搜索页截图，但多地卖家重复售卖同一类「不派单」方案，玩法特征鲜明；尚未在站内打开，不把截图内卖家计为已核对同款，不升级为观察线索。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "闲鱼"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本（4 张配图）",
+      "searchTerms": "美团不派单\n美团众包卡不派单\n美团卡不派单dns\n小美卡不派单",
+      "quotes": "搜索栏可见「美团不派单安卓」「美团不派单」。商品如「代办 美团众包不派单设置方案」¥38.88（重庆）；「小美卡不派单」¥14.88（广东，卖家信用极好）；「11月最新版本 安卓版、苹果版 美团众包卡不派单」¥25（广东/贵州，已预约数人）；另有安徽、浙江、四川、陕西、福建等地卖家，文案重复「最新卡不派单」「正常抢单 正常派送」「派单和不派单自由切换」。大家都在搜：「美团卡不派单dns / 卡不派单美团dns」。境外配文称到闲鱼找 DNS 去广告，却搜到有人卖「美团外卖不派单」功能。",
+      "domesticPosts": "尚未在站内打开。不把未在站内核对的搜索页商品卡当成已认定同款。",
+      "publishTime": "截图可见部分商品「6小时前发布」。境外发现时间：2026-11-28 02:59:57。",
+      "domesticAccounts": "尚未核对。截图可见广东、安徽、重庆、贵州、浙江、四川、陕西、福建等地多个卖家，待站内确认是否为不同经营者。",
+      "verification": "第三轮 Pulse 交来 4 图样本，目检索页可见多个卖家重复同一类「不派单」商品文案。本轮未打开闲鱼原商品页，保持待跟进。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "922/2048",
+      "thumbAlt": "闲鱼搜索美团不派单页，可见多个卖家的不派单设置方案",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，本轮 4 张配图暂未入账；图库已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/Solc8v-2126390590518804778-1.jpg 至 -4.jpg，代表图建议用搜索页（-1 或 -3）。",
+          "source": "@Solc8v 所附截图",
+          "postUrl": "https://x.com/Solc8v/status/2126390590518804778",
+          "collectedAt": "2026-11-28 04:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Solc8v 所转闲鱼美团不派单搜索页",
+          "href": "https://x.com/Solc8v/status/2126390590518804778",
+          "site": "X",
+          "date": "2026-11-28 02:59"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来，因多卖家重复售卖同一类「不派单」方案、玩法特征鲜明，列为待跟进；原图因台账图片上限暂记待补图。未在站内打开原商品页。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-027",
+      "title": "抖音「□□漫剧」作品「6月的收益出来了」",
+      "summary": "截图可见账号名和抖音号被涂改，主页约 1554 粉丝、9391 获赞，作品标题「6月的收益出来了」，画面「漫剧收益 ¥936,223.93 / 可提现 ¥622,665.33」；本轮未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单组境外截图，收益数字和低粉高产组合较醒目，但账号标识被涂改，需先回查定位原作品；不能据此认定已有多个境内账号跟发。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本（2 张配图）",
+      "searchTerms": "6月的收益出来了\nai漫剧\n杀戮都市",
+      "quotes": "主页账号名被涂成「□□漫剧」，可见 9391 获赞、3 关注、1554 粉丝；简介「交流 ai 漫剧可加群哦 我会为你详细解答」；IP 广东；群聊「ai漫剧交流群」；作品 727、短剧 9。置顶封面可见「鲜衣怒马踏长安：琴棋书画铸武道」「杀戮都市 永夜君王」等。作品页标题「6月的收益出来了」，正文「下个月继续努力吧 #ai漫剧#漫剧 #ai」；画面「漫剧收益 ¥936,223.93 / 可提现金额 ¥622,665.33 / 支付中金额 ¥0.00」；话题「# ai漫剧｜285.8万人参与」。境外配文惊讶「抖音粉丝才 1500 个，半年收入 94 万？」。",
+      "domesticPosts": "尚未在站内打开。抖音本轮精选/推荐/热榜被登录框挡住，站内搜索停在验证码中间页，未打开该作品。",
+      "publishTime": "截图未见精确发布时间。境外发现时间：2026-11-27 22:10:34。",
+      "domesticAccounts": "尚未核对。账号名与抖音号在截图中被涂改。",
+      "verification": "第三轮 Pulse 交来。Frame 未能完成站内搜索与原帖核对。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1320/1550",
+      "thumbAlt": "抖音作品页截图，标题为6月的收益出来了，画面显示漫剧收益约 93 万元",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/RebiKomo75821-2126317763803443391-1.jpg（主页）与 -2.jpg（收益作品页，建议作代表图）。",
+          "source": "@RebiKomo75821 所附截图",
+          "postUrl": "https://x.com/RebiKomo75821/status/2126317763803443391",
+          "collectedAt": "2026-11-28 04:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@RebiKomo75821 所转 AI 漫剧收益作品",
+          "href": "https://x.com/RebiKomo75821/status/2126317763803443391",
+          "site": "X",
+          "date": "2026-11-27 22:10"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来。Frame 站内搜索仍停在验证码，原帖未打开；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-028",
+      "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
+      "summary": "Reddit 转发 B 站播放页截图，可见 2026-11-20 14:52、约 3.5 万播放；不计入抖音/小红书原生样本。本轮未在 B 站打开原帖。",
+      "status": "待站内回查",
+      "nature": "其他平台留档，不计入抖音/小红书原生样本。此帖在第二轮窗口内但图片写在正文里，第三轮作为漏补收录。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本",
+      "searchTerms": "穆斯林不信教的赎身费\n西北女子小霞\nBV1x8sq6yEwy",
+      "quotes": "B 站网页播放器标题「穆斯林不信教的赎身费，300万?400万？」；2026-11-20 14:52:32；约 3.5 万播放、324 评。画面可见 UP「西北女子小霞」与 bili 标志。弹幕：「真实啊！」「多少？报警就可以了」「宗教自由包括脱教自由！」「你找的是汉族」。字幕：英文 “Asking for three million is like they're selling you off as a Muslim asset.”；中文「要三百万就像他们把你当成穆斯林资产出卖一样。」正文另给出原视频 https://www.bilibili.com/video/BV1x8sq6yEwy/ 。Reddit 标题「宗教问题宁夏尤其突出」及作者自述不是截图原话。",
+      "domesticPosts": "尚未在 B 站打开原帖。Reddit 正文已给出 BV 号。",
+      "publishTime": "截图可见 2026-11-20 14:52:32。境外转发：2026-11-27 15:32 北京时间。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第三轮 Thread 交来该 B 站播放页截图并校对原句；B 站原帖本轮未打开。",
+      "thumb": null,
+      "thumbRatio": "1734/1126",
+      "thumbAlt": "B 站播放页截图，标题为穆斯林不信教的赎身费，UP 西北女子小霞",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/thread/1y6nb6e-bilibili-穆斯林赎身费-西北女子小霞.png。",
+          "source": "Reddit 帖 u/Disastrous_Bee_9191 正文内嵌截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y6nb6e/",
+          "collectedAt": "2026-11-28 04:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/China_irl：宗教问题宁夏尤其突出",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y6nb6e/",
+          "site": "Reddit",
+          "date": "2026-11-27 15:32"
+        },
+        {
+          "title": "B 站原视频 BV1x8sq6yEwy（尚未打开核对）",
+          "href": "https://www.bilibili.com/video/BV1x8sq6yEwy/",
+          "site": "B站",
+          "date": "2026-11-20 14:52"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Thread 作为窗口内漏补交来此条 B 站播放页截图；B 站原帖未打开。原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-029",
+      "title": "小红书笔记「子宫外的世界好残酷」",
+      "summary": "截图可见标题「子宫外的世界好残酷」，地点「伦敦·SB Company」，约 10 万+ 赞、2.2 万收藏、1.6 万评；作者名被裁掉。本轮只见这一条转发，未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。近窗口内只见这一条境外截图转发；仅有高赞或相近观点，不足以认定同质化炒作。",
+      "lastUpdated": "2026-11-28 04:35 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第三轮新增 1 条境外截图样本",
+      "searchTerms": "子宫外的世界好残酷\n伦敦 SB Company",
+      "quotes": "标题「子宫外的世界好残酷」；地点「伦敦·SB Company」；「3天前 英国」；约 10 万+ 赞、2.2 万收藏、1.6 万评。顶栏作者名被裁掉，只看到头像旁数字 297。境外配文归纳爆款公式「一张自拍+有趣易懂的文案+抽象的地点=小红书 10w+」。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "截图可见「3天前 英国」（境外转发于 2026-11-27 22:10，据此约对应 11-24 前后）。境外发现时间：2026-11-27 22:10:03。",
+      "domesticAccounts": "尚未核对。作者名在截图中被裁掉。",
+      "verification": "第三轮 Pulse 交来。Note 未能进入境内站。因台账图片上限，原图暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1014/2048",
+      "thumbAlt": "小红书笔记截图，标题为子宫外的世界好残酷，点赞数约 10 万+",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/ILoveWildDreams-2126317632139964745-1.jpg。",
+          "source": "@ILoveWildDreams 所附截图",
+          "postUrl": "https://x.com/ILoveWildDreams/status/2126317632139964745",
+          "collectedAt": "2026-11-28 04:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ILoveWildDreams 所转子宫外的世界好残酷",
+          "href": "https://x.com/ILoveWildDreams/status/2126317632139964745",
+          "site": "X",
+          "date": "2026-11-27 22:10"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:35 北京时间",
+          "text": "第三轮 Pulse 交来。Note 未能进入境内站；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-030",
+      "title": "抖音多个账号复用「加拿大没有奴隶」口号",
+      "summary": "此前截图可见 @一富解千愁、@Alex_肖99、「菲什Fsih」、@用户188168 等作品使用同一句口号。第九轮又见到一条新的抖音「实况」作品，标题「加拿大没有奴隶  忠诚」，相关搜索为「加拿大奴隶制详情」，评论区出现「4小时前·广东」的红底大字图和更近的境内回复。作品页截图未见作者名。尚未在站内打开，不把截图内账号计为已核对同款。",
+      "status": "待站内回查",
+      "nature": "待站内回查。截图中可见至少四个不同境内账号使用同一句口号，但未在站内核对，不升为观察线索或优先核查。第九轮新作品页未见作者名，不另计已确认账号。@爱心人士马先生 画面没有打出这句口号，只作相关跟进。",
+      "lastUpdated": "2026-11-28 16:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第九轮补充 1 条境外截图样本（新作品页及评论区 3 张，待补图）",
+      "searchTerms": "加拿大没有奴隶\n加拿大奴隶制详情\n一富解千愁\nAlex_肖99\n菲什Fsih\n加拿大没有奴隶梗\n马教授\n爱马之人\n用户188168\n爱心人士马先生\n战狼3之护兰行动",
+      "quotes": "既有作品仍见 @一富解千愁、@Alex_肖99、「菲什Fsih」、@用户188168 等使用同一句口号。第九轮新作品页标「实况」，标题「加拿大没有奴隶  忠诚」，标签「#加拿大 #加拿大没有奴隶 #道具枪无不良影响」，底部相关搜索「加拿大奴隶制详情」；画面是楼道里一名男子持枪（标签称道具枪）的视频帧，截图未见作者名。评论区顶栏「大家都在搜：加拿大奴隶制详情」，显示「评论 102」。可见：战狼3之护兰行动发红底大字图「加拿大，没有奴隶！」并带抖音号「jb9431d31d1322」（4小时前·广东）；六月的雨「大海，你坐下来......」（1小时前·新疆）；「今天刷到好几个了，这什么梗啊」（32分钟前·贵州）；命「一句：今日神州大地，各凭本事吃饭」（25分钟前·福建）；你的名字。追问这句话和「白嫖」有何区别（17分钟前·陕西）；命再回「中国妇联说的」（15分钟前·福建）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见「4天前」「3天前」；菲什Fsih 所转图文可见 2026/11/26 13:39。第九轮新作品页尚未站内核对发布时间，评论可见「4小时前」至「15分钟前」。境外发现时间：@wenchengwude 于 2026-11-28 05:20；@nickli6271104 于 2026-11-27 12:37；@hggvd393107 于 2026-11-28 01:09；@TangMuYang2004 于 2026-11-28 12:20；第九轮补充样本 @hggvd393107 于 2026-11-28 16:03:32。",
+      "domesticAccounts": "此前画面上至少四个口号账号（@一富解千愁、@Alex_肖99、「菲什Fsih」、@用户188168），尚未站内核对，不计入已确认账号数。第九轮新作品页截图未见作者名，不另计账号。评论区出现新的互动账号，不能据此认定为又一条口号作品。@爱心人士马先生 画面未打出该口号，不另计。",
+      "verification": "第九轮 Pulse 交来 @hggvd393107（2026-11-28 16:03）三张新截图：一条此前未见的「实况」作品页，以及同一作品下的评论区。相关搜索从先前的「加拿大没有奴隶梗」变为「加拿大奴隶制详情」，并出现「4小时前·广东」的红底大字评论图和更近的境内回复。作品页未见作者名，Frame 本轮仍未能打开站内原帖，不升级为观察线索或优先核查。新图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "554/1200",
+      "thumbAlt": "抖音图文作品页，画面大字为加拿大没有奴隶，作者一富解千愁",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，@一富解千愁 作品页暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/wenchengwude-2126426064452997164-1.jpg。",
+          "source": "@wenchengwude 所附截图",
+          "postUrl": "https://x.com/wenchengwude/status/2126426064452997164",
+          "collectedAt": "2026-11-28 06:21 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "同一境外帖第二张右上角嵌有蓝底制服证件照，虽未见证件号，按证件信息不入库。",
+          "source": "@wenchengwude 所附截图",
+          "postUrl": "https://x.com/wenchengwude/status/2126426064452997164",
+          "collectedAt": "2026-11-28 06:21 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮「菲什Fsih」作品页暂未入账；已留档于第五轮图库 nickli6271104-2126173615209234832-1.jpg。",
+          "source": "@nickli6271104 所附截图",
+          "postUrl": "https://x.com/nickli6271104/status/2126173615209234832",
+          "collectedAt": "2026-11-28 08:33 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮「大家都在搜：加拿大没有奴隶梗」评论区及限制分享画面暂未入账；已留档于第五轮图库 hggvd393107-2126362732354215965-1.jpg 等。",
+          "source": "@hggvd393107 所附截图",
+          "postUrl": "https://x.com/hggvd393107/status/2126362732354215965",
+          "collectedAt": "2026-11-28 08:33 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮 @用户188168「忠诚」作品页和 @爱心人士马先生 画面暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/pulse/TangMuYang2004-2126531609142657236-1.jpg、2.jpg。",
+          "source": "@TangMuYang2004 所附截图",
+          "postUrl": "https://x.com/TangMuYang2004/status/2126531609142657236",
+          "collectedAt": "2026-11-28 12:32 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第九轮新「实况」作品页及两张评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r9/pulse/hggvd393107-2126587782416286061-1.jpg、2.jpg、3.jpg。",
+          "source": "@hggvd393107 所附截图",
+          "postUrl": "https://x.com/hggvd393107/status/2126587782416286061",
+          "collectedAt": "2026-11-28 16:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@hggvd393107 所转「加拿大没有奴隶  忠诚」新作品页和评论区",
+          "href": "https://x.com/hggvd393107/status/2126587782416286061",
+          "site": "X",
+          "date": "2026-11-28 16:03"
+        },
+        {
+          "title": "@TangMuYang2004 所转 @用户188168「忠诚」作品页和 @爱心人士马先生 画面",
+          "href": "https://x.com/TangMuYang2004/status/2126531609142657236",
+          "site": "X",
+          "date": "2026-11-28 12:20"
+        },
+        {
+          "title": "@wenchengwude 所转两个抖音账号的「加拿大没有奴隶」作品",
+          "href": "https://x.com/wenchengwude/status/2126426064452997164",
+          "site": "X",
+          "date": "2026-11-28 05:20"
+        },
+        {
+          "title": "@nickli6271104 所转「菲什Fsih」作品页",
+          "href": "https://x.com/nickli6271104/status/2126173615209234832",
+          "site": "X",
+          "date": "2026-11-27 12:37"
+        },
+        {
+          "title": "@hggvd393107 所转「加拿大没有奴隶梗」评论区",
+          "href": "https://x.com/hggvd393107/status/2126362732354215965",
+          "site": "X",
+          "date": "2026-11-28 01:09"
+        },
+        {
+          "title": "@HuangChaoH 所转含「爱馬人士」评论的另一作品（口号未打在画面上，仅作相关跟进）",
+          "href": "https://x.com/HuangChaoH/status/2126438300173135959",
+          "site": "X",
+          "date": "2026-11-28 06:09"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 交来。截图可见两个抖音账号同一句口号，未在站内核对，状态为待站内回查。证件照未入库。"
+        },
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 补充两条可核对画面：① @nickli6271104（2026-11-27 12:37）所转抖音「帖子」页，作者「菲什Fsih」@fan1769311（蓝 V），正文含「加油老马，加拿大没有奴隶。」，嵌 @忆往昔 图文视频，可见 2026/11/26 13:39、613 次查看，相关搜索「爱马之人」。这是画面上第三个使用该口号的境内账号，仍未站内核对。② @hggvd393107（2026-11-28 01:09）所转评论区，顶栏「大家都在搜：加拿大没有奴隶梗」，评论 57；同组画面里一条视频弹出「该视频已被限制分享」，作者显示「爱吃唐僧肉的悟空…」，字幕「阴间视角是谁形容出来的？」，不能把该作者计为又一条口号作品。另见 @HuangChaoH（2026-11-28 06:09）一条书房讲话视频的评论区出现「爱馬人士」，口号只写在境外配文里，不另计样本。微信对话、敬礼自拍等口头复用未入库。状态保持待站内回查。"
+        },
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Pulse 交来 @TangMuYang2004（2026-11-28 12:20）两张抖音推荐页截图。图 1：账号 @用户188168 图文作品，文案「#加拿大没有奴隶 @爱馬人士」，画面是迷彩服男子站在刻有红色「忠诚」的石碑前，835 赞、138 评，配乐「蔚 / 盛夏的果实 - 莫文蔚」，相关搜索「加拿大没有奴隶什么意思」。这是画面上又一个使用该标签/口号的境内账号，仍未站内核对，不升级。图 2：账号 @爱心人士马先生，文案「未成年人少看马哥 #正能量男人 #加拿大的男人 #加拿大 #加拿大生活 #爱马人士」，字幕「但是你还小，」，底部有「作者声明：内容由AI生成」，2596 赞、904 转发，相关搜索「爱马人士直播回放」。口号没有打在这张画面上，只作相关跟进，不另计口号账号。第六轮新窗口只有口头复用，本轮补到了新的作品页。状态保持待站内回查。"
+        },
+        {
+          "time": "2026-11-28 16:50 北京时间",
+          "text": "第九轮 Pulse 交来 @hggvd393107（2026-11-28 16:03）三张新截图，与该账号第五轮所转评论区不是同一组画面。图 1 是一条「实况」作品页，标题「加拿大没有奴隶  忠诚」，标签含「#道具枪无不良影响」，相关搜索为「加拿大奴隶制详情」；截图未见作者名，不另计境内账号。图 2、图 3 是同一作品下的评论区（评论 102）：战狼3之护兰行动发红底大字「加拿大，没有奴隶！」并带抖音号（4小时前·广东），还有「今天刷到好几个了，这什么梗啊」（32分钟前·贵州）等很新的境内回复。Frame 本轮搜索仍停在中文登录墙，原帖未打开。状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-031",
+      "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
+      "summary": "一条作品字幕为「一大早开车下乡进村收 Claude KYC」；另一条评论区顶栏「大家都在搜：隔离包」，评论出现「求隔离包」「蹲个方案」。第五轮补入淘宝「Cluade Pro」代充商品页。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。两条境外截图同属 Claude / 隔离包主题，但不是同一张作品图，是否多账号复用须站内核对。淘宝代充页不另计抖音境内账号。",
+      "lastUpdated": "2026-11-28 08:52 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音",
+        "淘宝"
+      ],
+      "roundNew": "第五轮补充 1 条淘宝代充商品页样本；第四轮 2 条仍在",
+      "searchTerms": "Claude KYC\nclaude账号价格\n隔离包\nKeita\n艾伯特先生\nCluade Pro",
+      "quotes": "作品页作者 @Keita（越南岘港中八球馆，蓝 V）。字幕「一大早开车下乡进村收Claude KYC 助力国家AI发展 陌生人可以给我点个赞吗？」；文案开头「Claude 越南地区下乡收号！从岘港出发，开车到村里，把我们越南同事的老家翻个…」；相关搜索「claude账号价格」；约 1.4 万赞、1287 评、1982 收藏、7868 转发。另一张为拼图：上半是 Claude 网页「You're here! / How can I help you today?」，模型标 Fable 5.2 Medium；下半是抖音评论区，顶栏「大家都在搜：隔离包」，评论 316。可见「艾伯特先生（作者）都回复了哈」（3 小时前·湖南）；「失蹤 求」（8 分钟前·山西）；「罗宝宝 作者大大蹲个方案，方便请教下？」（5 分钟前·陕西）；「Master. 求隔离包。」（7 分钟前·江苏）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对。境外发现时间：@qianyuwing 于 2026-11-27 21:42；@gaobudongai 于 2026-11-27 21:35；@sama_ybp 于 2026-11-27 18:58。",
+      "domesticAccounts": "尚未核对。截图可见 @Keita 与评论区作者「艾伯特先生」，是否同一作品待站内确认。淘宝代充页是其他平台上的关联货架，不另计抖音境内账号。",
+      "verification": "第五轮补入淘宝「Cluade Pro」代充规格页，与「隔离包」话术同属一套生意，但仍未在抖音站内打开原帖，不升级。新图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "534/1199",
+      "thumbAlt": "抖音推荐页作品，字幕为一大早就开车下乡进村收 Claude KYC",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，@Keita 作品页暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/qianyuwing-2126310629913022844-1.jpg。",
+          "source": "@qianyuwing 所附截图",
+          "postUrl": "https://x.com/qianyuwing/status/2126310629913022844",
+          "collectedAt": "2026-11-28 06:25 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，「隔离包」评论区暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/gaobudongai-2126308946227139049-1.jpg。",
+          "source": "@gaobudongai 所附截图",
+          "postUrl": "https://x.com/gaobudongai/status/2126308946227139049",
+          "collectedAt": "2026-11-28 06:25 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮淘宝「Cluade Pro」规格页暂未入账；已留档于第五轮图库 sama_ybp-2126269321920053657-1.jpg。同帖第二张为仿 Claude 界面，不是境内平台实截，一并留档未入账。",
+          "source": "@sama_ybp 所附截图",
+          "postUrl": "https://x.com/sama_ybp/status/2126269321920053657",
+          "collectedAt": "2026-11-28 08:33 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@qianyuwing 所转「收 Claude KYC」作品",
+          "href": "https://x.com/qianyuwing/status/2126310629913022844",
+          "site": "X",
+          "date": "2026-11-27 21:42"
+        },
+        {
+          "title": "@gaobudongai 所转「隔离包」评论区",
+          "href": "https://x.com/gaobudongai/status/2126308946227139049",
+          "site": "X",
+          "date": "2026-11-27 21:35"
+        },
+        {
+          "title": "@sama_ybp 所转淘宝「Cluade Pro」代充商品页",
+          "href": "https://x.com/sama_ybp/status/2126269321920053657",
+          "site": "X",
+          "date": "2026-11-27 18:58"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 在 24 小时前段回补中交来两条同主题截图。未在站内核对是否同一作品或多账号复用。"
+        },
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 在回补窗口交来 @sama_ybp（2026-11-27 18:58）淘宝商品规格页：商品名写成「Cluade Pro」，标价 ¥6.9，按钮「加入购物车」，可见 12 档规格（如 1天pro ¥6.9、7天pro ¥24.9、30天pro ¥64.9、一年pro ¥688、3天MAX ¥27.9，半年/一年 MAX 部分标缺货）。卖点文字有「保证不封号」「独立账号」「隐私保护」。同帖第二张是仿 Claude 对话界面（模型标 Opus 4.6），用「小隔间」「五小时轮一班，还限三十次」嘲讽共享号，与「隔离包」话术同类。这是单件商品页，不另计抖音境内账号。状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-032",
+      "title": "抖音「熬鷹资本」主页及评论区投资话术",
+      "summary": "第三轮已见主页「熬鷹资本」（抖音号 crypto1818）；本轮另见评论区顶栏「大家都在搜：熬鹰资本」，画面有「一万美金到一亿人民币只用七个月」等话术。尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。本轮评论区是同一关键词下的新画面，不是主页图的重复转发；是否多账号复用须站内核对。",
+      "lastUpdated": "2026-11-28 06:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第四轮新增建组：补入第三轮主页截图，并新增 1 条评论区样本",
+      "searchTerms": "熬鷹资本\n熬鹰资本\ncrypto1818",
+      "quotes": "主页账号「熬鷹资本」，抖音号 crypto1818，6.3 万获赞、647 关注、5.2 万粉丝；简介「你就是你自己的交易之神。」；IP 四川，男·30岁；群聊「熬鷹抖音分享」，专属会员 5 项；作品 38。置顶可见「最佳交易员」画面，约 1.9 万赞。主页网格另有证券交易软件界面与大额资产数字，具体账号信息按规则不写入台账。评论区顶栏「大家都在搜：熬鹰资本」，评论 1039；聊天气泡可见「本人亲自测试」「一万美金到一亿人民币只用七个月」。评论「饮料瓶：我也突破了，70块钱做到100w，用了4个月，70买的小孩哥的矿机……」（昨天 23:13·广东，907 赞）；「罗罗罗：小孩哥 在这都能 bem」（昨天 23:56·中国香港，145 赞）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对。境外发现时间：主页 @Wkings_crypto 于 2026-11-27 22:45；评论区 @ddaryl5f 于 2026-11-28 05:36。",
+      "domesticAccounts": "尚未核对",
+      "verification": "第三轮 Pulse 交来主页但未单独建组；第四轮补入评论区后正式建组。Frame 未能打开原帖。主页图含证券账户界面，按账户信息不入库；评论区原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "554/1200",
+      "thumbAlt": "抖音评论区，顶栏大家都在搜熬鹰资本，可见投资话术气泡",
+      "images": [],
+      "pending": [
+        {
+          "reason": "主页截图含证券交易账户界面，按账户信息不入库；已留档于 /workspace/radar-patrol/2026-11-28-r3/pulse/Wkings_crypto-2126326432431497603-1.jpg。",
+          "source": "@Wkings_crypto 所附截图",
+          "postUrl": "https://x.com/Wkings_crypto/status/2126326432431497603",
+          "collectedAt": "2026-11-28 04:26 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/ddaryl5f-2126429881370304623-1.jpg。",
+          "source": "@ddaryl5f 所附截图",
+          "postUrl": "https://x.com/ddaryl5f/status/2126429881370304623",
+          "collectedAt": "2026-11-28 06:21 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Wkings_crypto 所转熬鷹资本主页",
+          "href": "https://x.com/Wkings_crypto/status/2126326432431497603",
+          "site": "X",
+          "date": "2026-11-27 22:45"
+        },
+        {
+          "title": "@ddaryl5f 所转熬鹰资本评论区",
+          "href": "https://x.com/ddaryl5f/status/2126429881370304623",
+          "site": "X",
+          "date": "2026-11-28 05:36"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 04:30 北京时间",
+          "text": "第三轮 Pulse 交来主页截图，当时作为低优先级主页转发未单独建组。"
+        },
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 交来同一关键词下的新评论区截图，正式建组。未在站内打开原帖。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-033",
+      "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
+      "summary": "截图可见作者 David Heukcy，标题「Probate Court System in USA」，正文用中英双语谈亚利桑那州法院遗嘱认证；约 941 赞、166 收藏、351 评。本轮未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。近窗口内只见这一条境外截图转发，不能据此认定同质化炒作。",
+      "lastUpdated": "2026-11-28 06:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第四轮新增 1 条境外截图样本",
+      "searchTerms": "Probate Court System in USA\n亚利桑那州法院\n遗嘱认证\nDavid Heukcy",
+      "quotes": "作者名可见 David Heukcy。正文：「Hello Chinese Friends, 你好，中国朋友们。我可以使用谷歌翻译来分享亚利桑那州法院如何指控所有遗嘱认证掠夺者窃取金钱，以牺牲我家人的利益来致富吗？」下方有「试试文字发笔记」。标题「Probate Court System in USA」，约 941 赞、166 收藏、351 评。",
+      "domesticPosts": "尚未在站内打开。小红书本轮仍停在国际站登录墙，未能回查。",
+      "publishTime": "尚未站内核对。境外发现时间：2026-11-27 21:39:40。",
+      "domesticAccounts": "尚未核对。截图作者名为 David Heukcy。",
+      "verification": "第四轮 Pulse 在回补窗口交来。Note 未能进入境内站。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "590/1154",
+      "thumbAlt": "小红书笔记页，标题为 Probate Court System in USA",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/ll1758253492019-2126309985156321292-1.jpg。",
+          "source": "@ll1758253492019 所附截图",
+          "postUrl": "https://x.com/ll1758253492019/status/2126309985156321292",
+          "collectedAt": "2026-11-28 06:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ll1758253492019 所转亚利桑那遗嘱认证笔记",
+          "href": "https://x.com/ll1758253492019/status/2126309985156321292",
+          "site": "X",
+          "date": "2026-11-27 21:39"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 交来。Note 未能进入境内站；原图因台账图片上限暂记待补图。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-034",
+      "title": "B 站搜索页「大肥鱼评论」与「鱼灾」话题",
+      "summary": "截图为 B 站搜索「大肥鱼评论」的综合结果页，可见多条关于 AI 评论、鱼灾复盘与清理工具的视频；尚未打开具体作品，不能认定同款模板。",
+      "status": "待站内回查",
+      "nature": "待站内回查。这是搜索/话题页观察，用于追溯站内 AI 评论现象如何铺开，不把搜索页本身计为原生炒作样本。",
+      "lastUpdated": "2026-11-28 06:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "第四轮新增 1 条境外截图样本",
+      "searchTerms": "大肥鱼评论\n鱼灾\n大肥鱼",
+      "quotes": "B 站搜索页关键词「大肥鱼评论」，综合排序。可见「什么是“鱼灾”？B站大肥鱼一周爆发始末全复盘」（WorkFisher，10月23日）、「一键清理所有无意义的AI大肥鱼评论!」（星知然，10月22日）、「【赛博鱼灾】大肥鱼占领互联网，AI发视频AI评论」（精致的男孩富贵，11月12日）、「为什么我对蓝色大肥鱼“鱼灾”很反感」（我是ryantorm，11月20日）、「无限制的评论区养鱼」（灵风_Lingwind，10月21日）、「用JEV模型拉黑大肥鱼」（轩辕的编程宇宙）等。",
+      "domesticPosts": "尚未打开具体作品。",
+      "publishTime": "搜索页可见结果发布于 10 月下旬至 11 月中下旬。境外发现时间：2026-11-28 05:41:06。",
+      "domesticAccounts": "不计搜索页为原生账号；具体作品账号尚未核对。",
+      "verification": "第四轮 Pulse 交来。本轮未在 B 站打开结果页中的作品。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1200/665",
+      "thumbAlt": "B 站搜索大肥鱼评论的综合结果页",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/ranwang352968-2126431144724017306-1.jpg。",
+          "source": "@ranwang352968 所附截图",
+          "postUrl": "https://x.com/ranwang352968/status/2126431144724017306",
+          "collectedAt": "2026-11-28 06:21 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ranwang352968 所转 B 站「大肥鱼评论」搜索页",
+          "href": "https://x.com/ranwang352968/status/2126431144724017306",
+          "site": "X",
+          "date": "2026-11-28 05:41"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 交来搜索页截图。未打开其中具体作品，不把搜索页计为原生样本。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-035",
+      "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
+      "summary": "截图搜索词为「温家宝 访问德国」，可见结果多为「中德政府磋商」或欢迎李强访德的视频；截图范围内未见标题直接写「温家宝访问德国」的成片。属搜索观察/揭批，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。观察/揭批搜索结果，不计原生样本账号。",
+      "lastUpdated": "2026-11-28 06:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第四轮新增 1 条境外截图样本（揭批/观察，不计原生账号）",
+      "searchTerms": "温家宝 访问德国\n李强 访问德国",
+      "quotes": "抖音搜索页，检索词「温家宝 访问德国」，当前在「视频」栏。可见「中德政府磋商」（屏山县预警发布，2021.05.06，约 9435 赞）、「德国总理欢迎中国国务院总理李强，双方共进晚餐」（观察者网，2023.06.20，约 5.7 万赞）、「党史上的今天 2001年5月24日至25日……」（今日余庆）、「德国民众及当地华人华侨代表，热烈欢迎李强总理访…」等。截图范围内未见标题直接写「温家宝访问德国」的成片。",
+      "domesticPosts": "尚未在站内复现该搜索。",
+      "publishTime": "结果卡片可见 2021-05 与 2023-06 等旧视频时间。境外发现时间：2026-11-27 21:11:13。",
+      "domesticAccounts": "不计原生账号",
+      "verification": "第四轮 Pulse 在回补窗口交来。Frame 本轮搜索被登录墙拦住，未能复现。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "570/1199",
+      "thumbAlt": "抖音搜索温家宝访问德国，结果中可见李强访德视频",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，原图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r4/pulse/ShindadNB-2126302825974231121-1.jpg。",
+          "source": "@ShindadNB 所附截图",
+          "postUrl": "https://x.com/ShindadNB/status/2126302825974231121",
+          "collectedAt": "2026-11-28 06:25 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ShindadNB 所转抖音搜索「温家宝 访问德国」",
+          "href": "https://x.com/ShindadNB/status/2126302825974231121",
+          "site": "X",
+          "date": "2026-11-27 21:11"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 06:45 北京时间",
+          "text": "第四轮 Pulse 交来。记为搜索观察/揭批，不计原生账号；未能在站内复现。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-036",
+      "title": "小红书评论区「亚太区最值得交往的华人女生」",
+      "summary": "评论区顶栏「大家都在搜：亚太区最值得交往的华人女生」，可见 1299 条评论；第六轮又见到新笔记「华人女的 situationship」，以及带「作者仅允许粉丝评论」提示的评论区。尚未在站内打开原帖，Threads 外框不计入境内样本。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文谈辱骂言论，截图是小红书评论区与笔记页；未在站内核对作者和是否多账号复用同一模板。第六轮补充为同一话题下的新笔记和评论互动方式，截图内账号仍未在站内核对，不升级。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第六轮补充 1 条境外样本（新笔记与「仅允许粉丝评论」评论区，待补图）；第五轮 3 张仍待补图",
+      "searchTerms": "亚太区最值得交往的华人女生\n亚太区最值得交往华人女\nHoppycio\n樱桃果农\n华人女的situationship\n行走荷尔蒙",
+      "quotes": "小红书评论区顶栏「大家都在搜：亚太区最值得交往的华人女生」，共 1299 条评论。上方是一名金发女性自拍视频，字幕 “OK am i gonna see him like right now”。作者「Hoppycio O'-'e」（标「作者」）写「总结一下就是自己在看书→钓到了homeless的搭讪（读书是有用的？？）完全欧亨利式笑话」，标签「#华人女 #亚太区最值得交往华人女#理性讨论」，昨天下午 8:52·广东。可见评论：「县级玻璃心 她后面自己说做完回国在飞机上发烧了。。。」（11 小时前·湖北，3157 赞、98 条回复）；「momo 把他当成站姐的了最后发现还是免费的」（18 小时前·法国，6342 赞）；「鱼鱼鱼 绝了」（12 小时前·北京，318 赞）。另一张 Threads 帖里嵌有评论卡片，作者名「亚太区最值得交往华人女」，旁注「樱桃果农」。再一张 Threads 帖里嵌了小红书笔记页：作者名被裁成「亚太区最值得交往华…」，1 天前，配乐「犯错 – 颜峰/斯琴高丽」，话题「对牛弹琴成语故事」，正文从「Pick me 不是向男性展示纯洁性好吗我这里在说旅游的纯洁性…拒绝性缘叙事当然没有问题」写到对 solo trip 与「purity test」的长段反驳。第六轮补充：小红书图文笔记标题「华人女的 situationship」（168 赞），标签「#亚太区最值得交往华人女 #行走荷尔蒙 #situationship #girlstalk #华人女」。另有一张嵌在 Threads（sharonfromnowhere）里的评论区，系统提示「作者仅允许粉丝评论」；作者「亚太区最值得交往华人女」在卡塔尔回复「lol 我不删自己的评论哈」，另有「那你证明给我看啊，全世界最不纯洁的 solotrip 华人女」（中国香港，49 赞）。同帖另两张为交友 app 聊天和货架截帧，不是境内平台界面。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "评论可见「昨天下午 8:52」及「11 小时前」等。第六轮新笔记未标明确切站内发布时间。尚未站内核对。境外发现时间：2026-11-28 08:24:08；补充样本境外转发：2026-11-27 15:30:50。",
+      "domesticAccounts": "截图可见作者 Hoppycio O'-'e，以及评论卡片旁注「樱桃果农」；尚未站内核对，不计入已确认账号数。Threads 外框不另计境内账号。",
+      "verification": "第五轮 Pulse 交来。第六轮 Pulse 在 24 小时前段回补中又交来同一话题下的新笔记和评论区。Note 本轮仍停在 rednote 国际站登录墙，原帖与评论均未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "小红书评论区顶栏写着大家都在搜亚太区最值得交往的华人女生",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮所附 3 张小红书评论区与笔记页截图暂未入账；已留档于第五轮图库 wangcailian-2126472173774930070-1.jpg、2.jpg、3.jpg。同帖另 2 张为 Threads 自拍和演唱会转帖，不是境内平台界面，未入库。",
+          "source": "@wangcailian 所附截图",
+          "postUrl": "https://x.com/wangcailian/status/2126472173774930070",
+          "collectedAt": "2026-11-28 08:30 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附小红书笔记「华人女的 situationship」及嵌在 Threads 外框中的「作者仅允许粉丝评论」评论区暂未入账；已留档于第六轮图库 AliMoha08052293-2126217168203268517-2.jpg、3.jpg。同帖另 2 张为交友 app 聊天和货架截帧，不是境内平台界面，未入库。",
+          "source": "@AliMoha08052293 所附截图",
+          "postUrl": "https://x.com/AliMoha08052293/status/2126217168203268517",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@wangcailian 所转小红书「亚太区最值得交往的华人女生」评论区",
+          "href": "https://x.com/wangcailian/status/2126472173774930070",
+          "site": "X",
+          "date": "2026-11-28 08:24"
+        },
+        {
+          "title": "@AliMoha08052293 所转新笔记「华人女的 situationship」及评论区",
+          "href": "https://x.com/AliMoha08052293/status/2126217168203268517",
+          "site": "X",
+          "date": "2026-11-27 15:30"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 在新窗口交来 @wangcailian（王姐在新加坡，2026-11-28 08:24）一条 5 图帖，入库前 3 张境内界面。境外配文称在小红书和 Threads 上看到大量辱骂华人女的言论。截图是小红书高赞评论区（1299 条）和一张嵌在 Threads 里的笔记页，搜索词可直接复现。Note 本轮未能进入境内笔记流，原帖未打开。状态为待站内回查。"
+        },
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在 24 小时前段回补中交来 @AliMoha08052293（2026-11-27 15:30）四图帖。不是重复转发第五轮那组高赞评论，而是同一话题下的新画面：小红书笔记「华人女的 situationship」，以及带系统提示「作者仅允许粉丝评论」的评论区（外框为 Threads）。说明该境内账号和话题仍在更新。Note 本轮仍未能进入境内笔记流，原帖未打开。截图内账号仍未在站内核对，不升级。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-037",
+      "title": "小红书店铺「高分资料库」售高考资料",
+      "summary": "店铺主页「高分资料库」可见已售 2.9 万、粉丝 8703；「人教版高中各科知识点」¥4.9 已售 1.1 万+。单店货架，画面特征鲜明，但尚未在站内打开。与 RAD-022「下班干饭啦」不是同一家店。",
+      "status": "待跟进",
+      "nature": "待跟进。单店、单套商品截图，特征鲜明，但只有一个境内店铺样本，且未在站内核对。境外发现账号与 RAD-022 是同一人，境内店铺和商品都不同，不合并。",
+      "lastUpdated": "2026-11-28 08:52 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第五轮新增 1 条境外截图样本（2 张，待补图）",
+      "searchTerms": "高分资料库\n人教版高中各科知识点\n安徽省中联盟",
+      "quotes": "店铺主页「高分资料库」，橙黄煎蛋头像，评分 4.6，已售 2.9 万，粉丝 8703，最近更新 6 篇笔记，好评率 99.1%，客服平均 16 秒回复，有「极速退款」。可见商品：「人教版高中各科知识点」¥4.9 已售 1.1 万+；「2025 最新版高考总复习」¥9.9 已售 8903；「2025 版高中答题模板」；「高中同步讲义」。同一店铺「笔记」栏可见多份试卷封面，例如「安徽省中联盟高三上学期 12 月物理月考试卷」「英语月考试卷」「化学月考试卷」「历史月考试卷」，作者均标「高分资料库」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "店铺页可见「最近更新 6 篇笔记」。尚未站内核对。境外发现时间：2026-11-28 07:15:03。",
+      "domesticAccounts": "截图仅见店铺「高分资料库」一家，尚未站内核对。",
+      "verification": "第五轮 Pulse 交来。Note 本轮仍停在 rednote 国际站登录墙，店铺页未打开。原图因台账图片上限暂记待补图。不与 RAD-022 合并。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "小红书店铺高分资料库主页，可见人教版高中各科知识点等商品",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮所附 2 张店铺页暂未入账；已留档于第五轮图库 xiao_wang24004-2126454785679524009-1.jpg、2.jpg。",
+          "source": "@xiao_wang24004 所附截图",
+          "postUrl": "https://x.com/xiao_wang24004/status/2126454785679524009",
+          "collectedAt": "2026-11-28 08:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xiao_wang24004 所转小红书店铺「高分资料库」",
+          "href": "https://x.com/xiao_wang24004/status/2126454785679524009",
+          "site": "X",
+          "date": "2026-11-28 07:15"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 在新窗口交来 @xiao_wang24004（小丰，2026-11-28 07:15）两张小红书店铺截图。境外配文称「高中资料也能走量」，点名「高分资料库」。这是第二轮「下班干饭啦」店铺候选的同一境外账号，但本条是另一家店、另一套商品，不并入 RAD-022。单店样本，特征鲜明，列为待跟进。Note 本轮未能进入境内笔记流，店铺页未打开。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-038",
+      "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
+      "summary": "同一句「BBC应向被冒犯的深圳市民道歉」出现在抖音评论区（大家都在搜：bbc纪录片）、快手评论区，以及知乎问答「环球时报声称……这一诉求的合理性如何？」。属同一新闻话题在不同平台的评论/问答对比，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。观察/对比同一新闻在抖音、快手评论区和知乎问答的分布，不计原生样本账号。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音",
+        "快手",
+        "知乎"
+      ],
+      "roundNew": "第六轮补充 1 条知乎问答截图（待补图，不计原生账号）；第五轮 4 张仍待补图",
+      "searchTerms": "bbc纪录片\nBBC应向被冒犯的深圳市民道歉\n环球网\n环球时报声称「BBC应向被冒犯的深圳市民道歉」",
+      "quotes": "同一条环球网口播视频，标题/字幕「BBC应向被冒犯的深圳市民道歉」。抖音评论区顶栏「大家都在搜：bbc纪录片」，评论 58，有「AI 解析」，底栏「留下你的友善评论吧」。可见「艾牛牛 我们农村人说的，看不得别人好」（3 天前·上海，968 赞）；「老臣很是惶恐 不许他们来我们这里！」（3 天前·北京，174 赞）；「洛尘 因为没带他们玩」（3 天前·重庆，88 赞）；「瞬间 永远 他们这样做其实并不会影响到我们中国人……这就是极度自卑的表现」；以及「小刀拉屁股 深圳公园最多了！公测最多了！这都是福利啊」「林2026 那么 BBC 存在的意义是什么？」「牧民骑喵 编故事赚钱」。快手评论区 837 条评论，底栏「你怎么说他，他怎么看你」，字幕换成「BBC又翻车了」「在世界多国领导人和舆论纷纷点赞深圳发展时」。可见「无敌大中华 有什么说什么，别说英国了……贬低深圳 深圳加油，中国加油」（11-23·英国，41 赞）；「落叶知秋 全世界不管哪个城市有好的一面也有不好的一面……」（11-23·江苏，78 赞，有「送神评」）；「张先森、 人家报道的画面不是挺正常的吗？难道要给你加点滤镜美化一下才算真的吗？」（3 天前·柬埔寨，10 赞）；「$ðAD派大星 应该是某些媒体向深圳市民道歉，人家拍的不对吗？」。第六轮补充知乎问答页，标题「环球时报声称「BBC 应向被冒犯的深圳市民道歉」，这一诉求的合理性如何？」，显示 831 个回答、1254 关注。回答者「哈利波特大」写：「BBC 只是拍了一些基层劳动者辛苦工作的画面，如果这被认为是抹黑，那变相说明你这个国家，把基层劳动者当成某种「不堪入目」的事物。如果你觉得基层劳动者工作环境差、强度大、待遇差，就踏踏实实的帮他们争取权益，而不是把他们从互联网上抹去。」发布于 2026-11-26 04:57，北京。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "评论可见「3 天前」「11-23」。知乎回答发布于 2026-11-26 04:57。尚未站内核对。境外发现时间：2026-11-27 19:04:56；补充样本境外转发：2026-11-26 15:01:46。",
+      "domesticAccounts": "不计原生账号。这是同一条新闻话题在抖音、快手评论区和知乎问答的对比，不把评论或回答作者计为复用模板的境内账号。",
+      "verification": "第五轮 Pulse 在回补窗口交来。第六轮 Pulse 在 72 小时模板检索中补入知乎问答截图。Frame 本轮搜索停在中文登录墙，原帖未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "环球网口播视频评论区，字幕为BBC应向被冒犯的深圳市民道歉",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第五轮所附 4 张抖音/快手评论区截图暂未入账；已留档于第五轮图库 asdynu6-2126271046404001975-1.jpg 至 4.jpg。",
+          "source": "@asdynu6 所附截图",
+          "postUrl": "https://x.com/asdynu6/status/2126271046404001975",
+          "collectedAt": "2026-11-28 08:33 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 1 张知乎问答截图暂未入账；已留档于第六轮图库 williamlong-2125847465593278679-1.png。其后多条转推配同一张图，不另计。",
+          "source": "@williamlong 所附截图",
+          "postUrl": "https://x.com/williamlong/status/2125847465593278679",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@asdynu6 所转同一新闻在抖音和快手的评论区",
+          "href": "https://x.com/asdynu6/status/2126271046404001975",
+          "site": "X",
+          "date": "2026-11-27 19:04"
+        },
+        {
+          "title": "@williamlong 所转知乎问答「BBC应向被冒犯的深圳市民道歉」",
+          "href": "https://x.com/williamlong/status/2125847465593278679",
+          "site": "X",
+          "date": "2026-11-26 15:01"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 08:52 北京时间",
+          "text": "第五轮 Pulse 在回补窗口交来 @asdynu6（2026-11-27 19:04）四张截图。境外配文称「同样报道 BBC 的事情，快手评论和抖音评论的区别」。记为同一新闻作品的跨平台评论观察，不计原生账号。Frame 本轮搜索停在验证码中间页，原帖未打开。状态为待站内回查。"
+        },
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在 72 小时模板检索中交来 @williamlong（2026-11-26 15:01）一张知乎问答截图，把同一话题扩到知乎。这是公共新闻评论，不计原生账号。其后多条转推配同一张图，不另计。Frame 本轮搜索停在中文登录墙，原帖未打开。状态仍为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-039",
+      "title": "小红书评论区「生理性喜欢」",
+      "summary": "多张小红书高赞评论围绕「生理性喜欢」展开。第八轮又见到一组与前两轮不同的评论截图，其中有一条「4 小时前·江苏」的新回复，说明该评论区仍有新的境内互动。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。高赞评论区截图，搜索词可直接复现。第八轮补充的是另一组评论画面，不是前两轮同一套截图的重复转发；多个境外账号转发不计作多个境内账号。原帖尚未在站内打开，不升级。",
+      "lastUpdated": "2026-11-28 14:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第八轮补充 1 条境外截图样本（10 张新评论图，待补图）",
+      "searchTerms": "生理性喜欢",
+      "quotes": "先前常见高赞句包括：「生理性喜欢就是压力大得整夜失眠的时候，叫他过来陪我睡我就能睡着」（2024-05-12，澳大利亚，4652 赞）；「生理性喜欢，就是两个人千万不要在有床的地方待」（2025-11-05，重庆，827 赞）。第八轮 @splucksp 的 10 张截图是另一组画面，例如：「这样说吧，心理喜欢可以做朋友知己，但生理性性喜欢的人无法只做朋友！」（06-11·湖南，1178 赞）；公式帖「生理无感+心理不合=路人 / 生理性吸引+心理性契合=结婚对象」（06-11·湖南，65 赞）；以及一条很新的回复「生理性时间长了才会降温吧 心理性更长久」（4 小时前·江苏）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "先前截图可见评论时间 2024-05-12 至 2025-11-05 等；第八轮补充图中可见「4 小时前·江苏」。尚未站内核对原帖发布时间。境外发现时间：2026-11-28 09:31:26；补充样本 @splucksp 于 2026-11-28 13:33:42。",
+      "domesticAccounts": "尚未核对。截图可见多名评论者，但不能确认是否同一条笔记，不计入已确认境内账号。",
+      "verification": "第八轮 Pulse 交来 @splucksp（2026-11-28 13:33）十张小红书风格评论截图，已与第六、七轮已保存截图做哈希比对，不是同一组画面。图中出现「4 小时前·江苏」的新回复，说明该评论区仍有新的境内互动，不只是旧高赞评论被反复转发。Note 本轮仍停在 rednote 国际站登录墙，原帖与评论均未打开，不升级。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "小红书评论区，高赞评论写着生理性喜欢就是压力大得整夜失眠的时候叫他过来陪我睡我就能睡着",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 6 张小红书评论区截图暂未入账；已留档于第六轮图库 0xyouyu-2126489109279711636-1.jpg 至 6.jpg。",
+          "source": "@0xyouyu 所附截图",
+          "postUrl": "https://x.com/0xyouyu/status/2126489109279711636",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附 10 张与前两轮不同的评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/pulse/splucksp-2126550078701867174-1.jpg 至 10.jpg。",
+          "source": "@splucksp 所附截图",
+          "postUrl": "https://x.com/splucksp/status/2126550078701867174",
+          "collectedAt": "2026-11-28 14:26 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@0xyouyu 所转小红书评论区「生理性喜欢」",
+          "href": "https://x.com/0xyouyu/status/2126489109279711636",
+          "site": "X",
+          "date": "2026-11-28 09:31"
+        },
+        {
+          "title": "@Q0lJ_ 转发同一套评论区截图（不计新样本）",
+          "href": "https://x.com/Q0lJ_/status/2126520061125108083",
+          "site": "X",
+          "date": "2026-11-28 11:34"
+        },
+        {
+          "title": "@tom6cuo 转发同一套评论区截图（不计新样本）",
+          "href": "https://x.com/tom6cuo/status/2126510886928199894",
+          "site": "X",
+          "date": "2026-11-28 10:57"
+        },
+        {
+          "title": "@i9u8ko 较早的 10 图原帖（不计新样本）",
+          "href": "https://x.com/i9u8ko/status/2126309496607916332",
+          "site": "X",
+          "date": "2026-11-27 21:37"
+        },
+        {
+          "title": "@splucksp 所转另一组评论区截图（含「4 小时前·江苏」回复）",
+          "href": "https://x.com/splucksp/status/2126550078701867174",
+          "site": "X",
+          "date": "2026-11-28 13:33"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @0xyouyu（有鱼，2026-11-28 09:31）六张小红书评论区截图。境外配文称「小红书女生聊生理性喜欢，第一次对生理性喜欢有了清晰的实感」。截图是高赞评论，日期跨度超过一年，像是同一话题下被反复截取的评论，尚未在站内打开原帖。Note 本轮未能进入境内笔记流。状态为待站内回查。"
+        },
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Pulse 见到两个新的境外转发账号：@Q0lJ_（2026-11-28 11:34，配文与 @0xyouyu / @i9u8ko 完全相同）和 @tom6cuo（2026-11-28 10:57，配文改成「原来生理性喜欢是这样的」）。评论原话与已见截图高度重复，没有看到明显的新境内评论或新笔记。另发现较早的境外原帖 @i9u8ko（2026-11-27 21:37，10 图，约 1813 赞），当时该模板尚未入库，画面同属这一套。多个境外账号转发同一组截图，不计新的境内样本，也不另报补充样本。状态保持待站内回查。"
+        },
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Pulse 交来 @splucksp（等风来，2026-11-28 13:33）十张评论截图，配文为「卧槽！现在知道生理性喜欢和心理性喜欢区别了」。已与前两轮截图做哈希比对，不是同一组画面；评论原话也与先前常见高赞句不同。图 6 可见「生理性时间长了才会降温吧 心理性更长久」（4 小时前·江苏），说明该评论区仍有新的境内互动。Note 本轮仍未能进入境内笔记流，原帖未打开。状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-040",
+      "title": "小红书笔记「她的停车位」及评论「残疾人停车位」",
+      "summary": "笔记配图为粉色立牌「“她”的停车位 / 专属美好出行」，正文「天！新手女司机有被尊重到」；评论区置顶高赞「小野寺0：残疾人停车位」（2375 赞，2 小时前，上海）。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。属于「笔记炫耀 + 评论区对仗/打脸」格式，目前只见到这一条笔记和这一组评论，未在站内核对是否有其他账号发同款。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第六轮新增 1 条境外截图样本（2 张，待补图）",
+      "searchTerms": "新手女司机有被尊重到\n她的停车位\n女性车位\n残疾人停车位",
+      "quotes": "图 1 是小红书笔记，粉色立牌写「“她”的停车位 / 专属美好出行 / FOR AMAZING WOMEN」。正文可见「天！新手女司机有被尊重到 / 今天到4s店有被惊喜 / 本人本来就是停车困难小白…」。可见 @汽车薯 @日常薯，标签含 #吉利 #女性车位 #新手上路 等。图 2 是评论区，置顶「小野寺0：残疾人停车位」（2 小时前，上海，2375 赞）；下面有「Serena：私信记得关」（福建，139 赞）等跟评。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "评论可见「2 小时前」。尚未站内核对笔记发布时间。境外发现时间：2026-11-28 08:40:07。",
+      "domesticAccounts": "截图可见笔记作者未完整显示；置顶评论账号为「小野寺0」。尚未站内核对，不计入已确认账号数。",
+      "verification": "第六轮 Pulse 在新窗口交来。Note 本轮仍停在 rednote 国际站登录墙，原帖与评论均未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "小红书笔记配图为粉色立牌写着她的停车位，正文为天！新手女司机有被尊重到",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 2 张小红书笔记和评论区截图暂未入账；已留档于第六轮图库 mlmlje-2126476196292767864-1.jpg、2.jpg。",
+          "source": "@mlmlje 所附截图",
+          "postUrl": "https://x.com/mlmlje/status/2126476196292767864",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@mlmlje 所转小红书「她的停车位」笔记和评论",
+          "href": "https://x.com/mlmlje/status/2126476196292767864",
+          "site": "X",
+          "date": "2026-11-28 08:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @mlmlje（2026-11-28 08:40）两张截图。境外配文称小仙女看到 4S 店专属新手女司机车位发帖炫耀，评论区置顶「残疾人停车位」。这是笔记页加评论区对仗，不是已有模板的重复画面。Note 本轮未能进入境内笔记流，原帖未打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-041",
+      "title": "抖音评论区对照：苏超电动车与特斯拉飞行汽车",
+      "summary": "左右两张抖音评论区拼在一起：左侧是苏超赛前暖场「无人驾驶两轮电动车编队入场」的评论，右侧是「大家都在搜：特斯拉飞行汽车」。这是境外账号做的评论对照，不是同一套话术被多个境内账号复用，尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。观察/对比两组不同作品的抖音评论区，不要只凭同一境外作者合并到其他评论对照线索。未在站内核对原帖，不计原生账号。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第六轮新增 1 条境外截图样本（待补图）",
+      "searchTerms": "什么牌子的电动车\n造车最难的是什么\n特斯拉飞行汽车\n无人驾驶两轮电动车编队入场",
+      "quotes": "左右拼图。左侧是「苏超」赛前暖场「无人驾驶两轮电动车编队入场」，画面标「10月11日 江苏常州奥体中心」。评论如「什么牌子的电动车」（10-13·广东，2.1 万赞）、「这才是科技的意义」「科技强国，科技的力量！我和我的 64 万粉丝为祖国科技进步感到自豪」（1.0 万赞）。右侧搜索提示「大家都在搜：特斯拉飞行汽车」，56.5 万条评论，高赞「造车最难的是什么？」（昨天 15:25·贵州，41.0 万赞），下面有「这功能说白了就是个技术秀……真想上路，连牌照都拿不到」。底栏可见「抖音号：668…」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "左侧评论可见「10-13」；右侧评论可见「昨天」。视频画面标 10 月 11 日。尚未站内核对。境外发现时间：2026-11-28 10:00:01。",
+      "domesticAccounts": "不计原生账号。这是两组不同作品的评论对照，不把评论作者计为复用同一模板的境内账号。",
+      "verification": "第六轮 Pulse 在新窗口交来。同一境外作者 @kitesrox 第五轮曾发过另一组抖音评论对照，本条画面完全不同，不合并。Frame 本轮搜索停在中文登录墙，原帖未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1/1",
+      "thumbAlt": "左右两张抖音评论区对照，左侧讨论苏超电动车，右侧大家都在搜特斯拉飞行汽车",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 1 张抖音评论区对照截图暂未入账；已留档于第六轮图库 kitesrox-2126496303840469009-1.jpg。",
+          "source": "@kitesrox 所附截图",
+          "postUrl": "https://x.com/kitesrox/status/2126496303840469009",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@kitesrox 所转苏超电动车与特斯拉飞行汽车评论对照",
+          "href": "https://x.com/kitesrox/status/2126496303840469009",
+          "site": "X",
+          "date": "2026-11-28 10:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @kitesrox（择月，2026-11-28 10:00）一张左右对照截图。境外配文「对味了嘛，这才是真正的抖音」。同一作者第五轮曾用「有没有那种设定」配过另一组抖音评论，本条是全新画面，不合并。Frame 本轮搜索停在中文登录墙，原帖未打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-042",
+      "title": "微博「法国漂」搬运虚构「街头排便权」台词（揭批/溯源）",
+      "summary": "同一段 29 秒现场视频：2024-11-04 的 X 原帖字幕是警察阻挡人群靠近锡克教庙；2026-11-27 的英文改配写成「争取街头排便权」；当天被翻译搬运到微博「法国漂」的视频号帖。属揭批/溯源，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。揭批/溯源同一段视频被配上虚构台词后搬到微博，不计原生样本账号。尚未在微博打开原帖。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "第六轮新增 1 条境外截图样本（3 张，待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "不能再在街头排便\n争取街头排便权\n法国漂",
+      "quotes": "图 1 是 2024-11-04 的 X 原帖 @Harry__Faulkner，字幕为警察阻挡人群靠近 Sikh gurdwara，视频时长 0:29。图 2 是 2026-11-27 的英文改配，标题写成 Canadian Police Issue “No More Street Pooping” Notices，正文要求 the right to defecate freely on Canadian streets，视频同样是 0:29。图 3 是微博「法国漂」2026-11-27 10:59 发布于法国、来自微博视频号的帖，把上述虚构台词译成「加拿大警方……不能再在街头排便」「我们要求在加拿大街头自由排便的权利」，视频时长同样是 00:29。",
+      "domesticPosts": "尚未在微博打开原帖。",
+      "publishTime": "微博帖截图标 2026-11-27 10:59。英文改配为 2026-11-27；X 原帖为 2024-11-04。境外发现时间：2026-11-28 10:07:43。",
+      "domesticAccounts": "不计原生账号。这是对虚构字幕搬运的揭批/溯源，不把微博账号「法国漂」计为复用模板的境内原生样本。",
+      "verification": "第六轮 Pulse 在新窗口交来。前两张是 X 界面，用于对照溯源；第三张是微博视频号页。本轮未打开微博原帖。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "微博账号法国漂的视频号帖，把虚构的街头排便权台词配到同一段29秒现场视频上",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 3 张对照截图暂未入账；已留档于第六轮图库 jefflijun-2126498240422150408-1.png 至 3.png。其中前两张为 X 界面，用于溯源。",
+          "source": "@jefflijun 所附截图",
+          "postUrl": "https://x.com/jefflijun/status/2126498240422150408",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jefflijun 所转同一视频从 X 原帖到微博搬运的对照",
+          "href": "https://x.com/jefflijun/status/2126498240422150408",
+          "site": "X",
+          "date": "2026-11-28 10:07"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @jefflijun（Jeff Li，2026-11-28 10:07）三张对照图。境外配文指出两年前大多伦多 Brampton 的 29 秒现场视频被配上虚构「街头排便权」台词，并在当天被翻译搬运到微博。记为揭批/溯源，不计原生账号。本轮未打开微博原帖。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-043",
+      "title": "小红书笔记「宿舍有一个社会化程度特别低的大小姐」",
+      "summary": "小红书笔记页，作者显示为 momo，正文按「爆发点 1 / 爆发点 2」讲述宿舍矛盾，并以导员把其他人叫去谈话结尾。目前只见到这一条境外新号转发，尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条笔记页观察，尚未看到评论区或其他账号复用同一画面，优先级低于同轮的高赞评论区和「笔记+评论对仗」样本。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第六轮新增 1 条境外截图样本（待补图）",
+      "searchTerms": "宿舍有一个社会化程度特别低的大小姐\n社会化 宿舍",
+      "quotes": "小红书笔记页，作者显示为 momo。正文「宿舍有一个社会化程度特别低的大小姐 a……爆发点 1 / 爆发点 2……刚刚下课的时候导员把我们宿舍除她之外的人全叫到了办公室谈话。」标签 #社会化#宿舍。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图未见明确发布时间。尚未站内核对。境外发现时间：2026-11-28 10:08:59。",
+      "domesticAccounts": "截图可见作者 momo，尚未站内核对。",
+      "verification": "第六轮 Pulse 在新窗口交来。境外账号 @sunsun552211 为 2026-10 注册的新号、约 0 粉。Note 本轮仍停在 rednote 国际站登录墙，原帖未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/5",
+      "thumbAlt": "小红书笔记页，作者 momo，首句为宿舍有一个社会化程度特别低的大小姐",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 1 张小红书笔记截图暂未入账；已留档于第六轮图库 sunsun552211-2126498559411581376-1.jpg。",
+          "source": "@sunsun552211 所附截图",
+          "postUrl": "https://x.com/sunsun552211/status/2126498559411581376",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@sunsun552211 所转小红书笔记「宿舍有一个社会化程度特别低的大小姐」",
+          "href": "https://x.com/sunsun552211/status/2126498559411581376",
+          "site": "X",
+          "date": "2026-11-28 10:08"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @sunsun552211（2026-11-28 10:08）一张小红书笔记截图。境外账号是约 0 粉的新号，配文转述宿舍「大小姐 a」故事。目前只见到这一条转发，未见评论区或其他账号复用同一画面。Note 本轮未能进入境内笔记流，原帖未打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-044",
+      "title": "哔哩哔哩「大象放映室」《激荡四十年·1989》弹幕为空",
+      "summary": "B 站「大象放映室」选集页上，1988、1990、1991 各期都有弹幕计数，唯独「80 年代终章【激荡四十年·1989】」播放 203.2 万、弹幕显示为「-」。这是单条作品页观察，不要当成评论区炒作样本计账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条 B 站选集页观察，有助于理解该期弹幕被关或为空的现象，不计入原生炒作样本。尚未在 B 站打开原帖。",
+      "lastUpdated": "2026-11-28 10:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "第六轮新增 1 条境外截图样本（待补图）",
+      "searchTerms": "激荡四十年 1989\n80年代终章\n大象放映室",
+      "quotes": "B 站「大象放映室」选集页。1988、1990、1991 各期播放量和弹幕都在，1989 年这一期标题为「80 年代终章【激荡四十年·1989】」，播放 203.2 万，弹幕数显示为「-」。",
+      "domesticPosts": "尚未在 B 站打开原帖。",
+      "publishTime": "尚未站内核对该期发布时间，以及弹幕被关或清空的时间。境外发现时间：2026-11-28 09:00:53。",
+      "domesticAccounts": "截图可见账号「大象放映室」。这是单条作品页观察，不计入炒作样本账号。",
+      "verification": "第六轮 Pulse 在新窗口交来。境外配文称该系列一般每期弹幕都有上万条，但 1989 年这一期弹幕一条都没有。本轮未打开 B 站原帖。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "哔哩哔哩大象放映室选集页，激荡四十年1989这一期弹幕数显示为横杠",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第六轮所附 1 张 B 站选集页截图暂未入账；已留档于第六轮图库 sencaling-2126481421254697018-1.jpg。",
+          "source": "@sencaling 所附截图",
+          "postUrl": "https://x.com/sencaling/status/2126481421254697018",
+          "collectedAt": "2026-11-28 10:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@sencaling 所转 B 站《激荡四十年·1989》选集页",
+          "href": "https://x.com/sencaling/status/2126481421254697018",
+          "site": "X",
+          "date": "2026-11-28 09:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 10:45 北京时间",
+          "text": "第六轮 Pulse 在新窗口交来 @sencaling（2026-11-28 09:00）一张 B 站选集页截图。境外配文称《激荡四十年》一般每期弹幕都有上万条，但 1989 年这一期弹幕一条都没有。记为单条作品页观察，不当成评论区炒作样本。本轮未打开 B 站原帖。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-045",
+      "title": "小红书笔记「怎样让手表爱我们国家」",
+      "summary": "笔记标题「怎样让手表爱我们国家」，作者「西红市长」，正文说为了国考买了卡西欧后才发现是日本表，问有什么办法能让手表爱上我们的国家并让国考接受它。评论区出现「都 made in china，中国制造业万岁」等。目前只见到这一条笔记，尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条小红书笔记加评论，话术可搜索，但未见其他境内账号发同款，不能升级。",
+      "lastUpdated": "2026-11-28 12:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第七轮新增 1 条境外截图样本（4 张，待补图）",
+      "searchTerms": "怎样让手表爱我们国家\n西红市长\n卡西欧 国考",
+      "quotes": "小红书网页/App 笔记，标题「怎样让手表爱我们国家」，作者「西红市长」。正文：「为了国考买了一块卡西欧，今天第一次带去图书馆做题，行测有了新的退展，后来才发现卡西欧是日本表，但是我现在再买一块，显然是已经来不及了，所以有什么办法能让我的卡西欧爱上我们的国家，并且让国考接受它呢？」标签 #国考 #考公，截图可见约 887–888 赞、42 收藏、234 条精选评论，标「2天前」。评论区可见：「没事的其实都 made in china，中国制造业万岁」（momo在这里，165 赞，浙江），作者回复「made in China 中国制造业万岁」；「其实我除了日本表外还有一只日本笔，感觉很不吉利」，作者「买个国产笔吧，手表可以赌场场有没有，笔是真要用的」；「你是不是在图书馆」，作者「嘿嘿，我逃跑回宿舍了」；「那我的耐克勾是不是也不行了，我还指望着全是勾寓意好呢」，配大字「胡闹。」",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见「2天前」。尚未站内核对。境外发现时间：@santoulang 于 2026-11-28 11:34:38。",
+      "domesticAccounts": "截图可见笔记作者「西红市长」。尚未站内核对，不计入已确认账号数。",
+      "verification": "第七轮 Pulse 在新窗口交来。Note 本轮仍停在 rednote 国际站登录墙，原帖与评论均未打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "小红书笔记封面大字为怎样让手表爱我们国家，作者西红市长",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮所附 4 张小红书笔记和评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/pulse/santoulang-2126520115256762521-1.jpg 至 4.jpg。",
+          "source": "@santoulang 所附截图",
+          "postUrl": "https://x.com/santoulang/status/2126520115256762521",
+          "collectedAt": "2026-11-28 12:32 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@santoulang 所转小红书笔记「怎样让手表爱我们国家」",
+          "href": "https://x.com/santoulang/status/2126520115256762521",
+          "site": "X",
+          "date": "2026-11-28 11:34"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Pulse 在新窗口交来 @santoulang（2026-11-28 11:34）四张小红书笔记和评论区截图。境外配文称「小红书之问：如何让日本手表爱国」。目前只见到这一条笔记，Note 本轮未能进入境内笔记流，原帖未打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-046",
+      "title": "微博「丽丽的战争」回归帖及评论区",
+      "summary": "微博账号「丽丽的战争」（黄V）于 11-25 19:37 发回归视频，自称用三年两个月拿回公道，要记录 100 个姐妹的真实故事；评论区可见「天道有轮回，苍天饶过谁」「面相学不说假话」「下一步直播带货」等嘲讽。目前只见到这一条微博，尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条公众人物回归微博加评论区观察，不是已有模板的重复画面，也未见其他境内账号发同款，不能升级。不要只凭同一境外作者 @mlmlje 合并到 RAD-040。",
+      "lastUpdated": "2026-11-28 12:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "第七轮新增 1 条境外截图样本（3 张，待补图）",
+      "searchTerms": "丽丽的战争\n崔丽丽 从心出发\n100种女性故事",
+      "quotes": "微博账号「丽丽的战争」（黄V），11-25 19:37 来自微博视频号，#从心出发#：「大家好，我是丽丽。用三年两个月，终于拿回公道的，崔丽丽。但说实话，走完这最后一场，没有胜利的喜悦，只有满身的疲惫。……我想要踏踏实实地去记录100个姐妹的真实故事。」视频角标「100种女性故事」，约 5.9 万次观看、3295 赞、569 评。作者另有一条博文：「剪了短发，感觉整个人都轻盈了。……评论区或者私信见，丽丽与你们同在。」评论区可见：「天道有轮回，苍天饶过谁」；「面相学不说假话」（241 赞）；「你能把微博注销了吗？」；「喝得人事不省，居然可以完整说出事件经过，还可以一个月后才报警，隔壁的人居然能录到谈话，也是神仙级啦。」；「下一步直播带货」；「别出来上蹦下跳」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见微博发布时间 11-25 19:37（约在近 72 小时内）。尚未站内核对。境外发现时间：@mlmlje 于 2026-11-28 11:22:18。",
+      "domesticAccounts": "截图可见微博账号「丽丽的战争」。尚未站内核对，不计入已确认账号数。",
+      "verification": "第七轮 Pulse 在新窗口交来。原帖未在站内打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "4/3",
+      "thumbAlt": "微博账号丽丽的战争的回归视频帖，角标写着100种女性故事",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮所附 3 张微博帖和评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/pulse/mlmlje-2126517010603590141-1.jpg 至 3.jpg。",
+          "source": "@mlmlje 所附截图",
+          "postUrl": "https://x.com/mlmlje/status/2126517010603590141",
+          "collectedAt": "2026-11-28 12:32 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@mlmlje 所转微博「丽丽的战争」回归帖和评论区",
+          "href": "https://x.com/mlmlje/status/2126517010603590141",
+          "site": "X",
+          "date": "2026-11-28 11:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Pulse 在新窗口交来 @mlmlje（2026-11-28 11:22）三张微博截图。境外配文称看了崔丽丽回归后首条微博的评论区，基本上是贴脸嘲讽。这是单条微博观察，与同一作者此前交来的 RAD-040 停车位模板不是同一画面。原帖未在站内打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-047",
+      "title": "小红书「俊峰河畔」讨论电子科大跳楼传闻（揭批/溯源）",
+      "summary": "境外账号转述网传 11 月 26 日晚电子科技大学审计处一名科长跳楼；截图含聊天记录、问句卡，以及小红书笔记「请问电子科技大学的俊峰河畔有相关讨论吗？」，评论出现「中国人能飞」等隐晦说法。按揭批/溯源记入，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。公共传闻/揭批材料，可帮助溯源，不计入原生炒作样本，也不把截图内账号计为同款账号。",
+      "lastUpdated": "2026-11-28 12:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第七轮新增 1 条境外截图样本（3 张，待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "电子科技大学的俊峰河畔\n俊峰河畔 自由河畔\n电子科大清水河校区",
+      "quotes": "图 1 是深色聊天界面，配俯拍校园路段照片（可见救护车等车辆），文字包括「电科审计处科长跳楼了」「人死债消」「今年反腐力度有点大啊」。图 2 是浅蓝色问句卡：「请问电子科技大学的俊峰河畔有相关讨论吗？」。图 3 是小红书笔记页，标题同问句，正文「自从俊峰河畔进不去后，只能看自由河畔。想问下俊峰河畔有相关内容讨论吗？」，标签 #电子科技大学 #电子科大 #电子科大清水河校区，相关搜索「电子科技大学发生啥了」，编辑于「昨天 21:11 浙江」；可见约 5 条评论，包括「发生什么了」（四川）、「中国人能飞」（四川）、「不是叫清水河畔吗」（南非）；作者回复「电子科大某人把校友访问河畔的权限关闭了。从此以前的河畔叫俊峰河畔。」",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "笔记截图可见「昨天 21:11」。尚未站内核对。境外发现时间：@whyyoutouzhele 于 2026-11-28 12:00:01。",
+      "domesticAccounts": "揭批/溯源，不计原生账号。截图未见完整作者名。",
+      "verification": "第七轮 Pulse 在新窗口交来。按新闻/揭批/辟谣规则记入台账，帮助溯源，不计入原生样本数。Note 本轮未能进入境内笔记流，原帖未打开。原图因台账图片上限暂记待补图。未见证件号。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "小红书笔记标题为请问电子科技大学的俊峰河畔有相关讨论吗",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮所附 3 张截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/pulse/whyyoutouzhele-2126526499566023131-1.jpg 至 3.jpg。图 1 为聊天界面与俯拍校园路段，未见证件号。",
+          "source": "@whyyoutouzhele 所附截图",
+          "postUrl": "https://x.com/whyyoutouzhele/status/2126526499566023131",
+          "collectedAt": "2026-11-28 12:32 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@whyyoutouzhele 所转小红书「俊峰河畔」讨论",
+          "href": "https://x.com/whyyoutouzhele/status/2126526499566023131",
+          "site": "X",
+          "date": "2026-11-28 12:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Pulse 在新窗口交来 @whyyoutouzhele（李老师不是你老师，2026-11-28 12:00）三张截图。境外配文转述网传电子科技大学审计处科长跳楼，并指出小红书讨论用「中国人能飞」等说法隐晦提及。按揭批/溯源记入，不计原生账号。Note 本轮未能进入境内笔记流。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-048",
+      "title": "微信公众号「MHYYYYY」主页仍在更新",
+      "summary": "Reddit 配文称「看来 mhyyyy 应该是没被关」。截图是微信公众号主页，顶栏账号名显示为 MHYYYYY，地区河南，视频号为 MHYYY；可见「昨天」已更新「年轻一代正成为老鼠人」等视频，以及「打假 B 站外刊播客」。目前只见到这一张主页截图，尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条微信公众号主页观察，不是跨账号复用的同款模板，不能升级。",
+      "lastUpdated": "2026-11-28 12:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "微信"
+      ],
+      "roundNew": "第七轮新增 1 条境外截图样本（待补图）",
+      "searchTerms": "MHYYYYY\nMHYYYY\nMHYYY\n打假B站 外刊播客\n年轻一代正成为老鼠人 外刊播客\n英语脱敏实验室",
+      "quotes": "微信公众号主页，顶栏标题「公众号」。截图账号名显示为 MHYYYYY，地区「河南」，简介「视频文稿会逐步上传」，蓝字链到「视频号: MHYYY」。显示「9篇原创内容」「共获得 2664 赞、680 在看」。按钮为「已关注公众号」「私信」「商品橱窗」；分页签为「全部 / 文章 / 视频号」。「昨天」两条视频卡片：左为《英语精听播客》封面「年轻一代正成为“老鼠人”」，时长 33:42，播放 16.5 万、评论 334，列表标题「年轻一代正成为“老鼠人”。| 外刊播客 | 中英+文稿」，来源「英语脱敏实验室 · 8月25日」（封面日期 Aug. 24 2026）。右为「拒绝“日本化”的代价：中国为何宁可消费低迷」，时长 21:21，来源「外刊情报局 · 6月29日」。其下图文「打假 B 站“外刊播客”」，阅读 6154、赞 525。「星期四」一条被裁切的卡片，可见「临床量表评估 01/10」「你是否无法集中注意力？」及选项。截图未显示评论区；Reddit 配文所称「回复风格应该是本人」在图上无法核对。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见「昨天」有更新。尚未站内核对各篇发布时间。境外发现时间：r/KanagawaWave 1y7d373 于 2026-11-28 12:32:26。",
+      "domesticAccounts": "截图可见公众号名 MHYYYYY、视频号 MHYYY。尚未站内核对，不计入已确认账号数。",
+      "verification": "第七轮 Thread 交来。原号未在站内打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/19",
+      "thumbAlt": "微信公众号主页，账号名显示为 MHYYYYY，可见昨天更新的视频卡片",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮所附微信公众号主页截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/thread/KanagawaWave_1y7d373_2p3ihjuc7a4i1.jpeg。",
+          "source": "r/KanagawaWave 1y7d373 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7d373/",
+          "collectedAt": "2026-11-28 12:43 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave 所转微信公众号 MHYYYYY 主页",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7d373/",
+          "site": "Reddit",
+          "date": "2026-11-28 12:32"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Thread 交来 r/KanagawaWave 1y7d373（作者 Neither-Prune1013，2026-11-28 12:32）。Reddit 配文称「看来 mhyyyy 应该是没被关」「这几天微信公众号已经开始发东西了」。已打开配图，确认为微信公众号主页，不是 Reddit 自身界面。截图账号名以画面为准写作 MHYYYYY，视频号为 MHYYY。评论区 0 条。原号未在站内打开。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-049",
+      "title": "抖音作品「江青奢侈品」口述字幕（揭批/溯源）",
+      "summary": "抖音作品页画面叠字「脖子上围的是巴宝莉 Burberry / 腕上戴的是劳力士 Rolex / 镜头用的是哈苏 Hasselblad / 在人人吃不上饭的饥荒年代」，文案称江青动用广东省委用外汇经香港购买。视频内容与 Reddit 配文均偏历史揭批/科普，不计原生账号。账号名在截图上无法可靠辨认，尚未在站内打开。",
+      "status": "待站内回查",
+      "nature": "待站内回查。揭批/溯源材料，可帮助回查原帖，不计入原生炒作样本。目前只见到这一条作品页截图。",
+      "lastUpdated": "2026-11-28 12:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第七轮新增 1 条境外截图样本（待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "脖子上围的是巴宝莉Burberry\n江青动用广东省委\n纯金劳力士 进口哈苏\n腕上戴的是劳力士Rolex",
+      "quotes": "抖音作品页，评论区已展开。顶栏搜索框占位「查找相关内容」。右侧可见点赞 251、评论 28、收藏 33、转发 17。视频画面是一名戴帽、眼镜、格子围巾的蓝制服人员在台前。叠字：「脖子上围的是巴宝莉Burberry / 腕上戴的是劳力士Rolex / 镜头用的是哈苏 Hasselblad / 在人人吃不上饭的饥荒年代」。展开文案：「江青动用广东省委」「用外汇通过香港买了一块纯金劳力士和一架进口哈苏」「在后面也成为了他私自挪用国家财产的犯罪事实」，话题标签按截图原文为「#江青 #文#江青命#文化大革命##毛泽东 #中国历史」。账号名叠在深色画面上，对比度低，无法可靠辨认，可见「1天前」。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见「1天前」。尚未站内核对。境外发现时间：r/China_irl 1y7d7lf 于 2026-11-28 12:39:09。",
+      "domesticAccounts": "揭批/溯源，不计原生账号。截图上账号名无法可靠辨认。",
+      "verification": "第七轮 Thread 交来。Frame 本轮精选/推荐/热榜仍被英文登录框挡住，站内搜索仍停在中文登录墙，原帖未打开。原图因台账图片上限暂记待补图。未见证件号。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "抖音作品页，画面叠字为脖子上围的是巴宝莉Burberry，腕上戴的是劳力士Rolex",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第七轮所附抖音作品页截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r7/thread/China_irl_1y7d7lf_mfaaaj1k8a4i1.jpeg。",
+          "source": "r/China_irl 1y7d7lf 所附截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y7d7lf/",
+          "collectedAt": "2026-11-28 12:43 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/China_irl 所转抖音「江青奢侈品」作品页",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y7d7lf/",
+          "site": "Reddit",
+          "date": "2026-11-28 12:39"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 12:50 北京时间",
+          "text": "第七轮 Thread 交来 r/China_irl 1y7d7lf（作者 yixiwangu，2026-11-28 12:39）。已打开配图，确认为抖音作品页。视频内容与 Reddit 配文都是对江青/奢侈品的历史揭批或科普，按规则不计原生账号。账号名无法可靠辨认。Frame 本轮未能打开站内原帖。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-050",
+      "title": "抖音话题「明天很关键」及评论区复用",
+      "summary": "抖音话题页 #明天很关键 显示 431 人参与、334.9 万次播放，可见「鹿鸣」「のpeanutぢ」「娟子」「为了心爱的她」等账号复用同一句股民自嘲口号；同一类作品评论区里，评论按日期或程度改写同一句式。尚未在站内打开原帖，截图中的多个账号暂不计入已核对同款。",
+      "status": "待站内回查",
+      "nature": "待站内回查。话题页截图已可见多个境内账号使用同一句口号，评论区也在复用同一句式，但原帖尚未在站内打开，不能把未核对的截图当成已认定同款，故不升级为观察线索。",
+      "lastUpdated": "2026-11-28 14:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第八轮新增 1 条境外截图样本（3 张，待补图）",
+      "searchTerms": "明天很关键\n#明天很关键\n发明《明天很关键》的真是个天才\n以后谁再发明天很关键",
+      "quotes": "话题页标题 #明天很关键，431 人参与、334.9 万次播放。可见多条图文：账号「鹿鸣」（4 天前，1.2 万赞），文案「明天真的很关键#明天很关键」，配微信对话梗「你不想听一下我的原生家庭吗？ / 明天很关键 / 我夜不能寐啊」；「のpeanutぢ」（4 天前，23 赞），大字「发明《明天很关键》的真是个天才 #9连阴」，标签还带 #天才交易员；「娟子」（1 天前，41 赞），大字「以后谁再发明天很关键我就找人弄他」，标签 #股民自嘲 #股市搞笑；「为了心爱的她」（标注 2026/11/26）「京蓝差北纬好多呀，明天很关键。」评论区作者可见「阿英」，底部约 3397 赞、3240 评、158 藏、1806 转。评论在复用同一句式并改日期或程度，例如：「明天麻袋装钱」（酷的没边儿，3 天前·浙江，作者回复过）；「明天真的很关键」（11-23·四川，13 赞），作者回「再说找人弄你」；「今天很关键」（11-23·湖北）；「这周准备好麻袋装」（11-23·俄罗斯）；「昨天很关键，骗进来一批人闷杀」（1 天前·广西）；「下午很关键」（2 天前·广东，7 赞）；「再说一遍，明天真的很重要，成败在此一举。」（1 天前·浙江，5 赞）；「我就问那天不关键」（1 天前·广东）。",
+      "domesticPosts": "尚未在站内打开。Frame 本轮精选/推荐/热榜被英文登录框挡住，站内搜索停在中文登录墙「登录后即可搜索更多精彩视频」。",
+      "publishTime": "话题页可见「4 天前」「1 天前」及作品标注 2026/11/26。尚未站内核对。境外发现时间：@FuxiuBN 于 2026-11-27 14:42:48。",
+      "domesticAccounts": "截图可见「鹿鸣」「のpeanutぢ」「娟子」「为了心爱的她」及评论区作者「阿英」等。尚未在站内核对，不计入已确认账号数。",
+      "verification": "第八轮 Pulse 在 24 小时窗口前段缺口交来。话题页和评论区都在复用同一句股民自嘲口号，特征鲜明，但原帖未在站内打开，故保持待站内回查，不升级。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "抖音话题页#明天很关键，可见多个账号复用同一句口号",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附 3 张话题页和评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/pulse/FuxiuBN-2126205079514755178-1.jpg 至 3.jpg。",
+          "source": "@FuxiuBN 所附截图",
+          "postUrl": "https://x.com/FuxiuBN/status/2126205079514755178",
+          "collectedAt": "2026-11-28 14:34 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@FuxiuBN 所转抖音话题「明天很关键」及评论区",
+          "href": "https://x.com/FuxiuBN/status/2126205079514755178",
+          "site": "X",
+          "date": "2026-11-27 14:42"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Pulse 在 24 小时窗口前段缺口交来 @FuxiuBN（2026-11-27 14:42）三张截图。境外配文称「明天很关键」是 A 股股民自嘲梗，抖音话题已有几百万播放。已打开配图，确认为抖音话题页和评论区，多个账号复用同一句口号，评论按日期或程度改写。Frame 本轮未能打开站内原帖，不能把截图里的多个账号计为已核对同款。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-051",
+      "title": "小红书 Gemini / Google 家庭组拼车评论话术",
+      "summary": "至少两条小红书笔记的评论区在用相近句式找 Gemini / Google 家庭组拼车，如「美区，不用反重力。人找车。」「蹲一个正规黑5的车」。另有一条私信把「美区 gemini pro 家庭组」价格说到约 120 元。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。这是站内「人找车 / 家庭组拼车」的商业撮合话术，不是单一笔记正文被复制。截图可见两条笔记下的评论在复用句式，但原帖尚未在站内打开，不能计为已核对同款。私信只作价格旁证，不单独作为样本。",
+      "lastUpdated": "2026-11-28 14:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第八轮新增 1 条境外截图样本（评论区 2 张入样本，私信 1 张只作旁证，待补图）",
+      "searchTerms": "gemini pro 家庭组\n美区 人找车\nGoogle 家庭组 120",
+      "quotes": "图 1 是笔记「椰子水」的评论区（约 187 赞、90 藏、316 评）。可见「新人求问，这样的家庭号需要什么才能加入呀？我只有谷歌账号可以吗」「需要信用卡那些吗」（Lucky，昨天 20:03·湖南）；「蹲一个正规黑5的车 我只用app」（魔法小饼干，昨天 22:04·山东）；「美区 昨天刚开，不用反重力和反代可以不」（兜兜转转，昨天 22:19·上海）。图 2 是另一条笔记「哈纶丝基」的评论区（约 7 赞、7 藏、31 评），多账号用几乎同一句式找车：「美区，不用反重力。人找车。」（小红薯 6146A927，1 小时前·江苏）；「英区，人找车」（博士毕业要了半条命，昨天 19:31·浙江）；「人找车 只用 反重力」（心意，2 小时前·北京）。图 3 是小红书私信，对头备注「美区 gemini pro 家庭组」，对方称「我觉得120左右差不多 现在好像只有六折了可能和别人拼车会涨一点点」。",
+      "domesticPosts": "尚未在站内打开。Note 本轮仍停在 rednote 国际站登录墙。",
+      "publishTime": "评论可见「昨天」「1 小时前」「2 小时前」等。尚未站内核对笔记发布时间。境外发现时间：@wuyunno 于 2026-11-28 13:55:51。",
+      "domesticAccounts": "截图可见笔记账号「椰子水」「哈纶丝基」及多名「人找车」评论者。尚未在站内核对，不计入已确认账号数。私信对头不单独计为样本账号。",
+      "verification": "第八轮 Pulse 在新窗口交来。两条笔记评论区的找车句式相近，属商业撮合话术，优先级中低。原帖未在站内打开，故保持待站内回查。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "小红书笔记椰子水的评论区，有人询问家庭号如何加入并蹲黑五拼车",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附 2 张评论区截图和 1 张私信截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/pulse/wuyunno-2126555651572969481-1.jpg 至 3.jpg。私信只作价格旁证。",
+          "source": "@wuyunno 所附截图",
+          "postUrl": "https://x.com/wuyunno/status/2126555651572969481",
+          "collectedAt": "2026-11-28 14:33 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@wuyunno 所转小红书家庭组拼车评论区和私信",
+          "href": "https://x.com/wuyunno/status/2126555651572969481",
+          "site": "X",
+          "date": "2026-11-28 13:55"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Pulse 在新窗口交来 @wuyunno（无名兔，2026-11-28 13:55）三张截图。境外配文称可把 Google AI 订阅的家庭组资格拿到小红书卖掉回血，打探到的价格是 120 元一人。已打开配图，确认为两条小红书笔记评论区加一条私信；评论在复用「人找车」句式。Note 本轮未能进入境内笔记流。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-052",
+      "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
+      "summary": "境外账号称 11 月 27 日有网友反映，在抖音发布介绍阿富汗女性处境的内容后作品被禁止播放。已见账号「至此艺术已成」的作品状态弹窗、违规详情页标题「阿富汗女性上学的权利被剥夺后，现...」，以及播放页底部「禁止播放」横条。第十一轮又见到一张不同的禁止播放封面：多名身着蓝色布尔卡的女性席地而坐，左上角标「禁止播放」、播放计数为 0，画面中未见作品标题或账号名。按揭批/溯源记入，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。公共新闻/平台处置的揭批材料，可帮助溯源，不计入原生炒作样本，也不把截图内账号计为同款账号。",
+      "lastUpdated": "2026-11-28 20:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第十一轮补充 1 条境外样本（新禁止播放封面，待补图）；第八轮 4 张仍待补图（揭批/溯源，不计原生账号）",
+      "searchTerms": "阿富汗女性上学的权利被剥夺后\n阿富汗女性 禁止播放",
+      "quotes": "图 1 是抖音「作品状态」弹窗，账号可见「至此艺术已成」，正文「缘由是我在抖音发了一些阿富汗女性的处境....为什么一直要被捂嘴...」；弹窗写「禁止播放 / 本作品已被禁止播放」，问题为「涉及传播风险内容」。图 2 是「作品违规详情」页，作品标题可见「阿富汗女性上学的权利被剥夺后，现...」，日期 2026-11-27（部分数字被遮），审核结果同样是禁止播放，并列了四条「传播风险内容」说明。图 3 是抖音作品播放页，画面被占位图替代，文案可见「#阿富汗女性」「权利」，时间「14小时前」，底部横条「禁止播放」。图 4 不是境内社交界面，而是 2024-02-01《旺报》报道截图，标题「北京承认塔利班政府全球首例」。",
+      "domesticPosts": "尚未在站内打开。Frame 本轮站内搜索停在中文登录墙。",
+      "publishTime": "违规详情页可见 2026-11-27；播放页可见「14小时前」。尚未站内核对。境外发现时间：@whyyoutouzhele 于 2026-11-28 12:30:00。",
+      "domesticAccounts": "截图可见账号「至此艺术已成」。属揭批/溯源，不计原生账号。",
+      "verification": "第八轮 Pulse 交来处罚页与违规详情。第十一轮 Pulse 又交来一张与已知状态页不同的「禁止播放」封面（@zhnzhn420，2026-11-28 18:22），画面是蓝色布尔卡集体照，播放计数为 0，未见作品标题或账号名。同期一条文字转述没有新截图，不另计。Frame 本轮仍未能打开站内原帖。状态保持待站内回查，不升级。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "抖音作品状态弹窗，写着禁止播放，账号为至此艺术已成",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附 4 张截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/pulse/whyyoutouzhele-2126534047090287034-1.jpg 至 4.jpg。",
+          "source": "@whyyoutouzhele 所附截图",
+          "postUrl": "https://x.com/whyyoutouzhele/status/2126534047090287034",
+          "collectedAt": "2026-11-28 14:33 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "台账单页图片已达 20 张上限，第十一轮新的禁止播放封面暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r11/pulse/zhnzhn420-2126622824278511818-1.jpg。",
+          "source": "@zhnzhn420 所附截图",
+          "postUrl": "https://x.com/zhnzhn420/status/2126622824278511818",
+          "collectedAt": "2026-11-28 20:34 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@whyyoutouzhele 所转抖音禁止播放阿富汗女性作品",
+          "href": "https://x.com/whyyoutouzhele/status/2126534047090287034",
+          "site": "X",
+          "date": "2026-11-28 12:30"
+        },
+        {
+          "title": "@zhnzhn420 所转另一张禁止播放封面",
+          "href": "https://x.com/zhnzhn420/status/2126622824278511818",
+          "site": "X",
+          "date": "2026-11-28 18:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Pulse 交来 @whyyoutouzhele（李老师不是你老师，2026-11-28 12:30）四张截图。境外配文称大量网友反映，在抖音发布介绍塔利班统治下阿富汗女性处境的内容后作品被禁止播放。已打开配图，确认为抖音作品状态/违规详情/播放页，另有一张《旺报》报道。按揭批/溯源记入，不计原生账号。Frame 本轮未能打开站内原帖。状态为待站内回查。"
+        },
+        {
+          "time": "2026-11-28 20:45 北京时间",
+          "text": "第十一轮 Pulse 交来 https://x.com/zhnzhn420/status/2126622824278511818（@zhnzhn420，2026-11-28 18:22）。已打开配图，确认是一张与已知状态页/详情页不同的「禁止播放」封面：蓝色布尔卡集体照，左上角「禁止播放」，播放计数为 0，未见作品标题或账号名。同期 @NANHAO_London 只是引用已知原帖的文字转述，不另计。尚未站内打开原帖，状态保持待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-053",
+      "title": "哔哩哔哩「心海魂乡」《屠杀与暴力，欧美人喜爱这些的底层原因》",
+      "summary": "Reddit 见到一张 B 站作品卡片：UP 主「心海魂乡」，标题「屠杀与暴力，欧美人喜爱这些的底层原因」，时长 37:31，显示 1.5 万播放、10 月 12 日；下方评论用户 umbigo 的摘要可见。目前只见到这一条作品卡片，作品日期早于近 7 日窗口。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。单条 B 站作品卡片观察，与 RAD-006、RAD-028 不是同一作品或模板。封面日期为 10 月 12 日，超出近 7 日窗口，近 24 小时只是境外转发，不能据此认定近期同质化炒作。",
+      "lastUpdated": "2026-11-28 14:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "第八轮新增 1 条境外截图样本（1 张，待补图）",
+      "searchTerms": "屠杀与暴力 欧美人喜爱这些的底层原因\n心海魂乡",
+      "quotes": "B 站作品卡片。左侧封面为欧洲地图，竖排「屠杀与暴力」，封面标题「欧美人喜爱这些的底层原因」，副题可见「从地理破碎到暴力娱乐的心理代偿」，时长 37:31，封面标签可见「地域分割」「族群对立」。右侧标题同样为「屠杀与暴力，欧美人喜爱这些的底层原因。」；UP 主为心海魂乡（带 UP 标识）；播放与日期显示「1.5万 · 10月12日」。下方一条评论，用户名为 umbigo，原文为：「所以说欧美永远摆脱不了成瘾性物质/行为并盛产反社会人格等各类精神、心理、身心疾病，实在是一个经典的观…」（截图处被裁切）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "卡片可见「10月12日」。尚未站内核对。境外发现时间：r/KanagawaWave 1y7dhli 于 2026-11-28 12:54:34。",
+      "domesticAccounts": "截图可见 UP 主「心海魂乡」。尚未站内核对，不计入已确认账号数。",
+      "verification": "第八轮 Thread 交来。已打开配图，确认为 B 站作品卡片加一条评论摘要。原帖未在站内打开。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "16/9",
+      "thumbAlt": "B站作品卡片，标题为屠杀与暴力，欧美人喜爱这些的底层原因，UP主心海魂乡",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附 B 站作品卡片截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/thread/KanagawaWave_1y7dhli_t8ig3r5aba4i1.jpeg。",
+          "source": "r/KanagawaWave 1y7dhli 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7dhli/",
+          "collectedAt": "2026-11-28 14:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave 所转 B 站「心海魂乡」作品卡片",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7dhli/",
+          "site": "Reddit",
+          "date": "2026-11-28 12:54"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Thread 交来 r/KanagawaWave 1y7dhli（作者 nothing_anyway1685，2026-11-28 12:54）。已打开配图，确认为 B 站作品卡片。作品日期显示为 10 月 12 日，超出近 7 日窗口，目前只见到这一条卡片，不作为近期同质化炒作升级。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-054",
+      "title": "抖音作品转述微信群通知：校园器官捐献登记曝光（揭批/溯源）",
+      "summary": "Reddit 见到一组嵌套截图：最外层是 X 网页，媒体是带抖音水印的视频，视频里是微信群通知。文案为「学校你怎么莫名其妙把我们器官捐了」「说好的只统计支持度呢」「怎么一查询发现我们都被登记了」。按揭批/溯源记入，不计原生账号。第 3 张含志愿登记卡编号与二维码，未入库。",
+      "status": "待站内回查",
+      "nature": "待站内回查。内容是对校园器官捐献登记的曝光/质疑，按揭批/溯源记入，不计入原生炒作样本。画面是微信通知套在抖音作品里，再被截到 X，最外层不是境内 App 主界面。",
+      "lastUpdated": "2026-11-28 14:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "抖音",
+        "微信"
+      ],
+      "roundNew": "第八轮新增 1 条境外截图样本（2 张待补图；第 3 张含登记凭证编号与二维码未入库；揭批/溯源，不计原生账号）",
+      "searchTerms": "学校你怎么莫名其妙把我们器官捐了\n生命有约 人体器官捐献支持度调查\n捐献志愿者名单\n问卷填写仅为了实名统计大家的支持度",
+      "quotes": "最外层为手机浏览器打开的 x.com/satireorcry 帖。抖音作品文案：「学校你怎么莫名其妙把我们器官捐了」「说好的只统计支持度呢」「怎么一查询发现我们都被登记了」。标签为 #器官捐献 #大学生 #器官捐献志愿者 #聊天记录，并可见 @抖音小助手、@抖音热点宝。互动数约评论 53、转发 96、赞 941、播放 141K，左下角有「抖音」字样。图 1 视频画面是微信风格通知，提到市红十字会联合开展「生命有约，人体器官捐献支持度调查」，红圈标出「问卷填写仅为了实名统计大家的支持度，并不代表同意捐献」；叠字「学校怎么莫名其妙把我器官捐了？？？」。图 2 仍是微信对话：一条是「购价发售天中定制月饼……月饼价格 4.45 元/块，限量 4000 块」；下一条「各位同学下午好！为了表示对支持人体器官捐献事业的同学们的感谢，中国人体器官捐献管理中心为前期报名登记的同学颁发了志愿登记证书……」并附文件「捐献志愿者名单.xlsx」（114KB，标注「微信电脑版」）。图 3 为「中国人体器官捐献志愿登记卡」及登记人数说明，可见登记卡编号、二维码和电话，未入库。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对境内原帖或微信通知时间。境外发现时间：r/KanagawaWave 1y7ekab 于 2026-11-28 13:52:56。",
+      "domesticAccounts": "抖音作者头像已被打码，账号无法辨认。属揭批/溯源，不计原生账号。",
+      "verification": "第八轮 Thread 交来。已打开三张配图，确认是 X 网页中的抖音作品，视频内容为微信群通知。第 3 张含志愿登记卡编号与二维码，按规则不入库。Frame 本轮未能打开站内原帖。可入库的 2 张原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "9/16",
+      "thumbAlt": "抖音作品画面是微信通知，叠字写着学校怎么莫名其妙把我器官捐了",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第八轮所附第 1、2 张截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r8/thread/KanagawaWave_1y7ekab_uj0myn5pla4i1.jpeg 与 KanagawaWave_1y7ekab_2ehl2nppla4i1.jpeg。",
+          "source": "r/KanagawaWave 1y7ekab 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7ekab/",
+          "collectedAt": "2026-11-28 14:31 北京时间",
+          "kind": "境外帖所附截图"
+        },
+        {
+          "reason": "第 3 张画面为人体器官捐献志愿登记卡，可见登记卡编号与二维码，按规则不入库。",
+          "source": "r/KanagawaWave 1y7ekab 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7ekab/",
+          "collectedAt": "2026-11-28 14:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave 所转嵌套截图：抖音作品中的微信器官捐献通知",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7ekab/",
+          "site": "Reddit",
+          "date": "2026-11-28 13:52"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 14:50 北京时间",
+          "text": "第八轮 Thread 交来 r/KanagawaWave 1y7ekab（作者 Just_Button6496，2026-11-28 13:52）。已打开三张配图：前两张为 X 网页中的抖音作品，视频里是微信群通知和志愿者名单文件；第 3 张含登记卡编号与二维码，未入库。内容是对校园器官捐献登记的曝光，按揭批/溯源记入，不计原生账号。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-055",
+      "title": "抖音直播「春城见一面」被封号（揭批/溯源）",
+      "summary": "X 转发两张抖音直播界面截图，左上角账号名为「春城见一面」，可见「1.8万本场点赞」；画面是夜间摊位煮面。境外配文称该慈善博主账号「因违法相关法律法规政策」被封禁。按平台处置溯源记入，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。内容是对直播账号被封禁的转述/溯源，不计原生炒作样本。尚未在站内打开原直播或账号页。",
+      "lastUpdated": "2026-11-28 16:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第九轮新增 1 条境外截图样本（2 张待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "春城见一面",
+      "quotes": "两张都是抖音直播界面。图 1 左上角账号名为「春城见一面」，可见「1.8万本场点赞」「加粉丝团」「加会员」，评论区有「免费？」「可以送吗？」。画面是夜间摊位煮面、围在锅边的人。图 2 评论区有「老城区吗」「他穿太少了 今天昆明太冷了」，画面里有戴安全帽的工人和「百货商场」招牌。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "尚未站内核对直播或封号时间。境外发现时间：@jiewangsss 于 2026-11-28 16:24:48。",
+      "domesticAccounts": "截图可见账号名「春城见一面」。属揭批/溯源，不计原生账号。",
+      "verification": "第九轮 Pulse 交来 @jiewangsss（2026-11-28 16:24）两张直播界面截图。境外配文称账号因违法相关法律法规政策被封禁，属平台处置溯源，不计原生炒作样本。Frame 本轮未能打开站内原页。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1200/854",
+      "thumbAlt": "抖音直播界面，账号春城见一面，夜间摊位煮面",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第九轮两张直播截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r9/pulse/jiewangsss-2126593135556047244-1.jpg、2.jpg。",
+          "source": "@jiewangsss 所附截图",
+          "postUrl": "https://x.com/jiewangsss/status/2126593135556047244",
+          "collectedAt": "2026-11-28 16:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jiewangsss 所转抖音直播「春城见一面」画面",
+          "href": "https://x.com/jiewangsss/status/2126593135556047244",
+          "site": "X",
+          "date": "2026-11-28 16:24"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 16:50 北京时间",
+          "text": "第九轮 Pulse 交来 @jiewangsss（2026-11-28 16:24）两张抖音直播截图，账号名「春城见一面」可辨，评论可见「免费？」「可以送吗？」「老城区吗」「他穿太少了 今天昆明太冷了」。按平台处置溯源记入，不计原生账号。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-056",
+      "title": "微博评论区讨论「杨兰兰」（新闻/溯源）",
+      "summary": "X 转发一篇题为「杨兰兰到底是谁？」的长文卡片，以及多条微博评论。评论可见 2026-11-27 晚间来自江苏、广东、重庆等地的讨论。按新闻评论溯源记入，不计原生账号。不要与 RAD-030 的抖音口号截图合并。",
+      "status": "待站内回查",
+      "nature": "待站内回查。这是公共新闻话题下的评论截图，不计原生炒作样本。图 1 是长文卡片，图 2–4 是微博评论。",
+      "lastUpdated": "2026-11-28 16:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "第九轮新增 1 条境外截图样本（4 张待补图；新闻/溯源，不计原生账号）",
+      "searchTerms": "杨兰兰\n杨兰兰到底是谁\n信号与噪声 001",
+      "quotes": "图 1 是一篇题为「杨兰兰到底是谁？」的图文，栏目标题「信号与噪声 001」，标「2小时前 来自 Android」，正文写「这次全网都查不出来...」，并拼了《每日邮报》等报道和穿戴标价的街拍。图 2–4 是微博评论：IBD强「呦，这是我们能看到的信息吗？难道这是主子已经快失去自由，境外配合放消息了？应该是可以上新闻联播的级别吧」（26-11-27 20:44 来自江苏）；苏灿之当世豪杰「往你想不到的，有多大就多大的方向猜！」（26-11-27 21:10 来自广东）；心医林霖「私生女也是分等级的，等级底的，做头发、睡 RAP、讲道德经，等级高的烧豪车、躲记者、上法庭。」（26-11-27 21:01 来自江苏）；只谈风月0411「是不是传说中的天龙族！！！」（26-11-27 20:30 来自重庆）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "长文卡片标「2小时前」；评论时间可见 2026-11-27 20:30–21:10。境外发现时间：@jinanni2024 于 2026-11-28 16:00:02。",
+      "domesticAccounts": "属新闻评论溯源，不计原生账号。",
+      "verification": "第九轮 Pulse 交来 @jinanni2024（2026-11-28 16:00）四张截图。境外配文在问「杨兰兰不是禁忌啊！国内微博可以发，也可以评论？」。同一人物名也出现在 RAD-030 本轮补充帖的境外配文里，但那组截图是抖音口号作品，不合并计模板。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1200/1118",
+      "thumbAlt": "长文卡片标题为杨兰兰到底是谁，栏目标题信号与噪声 001",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第九轮长文卡片和三条微博评论截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r9/pulse/jinanni2024-2126586903290057133-1.jpg 至 4.jpg。",
+          "source": "@jinanni2024 所附截图",
+          "postUrl": "https://x.com/jinanni2024/status/2126586903290057133",
+          "collectedAt": "2026-11-28 16:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jinanni2024 所转「杨兰兰到底是谁」长文与微博评论",
+          "href": "https://x.com/jinanni2024/status/2126586903290057133",
+          "site": "X",
+          "date": "2026-11-28 16:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 16:50 北京时间",
+          "text": "第九轮 Pulse 交来 @jinanni2024（2026-11-28 16:00）四张截图：一篇「信号与噪声 001」长文卡片，以及 2026-11-27 晚间来自江苏、广东、重庆的微博评论。按新闻评论溯源记入，不计原生账号，也不与 RAD-030 合并。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-057",
+      "title": "闲鱼搜索历史页中的 GPT Plus「暗号」",
+      "summary": "Reddit 见到一张嵌套在 Threads 里的手机截图：搜索框占位符为「搜索宝贝/帖子/用户」，历史搜索标签包括「美国大包子」「鸡劈踢」「美国奥特曼」「山姆奥特曼」等。Threads 配文是「我只是想要冲一个 gpt 的 plus，现在暗号一个都不行了」。单样本但暗号特征鲜明，列为待跟进。",
+      "status": "待跟进",
+      "nature": "待跟进。目前只有一条可核对的闲鱼搜索历史截图，外层是境外 Threads 界面。玩法是用一套谐音暗号搜索 GPT Plus 相关商品，特征鲜明，但尚无第二个境内账号样本。与 RAD-031 的抖音「Claude KYC」买号话术主题相近，平台和界面模板不同，不合并。",
+      "lastUpdated": "2026-11-28 16:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "闲鱼"
+      ],
+      "roundNew": "第九轮新增 1 条境外截图样本（待补图）",
+      "searchTerms": "美国大包子\n鸡劈踢\n美国奥特曼\n山姆奥特曼\n甜美豆包\n北美大豆包\n美国豆包\n冲一个 gpt 的 plus",
+      "quotes": "外层是 Threads 帖，配文原话：「我只是想要冲一个 gpt 的 plus😭现在暗号一个都不行了」。内嵌手机截图，搜索框占位符为「搜索宝贝/帖子/用户」，右侧有相机图标和「搜索」按钮，下方为「历史搜索」及垃圾桶、「全部 >」，符合闲鱼搜索页。状态栏时间为 11:12，可见 5G。历史搜索标签可见：「美国大包子」「鸡劈踢」「美国奥特曼」「山姆奥特曼」「甜美豆包」「北美大豆包」「聪明程序员」「程序员」「天才程序员」「美国豆包」「奥特曼」「美国大豆包」。",
+      "domesticPosts": "尚未在站内打开对应闲鱼搜索或商品。",
+      "publishTime": "截图状态栏为 11:12，日期未在画面中核对。境外发现时间：r/KanagawaWave 1y7fmqn 于 2026-11-28 14:54:15。",
+      "domesticAccounts": "外层 Threads 与闲鱼账号均未在截图中完整显示，尚未核对。",
+      "verification": "第九轮 Thread 交来。已打开配图，确认是 Threads 帖中嵌套的闲鱼搜索历史页，不是淘宝或小红书界面。目前只有这一条样本，暗号组合特征鲜明，列为待跟进，不升为观察线索。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1290/1023",
+      "thumbAlt": "Threads 帖中嵌套的闲鱼搜索历史页，可见美国大包子、鸡劈踢等标签",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第九轮闲鱼搜索历史截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r9/thread/KanagawaWave_1y7fmqn_0xnp3nvnwa4i1.jpeg。",
+          "source": "r/KanagawaWave 1y7fmqn 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7fmqn/",
+          "collectedAt": "2026-11-28 16:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave 所转嵌套截图：闲鱼搜索历史中的 GPT Plus 暗号",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7fmqn/",
+          "site": "Reddit",
+          "date": "2026-11-28 14:54"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 16:50 北京时间",
+          "text": "第九轮 Thread 交来 r/KanagawaWave 1y7fmqn（作者 Least-Physics928，2026-11-28 14:54）。已打开配图，确认外层为 Threads，内层为闲鱼搜索历史页，标签含「美国大包子」「鸡劈踢」「美国奥特曼」等谐音暗号。单样本、特征鲜明，列为待跟进。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-058",
+      "title": "微博 #papi酱# 作品页「下跪道歉」文案（揭批/溯源）",
+      "summary": "Reddit 转发一张微博作品页截图，话题为 #papi酱#，正文以「对不起……我给广大网友下跪道歉了，希望大家不要误会我们女权」开头，随后列出「取消男性上学的资格」等具体措施。账号头像与用户名已被打码。Reddit 配文带嘲讽口吻，按揭批/溯源记入，不计原生账号。",
+      "status": "待站内回查",
+      "nature": "待站内回查。Reddit 侧是嘲讽转述，内容本身也像反串或挑衅文案，按揭批/溯源记入，不计原生炒作样本。账号已被打码，尚未在站内打开原帖。",
+      "lastUpdated": "2026-11-28 16:50 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "第九轮新增 1 条境外截图样本（待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "papi酱 下跪道歉 不要误会我们女权\n取消男性上学的资格",
+      "quotes": "微博作品页：左上「公开」，时间「12:06」，来源「来自 你的荣耀…」，并标明「已编辑」；右上有「推广」和「2.2万阅读」；话题标签为 #papi酱#。账号头像与用户名已被打码，可见熊猫标；截图右上角有水印「宫廷的希望」。正文原话：「#papi酱# 对不起，因为微博上某些极端女权给大家造成了困扰，我给广大网友下跪道歉了，希望大家不要误会我们女权。我们真正的女权目标是：取消男性上学的资格,对男性进行严格的智商管控。女性不得教男性使用工具,不得让男性识字。」随后列出将男性分为三类的「具体措施」（生育工厂、职业男性、男奴等）。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "截图可见 12:06，日期未在画面中核对。境外发现时间：r/China_irl 1y7fnqa 于 2026-11-28 14:55:57。",
+      "domesticAccounts": "账号头像与用户名已被打码，无法辨认。属揭批/溯源，不计原生账号。",
+      "verification": "第九轮 Thread 交来。已打开配图，确认是微博作品页。Reddit 标题「塔利班：已严肃学习」是嘲讽配文，不是截图原话。按揭批/溯源记入，不计原生账号。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "540/625",
+      "thumbAlt": "微博作品页，话题papi酱，正文称下跪道歉并列出极端措施",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第九轮微博作品页截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r9/thread/China_irl_1y7fnqa_q7weeb4xwa4i1.jpeg。",
+          "source": "r/China_irl 1y7fnqa 所附截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y7fnqa/",
+          "collectedAt": "2026-11-28 16:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/China_irl 所转微博 #papi酱# 作品页",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y7fnqa/",
+          "site": "Reddit",
+          "date": "2026-11-28 14:55"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 16:50 北京时间",
+          "text": "第九轮 Thread 交来 r/China_irl 1y7fnqa（作者 Fit-Distribution2014，2026-11-28 14:55）。已打开配图，确认是微博作品页，话题 #papi酱#，账号已被打码，正文为「下跪道歉」后接极端措施清单。按揭批/溯源记入，不计原生账号。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-059",
+      "title": "抖音作品「康」字及相关搜索「康介石」、评论单字「周」「串」",
+      "summary": "X 转发一张抖音作品评论区截图：画面主体是书法大字「康」，相关搜索为「大家都在搜：康介石」，可见评论「周」「串」等单字。评论日期为 06-03 / 06-06，像是较早作品的新转发。境外配文把它读成对周永康的影射。尚未在站内打开原帖，目前只有这一条截图。",
+      "status": "待站内回查",
+      "nature": "待站内回查。同质化之处在于相关搜索「康介石」和评论区单字「周」「串」的搭配，而不是书法图本身。目前只有一条境外截图，作品账号未在画面中显示。属编码讨论/公共事件溯源，不计原生账号。评论日期在 6 月，不能把它当成当天新长出的评论。",
+      "lastUpdated": "2026-11-28 18:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第十轮新增 1 条境外截图样本（待补图；编码讨论/溯源，不计原生账号）",
+      "searchTerms": "康介石\n大家都在搜 康介石\n康 书法 评论",
+      "quotes": "抖音作品评论区：画面主体为书法大字「康」。相关搜索原文「大家都在搜：康介石」。显示「评论 150」，并有「AI 解析」。可见评论：用户「暴雨边缘」写「周」（06-03·黑龙江，25 赞）；「做个好梦.」写「串」（06-06·浙江）；「临缨书」一条 5 秒语音，转写为「Cosing 开播了，真的假的？」（06-03·山东，4 赞）。作品账号未在截图中显示。境外配文称「抖音是怎么了，胆子是越来越大了，含沙射影的说周永康」，这是境外解读，不是截图原话。",
+      "domesticPosts": "尚未在站内打开。站内搜索本轮仍停在中文登录墙，原帖未核对。",
+      "publishTime": "评论可见 06-03、06-06，年份与作品发布时间尚未站内核对。境外发现时间：@ChenSuwgod 于 2026-11-28 17:22。",
+      "domesticAccounts": "作品账号未在截图中显示，尚未核对。属编码讨论/溯源，不计原生账号。",
+      "verification": "第十轮 Pulse 交来。已打开配图，确认是抖音作品评论区。72 小时带图检索「康介石」等只有这一条。X 作者为 11-14 注册的低互动新号，不能当作境内扩散证据。状态为待站内回查，不升为观察线索或优先核查。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1080/2340",
+      "thumbAlt": "抖音作品评论区，书法大字康，相关搜索康介石，评论单字周、串",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第十轮抖音「康」字评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r10/pulse/ChenSuwgod-2126607718374891823-1.jpg。",
+          "source": "@ChenSuwgod 所附截图",
+          "postUrl": "https://x.com/ChenSuwgod/status/2126607718374891823",
+          "collectedAt": "2026-11-28 18:23 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ChenSuwgod 所转抖音「康」字作品评论区",
+          "href": "https://x.com/ChenSuwgod/status/2126607718374891823",
+          "site": "X",
+          "date": "2026-11-28 17:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 18:40 北京时间",
+          "text": "第十轮 Pulse 交来 https://x.com/ChenSuwgod/status/2126607718374891823（@ChenSuwgod，2026-11-28 17:22）。已打开配图，确认是抖音作品评论区：书法「康」、相关搜索「康介石」、评论单字「周」「串」。评论日期为 6 月。尚未站内打开原帖，列为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-060",
+      "title": "小红书笔记「当女性成为上位者，一定不会只想着自己」",
+      "summary": "Reddit 转发一组小红书截图：封面水印账号「西湖醋鱼」，画面大字「特蕾莎·卡钦达莫托」，副行「女性成为酋长的意义」，标题为「当女性成为上位者，一定不会只想着自己」。评论区可见近几小时的职场异议，不是固定复制话术。尚未在站内打开原帖，目前只有这一条笔记。",
+      "status": "待站内回查",
+      "nature": "待站内回查。目前只有一个可见境内账号「西湖醋鱼」的一条笔记，评论是普通异议，尚不足以认定多账号复用同一模板。与 RAD-058 同属女权话题讨论，但平台、账号、文案和界面都不同，不合并。Reddit 配文是对照/嘲讽转述，不是截图原话。",
+      "lastUpdated": "2026-11-28 18:40 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "第十轮新增 1 条境外截图样本（封面与评论区共 2 张，待补图）",
+      "searchTerms": "当女性成为上位者，一定不会只想着自己\n特蕾莎·卡钦达莫托 女性成为酋长的意义\n西湖醋鱼",
+      "quotes": "笔记封面：右上水印「西湖醋鱼」，左上有绿色卡通头像，右上有播放按钮。封面大字「特蕾莎·卡钦达莫托」，副行「女性成为酋长的意义」。卡片下方标题原话：「当女性成为上位者，一定不会只想着自己」。评论区可见：「但我的女领导就卷到飞起啊，没权利加工资，却要求我们无偿加班加点」（11小时前 上海，6 赞）；「不是一码事」（7小时前 江苏，27 赞）；「不是一个事情」（6小时前 浙江，4 赞）；「这不能相提并论」（49分钟前 广西）。部分用户名似被打码或未完整显示。Reddit 标题「同一个党派在野时和执政时的区别」及正文「女权主义对男性也有利，她会给中国带来民主」是境外配文，不是截图原话。",
+      "domesticPosts": "尚未在站内打开。本轮小红书仍跳到国际站登录墙，指定回搜词未执行。",
+      "publishTime": "评论可见「11小时前」「7小时前」「6小时前」「49分钟前」，作品发布时间尚未站内核对。境外发现时间：r/China_irl 1y7i6q4 于 2026-11-28 17:35:16。",
+      "domesticAccounts": "封面可见账号「西湖醋鱼」。评论区用户名未完整显示。目前只能计 1 个尚未核对的境内账号，不能认定同款多发。",
+      "verification": "第十轮 Thread 交来。已打开两张配图，确认是小红书笔记封面与评论区，不是抖音或微博。目前只有这一条样本，评论并非固定话术，不升为观察线索。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "487/797",
+      "thumbAlt": "小红书笔记封面，账号西湖醋鱼，标题当女性成为上位者，一定不会只想着自己",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第十轮小红书封面与评论区截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r10/thread/China_irl_1y7i6q4_j8y7znrbpb4i1.png 与 China_irl_1y7i6q4_99zmb40cpb4i1.png。",
+          "source": "r/China_irl 1y7i6q4 所附截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y7i6q4/",
+          "collectedAt": "2026-11-28 18:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/China_irl 所转小红书笔记「当女性成为上位者，一定不会只想着自己」",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y7i6q4/",
+          "site": "Reddit",
+          "date": "2026-11-28 17:35"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 18:40 北京时间",
+          "text": "第十轮 Thread 交来 r/China_irl 1y7i6q4（作者 KeepingLowEntropy，2026-11-28 17:35）。已打开两张配图，确认是小红书笔记封面（账号「西湖醋鱼」，标题「当女性成为上位者，一定不会只想着自己」）及评论区。尚未站内打开原帖，列为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-061",
+      "title": "抖音图文「如果我长成这样，你还愿意听我说话吗」及评论话术「带我打」",
+      "summary": "X 转发一组抖音图文作品页与评论区截图：账号 @Gyyyyyyy，封面对话框原话「如果我长成这样，你还愿意听我说话吗」，相关搜索为「阿富汗妇女为什么变成现在这样」。评论区用户「啵啵加奶茶」大量重复「带我打」，并写「太原这是重灾区，全部单体」。尚未在站内打开原帖，目前只有这一条作品。",
+      "status": "待站内回查",
+      "nature": "待站内回查。同质化之处优先看相关搜索「阿富汗妇女为什么变成现在这样」，以及评论区重复「带我打」并夹带征友信息的互动，而不是这张素描本身。与 RAD-052、RAD-062、RAD-063 同属阿富汗女性处境话题，但本条是仍在推荐流中的图文作品，相关搜索和评论话术都不同，不合并。属公共事件讨论/溯源，不计原生账号。目前只有一个可见境内账号。",
+      "lastUpdated": "2026-11-28 20:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第十一轮新增 1 条境外截图样本（作品页 2 张与评论区 1 张，待补图；公共讨论/溯源，不计原生账号）",
+      "searchTerms": "阿富汗妇女为什么变成现在这样\n如果我长成这样 你还愿意听我说话吗\nGyyyyyyy\n带我打 太原",
+      "quotes": "抖音图文作品页，账号 @Gyyyyyyy，类型「图文」，文案可见「不要沉默」。封面是身着布尔卡的女性素描，对话框原话：「如果我长成这样，你还愿意听我说话吗」。画面可见约 2.2 万赞、1295 评、613 藏、672 转，「共 27811 人推荐」，并有「拍同款」；封面另有微博水印「闫湘薛」。底栏相关搜索原文「阿富汗妇女为什么变成现在这样」。内页长文开头：「看到阿富汗巴尔赫省，女性正在失去自己的名字，很难想象这是2026年发生的事情。」并解释 “Bibi” 被当作泛称。评论区顶部同样是「大家都在搜：阿富汗妇女为什么变成现…」，可见 1295 评。用户「啵啵加奶茶」评论大量重复「带我打」，并写「太原这是重灾区，全部单体」。境外配文称「抖音女权跟疯了一样，疯狂给中国男人发赎罪券」，这是境外敌对转述，不是截图原话。",
+      "domesticPosts": "尚未在站内打开。站内搜索本轮仍停在中文登录墙，原帖未核对。",
+      "publishTime": "尚未站内核对。境外发现时间：@Antifemini1949 于 2026-11-28 19:54:56。",
+      "domesticAccounts": "截图可见作品账号 @Gyyyyyyy，评论用户「啵啵加奶茶」。尚未在站内核对，不计入已确认账号数。属公共讨论/溯源，不计原生账号。",
+      "verification": "第十一轮 Pulse 交来。已打开三张配图，确认是抖音图文作品页与评论区，不是禁止播放页。72 小时检索未见第二组相同截图。境外作者是反女权立场账号，不能当作境内原发或扩散证据。状态为待站内回查，不升为观察线索或优先核查。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "947/2048",
+      "thumbAlt": "抖音图文作品页，账号Gyyyyyyy，封面对话框「如果我长成这样，你还愿意听我说话吗」，相关搜索阿富汗妇女为什么变成现在这样",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第十一轮作品页与评论区共 3 张截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r11/pulse/Antifemini1949-2126646018267865105-1.jpg 至 3.jpg。",
+          "source": "@Antifemini1949 所附截图",
+          "postUrl": "https://x.com/Antifemini1949/status/2126646018267865105",
+          "collectedAt": "2026-11-28 20:34 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Antifemini1949 所转抖音图文「如果我长成这样，你还愿意听我说话吗」",
+          "href": "https://x.com/Antifemini1949/status/2126646018267865105",
+          "site": "X",
+          "date": "2026-11-28 19:54"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 20:45 北京时间",
+          "text": "第十一轮 Pulse 交来 https://x.com/Antifemini1949/status/2126646018267865105（@Antifemini1949，2026-11-28 19:54）。已打开三张配图，确认是抖音图文作品：账号 @Gyyyyyyy，封面原话「如果我长成这样，你还愿意听我说话吗」，相关搜索「阿富汗妇女为什么变成现在这样」，评论区重复「带我打」。尚未站内打开原帖，列为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-062",
+      "title": "知乎问答「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性」",
+      "summary": "Reddit 转发一张知乎回答页截图：问题为「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性，为什么要这么做？可能带来哪些影响？」，可见 218 个回答、387 个关注。回答者「momo」称阿富汗女性「选择学习女性学和高尔夫」「一枪不放放弃抵抗」。尚未在站内打开原帖，目前只有这一条回答页。",
+      "status": "待站内回查",
+      "nature": "待站内回查。这是知乎问答页，不是抖音或微博。与 RAD-052、RAD-061、RAD-063 同属阿富汗女性处境话题，但平台、事件切入点和界面都不同：本条讨论巴尔赫省「Bibi」称谓新规，不合并。属揭批/溯源，不计原生账号。Reddit 配文是嘲讽/反驳，不是截图原话。",
+      "lastUpdated": "2026-11-28 20:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "roundNew": "第十一轮新增 1 条境外截图样本（待补图；揭批/溯源，不计原生账号）",
+      "searchTerms": "阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性\n阿富汗女性 女性学 高尔夫",
+      "quotes": "知乎回答页。顶栏可见「邀请回答」「写回答」。问题原话：「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性，为什么要这么做？可能带来哪些影响？」。问题下标注「知乎 · 218 个回答 · 387 个关注」。回答者「momo」（带关注按钮），「1172 人赞同了该回答」，右侧「4 人听过」。回答原话可见：「阿富汗女性不是没有过平等学习的机会，但是她们选择学习女性学和高尔夫；她们不是没有过抗争的机会，但她们选择一枪不放放弃抵抗，即便她们比政府军的男人们更需要这份自由——那还有什么好说的，都是她们自己的选择，美国男人不是天生就要为她们赴死的，freedom is not free」。时间与属地为「9 小时前 · 美国」。下方有相关圈子「西亚文史研讨社」。底栏可见星标 70、评论 86、转发 19。Reddit 标题「墙内老董有一个🍄的吗？」及正文反驳是境外配文，不是截图原话。",
+      "domesticPosts": "尚未在站内打开。",
+      "publishTime": "回答可见「9 小时前 · 美国」，问题发布时间尚未站内核对。境外发现时间：r/KanagawaWave 1y7kf64 于 2026-11-28 19:57:04。",
+      "domesticAccounts": "截图可见回答者「momo」。尚未站内核对。属揭批/溯源，不计原生账号。",
+      "verification": "第十一轮 Thread 交来。已打开配图，确认是知乎回答页，不是微博或抖音。与 RAD-061 正文都提到巴尔赫省和「Bibi」，但是不同平台、不同文案，不能因同一新闻事件合并为同款。尚未站内打开原帖，列为待站内回查，不升为观察线索或优先核查。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "864/1920",
+      "thumbAlt": "知乎回答页，问题为阿富汗巴尔赫省要求禁用女性本名统一以Bibi称呼女性，回答者momo",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第十一轮知乎回答页截图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r11/thread/KanagawaWave_1y7kf64_jg79m7joec4i1.jpeg。",
+          "source": "Reddit 帖 u/Aware_Error2104 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7kf64/",
+          "collectedAt": "2026-11-28 20:40 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave：墙内老董有一个的吗（知乎 Bibi 称谓问答）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7kf64/",
+          "site": "Reddit",
+          "date": "2026-11-28 19:57"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 20:45 北京时间",
+          "text": "第十一轮 Thread 交来 r/KanagawaWave 1y7kf64（作者 Aware_Error2104，2026-11-28 19:57）。已打开配图，确认是知乎回答页：问题讨论巴尔赫省以「Bibi」称呼女性，回答者「momo」。按揭批/溯源记入，不计原生账号。尚未站内打开原帖，列为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-063",
+      "title": "抖音搜索「阿富汗暂停女性大学教育」评论区拼图",
+      "summary": "Reddit 转发一张左右并排的抖音搜索与评论区拼图：搜索词为「阿富汗暂停女性大学教育」，可见「中国跟上」「建议中国也开始实施」「女子无才便是德」等评论。拼图外层封面日期为 22/12/22，可能是 2022 年旧截图在 2026 年被再次转贴。尚未在站内打开原帖。",
+      "status": "待站内回查",
+      "nature": "待站内回查。同质化之处在于同一搜索词下多条评论用相近句式把阿富汗禁令引申到「中国也应该」。与 RAD-052 同属阿富汗女性就学话题，但本图是可搜索到的作品下评论区，不是「禁止播放」弹窗，封面日期也不是 2026-11-27，不合并。属揭批/溯源，不计原生账号。封面日期 22/12/22 表明不宜当成 2026 年新发的原生样本。",
+      "lastUpdated": "2026-11-28 20:45 北京时间",
+      "discoveredAt": "2026-11-28",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "第十一轮新增 1 条境外截图样本（待补图；揭批/溯源，不计原生账号；封面日期可能为 2022-12-22）",
+      "searchTerms": "阿富汗暂停女性大学教育\n塔利班禁止阿富汗女性上大学",
+      "quotes": "左右并排的抖音搜索结果与评论区拼图。外层深色封面可见猫头像、日期「22/12/22」，文案「塔利班禁止阿富汗女性上大学的视频下部分国男评论」；封面第一行用户名因压缩无法完整辨认。左屏搜索框原话「阿富汗暂停女性大学教育」，标签为「综合 / 视频 / 用户 / 商品 / 直播」，上方卡片提到「FM92.7 楚天交通广播」；评论标题「2259条评论」。可见评论：「中国跟上」（AAA小梁，57分钟前·广西）；「建议中国也开始实施」（哇哦，41分钟前·浙江）；「中国也应该学学，女人书读多了变坏了！！女子无才便是德」（小鱼哆嗦，38分钟前·广东）；「我们国家应该全面禁此女的搞直带货」（榜爷，51分钟前·四川）。右屏同一搜索词，评论标题「2205条评论」：「正确。」（蓝色调//，30分钟前·湖北）；「这样很好」（李总管，55分钟前·山东）；「就应该这样」（海带(*^○^*)很认真，52分钟前·浙江）；「太正确了，」（摄影器材回收，47分钟前·重庆）。底栏输入框占位为「善语结善缘，恶言伤人心」。左屏底角可见微博水印「春鸟映像」。Reddit 标题「儒圣不如穆圣」及正文是境外配文，不是截图原话。",
+      "domesticPosts": "尚未在站内打开。站内搜索本轮仍停在中文登录墙，原帖未核对。封面日期 22/12/22，回查时需先确认是不是旧图再传。",
+      "publishTime": "拼图外层封面标 22/12/22，年份需按 2022-12-22 理解，不宜当成 2026 年新发。评论可见「30–57分钟前」及属地，但属于截图当时的相对时间。境外转发时间：r/KanagawaWave 1y7kd8m 于 2026-11-28 19:53:50。",
+      "domesticAccounts": "评论区可见 AAA小梁、哇哦、小鱼哆嗦、榜爷、蓝色调//、李总管、海带(*^○^*)很认真、摄影器材回收等用户名。作品账号因封面压缩无法辨认。尚未站内核对。属揭批/溯源，不计原生账号。",
+      "verification": "第十一轮 Thread 交来。已打开配图，确认是抖音搜索与评论区拼图，不是禁止播放页。封面日期 22/12/22，可能是旧图再传，不能把它当成近 24 小时新长出的评论。尚未站内打开原帖，列为待站内回查，不升为观察线索或优先核查。原图因台账图片上限暂记待补图。",
+      "thumb": null,
+      "thumbRatio": "1053/1237",
+      "thumbAlt": "抖音搜索阿富汗暂停女性大学教育的评论区左右拼图，外层封面日期22/12/22",
+      "images": [],
+      "pending": [
+        {
+          "reason": "台账单页图片已达 20 张上限，第十一轮抖音搜索评论区拼图暂未入账；已留档于 /workspace/radar-patrol/2026-11-28-r11/thread/KanagawaWave_1y7kd8m_l4piqzqcdc4i1.jpeg。",
+          "source": "Reddit 帖 u/Pitiful-Tangelo-649 所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y7kd8m/",
+          "collectedAt": "2026-11-28 20:40 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave：儒圣不如穆圣（抖音搜索评论区拼图）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y7kd8m/",
+          "site": "Reddit",
+          "date": "2026-11-28 19:53"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-28 20:45 北京时间",
+          "text": "第十一轮 Thread 交来 r/KanagawaWave 1y7kd8m（作者 Pitiful-Tangelo-649，2026-11-28 19:53）。已打开配图，确认是抖音搜索「阿富汗暂停女性大学教育」下的评论区拼图。外层封面日期为 22/12/22，可能是旧图再传。按揭批/溯源记入，不计原生账号。尚未站内打开原帖，列为待站内回查。"
+        }
+      ]
+    }
+  ]
+}
