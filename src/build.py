@@ -93,6 +93,8 @@ EXCLUDE_SUBSTR = [
     "AliMoha08052293-2126217168203268517-4",  # 货架截帧
     "wangcailian-2126472173774930070-4",
     "wangcailian-2126472173774930070-5",
+    "KanagawaWave_1y7mjmn_8xh1n6b0zc4i1",  # 群聊拼图右半为非界面实拍
+    "KanagawaWave_1y7mjmn_a4xnn4yzyc4i1",  # 纯实拍，非 App 界面
 ]
 
 # RAD-054 third image is the organ-donation registration card (filename not in the two allowed ones)
@@ -402,10 +404,12 @@ def collect_images(clue: dict) -> tuple[list[Path], list[str]]:
     add_many(files_for_links(clue.get("links") or []), "links")
 
     ordered = prefer_official(ordered)
-    # Prefer a stable, not-too-long set: keep unique official files, cap at 8
-    if len(ordered) > 8:
-        notes.append(f"配图由 {len(ordered)} 张收至 8 张（优先靠前样本）")
-        ordered = ordered[:8]
+    # Default cap stays 8 so previously published sets are unchanged.
+    # A few later supplements are short image sequences and need a higher cap.
+    cap = {"RAD-029": 16, "RAD-052": 16, "RAD-064": 16}.get(clue["id"], 8)
+    if len(ordered) > cap:
+        notes.append(f"配图由 {len(ordered)} 张收至 {cap} 张（优先靠前样本）")
+        ordered = ordered[:cap]
     return ordered, notes
 
 
@@ -671,8 +675,10 @@ def main():
         keys = []
         for i, p in enumerate(paths, 1):
             key = f"{raw['id'].lower()}-{i:02d}"
+            dest = MEDIA / f"{key}.jpg"
             try:
-                export_jpeg(p, MEDIA / f"{key}.jpg")
+                if not dest.exists():
+                    export_jpeg(p, dest)
                 images[key] = media_url(key)
                 keys.append(key)
             except Exception as e:
@@ -689,6 +695,9 @@ def main():
         if raw["id"] == "RAD-032":
             image_note = "含证券交易账户界面的主页截图未入库。"
             special.append("RAD-032：主页含证券账户界面，未展示该张；评论区截图已收入。")
+        if raw["id"] == "RAD-064":
+            image_note = "群聊拼图因右侧含非界面实拍未入库，此处只展示笔记页与对话截图。"
+            special.append("RAD-064：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。")
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
         if not keys:
@@ -727,7 +736,7 @@ def main():
     meta = {
         "updatedLabel": updated_label,
         "updatedAt": meta_in.get("updatedAt"),
-        "sourceNote": "含至 11月28日 20:45（北京时间）已立案线索",
+        "sourceNote": f"含至 {updated_label}（北京时间）已立案线索",
         "clueCount": len(clues),
     }
 
