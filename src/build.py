@@ -112,6 +112,10 @@ FIRST_ROUND = {
         PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-1.jpg",
         PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-2.jpg",
     ],
+    "RAD-071": [
+        PATROL / "2026-11-29-r15/pulse/LuzhixingX-2126712524561412251-1.jpg",
+        PATROL / "2026-11-29-r15/pulse/LuzhixingX-2126712524561412251-2.jpg",
+    ],
 }
 
 # Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
