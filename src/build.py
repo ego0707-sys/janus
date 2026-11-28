@@ -3,6 +3,7 @@
 """清澜书 / Janus formal ledger — website build (external JPEG media)."""
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -36,38 +37,38 @@ FIRST_ROUND = {
         PATROL / "2026-11-28/r2-slim/RIO_YOUN-2-HYBtZE2bEAAWPry.jpg",
         PATROL / "2026-11-28-r5/pulse/kitesrox-2126466601570672826-1.jpg",
     ],
-    "RAD-025": [
+    "RAD-026": [
         PATROL / "2026-11-28/ovowanx-01-HYJHR7Ga8AAIq1I.jpg",
         PATROL / "2026-11-28/ovowanx-02-HYJHSsxbUAE1fLp.jpg",
         PATROL / "2026-11-28/ovowanx-03-HYJHTWka8AAjH8z.jpg",
         PATROL / "2026-11-28/ovowanx-04-HYJHT6qbAAAPeo5.jpg",
     ],
-    "RAD-032": [PATROL / "2026-11-28/Zaukqbp-HYJPRryasAA_okl.jpg"],
+    "RAD-033": [PATROL / "2026-11-28/Zaukqbp-HYJPRryasAA_okl.jpg"],
     "RAD-008": [PATROL / "2026-11-28/MIHUAJUN-HYGeBEZb0AAr6l6.jpg"],
     "RAD-007": [
         PATROL / "2026-11-28/reddit/tieba1.jpg",
         PATROL / "2026-11-28/reddit/tieba2.jpg",
     ],
     "RAD-006": [PATROL / "2026-11-28/reddit/bili.jpg"],
-    "RAD-027": [PATROL / "2026-11-28/NYang0912-HYJL2U0bgAA_jrR.jpg"],
-    "RAD-028": [PATROL / "2026-11-28/Littleleungg-HYJMS9QaYAAlSNj.jpg"],
-    "RAD-029": [
+    "RAD-028": [PATROL / "2026-11-28/NYang0912-HYJL2U0bgAA_jrR.jpg"],
+    "RAD-029": [PATROL / "2026-11-28/Littleleungg-HYJMS9QaYAAlSNj.jpg"],
+    "RAD-030": [
         PATROL / "2026-11-28/sheepyang01-01-HYJL7kKaQAA9g8Z.jpg",
         PATROL / "2026-11-28/sheepyang01-02-HYJL7kIbUAENuWh.jpg",
     ],
-    "RAD-031": [
+    "RAD-032": [
         PATROL / "2026-11-28/XiaotangN25419-01-HYJOBf_bUAIrA2G.jpg",
         PATROL / "2026-11-28/XiaotangN25419-02-HYJOEcOaoAAGJgd.jpg",
         PATROL / "2026-11-28/XiaotangN25419-03-HYJOHWiaoAAqwtI.jpg",
     ],
-    "RAD-026": [PATROL / "2026-11-28/r2-slim/IvyQian53-HYJKGhWaoAAsctg.jpg"],
-    "RAD-019": [
+    "RAD-027": [PATROL / "2026-11-28/r2-slim/IvyQian53-HYJKGhWaoAAsctg.jpg"],
+    "RAD-020": [
         # only non-document frames: 08 抖音作品页, 04 新浪网文, 09 X 主页; 05 is a news page
         PATROL / "2026-11-28/TEARS6767-08-HYJPIujbgAAkudR.jpg",
         PATROL / "2026-11-28/TEARS6767-04-HYJO-GDakAAuwgP.jpg",
         PATROL / "2026-11-28/TEARS6767-09-HYJPKFUaQAAf6pg.jpg",
     ],
-    "RAD-030": [
+    "RAD-031": [
         PATROL / "2026-11-28/jiaqian9412133-01-HYJNzosacAAQqq3.jpg",
         PATROL / "2026-11-28/jiaqian9412133-02-HYJNzorbIAEU99c.jpg",
     ],
@@ -75,7 +76,7 @@ FIRST_ROUND = {
     "RAD-004": [PATROL / "2026-11-28/r2-slim/lhzhilu-1-HYEmWlkb0AAPBXe.jpg"],
     "RAD-005": [PATROL / "2026-11-28/r2-slim/limulu61-HYEpC6bXIAAZTYz.jpg"],
     "RAD-011": [PATROL / "2026-11-28/r2-slim/HeTaoSuu-HYHQ3ZlaUAAyTHa.jpg"],
-    "RAD-065": [
+    "RAD-066": [
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-1.jpg",
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-2.jpg",
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-3.jpg",
@@ -94,30 +95,34 @@ FIRST_ROUND = {
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-16.jpg",
         PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-17.jpg",
     ],
-    "RAD-066": [PATROL / "2026-11-28-r13/thread/KanagawaWave_1y7p7d2_prdz175jkd4i1.jpeg"],
-    "RAD-067": [
+    "RAD-067": [PATROL / "2026-11-28-r13/thread/KanagawaWave_1y7p7d2_prdz175jkd4i1.jpeg"],
+    "RAD-068": [
         PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-1.jpg",
         PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-2.jpg",
         PATROL / "2026-11-29-r14/pulse/izhewv-2126708592065847704-4.jpg",
     ],
-    "RAD-068": [
+    "RAD-069": [
         PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-1.jpg",
         PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-2.jpg",
         PATROL / "2026-11-29-r14/pulse/anycanv-2126709000922390993-3.jpg",
     ],
-    "RAD-069": [
+    "RAD-070": [
         PATROL / "2026-11-29-r14/pulse/Pavotttt-2126709136805208500-1.jpg",
     ],
-    "RAD-070": [
+    "RAD-071": [
         PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-1.jpg",
         PATROL / "2026-11-29-r14/pulse/bbhnluv191248-2126710053084524793-2.jpg",
     ],
-    "RAD-071": [
+    "RAD-072": [
         PATROL / "2026-11-29-r15/pulse/LuzhixingX-2126712524561412251-1.jpg",
         PATROL / "2026-11-29-r15/pulse/LuzhixingX-2126712524561412251-2.jpg",
     ],
-    "RAD-072": [
+    "RAD-073": [
         PATROL / "2026-11-29-r17/pulse/Kafkaghqg-2126724794918027271-1.jpg",
+    ],
+    "RAD-014": [
+        PATROL / "2026-11-29-r21/ledger-images/rad-073-01.jpg",
+        PATROL / "2026-11-29-r21/ledger-images/rad-073-02.jpg",
     ],
 }
 
@@ -141,7 +146,7 @@ EXCLUDE_SUBSTR = [
     "KanagawaWave_1y7mjmn_a4xnn4yzyc4i1",  # 纯实拍，非 App 界面
 ]
 
-# RAD-053 third image is the organ-donation registration card (filename not in the two allowed ones)
+# RAD-054 third image is the organ-donation registration card (filename not in the two allowed ones)
 RAD054_OK = {
     "KanagawaWave_1y7ekab_uj0myn5pla4i1.jpeg",
     "KanagawaWave_1y7ekab_2ehl2nppla4i1.jpeg",
@@ -450,7 +455,7 @@ def collect_images(clue: dict) -> tuple[list[Path], list[str]]:
     ordered = prefer_official(ordered)
     # Default cap stays 8 so previously published sets are unchanged.
     # A few later supplements are short image sequences and need a higher cap.
-    cap = {"RAD-021": 16, "RAD-049": 16, "RAD-064": 16, "RAD-065": 17}.get(clue["id"], 8)
+    cap = {"RAD-022": 16, "RAD-050": 16, "RAD-065": 16, "RAD-066": 17}.get(clue["id"], 8)
     if len(ordered) > cap:
         notes.append(f"配图由 {len(ordered)} 张收至 {cap} 张（优先靠前样本）")
         ordered = ordered[:cap]
@@ -728,20 +733,20 @@ def main():
             except Exception as e:
                 notes.append(f"无法编码 {p.name}: {e}")
         image_note = ""
-        if raw["id"] == "RAD-019":
+        if raw["id"] == "RAD-020":
             image_note = "本组含证件信息的判决书、合同与收据未入库，此处只展示抖音作品页、新浪网文与公开主页。"
-            special.append("RAD-019：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。")
-        if raw["id"] == "RAD-053":
+            special.append("RAD-020：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。")
+        if raw["id"] == "RAD-054":
             image_note = "含志愿登记卡编号与二维码的第三张截图未入库。"
-            special.append("RAD-053：去掉含登记凭证编号与二维码的截图，保留其余境外实图。")
+            special.append("RAD-054：去掉含登记凭证编号与二维码的截图，保留其余境外实图。")
         if raw["id"] == "RAD-009":
             image_note = "含蓝底制服证件照的配图未入库。"
-        if raw["id"] == "RAD-023":
+        if raw["id"] == "RAD-024":
             image_note = "含证券交易账户界面的主页截图未入库。"
-            special.append("RAD-023：主页含证券账户界面，未展示该张；评论区截图已收入。")
-        if raw["id"] == "RAD-064":
+            special.append("RAD-024：主页含证券账户界面，未展示该张；评论区截图已收入。")
+        if raw["id"] == "RAD-065":
             image_note = "群聊拼图因右侧含非界面实拍未入库，此处只展示笔记页与对话截图。"
-            special.append("RAD-064：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。")
+            special.append("RAD-065：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。")
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
         if not keys:
@@ -783,6 +788,15 @@ def main():
         "sourceNote": f"含至 {updated_label}（北京时间）已立案线索",
         "clueCount": len(clues),
     }
+    revision_src = json.dumps(
+        {"meta": meta, "clues": clues, "images": images},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    revision = hashlib.sha256(revision_src.encode("utf-8")).hexdigest()[:16]
+    meta["revision"] = revision
+
 
     icon_paths = json.loads((ROOT / "icon_paths.json").read_text(encoding="utf-8"))
     seal, wordmark, subtitle, tieba = make_logo()
@@ -825,6 +839,19 @@ def main():
 
     OUT.write_text(html, encoding="utf-8")
 
+    manifest = {
+        "revision": revision,
+        "updatedAt": meta.get("updatedAt"),
+        "updatedLabel": updated_label,
+        "clueCount": len(clues),
+        "topId": clues[0]["id"] if clues else "",
+    }
+    manifest_path = SITE / "update.json"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     # persist transformed clues for the next incremental build
     (ROOT / "clues.json").write_text(json.dumps({
         "meta": meta,
@@ -842,6 +869,7 @@ def main():
     media_bytes = sum(f.stat().st_size for f in MEDIA.glob("*") if f.is_file())
     lines = [
         f"wrote {OUT} ({html_kb:.1f} KB)",
+        f"wrote {manifest_path} (revision {revision})",
         f"media: {MEDIA} ({media_bytes/1024/1024:.2f} MB, {len(images)} JPEG + logos)",
         f"clues: {len(clues)}  sample-posts(est): {sample_posts}  images: {len(images)}",
         f"no image: {no_image}",

@@ -330,11 +330,118 @@
       .mast { align-items: flex-start; }
       .updated, .back { padding-top: 8px; }
     }
+
+    .update-notice {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: min(440px, calc(100vw - 40px));
+      background: #F7F4EE;
+      color: #12141A;
+      border: 1px solid rgba(196, 163, 90, 0.48);
+      border-radius: 16px;
+      padding: 16px 16px 16px 20px;
+      box-shadow: 0 16px 40px rgba(18, 20, 26, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+    }
+    .update-notice.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .update-notice-text { min-width: 0; flex: 1 1 auto; }
+    .update-notice-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .update-notice-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      color: #7A7368;
+    }
+    .update-notice-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .update-later {
+      border: 0;
+      background: transparent;
+      color: #7A7368;
+      font-size: 15px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 980px;
+    }
+    .update-later:hover { color: #12141A; background: rgba(18, 20, 26, 0.04); }
+    .update-reload {
+      border: 0;
+      background: #12141A;
+      color: #F7F4EE;
+      font-size: 15px;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 980px;
+    }
+    .update-reload:hover { opacity: 0.88; }
+    .notify-opt {
+      position: fixed;
+      left: 20px;
+      bottom: 16px;
+      z-index: 10;
+      border: 0;
+      background: none;
+      color: #9A9388;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+    .notify-opt:hover { color: #5C574F; text-decoration: underline; }
+    .notify-opt[hidden] { display: none; }
+    @media (max-width: 800px) {
+      .update-notice {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        width: auto;
+        transform: translateY(10px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .update-notice.is-visible { transform: translateY(0); }
+      .update-notice-actions { justify-content: flex-end; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap" id="app"></div>
   <div class="lightbox" id="lightbox"><img alt="" /></div>
+  <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
+    <div class="update-notice-text">
+      <strong>台账有更新</strong>
+      <span>刷新页面即可看到新内容</span>
+    </div>
+    <div class="update-notice-actions">
+      <button type="button" class="update-later" id="update-later">稍后</button>
+      <button type="button" class="update-reload" id="update-reload">刷新查看</button>
+    </div>
+  </div>
+  <button type="button" class="notify-opt" id="notify-opt" hidden>页面在后台时也提醒</button>
   <script>
     const IMAGES = __IMAGES__;
     const CLUES = __CLUES__;
@@ -683,6 +790,85 @@
 
     window.addEventListener("hashchange", render);
     render();
+
+    (function setupUpdateNotice() {
+      const notice = document.getElementById("update-notice");
+      const opt = document.getElementById("notify-opt");
+      const reloadBtn = document.getElementById("update-reload");
+      const laterBtn = document.getElementById("update-later");
+      const loadedRevision = META && META.revision;
+      if (!notice || !reloadBtn || !laterBtn || !loadedRevision) return;
+
+      let pendingRevision = "";
+      let announced = false;
+
+      function showNotice() {
+        notice.classList.add("is-visible");
+        notice.setAttribute("aria-hidden", "false");
+        if (opt) opt.hidden = true;
+      }
+
+      function hideNotice() {
+        notice.classList.remove("is-visible");
+        notice.setAttribute("aria-hidden", "true");
+      }
+
+      function maybeDesktopNotify() {
+        if (!document.hidden) return;
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+          const n = new Notification("清澜书", { body: "台账有更新", tag: "ledger-update" });
+          n.onclick = function () {
+            window.focus();
+            n.close();
+          };
+        } catch (err) {}
+      }
+
+      function onUpdate(revision) {
+        if (announced) return;
+        announced = true;
+        pendingRevision = revision || "";
+        showNotice();
+        maybeDesktopNotify();
+      }
+
+      async function checkUpdate() {
+        try {
+          const res = await fetch("update.json?t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.revision && data.revision !== loadedRevision) {
+            onUpdate(data.revision);
+          }
+        } catch (err) {}
+      }
+
+      reloadBtn.addEventListener("click", function () {
+        const url = new URL(location.href);
+        url.searchParams.set("v", pendingRevision || String(Date.now()));
+        location.replace(url.toString());
+      });
+
+      laterBtn.addEventListener("click", function () {
+        hideNotice();
+      });
+
+      if (opt && "Notification" in window && Notification.permission === "default") {
+        opt.hidden = false;
+        opt.addEventListener("click", function () {
+          Notification.requestPermission().then(function () {
+            opt.hidden = true;
+          });
+        });
+      }
+
+      checkUpdate();
+      setInterval(checkUpdate, 60 * 1000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) checkUpdate();
+      });
+    })();
   </script>
 </body>
 </html>
