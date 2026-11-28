@@ -36,45 +36,65 @@ FIRST_ROUND = {
         PATROL / "2026-11-28/r2-slim/RIO_YOUN-2-HYBtZE2bEAAWPry.jpg",
         PATROL / "2026-11-28-r5/pulse/kitesrox-2126466601570672826-1.jpg",
     ],
-    "RAD-002": [
+    "RAD-025": [
         PATROL / "2026-11-28/ovowanx-01-HYJHR7Ga8AAIq1I.jpg",
         PATROL / "2026-11-28/ovowanx-02-HYJHSsxbUAE1fLp.jpg",
         PATROL / "2026-11-28/ovowanx-03-HYJHTWka8AAjH8z.jpg",
         PATROL / "2026-11-28/ovowanx-04-HYJHT6qbAAAPeo5.jpg",
     ],
-    "RAD-003": [PATROL / "2026-11-28/Zaukqbp-HYJPRryasAA_okl.jpg"],
-    "RAD-004": [PATROL / "2026-11-28/MIHUAJUN-HYGeBEZb0AAr6l6.jpg"],
-    "RAD-005": [
+    "RAD-032": [PATROL / "2026-11-28/Zaukqbp-HYJPRryasAA_okl.jpg"],
+    "RAD-008": [PATROL / "2026-11-28/MIHUAJUN-HYGeBEZb0AAr6l6.jpg"],
+    "RAD-007": [
         PATROL / "2026-11-28/reddit/tieba1.jpg",
         PATROL / "2026-11-28/reddit/tieba2.jpg",
     ],
     "RAD-006": [PATROL / "2026-11-28/reddit/bili.jpg"],
-    "RAD-007": [PATROL / "2026-11-28/NYang0912-HYJL2U0bgAA_jrR.jpg"],
-    "RAD-008": [PATROL / "2026-11-28/Littleleungg-HYJMS9QaYAAlSNj.jpg"],
-    "RAD-009": [
+    "RAD-027": [PATROL / "2026-11-28/NYang0912-HYJL2U0bgAA_jrR.jpg"],
+    "RAD-028": [PATROL / "2026-11-28/Littleleungg-HYJMS9QaYAAlSNj.jpg"],
+    "RAD-029": [
         PATROL / "2026-11-28/sheepyang01-01-HYJL7kKaQAA9g8Z.jpg",
         PATROL / "2026-11-28/sheepyang01-02-HYJL7kIbUAENuWh.jpg",
     ],
-    "RAD-010": [
+    "RAD-031": [
         PATROL / "2026-11-28/XiaotangN25419-01-HYJOBf_bUAIrA2G.jpg",
         PATROL / "2026-11-28/XiaotangN25419-02-HYJOEcOaoAAGJgd.jpg",
         PATROL / "2026-11-28/XiaotangN25419-03-HYJOHWiaoAAqwtI.jpg",
     ],
-    "RAD-011": [PATROL / "2026-11-28/r2-slim/IvyQian53-HYJKGhWaoAAsctg.jpg"],
-    "RAD-012": [
+    "RAD-026": [PATROL / "2026-11-28/r2-slim/IvyQian53-HYJKGhWaoAAsctg.jpg"],
+    "RAD-019": [
         # only non-document frames: 08 抖音作品页, 04 新浪网文, 09 X 主页; 05 is a news page
         PATROL / "2026-11-28/TEARS6767-08-HYJPIujbgAAkudR.jpg",
         PATROL / "2026-11-28/TEARS6767-04-HYJO-GDakAAuwgP.jpg",
         PATROL / "2026-11-28/TEARS6767-09-HYJPKFUaQAAf6pg.jpg",
     ],
-    "RAD-013": [
+    "RAD-030": [
         PATROL / "2026-11-28/jiaqian9412133-01-HYJNzosacAAQqq3.jpg",
         PATROL / "2026-11-28/jiaqian9412133-02-HYJNzorbIAEU99c.jpg",
     ],
-    "RAD-014": [PATROL / "2026-11-28/r2-slim/prince7ny-HYEjJNqa4AEkpjo.jpg"],
-    "RAD-015": [PATROL / "2026-11-28/r2-slim/lhzhilu-1-HYEmWlkb0AAPBXe.jpg"],
-    "RAD-016": [PATROL / "2026-11-28/r2-slim/limulu61-HYEpC6bXIAAZTYz.jpg"],
-    "RAD-017": [PATROL / "2026-11-28/r2-slim/HeTaoSuu-HYHQ3ZlaUAAyTHa.jpg"],
+    "RAD-003": [PATROL / "2026-11-28/r2-slim/prince7ny-HYEjJNqa4AEkpjo.jpg"],
+    "RAD-004": [PATROL / "2026-11-28/r2-slim/lhzhilu-1-HYEmWlkb0AAPBXe.jpg"],
+    "RAD-005": [PATROL / "2026-11-28/r2-slim/limulu61-HYEpC6bXIAAZTYz.jpg"],
+    "RAD-011": [PATROL / "2026-11-28/r2-slim/HeTaoSuu-HYHQ3ZlaUAAyTHa.jpg"],
+    "RAD-065": [
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-1.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-2.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-3.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-4.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-5.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-6.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-7.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-8.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-9.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-10.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-11.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-12.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-13.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-14.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-15.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-16.jpg",
+        PATROL / "2026-11-28-r13/pulse/ljusion-2126700508924801189-17.jpg",
+    ],
+    "RAD-066": [PATROL / "2026-11-28-r13/thread/KanagawaWave_1y7p7d2_prdz175jkd4i1.jpeg"],
 }
 
 # Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
@@ -97,7 +117,7 @@ EXCLUDE_SUBSTR = [
     "KanagawaWave_1y7mjmn_a4xnn4yzyc4i1",  # 纯实拍，非 App 界面
 ]
 
-# RAD-054 third image is the organ-donation registration card (filename not in the two allowed ones)
+# RAD-053 third image is the organ-donation registration card (filename not in the two allowed ones)
 RAD054_OK = {
     "KanagawaWave_1y7ekab_uj0myn5pla4i1.jpeg",
     "KanagawaWave_1y7ekab_2ehl2nppla4i1.jpeg",
@@ -406,7 +426,7 @@ def collect_images(clue: dict) -> tuple[list[Path], list[str]]:
     ordered = prefer_official(ordered)
     # Default cap stays 8 so previously published sets are unchanged.
     # A few later supplements are short image sequences and need a higher cap.
-    cap = {"RAD-029": 16, "RAD-052": 16, "RAD-064": 16}.get(clue["id"], 8)
+    cap = {"RAD-021": 16, "RAD-049": 16, "RAD-064": 16, "RAD-065": 17}.get(clue["id"], 8)
     if len(ordered) > cap:
         notes.append(f"配图由 {len(ordered)} 张收至 {cap} 张（优先靠前样本）")
         ordered = ordered[:cap]
@@ -684,17 +704,17 @@ def main():
             except Exception as e:
                 notes.append(f"无法编码 {p.name}: {e}")
         image_note = ""
-        if raw["id"] == "RAD-012":
+        if raw["id"] == "RAD-019":
             image_note = "本组含证件信息的判决书、合同与收据未入库，此处只展示抖音作品页、新浪网文与公开主页。"
-            special.append("RAD-012：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。")
-        if raw["id"] == "RAD-054":
+            special.append("RAD-019：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。")
+        if raw["id"] == "RAD-053":
             image_note = "含志愿登记卡编号与二维码的第三张截图未入库。"
-            special.append("RAD-054：去掉含登记凭证编号与二维码的截图，保留其余境外实图。")
-        if raw["id"] == "RAD-030":
+            special.append("RAD-053：去掉含登记凭证编号与二维码的截图，保留其余境外实图。")
+        if raw["id"] == "RAD-009":
             image_note = "含蓝底制服证件照的配图未入库。"
-        if raw["id"] == "RAD-032":
+        if raw["id"] == "RAD-023":
             image_note = "含证券交易账户界面的主页截图未入库。"
-            special.append("RAD-032：主页含证券账户界面，未展示该张；评论区截图已收入。")
+            special.append("RAD-023：主页含证券账户界面，未展示该张；评论区截图已收入。")
         if raw["id"] == "RAD-064":
             image_note = "群聊拼图因右侧含非界面实拍未入库，此处只展示笔记页与对话截图。"
             special.append("RAD-064：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。")

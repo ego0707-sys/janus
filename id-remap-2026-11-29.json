@@ -1,0 +1,682 @@
+{
+  "generatedAt": "2026-11-29 00:10 北京时间",
+  "rule": "按首次境外发现时间 foundAt 从早到晚赋号；相同时按旧 ID 升序稳定断先。年份 2026。补充样本不影响 foundAt 与编号。列表仍按 foundAt 倒序。",
+  "source": {
+    "liveSite": "https://ego0707-sys.github.io/janus/",
+    "repo": "https://github.com/ego0707-sys/janus",
+    "alignedWith": "release-v1.0.0 / live main（64 组，含第十二轮 RAD-064 及 RAD-052/029 补图）",
+    "metaUpdatedAt": "2026-11-28 22:45 北京时间"
+  },
+  "clueCount": 64,
+  "changedCount": 58,
+  "unchangedCount": 6,
+  "unchangedIds": [
+    "RAD-001",
+    "RAD-006",
+    "RAD-046",
+    "RAD-059",
+    "RAD-060",
+    "RAD-064"
+  ],
+  "mappingsChronological": [
+    {
+      "oldId": "RAD-001",
+      "newId": "RAD-001",
+      "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",
+      "foundAt": "11月26日 13:09",
+      "imageCount": 6,
+      "changed": false
+    },
+    {
+      "oldId": "RAD-038",
+      "newId": "RAD-002",
+      "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
+      "foundAt": "11月26日 15:01",
+      "imageCount": 5,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-014",
+      "newId": "RAD-003",
+      "title": "抖音主页「饼饼Sir」",
+      "foundAt": "11月27日 02:24",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-015",
+      "newId": "RAD-004",
+      "title": "抖音主页「童童子」",
+      "foundAt": "11月27日 02:38",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-016",
+      "newId": "RAD-005",
+      "title": "抖音作品页嵌入乌冬 X 帖",
+      "foundAt": "11月27日 02:49",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-006",
+      "newId": "RAD-006",
+      "title": "哔哩哔哩「小猿模玩」《国产海洋堂小熊维尼测评》",
+      "foundAt": "11月27日 09:22",
+      "imageCount": 1,
+      "changed": false
+    },
+    {
+      "oldId": "RAD-005",
+      "newId": "RAD-007",
+      "title": "百度贴吧 topeleven吧「强烈抗议游戏中出现青天白日旗」",
+      "foundAt": "11月27日 10:49",
+      "imageCount": 4,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-004",
+      "newId": "RAD-008",
+      "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
+      "foundAt": "11月27日 11:20",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-030",
+      "newId": "RAD-009",
+      "title": "抖音多个账号复用「加拿大没有奴隶」口号",
+      "foundAt": "11月27日 12:37",
+      "imageCount": 8,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-050",
+      "newId": "RAD-010",
+      "title": "抖音话题「明天很关键」及评论区复用",
+      "foundAt": "11月27日 14:42",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-017",
+      "newId": "RAD-011",
+      "title": "疑似抖音私信页「Key」",
+      "foundAt": "11月27日 15:02",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-036",
+      "newId": "RAD-012",
+      "title": "小红书评论区「亚太区最值得交往的华人女生」",
+      "foundAt": "11月27日 15:30",
+      "imageCount": 5,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-028",
+      "newId": "RAD-013",
+      "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
+      "foundAt": "11月27日 15:32",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-020",
+      "newId": "RAD-014",
+      "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
+      "foundAt": "11月27日 17:20",
+      "imageCount": 7,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-031",
+      "newId": "RAD-015",
+      "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
+      "foundAt": "11月27日 18:58",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-035",
+      "newId": "RAD-016",
+      "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
+      "foundAt": "11月27日 21:11",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-039",
+      "newId": "RAD-017",
+      "title": "小红书评论区「生理性喜欢」",
+      "foundAt": "11月27日 21:37",
+      "imageCount": 8,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-033",
+      "newId": "RAD-018",
+      "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
+      "foundAt": "11月27日 21:39",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-012",
+      "newId": "RAD-019",
+      "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
+      "foundAt": "11月27日 21:40",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-027",
+      "newId": "RAD-020",
+      "title": "抖音「□□漫剧」作品「6月的收益出来了」",
+      "foundAt": "11月27日 22:10",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-029",
+      "newId": "RAD-021",
+      "title": "小红书笔记「子宫外的世界好残酷」",
+      "foundAt": "11月27日 22:10",
+      "imageCount": 13,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-023",
+      "newId": "RAD-022",
+      "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
+      "foundAt": "11月27日 22:40",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-032",
+      "newId": "RAD-023",
+      "title": "抖音「熬鷹资本」主页及评论区投资话术",
+      "foundAt": "11月27日 22:45",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-022",
+      "newId": "RAD-024",
+      "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
+      "foundAt": "11月27日 23:15",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-002",
+      "newId": "RAD-025",
+      "title": "抖音图文「我瞒她的所有事」",
+      "foundAt": "11月27日 23:40",
+      "imageCount": 4,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-011",
+      "newId": "RAD-026",
+      "title": "小红书搜索页「澳洲的大蜘蛛」与「宁艺卓签售闭眼梗」",
+      "foundAt": "11月27日 23:52",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-007",
+      "newId": "RAD-027",
+      "title": "微博「地主家的流水账」徒步旅行九宫格",
+      "foundAt": "11月28日 00:00",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-008",
+      "newId": "RAD-028",
+      "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
+      "foundAt": "11月28日 00:11",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-009",
+      "newId": "RAD-029",
+      "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
+      "foundAt": "11月28日 00:11",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-013",
+      "newId": "RAD-030",
+      "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
+      "foundAt": "11月28日 00:12",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-010",
+      "newId": "RAD-031",
+      "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
+      "foundAt": "11月28日 00:13",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-003",
+      "newId": "RAD-032",
+      "title": "抖音图文「真谛」（@delicious～纯情燒）",
+      "foundAt": "11月28日 00:15",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-021",
+      "newId": "RAD-033",
+      "title": "小红书笔记「在商场里看到 ta 进男厕所了」及作者置顶说明",
+      "foundAt": "11月28日 00:59",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-018",
+      "newId": "RAD-034",
+      "title": "抖音搜索「平安夜日历」同款日历模板与「长津湖胜利纪念日」话术",
+      "foundAt": "11月28日 01:01",
+      "imageCount": 5,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-019",
+      "newId": "RAD-035",
+      "title": "抖音搜索「孙宇晨被封号」资讯整理页",
+      "foundAt": "11月28日 01:33",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-025",
+      "newId": "RAD-036",
+      "title": "小红书两篇同正文笔记「我等这篇帖子等了20年」与「之前上班的感觉到了大多数人都是空心人」",
+      "foundAt": "11月28日 02:21",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-026",
+      "newId": "RAD-037",
+      "title": "闲鱼搜索「美团不派单」多卖家同款卡/设置方案",
+      "foundAt": "11月28日 02:59",
+      "imageCount": 4,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-024",
+      "newId": "RAD-038",
+      "title": "小红书笔记「争取健身房女性权利」（账号「x小水不吃鱼」）",
+      "foundAt": "11月28日 03:15",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-034",
+      "newId": "RAD-039",
+      "title": "B 站搜索页「大肥鱼评论」与「鱼灾」话题",
+      "foundAt": "11月28日 05:41",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-037",
+      "newId": "RAD-040",
+      "title": "小红书店铺「高分资料库」售高考资料",
+      "foundAt": "11月28日 07:15",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-040",
+      "newId": "RAD-041",
+      "title": "小红书笔记「她的停车位」及评论「残疾人停车位」",
+      "foundAt": "11月28日 08:40",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-044",
+      "newId": "RAD-042",
+      "title": "哔哩哔哩「大象放映室」《激荡四十年·1989》弹幕为空",
+      "foundAt": "11月28日 09:00",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-041",
+      "newId": "RAD-043",
+      "title": "抖音评论区对照：苏超电动车与特斯拉飞行汽车",
+      "foundAt": "11月28日 10:00",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-042",
+      "newId": "RAD-044",
+      "title": "微博「法国漂」搬运虚构「街头排便权」台词（揭批/溯源）",
+      "foundAt": "11月28日 10:07",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-043",
+      "newId": "RAD-045",
+      "title": "小红书笔记「宿舍有一个社会化程度特别低的大小姐」",
+      "foundAt": "11月28日 10:08",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-046",
+      "newId": "RAD-046",
+      "title": "微博「丽丽的战争」回归帖及评论区",
+      "foundAt": "11月28日 11:22",
+      "imageCount": 3,
+      "changed": false
+    },
+    {
+      "oldId": "RAD-045",
+      "newId": "RAD-047",
+      "title": "小红书笔记「怎样让手表爱我们国家」",
+      "foundAt": "11月28日 11:34",
+      "imageCount": 4,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-047",
+      "newId": "RAD-048",
+      "title": "小红书「俊峰河畔」讨论电子科大跳楼传闻（揭批/溯源）",
+      "foundAt": "11月28日 12:00",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-052",
+      "newId": "RAD-049",
+      "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
+      "foundAt": "11月28日 12:30",
+      "imageCount": 10,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-048",
+      "newId": "RAD-050",
+      "title": "微信公众号「MHYYYYY」主页仍在更新",
+      "foundAt": "11月28日 12:32",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-049",
+      "newId": "RAD-051",
+      "title": "抖音作品「江青奢侈品」口述字幕（揭批/溯源）",
+      "foundAt": "11月28日 12:39",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-053",
+      "newId": "RAD-052",
+      "title": "哔哩哔哩「心海魂乡」《屠杀与暴力，欧美人喜爱这些的底层原因》",
+      "foundAt": "11月28日 12:54",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-054",
+      "newId": "RAD-053",
+      "title": "抖音作品转述微信群通知：校园器官捐献登记曝光（揭批/溯源）",
+      "foundAt": "11月28日 13:52",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-051",
+      "newId": "RAD-054",
+      "title": "小红书 Gemini / Google 家庭组拼车评论话术",
+      "foundAt": "11月28日 13:55",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-057",
+      "newId": "RAD-055",
+      "title": "闲鱼搜索历史页中的 GPT Plus「暗号」",
+      "foundAt": "11月28日 14:54",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-058",
+      "newId": "RAD-056",
+      "title": "微博 #papi酱# 作品页「下跪道歉」文案（揭批/溯源）",
+      "foundAt": "11月28日 14:55",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-056",
+      "newId": "RAD-057",
+      "title": "微博评论区讨论「杨兰兰」（新闻/溯源）",
+      "foundAt": "11月28日 16:00",
+      "imageCount": 4,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-055",
+      "newId": "RAD-058",
+      "title": "抖音直播「春城见一面」被封号（揭批/溯源）",
+      "foundAt": "11月28日 16:24",
+      "imageCount": 2,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-059",
+      "newId": "RAD-059",
+      "title": "抖音作品「康」字及相关搜索「康介石」、评论单字「周」「串」",
+      "foundAt": "11月28日 17:22",
+      "imageCount": 1,
+      "changed": false
+    },
+    {
+      "oldId": "RAD-060",
+      "newId": "RAD-060",
+      "title": "小红书笔记「当女性成为上位者，一定不会只想着自己」",
+      "foundAt": "11月28日 17:35",
+      "imageCount": 2,
+      "changed": false
+    },
+    {
+      "oldId": "RAD-063",
+      "newId": "RAD-061",
+      "title": "抖音搜索「阿富汗暂停女性大学教育」评论区拼图",
+      "foundAt": "11月28日 19:53",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-061",
+      "newId": "RAD-062",
+      "title": "抖音图文「如果我长成这样，你还愿意听我说话吗」及评论话术「带我打」",
+      "foundAt": "11月28日 19:54",
+      "imageCount": 3,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-062",
+      "newId": "RAD-063",
+      "title": "知乎问答「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性」",
+      "foundAt": "11月28日 19:57",
+      "imageCount": 1,
+      "changed": true
+    },
+    {
+      "oldId": "RAD-064",
+      "newId": "RAD-064",
+      "title": "小红书笔记「某热干面学校还请上道士了」及配套即时通讯对话/群聊（揭批/溯源）",
+      "foundAt": "11月28日 21:50",
+      "imageCount": 3,
+      "changed": false
+    }
+  ],
+  "oldToNew": {
+    "RAD-001": "RAD-001",
+    "RAD-038": "RAD-002",
+    "RAD-014": "RAD-003",
+    "RAD-015": "RAD-004",
+    "RAD-016": "RAD-005",
+    "RAD-006": "RAD-006",
+    "RAD-005": "RAD-007",
+    "RAD-004": "RAD-008",
+    "RAD-030": "RAD-009",
+    "RAD-050": "RAD-010",
+    "RAD-017": "RAD-011",
+    "RAD-036": "RAD-012",
+    "RAD-028": "RAD-013",
+    "RAD-020": "RAD-014",
+    "RAD-031": "RAD-015",
+    "RAD-035": "RAD-016",
+    "RAD-039": "RAD-017",
+    "RAD-033": "RAD-018",
+    "RAD-012": "RAD-019",
+    "RAD-027": "RAD-020",
+    "RAD-029": "RAD-021",
+    "RAD-023": "RAD-022",
+    "RAD-032": "RAD-023",
+    "RAD-022": "RAD-024",
+    "RAD-002": "RAD-025",
+    "RAD-011": "RAD-026",
+    "RAD-007": "RAD-027",
+    "RAD-008": "RAD-028",
+    "RAD-009": "RAD-029",
+    "RAD-013": "RAD-030",
+    "RAD-010": "RAD-031",
+    "RAD-003": "RAD-032",
+    "RAD-021": "RAD-033",
+    "RAD-018": "RAD-034",
+    "RAD-019": "RAD-035",
+    "RAD-025": "RAD-036",
+    "RAD-026": "RAD-037",
+    "RAD-024": "RAD-038",
+    "RAD-034": "RAD-039",
+    "RAD-037": "RAD-040",
+    "RAD-040": "RAD-041",
+    "RAD-044": "RAD-042",
+    "RAD-041": "RAD-043",
+    "RAD-042": "RAD-044",
+    "RAD-043": "RAD-045",
+    "RAD-046": "RAD-046",
+    "RAD-045": "RAD-047",
+    "RAD-047": "RAD-048",
+    "RAD-052": "RAD-049",
+    "RAD-048": "RAD-050",
+    "RAD-049": "RAD-051",
+    "RAD-053": "RAD-052",
+    "RAD-054": "RAD-053",
+    "RAD-051": "RAD-054",
+    "RAD-057": "RAD-055",
+    "RAD-058": "RAD-056",
+    "RAD-056": "RAD-057",
+    "RAD-055": "RAD-058",
+    "RAD-059": "RAD-059",
+    "RAD-060": "RAD-060",
+    "RAD-063": "RAD-061",
+    "RAD-061": "RAD-062",
+    "RAD-062": "RAD-063",
+    "RAD-064": "RAD-064"
+  },
+  "newToOld": {
+    "RAD-001": "RAD-001",
+    "RAD-002": "RAD-038",
+    "RAD-003": "RAD-014",
+    "RAD-004": "RAD-015",
+    "RAD-005": "RAD-016",
+    "RAD-006": "RAD-006",
+    "RAD-007": "RAD-005",
+    "RAD-008": "RAD-004",
+    "RAD-009": "RAD-030",
+    "RAD-010": "RAD-050",
+    "RAD-011": "RAD-017",
+    "RAD-012": "RAD-036",
+    "RAD-013": "RAD-028",
+    "RAD-014": "RAD-020",
+    "RAD-015": "RAD-031",
+    "RAD-016": "RAD-035",
+    "RAD-017": "RAD-039",
+    "RAD-018": "RAD-033",
+    "RAD-019": "RAD-012",
+    "RAD-020": "RAD-027",
+    "RAD-021": "RAD-029",
+    "RAD-022": "RAD-023",
+    "RAD-023": "RAD-032",
+    "RAD-024": "RAD-022",
+    "RAD-025": "RAD-002",
+    "RAD-026": "RAD-011",
+    "RAD-027": "RAD-007",
+    "RAD-028": "RAD-008",
+    "RAD-029": "RAD-009",
+    "RAD-030": "RAD-013",
+    "RAD-031": "RAD-010",
+    "RAD-032": "RAD-003",
+    "RAD-033": "RAD-021",
+    "RAD-034": "RAD-018",
+    "RAD-035": "RAD-019",
+    "RAD-036": "RAD-025",
+    "RAD-037": "RAD-026",
+    "RAD-038": "RAD-024",
+    "RAD-039": "RAD-034",
+    "RAD-040": "RAD-037",
+    "RAD-041": "RAD-040",
+    "RAD-042": "RAD-044",
+    "RAD-043": "RAD-041",
+    "RAD-044": "RAD-042",
+    "RAD-045": "RAD-043",
+    "RAD-046": "RAD-046",
+    "RAD-047": "RAD-045",
+    "RAD-048": "RAD-047",
+    "RAD-049": "RAD-052",
+    "RAD-050": "RAD-048",
+    "RAD-051": "RAD-049",
+    "RAD-052": "RAD-053",
+    "RAD-053": "RAD-054",
+    "RAD-054": "RAD-051",
+    "RAD-055": "RAD-057",
+    "RAD-056": "RAD-058",
+    "RAD-057": "RAD-056",
+    "RAD-058": "RAD-055",
+    "RAD-059": "RAD-059",
+    "RAD-060": "RAD-060",
+    "RAD-061": "RAD-063",
+    "RAD-062": "RAD-061",
+    "RAD-063": "RAD-062",
+    "RAD-064": "RAD-064"
+  },
+  "newFilingsAfterRemap": [
+    {
+      "id": "RAD-065",
+      "title": "抖音漫画「灭丽娟」（标注原作者「一只锅」）",
+      "foundAt": "11月28日 23:31",
+      "note": "第十三轮新立案，不是旧号重排。"
+    },
+    {
+      "id": "RAD-066",
+      "title": "哔哩哔哩手机端播放页：拆开的小熊维尼可动手办",
+      "foundAt": "11月28日 23:51",
+      "note": "第十三轮新立案，不是旧号重排。交叉引用 RAD-006 仍为重排后未变号的「小猿模玩 / 国产海洋堂小熊维尼测评」。"
+    }
+  ],
+  "noteOn065066": "RAD-065、RAD-066 是按发现时间接在已重排的 64 组之后的新立案，不是旧号重排。公开包现为 66 组。"
+}
