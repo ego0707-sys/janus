@@ -26,6 +26,17 @@ PATROL = Path(os.environ.get("JANUS_PATROL", "/workspace/radar-patrol"))
 RAW = ROOT / "clues-raw.json"
 OUT = SITE / "index.html"
 TEMPLATE = ROOT / "template.html"
+LEDGER = SITE / "ledger.json"
+FIREBASE_CONFIG = ROOT / "firebase-config.json"
+PUBLIC_FIREBASE_KEYS = {
+    "apiKey",
+    "authDomain",
+    "projectId",
+    "storageBucket",
+    "messagingSenderId",
+    "appId",
+    "measurementId",
+}
 
 # --- first-round files that were already on the live Page, not always in pending ---
 FIRST_ROUND = {
@@ -306,13 +317,13 @@ def file_index():
     if _INDEX is not None:
         return _INDEX
     by_name = {}
-    by_stem_prefix = {}
-    for p in PATROL.rglob("*"):
-        if not p.is_file():
-            continue
-        if p.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
-            continue
-        by_name.setdefault(p.name, []).append(p)
+    if PATROL.exists():
+        for p in PATROL.rglob("*"):
+            if not p.is_file():
+                continue
+            if p.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+                continue
+            by_name.setdefault(p.name, []).append(p)
     _INDEX = by_name
     return by_name
 
@@ -720,10 +731,143 @@ def transform_clue(raw: dict, img_keys: list[str], image_note: str) -> dict:
     }
 
 
+def load_previous_clues() -> dict:
+    """Published clue ids, pictures, and sample counts from the last build.
+
+    Used only to avoid dropping an already published ledger, and to notice a
+    later supplement. Missing sampleCount means "no baseline yet", not zero.
+    """
+    path = ROOT / "clues.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    out = {}
+    for clue in data.get("clues") or []:
+        cid = clue.get("id")
+        if not cid:
+            continue
+        images = [k for k in (clue.get("images") or []) if isinstance(k, str)]
+        image_count = clue.get("imageCount")
+        if not isinstance(image_count, int):
+            image_count = len(images)
+        sample_count = clue.get("sampleCount")
+        if not isinstance(sample_count, int):
+            sample_count = None
+        out[cid] = {
+            "images": images,
+            "imageCount": image_count,
+            "sampleCount": sample_count,
+            "supplementedAt": clue.get("supplementedAt") or "",
+        }
+    return out
+
+
+def published_sample_count(raw: dict, image_count: int) -> int:
+    """Stable sample total for supplement detection.
+
+    Links whose title says they do not count are skipped. When none remain,
+    the published pictures are the samples. A higher number on a later build
+    is a supplement; the number itself is not one.
+    """
+    n = 0
+    for link in raw.get("links") or []:
+        title = link.get("title") or ""
+        if "不计新样本" in title or "不计新的境内" in title:
+            continue
+        if not (link.get("href") or "").strip():
+            continue
+        n += 1
+    if n == 0:
+        return image_count
+    return n
+
+
+def supplemented_at(prev: dict, image_count: int, sample_count: int, updated_at: str) -> str:
+    """Keep an existing supplement time. Set one only when a count grows."""
+    current = (prev or {}).get("supplementedAt") or ""
+    prev_images = (prev or {}).get("imageCount")
+    prev_samples = (prev or {}).get("sampleCount")
+    grew = False
+    if isinstance(prev_images, int) and image_count > prev_images:
+        grew = True
+    if isinstance(prev_samples, int) and sample_count > prev_samples:
+        grew = True
+    if grew:
+        return updated_at or current
+    return current
+
+
+def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
+    """Never publish a site that drops an existing clue or a picture still on disk."""
+    by_id = {c["id"]: c for c in clues}
+    missing_ids = sorted(set(previous) - set(by_id))
+    if missing_ids:
+        raise SystemExit("拒绝删除已发布线索: " + ", ".join(missing_ids))
+    if previous:
+        def num(cid: str) -> int:
+            m = re.search(r"(\d+)", cid or "")
+            return int(m.group(1)) if m else 0
+        if max(num(c["id"]) for c in clues) < max(num(i) for i in previous):
+            raise SystemExit("拒绝回退线索编号")
+    for cid, prev in previous.items():
+        have = set(by_id[cid].get("images") or [])
+        for key in prev.get("images") or []:
+            if (MEDIA / f"{key}.jpg").is_file() and key not in have:
+                raise SystemExit(f"拒绝撤下已发布配图 {key}")
+
+
+def load_firebase_web_config():
+    """Public web config only. Refuse a service-account JSON."""
+    if not FIREBASE_CONFIG.exists():
+        return None
+    data = json.loads(FIREBASE_CONFIG.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SystemExit("src/firebase-config.json 必须是 JSON 对象")
+    if data.get("type") == "service_account" or "private_key" in data or "client_email" in data:
+        raise SystemExit(
+            "拒绝把服务账号密钥写入站点。src/firebase-config.json 只能放 Firebase Web 公开配置。"
+        )
+    extra = sorted(set(data) - PUBLIC_FIREBASE_KEYS)
+    if extra:
+        raise SystemExit("src/firebase-config.json 含非公开字段: " + ", ".join(extra))
+    return data
+
+
+def firebase_config_js(data) -> str:
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return blob.replace("<", "\\u003c")
+
+
+def mark_fonts_ready() -> bool:
+    """True when the machine has the fonts the published marks were drawn with."""
+    noto = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
+    noto_reg = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
+    inter = Path("/usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf")
+    return (noto.exists() or noto_reg.exists()) and inter.exists()
+
+
+def extract_js_json(html: str, const_name: str):
+    token = f"const {const_name} = "
+    i = html.find(token)
+    if i < 0:
+        return None
+    j = html.find(";\n", i)
+    if j < 0:
+        return None
+    try:
+        return json.loads(html[i + len(token):j])
+    except json.JSONDecodeError:
+        return None
+
+
 def main():
     raw_data = json.loads(RAW.read_text(encoding="utf-8"))
     raw_clues = raw_data["clues"]
     meta_in = raw_data["meta"]
+    previous = load_previous_clues()
 
     images = {}
     clues = []
@@ -732,20 +876,34 @@ def main():
     sample_posts = 0
     no_image = []
     image_notes_all = []
+    preserved_from_published = 0
 
     for raw in raw_clues:
         paths, notes = collect_images(raw)
         keys = []
-        for i, p in enumerate(paths, 1):
-            key = f"{raw['id'].lower()}-{i:02d}"
-            dest = MEDIA / f"{key}.jpg"
-            try:
-                if not dest.exists():
-                    export_jpeg(p, dest)
-                images[key] = media_url(key)
-                keys.append(key)
-            except Exception as e:
-                notes.append(f"无法编码 {p.name}: {e}")
+        if paths:
+            for i, p in enumerate(paths, 1):
+                key = f"{raw['id'].lower()}-{i:02d}"
+                dest = MEDIA / f"{key}.jpg"
+                try:
+                    if not dest.exists():
+                        export_jpeg(p, dest)
+                    images[key] = media_url(key)
+                    keys.append(key)
+                except Exception as e:
+                    notes.append(f"无法编码 {p.name}: {e}")
+        else:
+            # Source archive is absent. Keep pictures already published for this id.
+            prev_keys = (previous.get(raw["id"]) or {}).get("images") or []
+            for key in prev_keys:
+                dest = MEDIA / f"{key}.jpg"
+                if dest.is_file():
+                    images[key] = media_url(key)
+                    keys.append(key)
+                else:
+                    notes.append(f"已发布配图文件缺失 {key}")
+            if keys:
+                preserved_from_published += 1
         image_note = ""
         if raw["id"] == "RAD-020":
             image_note = "本组含证件信息的判决书、合同与收据未入库，此处只展示抖音作品页、新浪网文与公开主页。"
@@ -767,6 +925,17 @@ def main():
             no_image.append(raw["id"])
 
         clue = transform_clue(raw, keys, image_note)
+        sample_count = published_sample_count(raw, len(keys))
+        clue["imageCount"] = len(keys)
+        clue["sampleCount"] = sample_count
+        supplemented = supplemented_at(
+            previous.get(raw["id"]) or {},
+            len(keys),
+            sample_count,
+            meta_in.get("updatedAt") or "",
+        )
+        if supplemented:
+            clue["supplementedAt"] = supplemented
         # count unique overseas sample posts = number of links that are not marked 不计新样本 in title
         n_posts = 0
         for link in raw.get("links") or []:
@@ -792,6 +961,7 @@ def main():
         return int(m.group(1)) if m else 0
 
     clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)
+    assert_ledger_extends(previous, clues)
 
     # meta
     t = parse_dt(meta_in.get("updatedAt") or "")
@@ -812,23 +982,37 @@ def main():
     meta["revision"] = revision
 
 
-    icon_paths = json.loads((ROOT / "icon_paths.json").read_text(encoding="utf-8"))
-    seal, wordmark, subtitle, tieba = make_logo()
-    platforms = build_platforms(tieba, icon_paths, make_platform_marks())
+    reused_marks = False
+    platforms = None
+    if not mark_fonts_ready() and OUT.exists():
+        # Drawing marks with a fallback font would change the published page.
+        # Keep the marks already shipped when those fonts are not installed.
+        platforms = extract_js_json(OUT.read_text(encoding="utf-8"), "PLATFORMS")
+        if isinstance(platforms, list) and platforms:
+            reused_marks = True
+    if not reused_marks:
+        icon_paths = json.loads((ROOT / "icon_paths.json").read_text(encoding="utf-8"))
+        seal, wordmark, subtitle, tieba = make_logo()
+        platforms = build_platforms(tieba, icon_paths, make_platform_marks())
 
-    MEDIA.mkdir(parents=True, exist_ok=True)
-    (MEDIA / "logo-emblem.svg").write_text(seal, encoding="utf-8")
-    (MEDIA / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
-    (MEDIA / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
-    # keep a copy next to the builder for font-free rebuilds
-    (ROOT / "assets" / "logo-emblem.svg").write_text(seal, encoding="utf-8")
-    (ROOT / "assets" / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
-    (ROOT / "assets" / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
+        MEDIA.mkdir(parents=True, exist_ok=True)
+        (MEDIA / "logo-emblem.svg").write_text(seal, encoding="utf-8")
+        (MEDIA / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
+        (MEDIA / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
+        # keep a copy next to the builder for font-free rebuilds
+        (ROOT / "assets" / "logo-emblem.svg").write_text(seal, encoding="utf-8")
+        (ROOT / "assets" / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
+        (ROOT / "assets" / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
+    else:
+        MEDIA.mkdir(parents=True, exist_ok=True)
+
+    firebase_web = load_firebase_web_config()
 
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("__SEAL_URI__", "media/logo-emblem.svg")
     html = html.replace("__WORDMARK_URI__", "media/logo-wordmark.svg")
     html = html.replace("__SUBTITLE_URI__", "media/logo-subtitle.svg")
+    html = html.replace("__FIREBASE_CONFIG__", firebase_config_js(firebase_web))
     html = html.replace("__IMAGES__", json.dumps(images, ensure_ascii=False))
     html = html.replace("__CLUES__", json.dumps(clues, ensure_ascii=False))
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
@@ -846,10 +1030,20 @@ def main():
             raise SystemExit(f"branding chrome still contains {bad}")
     leftover = [t for t in (
         "__SEAL_URI__", "__WORDMARK_URI__", "__SUBTITLE_URI__",
+        "__FIREBASE_CONFIG__",
         "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__",
     ) if t in html]
     if leftover:
         raise SystemExit(f"unreplaced placeholders: {leftover}")
+    if "<strong>发现新线索</strong>" not in html or "刷新页面即可看到新内容" not in html:
+        raise SystemExit("页内更新提示文案被改掉了")
+    if "setInterval(checkUpdate, 60 * 1000)" not in html:
+        raise SystemExit("页内更新检查必须仍是 60 秒")
+    if "serviceWorker" in html or "pushManager" in html:
+        raise SystemExit("不要加入 Service Worker 或 Web Push")
+    list_fn = html.split("function listRowsHtml", 1)[-1].split("function renderListChrome", 1)[0]
+    if "有新样本" in list_fn:
+        raise SystemExit("列表行不能出现「有新样本」")
 
     OUT.write_text(html, encoding="utf-8")
 
@@ -863,6 +1057,29 @@ def main():
     manifest_path = SITE / "update.json"
     manifest_path.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    ledger = {
+        "schema": 1,
+        "revision": revision,
+        "updatedAt": meta.get("updatedAt"),
+        "updatedLabel": updated_label,
+        "clueCount": len(clues),
+        "topId": clues[0]["id"] if clues else "",
+        "clues": [
+            {
+                "id": c["id"],
+                "title": c.get("title") or "",
+                "imageCount": c.get("imageCount") or 0,
+                "sampleCount": c.get("sampleCount") or 0,
+                **({"supplementedAt": c["supplementedAt"]} if c.get("supplementedAt") else {}),
+            }
+            for c in clues
+        ],
+    }
+    LEDGER.write_text(
+        json.dumps(ledger, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -884,6 +1101,15 @@ def main():
     lines = [
         f"wrote {OUT} ({html_kb:.1f} KB)",
         f"wrote {manifest_path} (revision {revision})",
+        f"wrote {LEDGER} ({len(clues)} clues, supplements {sum(1 for c in clues if c.get('supplementedAt'))})",
+        f"preserved published pictures without source archive: {preserved_from_published}",
+        "firebase web config: "
+        + (
+            f"present ({firebase_web.get('projectId') or 'no projectId'})"
+            if firebase_web and any(str(v or '').strip() for v in firebase_web.values())
+            else "absent (login stays closed)"
+        ),
+        "platform marks: reused published" if reused_marks else "platform marks: drawn",
         f"media: {MEDIA} ({media_bytes/1024/1024:.2f} MB, {len(images)} JPEG + logos)",
         f"clues: {len(clues)}  sample-posts(est): {sample_posts}  images: {len(images)}",
         f"no image: {no_image}",

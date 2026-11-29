@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "revision": "b7e3c874ec61fefc",
+  "updatedAt": "2026-11-29 20:47 北京时间",
+  "updatedLabel": "11月29日 20:47",
+  "clueCount": 76,
+  "topId": "RAD-076",
+  "clues": [
+    {
+      "id": "RAD-076",
+      "title": "抖音多个账号将名称改为「2029年见」等，并以「时间胶囊」话术引导评论区留言后封存",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-075",
+      "title": "小红书笔记复用「颜值打分」量表及固定话题标签，并在评论区贴图求评价",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-074",
+      "title": "小红书插画笔记口号「以我时间为代价，请给予我力量」及评论话术「提示词是啥呀」",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-073",
+      "title": "小红书评论区多账号复用同一句「我就是生气资助男孩 条件再困难也膈应」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-072",
+      "title": "抖音搜索「霸凌」结果中多个账号发布同一条小巷对峙视频及「反对霸凌」话术",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-071",
+      "title": "抖音讣告「刁平同志一路走好」及主页「该用户被禁止发布作品」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-070",
+      "title": "小红书评论区「先美美包装拿到大结果…回国做女性向上账号」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-069",
+      "title": "抖音图文「你们见过最小的孕妇是多少岁？！」及评论区低龄怀孕说法",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-068",
+      "title": "抖音讣告「吾妹，享年二十三岁」及作者「讨厌分离」评论",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-067",
+      "title": "哔哩哔哩手机端播放页：拆开的小熊维尼可动手办",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-066",
+      "title": "抖音漫画「灭丽娟」（标注原作者「一只锅」）",
+      "imageCount": 17,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-065",
+      "title": "小红书笔记「某热干面学校还请上道士了」及配套即时通讯对话/群聊（揭批/溯源）",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-064",
+      "title": "知乎问答「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-063",
+      "title": "抖音图文「如果我长成这样，你还愿意听我说话吗」及评论话术「带我打」",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-062",
+      "title": "抖音搜索「阿富汗暂停女性大学教育」评论区拼图",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-061",
+      "title": "小红书笔记「当女性成为上位者，一定不会只想着自己」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-060",
+      "title": "抖音作品「康」字及相关搜索「康介石」、评论单字「周」「串」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-059",
+      "title": "抖音直播「春城见一面」被封号（揭批/溯源）",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-058",
+      "title": "微博评论区讨论「杨兰兰」（新闻/溯源）",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-057",
+      "title": "微博 #papi酱# 作品页「下跪道歉」文案（揭批/溯源）",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-056",
+      "title": "闲鱼搜索历史页中的 GPT Plus「暗号」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-055",
+      "title": "小红书 Gemini / Google 家庭组拼车评论话术",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-054",
+      "title": "抖音作品转述微信群通知：校园器官捐献登记曝光（揭批/溯源）",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-053",
+      "title": "哔哩哔哩「心海魂乡」《屠杀与暴力，欧美人喜爱这些的底层原因》",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-052",
+      "title": "抖音作品「江青奢侈品」口述字幕（揭批/溯源）",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-051",
+      "title": "微信公众号「MHYYYYY」主页仍在更新",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-050",
+      "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
+      "imageCount": 10,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-049",
+      "title": "小红书「俊峰河畔」讨论电子科大跳楼传闻（揭批/溯源）",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-048",
+      "title": "小红书笔记「怎样让手表爱我们国家」",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-047",
+      "title": "微博「丽丽的战争」回归帖及评论区",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-046",
+      "title": "小红书笔记「宿舍有一个社会化程度特别低的大小姐」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-045",
+      "title": "微博「法国漂」搬运虚构「街头排便权」台词（揭批/溯源）",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-044",
+      "title": "抖音评论区对照：苏超电动车与特斯拉飞行汽车",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-043",
+      "title": "哔哩哔哩「大象放映室」《激荡四十年·1989》弹幕为空",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-042",
+      "title": "小红书笔记「她的停车位」及评论「残疾人停车位」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-041",
+      "title": "小红书店铺「高分资料库」售高考资料",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-040",
+      "title": "B 站搜索页「大肥鱼评论」与「鱼灾」话题",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-039",
+      "title": "小红书笔记「争取健身房女性权利」（账号「x小水不吃鱼」）",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-038",
+      "title": "闲鱼搜索「美团不派单」多卖家同款卡/设置方案",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-037",
+      "title": "小红书两篇同正文笔记「我等这篇帖子等了20年」与「之前上班的感觉到了大多数人都是空心人」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-036",
+      "title": "抖音搜索「孙宇晨被封号」资讯整理页",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-035",
+      "title": "抖音搜索「平安夜日历」同款日历模板与「长津湖胜利纪念日」话术",
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-034",
+      "title": "小红书笔记「在商场里看到 ta 进男厕所了」及作者置顶说明",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-033",
+      "title": "抖音图文「真谛」（@delicious～纯情燒）",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-032",
+      "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-031",
+      "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-030",
+      "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-029",
+      "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-028",
+      "title": "微博「地主家的流水账」徒步旅行九宫格",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-027",
+      "title": "小红书搜索页「澳洲的大蜘蛛」与「宁艺卓签售闭眼梗」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-026",
+      "title": "抖音图文「我瞒她的所有事」",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-025",
+      "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-024",
+      "title": "抖音「熬鷹资本」主页及评论区投资话术",
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-023",
+      "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-022",
+      "title": "小红书笔记「子宫外的世界好残酷」",
+      "imageCount": 13,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-021",
+      "title": "抖音「□□漫剧」作品「6月的收益出来了」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-020",
+      "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
+      "imageCount": 3,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-019",
+      "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-018",
+      "title": "小红书评论区「生理性喜欢」",
+      "imageCount": 8,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-017",
+      "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-016",
+      "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
+      "imageCount": 3,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-015",
+      "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
+      "imageCount": 7,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-014",
+      "title": "小红书笔记「姐妹，高中辍学，逼自己一周学会 deepsuck、拿下英伟达ai软件工程师 offer，年薪80w」",
+      "imageCount": 2,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-013",
+      "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-012",
+      "title": "小红书评论区「亚太区最值得交往的华人女生」",
+      "imageCount": 5,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-011",
+      "title": "疑似抖音私信页「Key」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-010",
+      "title": "抖音话题「明天很关键」及评论区复用",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-009",
+      "title": "抖音多个账号复用「加拿大没有奴隶」口号",
+      "imageCount": 8,
+      "sampleCount": 6
+    },
+    {
+      "id": "RAD-008",
+      "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-007",
+      "title": "百度贴吧 topeleven吧「强烈抗议游戏中出现青天白日旗」",
+      "imageCount": 4,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-006",
+      "title": "哔哩哔哩「小猿模玩」《国产海洋堂小熊维尼测评》",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-005",
+      "title": "抖音作品页嵌入乌冬 X 帖",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-004",
+      "title": "抖音主页「童童子」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-003",
+      "title": "抖音主页「饼饼Sir」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-002",
+      "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
+      "imageCount": 5,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-001",
+      "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",
+      "imageCount": 6,
+      "sampleCount": 6
+    }
+  ]
+}
