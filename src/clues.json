@@ -4,7 +4,7 @@
     "updatedAt": "2026-11-30 02:25 北京时间",
     "sourceNote": "含至 11月30日 02:25（北京时间）已立案线索",
     "clueCount": 177,
-    "revision": "18caa23dac0a8cbb"
+    "revision": "47da22c21e32c1b1"
   },
   "clues": [
     {
@@ -3687,10 +3687,9 @@
         "rad-077-03",
         "rad-077-04",
         "rad-077-05",
-        "rad-077-06",
-        "rad-077-07"
+        "rad-077-06"
       ],
-      "imageCount": 7
+      "imageCount": 6
     },
     {
       "id": "RAD-076",
@@ -7120,7 +7119,7 @@
     "RAD-065：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。"
   ],
   "sample_posts": 225,
-  "image_count": 322,
+  "image_count": 321,
   "appeared_count": 0,
   "notes": [
     [
