@@ -135,13 +135,26 @@ FIRST_ROUND = {
         PATROL / "2026-11-29-r46/ledger-images/rad-075-02.jpg",
         PATROL / "2026-11-29-r46/ledger-images/rad-075-03.jpg",
     ],
-    "RAD-076": [
-        PATROL / "2026-11-29-r57/ledger-images/rad-076-01.jpg",
-    ],
 }
 
 # Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
 EXCLUDE_SUBSTR = [
+    # 2026-11-30 publish: do not ship these even if link-id scan or pending expands
+    "2127107324351533546-2",  # RAD-077 同帖露腰自拍
+    "luckyowl-douyin-live",  # RAD-175 奈奈直播间
+    "luckyowl-douyin-profile",  # RAD-175 奈奈主页备查
+    "tinker-douyin-baniye",  # RAD-111 同作品补充截图，不另附
+    "2127097500310114520-1",  # RAD-173 含两名儿童合影
+    "2127100720596095033",  # RAD-175 奈奈原帖配图
+    "2127058765660983753",  # RAD-125 直播间短装
+    "2127063481937690949",  # RAD-135 研究生证封面
+    "2127077822128931217",  # RAD-155 腿型商品图
+    "2127080757508342236",  # RAD-158 露背着装
+    "2127081137000583442",  # RAD-160 儿童面孔
+    "2127087926920327213",  # RAD-163 原一直播间短装
+    "winter-xhs-jkbra",  # RAD-110 含订单编号
+    "ndkywo-douyin-dem1pupu",  # RAD-113 泳装短装
+    "tsukiyue-bili-live",  # RAD-124 直播间短装
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",

@@ -1,14 +1,3580 @@
 {
   "meta": {
-    "updatedLabel": "11月29日 20:47",
-    "updatedAt": "2026-11-29 20:47 北京时间",
-    "sourceNote": "含至 11月29日 20:47（北京时间）已立案线索",
-    "clueCount": 76,
-    "revision": "7397a79b5631cb6b"
+    "updatedLabel": "11月30日 02:25",
+    "updatedAt": "2026-11-30 02:25 北京时间",
+    "sourceNote": "含至 11月30日 02:25（北京时间）已立案线索",
+    "clueCount": 177,
+    "revision": "18caa23dac0a8cbb"
   },
   "clues": [
     {
-      "id": "RAD-076",
+      "id": "RAD-177",
+      "title": "抖音推荐页 @王钦文「第7集｜北大卷王…钦文对话马兆远」",
+      "summary": "境外转发抖音推荐页作品截图，账号 @王钦文，标题可见「第7集｜北大卷王…钦文对话马兆远」。顶栏可见「关注／热点／昆明／直播／团购／商城／推荐」，合集「原点 The Origin」，推荐语「小蜗牛的育儿宝藏 推荐」。画面为两名成年男子对谈，未见儿童面孔。单条访谈截图仍收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 02:25",
+      "foundAtUncertain": false,
+      "account": "@Easycompany333",
+      "quote": "作品可见 @王钦文「第7集｜北大卷王…钦文对话马兆远」。合集「原点 The Origin」，推荐语「小蜗牛的育儿宝藏 推荐」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Easycompany333/status/2127106574464450951",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "作品可见 @王钦文「第7集｜北大卷王…钦文对话马兆远」。",
+        "合集「原点 The Origin」，推荐语「小蜗牛的育儿宝藏 推荐」。"
+      ],
+      "links": [
+        {
+          "label": "X · @Easycompany333 所转抖音推荐页 @王钦文作品（11月30日 02:25）",
+          "href": "https://x.com/Easycompany333/status/2127106574464450951"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 已核视为抖音推荐页作品。画面为两名成年男子对谈，未见儿童面孔。原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 02:25",
+          "text": "境外监测发现 https://x.com/Easycompany333/status/2127106574464450951（@Easycompany333，11月30日 02:25）。已核视为抖音推荐页作品，账号 @王钦文，标题可见「第7集｜北大卷王…钦文对话马兆远」。画面为两名成年男子对谈，未见儿童面孔。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "images": [
+        "rad-177-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-176",
+      "title": "评论区讨论 CZ／「华人之光」",
+      "summary": "境外转发一条视频笔记的评论区截图，讨论 CZ／「华人之光」。境外配文称抖音，界面更像小红书（可见「评论 85／赞 7666／收藏 545／播放」「去发布作品」、赞与踩、属地、输入框「有什么想法，展开说说」），平台暂不定死。名人／商业议论，不计入原生样本数。与「半夜抖音尺度」或「何猷君和by2妹妹」不是同一话题，不合并。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 02:20",
+      "foundAtUncertain": false,
+      "account": "@LY488ss",
+      "quote": "评论区可见与 CZ／「华人之光」相关的讨论。界面可见「评论 85／赞 7666／收藏 545／播放」「去发布作品」，输入框「有什么想法，展开说说」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LY488ss/status/2127105492166303847",
+      "lookupPlatform": "待核",
+      "domestic": "待站内回查",
+      "quotes": [
+        "评论区可见与 CZ／「华人之光」相关的讨论。",
+        "界面可见「评论 85／赞 7666／收藏 545／播放」「去发布作品」，输入框「有什么想法，展开说说」。"
+      ],
+      "links": [
+        {
+          "label": "X · @LY488ss 所转评论区（讨论 CZ／「华人之光」）（11月30日 02:20）",
+          "href": "https://x.com/LY488ss/status/2127105492166303847"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 已核视为同一条视频笔记评论区的两屏截图。原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 02:20",
+          "text": "境外监测发现 https://x.com/LY488ss/status/2127105492166303847（@LY488ss，11月30日 02:20）。境外配文称抖音，界面更像小红书，平台暂不定死。评论区讨论 CZ／「华人之光」。与「半夜抖音尺度」「何猷君和by2妹妹」不是同一话题，不合并。原页尚未在站内打开核对。本组不计入原生样本数。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。名人／商业议论，不计入原生样本数。平台暂不定死。",
+      "images": [
+        "rad-176-01",
+        "rad-176-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-175",
+      "title": "抖音直播间「奈奈」（抖音号 Sepotni_3）",
+      "summary": "境外转发抖音直播间截图，主播「奈奈」，抖音号 Sepotni_3。与已收录的「原一」「王甜心 studio」不是同一直播间。同帖所附主页截图只作备查。公开站不上图：直播画面偏暴露，无可用安全裁切，只保留文字条目。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 02:01",
+      "foundAtUncertain": false,
+      "account": "@Luckyowlkk1",
+      "quote": "直播间主播「奈奈」，抖音号 Sepotni_3。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Luckyowlkk1/status/2127100720596095033",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "直播间主播「奈奈」，抖音号 Sepotni_3。"
+      ],
+      "links": [
+        {
+          "label": "X · @Luckyowlkk1 所转抖音直播间（11月30日 02:01）",
+          "href": "https://x.com/Luckyowlkk1/status/2127100720596095033"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 公开站不上图。同帖主页截图只备查，不作为公开配图。原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 02:01",
+          "text": "境外监测发现 https://x.com/Luckyowlkk1/status/2127100720596095033（@Luckyowlkk1，11月30日 02:01）。已核验为抖音直播间，主播「奈奈」，抖音号 Sepotni_3。与已收录的「原一」「王甜心 studio」不是同一直播间。公开站不上图。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。公开站不上图。",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-174",
+      "title": "小红书评论区「半夜抖音尺度 > X」",
+      "summary": "境外转发小红书评论区截图，可见「半夜抖音尺度 > X」，以及「草原男人」相关评论。境外配文称抖音评论区，截图界面为小红书（可见「去发布作品」「有爱评论」等）。时政／揭批向，不计入原生样本数。与「何猷君和by2妹妹」不是同一话题，不合并。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 02:00",
+      "foundAtUncertain": false,
+      "account": "@kitesrox",
+      "quote": "半夜抖音尺度 > X",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/kitesrox/status/2127100277765611799",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "半夜抖音尺度 > X。",
+        "评论可见「草原男人说自己的幸运数字是896」「草原男人在上海举着纸干啥子」「草原男人你那天怎么一直在田安门广场坐着」。",
+        "界面可见「去发布作品」「有爱评论，说点儿好听的」。"
+      ],
+      "links": [
+        {
+          "label": "X · @kitesrox 所转小红书评论区（11月30日 02:00）",
+          "href": "https://x.com/kitesrox/status/2127100277765611799"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 已目视配图，确认是小红书评论区，未见证件或登录界面。原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 02:00",
+          "text": "境外监测发现 https://x.com/kitesrox/status/2127100277765611799（@kitesrox，11月30日 02:00）。境外配文称抖音评论区，截图界面为小红书。已目视确认是评论区截图，可见「半夜抖音尺度 > X」及「草原男人」相关评论。与「何猷君和by2妹妹」不是同一话题。原页尚未在站内打开核对。本组不计入原生样本数。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。时政／揭批向，不计入原生样本数。",
+      "images": [
+        "rad-174-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-173",
+      "title": "话题评论区「大家都在搜：何猷君和by2妹妹」",
+      "summary": "境外转发境内搜索话题评论区。平台尚未定死。明星八卦／揭批向，不计入原生样本数。含儿童合影的配图不进入公开站。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:48",
+      "foundAtUncertain": false,
+      "account": "@li_yang54583",
+      "quote": "「大家都在搜：何猷君和by2妹妹」话题评论区，可见约 2.0 万条评论。平台更像小红书或头条／抖音搜索评论，暂不定死。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/li_yang54583/status/2127097500310114520",
+      "lookupPlatform": "待核",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「大家都在搜：何猷君和by2妹妹」话题评论区，可见约 2.0 万条评论。",
+        "平台更像小红书或头条／抖音搜索评论，暂不定死。"
+      ],
+      "links": [
+        {
+          "label": "X · @li_yang54583 所转话题评论区（11月30日 01:48）",
+          "href": "https://x.com/li_yang54583/status/2127097500310114520"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:48",
+          "text": "境外监测发现 https://x.com/li_yang54583/status/2127097500310114520（@li_yang54583，11月30日 01:48）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。明星八卦／揭批向，不计入原生样本数。",
+      "images": [
+        "rad-173-01",
+        "rad-173-02",
+        "rad-173-03"
+      ],
+      "imageCount": 3
+    },
+    {
+      "id": "RAD-172",
+      "title": "哔哩哔哩推荐流作品卡「dsh插件-肥鱼月经？！肥鱼内分泌系统」",
+      "summary": "境外转发哔哩哔哩推荐流作品卡。与先前「酱洒」切片不是同一作品，单独建组。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "Reddit",
+      "foundAt": "11月30日 01:44",
+      "foundAtUncertain": false,
+      "account": "u/NoTouchConnect",
+      "quote": "作品卡封面「给肥鱼一套内分泌」；作品标题「dsh插件-肥鱼月经？！肥鱼内分泌系统」；UP「西天玄冰鸿运」，可见播放量 4.5万、评论 65、时长 01:42。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y8kls9/",
+      "lookupPlatform": "哔哩哔哩",
+      "domestic": "待站内回查",
+      "quotes": [
+        "作品卡封面「给肥鱼一套内分泌」；作品标题「dsh插件-肥鱼月经？！肥鱼内分泌系统」；UP「西天玄冰鸿运」，可见播放量 4.5万、评论 65、时长 01:42。"
+      ],
+      "links": [
+        {
+          "label": "Reddit · u/NoTouchConnect 所转 B 站推荐流作品卡（11月30日 01:44）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y8kls9/"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:44",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y8kls9/（u/NoTouchConnect，11月30日 01:44）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "images": [
+        "rad-172-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-171",
+      "title": "闲鱼商品页「孟古一喵」¥210「忽略重力飞行的猫」",
+      "summary": "境外转发闲鱼商品页。与「Gemini 年卡」交易页只是同类话题，不是同一张，单独建组。灰产向，不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:43",
+      "foundAtUncertain": false,
+      "account": "@258Aria",
+      "quote": "闲鱼商品页「孟古一喵」¥210，「美国抱回来的好猫，能忽略重力飞行」，31 人想要、308 人浏览。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/258Aria/status/2127096178286490022",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [
+        "闲鱼商品页「孟古一喵」¥210，「美国抱回来的好猫，能忽略重力飞行」，31 人想要、308 人浏览。"
+      ],
+      "links": [
+        {
+          "label": "X · @258Aria 所转闲鱼商品页（11月30日 01:43）",
+          "href": "https://x.com/258Aria/status/2127096178286490022"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:43",
+          "text": "境外监测发现 https://x.com/258Aria/status/2127096178286490022（@258Aria，11月30日 01:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。灰产向商品页，不计入原生样本数。",
+      "images": [
+        "rad-171-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-170",
+      "title": "抖音图文 @再也不hello「废废已废废」",
+      "summary": "境外转发抖音图文作品页。原帖尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:41",
+      "foundAtUncertain": false,
+      "account": "@niuniuovo0109",
+      "quote": "抖音图文作品页 @再也不hello「废废已废废#日常碎 #东北人」，外框为抖音作品页。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/niuniuovo0109/status/2127095495093092696",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "抖音图文作品页 @再也不hello「废废已废废#日常碎 #东北人」，外框为抖音作品页。"
+      ],
+      "links": [
+        {
+          "label": "X · @niuniuovo0109 所转抖音图文作品页（11月30日 01:41）",
+          "href": "https://x.com/niuniuovo0109/status/2127095495093092696"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:41",
+          "text": "境外监测发现 https://x.com/niuniuovo0109/status/2127095495093092696（@niuniuovo0109，11月30日 01:41）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "images": [
+        "rad-170-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-169",
+      "title": "抖音作品 @草莓味小仙女「成毅包上恩替身拍戏现场」",
+      "summary": "境外转发抖音作品页。娱乐／明星向，不计入原生样本数。原帖尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:34",
+      "foundAtUncertain": false,
+      "account": "@mzhtpv",
+      "quote": "抖音作品页 @草莓味小仙女「成毅包上恩替身拍戏现场 #英雄志 #替身演员」，画面字「替身 现在都不用真人」，赞 1.4万。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/mzhtpv/status/2127093826573701191",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "抖音作品页 @草莓味小仙女「成毅包上恩替身拍戏现场 #英雄志 #替身演员」，画面字「替身 现在都不用真人」，赞 1.4万。"
+      ],
+      "links": [
+        {
+          "label": "X · @mzhtpv 所转抖音作品页（11月30日 01:34）",
+          "href": "https://x.com/mzhtpv/status/2127093826573701191"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:34",
+          "text": "境外监测发现 https://x.com/mzhtpv/status/2127093826573701191（@mzhtpv，11月30日 01:34）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。娱乐／明星向，不计入原生样本数。",
+      "images": [
+        "rad-169-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-168",
+      "title": "哔哩哔哩评论区：「神鴉です」回复 @蒋校长日记",
+      "summary": "境外转发哔哩哔哩评论区截图。时政讨论，不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:32",
+      "foundAtUncertain": false,
+      "account": "@hina_officer",
+      "quote": "评论者「神鴉です」LV5，IP 福建，回复 @蒋校长日记，原文涉及「中共政府拍的」与「我国」的对照。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/hina_officer/status/2127093340894347460",
+      "lookupPlatform": "哔哩哔哩",
+      "domestic": "待站内回查",
+      "quotes": [
+        "评论者「神鴉です」LV5，IP 福建，回复 @蒋校长日记，原文涉及「中共政府拍的」与「我国」的对照。"
+      ],
+      "links": [
+        {
+          "label": "X · @hina_officer 所转 B 站评论区（11月30日 01:32）",
+          "href": "https://x.com/hina_officer/status/2127093340894347460"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:32",
+          "text": "境外监测发现 https://x.com/hina_officer/status/2127093340894347460（@hina_officer，11月30日 01:32）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。时政讨论，不计入原生样本数。",
+      "images": [
+        "rad-168-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-167",
+      "title": "小红书笔记「我就发张图什么也不说」（作者 mint）",
+      "summary": "境外转发一篇小红书笔记页。原帖尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:28",
+      "foundAtUncertain": false,
+      "account": "@Ameffoh",
+      "quote": "作者 mint，标题「我就发张图什么也不说」，二编「急死你们了」，标签「#明日方舟」「#终末地」，编辑于昨天 22:17 河北，赞 5206、藏…",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Ameffoh/status/2127092357850108090",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "作者 mint，标题「我就发张图什么也不说」，二编「急死你们了」，标签「#明日方舟」「#终末地」，编辑于昨天 22:17 河北，赞 5206、藏 103、评 441。"
+      ],
+      "links": [
+        {
+          "label": "X · @Ameffoh 所转小红书笔记（11月30日 01:28）",
+          "href": "https://x.com/Ameffoh/status/2127092357850108090"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:28",
+          "text": "境外监测发现 https://x.com/Ameffoh/status/2127092357850108090（@Ameffoh，11月30日 01:28）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "images": [
+        "rad-167-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-166",
+      "title": "闲鱼系统通知「发布违禁商品信息」",
+      "summary": "境外转发闲鱼系统通知页。收录但不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:23",
+      "foundAtUncertain": false,
+      "account": "@q188288",
+      "quote": "闲鱼系统通知「发布违禁商品信息」，引用「闲鱼社区违禁信息管理规范」中「危害国家安全、破坏政治与社会稳定的有害信息类」，提示 15 日内可申诉。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/q188288/status/2127091105212850476",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [
+        "闲鱼系统通知「发布违禁商品信息」，引用「闲鱼社区违禁信息管理规范」中「危害国家安全、破坏政治与社会稳定的有害信息类」，提示 15 日内可申诉。"
+      ],
+      "links": [
+        {
+          "label": "X · @q188288 所转闲鱼系统通知（11月30日 01:23）",
+          "href": "https://x.com/q188288/status/2127091105212850476"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:23",
+          "text": "境外监测发现 https://x.com/q188288/status/2127091105212850476（@q188288，11月30日 01:23）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。系统通知／风控提示，不计入原生样本数。",
+      "images": [
+        "rad-166-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-165",
+      "title": "微博「时代少年团-张真源」历史博「专业考试」及评论区",
+      "summary": "境外转发一条历史微博作品页及其评论。明星／粉丝向，不计入原生样本数。原帖尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:20",
+      "foundAtUncertain": false,
+      "account": "@Hhzzyhh",
+      "quote": "博主「时代少年团-张真源」，可见「专业考试 END」，转发 100万+、评论 11.6万、赞 96.5万。同一条历史博（22-1-7）及其回复计一条样本。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Hhzzyhh/status/2127090236970922060",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "博主「时代少年团-张真源」，可见「专业考试 END」，转发 100万+、评论 11.6万、赞 96.5万。",
+        "同一条历史博（22-1-7）及其回复计一条样本。"
+      ],
+      "links": [
+        {
+          "label": "X · @Hhzzyhh 所转微博作品页与评论（11月30日 01:20）",
+          "href": "https://x.com/Hhzzyhh/status/2127090236970922060"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:20",
+          "text": "境外监测发现 https://x.com/Hhzzyhh/status/2127090236970922060（@Hhzzyhh，11月30日 01:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。明星／粉丝向，不计入原生样本数。同一条历史博多次展示计 1 条境内样本。",
+      "images": [
+        "rad-165-01",
+        "rad-165-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-164",
+      "title": "闲鱼交易成功页「Gemini 3.1 Pro 官方直充年卡」成交价 25 元",
+      "summary": "境外转发闲鱼交易成功页。与先前闲鱼搜索 Gemini／家庭共享不是同一张，单独建组。公开文案不写订单号或支付宝交易号。灰产／揭批向交易页，不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:18",
+      "foundAtUncertain": false,
+      "account": "@ohouhou717",
+      "quote": "闲鱼交易成功页可见「Gemini 3.1 Pro 官方直充年卡」12 个月，标价 28 元，成交价 25 元，「不满意包退」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/ohouhou717/status/2127089706995192207",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [
+        "闲鱼交易成功页可见「Gemini 3.1 Pro 官方直充年卡」12 个月，标价 28 元，成交价 25 元，「不满意包退」。"
+      ],
+      "links": [
+        {
+          "label": "X · @ohouhou717 所转闲鱼交易成功页（已裁切）（11月30日 01:18）",
+          "href": "https://x.com/ohouhou717/status/2127089706995192207"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:18",
+          "text": "境外监测发现 https://x.com/ohouhou717/status/2127089706995192207（@ohouhou717，11月30日 01:18）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。灰产／揭批向交易页，不计入原生样本数。",
+      "images": [
+        "rad-164-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-163",
+      "title": "抖音直播间「原一」",
+      "summary": "境外转发抖音直播间截图，主播「原一」。公开站配图因着装敏感默认不上图，条目仍以文字收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 01:10",
+      "foundAtUncertain": false,
+      "account": "@chatjames8a",
+      "quote": "直播间主播「原一」，本场点赞 8835，挑战榜第 20 名；弹幕可见「汽水没有气」等。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/chatjames8a/status/2127087926920327213",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "直播间主播「原一」，本场点赞 8835，挑战榜第 20 名；弹幕可见「汽水没有气」等。"
+      ],
+      "links": [
+        {
+          "label": "X · @chatjames8a 所转抖音直播间（11月30日 01:10）",
+          "href": "https://x.com/chatjames8a/status/2127087926920327213"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 01:10",
+          "text": "境外监测发现 https://x.com/chatjames8a/status/2127087926920327213（@chatjames8a，11月30日 01:10）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本（直播间界面）。",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-162",
+      "title": "抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817",
+      "summary": "境外转发抖音相关界面截图：「抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:49",
+      "foundAtUncertain": false,
+      "account": "@Burt78146099",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Burt78146099/status/2127082574027919774",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Burt78146099 所转相关截图（11月30日 00:49）",
+          "href": "https://x.com/Burt78146099/status/2127082574027919774"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:49",
+          "text": "境外监测发现 https://x.com/Burt78146099/status/2127082574027919774（@Burt78146099，11月30日 00:49）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。父代理已同意新建组。 抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817。",
+      "images": [
+        "rad-162-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-161",
+      "title": "百度贴吧 kimi吧：「希望kimi官方能尽快出个公告」",
+      "summary": "境外转发百度贴吧相关界面截图：「百度贴吧 kimi吧：「希望kimi官方能尽快出个公告」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:46",
+      "foundAtUncertain": false,
+      "account": "@dell1144",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/dell1144/status/2127081769690452044",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @dell1144 所转相关截图（11月30日 00:46）",
+          "href": "https://x.com/dell1144/status/2127081769690452044"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:46",
+          "text": "境外监测发现 https://x.com/dell1144/status/2127081769690452044（@dell1144，11月30日 00:46）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-161-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-160",
+      "title": "抖音评论区，字幕「比如我吃手指，我扶他」",
+      "summary": "境外转发抖音相关界面截图：「抖音评论区，字幕「比如我吃手指，我扶他」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:43",
+      "foundAtUncertain": false,
+      "account": "@hainan081",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/hainan081/status/2127081137000583442",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @hainan081 所转相关截图（11月30日 00:43）",
+          "href": "https://x.com/hainan081/status/2127081137000583442"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:43",
+          "text": "境外监测发现 https://x.com/hainan081/status/2127081137000583442（@hainan081，11月30日 00:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。父代理已同意新建组。 抖音评论区，字幕「比如我吃手指，我扶他」",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-159",
+      "title": "抖音故事／图文观看页「孙政ayden」",
+      "summary": "境外转发抖音相关界面截图：「抖音故事／图文观看页「孙政ayden」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:43",
+      "foundAtUncertain": false,
+      "account": "@SakUrAmauY0ru",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/SakUrAmauY0ru/status/2127080939440484481",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @SakUrAmauY0ru 所转相关截图（11月30日 00:43）",
+          "href": "https://x.com/SakUrAmauY0ru/status/2127080939440484481"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:43",
+          "text": "境外监测发现 https://x.com/SakUrAmauY0ru/status/2127080939440484481（@SakUrAmauY0ru，11月30日 00:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／明星／揭批向，不计入原生样本数。",
+      "images": [
+        "rad-159-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-158",
+      "title": "抖音图文 @我骂你算奖励「我那么努力 在你生命中留下的痕迹」",
+      "summary": "境外转发抖音相关界面截图：「抖音图文 @我骂你算奖励「我那么努力 在你生命中留下的痕迹」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:42",
+      "foundAtUncertain": false,
+      "account": "@Veritas135",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Veritas135/status/2127080757508342236",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Veritas135 所转相关截图（11月30日 00:42）",
+          "href": "https://x.com/Veritas135/status/2127080757508342236"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:42",
+          "text": "境外监测发现 https://x.com/Veritas135/status/2127080757508342236（@Veritas135，11月30日 00:42）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。画面露背，无证件；公开网站配图需另行判断是否适宜。与「张过分」「爱上春丽」「W.J.L」不是同一作品。父代理已同意新建组。 抖音图文 @我骂你算奖励「我那么努力 在你生命中留下的痕迹」",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-157",
+      "title": "小红书笔记「光影与星空的碰撞」（作者「临渊羡鱼」）",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「光影与星空的碰撞」（作者「临渊羡鱼」）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:40",
+      "foundAtUncertain": false,
+      "account": "@zli44124",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/zli44124/status/2127080200811016683",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @zli44124 所转相关截图（11月30日 00:40）",
+          "href": "https://x.com/zli44124/status/2127080200811016683"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:40",
+          "text": "境外监测发现 https://x.com/zli44124/status/2127080200811016683（@zli44124，11月30日 00:40）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。父代理已同意新建组。 小红书笔记「光影与星空的碰撞」（作者「临渊羡鱼」）",
+      "images": [
+        "rad-157-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-156",
+      "title": "小红书评论区：「天津女孩发明带馅的馒头」",
+      "summary": "境外转发小红书（图2 评论区已目视确认）；图1 为津云新闻出镜画面相关界面截图：「小红书评论区：「天津女孩发明带馅的馒头」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "Reddit",
+      "foundAt": "11月30日 00:35",
+      "foundAtUncertain": false,
+      "account": "r/KanagawaWave",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y8iw87/",
+      "lookupPlatform": "小红书（图2 评论区已目视确认）；图1 为津云新闻出镜画面",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "Reddit · r/KanagawaWave 所转相关截图（11月30日 00:35）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y8iw87/"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:35",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y8iw87/（r/KanagawaWave，11月30日 00:35）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-156-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-155",
+      "title": "淘宝商品「丰大腿内侧硅胶垫腿型矫正直腿贴」",
+      "summary": "境外转发淘宝相关界面截图：「淘宝商品「丰大腿内侧硅胶垫腿型矫正直腿贴」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:30",
+      "foundAtUncertain": false,
+      "account": "@TnThaohaochi",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/TnThaohaochi/status/2127077822128931217",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @TnThaohaochi 所转相关截图（11月30日 00:30）",
+          "href": "https://x.com/TnThaohaochi/status/2127077822128931217"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:30",
+          "text": "境外监测发现 https://x.com/TnThaohaochi/status/2127077822128931217（@TnThaohaochi，11月30日 00:30）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。公开站因商品图敏感默认不上图。",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-154",
+      "title": "小红书地点页／话题截图：「八二高地抗战纪念碑」「南京天隆寺」（界面部分待核）",
+      "summary": "境外转发小红书（地点页留言样式）；前两张或经公众号／图文转载编排，未见明确 Logo，亦不排除微信公众号相关界面截图：「小红书地点页／话题截图：「八二高地抗战纪念碑」「南京天隆寺」（界面部分待核）」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "Reddit",
+      "foundAt": "11月30日 00:27",
+      "foundAtUncertain": false,
+      "account": "r/KanagawaWave",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y8ipc2/",
+      "lookupPlatform": "小红书（地点页留言样式）；前两张或经公众号、图文转载编排，未见明确 Logo，亦不排除微信公众号",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "Reddit · r/KanagawaWave 所转相关截图（11月30日 00:27）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y8ipc2/"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:27",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y8ipc2/（r/KanagawaWave，11月30日 00:27）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。主题涉及民间纪念碑被拆除，或带时事／揭批属性，不计入原生样本数。单账号单条，仍应入账。与同一境外账号后来的 1y8iw87 不是同一画面，不并组。 小红书地点页／话题截图：「八二高地抗战纪念碑」「南京天隆寺」（界面部分待核）",
+      "images": [
+        "rad-154-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-153",
+      "title": "抖音分享卡 @悲剧曲司「#情侣通话记录 #橹穆」",
+      "summary": "境外转发抖音相关界面截图：「抖音分享卡 @悲剧曲司「#情侣通话记录 #橹穆」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:21",
+      "foundAtUncertain": false,
+      "account": "@z1031111",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/z1031111/status/2127075559448727753",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @z1031111 所转相关截图（11月30日 00:21）",
+          "href": "https://x.com/z1031111/status/2127075559448727753"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:21",
+          "text": "境外监测发现 https://x.com/z1031111/status/2127075559448727753（@z1031111，11月30日 00:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音分享卡 @悲剧曲司「#情侣通话记录 #橹穆」",
+      "images": [
+        "rad-153-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-152",
+      "title": "Threads 外框内嵌小红书／天猫／闲鱼「药盒」比价卡",
+      "summary": "境外转发一张外框为 Threads 的截图，内嵌可见小红书商品页、天猫比价卡与闲鱼个人闲置卡。揭批／比价投诉，不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:19",
+      "foundAtUncertain": false,
+      "account": "@huang3feng",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/huang3feng/status/2127075006140289031",
+      "lookupPlatform": "小红书、天猫、闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @huang3feng 所转相关截图（11月30日 00:19）",
+          "href": "https://x.com/huang3feng/status/2127075006140289031"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:19",
+          "text": "境外监测发现 https://x.com/huang3feng/status/2127075006140289031（@huang3feng，11月30日 00:19）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。揭批／比价投诉，不计入原生样本数。",
+      "images": [
+        "rad-152-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-151",
+      "title": "闲鱼商品「把屎抹领导脸上」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼商品「把屎抹领导脸上」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:19",
+      "foundAtUncertain": false,
+      "account": "@HYhongyu8、@ynggu2548245",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/HYhongyu8/status/2127075000285028837",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @HYhongyu8 所转相关截图（11月30日 00:19）",
+          "href": "https://x.com/HYhongyu8/status/2127075000285028837"
+        },
+        {
+          "label": "X · @ynggu2548245 所转同一闲鱼服务页（补充）（11月30日 01:32）",
+          "href": "https://x.com/ynggu2548245/status/2127093230307352853"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "",
+          "text": "境外样本出现于 11月30日 00:19 至 11月30日 01:32。"
+        },
+        {
+          "time": "11月30日 00:19",
+          "text": "境外监测发现 https://x.com/HYhongyu8/status/2127075000285028837（@HYhongyu8，11月30日 00:19）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。宣泄／恶搞商品页，可计 1 条境内样本。与同账号「闲鱼为什么这么恶心」不是同一作品，不并组。 闲鱼商品「把屎抹领导脸上」",
+      "images": [
+        "rad-151-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-150",
+      "title": "抖音图文 @W.J.L「我爱上一张脸 失去所有底线展开」",
+      "summary": "境外转发抖音相关界面截图：「抖音图文 @W.J.L「我爱上一张脸 失去所有底线展开」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:19",
+      "foundAtUncertain": false,
+      "account": "@cuteyubb",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/cuteyubb/status/2127074971008770412",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @cuteyubb 所转相关截图（11月30日 00:19）",
+          "href": "https://x.com/cuteyubb/status/2127074971008770412"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:19",
+          "text": "境外监测发现 https://x.com/cuteyubb/status/2127074971008770412（@cuteyubb，11月30日 00:19）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与「张过分」「爱上春丽」不是同一作品。 抖音图文 @W.J.L「我爱上一张脸 失去所有底线展开」",
+      "images": [
+        "rad-150-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-149",
+      "title": "闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:11",
+      "foundAtUncertain": false,
+      "account": "@PpGg1414559",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/PpGg1414559/status/2127072873898737876",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @PpGg1414559 所转相关截图（11月30日 00:11）",
+          "href": "https://x.com/PpGg1414559/status/2127072873898737876"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:11",
+          "text": "境外监测发现 https://x.com/PpGg1414559/status/2127072873898737876（@PpGg1414559，11月30日 00:11）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与 RAD-054 主题相近，平台不同，不并入。也不与 Pixel 7 组合并。 闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页。",
+      "images": [
+        "rad-149-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-148",
+      "title": "小红书「收到的赞和收藏」通知页",
+      "summary": "境外转发小红书相关界面截图：「小红书「收到的赞和收藏」通知页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:05",
+      "foundAtUncertain": false,
+      "account": "@yunbiyun",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/yunbiyun/status/2127071387273798125",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @yunbiyun 所转相关截图（11月30日 00:05）",
+          "href": "https://x.com/yunbiyun/status/2127071387273798125"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:05",
+          "text": "境外监测发现 https://x.com/yunbiyun/status/2127071387273798125（@yunbiyun，11月30日 00:05）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。通知页属境内应用界面，可计 1 条境内样本。 小红书「收到的赞和收藏」通知页。",
+      "images": [
+        "rad-148-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-147",
+      "title": "B 站作品「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」",
+      "summary": "境外转发B站相关界面截图：「B 站作品「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月30日 00:03",
+      "foundAtUncertain": false,
+      "account": "@BlackManbn",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/BlackManbn/status/2127071020570018200",
+      "lookupPlatform": "B站",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @BlackManbn 所转相关截图（11月30日 00:03）",
+          "href": "https://x.com/BlackManbn/status/2127071020570018200"
+        },
+        {
+          "label": "X · @BlackManbn 所转相关截图（11月30日 00:03）",
+          "href": "https://x.com/BlackManbn/status/2127071087100129519"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月30日 00:03",
+          "text": "境外监测发现 https://x.com/BlackManbn/status/2127071020570018200（@BlackManbn，11月30日 00:03）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。产品入驻／传播向，可计 1 条境内样本。同一账号两条、同一张图，计一个境外账号。 B 站作品「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」",
+      "images": [
+        "rad-147-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-146",
+      "title": "抖音作品「也请你留给我一些颜面 #阿富汗女性」显示「禁止播放」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品「也请你留给我一些颜面 #阿富汗女性」显示「禁止播放」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:59",
+      "foundAtUncertain": false,
+      "account": "@shayebuxingpepc",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/shayebuxingpepc/status/2127069990893588698",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @shayebuxingpepc 所转相关截图（11月29日 23:59）",
+          "href": "https://x.com/shayebuxingpepc/status/2127069990893588698"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:59",
+          "text": "境外监测发现 https://x.com/shayebuxingpepc/status/2127069990893588698（@shayebuxingpepc，11月29日 23:59）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-146-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-145",
+      "title": "百度贴吧「雷顿教授吧」进吧页及吧规",
+      "summary": "境外转发百度贴吧相关界面截图：「百度贴吧「雷顿教授吧」进吧页及吧规」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:58",
+      "foundAtUncertain": false,
+      "account": "@hown2008",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/hown2008/status/2127069659308654817",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @hown2008 所转相关截图（11月29日 23:58）",
+          "href": "https://x.com/hown2008/status/2127069659308654817"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:58",
+          "text": "境外监测发现 https://x.com/hown2008/status/2127069659308654817（@hown2008，11月29日 23:58）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与后文 kimi吧不是同一吧，不并组。 百度贴吧「雷顿教授吧」进吧页及吧规。",
+      "images": [
+        "rad-145-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-144",
+      "title": "小红书笔记「论婚后睡裙的重要性」（作者「深夜缚光社」）",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「论婚后睡裙的重要性」（作者「深夜缚光社」）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:57",
+      "foundAtUncertain": false,
+      "account": "@hlxf99",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/hlxf99/status/2127069335147663415",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @hlxf99 所转相关截图（11月29日 23:57）",
+          "href": "https://x.com/hlxf99/status/2127069335147663415"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:57",
+          "text": "境外监测发现 https://x.com/hlxf99/status/2127069335147663415（@hlxf99，11月29日 23:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。笔记+评论页可入账，计 1 条境内样本。另有一张实拍不入库、不附原图。 小红书笔记「论婚后睡裙的重要性」（作者「深夜缚光社」）",
+      "images": [
+        "rad-144-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-143",
+      "title": "抖音图文 @爱上春丽「#riize #漫画」",
+      "summary": "境外转发抖音相关界面截图：「抖音图文 @爱上春丽「#riize #漫画」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:49",
+      "foundAtUncertain": false,
+      "account": "@Eiki_TT",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Eiki_TT/status/2127067395328217484",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Eiki_TT 所转相关截图（11月29日 23:49）",
+          "href": "https://x.com/Eiki_TT/status/2127067395328217484"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:49",
+          "text": "境外监测发现 https://x.com/Eiki_TT/status/2127067395328217484（@Eiki_TT，11月29日 23:49）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一作品多图，计 1 条境内样本。 抖音图文 @爱上春丽「#riize #漫画」",
+      "images": [
+        "rad-143-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-142",
+      "title": "小红书笔记「女生真的爱吃香蕉吗」及评论区",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「女生真的爱吃香蕉吗」及评论区」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:47",
+      "foundAtUncertain": false,
+      "account": "@Amfe1U",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Amfe1U/status/2127066916200304979",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Amfe1U 所转相关截图（11月29日 23:47）",
+          "href": "https://x.com/Amfe1U/status/2127066916200304979"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:47",
+          "text": "境外监测发现 https://x.com/Amfe1U/status/2127066916200304979（@Amfe1U，11月29日 23:47）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书笔记「女生真的爱吃香蕉吗」及评论区。",
+      "images": [
+        "rad-142-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-141",
+      "title": "闲鱼搜索「gemini」「geminini年卡学生」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼搜索「gemini」「geminini年卡学生」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:43",
+      "foundAtUncertain": false,
+      "account": "@RayWang574364",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/RayWang574364/status/2127066016677245205",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @RayWang574364 所转相关截图（11月29日 23:43）",
+          "href": "https://x.com/RayWang574364/status/2127066016677245205"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:43",
+          "text": "境外监测发现 https://x.com/RayWang574364/status/2127066016677245205（@RayWang574364，11月29日 23:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与 RAD-054、RAD-055 主题相近，形态不同，不并入，只作交叉参见。 闲鱼搜索「gemini」「geminini年卡学生」",
+      "images": [
+        "rad-141-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-140",
+      "title": "历史微博「人民日报」评论区（约 2012–2013）",
+      "summary": "境外转发微博相关界面截图：「历史微博「人民日报」评论区（约 2012–2013）」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:43",
+      "foundAtUncertain": false,
+      "account": "@GFWfrog",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/GFWfrog/status/2127065928206848177",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @GFWfrog 所转相关截图（11月29日 23:43）",
+          "href": "https://x.com/GFWfrog/status/2127065928206848177"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:43",
+          "text": "境外监测发现 https://x.com/GFWfrog/status/2127065928206848177（@GFWfrog，11月29日 23:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-140-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-139",
+      "title": "英文界面直播间「陆远」",
+      "summary": "境外转发英文界面直播间截图，主播「陆远」，可见礼物榜、评论与「entered the Live room」。平台更像小红书国际站／英文界面，暂不完全定死。两境外账号转发同一张图，不另建组。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:41",
+      "foundAtUncertain": false,
+      "account": "@Gueubg、@violetzz97",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Gueubg/status/2127065414865989794",
+      "lookupPlatform": "待核",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Gueubg 所转相关截图（11月29日 23:41）",
+          "href": "https://x.com/Gueubg/status/2127065414865989794"
+        },
+        {
+          "label": "X · @violetzz97 所转相关截图（11月29日 23:41）",
+          "href": "https://x.com/violetzz97/status/2127066612243267739"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:41",
+          "text": "境外监测发现 https://x.com/Gueubg/status/2127065414865989794（@Gueubg，11月29日 23:41）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。两境外账号转发同一张图，不计两个境内账号。",
+      "images": [
+        "rad-139-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-138",
+      "title": "小红书「普通话考试资料」商品与相关笔记",
+      "summary": "境外转发小红书相关界面截图：「小红书「普通话考试资料」商品与相关笔记」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:39",
+      "foundAtUncertain": false,
+      "account": "@WolfMoneyNotes",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/WolfMoneyNotes/status/2127064927462629593",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @WolfMoneyNotes 所转相关截图（11月29日 23:39）",
+          "href": "https://x.com/WolfMoneyNotes/status/2127064927462629593"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:39",
+          "text": "境外监测发现 https://x.com/WolfMoneyNotes/status/2127064927462629593（@WolfMoneyNotes，11月29日 23:39）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书「普通话考试资料」商品与相关笔记。",
+      "images": [
+        "rad-138-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-137",
+      "title": "闲鱼「我卖出的」小米 civi2 两单",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼「我卖出的」小米 civi2 两单」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:39",
+      "foundAtUncertain": false,
+      "account": "@0xKillCoin",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/0xKillCoin/status/2127064920940515663",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @0xKillCoin 所转相关截图（11月29日 23:39）",
+          "href": "https://x.com/0xKillCoin/status/2127064920940515663"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:39",
+          "text": "境外监测发现 https://x.com/0xKillCoin/status/2127064920940515663（@0xKillCoin，11月29日 23:39）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。卖家后台／订单列表属境内应用界面，可计 1 条境内样本。 闲鱼「我卖出的」小米 civi2 两单。",
+      "images": [
+        "rad-137-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-136",
+      "title": "淘宝商品「克劳德验」¥888 起",
+      "summary": "境外转发淘宝相关界面截图：「淘宝商品「克劳德验」¥888 起」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:38",
+      "foundAtUncertain": false,
+      "account": "@gaoyy9",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/gaoyy9/status/2127064582426616068",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @gaoyy9 所转相关截图（11月29日 23:38）",
+          "href": "https://x.com/gaoyy9/status/2127064582426616068"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:38",
+          "text": "境外监测发现 https://x.com/gaoyy9/status/2127064582426616068（@gaoyy9，11月29日 23:38）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与 RAD-015 主题相关，平台和形态都不同，不并入，只作交叉参见。 淘宝商品「克劳德验」¥888 起。",
+      "images": [
+        "rad-136-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-135",
+      "title": "闲鱼搜索「清华」的商品详情（图中有研究生证封面）",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼搜索「清华」的商品详情（图中有研究生证封面）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:33",
+      "foundAtUncertain": false,
+      "account": "@xmeaomao57837",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/xmeaomao57837/status/2127063481937690949",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @xmeaomao57837 所转相关截图（11月29日 23:33）",
+          "href": "https://x.com/xmeaomao57837/status/2127063481937690949"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:33",
+          "text": "境外监测发现 https://x.com/xmeaomao57837/status/2127063481937690949（@xmeaomao57837，11月29日 23:33）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。商品页框架可入账，计 1 条境内样本。证件封面不作为公开网站配图，不转录证件字段；若原图实际露出证件号，则该图按证件材料处理、不附图。 闲鱼搜索「清华」的商品详情（图中有研究生证封面）",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-134",
+      "title": "小红书笔记「我要这响彻天地的自由」（已违规）",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「我要这响彻天地的自由」（已违规）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:29",
+      "foundAtUncertain": false,
+      "account": "@wodanggangqiang",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/wodanggangqiang/status/2127062344077566089",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @wodanggangqiang 所转相关截图（11月29日 23:29）",
+          "href": "https://x.com/wodanggangqiang/status/2127062344077566089"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:29",
+          "text": "境外监测发现 https://x.com/wodanggangqiang/status/2127062344077566089（@wodanggangqiang，11月29日 23:29）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与上条阿富汗主题相近但截图、话术不同，不并组。 小红书笔记「我要这响彻天地的自由」（已违规）",
+      "images": [
+        "rad-134-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-133",
+      "title": "抖音评论区，相关搜索「攀岩力量训练」",
+      "summary": "境外转发抖音相关界面截图：「抖音评论区，相关搜索「攀岩力量训练」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:29",
+      "foundAtUncertain": false,
+      "account": "@laoyan86",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/laoyan86/status/2127062276146679831",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @laoyan86 所转相关截图（11月29日 23:29）",
+          "href": "https://x.com/laoyan86/status/2127062276146679831"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:29",
+          "text": "境外监测发现 https://x.com/laoyan86/status/2127062276146679831（@laoyan86，11月29日 23:29）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音评论区，相关搜索「攀岩力量训练」",
+      "images": [
+        "rad-133-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-132",
+      "title": "小红书评论分享卡：笔记「关于如何给阿富汗女性一…」",
+      "summary": "境外转发小红书相关界面截图：「小红书评论分享卡：笔记「关于如何给阿富汗女性一…」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:27",
+      "foundAtUncertain": false,
+      "account": "@yulinfengmian",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/yulinfengmian/status/2127061938127736936",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @yulinfengmian 所转相关截图（11月29日 23:27）",
+          "href": "https://x.com/yulinfengmian/status/2127061938127736936"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:27",
+          "text": "境外监测发现 https://x.com/yulinfengmian/status/2127061938127736936（@yulinfengmian，11月29日 23:27）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-132-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-131",
+      "title": "抖音「账号已被禁止发布 7 天」及账号违规详情",
+      "summary": "境外转发抖音相关界面截图：「抖音「账号已被禁止发布 7 天」及账号违规详情」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:26",
+      "foundAtUncertain": false,
+      "account": "@yue_love_",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/yue_love_/status/2127061616315535657",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @yue_love_ 所转相关截图（11月29日 23:26）",
+          "href": "https://x.com/yue_love_/status/2127061616315535657"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:26",
+          "text": "境外监测发现 https://x.com/yue_love_/status/2127061616315535657（@yue_love_，11月29日 23:26）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音「账号已被禁止发布 7 天」及账号违规详情。",
+      "images": [
+        "rad-131-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-130",
+      "title": "B 站风格作品卡「酱洒」《我和僵尸有个约会 第1集（1998）切片》",
+      "summary": "境外转发哔哩哔哩（未见 Logo，界面形态相符，待核）相关界面截图：「B 站风格作品卡「酱洒」《我和僵尸有个约会 第1集（1998）切片》」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "Reddit",
+      "foundAt": "11月29日 23:24",
+      "foundAtUncertain": false,
+      "account": "r/KanagawaWave",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y8h7ni/",
+      "lookupPlatform": "哔哩哔哩（未见 Logo，界面形态相符，待核）",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "Reddit · r/KanagawaWave 所转相关截图（11月29日 23:24）",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y8h7ni/"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:24",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y8h7ni/（r/KanagawaWave，11月29日 23:24）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。未见平台 Logo，须标明不确定性。 B 站风格作品卡「酱洒」《我和僵尸有个约会 第1集（1998）切片》。",
+      "images": [
+        "rad-130-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-129",
+      "title": "支付宝宠物医保商城「定制爱宠的实体医保卡」",
+      "summary": "境外转发支付宝相关界面截图：「支付宝宠物医保商城「定制爱宠的实体医保卡」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:21",
+      "foundAtUncertain": false,
+      "account": "@lele_chu",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/lele_chu/status/2127060287237067156",
+      "lookupPlatform": "支付宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @lele_chu 所转相关截图（11月29日 23:21）",
+          "href": "https://x.com/lele_chu/status/2127060287237067156"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:21",
+          "text": "境外监测发现 https://x.com/lele_chu/status/2127060287237067156（@lele_chu，11月29日 23:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。支付宝商城页属境内应用界面，可计 1 条境内样本。配文称抖音，以截图为准。 支付宝宠物医保商城「定制爱宠的实体医保卡」",
+      "images": [
+        "rad-129-01",
+        "rad-129-02",
+        "rad-129-03",
+        "rad-129-04"
+      ],
+      "imageCount": 4
+    },
+    {
+      "id": "RAD-128",
+      "title": "抖音作品违规详情「不一样的胖东来」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品违规详情「不一样的胖东来」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:20",
+      "foundAtUncertain": false,
+      "account": "@zhuxing36369026",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/zhuxing36369026/status/2127060068189569524",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @zhuxing36369026 所转相关截图（11月29日 23:20）",
+          "href": "https://x.com/zhuxing36369026/status/2127060068189569524"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:20",
+          "text": "境外监测发现 https://x.com/zhuxing36369026/status/2127060068189569524（@zhuxing36369026，11月29日 23:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音作品违规详情「不一样的胖东来」",
+      "images": [
+        "rad-128-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-127",
+      "title": "疑似抖音评论区讨论闲鱼买景区票／A4 纸／欢乐豆",
+      "summary": "境外转发评论区（疑似抖音；配文称闲鱼，以截图为准）相关界面截图：「疑似抖音评论区讨论闲鱼买景区票／A4 纸／欢乐豆」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:20",
+      "foundAtUncertain": false,
+      "account": "@Xiaoyzi_Web3",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Xiaoyzi_Web3/status/2127060011775832411",
+      "lookupPlatform": "评论区（疑似抖音；配文称闲鱼，以截图为准）",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Xiaoyzi_Web3 所转相关截图（11月29日 23:20）",
+          "href": "https://x.com/Xiaoyzi_Web3/status/2127060011775832411"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:20",
+          "text": "境外监测发现 https://x.com/Xiaoyzi_Web3/status/2127060011775832411（@Xiaoyzi_Web3，11月29日 23:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。配文平台与截图不完全吻合。 疑似抖音评论区讨论闲鱼买景区票／A4 纸／欢乐豆。",
+      "images": [
+        "rad-127-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-126",
+      "title": "抖音分享面板「该视频已被限制分享」",
+      "summary": "境外转发抖音相关界面截图：「抖音分享面板「该视频已被限制分享」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:15",
+      "foundAtUncertain": false,
+      "account": "@jiangchuanlan",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/jiangchuanlan/status/2127058846757925099",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @jiangchuanlan 所转相关截图（11月29日 23:15）",
+          "href": "https://x.com/jiangchuanlan/status/2127058846757925099"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:15",
+          "text": "境外监测发现 https://x.com/jiangchuanlan/status/2127058846757925099（@jiangchuanlan，11月29日 23:15）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音分享面板「该视频已被限制分享」",
+      "images": [
+        "rad-126-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-125",
+      "title": "小红书商品搜索「手抄报」与店铺「飘飘手抄报」笔记",
+      "summary": "境外转发小红书相关界面截图：「小红书商品搜索「手抄报」与店铺「飘飘手抄报」笔记」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:15",
+      "foundAtUncertain": false,
+      "account": "@xiao_wang24004",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/xiao_wang24004/status/2127058765660983753",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @xiao_wang24004 所转相关截图（11月29日 23:15）",
+          "href": "https://x.com/xiao_wang24004/status/2127058765660983753"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:15",
+          "text": "境外监测发现 https://x.com/xiao_wang24004/status/2127058765660983753（@xiao_wang24004，11月29日 23:15）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书商品搜索「手抄报」与店铺「飘飘手抄报」笔记。",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-124",
+      "title": "B 站直播卡「薄肌1m宿舍温柔哄睡随便聊聊天」",
+      "summary": "境外转发B站相关界面截图：「B 站直播卡「薄肌1m宿舍温柔哄睡随便聊聊天」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:13",
+      "foundAtUncertain": false,
+      "account": "@tsukiyue_27",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/tsukiyue_27/status/2127058319479341100",
+      "lookupPlatform": "B站",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @tsukiyue_27 所转相关截图（11月29日 23:13）",
+          "href": "https://x.com/tsukiyue_27/status/2127058319479341100"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:13",
+          "text": "境外监测发现 https://x.com/tsukiyue_27/status/2127058319479341100（@tsukiyue_27，11月29日 23:13）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。画面轻度擦边，公开网站配图需另行判断是否适宜。 B 站直播卡「薄肌1m宿舍温柔哄睡随便聊聊天」",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-123",
+      "title": "抖音账号「小宋在纽约」与「朱峰在纽约」",
+      "summary": "境外转发抖音相关界面截图：「抖音账号「小宋在纽约」与「朱峰在纽约」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:11",
+      "foundAtUncertain": false,
+      "account": "@dabusixiaoge",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/dabusixiaoge/status/2127057760462557654",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @dabusixiaoge 所转相关截图（11月29日 23:11）",
+          "href": "https://x.com/dabusixiaoge/status/2127057760462557654"
+        },
+        {
+          "label": "X · @dabusixiaoge 所转相关截图（11月29日 23:11）",
+          "href": "https://x.com/dabusixiaoge/status/2127072434075599235"
+        },
+        {
+          "label": "X · @dabusixiaoge 所转相关截图（11月29日 23:11）",
+          "href": "https://x.com/dabusixiaoge/status/2127072934124781721"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:11",
+          "text": "境外监测发现 https://x.com/dabusixiaoge/status/2127057760462557654（@dabusixiaoge，11月29日 23:11）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一境外账号的后续补充，两个抖音号互相关注，建议作同一组待回查。可计境内样本。不把境外转发账号计为境内原发。 抖音账号「小宋在纽约」与「朱峰在纽约」",
+      "images": [
+        "rad-123-01",
+        "rad-123-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-122",
+      "title": "抖音评论区「肉菩萨显灵」",
+      "summary": "境外转发抖音相关界面截图：「抖音评论区「肉菩萨显灵」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:07",
+      "foundAtUncertain": false,
+      "account": "@Sizhe_bitcat",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Sizhe_bitcat/status/2127056920834167292",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Sizhe_bitcat 所转相关截图（11月29日 23:07）",
+          "href": "https://x.com/Sizhe_bitcat/status/2127056920834167292"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:07",
+          "text": "境外监测发现 https://x.com/Sizhe_bitcat/status/2127056920834167292（@Sizhe_bitcat，11月29日 23:07）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音评论区「肉菩萨显灵」",
+      "images": [
+        "rad-122-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-121",
+      "title": "淘宝评价（华硕／天选笔记本）",
+      "summary": "境外转发淘宝相关界面截图：「淘宝评价（华硕／天选笔记本）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:04",
+      "foundAtUncertain": false,
+      "account": "@zhanx888",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/zhanx888/status/2127056224575209938",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @zhanx888 所转相关截图（11月29日 23:04）",
+          "href": "https://x.com/zhanx888/status/2127056224575209938"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:04",
+          "text": "境外监测发现 https://x.com/zhanx888/status/2127056224575209938（@zhanx888，11月29日 23:04）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 淘宝评价（华硕／天选笔记本）",
+      "images": [
+        "rad-121-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-120",
+      "title": "小红书「消息」页（赞和收藏 99+）",
+      "summary": "境外转发小红书相关界面截图：「小红书「消息」页（赞和收藏 99+）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:02",
+      "foundAtUncertain": false,
+      "account": "@Sienna07_",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Sienna07_/status/2127055497195041103",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Sienna07_ 所转相关截图（11月29日 23:02）",
+          "href": "https://x.com/Sienna07_/status/2127055497195041103"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:02",
+          "text": "境外监测发现 https://x.com/Sienna07_/status/2127055497195041103（@Sienna07_，11月29日 23:02）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。通知／消息页属境内应用界面，可计 1 条境内样本。该轮未附图。 小红书「消息」页（赞和收藏 99+）",
+      "images": [
+        "rad-120-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-119",
+      "title": "小红书商品「宝宝名字定制绘本 | Lost My Name」",
+      "summary": "境外转发小红书相关界面截图：「小红书商品「宝宝名字定制绘本 | Lost My Name」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:02",
+      "foundAtUncertain": false,
+      "account": "@shayu788",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/shayu788/status/2127055482523205782",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @shayu788 所转相关截图（11月29日 23:02）",
+          "href": "https://x.com/shayu788/status/2127055482523205782"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:02",
+          "text": "境外监测发现 https://x.com/shayu788/status/2127055482523205782（@shayu788，11月29日 23:02）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书商品「宝宝名字定制绘本 | Lost My Name」",
+      "images": [
+        "rad-119-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-118",
+      "title": "抖音推荐页 @小娴「老公结扎一年后我怀孕了」",
+      "summary": "境外转发抖音相关界面截图：「抖音推荐页 @小娴「老公结扎一年后我怀孕了」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:01",
+      "foundAtUncertain": false,
+      "account": "@LVTGW666",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LVTGW666/status/2127055471953785086",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @LVTGW666 所转相关截图（11月29日 23:01）",
+          "href": "https://x.com/LVTGW666/status/2127055471953785086"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:01",
+          "text": "境外监测发现 https://x.com/LVTGW666/status/2127055471953785086（@LVTGW666，11月29日 23:01）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音推荐页 @小娴「老公结扎一年后我怀孕了」",
+      "images": [
+        "rad-118-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-117",
+      "title": "B 站创作者「封面定向分发中」矩阵后台",
+      "summary": "境外转发B站相关界面截图：「B 站创作者「封面定向分发中」矩阵后台」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 23:00",
+      "foundAtUncertain": false,
+      "account": "@SqridmusZam",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/SqridmusZam/status/2127055033498063307",
+      "lookupPlatform": "B站",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @SqridmusZam 所转相关截图（11月29日 23:00）",
+          "href": "https://x.com/SqridmusZam/status/2127055033498063307"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 23:00",
+          "text": "境外监测发现 https://x.com/SqridmusZam/status/2127055033498063307（@SqridmusZam，11月29日 23:00）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。创作者后台仍属境内平台界面，可计 1 条境内样本。 B 站创作者「封面定向分发中」矩阵后台。",
+      "images": [
+        "rad-117-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-116",
+      "title": "抖音精选内容·收录卡「15岁用OPUS做出电影级PPT」",
+      "summary": "境外转发抖音相关界面截图：「抖音精选内容·收录卡「15岁用OPUS做出电影级PPT」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:57",
+      "foundAtUncertain": false,
+      "account": "@hanksen26",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/hanksen26/status/2127054456177176601",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @hanksen26 所转相关截图（11月29日 22:57）",
+          "href": "https://x.com/hanksen26/status/2127054456177176601"
+        },
+        {
+          "label": "X · @hanksen26 所转相关截图（11月29日 22:57）",
+          "href": "https://x.com/hanksen26/status/2127055069422268775"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:57",
+          "text": "境外监测发现 https://x.com/hanksen26/status/2127054456177176601（@hanksen26，11月29日 22:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一境外账号两条、同一张卡，计 1 条境内样本。 抖音精选内容·收录卡「15岁用OPUS做出电影级PPT」",
+      "images": [
+        "rad-116-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-115",
+      "title": "B 站推荐卡与播放页「装穷参加同学会，合照把我给裁了」",
+      "summary": "境外转发B站相关界面截图：「B 站推荐卡与播放页「装穷参加同学会，合照把我给裁了」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:55",
+      "foundAtUncertain": false,
+      "account": "@yichen070215",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/yichen070215/status/2127053727433654346",
+      "lookupPlatform": "B站",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @yichen070215 所转相关截图（11月29日 22:55）",
+          "href": "https://x.com/yichen070215/status/2127053727433654346"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:55",
+          "text": "境外监测发现 https://x.com/yichen070215/status/2127053727433654346（@yichen070215，11月29日 22:55）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 B 站推荐卡与播放页「装穷参加同学会，合照把我给裁了」",
+      "images": [
+        "rad-115-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-114",
+      "title": "小红书商品「糖糖 | 形象分析」",
+      "summary": "境外转发小红书相关界面截图：「小红书商品「糖糖 | 形象分析」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:50",
+      "foundAtUncertain": false,
+      "account": "@a10025250",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/a10025250/status/2127052507881120185",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @a10025250 所转相关截图（11月29日 22:50）",
+          "href": "https://x.com/a10025250/status/2127052507881120185"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:50",
+          "text": "境外监测发现 https://x.com/a10025250/status/2127052507881120185（@a10025250，11月29日 22:50）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书商品「糖糖 | 形象分析」",
+      "images": [
+        "rad-114-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-113",
+      "title": "抖音作品 @Dem1pupu.「女孩你顶天立地」及评论区",
+      "summary": "境外转发抖音（配文误作小红书）相关界面截图：「抖音作品 @Dem1pupu.「女孩你顶天立地」及评论区」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:50",
+      "foundAtUncertain": false,
+      "account": "@ndkywo",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/ndkywo/status/2127052477099032674",
+      "lookupPlatform": "抖音（配文误作小红书）",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @ndkywo 所转相关截图（11月29日 22:50）",
+          "href": "https://x.com/ndkywo/status/2127052477099032674"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:50",
+          "text": "境外监测发现 https://x.com/ndkywo/status/2127052477099032674（@ndkywo，11月29日 22:50）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与 RAD-073 主题相近，但平台、作品和话术都不同，不并入。 抖音作品 @Dem1pupu.「女孩你顶天立地」及评论区。",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-112",
+      "title": "淘宝客服会话（88VIP）与支付宝「退款提醒」",
+      "summary": "境外转发淘宝、支付宝相关界面截图：「淘宝客服会话（88VIP）与支付宝「退款提醒」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:50",
+      "foundAtUncertain": false,
+      "account": "@xupaopaogm",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/xupaopaogm/status/2127052461802135751",
+      "lookupPlatform": "淘宝、支付宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @xupaopaogm 所转相关截图（11月29日 22:50）",
+          "href": "https://x.com/xupaopaogm/status/2127052461802135751"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:50",
+          "text": "境外监测发现 https://x.com/xupaopaogm/status/2127052461802135751（@xupaopaogm，11月29日 22:50）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。客服会话／通知页属境内应用界面，可计 1 条境内样本。 淘宝客服会话（88VIP）与支付宝「退款提醒」",
+      "images": [
+        "rad-112-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-111",
+      "title": "抖音推荐页 @半夜欠话费走路回家（「#あの日の放課後 #日本校园 #表白」）",
+      "summary": "境外转发抖音相关界面截图：「抖音推荐页 @半夜欠话费走路回家（「#あの日の放課後 #日本校园 #表白」）」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:49",
+      "foundAtUncertain": false,
+      "account": "@skdky_0xzero、@TinkerBofe",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/skdky_0xzero/status/2127052214007152706",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @skdky_0xzero 所转相关截图（11月29日 22:49）",
+          "href": "https://x.com/skdky_0xzero/status/2127052214007152706"
+        },
+        {
+          "label": "X · @TinkerBofe 所转同一作品的另一次截取（不计新的境内样本）（11月30日 02:06）",
+          "href": "https://x.com/TinkerBofe/status/2127101893562269990"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "",
+          "text": "境外样本出现于 11月29日 22:49 至 11月30日 02:06。"
+        },
+        {
+          "time": "11月29日 22:49",
+          "text": "境外监测发现 https://x.com/skdky_0xzero/status/2127052214007152706（@skdky_0xzero，11月29日 22:49）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        },
+        {
+          "time": "11月30日 02:06",
+          "text": "境外监测发现 https://x.com/TinkerBofe/status/2127101893562269990（@TinkerBofe，11月30日 02:06）。为已收录作品的另一次截取，不计新的境内样本，不改首次发现时间与编号。公开站仍用原有配图，不另附该次截图。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音推荐页 @半夜欠话费走路回家（「#あの日の放課後 #日本校园 #表白」）",
+      "images": [
+        "rad-111-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-110",
+      "title": "小红书订单页「JKbra女装旗舰店」",
+      "summary": "境外转发小红书相关界面截图：「小红书订单页「JKbra女装旗舰店」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:44",
+      "foundAtUncertain": false,
+      "account": "@Winter__333",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Winter__333/status/2127051036192133579",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Winter__333 所转相关截图（11月29日 22:44）",
+          "href": "https://x.com/Winter__333/status/2127051036192133579"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:44",
+          "text": "境外监测发现 https://x.com/Winter__333/status/2127051036192133579（@Winter__333，11月29日 22:44）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。订单页属境内应用界面，可计 1 条境内样本。 小红书订单页「JKbra女装旗舰店」",
+      "images": [],
+      "imageCount": 0
+    },
+    {
+      "id": "RAD-109",
+      "title": "小红书评论「人生的容错率很大 但山东的容错率很小」",
+      "summary": "境外转发小红书（配文误作抖音）相关界面截图：「小红书评论「人生的容错率很大 但山东的容错率很小」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:42",
+      "foundAtUncertain": false,
+      "account": "@ioioann",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/ioioann/status/2127050592824537432",
+      "lookupPlatform": "小红书（配文误作抖音）",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @ioioann 所转相关截图（11月29日 22:42）",
+          "href": "https://x.com/ioioann/status/2127050592824537432"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:42",
+          "text": "境外监测发现 https://x.com/ioioann/status/2127050592824537432（@ioioann，11月29日 22:42）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书评论「人生的容错率很大 但山东的容错率很小」",
+      "images": [
+        "rad-109-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-108",
+      "title": "闲鱼商品「出 tinashe pop star 金签」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼商品「出 tinashe pop star 金签」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:41",
+      "foundAtUncertain": false,
+      "account": "@Breezy2778",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Breezy2778/status/2127050384002908191",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Breezy2778 所转相关截图（11月29日 22:41）",
+          "href": "https://x.com/Breezy2778/status/2127050384002908191"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:41",
+          "text": "境外监测发现 https://x.com/Breezy2778/status/2127050384002908191（@Breezy2778，11月29日 22:41）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 闲鱼商品「出 tinashe pop star 金签」",
+      "images": [
+        "rad-108-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-107",
+      "title": "小红书「发现·上海」首页",
+      "summary": "境外转发小红书相关界面截图：「小红书「发现·上海」首页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:36",
+      "foundAtUncertain": false,
+      "account": "@guaidaozi",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/guaidaozi/status/2127048985273831642",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @guaidaozi 所转相关截图（11月29日 22:36）",
+          "href": "https://x.com/guaidaozi/status/2127048985273831642"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:36",
+          "text": "境外监测发现 https://x.com/guaidaozi/status/2127048985273831642（@guaidaozi，11月29日 22:36）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书「发现·上海」首页。",
+      "images": [
+        "rad-107-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-106",
+      "title": "抖音直播页「王甜心 studio」",
+      "summary": "境外转发抖音相关界面截图：「抖音直播页「王甜心 studio」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:32",
+      "foundAtUncertain": false,
+      "account": "@0xAi_fans",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/0xAi_fans/status/2127047989881602057",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @0xAi_fans 所转相关截图（11月29日 22:32）",
+          "href": "https://x.com/0xAi_fans/status/2127047989881602057"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:32",
+          "text": "境外监测发现 https://x.com/0xAi_fans/status/2127047989881602057（@0xAi_fans，11月29日 22:32）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 抖音直播页「王甜心 studio」",
+      "images": [
+        "rad-106-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-105",
+      "title": "抖音作品页「@灭彩霞」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页「@灭彩霞」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:27",
+      "foundAtUncertain": false,
+      "account": "@Melissa54871035",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Melissa54871035/status/2127046803233354155",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Melissa54871035 所转相关截图（11月29日 22:27）",
+          "href": "https://x.com/Melissa54871035/status/2127046803233354155"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:27",
+          "text": "境外监测发现 https://x.com/Melissa54871035/status/2127046803233354155（@Melissa54871035，11月29日 22:27）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与已有 RAD-065「灭丽娟」同属「灭X」命名梗，但作品与角色名不同，不并入 RAD-065。 抖音作品页「@灭彩霞」",
+      "images": [
+        "rad-105-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-104",
+      "title": "抖音处罚记录「涉嫌色情导流风险行为」",
+      "summary": "境外转发抖音相关界面截图：「抖音处罚记录「涉嫌色情导流风险行为」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:26",
+      "foundAtUncertain": false,
+      "account": "@bibi16147031",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/bibi16147031/status/2127046649008750680",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @bibi16147031 所转相关截图（11月29日 22:26）",
+          "href": "https://x.com/bibi16147031/status/2127046649008750680"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:26",
+          "text": "境外监测发现 https://x.com/bibi16147031/status/2127046649008750680（@bibi16147031，11月29日 22:26）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。处罚页属境内应用界面，可计 1 条境内样本。 抖音处罚记录「涉嫌色情导流风险行为」",
+      "images": [
+        "rad-104-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-103",
+      "title": "微信视频号提示「账号存在问题」",
+      "summary": "境外转发微信视频号提示「账号存在问题」。同一账号两次转发同一张图，计 1 条。不计入原生样本数。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:23",
+      "foundAtUncertain": false,
+      "account": "@ddflj3310",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/ddflj3310/status/2127045721174216975",
+      "lookupPlatform": "微信视频号",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @ddflj3310 所转相关截图（11月29日 22:23）",
+          "href": "https://x.com/ddflj3310/status/2127045721174216975"
+        },
+        {
+          "label": "X · @ddflj3310 所转相关截图（11月29日 22:23）",
+          "href": "https://x.com/ddflj3310/status/2127045842377056626"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:23",
+          "text": "境外监测发现 https://x.com/ddflj3310/status/2127045721174216975（@ddflj3310，11月29日 22:23）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。系统提示／风控页，不计入原生样本数。同一境外账号两帖为同一张图，计 1 个账号。",
+      "images": [
+        "rad-103-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-102",
+      "title": "淘宝商品「图形化scratch3.0编程python零基础入门」",
+      "summary": "境外转发淘宝相关界面截图：「淘宝商品「图形化scratch3.0编程python零基础入门」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:21",
+      "foundAtUncertain": false,
+      "account": "@eva_love_1999",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/eva_love_1999/status/2127045163461841369",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @eva_love_1999 所转相关截图（11月29日 22:21）",
+          "href": "https://x.com/eva_love_1999/status/2127045163461841369"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:21",
+          "text": "境外监测发现 https://x.com/eva_love_1999/status/2127045163461841369（@eva_love_1999，11月29日 22:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 淘宝商品「图形化scratch3.0编程python零基础入门」",
+      "images": [
+        "rad-102-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-101",
+      "title": "微博热搜第 7「十年健身无人问一朝钓猫天下知」",
+      "summary": "境外转发微博相关界面截图：「微博热搜第 7「十年健身无人问一朝钓猫天下知」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:20",
+      "foundAtUncertain": false,
+      "account": "@0xJigeshuai",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/0xJigeshuai/status/2127045026404565194",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @0xJigeshuai 所转相关截图（11月29日 22:20）",
+          "href": "https://x.com/0xJigeshuai/status/2127045026404565194"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:20",
+          "text": "境外监测发现 https://x.com/0xJigeshuai/status/2127045026404565194（@0xJigeshuai，11月29日 22:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／热搜页，不计入原生样本数。 微博热搜第 7「十年健身无人问一朝钓猫天下知」",
+      "images": [
+        "rad-101-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-100",
+      "title": "小红书交友笔记「自救一下」及评论区「#小红书分配对象」",
+      "summary": "境外转发小红书相关界面截图：「小红书交友笔记「自救一下」及评论区「#小红书分配对象」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:20",
+      "foundAtUncertain": false,
+      "account": "@pengjun2025",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/pengjun2025/status/2127044939892842650",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @pengjun2025 所转相关截图（11月29日 22:20）",
+          "href": "https://x.com/pengjun2025/status/2127044939892842650"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:20",
+          "text": "境外监测发现 https://x.com/pengjun2025/status/2127044939892842650（@pengjun2025，11月29日 22:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书交友笔记「自救一下」及评论区「#小红书分配对象」",
+      "images": [
+        "rad-100-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-099",
+      "title": "小红书搜索「撸猫模拟器」",
+      "summary": "境外转发小红书相关界面截图：「小红书搜索「撸猫模拟器」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:18",
+      "foundAtUncertain": false,
+      "account": "@kyy78648",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/kyy78648/status/2127044607494283299",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @kyy78648 所转相关截图（11月29日 22:18）",
+          "href": "https://x.com/kyy78648/status/2127044607494283299"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:18",
+          "text": "境外监测发现 https://x.com/kyy78648/status/2127044607494283299（@kyy78648，11月29日 22:18）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书搜索「撸猫模拟器」",
+      "images": [
+        "rad-099-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-098",
+      "title": "小红书店铺「宠逢渡（宠物祭祀用品）」",
+      "summary": "境外转发小红书相关界面截图：「小红书店铺「宠逢渡（宠物祭祀用品）」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:17",
+      "foundAtUncertain": false,
+      "account": "@YupengChou",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/YupengChou/status/2127044304938160213",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @YupengChou 所转相关截图（11月29日 22:17）",
+          "href": "https://x.com/YupengChou/status/2127044304938160213"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:17",
+          "text": "境外监测发现 https://x.com/YupengChou/status/2127044304938160213（@YupengChou，11月29日 22:17）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书店铺「宠逢渡（宠物祭祀用品）」",
+      "images": [
+        "rad-098-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-097",
+      "title": "闲鱼搜索「小豆内测」卖邀请码",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼搜索「小豆内测」卖邀请码」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:16",
+      "foundAtUncertain": false,
+      "account": "@MinMincp80",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/MinMincp80/status/2127044030643249489",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @MinMincp80 所转相关截图（11月29日 22:16）",
+          "href": "https://x.com/MinMincp80/status/2127044030643249489"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:16",
+          "text": "境外监测发现 https://x.com/MinMincp80/status/2127044030643249489（@MinMincp80，11月29日 22:16）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。与「闲鱼498」卖号模板不是同一组。 闲鱼搜索「小豆内测」卖邀请码。",
+      "images": [
+        "rad-097-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-096",
+      "title": "闲鱼商品「pixel 7代 8+128gb」及后来的「Google 官方 VPN」话术",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼商品「pixel 7代 8+128gb」及后来的「Google 官方 VPN」话术」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:15",
+      "foundAtUncertain": false,
+      "account": "@LUMOSNET、@0x6688PH、@dapeng667",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LUMOSNET/status/2127043789449736536",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @LUMOSNET 所转相关截图（11月29日 22:15）",
+          "href": "https://x.com/LUMOSNET/status/2127043789449736536"
+        },
+        {
+          "label": "X · @0x6688PH 所转相关截图（11月29日 22:15）",
+          "href": "https://x.com/0x6688PH/status/2127059083819880775"
+        },
+        {
+          "label": "X · @dapeng667 所转相关截图（11月29日 22:15）",
+          "href": "https://x.com/dapeng667/status/2127065033289121907"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:15",
+          "text": "境外监测发现 https://x.com/LUMOSNET/status/2127043789449736536（@LUMOSNET，11月29日 22:15）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一条闲鱼商品。两个境外账号转发同一张图，不计多个境内账号，可计 1 条境内样本。翻墙教程／二手带货属性可注，但不能因此不建组。 闲鱼商品「pixel 7代 8+128gb」及后来的「Google 官方 VPN」话术。",
+      "images": [
+        "rad-096-01",
+        "rad-096-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-095",
+      "title": "闲鱼商品「数据恢复软件 R-studio」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼商品「数据恢复软件 R-studio」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:13",
+      "foundAtUncertain": false,
+      "account": "@SongH95524、@FLMdongtianfudi",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/SongH95524/status/2127043191006486942",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @SongH95524 所转相关截图（11月29日 22:13）",
+          "href": "https://x.com/SongH95524/status/2127043191006486942"
+        },
+        {
+          "label": "X · @FLMdongtianfudi 所转相关截图（11月29日 22:13）",
+          "href": "https://x.com/FLMdongtianfudi/status/2127044606454030581"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:13",
+          "text": "境外监测发现 https://x.com/SongH95524/status/2127043191006486942（@SongH95524，11月29日 22:13）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一闲鱼商品被两个境外账号转发，只计 1 条境内样本。广告属性可注，但仍应入账。 闲鱼商品「数据恢复软件 R-studio」",
+      "images": [
+        "rad-095-01",
+        "rad-095-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-094",
+      "title": "小红书笔记「让小机在和你玩的过程中听见你」",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「让小机在和你玩的过程中听见你」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 22:05",
+      "foundAtUncertain": false,
+      "account": "@qgqsd7",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/qgqsd7/status/2127041317444485598",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @qgqsd7 所转相关截图（11月29日 22:05）",
+          "href": "https://x.com/qgqsd7/status/2127041317444485598"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 22:05",
+          "text": "境外监测发现 https://x.com/qgqsd7/status/2127041317444485598（@qgqsd7，11月29日 22:05）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。 小红书笔记「让小机在和你玩的过程中听见你」",
+      "images": [
+        "rad-094-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-093",
+      "title": "小红书作品与抖音主页「空天逐梦」（「空天兔」）",
+      "summary": "境外转发小红书、抖音相关界面截图：「小红书作品与抖音主页「空天逐梦」（「空天兔」）」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:58",
+      "foundAtUncertain": false,
+      "account": "@BNBBuilder_dev",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/BNBBuilder_dev/status/2127039441974026619",
+      "lookupPlatform": "小红书、抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @BNBBuilder_dev 所转相关截图（11月29日 21:58）",
+          "href": "https://x.com/BNBBuilder_dev/status/2127039441974026619"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:58",
+          "text": "境外监测发现 https://x.com/BNBBuilder_dev/status/2127039441974026619（@BNBBuilder_dev，11月29日 21:58）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。官方账号开通／新闻观察，不计入原生样本数。境外配文把抖音主页写成「中国航天官方小红书」，与截图不符，以截图为准。 小红书作品与抖音主页「空天逐梦」（「空天兔」）",
+      "images": [
+        "rad-093-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-092",
+      "title": "小红书笔记「伍斌FDE入门」：「又菜又爱玩」",
+      "summary": "境外转发小红书（配文称抖音，以截图为准）相关界面截图：「小红书笔记「伍斌FDE入门」：「又菜又爱玩」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:57",
+      "foundAtUncertain": false,
+      "account": "@wubin28",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/wubin28/status/2127039263724413150",
+      "lookupPlatform": "小红书（配文称抖音，以截图为准）",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @wubin28 所转相关截图（11月29日 21:57）",
+          "href": "https://x.com/wubin28/status/2127039263724413150"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:57",
+          "text": "境外监测发现 https://x.com/wubin28/status/2127039263724413150（@wubin28，11月29日 21:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。作者自述／自我作品截图，可计 1 条境内样本。 小红书笔记「伍斌FDE入门」：「又菜又爱玩」",
+      "images": [
+        "rad-092-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-091",
+      "title": "抖音作品「螃蟹机器人跳跳」，作者「@这里是张宝包」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品「螃蟹机器人跳跳」，作者「@这里是张宝包」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:57",
+      "foundAtUncertain": false,
+      "account": "@LianShen_Eth",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LianShen_Eth/status/2127039134414025114",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @LianShen_Eth 所转相关截图（11月29日 21:57）",
+          "href": "https://x.com/LianShen_Eth/status/2127039134414025114"
+        },
+        {
+          "label": "X · @LianShen_Eth 所转相关截图（11月29日 21:57）",
+          "href": "https://x.com/LianShen_Eth/status/2127039589886136794"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:57",
+          "text": "境外监测发现 https://x.com/LianShen_Eth/status/2127039134414025114（@LianShen_Eth，11月29日 21:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一境外账号发两条、同一张作品页，计 1 条境内样本。境外配文含加密货币地址，不是截图原话。 抖音作品「螃蟹机器人跳跳」，作者「@这里是张宝包」",
+      "images": [
+        "rad-091-01",
+        "rad-091-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-090",
+      "title": "天猫商品页「泥雕匠旗舰店」马斯克胸像",
+      "summary": "境外转发淘宝／天猫相关界面截图：「天猫商品页「泥雕匠旗舰店」马斯克胸像」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:51",
+      "foundAtUncertain": false,
+      "account": "@MaxxFkkkkU",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/MaxxFkkkkU/status/2127037788822650974",
+      "lookupPlatform": "淘宝、天猫",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @MaxxFkkkkU 所转相关截图（11月29日 21:51）",
+          "href": "https://x.com/MaxxFkkkkU/status/2127037788822650974"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:51",
+          "text": "境外监测发现 https://x.com/MaxxFkkkkU/status/2127037788822650974（@MaxxFkkkkU，11月29日 21:51）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。商品页截图，可计 1 条境内样本。 天猫商品页「泥雕匠旗舰店」马斯克胸像。",
+      "images": [
+        "rad-090-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-089",
+      "title": "小红书「小工具」：用户侧「电杠老板」与创作服务平台后台",
+      "summary": "境外转发小红书相关界面截图：「小红书「小工具」：用户侧「电杠老板」与创作服务平台后台」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:50",
+      "foundAtUncertain": false,
+      "account": "@TianjiaoC65821、@arrongao、@drmrzhong",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/TianjiaoC65821/status/2127037538816655843",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @TianjiaoC65821 所转相关截图（11月29日 21:50）",
+          "href": "https://x.com/TianjiaoC65821/status/2127037538816655843"
+        },
+        {
+          "label": "X · @arrongao 所转相关截图（11月29日 21:50）",
+          "href": "https://x.com/arrongao/status/2127056171492360565"
+        },
+        {
+          "label": "X · @drmrzhong 所转相关截图（11月29日 21:50）",
+          "href": "https://x.com/drmrzhong/status/2127057574097035743"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:50",
+          "text": "境外监测发现 https://x.com/TianjiaoC65821/status/2127037538816655843（@TianjiaoC65821，11月29日 21:50）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一产品功能的用户侧与创作者后台截图。可计境内样本；两境外账号截图与话术不同，仍并入本组。 小红书「小工具」：用户侧「电杠老板」与创作服务平台后台。",
+      "images": [
+        "rad-089-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-088",
+      "title": "抖音评论区复用「礼貌排个队 万一实现了呢」转账话术",
+      "summary": "境外转发抖音相关界面截图：「抖音评论区复用「礼貌排个队 万一实现了呢」转账话术」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:49",
+      "foundAtUncertain": false,
+      "account": "@ewin888、@pinkman1230016",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/ewin888/status/2127037329173102866",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @ewin888 所转相关截图（11月29日 21:49）",
+          "href": "https://x.com/ewin888/status/2127037329173102866"
+        },
+        {
+          "label": "X · @pinkman1230016 所转相关截图（11月29日 21:49）",
+          "href": "https://x.com/pinkman1230016/status/2127060574228078951"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:49",
+          "text": "境外监测发现 https://x.com/ewin888/status/2127037329173102866（@ewin888，11月29日 21:49）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。同一评论话术出现在至少两条不同作品下。可计境内样本；多个境外账号转发不算多个境内账号；站内未核前不把截图评论用户计为已核实同款账号。 抖音评论区复用「礼貌排个队 万一实现了呢」转账话术。",
+      "images": [
+        "rad-088-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-087",
+      "title": "抖音作品页，搜索「张元英」，作者 @IVE",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页，搜索「张元英」，作者 @IVE」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:45",
+      "foundAtUncertain": false,
+      "account": "@gnot640429",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/gnot640429/status/2127036341271810060",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @gnot640429 所转相关截图（11月29日 21:45）",
+          "href": "https://x.com/gnot640429/status/2127036341271810060"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:45",
+          "text": "境外监测发现 https://x.com/gnot640429/status/2127036341271810060（@gnot640429，11月29日 21:45）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／明星／揭批向，不计入原生样本数。",
+      "images": [
+        "rad-087-01",
+        "rad-087-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-086",
+      "title": "淘宝搜索／店铺「宝贝」列表「茶教授」",
+      "summary": "境外转发淘宝搜索商品列表及店铺「宝贝」列表，店名「茶教授」。不是纯账号主页。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:45",
+      "foundAtUncertain": false,
+      "account": "@Xbt886",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Xbt886/status/2127036239933239450",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @Xbt886 所转相关截图（11月29日 21:45）",
+          "href": "https://x.com/Xbt886/status/2127036239933239450"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:45",
+          "text": "境外监测发现 https://x.com/Xbt886/status/2127036239933239450（@Xbt886，11月29日 21:45）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "images": [
+        "rad-086-01",
+        "rad-086-02"
+      ],
+      "imageCount": 2
+    },
+    {
+      "id": "RAD-085",
+      "title": "淘宝成人用品商品页",
+      "summary": "境外转发淘宝相关界面截图：「淘宝成人用品商品页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:43",
+      "foundAtUncertain": false,
+      "account": "@SecretGlowVK",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/SecretGlowVK/status/2127035764274057496",
+      "lookupPlatform": "淘宝",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @SecretGlowVK 所转相关截图（11月29日 21:43）",
+          "href": "https://x.com/SecretGlowVK/status/2127035764274057496"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:43",
+          "text": "境外监测发现 https://x.com/SecretGlowVK/status/2127035764274057496（@SecretGlowVK，11月29日 21:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。商品页截图，可计 1 条境内样本。公开网站是否采用原图请另行判断。 淘宝成人用品商品页。",
+      "images": [
+        "rad-085-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-084",
+      "title": "微博分享卡：演员「刘竞屿」「熊艺文 Kuma」等",
+      "summary": "境外转发微博相关界面截图：「微博分享卡：演员「刘竞屿」「熊艺文 Kuma」等」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:38",
+      "foundAtUncertain": false,
+      "account": "@25nyoro",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/25nyoro/status/2127034572370313492",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @25nyoro 所转相关截图（11月29日 21:38）",
+          "href": "https://x.com/25nyoro/status/2127034572370313492"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:38",
+          "text": "境外监测发现 https://x.com/25nyoro/status/2127034572370313492（@25nyoro，11月29日 21:38）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／明星／揭批向，不计入原生样本数。",
+      "images": [
+        "rad-084-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-083",
+      "title": "抖音图文 @天禄，地点「金华市｜横店圆明新园」",
+      "summary": "境外转发抖音相关界面截图：「抖音图文 @天禄，地点「金华市｜横店圆明新园」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:35",
+      "foundAtUncertain": false,
+      "account": "@DarmsMH",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/DarmsMH/status/2127033722256154836",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @DarmsMH 所转相关截图（11月29日 21:35）",
+          "href": "https://x.com/DarmsMH/status/2127033722256154836"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:35",
+          "text": "境外监测发现 https://x.com/DarmsMH/status/2127033722256154836（@DarmsMH，11月29日 21:35）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。时政／评论截图，不计入原生样本数。 抖音图文 @天禄，地点「金华市｜横店圆明新园」",
+      "images": [
+        "rad-083-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-082",
+      "title": "闲鱼搜索「久远寺有珠粘土人」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼搜索「久远寺有珠粘土人」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:33",
+      "foundAtUncertain": false,
+      "account": "@jueduizhengyi_A",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/jueduizhengyi_A/status/2127033210236469453",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @jueduizhengyi_A 所转相关截图（11月29日 21:33）",
+          "href": "https://x.com/jueduizhengyi_A/status/2127033210236469453"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:33",
+          "text": "境外监测发现 https://x.com/jueduizhengyi_A/status/2127033210236469453（@jueduizhengyi_A，11月29日 21:33）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。个人购物向搜索页，仍属境内平台界面，可计 1 条境内样本。 闲鱼搜索「久远寺有珠粘土人」",
+      "images": [
+        "rad-082-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-081",
+      "title": "小红书商品「你的性格像哪位历史人物？」",
+      "summary": "境外转发小红书相关界面截图：「小红书商品「你的性格像哪位历史人物？」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:25",
+      "foundAtUncertain": false,
+      "account": "@sencode",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/sencode/status/2127031282353701201",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @sencode 所转相关截图（11月29日 21:25）",
+          "href": "https://x.com/sencode/status/2127031282353701201"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:25",
+          "text": "境外监测发现 https://x.com/sencode/status/2127031282353701201（@sencode，11月29日 21:25）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。商品页截图，可计 1 条境内样本。 小红书商品「你的性格像哪位历史人物？」",
+      "images": [
+        "rad-081-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-080",
+      "title": "微博网页截图：账号展示为「Donald J. Trump 唐纳德·特朗普」",
+      "summary": "境外转发微博相关界面截图：「微博网页截图：账号展示为「Donald J. Trump 唐纳德·特朗普」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:15",
+      "foundAtUncertain": false,
+      "account": "@gcjsra",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/gcjsra/status/2127028720745742583",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @gcjsra 所转相关截图（11月29日 21:15）",
+          "href": "https://x.com/gcjsra/status/2127028720745742583"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:15",
+          "text": "境外监测发现 https://x.com/gcjsra/status/2127028720745742583（@gcjsra，11月29日 21:15）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。新闻／揭批／辟谣向，不计入原生样本数。",
+      "images": [
+        "rad-080-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-079",
+      "title": "小红书笔记对照：作者「烦了这破deck」被指抄袭",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记对照：作者「烦了这破deck」被指抄袭」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 21:11",
+      "foundAtUncertain": false,
+      "account": "@emilioearc",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/emilioearc/status/2127027718311289115",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @emilioearc 所转相关截图（11月29日 21:11）",
+          "href": "https://x.com/emilioearc/status/2127027718311289115"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 21:11",
+          "text": "境外监测发现 https://x.com/emilioearc/status/2127027718311289115（@emilioearc，11月29日 21:11）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。揭批／溯源，不计入原生样本数。 小红书笔记对照：作者「烦了这破deck」被指抄袭。",
+      "images": [
+        "rad-079-01"
+      ],
+      "imageCount": 1
+    },
+    {
+      "id": "RAD-078",
       "title": "抖音多个账号将名称改为「2029年见」等，并以「时间胶囊」话术引导评论区留言后封存",
       "summary": "境外截图可见抖音搜索「时间胶囊」结果中，多个账号将名称改为「2029年见」「2030年见」「2031年见」等，复用即将封存视频、到期再公开、邀请评论区留下愿望的固定话术。原帖尚未站内核对，不把未核对的截图账号计为已核实的同款。",
       "status": "待站内回查",
@@ -41,9 +3607,134 @@
       "imageNote": "",
       "nature": "待站内回查。同质化之处是多个账号将名称改为「YYYY年见」，并复用即将封存视频、到期再公开、邀请评论区留下愿望的固定话术。须在站内核对后再计可核对账号。不要把境外转载账号计为境内原发。不把截图中尚未核对的用户名计为已核实的同款。",
       "images": [
-        "rad-076-01"
+        "rad-078-01"
       ],
       "imageCount": 1
+    },
+    {
+      "id": "RAD-077",
+      "title": "闲鱼卖号话术「498一次／398一次」及卖家后台截图",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼卖号话术「498一次／398一次」及卖家后台截图」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 20:21",
+      "foundAtUncertain": false,
+      "account": "@kazuki_0126__、@MISTIKUMAR143、@RValene31869、@haru_201811、@beaacoments_、@iz_tt1107、@kahohinata426、@MUSKANSINGi9dm、@zunlz0",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/kazuki_0126__/status/2127015109117821214",
+      "lookupPlatform": "闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @kazuki_0126__ 所转相关截图（11月29日 20:21）",
+          "href": "https://x.com/kazuki_0126__/status/2127015109117821214"
+        },
+        {
+          "label": "X · @MISTIKUMAR143 所转相关截图（11月29日 20:21）",
+          "href": "https://x.com/MISTIKUMAR143/status/2127019804058153134"
+        },
+        {
+          "label": "X · @RValene31869 所转相关截图（11月29日 20:21）",
+          "href": "https://x.com/RValene31869/status/2127045734734459316"
+        },
+        {
+          "label": "X · @haru_201811 所转相关截图（11月29日 20:21）",
+          "href": "https://x.com/haru_201811/status/2127077161987383735"
+        },
+        {
+          "label": "X · @beaacoments_ 所转相关截图（11月29日 20:21）",
+          "href": "https://x.com/beaacoments_/status/2127084856882643074"
+        },
+        {
+          "label": "X · @iz_tt1107 所转同一 L5 变体（11月30日 01:17）",
+          "href": "https://x.com/iz_tt1107/status/2127089667640336422"
+        },
+        {
+          "label": "X · @kahohinata426 所转 498 话术与闲鱼通知列表（11月30日 01:05）",
+          "href": "https://x.com/kahohinata426/status/2127086449254359321"
+        },
+        {
+          "label": "X · @MUSKANSINGi9dm 所转与 @iz_tt1107 相同的后台图（11月30日 01:31）",
+          "href": "https://x.com/MUSKANSINGi9dm/status/2127093185407250845"
+        },
+        {
+          "label": "X · @zunlz0 所转闲鱼商品页「仅限郑州／郑州地区的朋友」（卖号话术新价码，不计新的境内原生样本）（11月30日 02:28）",
+          "href": "https://x.com/zunlz0/status/2127107324351533546"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "",
+          "text": "境外样本出现于 11月29日 20:21 至 11月30日 02:28。"
+        },
+        {
+          "time": "11月29日 20:21",
+          "text": "境外监测发现 https://x.com/kazuki_0126__/status/2127015109117821214（@kazuki_0126__，11月29日 20:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。本组不计入原生样本数。"
+        },
+        {
+          "time": "11月30日 02:28",
+          "text": "境外监测发现 https://x.com/zunlz0/status/2127107324351533546（@zunlz0，11月30日 02:28）。配文为「在闲鱼800一次！！！可以 结束给」。配图为闲鱼商品页「仅限郑州／郑州地区的朋友」，闲鱼号「走马街金立」，不是此前后台图。属同一卖号广告话术的新价码／新商品页变体，不计新的境内原生样本，不改首次发现时间与编号。公开站可收该商品页；同帖另一张露腰自拍不上公开站。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。广告／卖号引流，不计入原生样本数。",
+      "images": [
+        "rad-077-01",
+        "rad-077-02",
+        "rad-077-03",
+        "rad-077-04",
+        "rad-077-05",
+        "rad-077-06",
+        "rad-077-07"
+      ],
+      "imageCount": 7
+    },
+    {
+      "id": "RAD-076",
+      "title": "小红书笔记「闲鱼为什么这么恶心」及闲鱼申诉页「山姆1米赛罗奥特曼」",
+      "summary": "境外转发小红书、闲鱼相关界面截图：「小红书笔记「闲鱼为什么这么恶心」及闲鱼申诉页「山姆1米赛罗奥特曼」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "11月29日 13:53",
+      "foundAtUncertain": false,
+      "account": "@zhangmingran3、@HYhongyu8",
+      "quote": "",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/zhangmingran3/status/2126917411291181194",
+      "lookupPlatform": "小红书、闲鱼",
+      "domestic": "待站内回查",
+      "quotes": [],
+      "links": [
+        {
+          "label": "X · @zhangmingran3 所转相关截图（11月29日 13:53）",
+          "href": "https://x.com/zhangmingran3/status/2126917411291181194"
+        },
+        {
+          "label": "X · @HYhongyu8 所转相关截图（11月29日 13:53）",
+          "href": "https://x.com/HYhongyu8/status/2127072136871497921"
+        },
+        {
+          "label": "X · @HYhongyu8 所转相关截图（11月29日 13:53）",
+          "href": "https://x.com/HYhongyu8/status/2127072668604334094"
+        }
+      ],
+      "domesticDetail": "尚未在站内打开核对。不把境外转载账号计为境内原发。 原页尚未在站内打开核对。状态为待站内回查。",
+      "history": [
+        {
+          "time": "11月29日 13:53",
+          "text": "境外监测发现 https://x.com/zhangmingran3/status/2126917411291181194（@zhangmingran3，11月29日 13:53）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "待站内回查。单条境内投诉笔记+同一事件的闲鱼申诉页，建议计 1 条境内样本；同一境外账号两条为同一组图，不计新账号。 小红书笔记「闲鱼为什么这么恶心」及闲鱼申诉页「山姆1米赛罗奥特曼」",
+      "images": [
+        "rad-076-01",
+        "rad-076-02"
+      ],
+      "imageCount": 2
     },
     {
       "id": "RAD-075",
@@ -3409,7 +7100,18 @@
       "imageCount": 6
     }
   ],
-  "no_image": [],
+  "no_image": [
+    "RAD-110",
+    "RAD-113",
+    "RAD-124",
+    "RAD-125",
+    "RAD-135",
+    "RAD-155",
+    "RAD-158",
+    "RAD-160",
+    "RAD-163",
+    "RAD-175"
+  ],
   "missing_time": [],
   "special": [
     "RAD-020：条目保留，已去掉证件/文书照片，仅保留抖音作品页、新浪网文与 X 主页。",
@@ -3417,8 +7119,8 @@
     "RAD-054：去掉含登记凭证编号与二维码的截图，保留其余境外实图。",
     "RAD-065：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。"
   ],
-  "sample_posts": 101,
-  "image_count": 211,
+  "sample_posts": 225,
+  "image_count": 322,
   "appeared_count": 0,
   "notes": [
     [
@@ -3426,6 +7128,13 @@
       [
         "排除 wenchengwude-2126426064452997164-2.jpg",
         "配图由 11 张收至 8 张（优先靠前样本）"
+      ]
+    ],
+    [
+      "RAD-012",
+      [
+        "排除 AliMoha08052293-2126217168203268517-1.jpg",
+        "排除 AliMoha08052293-2126217168203268517-4.jpg"
       ]
     ],
     [
@@ -3440,13 +7149,6 @@
         "排除 Wkings_crypto-2126326432431497603-1.jpg",
         "排除 Wkings_crypto-2126326432431497603-1.jpg",
         "排除 Wkings_crypto-2126326432431497603-1.jpg"
-      ]
-    ],
-    [
-      "RAD-012",
-      [
-        "排除 AliMoha08052293-2126217168203268517-1.jpg",
-        "排除 AliMoha08052293-2126217168203268517-4.jpg"
       ]
     ],
     [
