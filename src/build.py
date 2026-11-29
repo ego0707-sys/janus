@@ -774,6 +774,14 @@ def main():
         if raw["id"] == "RAD-065":
             image_note = "群聊拼图因右侧含非界面实拍未入库，此处只展示笔记页与对话截图。"
             special.append("RAD-065：去掉含非界面实拍的群聊拼图，保留笔记页与对话截图。")
+        if raw["id"] == "RAD-110":
+            image_note = "公开配图已遮盖订单编号。"
+        if raw["id"] == "RAD-135":
+            image_note = "公开配图已去掉证件封面，毕业照已打码。"
+        if raw["id"] == "RAD-160":
+            image_note = "公开配图只保留评论区。"
+        if raw["id"] in {"RAD-155", "RAD-158", "RAD-175"}:
+            image_note = "公开站不上图。"
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
         if not keys:
