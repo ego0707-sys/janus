@@ -433,7 +433,7 @@
   <div class="lightbox" id="lightbox"><img alt="" /></div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
     <div class="update-notice-text">
-      <strong>台账有更新</strong>
+      <strong>发现新线索</strong>
       <span>刷新页面即可看到新内容</span>
     </div>
     <div class="update-notice-actions">
@@ -817,7 +817,7 @@
         if (!document.hidden) return;
         if (!("Notification" in window) || Notification.permission !== "granted") return;
         try {
-          const n = new Notification("清澜书", { body: "台账有更新", tag: "ledger-update" });
+          const n = new Notification("清澜书", { body: "发现新线索", tag: "ledger-update" });
           n.onclick = function () {
             window.focus();
             n.close();
