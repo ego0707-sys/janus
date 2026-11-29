@@ -27,16 +27,8 @@ RAW = ROOT / "clues-raw.json"
 OUT = SITE / "index.html"
 TEMPLATE = ROOT / "template.html"
 LEDGER = SITE / "ledger.json"
-FIREBASE_CONFIG = ROOT / "firebase-config.json"
-PUBLIC_FIREBASE_KEYS = {
-    "apiKey",
-    "authDomain",
-    "projectId",
-    "storageBucket",
-    "messagingSenderId",
-    "appId",
-    "measurementId",
-}
+CLOUDBASE_CONFIG = ROOT / "cloudbase-config.json"
+PUBLIC_CLOUDBASE_KEYS = {"envId", "region", "accessKey"}
 
 # --- first-round files that were already on the live Page, not always in pending ---
 FIRST_ROUND = {
@@ -819,24 +811,26 @@ def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
                 raise SystemExit(f"拒绝撤下已发布配图 {key}")
 
 
-def load_firebase_web_config():
-    """Public web config only. Refuse a service-account JSON."""
-    if not FIREBASE_CONFIG.exists():
+def load_cloudbase_web_config():
+    """Public env id only. Refuse client secrets and private keys."""
+    if not CLOUDBASE_CONFIG.exists():
         return None
-    data = json.loads(FIREBASE_CONFIG.read_text(encoding="utf-8"))
+    data = json.loads(CLOUDBASE_CONFIG.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise SystemExit("src/firebase-config.json 必须是 JSON 对象")
-    if data.get("type") == "service_account" or "private_key" in data or "client_email" in data:
-        raise SystemExit(
-            "拒绝把服务账号密钥写入站点。src/firebase-config.json 只能放 Firebase Web 公开配置。"
-        )
-    extra = sorted(set(data) - PUBLIC_FIREBASE_KEYS)
+        raise SystemExit("src/cloudbase-config.json 必须是 JSON 对象")
+    secret_markers = ("private_key", "client_secret", "clientSecret", "client_email")
+    if data.get("type") == "service_account" or any(key in data for key in secret_markers):
+        raise SystemExit("拒绝把密钥写入站点。src/cloudbase-config.json 只能放公开环境编号。")
+    blob = json.dumps(data)
+    if "BEGIN PRIVATE" in blob or "client_secret" in blob.lower():
+        raise SystemExit("拒绝把密钥写入站点。")
+    extra = sorted(set(data) - PUBLIC_CLOUDBASE_KEYS)
     if extra:
-        raise SystemExit("src/firebase-config.json 含非公开字段: " + ", ".join(extra))
+        raise SystemExit("src/cloudbase-config.json 含非公开字段: " + ", ".join(extra))
     return data
 
 
-def firebase_config_js(data) -> str:
+def cloudbase_config_js(data) -> str:
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     return blob.replace("<", "\\u003c")
 
@@ -1006,13 +1000,13 @@ def main():
     else:
         MEDIA.mkdir(parents=True, exist_ok=True)
 
-    firebase_web = load_firebase_web_config()
+    cloudbase_web = load_cloudbase_web_config()
 
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("__SEAL_URI__", "media/logo-emblem.svg")
     html = html.replace("__WORDMARK_URI__", "media/logo-wordmark.svg")
     html = html.replace("__SUBTITLE_URI__", "media/logo-subtitle.svg")
-    html = html.replace("__FIREBASE_CONFIG__", firebase_config_js(firebase_web))
+    html = html.replace("__CLOUDBASE_CONFIG__", cloudbase_config_js(cloudbase_web))
     html = html.replace("__IMAGES__", json.dumps(images, ensure_ascii=False))
     html = html.replace("__CLUES__", json.dumps(clues, ensure_ascii=False))
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
@@ -1030,7 +1024,7 @@ def main():
             raise SystemExit(f"branding chrome still contains {bad}")
     leftover = [t for t in (
         "__SEAL_URI__", "__WORDMARK_URI__", "__SUBTITLE_URI__",
-        "__FIREBASE_CONFIG__",
+        "__CLOUDBASE_CONFIG__",
         "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__",
     ) if t in html]
     if leftover:
@@ -1103,10 +1097,10 @@ def main():
         f"wrote {manifest_path} (revision {revision})",
         f"wrote {LEDGER} ({len(clues)} clues, supplements {sum(1 for c in clues if c.get('supplementedAt'))})",
         f"preserved published pictures without source archive: {preserved_from_published}",
-        "firebase web config: "
+        "cloudbase web config: "
         + (
-            f"present ({firebase_web.get('projectId') or 'no projectId'})"
-            if firebase_web and any(str(v or '').strip() for v in firebase_web.values())
+            f"present ({cloudbase_web.get('envId') or 'no envId'})"
+            if cloudbase_web and str(cloudbase_web.get("envId") or "").strip()
             else "absent (login stays closed)"
         ),
         "platform marks: reused published" if reused_marks else "platform marks: drawn",

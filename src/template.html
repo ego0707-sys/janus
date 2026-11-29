@@ -787,7 +787,7 @@
     const CLUES = __CLUES__;
     const PLATFORMS = __PLATFORMS__;
     const META = __META__;
-    const FIREBASE_CONFIG = __FIREBASE_CONFIG__;
+    const CLOUDBASE_CONFIG = __CLOUDBASE_CONFIG__;
     let query = "";
     let composing = false;
     const added = {};
@@ -1148,22 +1148,18 @@
     let noticesError = "";
     let pendingHighlight = null;
     let highlightTimer = 0;
-    let firebase = null;
+    let cbApp = null;
     let unsubNotices = null;
     const pendingReads = new Set();
-    const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/11.6.0";
+    const CLOUDBASE_SDK = "https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js";
 
     function configReady(cfg) {
       if (!cfg || typeof cfg !== "object") return false;
-      const apiKey = String(cfg.apiKey || "");
-      const authDomain = String(cfg.authDomain || "");
-      const projectId = String(cfg.projectId || "");
-      const appId = String(cfg.appId || "");
-      const joined = apiKey + authDomain + projectId + appId;
-      if (!apiKey || !authDomain || !projectId || !appId) return false;
-      if (/YOUR_|PLACEHOLDER|changeme|xxx+/i.test(joined)) return false;
-      if (apiKey.length < 20) return false;
-      if (cfg.private_key || cfg.type === "service_account") return false;
+      const envId = String(cfg.envId || "");
+      const region = String(cfg.region || "");
+      if (!envId || !region) return false;
+      if (/YOUR_|PLACEHOLDER|changeme/i.test(envId + region)) return false;
+      if (cfg.private_key || cfg.client_secret || cfg.clientSecret || cfg.type === "service_account") return false;
       return true;
     }
 
@@ -1318,6 +1314,11 @@
       loginOpen = false;
       inboxOpen = true;
       syncOverlays();
+      if (currentUser && cbApp) {
+        fetchNotices().then((rows) => {
+          if (currentUser && profileUid === currentUser.uid) applyNoticeRows(rows);
+        }).catch(() => {});
+      }
     }
 
     function closeInbox() {
@@ -1344,13 +1345,17 @@
       if (!item || !item.unread) return;
       item.unread = false;
       pendingReads.add(item.id);
-      if (!firebase || !currentUser) return;
-      const ref = firebase.fsMod.doc(firebase.db, "users", currentUser.uid, "notifications", item.id);
-      firebase.fsMod.updateDoc(ref, { readAt: firebase.fsMod.serverTimestamp() }).catch((err) => {
+      if (!cbApp) return;
+      cbApp.callFunction({
+        name: "markNoticeRead",
+        data: { id: item.id }
+      }).then((res) => {
+        const result = fnResult(res);
+        if (!result || result.ok !== true) throw new Error("read");
+      }).catch(() => {
         pendingReads.delete(item.id);
         item.unread = true;
         syncOverlays();
-        console.warn("notice-read", err && err.code);
       });
     }
 
@@ -1378,14 +1383,12 @@
       syncOverlays();
     }
 
-    function mapNotice(docSnap) {
-      const data = docSnap.data() || {};
+    function mapNotice(row) {
+      const data = row || {};
       const type = data.type === "new_sample" ? "sample" : "clue";
-      let ms = 0;
-      if (data.createdAt && typeof data.createdAt.toDate === "function") {
-        ms = data.createdAt.toDate().getTime();
-      }
-      if (data.readAt) pendingReads.delete(docSnap.id);
+      const ms = Number(data.createdAtMs) || 0;
+      const id = data._id || data.id || "";
+      if (data.readAt) pendingReads.delete(id);
       const clueId = data.clueId || "";
       let title = data.title || "";
       if (!title) {
@@ -1394,11 +1397,11 @@
           : ("发现新线索" + (clueId ? " " + clueId : ""));
       }
       return {
-        id: docSnap.id,
+        id: id,
         type: type,
         title: title,
         time: data.timeLabel || formatBeijing(ms),
-        unread: !data.readAt && !pendingReads.has(docSnap.id),
+        unread: !data.readAt && !pendingReads.has(id),
         clueId: clueId || null,
         createdAtMs: ms,
         seq: data.seq || 0
@@ -1407,7 +1410,7 @@
 
     function stopNotices() {
       if (unsubNotices) {
-        unsubNotices();
+        try { unsubNotices.close && unsubNotices.close(); } catch (err) {}
         unsubNotices = null;
       }
       notices = [];
@@ -1416,51 +1419,72 @@
       pendingReads.clear();
     }
 
+    function applyNoticeRows(rows) {
+      notices = (rows || []).map(mapNotice).filter((item) => item.id);
+      notices.sort((a, b) => (b.createdAtMs - a.createdAtMs) || ((b.seq || 0) - (a.seq || 0)));
+      noticesReady = true;
+      noticesError = "";
+      syncOverlays();
+    }
+
+    function fnResult(res) {
+      if (!res || typeof res !== "object") return null;
+      if (res.result && typeof res.result === "object") return res.result;
+      return res;
+    }
+
+    function authOf(app) {
+      if (!app) return null;
+      if (typeof app.auth === "function") {
+        try {
+          const value = app.auth();
+          if (value && (typeof value.signInWithOAuth === "function" || typeof value.getSession === "function")) return value;
+        } catch (err) {}
+      }
+      if (app.auth && (typeof app.auth.signInWithOAuth === "function" || typeof app.auth.getSession === "function")) return app.auth;
+      return null;
+    }
+
+    async function fetchNotices() {
+      const res = await cbApp.callFunction({ name: "listNotices", data: {} });
+      const result = fnResult(res);
+      if (!result || result.ok !== true) throw new Error("list");
+      return result.notices || [];
+    }
+
     function listenNotices(uid) {
-      const fs = firebase.fsMod;
-      const q = fs.query(
-        fs.collection(firebase.db, "users", uid, "notifications"),
-        fs.orderBy("createdAt", "desc"),
-        fs.limit(80)
-      );
-      unsubNotices = fs.onSnapshot(q, (snap) => {
-        notices = snap.docs.map(mapNotice);
-        notices.sort((a, b) => (b.createdAtMs - a.createdAtMs) || ((b.seq || 0) - (a.seq || 0)));
-        noticesReady = true;
-        noticesError = "";
-        syncOverlays();
-      }, (err) => {
-        noticesReady = true;
-        noticesError = "暂时无法读取消息通知。";
-        syncOverlays();
-        console.warn("notice-listen", err && err.code);
-      });
+      const pull = () => {
+        fetchNotices().then((rows) => {
+          if (profileUid !== uid) return;
+          applyNoticeRows(rows);
+        }).catch(() => {
+          if (profileUid !== uid) return;
+          noticesReady = true;
+          noticesError = "暂时无法读取消息通知。";
+          syncOverlays();
+        });
+      };
+      pull();
+      const timer = setInterval(pull, 60 * 1000);
+      unsubNotices = { close: () => clearInterval(timer) };
     }
 
     async function ensureUser(user) {
-      const fs = firebase.fsMod;
-      const ref = fs.doc(firebase.db, "users", user.uid);
-      const snap = await fs.getDoc(ref);
-      const displayName = clipText(displayNameOf(user), 80);
-      const email = clipText(user.email || "", 160);
-      if (!snap.exists()) {
-        await fs.setDoc(ref, {
-          displayName: displayName,
-          email: email,
-          createdAt: fs.serverTimestamp()
-        });
-      } else {
-        const cur = snap.data() || {};
-        if (cur.displayName !== displayName || cur.email !== email) {
-          await fs.updateDoc(ref, { displayName: displayName, email: email });
+      const res = await cbApp.callFunction({
+        name: "ensureUser",
+        data: {
+          displayName: clipText(displayNameOf(user), 80),
+          email: clipText(user.email || "", 160)
         }
-      }
+      });
+      const result = fnResult(res);
+      if (!result || result.ok !== true) throw new Error("profile");
     }
 
     let profileUid = "";
 
     async function handleUser(user) {
-      if (!user) {
+      if (!user || user.anonymous) {
         profileUid = "";
         currentUser = null;
         stopNotices();
@@ -1486,67 +1510,142 @@
         noticesReady = true;
         noticesError = "账号已登录，但消息通知暂不可用。";
         syncOverlays();
-        console.warn("notice-profile", err && err.code);
       }
     }
 
-    async function initAuth() {
-      if (!configReady(FIREBASE_CONFIG)) return;
+    function loadSdk() {
+      if (window.cloudbase) return Promise.resolve(window.cloudbase);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = CLOUDBASE_SDK;
+        script.onload = () => window.cloudbase ? resolve(window.cloudbase) : reject(new Error("sdk"));
+        script.onerror = () => reject(new Error("sdk"));
+        document.head.appendChild(script);
+      });
+    }
+
+    function sessionUser(session) {
+      const raw = session && (session.user || session);
+      if (!raw) return null;
+      if (raw.is_anonymous || raw.isAnonymous) return { anonymous: true };
+      const loginType = String(raw.loginType || raw.login_type || "").toUpperCase();
+      if (loginType === "ANONYMOUS") return { anonymous: true };
+      const meta = raw.user_metadata || raw.userMetadata || {};
+      const uid = raw.uid || raw.id || raw.user_id || "";
+      if (!uid) return null;
+      const name = raw.name || raw.nickName || raw.nickname || meta.full_name || meta.name || raw.username || "";
+      const email = raw.email || meta.email || "";
+      return { uid: String(uid), displayName: String(name || ""), email: String(email || "") };
+    }
+
+    async function readSessionUser(auth) {
       try {
-        const appMod = await import(FIREBASE_SDK + "/firebase-app.js");
-        const authMod = await import(FIREBASE_SDK + "/firebase-auth.js");
-        const fsMod = await import(FIREBASE_SDK + "/firebase-firestore.js");
-        const app = appMod.initializeApp(FIREBASE_CONFIG);
-        const auth = authMod.getAuth(app);
-        auth.languageCode = "zh-CN";
-        firebase = { authMod, fsMod, auth, db: fsMod.getFirestore(app) };
-        authMod.onAuthStateChanged(auth, (user) => {
-          handleUser(user);
-        });
-        authMod.getRedirectResult(auth).catch((err) => {
-          const code = err && err.code;
-          if (code && code !== "auth/no-auth-event") {
-            showAuthError("登录未能完成，请稍后再试。");
-            loginOpen = true;
-            syncOverlays();
-          }
-        });
+        const got = await auth.getSession();
+        const session = got && got.data && got.data.session;
+        const user = sessionUser(session);
+        if (user) return user;
+      } catch (err) {}
+      try {
+        const info = await auth.getUserInfo();
+        return sessionUser(info && (info.user || info.data || info));
       } catch (err) {
-        firebase = null;
-        console.warn("auth-init");
+        return null;
       }
+    }
+
+    function cleanOAuthParams() {
+      const url = new URL(location.href);
+      let changed = false;
+      ["code", "state", "provider"].forEach((key) => {
+        if (url.searchParams.has(key)) {
+          url.searchParams.delete(key);
+          changed = true;
+        }
+      });
+      if (changed) history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+
+    async function initAuth() {
+      if (!configReady(CLOUDBASE_CONFIG)) return;
+      try {
+        const sdk = await loadSdk();
+        const options = {
+          env: CLOUDBASE_CONFIG.envId,
+          region: CLOUDBASE_CONFIG.region,
+          auth: { detectSessionInUrl: true }
+        };
+        if (CLOUDBASE_CONFIG.accessKey) options.accessKey = CLOUDBASE_CONFIG.accessKey;
+        cbApp = sdk.init(options);
+        const auth = authOf(cbApp);
+        if (!auth) throw new Error("auth");
+        const params = new URLSearchParams(location.search);
+        if (params.get("code") && params.get("state")) {
+          const existing = await readSessionUser(auth);
+          if (!existing) {
+            const verified = await auth.verifyOAuth();
+            if (verified && verified.error) throw verified.error;
+          }
+          cleanOAuthParams();
+        }
+        const user = await readSessionUser(auth);
+        if (user && user.anonymous) {
+          try { await auth.signOut(); } catch (err) {}
+          handleUser(null);
+          return;
+        }
+        handleUser(user);
+      } catch (err) {
+        cbApp = null;
+        const params = new URLSearchParams(location.search);
+        if (params.get("code") && params.get("state")) {
+          showAuthError("登录未能完成，请稍后再试。");
+          loginOpen = true;
+          cleanOAuthParams();
+          syncOverlays();
+        }
+      }
+    }
+
+    function oauthReturnUrl() {
+      if (location.hostname === "ego0707-sys.github.io") return "https://ego0707-sys.github.io/janus/";
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return location.origin + "/";
+      return location.origin + location.pathname;
     }
 
     async function startGoogleLogin() {
       showAuthError("");
-      if (!configReady(FIREBASE_CONFIG)) {
+      if (!configReady(CLOUDBASE_CONFIG)) {
         showAuthError("登录暂未开通，线索仍可浏览。");
         return;
       }
-      if (!firebase) await initAuth();
-      if (!firebase) {
+      if (!cbApp) await initAuth();
+      if (!cbApp) {
         showAuthError("登录未能完成，请稍后再试。");
         return;
       }
       const btn = document.getElementById("google-login-btn");
       if (btn) btn.disabled = true;
-      const provider = new firebase.authMod.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
       try {
-        await firebase.authMod.signInWithPopup(firebase.auth, provider);
-        closeLogin();
-      } catch (err) {
-        const code = err && err.code;
-        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-          try {
-            await firebase.authMod.signInWithRedirect(firebase.auth, provider);
-            return;
-          } catch (err2) {
-            showAuthError("登录未能完成，请稍后再试。");
-          }
-        } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
+        const auth = authOf(cbApp);
+        if (!auth) {
           showAuthError("登录未能完成，请稍后再试。");
+          return;
         }
+        const redirectTo = oauthReturnUrl();
+        const { data, error } = await auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: redirectTo,
+            queryParams: { prompt: "select_account" }
+          }
+        });
+        if (error) {
+          showAuthError("登录未能完成，请稍后再试。");
+          return;
+        }
+        if (data && data.url) location.assign(data.url);
+      } catch (err) {
+        showAuthError("登录未能完成，请稍后再试。");
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -1556,7 +1655,7 @@
       inboxOpen = false;
       loginOpen = false;
       syncOverlays();
-      if (!firebase) {
+      if (!cbApp) {
         profileUid = "";
         currentUser = null;
         stopNotices();
@@ -1564,10 +1663,10 @@
         return;
       }
       try {
-        await firebase.authMod.signOut(firebase.auth);
-      } catch (err) {
-        console.warn("auth-signout", err && err.code);
-      }
+        const auth = authOf(cbApp);
+        if (auth) await auth.signOut();
+      } catch (err) {}
+      handleUser(null);
     }
 
     document.addEventListener("click", function (e) {

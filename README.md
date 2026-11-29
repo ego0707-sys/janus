@@ -20,20 +20,18 @@
 ├── update.json         # 每次构建生成的版本清单，供已打开的页面检查更新
 ├── ledger.json         # 每次构建生成的编号与样本计数，供消息通知比对
 ├── media/              # 线索配图（JPEG）与标志 SVG
-├── firebase/           # Firestore 规则，以及登录后的通知分发函数
+├── cloudbase/          # 消息通知云函数。浏览器不直接读写数据库。
+├── cloudbaserc.json    # 云函数部署清单（环境编号是公开的）
 ├── src/                # 构建与产品源码
 │   ├── build.py        # 生成首页、update.json、ledger.json 与 media/
 │   ├── template.html
-│   ├── firebase-config.json          # 公开 Web 配置；留空则登录关闭
-│   ├── firebase-config.example.json  # 配置字段示例
+│   ├── cloudbase-config.json         # 公开环境编号；缺省则登录关闭
 │   ├── logo.py / professionalize.py
 │   ├── clues-raw.json  # 立案原始数据
 │   ├── clues.json      # 构建后的线索数据
 │   ├── icon_paths.json
 │   ├── assets/         # 方案 C 徽章、预生成字标等
 │   └── fonts/          # 构建字标所需的西文字体
-├── firebase.json
-├── .firebaserc.example
 ├── README.md
 ├── VERSION
 └── .gitignore
@@ -64,60 +62,50 @@ python3 src/build.py
 
 未读条目字重更深，并有圆点；已读则变浅。列表行上不另加「有新样本」标记。页内「发现新线索」横幅仍每 60 秒查看 `update.json`，与登录无关。
 
-站点上没有生产环境的密钥。若 `src/firebase-config.json` 还是空的，或仍是示例里的占位文字，页面照常构建、列表照常可用。此时可以打开登录框，但点「通过 Google 登录」只会提示「登录暂未开通，线索仍可浏览。」，不会发起登录。构建若发现服务账号字段（例如 `private_key`），会直接拒绝，避免把私钥写进页面。
+站点上没有 Client Secret，也没有自定义登录私钥。公开配置在 `src/cloudbase-config.json`，只有环境编号 `janus-d7gifeeqt48ea7361` 和地域 `ap-shanghai`。缺省或被改成占位文字时，页面照常构建，点「通过 Google 登录」只会提示「登录暂未开通，线索仍可浏览。」构建若发现 `private_key`、`client_secret` 等字段，会直接拒绝。
 
-### 放入 Firebase 配置
+登录走云开发 Web SDK 3.11.2 的 Google 身份源。这个环境是 PostgreSQL 模式，旧版 SDK 会被拒绝。点「通过 Google 登录」会离开本页，完成授权后回到原页面。OAuth 客户端密钥只留在云开发控制台。回调地址已经是 `https://janus-d7gifeeqt48ea7361-1545126340.tcloudbaseapp.com/__auth/`。安全域名已经包含 `ego0707-sys.github.io` 和 `localhost`，变更后大约 10 分钟生效。请用 `localhost`，不要用 `127.0.0.1`。
 
-1. 在 [Firebase 控制台](https://console.firebase.google.com/) 建立或打开项目。
-2. 身份验证 → 登录方法：只启用 Google。不要启用邮箱密码或其他提供方。
-3. 身份验证 → 设置 → 授权网域，加入：
-   - `ego0707-sys.github.io`
-   - `localhost`（控制台通常已经有）
-4. 打开 Google Cloud 控制台 → API 和服务 → 凭据 → 这个 Web 客户端，填写：
-   - 已获授权的 JavaScript 来源：`https://ego0707-sys.github.io`、`http://localhost`、`http://127.0.0.1`
-   - 已获授权的重定向 URI：`https://<project-id>.firebaseapp.com/__/auth/handler` 和 `https://<project-id>.web.app/__/auth/handler`
-5. Firebase 项目设置 → 常规 → 你的应用 → Web 应用，复制 `firebaseConfig`。
-6. 把公开字段写入 `src/firebase-config.json`。字段形状见 `src/firebase-config.example.json`。不要写入 `private_key`、`client_email` 或服务账号 JSON。
-7. 在仓库根目录执行 `python3 src/build.py`，把 `index.html`、`update.json`、`ledger.json` 一起发布到 GitHub Pages。
+本仓库的页面还没有发布到线上。合并并部署下面的云函数之前，公开站点不会出现可用的登录。
 
-本地预览请用静态服务器打开仓库根目录（不要直接双击 `index.html`）。授权网域写主机名 `localhost` 即可，不带端口。
+本地预览请用静态服务器打开仓库根目录。安全域名认主机名 `localhost`，不带端口。
 
-### 数据与规则
+### 部署清单
 
-- `users/{uid}`：本人首次登录时创建，只有 `displayName`、`email`、`createdAt`。
-- `users/{uid}/notifications/{id}`：`type` 为 `new_clue` 或 `new_sample`，以及 `clueId`、`title`、`createdAt`、`readAt`、`timeLabel`、`seq`。
-- 规则在 `firebase/firestore.rules`。本人只能读自己的通知，并且只能把未读改成已读。浏览器不能替任何人创建通知，也不能列举别人的账号。
-- `ledgerState/current` 只给 Cloud Functions 的 Admin SDK 使用，浏览器不能读写。
+这些步骤要在云开发控制台或已登录的 CLI 里做。本机仓库不包含控制台登录态。
 
-规则只接受 Google 登录（`google.com`）。请不要在控制台打开别的登录提供方。
+1. 身份认证只保留 Google Web。关闭匿名登录、用户名密码、邮箱和短信。身份源登录模式选「登录并自动注册」，这样第一次用 Google 登录就会建立账号。
+2. 确认安全域名有 `ego0707-sys.github.io` 和 `localhost`。不要为这套静态页再申请 ICP 自定义域名。自定义按钮会把 Google 授权送回本站，所以 Google OAuth 客户端的「已获授权的重定向 URI」除了已经登记的 `https://janus-d7gifeeqt48ea7361-1545126340.tcloudbaseapp.com/__auth/`，还要加上这两条，并且必须完全一致：
+   - `https://ego0707-sys.github.io/janus/`
+   - 本地预览时的 `http://localhost:端口/`（例如 `http://localhost:8765/`）
+   Client Secret 仍然只放在云开发控制台，不要写进仓库。
+3. 在文档型数据库建立三个集合。这个环境不使用经典安全规则，请把每个集合的基础权限设为「所有用户不可读写」。浏览器只通过云函数访问：
+   - `users`：`ensureUser` 在登录后写入 `displayName`、`email`、`createdAt`。
+   - `notices`：字段有 `uid`、`type`（`new_clue` 或 `new_sample`）、`clueId`、`title`、`timeLabel`、`createdAt`、`createdAtMs`、`readAt`、`seq`。`listNotices` 只返回本人的，`markNoticeRead` 只改本人的 `readAt`。
+   - `ledger_state`：云函数用文档 `current` 记住上次比对结果。
+4. 安装 CLI 后登录（不要把密钥写进仓库）：
 
-### 分发
+```bash
+npm install -g @cloudbase/cli
+tcb login
+tcb fn deploy syncLedger -e janus-d7gifeeqt48ea7361
+tcb fn deploy ensureUser -e janus-d7gifeeqt48ea7361
+tcb fn deploy listNotices -e janus-d7gifeeqt48ea7361
+tcb fn deploy markNoticeRead -e janus-d7gifeeqt48ea7361
+```
 
-`firebase/functions` 比对公开的 `update.json` 与 `ledger.json`：
+5. 在控制台确认 `syncLedger` 有每 5 分钟一次的定时触发器，时区按控制台显示的上海时间核对。`cloudbaserc.json` 里的表达式是 `0 */5 * * * * *`。
+6. 若要在发布后立刻同步，给 `syncLedger` 打开 HTTP 访问，并只在函数环境变量里设置 `FANOUT_SECRET`。用控制台给出的 HTTP 地址发送 POST，请求头为 `x-fanout-secret`。没有这个环境变量时，HTTP 调用一律拒绝。
+7. 合并并发布 GitHub Pages 之后，页面才会带上这套登录。第一次成功读取台账只记下基线，不会把已经发布的 76 条线索补发给所有人。
+8. 若 Web SDK 提示需要 Publishable Key，在云开发平台的 API Key 里生成可公开的 Key，写入 `src/cloudbase-config.json` 的 `accessKey`，再执行 `python3 src/build.py`。不要把 Client Secret 写进这个文件。
 
-- `pollLedger`：每 5 分钟轮询 `https://ego0707-sys.github.io/janus/update.json` 和 `https://ego0707-sys.github.io/janus/ledger.json`（区域 `asia-east1`，时区 `Asia/Shanghai`）。
-- `fanoutLedger`：发布后可调用的 HTTP 钩子，只接受 POST。请求头 `x-fanout-secret` 必须与函数环境变量 `FANOUT_SECRET` 一致。这个变量没有设置时，钩子一律拒绝。不要把密钥写进仓库。
+### 数据与分发
 
-第一次成功读到台账时只记下基线，不会把已经发布的线索补发给所有人。之后，新编号写成「新线索」；已有编号的 `sampleCount` 或 `imageCount` 变大，写成一条「新样本」。不靠发现时间，也不改编号。同一事件重复执行不会再插一条，也不会把已读改回未读。
+`syncLedger` 比对公开的 `https://ego0707-sys.github.io/janus/update.json` 和 `ledger.json`。新编号写成「新线索」；已有编号的 `sampleCount` 或 `imageCount` 变大，写成一条「新样本」。不靠发现时间，也不改编号。同一事件重复执行不会再插一条，也不会把已读改回未读。
 
 `sampleCount` 是可计入的境外链接数（标题标明不计的链接会跳过）。没有这种链接时，用已发布配图张数。`imageCount` 是配图张数。只有比上一份 `src/clues.json` 变多时，构建才会写上 `supplementedAt`。眼下已发布的线索不会因此被标成新样本。
 
-请先让 Pages 带上 `ledger.json`，再部署函数。定时函数需要已开通结算的项目，以及 Cloud Scheduler API。
-
-```bash
-firebase use <project-id>   # 也可参考 .firebaserc.example
-firebase deploy --only firestore:rules,functions
-```
-
-钩子密钥配在 Cloud Functions / Cloud Run 的环境变量里，例如 `FANOUT_SECRET`。发布完成后可以立刻同步：
-
-```bash
-curl -X POST \
-  -H "x-fanout-secret: $FANOUT_SECRET" \
-  https://asia-east1-<project-id>.cloudfunctions.net/fanoutLedger
-```
-
-本地或预发环境可以给函数另外设置 `LEDGER_UPDATE_URL` 和 `LEDGER_MANIFEST_URL`，默认就是上面的 Pages 地址。
+已读由云函数 `markNoticeRead` 写入。浏览器不能直接改通知正文。
 
 ## 版本
 

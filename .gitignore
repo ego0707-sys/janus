@@ -17,10 +17,8 @@ qa/
 *.log
 .cache/
 
-# Firebase local state and private credentials.
-# src/firebase-config.json is the public web config only.
-.firebase/
-firebase/functions/node_modules/
-*-firebase-adminsdk-*.json
+# CloudBase local state and private credentials.
+.tcb/
+cloudbase/functions/*/node_modules/
+*.secret.json
 serviceAccount*.json
-src/firebase-config.local.json
