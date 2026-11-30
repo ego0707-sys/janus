@@ -354,7 +354,14 @@
       gap: 16px 32px;
     }
     .links { list-style: none; }
-    .links li { margin: 8px 0; }
+    .links li {
+      margin: 0;
+      padding: 10px 0;
+      border-top: 1px solid rgba(18, 20, 26, 0.10);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .links li:last-child { border-bottom: 1px solid rgba(18, 20, 26, 0.10); }
 
     .add {
       display: inline-flex;
@@ -402,23 +409,159 @@
     .lightbox.show { display: flex; }
     .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 
+
+    /* Archive-style detail page (confirmed preview) */
+    .case-head {
+      max-width: 720px;
+      margin-top: 40px;
+    }
+    .case-head .detail-idline {
+      margin-top: 0;
+    }
+    .case-head .detail-id {
+      margin-top: 0;
+      font-family: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, monospace;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+    .case-head .detail-title {
+      margin-top: 14px;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      text-wrap: pretty;
+    }
+    .title-rest { display: block; }
+    .dek {
+      margin-top: 20px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #3A3834;
+      letter-spacing: -0.01em;
+      max-width: 100%;
+      text-wrap: pretty;
+      line-break: strict;
+      word-break: keep-all;
+    }
+    .dek-line { display: block; }
+    .dek-status {
+      display: block;
+      white-space: nowrap;
+    }
+    .meta-rail {
+      margin-top: 36px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(18, 20, 26, 0.10);
+      border-bottom: 1px solid rgba(18, 20, 26, 0.10);
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr 1.5fr 1.2fr 1.1fr;
+      gap: 20px 32px;
+      align-items: start;
+    }
+    .meta-cell .k {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .meta-cell .v {
+      font-size: 15px;
+      color: #12141A;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .meta-cell .v-sub {
+      display: block;
+      margin-top: 2px;
+      color: #3A3834;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: #7A7368;
+      letter-spacing: 0.10em;
+      margin-bottom: 16px;
+    }
+    .section-label .count {
+      font-family: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, monospace;
+      letter-spacing: 0.06em;
+      margin-left: 8px;
+      color: #5C574F;
+    }
+    .exhibits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 480px));
+      gap: 28px 32px;
+      justify-content: start;
+    }
+    .exhibits.single { grid-template-columns: minmax(0, 480px); }
+    .exhibits.many { grid-template-columns: repeat(auto-fill, minmax(260px, 400px)); }
+    .exhibit { min-width: 0; }
+    .exhibit figure {
+      margin: 0;
+      background: #E3DDD3;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(18, 20, 26, 0.06);
+    }
+    .exhibit img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      background: #E3DDD3;
+    }
+    .exhibit-label {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #5C574F;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .prose { max-width: 720px; }
+    .quote-lead {
+      font-size: 19px;
+      line-height: 1.65;
+      color: #12141A;
+      letter-spacing: -0.01em;
+      padding-left: 16px;
+      border-left: 2px solid rgba(26, 58, 92, 0.55);
+      text-wrap: pretty;
+      line-break: strict;
+    }
+    .quote-stack { margin-top: 18px; }
+    .quote-stack p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #3A3834;
+      letter-spacing: -0.01em;
+      text-wrap: pretty;
+      line-break: strict;
+    }
+    .quote-stack p + p { margin-top: 14px; }
+    .nw { white-space: nowrap; }
+    .history .clause { display: block; }
     @media (max-width: 1100px) {
       .wrap { padding: 40px 28px 108px; }
       .detail-body { grid-template-columns: 400px minmax(0, 1fr); gap: 24px 36px; }
       .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .field.span-2 { grid-column: span 1; }
+      .meta-rail { grid-template-columns: 1fr 1fr 1fr; }
+      .exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 800px) {
       .wrap { padding: 28px 20px 96px; }
       .seal { width: 56px; height: 56px; flex-basis: 56px; }
       .wordmark { height: 22px; }
       .org { height: 12px; }
-      .row, .detail-body, .detail-fields, .fields { grid-template-columns: 1fr; }
+      .row, .detail-body, .detail-fields, .fields, .meta-rail, .exhibits, .exhibits.single, .exhibits.many { grid-template-columns: 1fr; }
       .field.span-2 { grid-column: auto; }
       .thumb { width: 100%; height: 240px; }
       .detail-title { font-size: 26px; }
       .mast { align-items: flex-start; }
       .updated, .back { padding-top: 8px; }
+      .dek-status { white-space: normal; }
     }
 
     .update-notice {
@@ -1223,23 +1366,205 @@
       });
     }
 
+
+    const EXHIBIT_CAPTIONS = {
+      "RAD-212": {
+        "rad-212-01": "淘宝直播间「美食环游记」，画面标「使用 AI 合成技术」。",
+        "rad-212-02": "淘宝直播间「瑞幸咖啡闪购臻选」，画面标「使用 AI 合成技术」。"
+      }
+    };
+
+    function isProductionSentence(s) {
+      const t = String(s || "");
+      return /不要并入|不并入本组|不并入其他|不合并|单独建组|不另建组|公开配图|未上站|未上公开站|公开站不上|不进入公开站|已遮盖|已裁掉|已裁去|已涂去|已涂抹|已打码|平台数字号|不写入检索|不展开转录|未转录订单|公开文案不写|评论／揭批向配文不计入|不计入原生样本|不计原生账号|不计入抖音|观察／评述向配文|用字是「|不要改成其他形近字|只作备查|仍收录|不把未核对|不把截图内账号/.test(t);
+    }
+
+    function splitSentences(text) {
+      const s = String(text || "");
+      const parts = [];
+      let buf = "";
+      let depth = 0;
+      for (const ch of s) {
+        buf += ch;
+        if (ch === "「") depth += 1;
+        else if (ch === "」" && depth) depth -= 1;
+        else if (depth === 0 && /[。！？]/.test(ch)) {
+          const t = buf.trim();
+          if (t) parts.push(t);
+          buf = "";
+        }
+      }
+      if (buf.trim()) parts.push(buf.trim());
+      return parts;
+    }
+
+    function stripRedundantTitleEmbed(text, title) {
+      let s = String(text || "");
+      const t = String(title || "").trim();
+      if (!t) return s;
+      const needle = "：「" + t + "」";
+      if (s.indexOf(needle) < 0) return s;
+      s = s.replace(needle, "");
+      s = s.replace(/截图。+/g, "截图。");
+      s = s.replace(/。。+/g, "。");
+      return s.trim();
+    }
+
+    function leadHtml(c) {
+      const raw = String((c && c.summary) || "").trim();
+      if (!raw) return "";
+      let s = stripRedundantTitleEmbed(raw, c && c.title);
+      if (!s) s = raw;
+      const verifyRe = /((?:原页|原帖)尚未(?:站内核对|在站内打开核对)。|尚未在站内打开原帖。)$/;
+      const m = s.match(verifyRe);
+      let main = s;
+      let verify = "";
+      if (m && s.length > m[1].length) {
+        main = s.slice(0, s.length - m[1].length).trim();
+        verify = m[1];
+      }
+      const parts = [];
+      if (main) parts.push(`<span class="dek-line">${decorateText(main)}</span>`);
+      if (verify) parts.push(`<span class="dek-status">${decorateText(verify)}</span>`);
+      if (!parts.length) return "";
+      return `<p class="dek">${parts.join("")}</p>`;
+    }
+
+    function titleHtml(title) {
+      const t = String(title || "");
+      const m = t.match(/^(.{8,})(（[^）]*）)$/);
+      if (m) return `${esc(m[1])}<span class="title-rest">${esc(m[2])}</span>`;
+      return esc(t);
+    }
+
+    function visibleQuotes(c) {
+      const raw = (c && c.quotes && c.quotes.length) ? c.quotes.slice() : [];
+      if (!raw.length && c && c.quote) raw.push(c.quote);
+      const out = [];
+      for (const q of raw) {
+        const kept = splitSentences(q).filter((sent) => !isProductionSentence(sent));
+        const text = kept.join("");
+        if (text) out.push(text);
+      }
+      return out;
+    }
+
+    function formatVisibleText(c, text, isLead) {
+      let html = decorateText(text);
+      if (c && c.id === "RAD-212") {
+        html = html.replace("及热销商品卡", "及<span class=\"nw\">热销商品卡</span>");
+        html = html.replace("关注主播可享更多优惠福利", "<span class=\"nw\">关注主播可享更多优惠福利</span>");
+      }
+      if (c && c.id === "RAD-320" && isLead) {
+        html = html.replace("可见「反正从小我受的教育就是出去玩不能让女孩子花钱」", "可见<br /><span class=\"nw\">「反正从小我受的教育就是出去玩不能让女孩子花钱」</span>");
+      }
+      return html;
+    }
+
+    function quotesHtml(c) {
+      const quotes = visibleQuotes(c);
+      if (!quotes.length) return "";
+      const lead = `<p class="quote-lead">${formatVisibleText(c, quotes[0], true)}</p>`;
+      const rest = quotes.slice(1).map((t) => `<p>${formatVisibleText(c, t, false)}</p>`).join("");
+      const stack = rest ? `<div class="quote-stack">${rest}</div>` : "";
+      return `<section class="section prose">
+              <h2 class="section-label">可见内容</h2>
+              ${lead}${stack}
+            </section>`;
+    }
+
+    function exhibitCaption(c, key) {
+      const map = EXHIBIT_CAPTIONS[(c && c.id) || ""];
+      if (map && map[key]) return map[key];
+      return "";
+    }
+
+    function exhibitsHtml(c) {
+      const keys = (c && c.images) || [];
+      const items = keys.map((key) => {
+        const src = IMAGES[key];
+        if (!src) return "";
+        const cap = exhibitCaption(c, key);
+        const capHtml = cap ? `<p class="exhibit-label">${esc(cap)}</p>` : "";
+        return `<div class="exhibit">
+            <figure>
+              <img src="${src}" alt="${esc(c.title)} 的境外截图" data-full="${key}" />
+            </figure>
+            ${capHtml}
+          </div>`;
+      }).filter(Boolean);
+      if (!items.length) return "";
+      const n = items.length;
+      const cls = n <= 1 ? "exhibits single" : (n === 2 ? "exhibits" : "exhibits many");
+      return `<section class="section">
+            <h2 class="section-label">样本<span class="count">${n}</span></h2>
+            <div class="${cls}">${items.join("")}</div>
+          </section>`;
+    }
+
+    function historyTextHtml(text, c) {
+      let s = String(text || "");
+      const slots = [];
+      s = s.replace(/https?:\/\/[^\s<>）)\]]+（(@[^，,）)]+)[^）]*）/g, function (m, acc) {
+        const url = m.match(/https?:\/\/[^\s<>）)\]]+/)[0];
+        const token = "@@H" + slots.length + "@@";
+        slots.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(acc + " 所转原帖")}</a>`);
+        return token;
+      });
+      s = s.replace(/https?:\/\/[^\s<>）)\]]+/g, function (url) {
+        const token = "@@H" + slots.length + "@@";
+        const same = c && c.postUrl && url.replace(/\/$/, "") === String(c.postUrl).replace(/\/$/, "");
+        slots.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(same ? "原帖" : url)}</a>`);
+        return token;
+      });
+      let html = esc(s);
+      slots.forEach((val, i) => {
+        html = html.replace("@@H" + i + "@@", val);
+      });
+      if (html.indexOf("已核验截图并按境内平台界面收录。") >= 0) {
+        html = html.replace("已核验截图并按境内平台界面收录。", "已核验截图并按境内平台界面收录。</span><span class=\"clause\">");
+        html = `<span class="clause">${html}</span>`;
+      }
+      html = html.replace(/状态为待站内回查。/g, "<span class=\"nw\">状态为待站内回查。</span>");
+      return html;
+    }
+
+    function foundLineHtml(c) {
+      const time = esc(c.foundAt || "");
+      const platName = plat(c.foundPlatform);
+      const acc = esc(c.account || "");
+      const sub = [platName, acc].filter(Boolean).join(" · ");
+      return `${time}${sub ? `<span class="v-sub">${sub}</span>` : ""}`;
+    }
+
+    function lookupLineHtml(c) {
+      const p = plat(c.lookupPlatform);
+      const d = esc(c.domestic || "");
+      return `${p}${d ? `<span class="v-sub">${d}</span>` : ""}`;
+    }
+
     function renderDetail(c) {
-      const imgs = (c.images || []).map((key) =>
-        IMAGES[key] ? `<img src="${IMAGES[key]}" alt="${esc(c.title)} 的境外截图" data-full="${key}" />` : ""
-      ).join("");
-      const gallery = imgs;
-      const quotes = (c.quotes || []).map((t) => `<p>${decorateText(t)}</p>`).join("");
       const links = (c.links || []).map((l) =>
         `<li>${linkLabel(l.label, l.href)}</li>`
       ).join("");
       const hist = (c.history || []).map((h) =>
-        `<li><time>${esc(h.time)}</time>${decorateText(h.text)}</li>`
+        `<li><time>${esc(h.time)}</time>${historyTextHtml(h.text, c)}</li>`
       ).join("");
-      const names = added[c.id] || [];
-      const addedHtml = names.length
-        ? `<div class="added">${names.map((n) => `<div>${esc(n)}</div>`).join("")}<div>已在本机选中，确认后的产品里会写入这条记录。</div></div>`
+      const postLink = c.postUrl
+        ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
+        : esc(c.postLabel || "");
+      const linksSection = links
+        ? `<section class="section prose">
+              <h2 class="section-label">境外入口</h2>
+              <ul class="links">${links}</ul>
+            </section>`
         : "";
-      const note = c.imageNote ? `<p style="margin-top:12px;color:#7A7368;font-size:15px">${esc(c.imageNote)}</p>` : "";
+      const histSection = hist
+        ? `<section class="section prose">
+              <h2 class="section-label">跟进</h2>
+              <ul class="history">${hist}</ul>
+            </section>`
+        : "";
       return `
         <header class="mast">
           ${brandHtml()}
@@ -1253,42 +1578,40 @@
             </a>
           </div>
         </header>
-        <div class="detail-idline">
-          <div class="detail-id">${esc(c.id)}</div>
-          ${riskBadgeHtml(c.riskTag)}
-        </div>
-        <h1 class="detail-title">${esc(c.title)}</h1>
-        ${c.summary ? `<p class="detail-summary">${decorateText(c.summary)}</p>` : ""}
-        <div class="detail-body">
-          <div class="gallery">${gallery}${note}</div>
-          <div class="detail-main">
-            <section class="section">
-              <h2>记录</h2>
-              ${fieldsHtml(c, false)}
-            </section>
-            <section class="section">
-              <h2>原句</h2>
-              ${quotes}
-            </section>
-            <section class="section">
-              <h2>境外入口</h2>
-              <ul class="links">${links}</ul>
-            </section>
-            <section class="section">
-              <h2>境内</h2>
-              <p>${decorateText(c.domesticDetail)}</p>
-              <div style="margin-top:18px">
-                <button class="add" type="button" data-add="${esc(c.id)}">添加图片</button>
-                <input id="file-${esc(c.id)}" type="file" accept="image/*" multiple hidden />
-                ${addedHtml}
-              </div>
-            </section>
-            <section class="section">
-              <h2>跟进</h2>
-              <ul class="history">${hist}</ul>
-            </section>
+        <header class="case-head">
+          <div class="detail-idline">
+            <div class="detail-id">${esc(c.id)}</div>
+            ${riskBadgeHtml(c.riskTag)}
           </div>
-        </div>`;
+          <h1 class="detail-title">${titleHtml(c.title)}</h1>
+          ${leadHtml(c)}
+        </header>
+        <div class="meta-rail" role="group" aria-label="记录摘要">
+          <div class="meta-cell">
+            <div class="k">状态</div>
+            <div class="v">${statusHtml(c.status)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">风险点</div>
+            <div class="v">${riskPointsHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">发现</div>
+            <div class="v">${foundLineHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">回查</div>
+            <div class="v">${lookupLineHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">境外原帖</div>
+            <div class="v">${postLink}</div>
+          </div>
+        </div>
+        ${exhibitsHtml(c)}
+        ${quotesHtml(c)}
+        ${linksSection}
+        ${histSection}`;
     }
 
     function render() {

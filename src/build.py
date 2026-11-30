@@ -1491,6 +1491,12 @@ def main():
         raise SystemExit("每条线索的风险点不能为空")
     if "风险标签" in html:
         raise SystemExit("详情字段应使用「风险点」，不要保留「风险标签」")
+    if "可见内容" not in html:
+        raise SystemExit("详情页应使用「可见内容」")
+    if "添加图片" in html:
+        raise SystemExit("公开详情页不应出现「添加图片」")
+    if "meta-rail" not in html:
+        raise SystemExit("详情页应使用对齐的记录摘要栏")
 
     OUT.write_text(html, encoding="utf-8")
 
