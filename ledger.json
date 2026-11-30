@@ -1,11 +1,107 @@
 {
   "schema": 1,
-  "revision": "f6192438ff6b3359",
-  "updatedAt": "2026-11-30 13:36 北京时间",
-  "updatedLabel": "11月30日 13:36",
-  "clueCount": 287,
-  "topId": "RAD-287",
+  "revision": "6bc35489ddb29906",
+  "updatedAt": "2026-11-30 15:43 北京时间",
+  "updatedLabel": "11月30日 15:43",
+  "clueCount": 303,
+  "topId": "RAD-303",
   "clues": [
+    {
+      "id": "RAD-303",
+      "title": "闲鱼搜索页「哈吉米」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-302",
+      "title": "微博超话「LenaLalina超话」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-301",
+      "title": "小红书笔记＋评论「当代小学生素质一览」",
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-300",
+      "title": "淘宝官方微博「丑东西展」",
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-299",
+      "title": "小红书商品搜索页「婚礼歌单」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-298",
+      "title": "淘宝／天猫商品评价页「高跟鞋」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-297",
+      "title": "抖音图文作品页「壳壳宝」「圣诞礼物」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-296",
+      "title": "抖音「大家都在搜:台湾跨海大桥」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-295",
+      "title": "微信公众号文章页「如何在1天内彻底重塑你的人生」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-294",
+      "title": "抖音「大家都在搜:贵州茅台回应张雪」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-293",
+      "title": "小红书评论区「点点 ai」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-292",
+      "title": "小红书商品搜索页「社会化指南」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-291",
+      "title": "京东搜索页「红包卡」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-290",
+      "title": "闲鱼商品页「数据恢复大师VIP登录服务」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-289",
+      "title": "微信小店规格页 AntiGravity「订阅自己号3月Pro」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-288",
+      "title": "抖音挑战榜「本萌宠神图有了」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-287",
       "title": "微博热搜「飞学」",

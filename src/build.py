@@ -277,6 +277,19 @@ EXCLUDE_SUBSTR = [
     "2127269827647836590-2",  # 监控画面未上站
     "2127266845388337172-2",  # 同帖未选用配图，不上公开站
     "2127266845388337172-3",  # 同帖未选用配图，不上公开站
+    "MixiBingCheng-tb-opencode.jpg",  # 已有组私下记录，不加新公开图
+    "SueAksdal96679-rad077-backend.jpg",  # 卖家后台，不上公开站
+    "ShindadNB-rad238-hotsearch.jpg",  # 已有组私下记录，不加新公开图
+    "zhangbuwei007-rad271-xiaowangzi.jpg",  # 已有组私下记录，不加新公开图
+    "Yuanyuxudvsy-weibo-fans-only.jpg",  # 不公开建组，正文含不宜展示内容，不上公开站
+    "AHUAN-creator-income.jpg",  # 创作者收入后台，不建组不上公开站
+    "AmbitiousXU-dy-appeal.jpg",  # 申诉进度页，不建组不上公开站
+    "WuJieKe1999-channels-notice.jpg",  # 创作者通知中心，不建组不上公开站
+    "maxuecong-dy-creator-notice.jpg",  # 创作者通知，不建组不上公开站
+    "shitshitppl-dy-index-tools.jpg",  # 创作者工具面板，不建组不上公开站
+    "zf5ka2-dy-profile.jpg",  # 主页／作品卡，不建组不上公开站
+    "shayu788-xianyu-to-ship.jpg",  # 卖家待发货后台，不建组不上公开站
+    "1y91tzm-1.jpg",  # 未涂数字账号的原图，公开只用已涂安全图
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",
@@ -1149,6 +1162,19 @@ def main():
         if raw["id"] == "RAD-286":
             image_note = "公开配图只用两张微博博文页，同帖私信与群聊记录未上站。"
             special.append("RAD-286：同帖私信与群聊记录未上站。")
+        if raw["id"] == "RAD-289":
+            image_note = "公开配图只用微信小店规格页，同帖独立站页面未上站。"
+            special.append("RAD-289：同帖独立站页面未上站。")
+        if raw["id"] == "RAD-290":
+            image_note = "公开配图只用商品页，软件窗口图未上站。卖家名已涂黑，保持。"
+            special.append("RAD-290：软件窗口图未上站。卖家名已涂黑，保持。")
+        if raw["id"] == "RAD-300":
+            image_note = "公开站不上图。礼盒海报含儿童造型，原图与缩略图均未上站。"
+            special.append("RAD-300：公开站不上图。礼盒海报含儿童造型，原图与缩略图均未上站。")
+        if raw["id"] == "RAD-301":
+            image_note = "公开配图已涂去水印中的数字账号，保留「小红书」水印字样。"
+            special.append("RAD-301：公开配图已涂去水印中的数字账号，保留「小红书」水印字样。")
+
 
 
         if notes and any("排除" in n for n in notes):
