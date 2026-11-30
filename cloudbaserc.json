@@ -1,0 +1,45 @@
+{
+  "envId": "janus-d7gifeeqt48ea7361",
+  "functionRoot": "./cloudbase/functions",
+  "functions": [
+    {
+      "name": "syncLedger",
+      "timeout": 60,
+      "memorySize": 256,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "installDependency": true,
+      "triggers": [
+        {
+          "name": "pollLedger",
+          "type": "timer",
+          "config": "0 */5 * * * * *"
+        }
+      ]
+    },
+    {
+      "name": "ensureUser",
+      "timeout": 15,
+      "memorySize": 128,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "installDependency": true
+    },
+    {
+      "name": "listNotices",
+      "timeout": 15,
+      "memorySize": 128,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "installDependency": true
+    },
+    {
+      "name": "markNoticeRead",
+      "timeout": 15,
+      "memorySize": 128,
+      "runtime": "Nodejs18.15",
+      "handler": "index.main",
+      "installDependency": true
+    }
+  ]
+}

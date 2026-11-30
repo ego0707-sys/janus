@@ -411,6 +411,7 @@
       padding: 6px 0;
     }
     .notify-opt:hover { color: #5C574F; text-decoration: underline; }
+    .notify-opt,
     .notify-opt[hidden] { display: none; }
     @media (max-width: 800px) {
       .update-notice {
@@ -426,9 +427,348 @@
       .update-notice.is-visible { transform: translateY(0); }
       .update-notice-actions { justify-content: flex-end; }
     }
+
+    .mast-end {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      flex: 0 0 auto;
+    }
+    #account-slot { flex: 0 0 auto; }
+    .login-link {
+      border: 0;
+      background: none;
+      color: #1A3A5C;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 2px 0 4px;
+    }
+    .login-link:hover { color: #8E7340; }
+    .account {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-top: 2px;
+    }
+    .account-name {
+      max-width: 10em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 14px;
+      color: #5C574F;
+      letter-spacing: -0.01em;
+    }
+    .notice-btn {
+      border: 0;
+      background: none;
+      color: #12141A;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .notice-btn:hover { color: #1A3A5C; }
+    .notice-btn[aria-expanded="true"] { color: #1A3A5C; }
+    .notice-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 980px;
+      background: #1A3A5C;
+      color: #F7F4EE;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .logout-link {
+      border: 0;
+      background: none;
+      color: #7A7368;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .logout-link:hover { color: #12141A; text-decoration: underline; }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(18, 20, 26, 0.28);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 48px;
+    }
+    .auth-overlay.is-open { display: flex; }
+    .auth-card {
+      width: min(480px, 100%);
+      background: #F7F4EE;
+      border: 1px solid rgba(196, 163, 90, 0.48);
+      border-radius: 16px;
+      padding: 36px 40px 28px;
+      box-shadow: 0 16px 40px rgba(18, 20, 26, 0.12);
+    }
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .auth-brand .seal { width: 64px; height: 64px; flex-basis: 64px; }
+    .auth-brand .wordmark { height: 22px; }
+    .auth-brand .org { height: 12px; }
+    .auth-copy {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #5C574F;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    .auth-copy-muted {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #7A7368;
+      text-align: center;
+    }
+    .auth-error {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #8E7340;
+      text-align: center;
+    }
+    .auth-error[hidden] { display: none; }
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 24px;
+      height: 44px;
+      border: 1px solid rgba(18, 20, 26, 0.16);
+      background: #fff;
+      color: #12141A;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .google-btn:hover { background: #F7F4EE; }
+    .google-btn:disabled { opacity: 0.6; cursor: default; }
+    .google-btn svg { width: 18px; height: 18px; display: block; }
+    .auth-back {
+      display: block;
+      margin: 22px auto 0;
+      border: 0;
+      background: none;
+      color: #1A3A5C;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .auth-back:hover { color: #8E7340; }
+
+    .inbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(18, 20, 26, 0.18);
+      display: none;
+    }
+    .inbox-overlay.is-open { display: block; }
+    .inbox-panel {
+      position: fixed;
+      top: 72px;
+      right: 40px;
+      bottom: auto;
+      z-index: 36;
+      width: min(400px, calc(100vw - 32px));
+      max-height: calc(100vh - 96px);
+      background: #F7F4EE;
+      border: 1px solid rgba(196, 163, 90, 0.48);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(18, 20, 26, 0.12);
+      transform: translateY(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .inbox-panel.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    .inbox-head {
+      padding: 28px 28px 18px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      flex: 0 0 auto;
+    }
+    .inbox-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .inbox-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #12141A;
+    }
+    .inbox-close {
+      border: 0;
+      background: none;
+      color: #7A7368;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .inbox-close:hover { color: #12141A; }
+    .inbox-list {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: 8px 0 32px;
+    }
+    .inbox-item {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      background: transparent;
+      text-align: left;
+      padding: 18px 28px;
+      cursor: pointer;
+      color: inherit;
+    }
+    .inbox-item:hover { background: rgba(26, 58, 92, 0.04); }
+    .inbox-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .inbox-type {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+    }
+    .inbox-type.is-clue { color: #1A3A5C; }
+    .inbox-type.is-sample { color: #8E7340; }
+    .inbox-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1A3A5C;
+      flex: 0 0 7px;
+    }
+    .inbox-item-title {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: #12141A;
+    }
+    .inbox-item-time {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #7A7368;
+      letter-spacing: 0.01em;
+    }
+    .inbox-item.is-read .inbox-type.is-clue { color: #5C6B7C; }
+    .inbox-item.is-read .inbox-type.is-sample { color: #8A7D64; }
+    .inbox-item.is-read .inbox-item-title {
+      font-weight: 400;
+      color: #5C574F;
+    }
+    .inbox-item.is-read .inbox-item-time { color: #9A9388; }
+    .inbox-empty {
+      padding: 36px 28px;
+      font-size: 14px;
+      color: #7A7368;
+    }
+    .row.is-highlight {
+      background: rgba(26, 58, 92, 0.05);
+      box-shadow: inset 3px 0 0 #1A3A5C;
+    }
+    body.is-overlay-open { overflow: hidden; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 800px) {
+      .mast-end {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 20px;
+        padding-top: 8px;
+      }
+      .account { gap: 14px; }
+      .inbox-panel { top: 64px; right: 16px; width: calc(100vw - 32px); }
+      .auth-card { padding: 28px 24px 24px; }
+    }
   </style>
 </head>
 <body>
+  <div class="auth-overlay" id="auth-overlay" hidden>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-heading" id="auth-card">
+      <div class="auth-brand">
+        <img class="seal" src="__SEAL_URI__" alt="" />
+        <img class="wordmark" src="__WORDMARK_URI__" alt="JANUS" />
+        <img class="org" src="__SUBTITLE_URI__" alt="清澜书" />
+      </div>
+      <h2 id="auth-heading" class="visually-hidden">登录清澜书</h2>
+      <p class="auth-copy">使用 Google 账号登录即可，<br>首次登录会自动创建账号。</p>
+      <button type="button" class="google-btn" id="google-login-btn">
+        <svg viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+          <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z"/>
+          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58z"/>
+        </svg>
+        通过 Google 登录
+      </button>
+      <p class="auth-error" id="auth-error" hidden></p>
+      <p class="auth-copy-muted">登录后可在「消息通知」中查看新线索和新样本。<br>未登录也可浏览全部线索。</p>
+      <button type="button" class="auth-back" data-close-auth>返回列表</button>
+    </div>
+  </div>
+  <div class="inbox-overlay" id="inbox-overlay" hidden></div>
+  <aside class="inbox-panel" id="inbox-panel" hidden aria-hidden="true" aria-labelledby="inbox-title">
+    <div class="inbox-head">
+      <div class="inbox-head-row">
+        <h2 class="inbox-title" id="inbox-title">消息通知</h2>
+        <button type="button" class="inbox-close" data-close-inbox>关闭</button>
+      </div>
+    </div>
+    <div class="inbox-list" id="inbox-list"></div>
+  </aside>
   <div class="wrap" id="app"></div>
   <div class="lightbox" id="lightbox"><img alt="" /></div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
@@ -447,6 +787,7 @@
     const CLUES = __CLUES__;
     const PLATFORMS = __PLATFORMS__;
     const META = __META__;
+    const CLOUDBASE_CONFIG = __CLOUDBASE_CONFIG__;
     let query = "";
     let composing = false;
     const added = {};
@@ -627,7 +968,10 @@
       return `
         <header class="mast">
           ${brandHtml()}
-          <div class="updated"><b>共 ${CLUES.length} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
+          <div class="mast-end">
+            <div class="updated"><b>共 ${CLUES.length} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
         </header>
         <div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句或账号" autocomplete="off" />
@@ -678,12 +1022,15 @@
       return `
         <header class="mast">
           ${brandHtml()}
-          <a class="back" href="#">
-            <svg width="12" height="20" viewBox="0 0 12 20" fill="none" aria-hidden="true">
-              <path d="M10.5 1.5 2 10l8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            列表
-          </a>
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+            <a class="back" href="#">
+              <svg width="12" height="20" viewBox="0 0 12 20" fill="none" aria-hidden="true">
+                <path d="M10.5 1.5 2 10l8.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              列表
+            </a>
+          </div>
         </header>
         <div class="detail-id">${esc(c.id)}</div>
         <h1 class="detail-title">${esc(c.title)}</h1>
@@ -728,6 +1075,8 @@
         document.title = "清澜书";
         if (app.querySelector("#clue-list") && app.querySelector(".search")) {
           refreshList();
+          syncOverlays();
+          applyHighlight();
           return;
         }
         app.innerHTML = renderListChrome();
@@ -737,9 +1086,12 @@
           bindSearch(input);
         }
         refreshList();
+        syncOverlays();
+        applyHighlight();
       } else {
         document.title = clue.title + " — 清澜书";
         app.innerHTML = renderDetail(clue);
+        syncOverlays();
       }
     }
 
@@ -786,6 +1138,584 @@
       if (!open || e.target.closest("a, button, input")) return;
       e.preventDefault();
       location.hash = encodeURIComponent(open.getAttribute("data-open"));
+    });
+
+    let currentUser = null;
+    let loginOpen = false;
+    let inboxOpen = false;
+    let notices = [];
+    let noticesReady = false;
+    let noticesError = "";
+    let pendingHighlight = null;
+    let highlightTimer = 0;
+    let cbApp = null;
+    let unsubNotices = null;
+    const pendingReads = new Set();
+    const CLOUDBASE_SDK = "https://static.cloudbase.net/cloudbase-js-sdk/3.11.2/cloudbase.full.js";
+
+    function configReady(cfg) {
+      if (!cfg || typeof cfg !== "object") return false;
+      const envId = String(cfg.envId || "");
+      const region = String(cfg.region || "");
+      if (!envId || !region) return false;
+      if (/YOUR_|PLACEHOLDER|changeme/i.test(envId + region)) return false;
+      if (cfg.private_key || cfg.client_secret || cfg.clientSecret || cfg.type === "service_account") return false;
+      return true;
+    }
+
+    function clipText(value, max) {
+      const s = String(value || "");
+      return s.length > max ? s.slice(0, max) : s;
+    }
+
+    function displayNameOf(user) {
+      if (!user) return "";
+      const name = String(user.displayName || "").trim();
+      if (name) return name;
+      const email = String(user.email || "").trim();
+      const at = email.indexOf("@");
+      if (at > 0) return email.slice(0, at);
+      return "已登录";
+    }
+
+    function formatBeijing(ms) {
+      if (!ms) return "";
+      try {
+        const parts = new Intl.DateTimeFormat("zh-CN", {
+          timeZone: "Asia/Shanghai",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(new Date(ms));
+        const pick = (type) => {
+          const found = parts.find((p) => p.type === type);
+          return found ? found.value : "";
+        };
+        const month = pick("month");
+        const day = pick("day");
+        const hour = pick("hour");
+        const minute = pick("minute");
+        if (!month || !day) return "";
+        return month + "月" + day + "日 " + hour + ":" + minute;
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function accountHtml() {
+      if (!currentUser) {
+        return `<button type="button" class="login-link" data-open-login>登录</button>`;
+      }
+      const n = notices.filter((item) => item.unread).length;
+      const badge = n > 0 ? `<span class="notice-count">${n}</span>` : "";
+      const name = displayNameOf(currentUser);
+      return `<div class="account">
+        <span class="account-name" title="${esc(name)}">${esc(name)}</span>
+        <button type="button" class="notice-btn" data-open-inbox aria-expanded="${inboxOpen ? "true" : "false"}" aria-controls="inbox-panel">
+          消息通知${badge}
+        </button>
+        <button type="button" class="logout-link" data-logout>退出</button>
+      </div>`;
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById("auth-error");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.hidden = !msg;
+    }
+
+    function syncAccount() {
+      const slot = document.getElementById("account-slot");
+      if (slot) slot.innerHTML = accountHtml();
+    }
+
+    function inboxItemsHtml() {
+      if (noticesError) return `<div class="inbox-empty">${esc(noticesError)}</div>`;
+      if (!noticesReady) return `<div class="inbox-empty">正在读取</div>`;
+      if (!notices.length) return `<div class="inbox-empty">暂无通知</div>`;
+      return notices.map((n) => {
+        const typeClass = n.type === "sample" ? "is-sample" : "is-clue";
+        const typeLabel = n.type === "sample" ? "新样本" : "新线索";
+        const readClass = n.unread ? "is-unread" : "is-read";
+        const dot = n.unread ? `<span class="inbox-dot" aria-hidden="true"></span>` : `<span></span>`;
+        return `<button type="button" class="inbox-item ${readClass}" data-notice="${esc(n.id)}">
+          <div class="inbox-item-top">
+            <span class="inbox-type ${typeClass}">${typeLabel}</span>
+            ${dot}
+          </div>
+          <div class="inbox-item-title">${esc(n.title)}</div>
+          <div class="inbox-item-time">${esc(n.time)}</div>
+        </button>`;
+      }).join("");
+    }
+
+    function positionInbox() {
+      const panel = document.getElementById("inbox-panel");
+      const mast = document.querySelector(".mast");
+      if (!panel || !mast) return;
+      const mr = mast.getBoundingClientRect();
+      panel.style.top = Math.round(mr.bottom + 16) + "px";
+      panel.style.right = Math.max(16, Math.round(window.innerWidth - mr.right)) + "px";
+    }
+
+    function syncAuthOverlay() {
+      const overlay = document.getElementById("auth-overlay");
+      if (!overlay) return;
+      overlay.classList.toggle("is-open", loginOpen);
+      overlay.hidden = !loginOpen;
+    }
+
+    function syncInbox() {
+      const overlay = document.getElementById("inbox-overlay");
+      const panel = document.getElementById("inbox-panel");
+      const list = document.getElementById("inbox-list");
+      const open = !!(currentUser && inboxOpen);
+      if (list) list.innerHTML = inboxItemsHtml();
+      if (overlay) {
+        overlay.classList.toggle("is-open", open);
+        overlay.hidden = !open;
+      }
+      if (panel) {
+        panel.classList.toggle("is-open", open);
+        panel.hidden = !open;
+        panel.setAttribute("aria-hidden", open ? "false" : "true");
+        if (open) positionInbox();
+      }
+    }
+
+    function syncOverlays() {
+      document.body.classList.toggle("is-overlay-open", !!(loginOpen || (currentUser && inboxOpen)));
+      syncAccount();
+      syncAuthOverlay();
+      syncInbox();
+    }
+
+    function openLogin() {
+      inboxOpen = false;
+      loginOpen = true;
+      showAuthError("");
+      syncOverlays();
+    }
+
+    function closeLogin() {
+      loginOpen = false;
+      showAuthError("");
+      syncOverlays();
+    }
+
+    function openInbox() {
+      if (!currentUser) {
+        openLogin();
+        return;
+      }
+      loginOpen = false;
+      inboxOpen = true;
+      syncOverlays();
+      if (currentUser && cbApp) {
+        fetchNotices().then((rows) => {
+          if (currentUser && profileUid === currentUser.uid) applyNoticeRows(rows);
+        }).catch(() => {});
+      }
+    }
+
+    function closeInbox() {
+      inboxOpen = false;
+      syncOverlays();
+    }
+
+    function applyHighlight() {
+      if (!pendingHighlight) return;
+      const id = pendingHighlight;
+      pendingHighlight = null;
+      const row = document.querySelector('[data-open="' + String(id).replace(/"/g, "") + '"]');
+      if (!row) return;
+      document.querySelectorAll(".row.is-highlight").forEach((el) => el.classList.remove("is-highlight"));
+      row.classList.add("is-highlight");
+      row.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (highlightTimer) clearTimeout(highlightTimer);
+      highlightTimer = setTimeout(() => {
+        row.classList.remove("is-highlight");
+      }, 3600);
+    }
+
+    function markRead(item) {
+      if (!item || !item.unread) return;
+      item.unread = false;
+      pendingReads.add(item.id);
+      if (!cbApp) return;
+      cbApp.callFunction({
+        name: "markNoticeRead",
+        data: { id: item.id }
+      }).then((res) => {
+        const result = fnResult(res);
+        if (!result || result.ok !== true) throw new Error("read");
+      }).catch(() => {
+        pendingReads.delete(item.id);
+        item.unread = true;
+        syncOverlays();
+      });
+    }
+
+    function openNotice(id) {
+      const item = notices.find((n) => n.id === id);
+      if (!item) return;
+      markRead(item);
+      if (item.clueId) {
+        pendingHighlight = item.clueId;
+        inboxOpen = false;
+        loginOpen = false;
+        query = "";
+        if (currentId()) {
+          syncOverlays();
+          location.hash = "";
+          return;
+        }
+        const input = document.querySelector(".search");
+        if (input) input.value = "";
+        refreshList();
+        syncOverlays();
+        applyHighlight();
+        return;
+      }
+      syncOverlays();
+    }
+
+    function mapNotice(row) {
+      const data = row || {};
+      const type = data.type === "new_sample" ? "sample" : "clue";
+      const ms = Number(data.createdAtMs) || 0;
+      const id = data._id || data.id || "";
+      if (data.readAt) pendingReads.delete(id);
+      const clueId = data.clueId || "";
+      let title = data.title || "";
+      if (!title) {
+        title = type === "sample"
+          ? (clueId ? clueId + " 有新样本" : "有新样本")
+          : ("发现新线索" + (clueId ? " " + clueId : ""));
+      }
+      return {
+        id: id,
+        type: type,
+        title: title,
+        time: data.timeLabel || formatBeijing(ms),
+        unread: !data.readAt && !pendingReads.has(id),
+        clueId: clueId || null,
+        createdAtMs: ms,
+        seq: data.seq || 0
+      };
+    }
+
+    function stopNotices() {
+      if (unsubNotices) {
+        try { unsubNotices.close && unsubNotices.close(); } catch (err) {}
+        unsubNotices = null;
+      }
+      notices = [];
+      noticesReady = false;
+      noticesError = "";
+      pendingReads.clear();
+    }
+
+    function applyNoticeRows(rows) {
+      notices = (rows || []).map(mapNotice).filter((item) => item.id);
+      notices.sort((a, b) => (b.createdAtMs - a.createdAtMs) || ((b.seq || 0) - (a.seq || 0)));
+      noticesReady = true;
+      noticesError = "";
+      syncOverlays();
+    }
+
+    function fnResult(res) {
+      if (!res || typeof res !== "object") return null;
+      if (res.result && typeof res.result === "object") return res.result;
+      return res;
+    }
+
+    function authOf(app) {
+      if (!app) return null;
+      if (typeof app.auth === "function") {
+        try {
+          const value = app.auth();
+          if (value && (typeof value.signInWithOAuth === "function" || typeof value.getSession === "function")) return value;
+        } catch (err) {}
+      }
+      if (app.auth && (typeof app.auth.signInWithOAuth === "function" || typeof app.auth.getSession === "function")) return app.auth;
+      return null;
+    }
+
+    async function fetchNotices() {
+      const res = await cbApp.callFunction({ name: "listNotices", data: {} });
+      const result = fnResult(res);
+      if (!result || result.ok !== true) throw new Error("list");
+      return result.notices || [];
+    }
+
+    function listenNotices(uid) {
+      const pull = () => {
+        fetchNotices().then((rows) => {
+          if (profileUid !== uid) return;
+          applyNoticeRows(rows);
+        }).catch(() => {
+          if (profileUid !== uid) return;
+          noticesReady = true;
+          noticesError = "暂时无法读取消息通知。";
+          syncOverlays();
+        });
+      };
+      pull();
+      const timer = setInterval(pull, 60 * 1000);
+      unsubNotices = { close: () => clearInterval(timer) };
+    }
+
+    async function ensureUser(user) {
+      const res = await cbApp.callFunction({
+        name: "ensureUser",
+        data: {
+          displayName: clipText(displayNameOf(user), 80),
+          email: clipText(user.email || "", 160)
+        }
+      });
+      const result = fnResult(res);
+      if (!result || result.ok !== true) throw new Error("profile");
+    }
+
+    let profileUid = "";
+
+    async function handleUser(user) {
+      if (!user || user.anonymous) {
+        profileUid = "";
+        currentUser = null;
+        stopNotices();
+        inboxOpen = false;
+        syncOverlays();
+        return;
+      }
+      if (profileUid === user.uid && unsubNotices) {
+        currentUser = user;
+        syncOverlays();
+        return;
+      }
+      profileUid = user.uid;
+      currentUser = user;
+      stopNotices();
+      try {
+        await ensureUser(user);
+        if (profileUid !== user.uid) return;
+        listenNotices(user.uid);
+        syncOverlays();
+      } catch (err) {
+        if (profileUid !== user.uid) return;
+        noticesReady = true;
+        noticesError = "账号已登录，但消息通知暂不可用。";
+        syncOverlays();
+      }
+    }
+
+    function loadSdk() {
+      if (window.cloudbase) return Promise.resolve(window.cloudbase);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = CLOUDBASE_SDK;
+        script.onload = () => window.cloudbase ? resolve(window.cloudbase) : reject(new Error("sdk"));
+        script.onerror = () => reject(new Error("sdk"));
+        document.head.appendChild(script);
+      });
+    }
+
+    function sessionUser(session) {
+      const raw = session && (session.user || session);
+      if (!raw) return null;
+      if (raw.is_anonymous || raw.isAnonymous) return { anonymous: true };
+      const loginType = String(raw.loginType || raw.login_type || "").toUpperCase();
+      if (loginType === "ANONYMOUS") return { anonymous: true };
+      const meta = raw.user_metadata || raw.userMetadata || {};
+      const uid = raw.uid || raw.id || raw.user_id || "";
+      if (!uid) return null;
+      const name = raw.name || raw.nickName || raw.nickname || meta.full_name || meta.name || raw.username || "";
+      const email = raw.email || meta.email || "";
+      return { uid: String(uid), displayName: String(name || ""), email: String(email || "") };
+    }
+
+    async function readSessionUser(auth) {
+      try {
+        const got = await auth.getSession();
+        const session = got && got.data && got.data.session;
+        const user = sessionUser(session);
+        if (user) return user;
+      } catch (err) {}
+      try {
+        const info = await auth.getUserInfo();
+        return sessionUser(info && (info.user || info.data || info));
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function cleanOAuthParams() {
+      const url = new URL(location.href);
+      let changed = false;
+      ["code", "state", "provider"].forEach((key) => {
+        if (url.searchParams.has(key)) {
+          url.searchParams.delete(key);
+          changed = true;
+        }
+      });
+      if (changed) history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+
+    async function initAuth() {
+      if (!configReady(CLOUDBASE_CONFIG)) return;
+      try {
+        const sdk = await loadSdk();
+        const options = {
+          env: CLOUDBASE_CONFIG.envId,
+          region: CLOUDBASE_CONFIG.region,
+          auth: { detectSessionInUrl: true }
+        };
+        if (CLOUDBASE_CONFIG.accessKey) options.accessKey = CLOUDBASE_CONFIG.accessKey;
+        cbApp = sdk.init(options);
+        const auth = authOf(cbApp);
+        if (!auth) throw new Error("auth");
+        const params = new URLSearchParams(location.search);
+        if (params.get("code") && params.get("state")) {
+          const existing = await readSessionUser(auth);
+          if (!existing) {
+            const verified = await auth.verifyOAuth();
+            if (verified && verified.error) throw verified.error;
+          }
+          cleanOAuthParams();
+        }
+        const user = await readSessionUser(auth);
+        if (user && user.anonymous) {
+          try { await auth.signOut(); } catch (err) {}
+          handleUser(null);
+          return;
+        }
+        handleUser(user);
+      } catch (err) {
+        cbApp = null;
+        const params = new URLSearchParams(location.search);
+        if (params.get("code") && params.get("state")) {
+          showAuthError("登录未能完成，请稍后再试。");
+          loginOpen = true;
+          cleanOAuthParams();
+          syncOverlays();
+        }
+      }
+    }
+
+    function oauthReturnUrl() {
+      if (location.hostname === "ego0707-sys.github.io") return "https://ego0707-sys.github.io/janus/";
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return location.origin + "/";
+      return location.origin + location.pathname;
+    }
+
+    async function startGoogleLogin() {
+      showAuthError("");
+      if (!configReady(CLOUDBASE_CONFIG)) {
+        showAuthError("登录暂未开通，线索仍可浏览。");
+        return;
+      }
+      if (!cbApp) await initAuth();
+      if (!cbApp) {
+        showAuthError("登录未能完成，请稍后再试。");
+        return;
+      }
+      const btn = document.getElementById("google-login-btn");
+      if (btn) btn.disabled = true;
+      try {
+        const auth = authOf(cbApp);
+        if (!auth) {
+          showAuthError("登录未能完成，请稍后再试。");
+          return;
+        }
+        const redirectTo = oauthReturnUrl();
+        const { data, error } = await auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: redirectTo,
+            queryParams: { prompt: "select_account" }
+          }
+        });
+        if (error) {
+          showAuthError("登录未能完成，请稍后再试。");
+          return;
+        }
+        if (data && data.url) location.assign(data.url);
+      } catch (err) {
+        showAuthError("登录未能完成，请稍后再试。");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function logout() {
+      inboxOpen = false;
+      loginOpen = false;
+      syncOverlays();
+      if (!cbApp) {
+        profileUid = "";
+        currentUser = null;
+        stopNotices();
+        syncOverlays();
+        return;
+      }
+      try {
+        const auth = authOf(cbApp);
+        if (auth) await auth.signOut();
+      } catch (err) {}
+      handleUser(null);
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-open-login]")) {
+        e.preventDefault();
+        openLogin();
+        return;
+      }
+      if (e.target.closest("[data-open-inbox]")) {
+        e.preventDefault();
+        if (inboxOpen) closeInbox();
+        else openInbox();
+        return;
+      }
+      if (e.target.closest("[data-logout]")) {
+        e.preventDefault();
+        logout();
+        return;
+      }
+      if (e.target.closest("[data-close-auth]") || e.target.id === "auth-overlay") {
+        e.preventDefault();
+        closeLogin();
+        return;
+      }
+      if (e.target.closest("#google-login-btn")) {
+        e.preventDefault();
+        startGoogleLogin();
+        return;
+      }
+      if (e.target.closest("[data-close-inbox]") || e.target.id === "inbox-overlay") {
+        e.preventDefault();
+        closeInbox();
+        return;
+      }
+      const noticeBtn = e.target.closest("[data-notice]");
+      if (noticeBtn) {
+        e.preventDefault();
+        openNotice(noticeBtn.getAttribute("data-notice"));
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (loginOpen) { closeLogin(); return; }
+      if (inboxOpen) closeInbox();
+    });
+
+    window.addEventListener("resize", function () {
+      if (inboxOpen) positionInbox();
     });
 
     window.addEventListener("hashchange", render);
@@ -869,6 +1799,8 @@
         if (!document.hidden) checkUpdate();
       });
     })();
+
+    initAuth();
   </script>
 </body>
 </html>
