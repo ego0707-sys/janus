@@ -290,6 +290,11 @@ EXCLUDE_SUBSTR = [
     "zf5ka2-dy-profile.jpg",  # 主页／作品卡，不建组不上公开站
     "shayu788-xianyu-to-ship.jpg",  # 卖家待发货后台，不建组不上公开站
     "1y91tzm-1.jpg",  # 未涂数字账号的原图，公开只用已涂安全图
+    "2127337298425749965-2",  # RAD-294 同帖官方号主页／作品网格未上站
+    "2127309842855743593-1",  # 同帖信息流拼图，平台框不如热榜完整，未上站
+    "2127312772438671495-2",  # 同帖考试页平台框不足，未上站
+    "2127336987388711221-2",  # 同帖评论区不是搜索页，未上站
+    "2127335353493438953-3",  # 同帖评论续图，公开只用含话题名的一帧
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",
@@ -1174,6 +1179,37 @@ def main():
         if raw["id"] == "RAD-301":
             image_note = "公开配图已涂去水印中的数字账号，保留「小红书」水印字样。"
             special.append("RAD-301：公开配图已涂去水印中的数字账号，保留「小红书」水印字样。")
+        if raw["id"] == "RAD-294":
+            image_note = "后至评论区可见官方号回复。同帖官方号主页／作品网格未上站。"
+            special.append("RAD-294：后至评论区可见官方号回复。同帖官方号主页／作品网格未上站。")
+        if raw["id"] == "RAD-304":
+            image_note = "公开配图只用知乎热榜，同帖信息流拼图未上站。"
+            special.append("RAD-304：同帖信息流拼图未上站。")
+        if raw["id"] == "RAD-305":
+            image_note = "公开配图只用上升热点作品页，同帖考试页未上站。"
+            special.append("RAD-305：同帖考试页未上站。")
+        if raw["id"] == "RAD-306":
+            image_note = "作者名与评论区用户名已涂，保持。"
+            special.append("RAD-306：作者名与评论区用户名已涂，保持。")
+        if raw["id"] == "RAD-308":
+            image_note = "作者名与评论区用户名已涂，保持。"
+            special.append("RAD-308：作者名与评论区用户名已涂，保持。")
+        if raw["id"] == "RAD-309":
+            image_note = "卡密与成品号细节不展开转录。"
+            special.append("RAD-309：卡密与成品号细节不展开转录。")
+        if raw["id"] == "RAD-310":
+            image_note = "用户名已打码，保持。"
+            special.append("RAD-310：用户名已打码，保持。")
+        if raw["id"] == "RAD-312":
+            image_note = "公开配图只用作品页，同帖「大家都在搜」评论区不并入本组。"
+            special.append("RAD-312：同帖「大家都在搜」评论区不并入本组。")
+        if raw["id"] == "RAD-315":
+            image_note = "用户名已打码，保持。"
+            special.append("RAD-315：用户名已打码，保持。")
+        if raw["id"] == "RAD-316":
+            image_note = "公开配图只用搜索页，同帖其他配图未上站。"
+            special.append("RAD-316：公开配图只用搜索页，同帖其他配图未上站。")
+
 
 
 

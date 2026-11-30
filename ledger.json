@@ -1,11 +1,89 @@
 {
   "schema": 1,
-  "revision": "6bc35489ddb29906",
-  "updatedAt": "2026-11-30 15:43 北京时间",
-  "updatedLabel": "11月30日 15:43",
-  "clueCount": 303,
-  "topId": "RAD-303",
+  "revision": "d52b98ac2b5120be",
+  "updatedAt": "2026-11-30 17:41 北京时间",
+  "updatedLabel": "11月30日 17:41",
+  "clueCount": 316,
+  "topId": "RAD-316",
   "clues": [
+    {
+      "id": "RAD-316",
+      "title": "小红书搜索页「杭州双子星豆包」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-315",
+      "title": "小红书评论区「重灾区：便宜手机壳」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-314",
+      "title": "微博超话「钻超等级详情」页 bankartit",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-313",
+      "title": "抖音「大家都在搜:泰剧你却爱着他」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-312",
+      "title": "抖音作品页「展示天姿」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-311",
+      "title": "抖音作品页＋「大家都在搜:路虎揽胜」评论区",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-310",
+      "title": "小红书评论区「课课点名每晚查寝再加门禁」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-309",
+      "title": "淘宝套餐／规格页「Claude MAX」「ultra 成品号 质保封号」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-308",
+      "title": "脉脉帖页「京东零售CHO卸任？」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-307",
+      "title": "微博热搜「一元人民币上的贵州女子已经66岁」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-306",
+      "title": "脉脉帖页「快手撤生活服务部？」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-305",
+      "title": "抖音「上升热点」作品页「上海举办首届乖狗证考试」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-304",
+      "title": "知乎热榜「妈妈重启人生反方是妈妈」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-303",
       "title": "闲鱼搜索页「哈吉米」",
@@ -63,8 +141,9 @@
     {
       "id": "RAD-294",
       "title": "抖音「大家都在搜:贵州茅台回应张雪」评论区",
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 2,
+      "sampleCount": 2,
+      "supplementedAt": "2026-11-30 17:41 北京时间"
     },
     {
       "id": "RAD-293",

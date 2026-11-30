@@ -1,13 +1,13 @@
 {
   "meta": {
-    "source": "increment on published main, 16 new groups",
-    "updatedAt": "2026-11-30 15:43 北京时间",
-    "newClues": 16,
-    "newSamples": 16,
+    "source": "increment on published main, 13 new groups and one public supplement",
+    "updatedAt": "2026-11-30 17:41 北京时间",
+    "newClues": 13,
+    "newSamples": 14,
     "pendingReview": 0,
-    "updatedLabel": "11月30日 15:43",
-    "clueCount": 303,
-    "topId": "RAD-303"
+    "updatedLabel": "11月30日 17:41",
+    "clueCount": 316,
+    "topId": "RAD-316"
   },
   "clues": [
     {
@@ -14242,8 +14242,8 @@
       "title": "抖音「大家都在搜:贵州茅台回应张雪」评论区",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜:贵州茅台回应张雪」评论区」。原页尚未站内核对。",
       "status": "待站内回查",
-      "nature": "待站内回查。可计 1 条境内样本。不要并入 RAD-271、RAD-173、RAD-214、RAD-228、RAD-233、RAD-296 或其他「大家都在搜」组。",
-      "lastUpdated": "2026-11-30 14:41:12 北京时间",
+      "nature": "待站内回查。后续同一组补充了另一境外账号转发的同一话题评论区，不另编号、不改首次发现时间。后至评论区可见官方号回复。同帖官方号主页／作品网格未上站。不要并入 RAD-271、RAD-173、RAD-214、RAD-228、RAD-233、RAD-296 或其他「大家都在搜」组。",
+      "lastUpdated": "2026-11-30 17:41:50 北京时间",
       "discoveredAt": "2026-11-30",
       "sourcePlatform": "X",
       "reviewPlatforms": [
@@ -14251,18 +14251,18 @@
       ],
       "roundNew": "",
       "searchTerms": "贵州茅台回应张雪\n张雪的机车",
-      "quotes": "抖音「大家都在搜:贵州茅台回应张雪」评论区，评论 9176。可见「没人发2000块钱比发茅台好」，作者「张雪的机车」回复「2000再+一瓶茅台不好吗」。",
-      "domesticPosts": "抖音「大家都在搜:贵州茅台回应张雪」评论区，评论 9176。可见「没人发2000块钱比发茅台好」，作者「张雪的机车」回复「2000再+一瓶茅台不好吗」。",
+      "quotes": "抖音「大家都在搜:贵州茅台回应张雪」评论区，评论 9176。可见「没人发2000块钱比发茅台好」，作者「张雪的机车」回复「2000再+一瓶茅台不好吗」。后至评论区可见官方号「贵州茅台」回复「张总好，您对员工的关心非常温暖，我们尽全力服务好。祝张雪机车越来越好。@张雪的机车」，作者回「私信你了」。评论现约 2.5 万。同帖官方号主页／作品网格未上站。",
+      "domesticPosts": "抖音「大家都在搜:贵州茅台回应张雪」评论区，评论 9176。可见「没人发2000块钱比发茅台好」，作者「张雪的机车」回复「2000再+一瓶茅台不好吗」。后至评论区可见官方号「贵州茅台」回复「张总好，您对员工的关心非常温暖，我们尽全力服务好。祝张雪机车越来越好。@张雪的机车」，作者回「私信你了」。评论现约 2.5 万。同帖官方号主页／作品网格未上站。",
       "publishTime": "尚未站内核对。境外发现时间：@Mayorleo9 于 2026-11-30 14:41:12。",
       "domesticAccounts": "尚未核对。",
-      "verification": "境外监测发现 @Mayorleo9 于 2026-11-30 14:41 转发。已打开配图，确认是抖音「大家都在搜」评论区。不要并入 RAD-271、RAD-173、RAD-214、RAD-228、RAD-233、RAD-296 或其他「大家都在搜」组。目前可计 1 条境内样本。",
+      "verification": "境外监测发现 @Mayorleo9 于 2026-11-30 14:41 转发。已打开配图，确认是抖音「大家都在搜」评论区。不要并入 RAD-271、RAD-173、RAD-214、RAD-228、RAD-233、RAD-296 或其他「大家都在搜」组。目前可计 1 条境内样本。2026-11-30 17:41 @ZhouTalks 转发同一「大家都在搜:贵州茅台回应张雪」评论区，可见官方号回复，作为补充收入，不另编号、不改首次发现时间。同帖官方号主页／作品网格未上站。",
       "thumb": "",
       "thumbRatio": "",
       "thumbAlt": "",
       "images": [],
       "pending": [
         {
-          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad288-303/media-src/rad-294-01.jpg 。一张评论区，只计一条。",
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad288-303/media-src/rad-294-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-294-02.jpg 。第一张为已上线评论区，第二张为后至评论区（可见官方号回复）。同帖官方号主页／作品网格未上站。",
           "source": "境外帖所附截图",
           "postUrl": "https://x.com/Mayorleo9/status/2127291841725014068",
           "collectedAt": "2026-11-30 14:41:12 北京时间",
@@ -14275,12 +14275,22 @@
           "href": "https://x.com/Mayorleo9/status/2127291841725014068",
           "site": "X",
           "date": "2026-11-30 14:41:12"
+        },
+        {
+          "title": "@ZhouTalks 所转同一话题评论区相关截图",
+          "href": "https://x.com/ZhouTalks/status/2127337298425749965",
+          "site": "X",
+          "date": "2026-11-30 17:41:50"
         }
       ],
       "history": [
         {
           "time": "2026-11-30 14:41:12 北京时间",
           "text": "境外监测发现 https://x.com/Mayorleo9/status/2127291841725014068（@Mayorleo9，11-30 14:41）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        },
+        {
+          "time": "2026-11-30 17:41:50 北京时间",
+          "text": "境外监测发现 https://x.com/ZhouTalks/status/2127337298425749965（@ZhouTalks，11-30 17:41）。为同一「大家都在搜:贵州茅台回应张雪」评论区的新境外账号转发，后至画面可见官方号回复，作为补充收入，不另编号、不改首次发现时间。同帖官方号主页／作品网格未上站。状态为待站内回查。"
         }
       ]
     },
@@ -14710,6 +14720,629 @@
         {
           "time": "2026-11-30 15:43:46 北京时间",
           "text": "境外监测发现 https://x.com/xlxhlh/status/2127307585342841207（@xlxhlh，11-30 15:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-304",
+      "title": "知乎热榜「妈妈重启人生反方是妈妈」",
+      "summary": "境外转发相关界面截图：「知乎热榜「妈妈重启人生反方是妈妈」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。公开配图只用知乎热榜，同帖信息流拼图未上站。不要并入其他「大家都在搜」组。",
+      "lastUpdated": "2026-11-30 15:52:44 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "roundNew": "",
+      "searchTerms": "妈妈重启人生反方是妈妈\n假如妈妈可以重启人生",
+      "quotes": "知乎热榜（左侧分类可见社会、科技、生活、体育、ACG），第 23 名「妈妈重启人生反方是妈妈」。同帖另有「假如妈妈可以重启人生」图文信息流拼图，内含相关搜索与「大家都在搜」小窗，平台框不如热榜完整，未上站。",
+      "domesticPosts": "知乎热榜（左侧分类可见社会、科技、生活、体育、ACG），第 23 名「妈妈重启人生反方是妈妈」。同帖另有「假如妈妈可以重启人生」图文信息流拼图，内含相关搜索与「大家都在搜」小窗，平台框不如热榜完整，未上站。",
+      "publishTime": "尚未站内核对。境外发现时间：@Oringold_ 于 2026-11-30 15:52:44。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Oringold_ 于 2026-11-30 15:52 转发。已打开配图，确认图 2 为知乎热榜列表，可见左侧分类栏与第 23 名「妈妈重启人生反方是妈妈」。同帖图 1 为信息流拼图，平台框不如热榜完整，未作为公开配图，也不另计或并入其他「大家都在搜」组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-304-01.jpg 。一张知乎热榜，只计一条。同帖信息流拼图未上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/Oringold_/status/2127309842855743593",
+          "collectedAt": "2026-11-30 15:52:44 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Oringold_ 所转相关截图",
+          "href": "https://x.com/Oringold_/status/2127309842855743593",
+          "site": "X",
+          "date": "2026-11-30 15:52:44"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 15:52:44 北京时间",
+          "text": "境外监测发现 https://x.com/Oringold_/status/2127309842855743593（@Oringold_，11-30 15:52）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-305",
+      "title": "抖音「上升热点」作品页「上海举办首届乖狗证考试」",
+      "summary": "境外转发相关界面截图：「抖音「上升热点」作品页「上海举办首届乖狗证考试」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。新闻包装，不计入原生样本。同帖考试页平台框不足，未上站。",
+      "lastUpdated": "2026-11-30 16:04:23 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "上海举办首届乖狗证考试\n乖狗证",
+      "quotes": "抖音「上升热点」作品页，标题「上海举办首届乖狗证考试」，作者「东方网」，画面为新闻包装。同帖另一张考试页未见完整可辨平台框，未上站。",
+      "domesticPosts": "抖音「上升热点」作品页，标题「上海举办首届乖狗证考试」，作者「东方网」，画面为新闻包装。同帖另一张考试页未见完整可辨平台框，未上站。",
+      "publishTime": "尚未站内核对。境外发现时间：@xiaogouqiqnqian 于 2026-11-30 16:04:23。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @xiaogouqiqnqian 于 2026-11-30 16:04 转发。已打开配图，确认是抖音「上升热点」作品页，作者「东方网」，新闻包装。同帖另一张考试页平台框不足，未上站。目前可计 1 条境内样本。新闻包装，不计入原生样本。不要把作品数字标识写入检索词。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-305-01.jpg 。一张上升热点作品页，只计一条。同帖考试页未上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/xiaogouqiqnqian/status/2127312772438671495",
+          "collectedAt": "2026-11-30 16:04:23 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xiaogouqiqnqian 所转相关截图",
+          "href": "https://x.com/xiaogouqiqnqian/status/2127312772438671495",
+          "site": "X",
+          "date": "2026-11-30 16:04:23"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 16:04:23 北京时间",
+          "text": "境外监测发现 https://x.com/xiaogouqiqnqian/status/2127312772438671495（@xiaogouqiqnqian，11-30 16:04）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-306",
+      "title": "脉脉帖页「快手撤生活服务部？」",
+      "summary": "境外转发相关界面截图：「脉脉帖页「快手撤生活服务部？」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作者名已涂，保持。不要并入「京东零售CHO卸任？」那一组。同境外账号、两件境内样本，分列两组。",
+      "lastUpdated": "2026-11-30 16:08:08 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "脉脉"
+      ],
+      "roundNew": "",
+      "searchTerms": "快手撤生活服务部",
+      "quotes": "脉脉帖页，标题栏「脉脉」，正文「重磅！快手裁撤生活服务事业部」，可见红色标题「快手撤生活服务部？」。作者名已涂。另附同帖后文、投票与评论区，评论区用户名已涂。",
+      "domesticPosts": "脉脉帖页，标题栏「脉脉」，正文「重磅！快手裁撤生活服务事业部」，可见红色标题「快手撤生活服务部？」。作者名已涂。另附同帖后文、投票与评论区，评论区用户名已涂。",
+      "publishTime": "尚未站内核对。境外发现时间：@yanqingsuz4ui 于 2026-11-30 16:08:08。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yanqingsuz4ui 于 2026-11-30 16:08 转发。已打开配图，确认是脉脉帖页，可见标题栏「脉脉」与完整帖文框。作者名已涂，保持原样。不要并入同账号另一条脉脉帖「京东零售CHO卸任？」。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-306-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-306-02.jpg 。帖文页与后文投票、评论区两张，计一条。作者名与评论区用户名已涂，保持。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yanqingsuz4ui/status/2127313715825377772",
+          "collectedAt": "2026-11-30 16:08:08 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yanqingsuz4ui 所转相关截图",
+          "href": "https://x.com/yanqingsuz4ui/status/2127313715825377772",
+          "site": "X",
+          "date": "2026-11-30 16:08:08"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 16:08:08 北京时间",
+          "text": "境外监测发现 https://x.com/yanqingsuz4ui/status/2127313715825377772（@yanqingsuz4ui，11-30 16:08）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-307",
+      "title": "微博热搜「一元人民币上的贵州女子已经66岁」",
+      "summary": "境外转发相关界面截图：「微博热搜「一元人民币上的贵州女子已经66岁」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。两个境外账号、一条境内样本。热搜列表与话题页计一组。不要并入 RAD-238。",
+      "lastUpdated": "2026-11-30 16:14:30 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "一元人民币上的贵州女子已经66岁",
+      "quotes": "微博热搜列表第 1 名「一元人民币上的贵州女子已经66岁」。另附同一词条的话题页。",
+      "domesticPosts": "微博热搜列表第 1 名「一元人民币上的贵州女子已经66岁」。另附同一词条的话题页。",
+      "publishTime": "尚未站内核对。境外发现时间：@ww8zxjchzt59012 于 2026-11-30 16:14:30；@MGGA_BSC 于 2026-11-30 16:36:39。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @ww8zxjchzt59012 于 2026-11-30 16:14 转发。已打开配图，确认是微博热搜列表第 1 名「一元人民币上的贵州女子已经66岁」，以及同一词条话题页。不要并入 RAD-238。两个境外账号、一条境内样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-307-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-307-02.jpg 。热搜列表与话题页两张，计一条。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/ww8zxjchzt59012/status/2127315318955778272",
+          "collectedAt": "2026-11-30 16:14:30 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ww8zxjchzt59012 所转相关截图",
+          "href": "https://x.com/ww8zxjchzt59012/status/2127315318955778272",
+          "site": "X",
+          "date": "2026-11-30 16:14:30"
+        },
+        {
+          "title": "@MGGA_BSC 所转相关截图（同组另一帖，不计新样本）",
+          "href": "https://x.com/MGGA_BSC/status/2127320896071479698",
+          "site": "X",
+          "date": "2026-11-30 16:36:39"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 16:14:30 北京时间",
+          "text": "境外监测发现 https://x.com/ww8zxjchzt59012/status/2127315318955778272（@ww8zxjchzt59012，11-30 16:14）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-308",
+      "title": "脉脉帖页「京东零售CHO卸任？」",
+      "summary": "境外转发相关界面截图：「脉脉帖页「京东零售CHO卸任？」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作者名已涂，保持。不要并入「快手撤生活服务部？」那一组。同境外账号、两件境内样本，分列两组。",
+      "lastUpdated": "2026-11-30 16:38:02 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "脉脉"
+      ],
+      "roundNew": "",
+      "searchTerms": "京东零售CHO卸任",
+      "quotes": "脉脉帖页，标题栏「脉脉」，话题「京东集团副总裁、京东零售CHO余凯卸任」，可见红色标题「京东零售CHO卸任？」。作者名已涂。另附同帖评论区，评论区用户名已涂。",
+      "domesticPosts": "脉脉帖页，标题栏「脉脉」，话题「京东集团副总裁、京东零售CHO余凯卸任」，可见红色标题「京东零售CHO卸任？」。作者名已涂。另附同帖评论区，评论区用户名已涂。",
+      "publishTime": "尚未站内核对。境外发现时间：@yanqingsuz4ui 于 2026-11-30 16:38:02。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yanqingsuz4ui 于 2026-11-30 16:38 转发。已打开配图，确认是脉脉帖页，可见标题栏「脉脉」与完整帖文框。作者名已涂，保持原样。不要并入同账号另一条脉脉帖「快手撤生活服务部？」。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-308-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-308-02.jpg 。帖文页与评论区两张，计一条。作者名与评论区用户名已涂，保持。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yanqingsuz4ui/status/2127321240721359012",
+          "collectedAt": "2026-11-30 16:38:02 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yanqingsuz4ui 所转相关截图",
+          "href": "https://x.com/yanqingsuz4ui/status/2127321240721359012",
+          "site": "X",
+          "date": "2026-11-30 16:38:02"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 16:38:02 北京时间",
+          "text": "境外监测发现 https://x.com/yanqingsuz4ui/status/2127321240721359012（@yanqingsuz4ui，11-30 16:38）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-309",
+      "title": "淘宝套餐／规格页「Claude MAX」「ultra 成品号 质保封号」",
+      "summary": "境外转发相关界面截图：「淘宝套餐／规格页「Claude MAX」「ultra 成品号 质保封号」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。灰产代充，不计入原生样本。不要并入 RAD-256、RAD-279、RAD-285 或 RAD-289。卡密与成品号细节不展开转录。同账号另一条同图不计第二条样本。",
+      "lastUpdated": "2026-11-30 17:21:00 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "淘宝"
+      ],
+      "roundNew": "",
+      "searchTerms": "Claude MAX\nultra 成品号 质保封号",
+      "quotes": "淘宝套餐／规格页，商品「Claude MAX」，选中「ultra 成品号 质保封号」，底栏「立即支付」。卡密与成品号细节不展开转录。",
+      "domesticPosts": "淘宝套餐／规格页，商品「Claude MAX」，选中「ultra 成品号 质保封号」，底栏「立即支付」。卡密与成品号细节不展开转录。",
+      "publishTime": "尚未站内核对。境外发现时间：@wquguru 于 2026-11-30 17:21:00；@wquguru 于 2026-11-30 17:21:11。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @wquguru 于 2026-11-30 17:21 转发。已打开配图，确认是淘宝套餐／规格页。同账号另一条为同一张规格页，只计一个账号、一条境内样本。灰产代充，不计入原生样本。不要并入 RAD-256、RAD-279、RAD-285 或 RAD-289。卡密与成品号细节不展开转录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-309-01.jpg 。一张规格页，只计一条。卡密与成品号细节不展开转录。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/wquguru/status/2127332055625404867",
+          "collectedAt": "2026-11-30 17:21:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@wquguru 所转相关截图",
+          "href": "https://x.com/wquguru/status/2127332055625404867",
+          "site": "X",
+          "date": "2026-11-30 17:21:00"
+        },
+        {
+          "title": "@wquguru 所转同一规格页（同组另一帖，不计新样本）",
+          "href": "https://x.com/wquguru/status/2127332101209076108",
+          "site": "X",
+          "date": "2026-11-30 17:21:11"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:21:00 北京时间",
+          "text": "境外监测发现 https://x.com/wquguru/status/2127332055625404867（@wquguru，11-30 17:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-310",
+      "title": "小红书评论区「课课点名每晚查寝再加门禁」",
+      "summary": "境外转发相关界面截图：「小红书评论区「课课点名每晚查寝再加门禁」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。用户名已打码，保持。",
+      "lastUpdated": "2026-11-30 17:23:37 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "课课点名每晚查寝再加门禁",
+      "quotes": "小红书评论区，可见「这下好了，学弟学妹遭殃，课课点名每晚查寝再加门禁」「我们上海其他学校的都受影响了。。。都大学生天天查寝 查课」「我就是本校的，现在请假烦死了，家长手写书面假条都不行，比高中请假都麻烦」。用户名已打码，保持。",
+      "domesticPosts": "小红书评论区，可见「这下好了，学弟学妹遭殃，课课点名每晚查寝再加门禁」「我们上海其他学校的都受影响了。。。都大学生天天查寝 查课」「我就是本校的，现在请假烦死了，家长手写书面假条都不行，比高中请假都麻烦」。用户名已打码，保持。",
+      "publishTime": "尚未站内核对。境外发现时间：@RongChen28083 于 2026-11-30 17:23:37。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @RongChen28083 于 2026-11-30 17:23 转发。已打开配图，确认是小红书评论样式（时间、地点与「回复」）。顶部胶囊未入画，不影响判定。用户名已打码，保持原样。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-310-01.jpg 。一张评论区，只计一条。用户名已打码，保持。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/RongChen28083/status/2127332712625340793",
+          "collectedAt": "2026-11-30 17:23:37 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@RongChen28083 所转相关截图",
+          "href": "https://x.com/RongChen28083/status/2127332712625340793",
+          "site": "X",
+          "date": "2026-11-30 17:23:37"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:23:37 北京时间",
+          "text": "境外监测发现 https://x.com/RongChen28083/status/2127332712625340793（@RongChen28083，11-30 17:23）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-311",
+      "title": "抖音作品页＋「大家都在搜:路虎揽胜」评论区",
+      "summary": "境外转发相关界面截图：「抖音作品页＋「大家都在搜:路虎揽胜」评论区」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入其他「大家都在搜」组。与同账号小红书评论区分列。",
+      "lastUpdated": "2026-11-30 17:33:37 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "路虎揽胜\n你才是我的揽胜\n揽胜只起到了一个逗号的作用",
+      "quotes": "抖音作品页，文案「你无需多言 揽胜自会替你发言#路虎揽胜」，相关搜索「揽胜多少钱」。另附「大家都在搜:路虎揽胜」评论区，可见「其实在碾压级的建模和身高面前，揽胜只起到了一个逗号的作用」，以及「你才是我的揽胜」。",
+      "domesticPosts": "抖音作品页，文案「你无需多言 揽胜自会替你发言#路虎揽胜」，相关搜索「揽胜多少钱」。另附「大家都在搜:路虎揽胜」评论区，可见「其实在碾压级的建模和身高面前，揽胜只起到了一个逗号的作用」，以及「你才是我的揽胜」。",
+      "publishTime": "尚未站内核对。境外发现时间：@yangxin_6 于 2026-11-30 17:33:37。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yangxin_6 于 2026-11-30 17:33 转发。已打开配图，确认是抖音作品页与「大家都在搜:路虎揽胜」评论区。不要并入其他「大家都在搜」组。与同账号所转小红书评论区「重灾区：便宜手机壳」分列。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-311-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-311-02.jpg 。作品页与评论区两张，计一条。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yangxin_6/status/2127335230969188590",
+          "collectedAt": "2026-11-30 17:33:37 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yangxin_6 所转相关截图",
+          "href": "https://x.com/yangxin_6/status/2127335230969188590",
+          "site": "X",
+          "date": "2026-11-30 17:33:37"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:33:37 北京时间",
+          "text": "境外监测发现 https://x.com/yangxin_6/status/2127335230969188590（@yangxin_6，11-30 17:33）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-312",
+      "title": "抖音作品页「展示天姿」",
+      "summary": "境外转发相关界面截图：「抖音作品页「展示天姿」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作者标识不要写入检索词。与同帖「大家都在搜:泰剧你却爱着他」分列。",
+      "lastUpdated": "2026-11-30 17:34:06 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "展示天姿\n泰剧简隋英李玉结局",
+      "quotes": "抖音作品页，字幕「我…别来烦我」，说明「展示天姿」，相关搜索「泰剧简隋英李玉结局」，底栏可见「发条评论」「转发到日常」。作者标识不要写入检索词。",
+      "domesticPosts": "抖音作品页，字幕「我…别来烦我」，说明「展示天姿」，相关搜索「泰剧简隋英李玉结局」，底栏可见「发条评论」「转发到日常」。作者标识不要写入检索词。",
+      "publishTime": "尚未站内核对。境外发现时间：@wenjwyness 于 2026-11-30 17:34:06。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @wenjwyness 于 2026-11-30 17:34 转发。已打开配图，确认是抖音作品页。同帖另有「大家都在搜:泰剧你却爱着他」评论区，话题名与本页相关搜索不同，已分列，不并入本组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-312-01.jpg 。一张作品页，只计一条。同帖「大家都在搜」评论区不并入本组、未作为本组配图。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/wenjwyness/status/2127335353493438953",
+          "collectedAt": "2026-11-30 17:34:06 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@wenjwyness 所转相关截图",
+          "href": "https://x.com/wenjwyness/status/2127335353493438953",
+          "site": "X",
+          "date": "2026-11-30 17:34:06"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:34:06 北京时间",
+          "text": "境外监测发现 https://x.com/wenjwyness/status/2127335353493438953（@wenjwyness，11-30 17:34）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-313",
+      "title": "抖音「大家都在搜:泰剧你却爱着他」评论区",
+      "summary": "境外转发相关界面截图：「抖音「大家都在搜:泰剧你却爱着他」评论区」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入其他「大家都在搜」组，也不并入同帖作品页「展示天姿」。同境外账号、两件境内样本，分列两组。",
+      "lastUpdated": "2026-11-30 17:34:06 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "泰剧你却爱着他",
+      "quotes": "抖音「大家都在搜:泰剧你却爱着他」评论区。与同帖作品页「展示天姿」分列：相关搜索为「泰剧简隋英李玉结局」，与本条话题名不同。",
+      "domesticPosts": "抖音「大家都在搜:泰剧你却爱着他」评论区。与同帖作品页「展示天姿」分列：相关搜索为「泰剧简隋英李玉结局」，与本条话题名不同。",
+      "publishTime": "尚未站内核对。境外发现时间：@wenjwyness 于 2026-11-30 17:34:06。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @wenjwyness 于 2026-11-30 17:34 转发。已打开配图，确认是抖音「大家都在搜:泰剧你却爱着他」评论区。不要并入其他「大家都在搜」组，也不并入同帖作品页「展示天姿」。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-313-01.jpg 。一张评论区，只计一条。境外配文上的译文叠字保持原样，未当作平台原文。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/wenjwyness/status/2127335353493438953",
+          "collectedAt": "2026-11-30 17:34:06 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@wenjwyness 所转相关截图",
+          "href": "https://x.com/wenjwyness/status/2127335353493438953",
+          "site": "X",
+          "date": "2026-11-30 17:34:06"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:34:06 北京时间",
+          "text": "境外监测发现 https://x.com/wenjwyness/status/2127335353493438953（@wenjwyness，11-30 17:34）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-314",
+      "title": "微博超话「钻超等级详情」页 bankartit",
+      "summary": "境外转发相关界面截图：「微博超话「钻超等级详情」页 bankartit」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入 RAD-302。",
+      "lastUpdated": "2026-11-30 17:36:02 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "bankartit\n钻超等级详情\n金超",
+      "quotes": "微博超话「钻超等级详情」页，超话名 bankartit，已标「金超」，本周等级「黄金1级」，领域「明星领域」。",
+      "domesticPosts": "微博超话「钻超等级详情」页，超话名 bankartit，已标「金超」，本周等级「黄金1级」，领域「明星领域」。",
+      "publishTime": "尚未站内核对。境外发现时间：@Winny175121 于 2026-11-30 17:36:02。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Winny175121 于 2026-11-30 17:36 转发。已打开配图，确认是微博超话「钻超等级详情」页，超话名 bankartit。不要并入 RAD-302。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-314-01.jpg 。一张等级详情页，只计一条。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/Winny175121/status/2127335837331550652",
+          "collectedAt": "2026-11-30 17:36:02 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Winny175121 所转相关截图",
+          "href": "https://x.com/Winny175121/status/2127335837331550652",
+          "site": "X",
+          "date": "2026-11-30 17:36:02"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:36:02 北京时间",
+          "text": "境外监测发现 https://x.com/Winny175121/status/2127335837331550652（@Winny175121，11-30 17:36）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-315",
+      "title": "小红书评论区「重灾区：便宜手机壳」",
+      "summary": "境外转发相关界面截图：「小红书评论区「重灾区：便宜手机壳」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。用户名已打码，保持。数字串不要写入检索词或公开文案。与同账号抖音「路虎揽胜」分列。",
+      "lastUpdated": "2026-11-30 17:37:35 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "重灾区：便宜手机壳\n很便宜的毛绒玩具",
+      "quotes": "小红书评论区，可见「很便宜的毛绒玩具，网上买的或者抓娃娃的，我之前看过新闻长时间和它们待在一起会白血病」「重灾区：便宜手机壳」，以及水杯材质、捏捏乐、加工肉类、豆腐猫砂等跟帖。用户名已打码，保持。",
+      "domesticPosts": "小红书评论区，可见「很便宜的毛绒玩具，网上买的或者抓娃娃的，我之前看过新闻长时间和它们待在一起会白血病」「重灾区：便宜手机壳」，以及水杯材质、捏捏乐、加工肉类、豆腐猫砂等跟帖。用户名已打码，保持。",
+      "publishTime": "尚未站内核对。境外发现时间：@yangxin_6 于 2026-11-30 17:37:35。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yangxin_6 于 2026-11-30 17:37 转发。已打开配图，确认是小红书评论区。用户名已打码，保持原样。数字串不要写入检索词或公开文案。与同账号所转抖音「大家都在搜:路虎揽胜」分列。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-315-01.jpg /workspace/radar-patrol/publish-rad304-316/media-src/rad-315-02.jpg 。两张评论区，计一条。用户名已打码，保持。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yangxin_6/status/2127336229377335349",
+          "collectedAt": "2026-11-30 17:37:35 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yangxin_6 所转相关截图",
+          "href": "https://x.com/yangxin_6/status/2127336229377335349",
+          "site": "X",
+          "date": "2026-11-30 17:37:35"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:37:35 北京时间",
+          "text": "境外监测发现 https://x.com/yangxin_6/status/2127336229377335349（@yangxin_6，11-30 17:37）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-316",
+      "title": "小红书搜索页「杭州双子星豆包」",
+      "summary": "境外转发相关界面截图：「小红书搜索页「杭州双子星豆包」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。公开配图只用搜索页。未写平台名且无完整框的转发不计入本组额外境外账号。",
+      "lastUpdated": "2026-11-30 17:40:36 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "杭州双子星豆包\n豆包双子星",
+      "quotes": "小红书搜索页，关键词「杭州双子星豆包」，顶栏可见综合、用户、视频、团购、商品、直播。",
+      "domesticPosts": "小红书搜索页，关键词「杭州双子星豆包」，顶栏可见综合、用户、视频、团购、商品、直播。",
+      "publishTime": "尚未站内核对。境外发现时间：@pnsin1 于 2026-11-30 17:40:36。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @pnsin1 于 2026-11-30 17:40 转发。已打开配图，确认是小红书搜索页「杭州双子星豆包」。公开配图只用搜索页；同帖另一张评论区不是该搜索页，未上站。另见未写平台名、核图无作品页或搜索页框的转发，不作为本组额外境外账号。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad304-316/media-src/rad-316-01.jpg 。一张搜索页，只计一条。同帖其他配图未上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/pnsin1/status/2127336987388711221",
+          "collectedAt": "2026-11-30 17:40:36 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@pnsin1 所转相关截图",
+          "href": "https://x.com/pnsin1/status/2127336987388711221",
+          "site": "X",
+          "date": "2026-11-30 17:40:36"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 17:40:36 北京时间",
+          "text": "境外监测发现 https://x.com/pnsin1/status/2127336987388711221（@pnsin1，11-30 17:40）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
         }
       ]
     }
