@@ -175,6 +175,11 @@ EXCLUDE_SUBSTR = [
     "winter-xhs-jkbra",  # RAD-110 含订单编号
     "ndkywo-douyin-dem1pupu",  # RAD-113 泳装短装
     "tsukiyue-bili-live",  # RAD-124 直播间短装
+    "xishengbo-taobao-live-food",  # RAD-212 未遮盖数字号的直播原图；用 media-src 已遮盖版
+    "xishengbo-taobao-live-luckin",  # RAD-212 未遮盖数字号的直播原图；用 media-src 已遮盖版
+    "2127190042892517418-1",  # RAD-212 无界面框插画，不上公开站
+    "2127194648401830359-",  # RAD-214 私信帧与含儿童面孔的原图，只用已裁评论区
+    "2127197750341369902-2",  # RAD-217 同帖代币页，不上公开站
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",
@@ -969,6 +974,15 @@ def main():
             image_note = "公开配图已遮盖平台数字号水印。"
         if raw["id"] == "RAD-205":
             image_note = "公开配图只用笔记作品页，评论区未上站。"
+        if raw["id"] == "RAD-212":
+            image_note = "公开配图已遮盖平台数字号水印。同帖无界面框插画未上站。"
+            special.append("RAD-212：公开配图已遮盖平台数字号水印；同帖无界面框插画未上站。")
+        if raw["id"] == "RAD-214":
+            image_note = "公开配图只用话题评论区裁剪，私信帧与含儿童面孔的原图未上站。"
+            special.append("RAD-214：只用话题评论区裁剪，私信帧与含儿童面孔的原图未上站。")
+        if raw["id"] == "RAD-217":
+            image_note = "公开配图只用搜索／话题结果页，同帖代币页未上站。"
+            special.append("RAD-217：同帖代币页未上站。")
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
         if not keys:

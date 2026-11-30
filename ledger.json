@@ -1,11 +1,95 @@
 {
   "schema": 1,
-  "revision": "c09369fe1bfc1057",
-  "updatedAt": "2026-11-30 06:57 北京时间",
-  "updatedLabel": "11月30日 06:57",
-  "clueCount": 205,
-  "topId": "RAD-205",
+  "revision": "c0a3cf9a5da5b105",
+  "updatedAt": "2026-11-30 08:38 北京时间",
+  "updatedLabel": "11月30日 08:38",
+  "clueCount": 219,
+  "topId": "RAD-219",
   "clues": [
+    {
+      "id": "RAD-219",
+      "title": "B 站作品页，UP「LZP665」，标题「【赤石科技】反代中国移动AI助手，免费v4.1flash?」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-218",
+      "title": "闲鱼商品页两张，比价／卡密查价工具",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-217",
+      "title": "微博搜索／话题结果页「哈人小猫被自己呛到太可爱」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-216",
+      "title": "抖音话题页＋作品页，话题「萌宠招财猫」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-215",
+      "title": "B 站作品页，UP「菰城笑笑」，标题「听证会“报家谱”的布林肯：四位巅峰父母与东欧犹太家族的百年史【个制纪录片】」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-214",
+      "title": "抖音话题评论区「大家都在搜：薄肌男健身日常」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-213",
+      "title": "闲鱼搜索结果页「流量包」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-212",
+      "title": "淘宝直播间两场「使用 AI 合成技术」（「美食环游记」「瑞幸咖啡闪购臻选」）",
+      "imageCount": 2,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-211",
+      "title": "小红书评论区，封面 QODUCK，官方号「Qoder CN」回复「我是小黑鸭」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-210",
+      "title": "小红书作品页，作者「淘小宝」，正文「下次上厕所的时候可以用的表情包」",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-209",
+      "title": "微博热搜页",
+      "imageCount": 3,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-208",
+      "title": "抖音地点页＋评论区「日本 东京」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-207",
+      "title": "小红书店铺商品列表＋笔记宫格，店铺「卡美罗大王（考研版）」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-206",
+      "title": "闲鱼商品页「白日梦」2026 全年电子计划本",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-205",
       "title": "小红书笔记「我并不知道这个瑞幸员工怎么了」，作品页",
