@@ -984,6 +984,64 @@
       if (list) list.innerHTML = listRowsHtml();
     }
 
+    // The list DOM is replaced while a clue is open. Keep the browse position
+    // so returning with 【列表】 or the browser Back button lands on the same row.
+    let listPlace = null;
+    let listScrollCaptured = false;
+    let listPlaceToken = 0;
+
+    function rememberListPlace(id) {
+      if (!document.getElementById("clue-list")) return;
+      listPlace = {
+        y: window.scrollY || document.documentElement.scrollTop || 0,
+        id: id || ""
+      };
+      listScrollCaptured = true;
+    }
+
+    function openClue(id) {
+      if (!id) return;
+      rememberListPlace(id);
+      const next = "#" + encodeURIComponent(id);
+      if (location.hash === next) render();
+      else location.hash = encodeURIComponent(id);
+    }
+
+    function showList() {
+      if (location.hash) location.hash = "";
+      else render();
+    }
+
+    function restoreListPlace() {
+      if (!listPlace || pendingHighlight) return;
+      const token = ++listPlaceToken;
+      const place = listPlace;
+      const apply = () => {
+        if (token !== listPlaceToken) return;
+        if (!document.getElementById("clue-list")) return;
+        if (currentId() && CLUES.find((c) => c.id === currentId())) return;
+        const row = place.id
+          ? document.querySelector('.row[data-open="' + String(place.id).replace(/"/g, "") + '"]')
+          : null;
+        const viewH = window.innerHeight || document.documentElement.clientHeight || 0;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - viewH);
+        let y = Math.min(Math.max(0, place.y), maxY);
+        if (row && viewH > 0) {
+          const docTop = row.getBoundingClientRect().top + (window.scrollY || 0);
+          const docBottom = docTop + row.offsetHeight;
+          const inView = docBottom > y + 1 && docTop < y + viewH - 1;
+          if (!inView) {
+            y = docTop < y
+              ? Math.max(0, docTop - 24)
+              : Math.max(0, Math.min(maxY, docBottom - viewH + 24));
+          }
+        }
+        if (Math.abs((window.scrollY || 0) - y) > 1) window.scrollTo(0, y);
+      };
+      apply();
+      requestAnimationFrame(apply);
+    }
+
     function bindSearch(input) {
       if (!input || input.dataset.bound === "1") return;
       input.dataset.bound = "1";
@@ -1087,19 +1145,36 @@
         }
         refreshList();
         syncOverlays();
-        applyHighlight();
+        listScrollCaptured = false;
+        if (pendingHighlight) applyHighlight();
+        else restoreListPlace();
       } else {
         document.title = clue.title + " — 清澜书";
+        const fromList = !!app.querySelector("#clue-list");
+        if (fromList) {
+          if (!listScrollCaptured) rememberListPlace(clue.id);
+          listScrollCaptured = false;
+          composing = false;
+        }
+        listPlaceToken++;
         app.innerHTML = renderDetail(clue);
         syncOverlays();
+        if (fromList) window.scrollTo(0, 0);
       }
     }
 
     document.getElementById("app").addEventListener("click", function (e) {
+      const back = e.target.closest("a.back");
+      const brand = e.target.closest("a.brand");
+      if (back || (brand && document.querySelector("a.back"))) {
+        e.preventDefault();
+        showList();
+        return;
+      }
       if (e.target.closest("[data-stop]")) e.stopPropagation();
       const open = e.target.closest("[data-open]");
       if (open && !e.target.closest("a, button, input, [data-stop], [data-full], [data-add]")) {
-        location.hash = encodeURIComponent(open.getAttribute("data-open"));
+        openClue(open.getAttribute("data-open"));
         return;
       }
       const full = e.target.closest("[data-full]");
@@ -1137,7 +1212,7 @@
       const open = e.target.closest("[data-open]");
       if (!open || e.target.closest("a, button, input")) return;
       e.preventDefault();
-      location.hash = encodeURIComponent(open.getAttribute("data-open"));
+      openClue(open.getAttribute("data-open"));
     });
 
     let currentUser = null;
