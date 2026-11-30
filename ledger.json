@@ -1,11 +1,113 @@
 {
   "schema": 1,
-  "revision": "ec1fe1b7e8fcb24b",
-  "updatedAt": "2026-11-30 10:33 北京时间",
-  "updatedLabel": "11月30日 10:33",
-  "clueCount": 248,
-  "topId": "RAD-248",
+  "revision": "840d214b51270ea8",
+  "updatedAt": "2026-11-30 11:30 北京时间",
+  "updatedLabel": "11月30日 11:30",
+  "clueCount": 265,
+  "topId": "RAD-265",
   "clues": [
+    {
+      "id": "RAD-265",
+      "title": "抖音图文＋相关搜索／话题「河南殉情情侣事件」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-264",
+      "title": "央视频作品页「机构资金正在积极入市」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-263",
+      "title": "微博热搜 TOP11 博文「中国女性的婚恋红利」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-262",
+      "title": "小红书笔记「外网大佬曝出大料，真的太超前了」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-261",
+      "title": "小红书店铺商品列表「小宋宋Nice」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-260",
+      "title": "小红书笔记＋评论「广州的秋天超级舒服」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-259",
+      "title": "微博博文「贷款逾期罚息不再一刀切」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-258",
+      "title": "视频号／微信文章页「政事儿」孙志洋赴武汉",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-257",
+      "title": "微博热搜＋话题页「建议大家要多交低熵体朋友」",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-256",
+      "title": "淘宝／天猫搜索＋规格页「plus ai充值」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-255",
+      "title": "视频号／微信文章页「大河报」高考状元石松",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-254",
+      "title": "小红书笔记＋评论「抵制奶茶 真的让人感到愤怒」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-253",
+      "title": "小红书笔记＋评论「丑东西展」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-252",
+      "title": "微信表情商品页「小黑头第一弹」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-251",
+      "title": "微博热搜列表「这只猫价值两百」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-250",
+      "title": "抖音直播间叠商品页「Claude Max／Pro」「紫薇城市花园（东门）」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-249",
+      "title": "闲鱼搜索页「叫起床」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-248",
       "title": "知乎问答「哪件事让你觉得男女思维存在差异？」",
