@@ -152,6 +152,23 @@ EXCLUDE_SUBSTR = [
     "2127080757508342236",  # RAD-158 露背着装
     "2127081137000583442",  # RAD-160 儿童面孔
     "2127087926920327213",  # RAD-163 原一直播间短装
+    "huyu-douyin-profile",  # RAD-185 同帖主页仅备查
+    "life-xhs-profile",  # RAD-189 主页仅备查
+    "life-xhs-appeal",  # RAD-189 申诉页含编号，不上公开站
+    "chenhai-xhs-work-1",  # RAD-203 校服造型帧，公开站不用
+    "yangxin-xhs-comments",  # RAD-205 评论区含涂抹个人照与外貌攻击
+    "brainheart-bili-",  # RAD-199 封面偏暴露，公开站不上图
+    "cu-xhs-comments-yuna",  # RAD-200 笔记评论含私人诉讼陈述
+    "cu-douyin-profile-yuna",  # RAD-200 主页仅备查
+    "cu-xhs-profile-yuna",  # RAD-200 主页仅备查
+    "cu-xhs-live-yuna",  # RAD-200 未遮盖数字号的直播原图；用 media-src 已遮盖版
+    "erchen-xhs-earnings",  # RAD-204 未遮盖数字号的原图；用 media-src 已遮盖版
+    "bailey-douyin-comments-1",  # RAD-196 未裁路人肖像的评论区原图
+    "eryang-douyin-xiaoming",  # RAD-181 未裁右半无框图；用 media-src 左半
+    "mochen-xhs-review",  # RAD-182 审核详情弹窗不上公开站
+    "mochen-xhs-note",  # RAD-182 含地址栏令牌的桌面原图；用 media-src 裁切版
+    "tnthaohaochi-taobao-thigh",  # RAD-155 过露主图；用 media-src 商品栏
+    "veritas-douyin-woma",  # RAD-158 过露主图；用 media-src 文案栏
     "winter-xhs-jkbra",  # RAD-110 含订单编号
     "ndkywo-douyin-dem1pupu",  # RAD-113 泳装短装
     "tsukiyue-bili-live",  # RAD-124 直播间短装
@@ -780,8 +797,26 @@ def main():
             image_note = "公开配图已去掉证件封面，毕业照已打码。"
         if raw["id"] == "RAD-160":
             image_note = "公开配图只保留评论区。"
-        if raw["id"] in {"RAD-155", "RAD-158", "RAD-175"}:
+        if raw["id"] == "RAD-155":
+            image_note = "公开配图只保留商品栏，已去掉过露的商品主图。"
+        if raw["id"] == "RAD-158":
+            image_note = "公开配图只保留文案栏，已去掉过露的画面主体。"
+        if raw["id"] == "RAD-175":
             image_note = "公开站不上图。"
+        if raw["id"] == "RAD-181":
+            image_note = "公开配图只用带平台框的左半。"
+        if raw["id"] == "RAD-196":
+            image_note = "公开配图已裁掉视频区路人肖像，只保留声明页与评论区。"
+        if raw["id"] == "RAD-199":
+            image_note = "公开站不上图。"
+        if raw["id"] == "RAD-200":
+            image_note = "公开配图已遮盖平台数字号水印。"
+        if raw["id"] == "RAD-203":
+            image_note = "公开配图未使用校服造型那一帧。"
+        if raw["id"] == "RAD-204":
+            image_note = "公开配图已遮盖平台数字号水印。"
+        if raw["id"] == "RAD-205":
+            image_note = "公开配图只用笔记作品页，评论区未上站。"
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
         if not keys:

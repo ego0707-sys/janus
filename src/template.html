@@ -610,7 +610,7 @@
         const src = key && IMAGES[key];
         const thumb = src
           ? `<img class="thumb" src="${src}" alt="${esc(c.title)} 的境外截图" />`
-          : `<div class="thumb thumb-empty">待补图</div>`;
+          : `<div class="thumb thumb-empty" aria-hidden="true"></div>`;
         const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
         return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
           <div class="thumb-wrap">${thumb}${more}</div>
@@ -662,7 +662,7 @@
       const imgs = (c.images || []).map((key) =>
         IMAGES[key] ? `<img src="${IMAGES[key]}" alt="${esc(c.title)} 的境外截图" data-full="${key}" />` : ""
       ).join("");
-      const gallery = imgs || `<div class="gallery-empty">待补图</div>`;
+      const gallery = imgs;
       const quotes = (c.quotes || []).map((t) => `<p>${decorateText(t)}</p>`).join("");
       const links = (c.links || []).map((l) =>
         `<li>${linkLabel(l.label, l.href)}</li>`

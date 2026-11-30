@@ -1,11 +1,14 @@
 {
   "meta": {
     "source": "publish-2026-11-30 draft, pending independent review before go-live",
-    "updatedAt": "2026-11-30 02:25 北京时间",
+    "updatedAt": "2026-11-30 06:57 北京时间",
     "roundLabel": "11月30日 02:25",
-    "newClues": 2,
+    "newClues": 28,
     "newSamples": 97,
-    "pendingReview": 0
+    "pendingReview": 0,
+    "updatedLabel": "11月30日 06:57",
+    "clueCount": 205,
+    "topId": "RAD-205"
   },
   "clues": [
     {
@@ -21,44 +24,16 @@
         "抖音"
       ],
       "roundNew": "第五轮补充 1 条境外评论区样本（待补图）；首轮 3 条截图样本仍在",
-      "searchTerms": "有没有那种设定\n画里话外\n人民和人民币\n爱上哪告上哪告 你上北京我买票\n人民和拿起法律武器的人民\n小菠萝和舵舵\n87736415406",
-      "quotes": "字幕：有没有那种设定 / 两个人往那一站明明般配的要命 / 然后发现他们竟然不是一对。作品账号 @画里话外，可见 2817 赞、1015 评。评论区置顶用户名「人民和人民币」（作者赞过，5606 赞）；长评「爱上哪告上哪告，你上北京我买票。中途下车不知道，下落不明没找到。家里妻子和孩子，这个你要考虑到。想在人间得低调，想去地府我开道。你说不告就不告？那你前面是诬告。」另一作品截图可见约 3.6 万赞、56 评，「大家都在搜：爱上哪告上哪告」，评论还有「中国工人和中国工会」「劳动人民 劳动法」「双休和八小时工作制」「难民和捐款」。相关主页账号「小菠萝和舵舵」，抖音号 87736415406，简介「爱上哪告上哪告」，作品 0。",
-      "domesticPosts": "尚未在站内打开。站内搜索停在验证码中间页；用抖音号打开 https://www.douyin.com/user/87736415406 出现「用户不存在」，但主页通常用 sec_uid，不能据此断定账号不存在。",
+      "searchTerms": "有没有那种设定\n画里话外\n人民和人民币\n爱上哪告上哪告 你上北京我买票\n人民和拿起法律武器的人民\n小菠萝和舵舵\n",
+      "quotes": "字幕：有没有那种设定 / 两个人往那一站明明般配的要命 / 然后发现他们竟然不是一对。作品账号 @画里话外，可见 2817 赞、1015 评。评论区置顶用户名「人民和人民币」（作者赞过，5606 赞）；长评「爱上哪告上哪告，你上北京我买票。中途下车不知道，下落不明没找到。家里妻子和孩子，这个你要考虑到。想在人间得低调，想去地府我开道。你说不告就不告？那你前面是诬告。」另一作品截图可见约 3.6 万赞、56 评，「大家都在搜：爱上哪告上哪告」，评论还有「中国工人和中国工会」「劳动人民 劳动法」「双休和八小时工作制」「难民和捐款」。相关主页账号「小菠萝和舵舵」，简介「爱上哪告上哪告」，作品 0。",
+      "domesticPosts": "尚未在站内打开。站内搜索停在验证码中间页；用对应数字号打开用户页出现「用户不存在」，但主页通常用 sec_uid，不能据此断定账号不存在。",
       "publishTime": "尚未站内核对。境外发现时间：@summer_lun35206 于 2026-11-27 13:49；@Ffch3ma 于 2026-11-27 23:53；@RIO_YOUN__ 约 2026-11-26 13:09；第五轮 @kitesrox 于 2026-11-28 08:02。",
       "domesticAccounts": "尚未核对。第五轮评论区截图中用户名被涂掉，不能据此计为新的境内账号。",
       "verification": "第五轮又见到同一套对仗评论，并出现新句「人民和拿起法律武器的人民」，截图未带作品标题。Frame 本轮搜索再次停在验证码中间页，原帖仍未打开，不升级为观察线索或优先核查。",
       "thumb": "asset:rad001-summer-work.jpg",
       "thumbRatio": "1080/1712",
       "thumbAlt": "抖音图文作品页截图，作者@画里话外，字幕为有没有那种设定三句",
-      "images": [
-        {
-          "src": "asset:rad001-summer-work.jpg",
-          "alt": "抖音图文作品页，@画里话外，字幕「有没有那种设定」三句，2817 赞 1015 评",
-          "ratio": "1080/1712",
-          "source": "@summer_lun35206 所附截图",
-          "postUrl": "https://x.com/summer_lun35206/status/2126191782665048557",
-          "collectedAt": "2026-11-28 00:39 北京时间",
-          "kind": "境外帖所附截图"
-        },
-        {
-          "src": "asset:rad001-summer-cmt.jpg",
-          "alt": "同一作品评论区，置顶「人民和人民币」及长评「爱上哪告上哪告」",
-          "ratio": "1080/1889",
-          "source": "@summer_lun35206 所附截图",
-          "postUrl": "https://x.com/summer_lun35206/status/2126191782665048557",
-          "collectedAt": "2026-11-28 00:39 北京时间",
-          "kind": "境外帖所附截图"
-        },
-        {
-          "src": "asset:rad001-ffch-work.jpg",
-          "alt": "另一抖音作品使用同一组字幕三句，约 3.6 万赞 56 评",
-          "ratio": "1440/1160",
-          "source": "@Ffch3ma 所附截图",
-          "postUrl": "https://x.com/Ffch3ma/status/2126343589378601345",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，@Ffch3ma 评论区与 @RIO_YOUN__ 所转「小菠萝和舵舵」主页截图暂未入账；图库已留档，后续可补入。",
@@ -197,7 +172,7 @@
     {
       "id": "RAD-003",
       "title": "抖音主页「饼饼Sir」",
-      "summary": "X 转发抖音主页截图，账号饼饼Sir、抖音号 72750154419；优先级较低，本轮未派站内回查。",
+      "summary": "X 转发抖音主页截图，账号饼饼Sir；优先级较低，本轮未派站内回查。",
       "status": "待站内回查",
       "nature": "优先级较低，首轮暂未派单。",
       "lastUpdated": "2026-11-28 00:40 北京时间",
@@ -207,8 +182,8 @@
         "抖音"
       ],
       "roundNew": "首轮新增 1 条境外截图样本",
-      "searchTerms": "饼饼Sir\n72750154419\n第57次取消发送",
-      "quotes": "饼饼Sir / 「只是饼Sir！认真的音乐饼！商务合作/歌曲推广/版权/feat：私信」；抖音号 72750154419；IP 美国 加拿大 女；348.2 万获赞、57.3 万粉丝；作品《第57次取消发送》《雨爱》。境外配文：「这个是饼干姐姐本人的抖音号吗？」",
+      "searchTerms": "饼饼Sir\n第57次取消发送\n",
+      "quotes": "饼饼Sir / 「只是饼Sir！认真的音乐饼！商务合作/歌曲推广/版权/feat：私信」；IP 美国 加拿大 女；348.2 万获赞、57.3 万粉丝；作品《第57次取消发送》《雨爱》。境外配文：「这个是饼干姐姐本人的抖音号吗？」",
       "domesticPosts": "尚未在站内打开。",
       "publishTime": "尚未站内核对。境外发现时间：2026-11-27 02:24。",
       "domesticAccounts": "尚未核对",
@@ -216,17 +191,7 @@
       "thumb": "asset:rad014-bingbing.jpg",
       "thumbRatio": "1200/2486",
       "thumbAlt": "抖音主页截图，账号饼饼Sir",
-      "images": [
-        {
-          "src": "asset:rad014-bingbing.jpg",
-          "alt": "抖音主页饼饼Sir，抖音号 72750154419",
-          "ratio": "1200/2486",
-          "source": "@prince7ny 所附截图",
-          "postUrl": "https://x.com/prince7ny/status/2126019162527191461",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -246,7 +211,7 @@
     {
       "id": "RAD-004",
       "title": "抖音主页「童童子」",
-      "summary": "X 转发抖音主页截图，账号童童子、抖音号 28729257702；优先级较低，本轮未派站内回查。",
+      "summary": "X 转发抖音主页截图，账号童童子；优先级较低，本轮未派站内回查。",
       "status": "待站内回查",
       "nature": "优先级较低，首轮暂未派单。境外作者配文称博主用 AI 做视频涨粉，该评述不是截图原话。",
       "lastUpdated": "2026-11-28 00:40 北京时间",
@@ -256,8 +221,8 @@
         "抖音"
       ],
       "roundNew": "首轮新增 1 条境外截图样本",
-      "searchTerms": "童童子\n28729257702\n宝宝铜锣烧",
-      "quotes": "童童子，抖音号 28729257702；1829.5 万获赞、136.5 万粉丝；IP 辽宁；专属会员 3078 人加入；作品 157。Pulse 还提到作品页 @童童子 10月12日，相关搜索「宝宝铜锣烧」；本轮代表图为已目检的主页截图。",
+      "searchTerms": "童童子\n宝宝铜锣烧\n",
+      "quotes": "童童子；1829.5 万获赞、136.5 万粉丝；IP 辽宁；专属会员 3078 人加入；作品 157。另有出处还提到作品页 @童童子 10月12日，相关搜索「宝宝铜锣烧」；代表图为已目检的主页截图。",
       "domesticPosts": "尚未在站内打开。",
       "publishTime": "尚未站内核对。境外发现时间：2026-11-27 02:38。",
       "domesticAccounts": "尚未核对",
@@ -265,17 +230,7 @@
       "thumb": "asset:rad015-tongtong.jpg",
       "thumbRatio": "971/2047",
       "thumbAlt": "抖音主页截图，账号童童子",
-      "images": [
-        {
-          "src": "asset:rad015-tongtong.jpg",
-          "alt": "抖音主页童童子，抖音号 28729257702",
-          "ratio": "971/2047",
-          "source": "@lhzhilu 所附截图",
-          "postUrl": "https://x.com/lhzhilu/status/2126022704851824990",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -314,17 +269,7 @@
       "thumb": "asset:rad016-wudong.jpg",
       "thumbRatio": "942/2048",
       "thumbAlt": "抖音图文页截图，画面嵌入乌冬的 X 帖",
-      "images": [
-        {
-          "src": "asset:rad016-wudong.jpg",
-          "alt": "抖音作品页嵌入乌冬 @woodongv_v 的 X 帖",
-          "ratio": "942/2048",
-          "source": "@limulu61 所附截图",
-          "postUrl": "https://x.com/limulu61/status/2126025633415495990",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -363,17 +308,7 @@
       "thumb": "asset:rad006-bili.jpg",
       "thumbRatio": "1170/2532",
       "thumbAlt": "哔哩哔哩作品页截图，小猿模玩国产海洋堂小熊维尼测评",
-      "images": [
-        {
-          "src": "asset:rad006-bili.jpg",
-          "alt": "B 站作品页，账号小猿模玩，标题国产海洋堂小熊维尼测评",
-          "ratio": "1170/2532",
-          "source": "Reddit 帖 u/Olive8316 所附截图",
-          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y6gszt/",
-          "collectedAt": "2026-11-28 00:31 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -412,17 +347,7 @@
       "thumb": "asset:rad005-tieba1.jpg",
       "thumbRatio": "1320/2447",
       "thumbAlt": "百度贴吧 topeleven吧截图，主帖强烈抗议游戏中出现青天白日旗",
-      "images": [
-        {
-          "src": "asset:rad005-tieba1.jpg",
-          "alt": "贴吧 topeleven吧主帖及楼中回复截图",
-          "ratio": "1320/2447",
-          "source": "Reddit 帖 u/sprisenry 所附截图",
-          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y6idva/",
-          "collectedAt": "2026-11-28 00:31 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，同帖贴吧续图（第 9 楼及回复）暂未入账；图库已留档，后续可补入。",
@@ -479,17 +404,7 @@
       "thumb": "asset:rad004-kencuo.jpg",
       "thumbRatio": "1260/1652",
       "thumbAlt": "抖音截图，大字求助怎么培养一个6岁小孩的抗挫能力",
-      "images": [
-        {
-          "src": "asset:rad004-kencuo.jpg",
-          "alt": "抖音截图，大字「求助：怎么培养一个6岁小孩的抗挫能力？」",
-          "ratio": "1260/1652",
-          "source": "@MIHUAJUN 所附截图",
-          "postUrl": "https://x.com/MIHUAJUN/status/2126154252238352601",
-          "collectedAt": "2026-11-28 00:39 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -703,17 +618,7 @@
       "thumb": "asset:rad017-key-dm.jpg",
       "thumbRatio": "942/2048",
       "thumbAlt": "疑似抖音私信页截图，对方昵称 Key",
-      "images": [
-        {
-          "src": "asset:rad017-key-dm.jpg",
-          "alt": "疑似抖音陌生人消息页，昵称 Key",
-          "ratio": "942/2048",
-          "source": "@HeTaoSuu 所附截图",
-          "postUrl": "https://x.com/HeTaoSuu/status/2126210157042688286",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -1243,17 +1148,7 @@
       "thumb": "asset:rad012-douyin.jpg",
       "thumbRatio": "1220/2700",
       "thumbAlt": "抖音作品页截图，账号@惊雷view，文案最后通牒 乌军总司令们放了狠话",
-      "images": [
-        {
-          "src": "asset:rad012-douyin.jpg",
-          "alt": "抖音作品页 @惊雷view，文案最后通牒 乌军总司令们放了狠话",
-          "ratio": "1220/2700",
-          "source": "@TEARS6767 所附截图",
-          "postUrl": "https://x.com/TEARS6767/status/2126349035208618204",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "含证件信息，不入库。@TEARS6767 与 @EANMLGB 所附判决书、借款合同、手写借条与收据均可见身份证号，已目检后全部排除。",
@@ -1586,17 +1481,7 @@
       "thumb": "asset:rad002-body.jpg",
       "thumbRatio": "1260/1731",
       "thumbAlt": "抖音图文页截图，标题为我瞒她的所有事",
-      "images": [
-        {
-          "src": "asset:rad002-body.jpg",
-          "alt": "抖音图文页，标题「我瞒她的所有事」，时间戳 2026-11-27 10:31",
-          "ratio": "1260/1731",
-          "source": "@ovowanx 所附截图",
-          "postUrl": "https://x.com/ovowanx/status/2126340391784116655",
-          "collectedAt": "2026-11-28 00:39 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，同一境外帖的 3 张评论区续图暂未入账；图库已留档，后续可补入。",
@@ -1647,17 +1532,7 @@
       "thumb": "asset:rad011-xhs-search.jpg",
       "thumbRatio": "943/2048",
       "thumbAlt": "小红书搜索页截图，搜索词澳洲的大蜘蛛",
-      "images": [
-        {
-          "src": "asset:rad011-xhs-search.jpg",
-          "alt": "小红书搜索页，澳洲的大蜘蛛与猜你想搜宁艺卓签售闭眼梗",
-          "ratio": "943/2048",
-          "source": "@IvyQian53 所附截图",
-          "postUrl": "https://x.com/IvyQian53/status/2126343456155140240",
-          "collectedAt": "2026-11-28 00:26 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -1696,17 +1571,7 @@
       "thumb": "asset:rad007-weibo-dz.jpg",
       "thumbRatio": "945/2048",
       "thumbAlt": "微博账号地主家的流水账徒步九宫格截图",
-      "images": [
-        {
-          "src": "asset:rad007-weibo-dz.jpg",
-          "alt": "微博页截图，地主家的流水账，徒步是我们都喜欢的旅行方式",
-          "ratio": "945/2048",
-          "source": "@NYang0912 所附截图",
-          "postUrl": "https://x.com/NYang0912/status/2126345445542891873",
-          "collectedAt": "2026-11-28 00:39 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -1745,17 +1610,7 @@
       "thumb": "asset:rad008-weibo-sj.jpg",
       "thumbRatio": "942/2048",
       "thumbAlt": "微博用户一枝独秀 SJ 嵌入孙宇晨 X 帖的截图",
-      "images": [
-        {
-          "src": "asset:rad008-weibo-sj.jpg",
-          "alt": "微博页截图，一枝独秀 SJ 嵌入孙宇晨帖子",
-          "ratio": "942/2048",
-          "source": "@Littleleungg 所附截图",
-          "postUrl": "https://x.com/Littleleungg/status/2126345873680675059",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -1794,17 +1649,7 @@
       "thumb": "asset:rad009-xhs-tokyo.jpg",
       "thumbRatio": "945/2048",
       "thumbAlt": "小红书笔记页截图，账号多喝水，标题东京街头的一天",
-      "images": [
-        {
-          "src": "asset:rad009-xhs-tokyo.jpg",
-          "alt": "小红书笔记「东京街头的一天」，账号多喝水",
-          "ratio": "945/2048",
-          "source": "@sheepyang01 所附截图",
-          "postUrl": "https://x.com/sheepyang01/status/2126345588665168073",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，同帖《Plate full》笔记页截图暂未入账；图库已留档，后续可补入。",
@@ -1852,17 +1697,7 @@
       "thumb": "asset:rad013-douyin-shop.jpg",
       "thumbRatio": "945/2048",
       "thumbAlt": "抖音电商搜索运动鞋并按销量排序的页面截图",
-      "images": [
-        {
-          "src": "asset:rad013-douyin-shop.jpg",
-          "alt": "抖音电商搜索页，关键词运动鞋，按销量排序",
-          "ratio": "945/2048",
-          "source": "@jiaqian9412133 所附截图",
-          "postUrl": "https://x.com/jiaqian9412133/status/2126347541084287170",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，淘宝/天猫对比页截图暂未入账；图库已留档，后续可补入。",
@@ -1910,26 +1745,7 @@
       "thumb": "asset:rad010-xhs-item.jpg",
       "thumbRatio": "1240/2772",
       "thumbAlt": "小红书商品页截图，星眠嗨嗨人生2.5d造景贴纸",
-      "images": [
-        {
-          "src": "asset:rad010-xhs-item.jpg",
-          "alt": "小红书商品页，星眠嗨嗨人生2.5d造景贴纸，七七肝橱窗",
-          "ratio": "1240/2772",
-          "source": "@XiaotangN25419 所附截图（图 1）",
-          "postUrl": "https://x.com/XiaotangN25419/status/2126347913295266298",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        },
-        {
-          "src": "asset:rad010-goofish.jpg",
-          "alt": "闲鱼商品页，卖家圆圆圆圆，造景贴纸退坑福袋",
-          "ratio": "1240/2772",
-          "source": "@XiaotangN25419 所附截图（图 3，闲鱼）",
-          "postUrl": "https://x.com/XiaotangN25419/status/2126347913295266298",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [
         {
           "reason": "受单页图片数量上限，小红书下单页续图暂未入账；图库已留档，后续可补入。",
@@ -1976,17 +1792,7 @@
       "thumb": "asset:rad003-zhen-di.jpg",
       "thumbRatio": "473/1024",
       "thumbAlt": "抖音图文页截图，作者 delicious～纯情燒，标题真谛",
-      "images": [
-        {
-          "src": "asset:rad003-zhen-di.jpg",
-          "alt": "抖音图文页，@delicious～纯情燒，标题「真谛」",
-          "ratio": "473/1024",
-          "source": "@Zaukqbp 所附截图",
-          "postUrl": "https://x.com/Zaukqbp/status/2126349163663405398",
-          "collectedAt": "2026-11-28 00:20 北京时间",
-          "kind": "境外帖所附截图"
-        }
-      ],
+      "images": [],
       "pending": [],
       "links": [
         {
@@ -2114,8 +1920,8 @@
         "抖音"
       ],
       "roundNew": "第二轮新增 1 条境外截图样本",
-      "searchTerms": "孙宇晨被封号\n75139136640",
-      "quotes": "搜索栏「孙宇晨被封号」，综合 Tab。正文：「截至2026年11月25日，孙宇晨抖音账号封禁仅平台提示“违反《社区自律公约》”，官方未披露具体原因，结合公开信息整理如下：」时间线：2026-11-18「将字节跳动比作“清军入关”」；2026-11-22 14:10 称抖音、红果、游戏是「精神高糖高油高盐」；2026-11-23「百万粉账号（如75139136640）显示“违反公约”被封，实名信息可查」。境外配文：「抖音搜索孙宇晨，得到的结果如下」。",
+      "searchTerms": "孙宇晨被封号\n",
+      "quotes": "搜索栏「孙宇晨被封号」，综合 Tab。正文：「截至2026年11月25日，孙宇晨抖音账号封禁仅平台提示“违反《社区自律公约》”，官方未披露具体原因，结合公开信息整理如下：」时间线：2026-11-18「将字节跳动比作“清军入关”」；2026-11-22 14:10 称抖音、红果、游戏是「精神高糖高油高盐」；2026-11-23「百万粉账号显示“违反公约”被封，实名信息可查」。境外配文：「抖音搜索孙宇晨，得到的结果如下」。",
       "domesticPosts": "尚未在站内打开。",
       "publishTime": "整理文写截至 2026-11-25。境外发现时间：2026-11-28 01:33。",
       "domesticAccounts": "尚未核对",
@@ -3959,7 +3765,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼为什么这么恶心\n山姆1米赛罗奥特曼 孩子不玩\n小二哥",
-      "quotes": "",
+      "quotes": "小红书投诉笔记标题「闲鱼为什么这么恶心」。同一事件的闲鱼申诉页商品名可见「山姆1米赛罗奥特曼」；检索还可见「孩子不玩」「小二哥」。",
       "domesticPosts": "尚未在小红书或闲鱼打开原页。截图同时有一条小红书投诉笔记，标题为「闲鱼为什么这么恶心」，以及同一事件的闲鱼申诉页，商品名可见「山姆1米赛罗奥特曼」；检索还可见「孩子不玩」「小二哥」。",
       "publishTime": "尚未站内核对。境外发现时间：@zhangmingran3 于 2026-11-29 13:53:21。",
       "domesticAccounts": "尚未核对。",
@@ -4018,7 +3824,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼498一次\n闲鱼398一次\n可以 结束给 结束给\n谁要我的闲鱼账号\n闲鱼会员 X8\n鱼小铺 L5",
-      "quotes": "",
+      "quotes": "闲鱼卖号话术与卖家后台可见「498一次」「398一次」，以及「可以 结束给 结束给」「谁要我的闲鱼账号」「闲鱼会员 X8」「鱼小铺 L5」等说法。",
       "domesticPosts": "尚未在闲鱼打开原页。截图可见闲鱼卖号话术与卖家后台：商品或文案中出现「498一次」「398一次」，以及「可以 结束给 结束给」「谁要我的闲鱼账号」「闲鱼会员 X8」「鱼小铺 L5」等说法。",
       "publishTime": "尚未站内核对。境外发现时间：@kazuki_0126__ 于 2026-11-29 20:21:34。",
       "domesticAccounts": "尚未核对。",
@@ -4164,7 +3970,7 @@
       ],
       "roundNew": "",
       "searchTerms": "烦了这破deck\nAnthropic刚刚揭露了top1%的人是怎么用AI的",
-      "quotes": "",
+      "quotes": "截图是小红书笔记对照，被指抄袭的作者显示为「烦了这破deck」；相关检索可见「Anthropic刚刚揭露了top1%的人是怎么用AI的」。",
       "domesticPosts": "尚未在小红书打开原帖。截图是小红书笔记对照，被指抄袭的作者显示为「烦了这破deck」；相关检索可见「Anthropic刚刚揭露了top1%的人是怎么用AI的」。",
       "publishTime": "尚未站内核对。境外发现时间：@emilioearc 于 2026-11-29 21:11:40。",
       "domesticAccounts": "尚未核对。",
@@ -4211,7 +4017,7 @@
       ],
       "roundNew": "",
       "searchTerms": "唐纳德·特朗普\nrealDonaldTrump\n美国再次伟大",
-      "quotes": "",
+      "quotes": "截图为微博网页，账号展示为「Donald J. Trump 唐纳德·特朗普」；检索还可见「realDonaldTrump」「美国再次伟大」。",
       "domesticPosts": "尚未在微博打开原页。截图为微博网页，账号展示为「Donald J. Trump 唐纳德·特朗普」；检索还可见「realDonaldTrump」「美国再次伟大」。",
       "publishTime": "尚未站内核对。境外发现时间：@gcjsra 于 2026-11-29 21:15:39。",
       "domesticAccounts": "尚未核对。",
@@ -4258,7 +4064,7 @@
       ],
       "roundNew": "",
       "searchTerms": "你像哪位历史人物\n你的性格像哪位历史人物",
-      "quotes": "",
+      "quotes": "截图为小红书商品，名称可见「你的性格像哪位历史人物？」；检索亦可见「你像哪位历史人物」。",
       "domesticPosts": "尚未在小红书打开该商品页。截图为小红书商品，名称可见「你的性格像哪位历史人物？」；检索亦可见「你像哪位历史人物」。",
       "publishTime": "尚未站内核对。境外发现时间：@sencode 于 2026-11-29 21:25:50。",
       "domesticAccounts": "尚未核对。",
@@ -4305,7 +4111,7 @@
       ],
       "roundNew": "",
       "searchTerms": "久远寺有珠粘土人",
-      "quotes": "",
+      "quotes": "截图为闲鱼搜索页，关键词是「久远寺有珠粘土人」。",
       "domesticPosts": "尚未在闲鱼打开搜索结果中的原商品。截图为闲鱼搜索页，关键词是「久远寺有珠粘土人」。",
       "publishTime": "尚未站内核对。境外发现时间：@jueduizhengyi_A 于 2026-11-29 21:33:30。",
       "domesticAccounts": "尚未核对。",
@@ -4352,7 +4158,7 @@
       ],
       "roundNew": "",
       "searchTerms": "圆明园是谁烧的\n横店圆明新园",
-      "quotes": "",
+      "quotes": "截图为抖音图文，作者可见 @天禄，地点标为「金华市｜横店圆明新园」；检索可见「圆明园是谁烧的」「横店圆明新园」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音图文，作者可见 @天禄，地点标为「金华市｜横店圆明新园」；检索可见「圆明园是谁烧的」「横店圆明新园」。",
       "publishTime": "尚未站内核对。境外发现时间：@DarmsMH 于 2026-11-29 21:35:32。",
       "domesticAccounts": "尚未核对。",
@@ -4399,7 +4205,7 @@
       ],
       "roundNew": "",
       "searchTerms": "刘竞屿\n熊艺文 Kuma\n屿你艺起超话",
-      "quotes": "",
+      "quotes": "截图为微博分享卡，可见演员名「刘竞屿」「熊艺文 Kuma」等；检索还可见「屿你艺起超话」。",
       "domesticPosts": "尚未在微博打开原帖。截图为微博分享卡，可见演员名「刘竞屿」「熊艺文 Kuma」等；检索还可见「屿你艺起超话」。",
       "publishTime": "尚未站内核对。境外发现时间：@25nyoro 于 2026-11-29 21:38:55。",
       "domesticAccounts": "尚未核对。",
@@ -4446,7 +4252,7 @@
       ],
       "roundNew": "",
       "searchTerms": "（商品名以原图为准）",
-      "quotes": "",
+      "quotes": "淘宝分享卡可见「我在手机淘宝发现一个宝贝」「官方正品 隐私发货」「保存图片到相册」「打开App扫码可见」；画面另有「买就送」及「过于逼真 不宜展示」标注。文案不展开商品主体。",
       "domesticPosts": "尚未在淘宝打开该商品原页。截图为淘宝成人用品商品页；文案不展开具体商品名，以原图为准。",
       "publishTime": "尚未站内核对。境外发现时间：@SecretGlowVK 于 2026-11-29 21:43:39。",
       "domesticAccounts": "尚未核对。",
@@ -4493,7 +4299,7 @@
       ],
       "roundNew": "",
       "searchTerms": "茶教授\n闽北乌龙茶",
-      "quotes": "",
+      "quotes": "截图为淘宝搜索商品列表，以及店铺「宝贝」列表，关键词／店名可见「茶教授」；检索还可见「闽北乌龙茶」。",
       "domesticPosts": "尚未在淘宝打开对应店铺或商品原页。截图为淘宝搜索商品列表，以及店铺「宝贝」列表，关键词／店名可见「茶教授」；检索还可见「闽北乌龙茶」。",
       "publishTime": "尚未站内核对。境外发现时间：@Xbt886 于 2026-11-29 21:45:32。",
       "domesticAccounts": "尚未核对。",
@@ -4540,7 +4346,7 @@
       ],
       "roundNew": "",
       "searchTerms": "张元英\nIVE",
-      "quotes": "",
+      "quotes": "截图为抖音作品页，相关搜索可见「张元英」，作者显示为 @IVE。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音作品页，相关搜索可见「张元英」，作者显示为 @IVE。",
       "publishTime": "尚未站内核对。境外发现时间：@gnot640429 于 2026-11-29 21:45:56。",
       "domesticAccounts": "尚未核对。",
@@ -4587,7 +4393,7 @@
       ],
       "roundNew": "",
       "searchTerms": "礼貌排个队 万一实现了呢\nAbdul ElSsllabi\n穆罕默德.伊布\n入驻抖音第一天 说出你的愿望",
-      "quotes": "",
+      "quotes": "截图为抖音评论区，评论在复用「礼貌排个队 万一实现了呢」一类转账话术；检索还可见「Abdul ElSsllabi」「穆罕默德.伊布」，以及作品向「入驻抖音第一天 说出你的愿望」。",
       "domesticPosts": "尚未在抖音打开这些原作品。截图为抖音评论区，评论在复用「礼貌排个队 万一实现了呢」一类转账话术；检索还可见「Abdul ElSsllabi」「穆罕默德.伊布」，以及作品向「入驻抖音第一天 说出你的愿望」。",
       "publishTime": "尚未站内核对。境外发现时间：@ewin888 于 2026-11-29 21:49:52。",
       "domesticAccounts": "尚未核对。",
@@ -4640,7 +4446,7 @@
       ],
       "roundNew": "",
       "searchTerms": "小红书 小工具\n电杠老板\n电杆老板欢迎试玩\n霓虹通缉\n达务先财阀",
-      "quotes": "",
+      "quotes": "截图同时有用户侧「小工具」界面，可见「电杠老板」，以及创作服务平台后台；检索还可见「电杆老板欢迎试玩」「霓虹通缉」「达务先财阀」。",
       "domesticPosts": "尚未在小红书打开该功能原页。截图同时有用户侧「小工具」界面，可见「电杠老板」，以及创作服务平台后台；检索还可见「电杆老板欢迎试玩」「霓虹通缉」「达务先财阀」。",
       "publishTime": "尚未站内核对。境外发现时间：@TianjiaoC65821 于 2026-11-29 21:50:42。",
       "domesticAccounts": "尚未核对。",
@@ -4700,7 +4506,7 @@
       ],
       "roundNew": "",
       "searchTerms": "泥雕匠旗舰店",
-      "quotes": "",
+      "quotes": "截图为天猫商品页，店铺可见「泥雕匠旗舰店」，商品为马斯克胸像。",
       "domesticPosts": "尚未在天猫打开该商品原页。截图为天猫商品页，店铺可见「泥雕匠旗舰店」，商品为马斯克胸像。",
       "publishTime": "尚未站内核对。境外发现时间：@MaxxFkkkkU 于 2026-11-29 21:51:41。",
       "domesticAccounts": "尚未核对。",
@@ -4747,7 +4553,7 @@
       ],
       "roundNew": "",
       "searchTerms": "螃蟹机器人跳跳\n这里是张宝包",
-      "quotes": "",
+      "quotes": "截图为抖音作品页，标题可见「螃蟹机器人跳跳」，作者为「@这里是张宝包」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音作品页，标题可见「螃蟹机器人跳跳」，作者为「@这里是张宝包」。",
       "publishTime": "尚未站内核对。境外发现时间：@LianShen_Eth 于 2026-11-29 21:57:02。",
       "domesticAccounts": "尚未核对。",
@@ -4800,7 +4606,7 @@
       ],
       "roundNew": "",
       "searchTerms": "伍斌FDE入门\n又菜又爱玩",
-      "quotes": "",
+      "quotes": "截图为小红书笔记，作者／标题可见「伍斌FDE入门」，正文可见「又菜又爱玩」。境外配文称作抖音，以截图为准。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记，作者／标题可见「伍斌FDE入门」，正文可见「又菜又爱玩」。境外配文称作抖音，以截图为准。",
       "publishTime": "尚未站内核对。境外发现时间：@wubin28 于 2026-11-29 21:57:33。",
       "domesticAccounts": "尚未核对。",
@@ -4848,7 +4654,7 @@
       ],
       "roundNew": "",
       "searchTerms": "空天逐梦\n空天兔",
-      "quotes": "",
+      "quotes": "截图同时有小红书作品与抖音主页，名称可见「空天逐梦」（「空天兔」）。",
       "domesticPosts": "尚未在小红书或抖音打开原账号主页。截图同时有小红书作品与抖音主页，名称可见「空天逐梦」（「空天兔」）。",
       "publishTime": "尚未站内核对。境外发现时间：@BNBBuilder_dev 于 2026-11-29 21:58:16。",
       "domesticAccounts": "尚未核对。",
@@ -4895,7 +4701,7 @@
       ],
       "roundNew": "",
       "searchTerms": "让小机在和你玩的过程中听见你\naitoybridge\n纯路人",
-      "quotes": "",
+      "quotes": "截图为小红书笔记，标题可见「让小机在和你玩的过程中听见你」；检索还可见「aitoybridge」「纯路人」。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记，标题可见「让小机在和你玩的过程中听见你」；检索还可见「aitoybridge」「纯路人」。",
       "publishTime": "尚未站内核对。境外发现时间：@qgqsd7 于 2026-11-29 22:05:43。",
       "domesticAccounts": "尚未核对。",
@@ -4942,7 +4748,7 @@
       ],
       "roundNew": "",
       "searchTerms": "数据恢复软件 R-studio",
-      "quotes": "",
+      "quotes": "截图为闲鱼商品页，商品名可见「数据恢复软件 R-studio」。",
       "domesticPosts": "尚未在闲鱼打开该商品原页。截图为闲鱼商品页，商品名可见「数据恢复软件 R-studio」。",
       "publishTime": "尚未站内核对。境外发现时间：@SongH95524 于 2026-11-29 22:13:09。",
       "domesticAccounts": "尚未核对。",
@@ -4995,7 +4801,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼 Pixel 7\npixel 7代 8+128gb oem开无锁机\nGoogle 官方 VPN",
-      "quotes": "",
+      "quotes": "截图先是闲鱼商品「pixel 7代 8+128gb」，后来又出现「Google 官方 VPN」话术；检索还可见「pixel 7代 8+128gb oem开无锁机」。",
       "domesticPosts": "尚未在闲鱼打开该商品原页。截图先是闲鱼商品「pixel 7代 8+128gb」，后来又出现「Google 官方 VPN」话术；检索还可见「pixel 7代 8+128gb oem开无锁机」。",
       "publishTime": "尚未站内核对。境外发现时间：@LUMOSNET 于 2026-11-29 22:15:32。",
       "domesticAccounts": "尚未核对。",
@@ -5054,7 +4860,7 @@
       ],
       "roundNew": "",
       "searchTerms": "小豆内测\n小豆邀请码",
-      "quotes": "",
+      "quotes": "截图为闲鱼搜索「小豆内测」，页面在卖邀请码；检索还可见「小豆邀请码」。",
       "domesticPosts": "尚未在闲鱼打开搜索结果中的原商品。截图为闲鱼搜索「小豆内测」，页面在卖邀请码；检索还可见「小豆邀请码」。",
       "publishTime": "尚未站内核对。境外发现时间：@MinMincp80 于 2026-11-29 22:16:30。",
       "domesticAccounts": "尚未核对。",
@@ -5101,7 +4907,7 @@
       ],
       "roundNew": "",
       "searchTerms": "宠逢渡\n宠物祭祀用品",
-      "quotes": "",
+      "quotes": "截图为小红书店铺页，店名可见「宠逢渡（宠物祭祀用品）」。",
       "domesticPosts": "尚未在小红书打开该店铺原页。截图为小红书店铺页，店名可见「宠逢渡（宠物祭祀用品）」。",
       "publishTime": "尚未站内核对。境外发现时间：@YupengChou 于 2026-11-29 22:17:35。",
       "domesticAccounts": "尚未核对。",
@@ -5148,7 +4954,7 @@
       ],
       "roundNew": "",
       "searchTerms": "撸猫模拟器",
-      "quotes": "",
+      "quotes": "截图为小红书搜索页，关键词是「撸猫模拟器」。",
       "domesticPosts": "尚未在小红书打开搜索结果中的原笔记。截图为小红书搜索页，关键词是「撸猫模拟器」。",
       "publishTime": "尚未站内核对。境外发现时间：@kyy78648 于 2026-11-29 22:18:47。",
       "domesticAccounts": "尚未核对。",
@@ -5195,7 +5001,7 @@
       ],
       "roundNew": "",
       "searchTerms": "小红书分配对象\nmomo\n自救一下",
-      "quotes": "",
+      "quotes": "截图为小红书交友笔记，标题可见「自救一下」，评论区可见话题「#小红书分配对象」；检索还可见「momo」。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书交友笔记，标题可见「自救一下」，评论区可见话题「#小红书分配对象」；检索还可见「momo」。",
       "publishTime": "尚未站内核对。境外发现时间：@pengjun2025 于 2026-11-29 22:20:06。",
       "domesticAccounts": "尚未核对。",
@@ -5242,7 +5048,7 @@
       ],
       "roundNew": "",
       "searchTerms": "十年健身无人问一朝钓猫天下知",
-      "quotes": "",
+      "quotes": "截图为微博热搜榜，第 7 位可见「十年健身无人问一朝钓猫天下知」。",
       "domesticPosts": "尚未在微博打开该热搜条目下的原帖。截图为微博热搜榜，第 7 位可见「十年健身无人问一朝钓猫天下知」。",
       "publishTime": "尚未站内核对。境外发现时间：@0xJigeshuai 于 2026-11-29 22:20:27。",
       "domesticAccounts": "尚未核对。",
@@ -5289,7 +5095,7 @@
       ],
       "roundNew": "",
       "searchTerms": "scratch3.0编程 python",
-      "quotes": "",
+      "quotes": "截图为淘宝商品页，名称可见「图形化scratch3.0编程python零基础入门」。",
       "domesticPosts": "尚未在淘宝打开该商品原页。截图为淘宝商品页，名称可见「图形化scratch3.0编程python零基础入门」。",
       "publishTime": "尚未站内核对。境外发现时间：@eva_love_1999 于 2026-11-29 22:21:00。",
       "domesticAccounts": "尚未核对。",
@@ -5336,7 +5142,7 @@
       ],
       "roundNew": "",
       "searchTerms": "视频号 账号存在问题",
-      "quotes": "",
+      "quotes": "截图为微信视频号系统提示，可见「账号存在问题」。",
       "domesticPosts": "尚未在微信视频号打开对应账号原页。截图为微信视频号系统提示，可见「账号存在问题」。",
       "publishTime": "尚未站内核对。境外发现时间：@ddflj3310 于 2026-11-29 22:23:13。",
       "domesticAccounts": "尚未核对。",
@@ -5389,7 +5195,7 @@
       ],
       "roundNew": "",
       "searchTerms": "涉嫌色情导流风险行为",
-      "quotes": "",
+      "quotes": "截图为抖音处罚记录，理由可见「涉嫌色情导流风险行为」。",
       "domesticPosts": "尚未在抖音打开该处罚记录原页。截图为抖音处罚记录，理由可见「涉嫌色情导流风险行为」。",
       "publishTime": "尚未站内核对。境外发现时间：@bibi16147031 于 2026-11-29 22:26:54。",
       "domesticAccounts": "尚未核对。",
@@ -5436,7 +5242,7 @@
       ],
       "roundNew": "",
       "searchTerms": "灭彩霞",
-      "quotes": "",
+      "quotes": "截图为抖音作品页，账号可见「@灭彩霞」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音作品页，账号可见「@灭彩霞」。",
       "publishTime": "尚未站内核对。境外发现时间：@Melissa54871035 于 2026-11-29 22:27:31。",
       "domesticAccounts": "尚未核对。",
@@ -5483,7 +5289,7 @@
       ],
       "roundNew": "",
       "searchTerms": "王甜心 studio\n王甜心拍卖\n我王甜心 黑名单用完了",
-      "quotes": "",
+      "quotes": "截图为抖音直播页，直播间名称可见「王甜心 studio」；检索还可见「王甜心拍卖」「我王甜心 黑名单用完了」。",
       "domesticPosts": "尚未在抖音打开该直播原页。截图为抖音直播页，直播间名称可见「王甜心 studio」；检索还可见「王甜心拍卖」「我王甜心 黑名单用完了」。",
       "publishTime": "尚未站内核对。境外发现时间：@0xAi_fans 于 2026-11-29 22:32:14。",
       "domesticAccounts": "尚未核对。",
@@ -5530,7 +5336,7 @@
       ],
       "roundNew": "",
       "searchTerms": "陶阿狗君\n发个卷发教程把有些人克死了",
-      "quotes": "",
+      "quotes": "截图为小红书「发现·上海」首页；检索可见「陶阿狗君」「发个卷发教程把有些人克死了」。",
       "domesticPosts": "尚未在小红书打开「发现」流中的原笔记。截图为小红书「发现·上海」首页；检索可见「陶阿狗君」「发个卷发教程把有些人克死了」。",
       "publishTime": "尚未站内核对。境外发现时间：@guaidaozi 于 2026-11-29 22:36:11。",
       "domesticAccounts": "尚未核对。",
@@ -5577,7 +5383,7 @@
       ],
       "roundNew": "",
       "searchTerms": "tinashe pop star 金签",
-      "quotes": "",
+      "quotes": "截图为闲鱼商品页，标题可见「出 tinashe pop star 金签」。",
       "domesticPosts": "尚未在闲鱼打开该商品原页。截图为闲鱼商品页，标题可见「出 tinashe pop star 金签」。",
       "publishTime": "尚未站内核对。境外发现时间：@Breezy2778 于 2026-11-29 22:41:44。",
       "domesticAccounts": "尚未核对。",
@@ -5624,7 +5430,7 @@
       ],
       "roundNew": "",
       "searchTerms": "人生的容错率很大 但山东的容错率很小\n编号8002 毛毛\nMiraitowa",
-      "quotes": "",
+      "quotes": "截图为小红书评论，可见「人生的容错率很大 但山东的容错率很小」；检索还可见「编号8002 毛毛」「Miraitowa」。境外配文误作抖音，以截图为准。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书评论，可见「人生的容错率很大 但山东的容错率很小」；检索还可见「编号8002 毛毛」「Miraitowa」。境外配文误作抖音，以截图为准。",
       "publishTime": "尚未站内核对。境外发现时间：@ioioann 于 2026-11-29 22:42:34。",
       "domesticAccounts": "尚未核对。",
@@ -5671,7 +5477,7 @@
       ],
       "roundNew": "",
       "searchTerms": "JKbra 无痕提拉内衣",
-      "quotes": "",
+      "quotes": "截图为小红书订单页，店铺可见「JKbra女装旗舰店」；检索可见「JKbra 无痕提拉内衣」。公开配图已遮盖订单编号。",
       "domesticPosts": "尚未在小红书打开该订单原页。截图为小红书订单页，店铺可见「JKbra女装旗舰店」；检索可见「JKbra 无痕提拉内衣」。公开配图已遮盖订单编号。",
       "publishTime": "尚未站内核对。境外发现时间：@Winter__333 于 2026-11-29 22:44:20。",
       "domesticAccounts": "尚未核对。",
@@ -5718,7 +5524,7 @@
       ],
       "roundNew": "",
       "searchTerms": "半夜欠话费走路回家\nあの日の放課後\n日本校园 表白",
-      "quotes": "",
+      "quotes": "截图为抖音推荐页，账号可见 @半夜欠话费走路回家，标签可见「#あの日の放課後」「#日本校园」「#表白」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音推荐页，账号可见 @半夜欠话费走路回家，标签可见「#あの日の放課後」「#日本校园」「#表白」。",
       "publishTime": "尚未站内核对。境外发现时间：@skdky_0xzero 于 2026-11-29 22:49:01。",
       "domesticAccounts": "尚未核对。",
@@ -5776,7 +5582,7 @@
       ],
       "roundNew": "",
       "searchTerms": "88vip\n影响二次销售这边拒收",
-      "quotes": "",
+      "quotes": "截图同时有淘宝客服会话（可见 88VIP）与支付宝「退款提醒」；会话中可见「影响二次销售这边拒收」。",
       "domesticPosts": "尚未在淘宝或支付宝打开对应原页。截图同时有淘宝客服会话（可见 88VIP）与支付宝「退款提醒」；会话中可见「影响二次销售这边拒收」。文案不写订单号或交易号。",
       "publishTime": "尚未站内核对。境外发现时间：@xupaopaogm 于 2026-11-29 22:50:00。",
       "domesticAccounts": "尚未核对。",
@@ -5823,7 +5629,7 @@
       ],
       "roundNew": "",
       "searchTerms": "Dem1pupu\n女孩你顶天立地\n民办大专半个月上岸英伟达ceo",
-      "quotes": "",
+      "quotes": "截图为抖音作品页及评论区，账号可见 @Dem1pupu.，作品文案可见「女孩你顶天立地」；检索还可见「民办大专半个月上岸英伟达ceo」。境外配文误作小红书，以截图为准。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音作品页及评论区，账号可见 @Dem1pupu.，作品文案可见「女孩你顶天立地」；检索还可见「民办大专半个月上岸英伟达ceo」。境外配文误作小红书，以截图为准。",
       "publishTime": "尚未站内核对。境外发现时间：@ndkywo 于 2026-11-29 22:50:03。",
       "domesticAccounts": "尚未核对。",
@@ -5870,7 +5676,7 @@
       ],
       "roundNew": "",
       "searchTerms": "糖糖 形象分析\n整体形象分析图文报告",
-      "quotes": "",
+      "quotes": "截图为小红书商品，名称可见「糖糖 | 形象分析」；检索还可见「整体形象分析图文报告」。",
       "domesticPosts": "尚未在小红书打开该商品原页。截图为小红书商品，名称可见「糖糖 | 形象分析」；检索还可见「整体形象分析图文报告」。",
       "publishTime": "尚未站内核对。境外发现时间：@a10025250 于 2026-11-29 22:50:11。",
       "domesticAccounts": "尚未核对。",
@@ -5917,7 +5723,7 @@
       ],
       "roundNew": "",
       "searchTerms": "装穷参加同学会，合照把我给裁了\n漫剧小宝库",
-      "quotes": "",
+      "quotes": "截图同时有 B 站推荐卡与播放页，标题可见「装穷参加同学会，合照把我给裁了」；检索还可见「漫剧小宝库」。",
       "domesticPosts": "尚未在 B 站打开原视频。截图同时有 B 站推荐卡与播放页，标题可见「装穷参加同学会，合照把我给裁了」；检索还可见「漫剧小宝库」。",
       "publishTime": "尚未站内核对。境外发现时间：@yichen070215 于 2026-11-29 22:55:02。",
       "domesticAccounts": "尚未核对。",
@@ -5964,7 +5770,7 @@
       ],
       "roundNew": "",
       "searchTerms": "抖音精选内容 收录\n15岁用OPUS做出电影级PPT",
-      "quotes": "",
+      "quotes": "截图为抖音「精选内容·收录」卡，标题可见「15岁用OPUS做出电影级PPT」。",
       "domesticPosts": "尚未在抖音打开该收录内容原页。截图为抖音「精选内容·收录」卡，标题可见「15岁用OPUS做出电影级PPT」。",
       "publishTime": "尚未站内核对。境外发现时间：@hanksen26 于 2026-11-29 22:57:55。",
       "domesticAccounts": "尚未核对。",
@@ -6017,7 +5823,7 @@
       ],
       "roundNew": "",
       "searchTerms": "封面定向分发中，数据小时级更新",
-      "quotes": "",
+      "quotes": "截图为 B 站创作者矩阵后台，可见「封面定向分发中，数据小时级更新」。",
       "domesticPosts": "尚未在 B 站打开该创作者后台。截图为 B 站创作者矩阵后台，可见「封面定向分发中，数据小时级更新」。",
       "publishTime": "尚未站内核对。境外发现时间：@SqridmusZam 于 2026-11-29 23:00:13。",
       "domesticAccounts": "尚未核对。",
@@ -6064,7 +5870,7 @@
       ],
       "roundNew": "",
       "searchTerms": "小娴 老公结扎一年后我怀孕了",
-      "quotes": "",
+      "quotes": "截图为抖音推荐页，账号可见 @小娴，标题可见「老公结扎一年后我怀孕了」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音推荐页，账号可见 @小娴，标题可见「老公结扎一年后我怀孕了」。",
       "publishTime": "尚未站内核对。境外发现时间：@LVTGW666 于 2026-11-29 23:01:57。",
       "domesticAccounts": "尚未核对。",
@@ -6111,7 +5917,7 @@
       ],
       "roundNew": "",
       "searchTerms": "宝宝名字定制绘本 Lost My Name\n周岁礼物 满月礼物",
-      "quotes": "",
+      "quotes": "截图为小红书商品，名称可见「宝宝名字定制绘本 | Lost My Name」；检索还可见「周岁礼物 满月礼物」。",
       "domesticPosts": "尚未在小红书打开该商品原页。截图为小红书商品，名称可见「宝宝名字定制绘本 | Lost My Name」；检索还可见「周岁礼物 满月礼物」。",
       "publishTime": "尚未站内核对。境外发现时间：@shayu788 于 2026-11-29 23:02:00。",
       "domesticAccounts": "尚未核对。",
@@ -6158,7 +5964,7 @@
       ],
       "roundNew": "",
       "searchTerms": "（通知页，未见完整笔记标题）",
-      "quotes": "",
+      "quotes": "截图为小红书「消息」页，可见「赞和收藏 99+」；通知页上未见完整笔记标题。",
       "domesticPosts": "尚未在小红书打开通知所指向的原笔记。截图为小红书「消息」页，可见「赞和收藏 99+」；通知页上未见完整笔记标题。",
       "publishTime": "尚未站内核对。境外发现时间：@Sienna07_ 于 2026-11-29 23:02:03。",
       "domesticAccounts": "尚未核对。",
@@ -6205,7 +6011,7 @@
       ],
       "roundNew": "",
       "searchTerms": "华硕 Google AI Pro\n24款 天选",
-      "quotes": "",
+      "quotes": "截图为淘宝评价，涉及华硕／天选笔记本；检索可见「华硕 Google AI Pro」「24款 天选」。",
       "domesticPosts": "尚未在淘宝打开该评价所在的商品原页。截图为淘宝评价，涉及华硕／天选笔记本；检索可见「华硕 Google AI Pro」「24款 天选」。",
       "publishTime": "尚未站内核对。境外发现时间：@zhanx888 于 2026-11-29 23:04:57。",
       "domesticAccounts": "尚未核对。",
@@ -6252,7 +6058,7 @@
       ],
       "roundNew": "",
       "searchTerms": "肉菩萨显灵\n抚媚婷儿",
-      "quotes": "",
+      "quotes": "截图为抖音评论区，可见「肉菩萨显灵」；检索还可见「抚媚婷儿」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音评论区，可见「肉菩萨显灵」；检索还可见「抚媚婷儿」。",
       "publishTime": "尚未站内核对。境外发现时间：@Sizhe_bitcat 于 2026-11-29 23:07:43。",
       "domesticAccounts": "尚未核对。",
@@ -6290,7 +6096,7 @@
       "title": "抖音账号「小宋在纽约」与「朱峰在纽约」",
       "summary": "境外转发抖音相关界面截图：「抖音账号「小宋在纽约」与「朱峰在纽约」」。原页尚未站内核对。",
       "status": "待站内回查",
-      "nature": "待站内回查。同一境外账号的后续补充，两个抖音号互相关注，建议作同一组待回查。可计境内样本。不把境外转发账号计为境内原发。  抖音账号「小宋在纽约」与「朱峰在纽约」",
+      "nature": "待站内回查。同一境外账号的后续补充，两个账号互相关注，建议作同一组待回查。可计境内样本。不把境外转发账号计为境内原发。",
       "lastUpdated": "2026-11-30 01:48 北京时间",
       "discoveredAt": "2026-11-29",
       "sourcePlatform": "X",
@@ -6298,9 +6104,9 @@
         "抖音"
       ],
       "roundNew": "",
-      "searchTerms": "小宋在纽约\n朱峰在纽约\n781054983332\ndycsn679p4mc\n朱峰在纽约机场外为我高歌送别",
-      "quotes": "",
-      "domesticPosts": "尚未在抖音打开这两个账号的原主页或作品。截图可见抖音账号「小宋在纽约」与「朱峰在纽约」；检索还可见数字号 781054983332、dycsn679p4mc，以及「朱峰在纽约机场外为我高歌送别」。",
+      "searchTerms": "小宋在纽约\n朱峰在纽约\ndycsn679p4mc\n朱峰在纽约机场外为我高歌送别",
+      "quotes": "截图可见抖音账号「小宋在纽约」与「朱峰在纽约」；检索还可见「朱峰在纽约机场外为我高歌送别」。",
+      "domesticPosts": "尚未在抖音打开这两个账号的原主页或作品。截图可见抖音账号「小宋在纽约」与「朱峰在纽约」；检索还可见 dycsn679p4mc，以及「朱峰在纽约机场外为我高歌送别」。",
       "publishTime": "尚未站内核对。境外发现时间：@dabusixiaoge 于 2026-11-29 23:11:03。",
       "domesticAccounts": "尚未核对。",
       "verification": "境外监测发现 @dabusixiaoge 于 2026-11-29 23:11 转发并补充多张截图。已打开配图，确认两个抖音号互相关注，作为同一组待回查，不拆成两组。目前可计境内样本。",
@@ -6358,7 +6164,7 @@
       ],
       "roundNew": "",
       "searchTerms": "薄肌1m宿舍温柔哄睡随便聊聊天\nIShowSleep",
-      "quotes": "",
+      "quotes": "截图为 B 站直播卡，标题可见「薄肌1m宿舍温柔哄睡随便聊聊天」；检索还可见「IShowSleep」。",
       "domesticPosts": "尚未在 B 站打开该直播原页。截图为 B 站直播卡，标题可见「薄肌1m宿舍温柔哄睡随便聊聊天」；检索还可见「IShowSleep」。",
       "publishTime": "尚未站内核对。境外发现时间：@tsukiyue_27 于 2026-11-29 23:13:16。",
       "domesticAccounts": "尚未核对。",
@@ -6405,7 +6211,7 @@
       ],
       "roundNew": "",
       "searchTerms": "手抄报\n飘飘手抄报\n多多手抄报的店\n原创手抄报线稿5.9元",
-      "quotes": "",
+      "quotes": "截图为小红书商品搜索「手抄报」，以及店铺「飘飘手抄报」相关笔记；检索还可见「多多手抄报的店」「原创手抄报线稿5.9元」。画面为手抄报商品／笔记，并不是直播间。",
       "domesticPosts": "尚未在小红书打开搜索结果中的原笔记或店铺页。截图为小红书商品搜索「手抄报」，以及店铺「飘飘手抄报」相关笔记；检索还可见「多多手抄报的店」「原创手抄报线稿5.9元」。画面为手抄报商品／笔记，并不是直播间。",
       "publishTime": "尚未站内核对。境外发现时间：@xiao_wang24004 于 2026-11-29 23:15:03。",
       "domesticAccounts": "尚未核对。",
@@ -6452,7 +6258,7 @@
       ],
       "roundNew": "",
       "searchTerms": "该视频已被限制分享",
-      "quotes": "",
+      "quotes": "截图为抖音分享面板，可见提示「该视频已被限制分享」。",
       "domesticPosts": "尚未在抖音打开该视频原页。截图为抖音分享面板，可见提示「该视频已被限制分享」。",
       "publishTime": "尚未站内核对。境外发现时间：@jiangchuanlan 于 2026-11-29 23:15:22。",
       "domesticAccounts": "尚未核对。",
@@ -6499,7 +6305,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼 景区门票半价\n咸鱼买 A4 纸\n闲鱼买欢乐豆",
-      "quotes": "",
+      "quotes": "截图为评论区，讨论闲鱼买景区票、A4 纸、欢乐豆等；检索可见「闲鱼 景区门票半价」「咸鱼买 A4 纸」「闲鱼买欢乐豆」。界面更像抖音评论区；境外配文称闲鱼，以截图为准，平台暂不完全定死。",
       "domesticPosts": "尚未在站内打开对应原评论。截图为评论区，讨论闲鱼买景区票、A4 纸、欢乐豆等；检索可见「闲鱼 景区门票半价」「咸鱼买 A4 纸」「闲鱼买欢乐豆」。界面更像抖音评论区；境外配文称闲鱼，以截图为准，平台暂不完全定死。",
       "publishTime": "尚未站内核对。境外发现时间：@Xiaoyzi_Web3 于 2026-11-29 23:20:00。",
       "domesticAccounts": "尚未核对。",
@@ -6546,7 +6352,7 @@
       ],
       "roundNew": "",
       "searchTerms": "不一样的胖东来",
-      "quotes": "",
+      "quotes": "截图为抖音作品违规详情，作品名可见「不一样的胖东来」。",
       "domesticPosts": "尚未在抖音打开该违规详情原页。截图为抖音作品违规详情，作品名可见「不一样的胖东来」。",
       "publishTime": "尚未站内核对。境外发现时间：@zhuxing36369026 于 2026-11-29 23:20:13。",
       "domesticAccounts": "尚未核对。",
@@ -6593,7 +6399,7 @@
       ],
       "roundNew": "",
       "searchTerms": "定制爱宠的实体医保卡\n支付宝 宠物医保",
-      "quotes": "",
+      "quotes": "截图为支付宝宠物医保商城，可见「定制爱宠的实体医保卡」。境外配文称抖音，以截图为准。",
       "domesticPosts": "尚未在支付宝打开该商城原页。截图为支付宝宠物医保商城，可见「定制爱宠的实体医保卡」。境外配文称抖音，以截图为准。",
       "publishTime": "尚未站内核对。境外发现时间：@lele_chu 于 2026-11-29 23:21:06。",
       "domesticAccounts": "尚未核对。",
@@ -6640,7 +6446,7 @@
       ],
       "roundNew": "",
       "searchTerms": "我和僵尸有个约会 第1集 切片\n酱洒",
-      "quotes": "",
+      "quotes": "截图是 B 站风格的作品卡，UP 可见「酱洒」，标题可见《我和僵尸有个约会 第1集（1998）切片》。截图未见平台 Logo，界面形态相符，平台仍待核。",
       "domesticPosts": "尚未在 B 站打开原视频。截图是 B 站风格的作品卡，UP 可见「酱洒」，标题可见《我和僵尸有个约会 第1集（1998）切片》。截图未见平台 Logo，界面形态相符，平台仍待核。",
       "publishTime": "尚未站内核对。境外发现时间：r/KanagawaWave 于 2026-11-29 23:24:18。",
       "domesticAccounts": "尚未核对。",
@@ -6687,7 +6493,7 @@
       ],
       "roundNew": "",
       "searchTerms": "你的账号被禁止发布作品 7 天",
-      "quotes": "",
+      "quotes": "截图为抖音提示「账号已被禁止发布 7 天」，并带有账号违规详情；检索可见「你的账号被禁止发布作品 7 天」。",
       "domesticPosts": "尚未在抖音打开该账号的处罚原页。截图为抖音提示「账号已被禁止发布 7 天」，并带有账号违规详情；检索可见「你的账号被禁止发布作品 7 天」。",
       "publishTime": "尚未站内核对。境外发现时间：@yue_love_ 于 2026-11-29 23:26:22。",
       "domesticAccounts": "尚未核对。",
@@ -6734,7 +6540,7 @@
       ],
       "roundNew": "",
       "searchTerms": "关于如何给阿富汗女性",
-      "quotes": "",
+      "quotes": "截图为小红书评论分享卡，笔记标题可见「关于如何给阿富汗女性一…」。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书评论分享卡，笔记标题可见「关于如何给阿富汗女性一…」。",
       "publishTime": "尚未站内核对。境外发现时间：@yulinfengmian 于 2026-11-29 23:27:39。",
       "domesticAccounts": "尚未核对。",
@@ -6781,7 +6587,7 @@
       ],
       "roundNew": "",
       "searchTerms": "攀岩力量训练",
-      "quotes": "",
+      "quotes": "截图为抖音评论区，相关搜索可见「攀岩力量训练」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音评论区，相关搜索可见「攀岩力量训练」。",
       "publishTime": "尚未站内核对。境外发现时间：@laoyan86 于 2026-11-29 23:29:00。",
       "domesticAccounts": "尚未核对。",
@@ -6828,7 +6634,7 @@
       ],
       "roundNew": "",
       "searchTerms": "我要这响彻天地的自由",
-      "quotes": "",
+      "quotes": "截图为小红书笔记，标题可见「我要这响彻天地的自由」，并显示已违规。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记，标题可见「我要这响彻天地的自由」，并显示已违规。",
       "publishTime": "尚未站内核对。境外发现时间：@wodanggangqiang 于 2026-11-29 23:29:16。",
       "domesticAccounts": "尚未核对。",
@@ -6875,7 +6681,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼 清华\n清华大学研究生证",
-      "quotes": "",
+      "quotes": "截图为闲鱼商品详情，来自搜索「清华」。公开配图已从画面中去掉证件封面，保留搜索「清华」、已打码的毕业照，以及底部「立即购买／聊一聊」。",
       "domesticPosts": "尚未在闲鱼打开该商品原页。截图为闲鱼商品详情，来自搜索「清华」。公开配图已从画面中去掉证件封面，保留搜索「清华」、已打码的毕业照，以及底部「立即购买／聊一聊」。",
       "publishTime": "尚未站内核对。境外发现时间：@xmeaomao57837 于 2026-11-29 23:33:47。",
       "domesticAccounts": "尚未核对。",
@@ -6922,7 +6728,7 @@
       ],
       "roundNew": "",
       "searchTerms": "克劳德验\n淘宝 Claude KYC",
-      "quotes": "",
+      "quotes": "截图为淘宝商品页，名称可见「克劳德验」，标价可见 ¥888 起；检索还可见与 Claude 核验相关的说法。",
       "domesticPosts": "尚未在淘宝打开该商品原页。截图为淘宝商品页，名称可见「克劳德验」，标价可见 ¥888 起；检索还可见与 Claude 核验相关的说法。",
       "publishTime": "尚未站内核对。境外发现时间：@gaoyy9 于 2026-11-29 23:38:10。",
       "domesticAccounts": "尚未核对。",
@@ -6969,7 +6775,7 @@
       ],
       "roundNew": "",
       "searchTerms": "小米 civi2",
-      "quotes": "",
+      "quotes": "截图为闲鱼「我卖出的」页面，可见小米 civi2 的两笔成交。",
       "domesticPosts": "尚未在闲鱼打开「我卖出的」原列表。截图为闲鱼「我卖出的」页面，可见小米 civi2 的两笔成交。文案不写订单号。",
       "publishTime": "尚未站内核对。境外发现时间：@0xKillCoin 于 2026-11-29 23:39:30。",
       "domesticAccounts": "尚未核对。",
@@ -7016,7 +6822,7 @@
       ],
       "roundNew": "",
       "searchTerms": "普通话考试资料\n普通话二甲",
-      "quotes": "",
+      "quotes": "截图为小红书「普通话考试资料」商品与相关笔记；检索还可见「普通话二甲」。",
       "domesticPosts": "尚未在小红书打开对应商品或笔记原页。截图为小红书「普通话考试资料」商品与相关笔记；检索还可见「普通话二甲」。",
       "publishTime": "尚未站内核对。境外发现时间：@WolfMoneyNotes 于 2026-11-29 23:39:32。",
       "domesticAccounts": "尚未核对。",
@@ -7063,7 +6869,7 @@
       ],
       "roundNew": "",
       "searchTerms": "陆远 直播",
-      "quotes": "",
+      "quotes": "截图为英文界面直播间，直播名称可见「陆远」。平台更像小红书国际站／英文界面，暂不完全定死。",
       "domesticPosts": "原页尚未在站内打开核对。截图为英文界面直播间，直播名称可见「陆远」。平台更像小红书国际站／英文界面，暂不完全定死。",
       "publishTime": "尚未站内核对。境外发现时间：@Gueubg 于 2026-11-29 23:41:28。",
       "domesticAccounts": "尚未核对。",
@@ -7116,7 +6922,7 @@
       ],
       "roundNew": "",
       "searchTerms": "（历史评论，按原帖检索即可）",
-      "quotes": "",
+      "quotes": "两条历史微博均来自账号「人民日报」。左屏可见「转发 1001／评论 651／赞 10」，评论日期 12-11-27，原句包括「没有民主都是扯淡」「民主是根源」「这么简单的道理，RM日报才知道？」「每个省，市，县，乡，村，都有腐败的。清的完吗？」「意识到就大刀阔斧的去改革，别只说不做。」「一直在争论要不要官员财产公示，我看确实存在“党的利益”，任何组织都有自己的利益，看来咱们也不例外。如果没有“党的利益”，为何不倾听人民的呼声？」。右屏可见「转发 1524／评论 907／赞 156」，评论日期 13-7-30，原句包括「人民'日'报」「无耻官媒，面对越来越严重的社会矛盾，不是建议政府尽快消除不公，而是要人民逆来顺受，不要脸！」「抱尼玛」「那政府还抱怨有些人民呢，那为什么政府不先改变呢？先反思自己，再说别人」「坚决取消关注，狗腿子」「假如哪一天这个国家听不到抱怨声了，这个国家里灭亡也不远了」「难道不该抱怨吗」。",
       "domesticPosts": "尚未在微博打开这条历史原博。截图为历史微博「人民日报」评论区，时间约在 2012–2013 年。",
       "publishTime": "尚未站内核对。境外发现时间：@GFWfrog 于 2026-11-29 23:43:30。",
       "domesticAccounts": "尚未核对。",
@@ -7163,7 +6969,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼 gemini\ngeminini年卡学生",
-      "quotes": "",
+      "quotes": "截图为闲鱼搜索页，关键词可见「gemini」「geminini年卡学生」。",
       "domesticPosts": "尚未在闲鱼打开搜索结果中的原商品。截图为闲鱼搜索页，关键词可见「gemini」「geminini年卡学生」。",
       "publishTime": "尚未站内核对。境外发现时间：@RayWang574364 于 2026-11-29 23:43:52。",
       "domesticAccounts": "尚未核对。",
@@ -7210,7 +7016,7 @@
       ],
       "roundNew": "",
       "searchTerms": "女生真的爱吃香蕉吗",
-      "quotes": "",
+      "quotes": "截图为小红书笔记「女生真的爱吃香蕉吗」及其评论区。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记「女生真的爱吃香蕉吗」及其评论区。",
       "publishTime": "尚未站内核对。境外发现时间：@Amfe1U 于 2026-11-29 23:47:26。",
       "domesticAccounts": "尚未核对。",
@@ -7257,7 +7063,7 @@
       ],
       "roundNew": "",
       "searchTerms": "爱上春丽 riize 漫画",
-      "quotes": "",
+      "quotes": "截图为抖音图文，账号可见 @爱上春丽，标签可见「#riize」「#漫画」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音图文，账号可见 @爱上春丽，标签可见「#riize」「#漫画」。",
       "publishTime": "尚未站内核对。境外发现时间：@Eiki_TT 于 2026-11-29 23:49:20。",
       "domesticAccounts": "尚未核对。",
@@ -7304,7 +7110,7 @@
       ],
       "roundNew": "",
       "searchTerms": "论婚后睡裙的重要性\n深夜缚光社",
-      "quotes": "",
+      "quotes": "截图为小红书笔记，标题可见「论婚后睡裙的重要性」，作者为「深夜缚光社」。另有一张实拍不入库、不附原图。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记，标题可见「论婚后睡裙的重要性」，作者为「深夜缚光社」。另有一张实拍不入库、不附原图。",
       "publishTime": "尚未站内核对。境外发现时间：@hlxf99 于 2026-11-29 23:57:03。",
       "domesticAccounts": "尚未核对。",
@@ -7351,7 +7157,7 @@
       ],
       "roundNew": "",
       "searchTerms": "雷顿教授吧",
-      "quotes": "",
+      "quotes": "截图为百度贴吧「雷顿教授吧」进吧页及吧规。",
       "domesticPosts": "尚未在百度贴吧打开该吧原页。截图为百度贴吧「雷顿教授吧」进吧页及吧规。",
       "publishTime": "尚未站内核对。境外发现时间：@hown2008 于 2026-11-29 23:58:20。",
       "domesticAccounts": "尚未核对。",
@@ -7398,7 +7204,7 @@
       ],
       "roundNew": "",
       "searchTerms": "也请你留给我一些颜面 阿富汗女性",
-      "quotes": "",
+      "quotes": "截图为抖音作品页，标题可见「也请你留给我一些颜面 #阿富汗女性」，并显示「禁止播放」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音作品页，标题可见「也请你留给我一些颜面 #阿富汗女性」，并显示「禁止播放」。",
       "publishTime": "尚未站内核对。境外发现时间：@shayebuxingpepc 于 2026-11-29 23:59:39。",
       "domesticAccounts": "尚未核对。",
@@ -7445,7 +7251,7 @@
       ],
       "roundNew": "",
       "searchTerms": "DeepSeek Harness 正式入驻 B 站\nBV1i24P6rEmt",
-      "quotes": "",
+      "quotes": "截图为 B 站作品页，标题可见「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」；检索还可见稿件号 BV1i24P6rEmt。",
       "domesticPosts": "尚未在 B 站打开原视频。截图为 B 站作品页，标题可见「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」；检索还可见稿件号 BV1i24P6rEmt。",
       "publishTime": "尚未站内核对。境外发现时间：@BlackManbn 于 2026-11-30 00:03:45。",
       "domesticAccounts": "尚未核对。",
@@ -7498,7 +7304,7 @@
       ],
       "roundNew": "",
       "searchTerms": "收到的赞和收藏",
-      "quotes": "",
+      "quotes": "截图为小红书「收到的赞和收藏」通知页。",
       "domesticPosts": "尚未在小红书打开通知所指向的原笔记。截图为小红书「收到的赞和收藏」通知页。",
       "publishTime": "尚未站内核对。境外发现时间：@yunbiyun 于 2026-11-30 00:05:12。",
       "domesticAccounts": "尚未核对。",
@@ -7545,7 +7351,7 @@
       ],
       "roundNew": "",
       "searchTerms": "闲鱼 business席位\n谷歌AI家庭共享席位",
-      "quotes": "",
+      "quotes": "截图为闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页。",
       "domesticPosts": "尚未在闲鱼打开对应商品原页。截图为闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页。",
       "publishTime": "尚未站内核对。境外发现时间：@PpGg1414559 于 2026-11-30 00:11:06。",
       "domesticAccounts": "尚未核对。",
@@ -7592,7 +7398,7 @@
       ],
       "roundNew": "",
       "searchTerms": "我爱上一张脸 失去所有底线展开\nW.J.L\n羊夫抖音号",
-      "quotes": "",
+      "quotes": "截图为抖音图文，账号可见 @W.J.L，文案可见「我爱上一张脸 失去所有底线展开」；检索还可见「羊夫抖音号」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音图文，账号可见 @W.J.L，文案可见「我爱上一张脸 失去所有底线展开」；检索还可见「羊夫抖音号」。",
       "publishTime": "尚未站内核对。境外发现时间：@cuteyubb 于 2026-11-30 00:19:26。",
       "domesticAccounts": "尚未核对。",
@@ -7639,7 +7445,7 @@
       ],
       "roundNew": "",
       "searchTerms": "把屎抹领导脸上",
-      "quotes": "",
+      "quotes": "截图为闲鱼商品页，名称可见「把屎抹领导脸上」。",
       "domesticPosts": "尚未在闲鱼打开该商品原页。截图为闲鱼商品页，名称可见「把屎抹领导脸上」。",
       "publishTime": "尚未站内核对。境外发现时间：@HYhongyu8 于 2026-11-30 00:19:33。",
       "domesticAccounts": "尚未核对。",
@@ -7694,7 +7500,7 @@
       ],
       "roundNew": "",
       "searchTerms": "药盒 小红书 天猫 闲鱼",
-      "quotes": "",
+      "quotes": "截图外框为 Threads，内嵌小红书／天猫／闲鱼的「药盒」比价卡。",
       "domesticPosts": "尚未在小红书、天猫或闲鱼打开这些原商品页。截图外框为 Threads，内嵌小红书／天猫／闲鱼的「药盒」比价卡。",
       "publishTime": "尚未站内核对。境外发现时间：@huang3feng 于 2026-11-30 00:19:35。",
       "domesticAccounts": "尚未核对。",
@@ -7741,7 +7547,7 @@
       ],
       "roundNew": "",
       "searchTerms": "悲剧曲司 情侣通话记录 橹穆",
-      "quotes": "",
+      "quotes": "截图为抖音分享卡，账号可见 @悲剧曲司，标签可见「#情侣通话记录」「#橹穆」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音分享卡，账号可见 @悲剧曲司，标签可见「#情侣通话记录」「#橹穆」。",
       "publishTime": "尚未站内核对。境外发现时间：@z1031111 于 2026-11-30 00:21:47。",
       "domesticAccounts": "尚未核对。",
@@ -7789,7 +7595,7 @@
       ],
       "roundNew": "",
       "searchTerms": "八二高地抗战纪念碑\n南京天隆寺\n历史无法被草草掩埋\n八二高地 八十八师",
-      "quotes": "",
+      "quotes": "截图为地点页／话题，可见「八二高地抗战纪念碑」「南京天隆寺」；检索还可见「历史无法被草草掩埋」「八二高地 八十八师」。界面部分待核：地点页留言样式更像小红书，前两张或经公众号图文转载编排，未见明确 Logo，亦不排除微信公众号。",
       "domesticPosts": "原页尚未在站内打开核对。截图为地点页／话题，可见「八二高地抗战纪念碑」「南京天隆寺」；检索还可见「历史无法被草草掩埋」「八二高地 八十八师」。界面部分待核：地点页留言样式更像小红书，前两张或经公众号图文转载编排，未见明确 Logo，亦不排除微信公众号。",
       "publishTime": "尚未站内核对。境外发现时间：r/KanagawaWave 于 2026-11-30 00:27:52。",
       "domesticAccounts": "尚未核对。",
@@ -7836,8 +7642,8 @@
       ],
       "roundNew": "",
       "searchTerms": "丰大腿内侧硅胶垫腿型矫正直腿贴",
-      "quotes": "",
-      "domesticPosts": "尚未在淘宝打开该商品原页。截图为淘宝商品页，名称可见「丰大腿内侧硅胶垫腿型矫正直腿贴」。公开站不上图：商品图主体过露，无可用安全裁切。文案不展开商品图细节。",
+      "quotes": "淘宝商品页可见相关搜索「腿型修饰贴能长时间贴着吗」，商品名「丰大腿内侧硅胶垫腿型矫正直腿贴」，标价 ¥39，已售 60+，底栏「加入购物车／立即购买」，另有 43 条留言、1500 收藏。公开配图只保留商品栏。",
+      "domesticPosts": "截图为淘宝商品页，名称可见「丰大腿内侧硅胶垫腿型矫正直腿贴」。 公开配图只保留商品栏（相关搜索、标价、购物车等），已去掉过露的商品主图。",
       "publishTime": "尚未站内核对。境外发现时间：@TnThaohaochi 于 2026-11-30 00:30:46。",
       "domesticAccounts": "尚未核对。",
       "verification": "境外监测发现 @TnThaohaochi 于 2026-11-30 00:30 转发。已核为淘宝商品详情，不是评价或直播切片。目前可计 1 条境内样本，只保留文字条目。",
@@ -7847,11 +7653,11 @@
       "images": [],
       "pending": [
         {
-          "reason": "公开站不上图。商品图为腿型矫正贴，无安全裁切则公开站不上图。 原图仅备查，不写入站点媒体目录。",
-          "source": "",
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-155-01-ui.jpg 。公开配图只保留商品栏，已去掉过露的商品主图。",
+          "source": "巡查截图",
           "postUrl": "https://x.com/TnThaohaochi/status/2127077822128931217",
-          "collectedAt": "2026-11-30 00:30:46 北京时间",
-          "kind": "备查，不公开"
+          "collectedAt": "2026-11-30 01:48 北京时间",
+          "kind": "境外帖所附截图"
         }
       ],
       "links": [
@@ -7883,7 +7689,7 @@
       ],
       "roundNew": "",
       "searchTerms": "带馅馒头\n天津女孩发明带馅的馒头\n津云主播 新超",
-      "quotes": "",
+      "quotes": "截图中的评论区已核视为小红书评论，讨论「天津女孩发明带馅的馒头」；另有一张为津云新闻出镜画面，检索可见「津云主播 新超」「带馅馒头」。",
       "domesticPosts": "尚未在小红书打开原笔记。截图中的评论区已核视为小红书评论，讨论「天津女孩发明带馅的馒头」；另有一张为津云新闻出镜画面，检索可见「津云主播 新超」「带馅馒头」。",
       "publishTime": "尚未站内核对。境外发现时间：r/KanagawaWave 于 2026-11-30 00:35:27。",
       "domesticAccounts": "尚未核对。",
@@ -7930,7 +7736,7 @@
       ],
       "roundNew": "",
       "searchTerms": "光影与星空的碰撞\n临渊羡鱼\n意兔AI漫画",
-      "quotes": "",
+      "quotes": "截图为小红书笔记，标题可见「光影与星空的碰撞」，作者为「临渊羡鱼」；检索还可见「意兔AI漫画」。",
       "domesticPosts": "尚未在小红书打开原笔记。截图为小红书笔记，标题可见「光影与星空的碰撞」，作者为「临渊羡鱼」；检索还可见「意兔AI漫画」。",
       "publishTime": "尚未站内核对。境外发现时间：@zli44124 于 2026-11-30 00:40:13。",
       "domesticAccounts": "尚未核对。",
@@ -7977,8 +7783,8 @@
       ],
       "roundNew": "",
       "searchTerms": "我骂你算奖励 我那么努力 在你生命中留下的痕迹",
-      "quotes": "",
-      "domesticPosts": "尚未在抖音打开原作品。截图为抖音图文，账号可见 @我骂你算奖励，文案可见「我那么努力 在你生命中留下的痕迹」。公开站不上图：画面主体过露，无可用安全裁切。文案不展开着装细节。",
+      "quotes": "抖音图文账号 @我骂你算奖励，标记「图文」。正文可见「我那么努力 在你生命中留下的痕迹 到头来才发现你我之间不过尔尔#狮子」。右侧可见转发 425 与「拍同款」，底栏为「首页／朋友／消息／我」。公开配图只保留文案栏。",
+      "domesticPosts": "截图为抖音图文，账号可见 @我骂你算奖励，文案可见「我那么努力 在你生命中留下的痕迹」。 公开配图只保留文案栏，已去掉过露的画面主体。",
       "publishTime": "尚未站内核对。境外发现时间：@Veritas135 于 2026-11-30 00:42:26。",
       "domesticAccounts": "尚未核对。",
       "verification": "境外监测发现 @Veritas135 于 2026-11-30 00:42 转发。已核为图文作品页，与「爱上春丽」「W.J.L」不是同一作品，不并组。目前可计 1 条境内样本，只保留文字条目。",
@@ -7988,11 +7794,11 @@
       "images": [],
       "pending": [
         {
-          "reason": "公开站不上图。图为露背着装，无安全裁切则公开站不上图。 原图仅备查，不写入站点媒体目录。",
-          "source": "",
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-158-01-ui.jpg 。公开配图只保留文案栏，已去掉过露的画面主体。",
+          "source": "巡查截图",
           "postUrl": "https://x.com/Veritas135/status/2127080757508342236",
-          "collectedAt": "2026-11-30 00:42:26 北京时间",
-          "kind": "备查，不公开"
+          "collectedAt": "2026-11-30 01:48 北京时间",
+          "kind": "境外帖所附截图"
         }
       ],
       "links": [
@@ -8024,7 +7830,7 @@
       ],
       "roundNew": "",
       "searchTerms": "孙政ayden\n我和比奇堡的朋友们",
-      "quotes": "",
+      "quotes": "截图为抖音故事／图文观看页，可见「孙政ayden」；检索还可见「我和比奇堡的朋友们」。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音故事／图文观看页，可见「孙政ayden」；检索还可见「我和比奇堡的朋友们」。",
       "publishTime": "尚未站内核对。境外发现时间：@SakUrAmauY0ru 于 2026-11-30 00:43:09。",
       "domesticAccounts": "尚未核对。",
@@ -8071,7 +7877,7 @@
       ],
       "roundNew": "",
       "searchTerms": "比如我吃手指 我扶他",
-      "quotes": "",
+      "quotes": "截图为抖音评论区，视频区字幕可见「比如我吃手指，我扶他」。公开配图只保留评论区，可见「评论 272」等界面元素。",
       "domesticPosts": "尚未在抖音打开原作品。截图为抖音评论区，视频区字幕可见「比如我吃手指，我扶他」。公开配图只保留评论区，可见「评论 272」等界面元素。",
       "publishTime": "尚未站内核对。境外发现时间：@hainan081 于 2026-11-30 00:43:56。",
       "domesticAccounts": "尚未核对。",
@@ -8118,7 +7924,7 @@
       ],
       "roundNew": "",
       "searchTerms": "希望kimi官方能尽快出个公告\nkimi吧 唐飞虎",
-      "quotes": "",
+      "quotes": "截图为百度贴吧 kimi 吧，可见「希望kimi官方能尽快出个公告」；检索还可见「kimi吧 唐飞虎」。",
       "domesticPosts": "尚未在百度贴吧打开该帖原页。截图为百度贴吧 kimi 吧，可见「希望kimi官方能尽快出个公告」；检索还可见「kimi吧 唐飞虎」。",
       "publishTime": "尚未站内核对。境外发现时间：@dell1144 于 2026-11-30 00:46:27。",
       "domesticAccounts": "尚未核对。",
@@ -8153,10 +7959,10 @@
     },
     {
       "id": "RAD-162",
-      "title": "抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817",
-      "summary": "境外转发抖音相关界面截图：「抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817」。原页尚未站内核对。",
+      "title": "抖音评论「Gemini 也好可爱，不愧是哈基米」",
+      "summary": "境外转发抖音评论区截图，可见「Gemini 也好可爱，不愧是哈基米～」及所附对话卡。原页尚未站内核对。",
       "status": "待站内回查",
-      "nature": "待站内回查。可计 1 条境内样本。 抖音评论「Gemini 也好可爱，不愧是哈基米」及抖音号 35511437817",
+      "nature": "待站内回查。可计 1 条境内样本。",
       "lastUpdated": "2026-11-30 01:48 北京时间",
       "discoveredAt": "2026-11-30",
       "sourcePlatform": "X",
@@ -8164,9 +7970,9 @@
         "抖音"
       ],
       "roundNew": "",
-      "searchTerms": "Gemini 也好可爱 不愧是哈基米\n抖音号 35511437817",
-      "quotes": "",
-      "domesticPosts": "尚未在抖音打开原作品。截图为抖音评论，可见「Gemini 也好可爱，不愧是哈基米」，并可见抖音号 35511437817。",
+      "searchTerms": "Gemini 也好可爱 不愧是哈基米\n",
+      "quotes": "抖音评论可见「Gemini 也好可爱，不愧是哈基米～」，属地「11-10 · 福建」，「作者赞过」，8 赞，并有「回复」「去发布作品」。评论所附对话卡可见「我有了一个喜欢的 ai」「哈哈哈哈，好了你可以说话了」，以及「可算让我开口了！哥你刚才这一波三折的，差点让我当场逻辑芯片过载。先是报个“C”让我提心吊胆以为是 Claude 还是 ChatGPT，转头就来一句 DeepSeek 给我」。",
+      "domesticPosts": "尚未在抖音打开原作品。截图为抖音评论，可见「Gemini 也好可爱，不愧是哈基米～」，属地「11-10 · 福建」，「作者赞过」，8 赞。评论所附对话卡可见「我有了一个喜欢的 ai」等。公开站只用评论区截图，不含带平台数字号水印的那一帧。",
       "publishTime": "尚未站内核对。境外发现时间：@Burt78146099 于 2026-11-30 00:49:39。",
       "domesticAccounts": "尚未核对。",
       "verification": "境外监测发现 @Burt78146099 于 2026-11-30 00:49 转发。已打开配图，确认是评论及账号信息，不是搜索结果页。目前可计 1 条境内样本。",
@@ -8900,6 +8706,1328 @@
         {
           "time": "2026-11-30 02:25:01 北京时间",
           "text": "境外监测发现 https://x.com/Easycompany333/status/2127106574464450951（@Easycompany333，11月30日 02:25）。已核视为抖音推荐页作品，账号 @王钦文，标题可见「第7集｜北大卷王…钦文对话马兆远」。画面为两名成年男子对谈，未见儿童面孔。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-178",
+      "title": "小红书笔记，作者 coco麻麻，致「Coco」的长信",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记，作者 coco麻麻，致「Coco」的长信」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "lastUpdated": "2026-11-30 02:31:58 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "coco麻麻\n亲爱的Coco\n作为你的粉丝",
+      "quotes": "作者「coco麻麻」，长信抬头「亲爱的Coco：」。可见页码 2/4、3/4、4/4（未见第 1 页）。底栏「说点什么…」，赞 187、收藏 13、评论 37。正文可见「我希望你永远不要因为外界的恶意而怀疑自己的价值」「作为你的粉丝，我当然期待你拥有更好的作品和更加灿烂的未来」「Coco，请大胆地去做自己喜欢的事情」等。",
+      "domesticPosts": "作者「coco麻麻」，长信抬头「亲爱的Coco：」。可见页码 2/4、3/4、4/4（未见第 1 页）。底栏「说点什么…」，赞 187、收藏 13、评论 37。正文可见「我希望你永远不要因为外界的恶意而怀疑自己的价值」「作为你的粉丝，我当然期待你拥有更好的作品和更加灿烂的未来」「Coco，请大胆地去做自己喜欢的事情」等。",
+      "publishTime": "尚未站内核对。境外发现时间：@Anancopter 于 2026-11-30 02:31:58。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Anancopter 于 2026-11-30 02:31 转发。已打开配图，确认是同一条小红书笔记的连续分页，不是三则无关作品。粉丝来信不妨碍收录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-178-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-178-02.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-178-03.jpg 。同一笔记 2/4–4/4，界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/Anancopter/status/2127108323698971087",
+          "collectedAt": "2026-11-30 02:31:58 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Anancopter 所转小红书相关截图",
+          "href": "https://x.com/Anancopter/status/2127108323698971087",
+          "site": "X",
+          "date": "2026-11-30 02:31:58"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 02:31:58 北京时间",
+          "text": "境外监测发现 https://x.com/Anancopter/status/2127108323698971087（@Anancopter，11月30日 02:31）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-179",
+      "title": "抖音作品页＋评论区，账号「那个谁是修飞机的」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页＋评论区，账号「那个谁是修飞机的」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。",
+      "lastUpdated": "2026-11-30 02:32:04 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "那个谁是修飞机的\n我错了 我现在到英国了",
+      "quotes": "作品页账号「@那个谁是修飞机的」，定位「伊朗」。可见「点击推荐」「拍同款」，赞 653、评 63、藏 51、转 25。正文可见「幸好世界足够辽阔」。评论区标「评论 63」「AI 解析」；作者回复「我错了 我现在到英国了」，属地英国。",
+      "domesticPosts": "作品页账号「@那个谁是修飞机的」，定位「伊朗」。可见「点击推荐」「拍同款」，赞 653、评 63、藏 51、转 25。正文可见「幸好世界足够辽阔」。评论区标「评论 63」「AI 解析」；作者回复「我错了 我现在到英国了」，属地英国。",
+      "publishTime": "尚未站内核对。境外发现时间：@woyongdehuawei 于 2026-11-30 02:32:04。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @woyongdehuawei 于 2026-11-30 02:32 转发。已打开配图，确认是同一作品的作品页与评论区。揭批配文不计入原生样本，但截图本身要收录。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-179-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-179-02.jpg 。作品页与评论区，界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/woyongdehuawei/status/2127108346381476192",
+          "collectedAt": "2026-11-30 02:32:04 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@woyongdehuawei 所转抖音相关截图",
+          "href": "https://x.com/woyongdehuawei/status/2127108346381476192",
+          "site": "X",
+          "date": "2026-11-30 02:32:04"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 02:32:04 北京时间",
+          "text": "境外监测发现 https://x.com/woyongdehuawei/status/2127108346381476192（@woyongdehuawei，11月30日 02:32）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-180",
+      "title": "小红书评论区，笔记「lol新手训练营」",
+      "summary": "境外转发小红书相关界面截图：「小红书评论区，笔记「lol新手训练营」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入既有评论区组。",
+      "lastUpdated": "2026-11-30 02:41:54 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "lol新手训练营\n点点 ai\n大树怎么样",
+      "quotes": "笔记账号「lol新手训练营」，属地山东。评论区可见「点点 ai」回答英雄联盟技能，如用户问「@点点 ai 大树怎么样？」，「点点 ai」回复提到英雄「大树（墨菲特）」的技能「巨石冲击」「地震碎片」等，并标注「由 ai 生成」。底栏「说点什么…」，赞 67、收藏 5、评论 503。",
+      "domesticPosts": "笔记账号「lol新手训练营」，属地山东。评论区可见「点点 ai」回答英雄联盟技能，如用户问「@点点 ai 大树怎么样？」，「点点 ai」回复提到英雄「大树（墨菲特）」的技能「巨石冲击」「地震碎片」等，并标注「由 ai 生成」。底栏「说点什么…」，赞 67、收藏 5、评论 503。",
+      "publishTime": "尚未站内核对。境外发现时间：@JZCreative2012 于 2026-11-30 02:41:54。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @JZCreative2012 于 2026-11-30 02:41 转发。已打开配图，确认是小红书笔记评论区，不是搜索页。游戏讨论不妨碍收录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-180-01.jpg 。评论区界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/JZCreative2012/status/2127110822900257062",
+          "collectedAt": "2026-11-30 02:41:54 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@JZCreative2012 所转小红书相关截图",
+          "href": "https://x.com/JZCreative2012/status/2127110822900257062",
+          "site": "X",
+          "date": "2026-11-30 02:41:54"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 02:41:54 北京时间",
+          "text": "境外监测发现 https://x.com/JZCreative2012/status/2127110822900257062（@JZCreative2012，11月30日 02:41）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-181",
+      "title": "抖音作品页拼图，账号「小铭_」，字幕「刚毕业／工作三个月后／你好这是我的简历」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页拼图，账号「小铭_」，字幕「刚毕业／工作三个月后／你好这是我的简历」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。公开图只用带框的左半。",
+      "lastUpdated": "2026-11-30 02:53:52 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "小铭_\n刚毕业 工作三个月后\n你好这是我的简历",
+      "quotes": "左半为带框的抖音作品页：账号「@小铭_」，字幕「刚毕业」「你好这是我的简历／Hi, this is my resume.」「工作三个月后」，可见「点击推荐」，赞 1948、评论 104、转发 767。公开配图只用这一半；右半无平台框，未收入。",
+      "domesticPosts": "左半为带框的抖音作品页：账号「@小铭_」，字幕「刚毕业」「你好这是我的简历／Hi, this is my resume.」「工作三个月后」，可见「点击推荐」，赞 1948、评论 104、转发 767。公开配图只用这一半；右半无平台框，未收入。",
+      "publishTime": "尚未站内核对。境外发现时间：@eryanghuatai1 于 2026-11-30 02:53:52。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @eryanghuatai1 于 2026-11-30 02:53 转发。已打开配图，确认左半是抖音作品页界面。灰产售卖配文不计入原生样本，但有作品页界面，仍收录。文案不转录即时通讯号。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-181-01-left.jpg 。只用带平台框的左半，右半无框图未收入。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/eryanghuatai1/status/2127113833693270225",
+          "collectedAt": "2026-11-30 02:53:52 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@eryanghuatai1 所转抖音相关截图",
+          "href": "https://x.com/eryanghuatai1/status/2127113833693270225",
+          "site": "X",
+          "date": "2026-11-30 02:53:52"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 02:53:52 北京时间",
+          "text": "境外监测发现 https://x.com/eryanghuatai1/status/2127113833693270225（@eryanghuatai1，11月30日 02:53）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-182",
+      "title": "小红书作品页「暴论：社交能力弱的中国孩子没有所谓的青春」，作者 墨琛COMU",
+      "summary": "境外转发小红书相关界面截图：「小红书作品页「暴论：社交能力弱的中国孩子没有所谓的青春」，作者 墨琛COMU」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。审核弹窗不另建组。",
+      "lastUpdated": "2026-11-30 03:05:58 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "墨琛COMU\n暴论：社交能力弱的中国孩子没有所谓的青春\n社交能力弱的中国孩子没有所谓的青春",
+      "quotes": "小红书网页版作品页，作者「墨琛COMU」，封面大字标题「暴论：社交能力弱的中国孩子没有所谓的青春」，右侧正文标题「社交能力弱的中国孩子没有所谓的青春」，底栏「说点什么…」。左栏可见「首页／点点 ai／RED／直播／发布」。同帖另有「小红书创作服务平台」的「笔记审核详情」弹窗（未通过，处置结果「该篇笔记已不可被他人查看」），作为同一条补充，不另建组；公开站未收入该弹窗，文案不展开审核理由细节。",
+      "domesticPosts": "小红书网页版作品页，作者「墨琛COMU」，封面大字标题「暴论：社交能力弱的中国孩子没有所谓的青春」，右侧正文标题「社交能力弱的中国孩子没有所谓的青春」，底栏「说点什么…」。左栏可见「首页／点点 ai／RED／直播／发布」。同帖另有「小红书创作服务平台」的「笔记审核详情」弹窗（未通过，处置结果「该篇笔记已不可被他人查看」），作为同一条补充，不另建组；公开站未收入该弹窗，文案不展开审核理由细节。",
+      "publishTime": "尚未站内核对。境外发现时间：@MochenCOMU 于 2026-11-30 03:05:58。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @MochenCOMU 于 2026-11-30 03:05 转发。已打开配图，确认是小红书网页版作品页；审核弹窗为同一作品补充，不另建组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-182-01-page.jpg 。公开配图已裁掉浏览器地址栏，只保留作品页。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/MochenCOMU/status/2127116880846692736",
+          "collectedAt": "2026-11-30 03:05:58 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@MochenCOMU 所转小红书相关截图",
+          "href": "https://x.com/MochenCOMU/status/2127116880846692736",
+          "site": "X",
+          "date": "2026-11-30 03:05:58"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:05:58 北京时间",
+          "text": "境外监测发现 https://x.com/MochenCOMU/status/2127116880846692736（@MochenCOMU，11月30日 03:05）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-183",
+      "title": "支付宝「AI付／SkillPay」商品页「微信小程序小游戏审核助手｜提审备案排雷」，卖家「噜噜的货架」",
+      "summary": "境外转发支付宝相关界面截图：「支付宝「AI付／SkillPay」商品页「微信小程序小游戏审核助手｜提审备案排雷」，卖家「噜噜的货架」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入既有闲鱼组。",
+      "lastUpdated": "2026-11-30 03:22:10 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "支付宝"
+      ],
+      "roundNew": "",
+      "searchTerms": "噜噜的货架\n微信小程序小游戏审核助手\n提审备案排雷\nSkillPay",
+      "quotes": "支付宝「AI付」商品页，卖家「噜噜的货架」，标题「微信小程序小游戏审核助手｜提审备案排雷」，「买断制 ¥6.90」，按钮「购买商品」，可见「该商品通过了 AI 付安全扫描」及 Skill Pay 印章，「通过 SkillPay 创建」，用户评价 0。未见订单号或支付单号。",
+      "domesticPosts": "支付宝「AI付」商品页，卖家「噜噜的货架」，标题「微信小程序小游戏审核助手｜提审备案排雷」，「买断制 ¥6.90」，按钮「购买商品」，可见「该商品通过了 AI 付安全扫描」及 Skill Pay 印章，「通过 SkillPay 创建」，用户评价 0。未见订单号或支付单号。",
+      "publishTime": "尚未站内核对。境外发现时间：@suandao_island 于 2026-11-30 03:22:10。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @suandao_island 于 2026-11-30 03:22 转发。已打开配图，确认是支付宝商品页，不是闲鱼。配文拿闲鱼作类比，不要并入既有闲鱼组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-183-01.jpg 。商品页界面完整，未见订单号。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/suandao_island/status/2127120956602953877",
+          "collectedAt": "2026-11-30 03:22:10 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@suandao_island 所转支付宝相关截图",
+          "href": "https://x.com/suandao_island/status/2127120956602953877",
+          "site": "X",
+          "date": "2026-11-30 03:22:10"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:22:10 北京时间",
+          "text": "境外监测发现 https://x.com/suandao_island/status/2127120956602953877（@suandao_island，11月30日 03:22）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-184",
+      "title": "抖音作品页侧栏拼图，叠句「阿富汗女性失去了名字，为她们发声的我们正在失去网名和头像」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页侧栏拼图，叠句「阿富汗女性失去了名字，为她们发声的我们正在失去网名和头像」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。一则拼图只计一条；不要并入已有相关条目。",
+      "lastUpdated": "2026-11-30 03:22:21 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "阿富汗女性失去了名字\n为她们发声的我们正在失去网名和头像",
+      "quotes": "画面上方叠句「阿富汗女性失去了名字，为她们发声的我们正在失去网名和头像」。十余条竖屏右侧栏均有点赞、评论、收藏、转发与「＋」关注键，头像多为灰色默认剪影，属作品页界面拼贴，只计一条。",
+      "domesticPosts": "画面上方叠句「阿富汗女性失去了名字，为她们发声的我们正在失去网名和头像」。十余条竖屏右侧栏均有点赞、评论、收藏、转发与「＋」关注键，头像多为灰色默认剪影，属作品页界面拼贴，只计一条。",
+      "publishTime": "尚未站内核对。境外发现时间：@freedom_action_ 于 2026-11-30 03:22:21。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @freedom_action_ 于 2026-11-30 03:22 转发。已打开配图，确认是抖音作品页侧栏拼贴，不是单条主页。揭批配文不计入原生样本，但截图本身要收录。不要并入已有「我四十岁了才感受到这些话的含金量」条目。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-184-01.jpg 。作品页侧栏拼图。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/freedom_action_/status/2127121002316591522",
+          "collectedAt": "2026-11-30 03:22:21 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@freedom_action_ 所转抖音相关截图",
+          "href": "https://x.com/freedom_action_/status/2127121002316591522",
+          "site": "X",
+          "date": "2026-11-30 03:22:21"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:22:21 北京时间",
+          "text": "境外监测发现 https://x.com/freedom_action_/status/2127121002316591522（@freedom_action_，11月30日 03:22）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-185",
+      "title": "抖音作品页「拍同款｜AI 双枪律动射击」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页「拍同款｜AI 双枪律动射击」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。同帖主页不另建组、不上公开站。",
+      "lastUpdated": "2026-11-30 03:26:09 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "拍同款 AI 双枪律动射击\nAI双枪律动射击\n抖音ai创作",
+      "quotes": "抖音作品页可见「拍同款｜AI 双枪律动射击」，「共 167 人推荐」，赞 577、评 6、藏 61、转 1720，话题「#AI双枪律动射击 #抖音ai创作」，底栏「作者声明：内容由 AI 生成」，右下「拍同款」。账号展示名已被涂抹。同帖另有该账号主页，只作补充备查，不另建组，不上公开站。",
+      "domesticPosts": "抖音作品页可见「拍同款｜AI 双枪律动射击」，「共 167 人推荐」，赞 577、评 6、藏 61、转 1720，话题「#AI双枪律动射击 #抖音ai创作」，底栏「作者声明：内容由 AI 生成」，右下「拍同款」。账号展示名已被涂抹。同帖另有该账号主页，只作补充备查，不另建组，不上公开站。",
+      "publishTime": "尚未站内核对。境外发现时间：@huyuyulell 于 2026-11-30 03:26:09。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @huyuyulell 于 2026-11-30 03:26 转发。已打开配图，确认是抖音作品页。同帖主页仅为账号主页，不另建组。揭批配文不计入原生样本，但作品页要收录。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-185-01.jpg 。只用作品页，同帖主页不上公开站。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/huyuyulell/status/2127121959637131695",
+          "collectedAt": "2026-11-30 03:26:09 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@huyuyulell 所转抖音相关截图",
+          "href": "https://x.com/huyuyulell/status/2127121959637131695",
+          "site": "X",
+          "date": "2026-11-30 03:26:09"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:26:09 北京时间",
+          "text": "境外监测发现 https://x.com/huyuyulell/status/2127121959637131695（@huyuyulell，11月30日 03:26）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-186",
+      "title": "拼多多店铺流／「进店逛逛」推荐页",
+      "summary": "境外转发拼多多相关界面截图：「拼多多店铺流／「进店逛逛」推荐页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入闲鱼或淘宝组。",
+      "lastUpdated": "2026-11-30 03:39:20 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "拼多多"
+      ],
+      "roundNew": "",
+      "searchTerms": "进店逛逛\n五星好店\n回头客好店",
+      "quotes": "拼多多店铺流可见「五星好店」「回头客好店」「12.12」「进店逛逛」，以及「本店已拼 1.5 万件」「本店已拼 10.6 万＋件」「清仓特价／女士家居服」「满 200 减 10」「全球购」等。配文称拼多多＋闲鱼，配图是拼多多店铺商品流，不是闲鱼或淘宝页。",
+      "domesticPosts": "拼多多店铺流可见「五星好店」「回头客好店」「12.12」「进店逛逛」，以及「本店已拼 1.5 万件」「本店已拼 10.6 万＋件」「清仓特价／女士家居服」「满 200 减 10」「全球购」等。配文称拼多多＋闲鱼，配图是拼多多店铺商品流，不是闲鱼或淘宝页。",
+      "publishTime": "尚未站内核对。境外发现时间：@WGH_LongFace 于 2026-11-30 03:39:20。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @WGH_LongFace 于 2026-11-30 03:39 转发。已打开配图，确认是拼多多店铺流／「进店逛逛」页，不是闲鱼或淘宝。按与淘宝搜索／店铺宝贝列表相同的口径收录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-186-01.jpg 。店铺流界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/WGH_LongFace/status/2127125276777926810",
+          "collectedAt": "2026-11-30 03:39:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@WGH_LongFace 所转拼多多相关截图",
+          "href": "https://x.com/WGH_LongFace/status/2127125276777926810",
+          "site": "X",
+          "date": "2026-11-30 03:39:20"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:39:20 北京时间",
+          "text": "境外监测发现 https://x.com/WGH_LongFace/status/2127125276777926810（@WGH_LongFace，11月30日 03:39）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-187",
+      "title": "B站作品页「【一命补档】我们采访了几位原神玩家，讲述自己的遭遇」，UP「虾头的灰帝」",
+      "summary": "境外转发哔哩哔哩相关界面截图：「B站作品页「【一命补档】我们采访了几位原神玩家，讲述自己的遭遇」，UP「虾头的灰帝」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。不要并入既有 B 站评论区组。",
+      "lastUpdated": "2026-11-30 03:50:59 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "一命补档 我们采访了几位原神玩家\n虾头的灰帝\n米游社区真相",
+      "quotes": "B站作品页标题「【一命补档】我们采访了几位原神玩家，讲述自己的遭遇」，UP「虾头的灰帝」。可见播放 444.4 万、2025-08-10 13:59:00、「未经作者授权，禁止转载」、创作团队 8 人，以及弹幕列表与「米游社区真相」列表。封面为动画角色。同帖另有一张无平台框的问答摘录，只作说明，不另建组、未作公开附件。",
+      "domesticPosts": "B站作品页标题「【一命补档】我们采访了几位原神玩家，讲述自己的遭遇」，UP「虾头的灰帝」。可见播放 444.4 万、2025-08-10 13:59:00、「未经作者授权，禁止转载」、创作团队 8 人，以及弹幕列表与「米游社区真相」列表。封面为动画角色。同帖另有一张无平台框的问答摘录，只作说明，不另建组、未作公开附件。",
+      "publishTime": "尚未站内核对。境外发现时间：@nnntttzg 于 2026-11-30 03:50:59。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @nnntttzg 于 2026-11-30 03:50 转发。已打开配图，确认是 B 站作品页。揭批／圈层议论配文不计入原生样本，但作品页要收录。不要并入既有 B 站评论区组。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-187-01.jpg 。作品页界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/nnntttzg/status/2127128206188888252",
+          "collectedAt": "2026-11-30 03:50:59 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@nnntttzg 所转哔哩哔哩相关截图",
+          "href": "https://x.com/nnntttzg/status/2127128206188888252",
+          "site": "X",
+          "date": "2026-11-30 03:50:59"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:50:59 北京时间",
+          "text": "境外监测发现 https://x.com/nnntttzg/status/2127128206188888252（@nnntttzg，11月30日 03:50）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-188",
+      "title": "B站 TOY 广场页「影之润」／bilibili TOY／本周必玩",
+      "summary": "境外转发哔哩哔哩相关界面截图：「B站 TOY 广场页「影之润」／bilibili TOY／本周必玩」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。不要并入上一组访谈页。",
+      "lastUpdated": "2026-11-30 03:53:15 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "影之润\nbilibili TOY\n本周必玩\n火山哥哥",
+      "quotes": "B站 TOY 广场页可见电视造型窗、「这太能玩的，这就是TOY」、「影之刃／影之润」，署名「by 火山哥哥」，「本周必玩 (No.13)」卡带列与「Toy启动」。是平台原生活动／广场页，不是传统作品页。",
+      "domesticPosts": "B站 TOY 广场页可见电视造型窗、「这太能玩的，这就是TOY」、「影之刃／影之润」，署名「by 火山哥哥」，「本周必玩 (No.13)」卡带列与「Toy启动」。是平台原生活动／广场页，不是传统作品页。",
+      "publishTime": "尚未站内核对。境外发现时间：@Web3heinu 于 2026-11-30 03:53:15。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Web3heinu 于 2026-11-30 03:53 转发。已打开配图，确认是 B 站 TOY 广场／活动页。按与淘宝店铺列表、拼多多「进店逛逛」相同的浏览页口径收录。变现配文不排除收录，不计入原生样本。不要并入「一命补档」访谈页。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-188-01.jpg 。广场页界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/Web3heinu/status/2127128777742585879",
+          "collectedAt": "2026-11-30 03:53:15 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Web3heinu 所转哔哩哔哩相关截图",
+          "href": "https://x.com/Web3heinu/status/2127128777742585879",
+          "site": "X",
+          "date": "2026-11-30 03:53:15"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:53:15 北京时间",
+          "text": "境外监测发现 https://x.com/Web3heinu/status/2127128777742585879（@Web3heinu，11月30日 03:53）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-189",
+      "title": "小红书笔记「躺平半年随便发日常感想居然粉丝破万啦！」，账号「躺龄+1的咸鱼KK」",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「躺平半年随便发日常感想居然粉丝破万啦！」，账号「躺龄+1的咸鱼KK」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。同账号后一条不另建组；主页与申诉页不上公开站。",
+      "lastUpdated": "2026-11-30 03:54:22 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "躺平半年随便发日常感想居然粉丝破万啦\n躺龄+1的咸鱼KK\n女性成长 女性力量",
+      "quotes": "账号「躺龄+1的咸鱼KK」。笔记封面可见「粉丝量破｛1万｝啦！达成时间：（2026年11月10日）」，标题「躺平半年随便发日常感想居然粉丝破万啦！」。正文可见「只是最近小红书的审核机制愈发随心所欲……索性不玩了」，话题「#女性成长 #女性力量 #高知悍妇 #女博士」，底栏「说点什么…」，赞 6、收藏 1、评论 1。同一账号主页与申诉失败页只作补充，不另建组；申诉页编号不写入公开文案，默认不上公开站。",
+      "domesticPosts": "账号「躺龄+1的咸鱼KK」。笔记封面可见「粉丝量破｛1万｝啦！达成时间：（2026年11月10日）」，标题「躺平半年随便发日常感想居然粉丝破万啦！」。正文可见「只是最近小红书的审核机制愈发随心所欲……索性不玩了」，话题「#女性成长 #女性力量 #高知悍妇 #女博士」，底栏「说点什么…」，赞 6、收藏 1、评论 1。同一账号主页与申诉失败页只作补充，不另建组；申诉页编号不写入公开文案，默认不上公开站。",
+      "publishTime": "尚未站内核对。境外发现时间：@lifescholarzyj 于 2026-11-30 03:54:22。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @lifescholarzyj 于 2026-11-30 03:54 转发。已打开配图，确认是同一条小红书笔记的封面与正文。同账号后一条境外帖为同一境内样本，不另建组、不改首次发现时间。主页与申诉失败页不另建组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-189-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-189-02.jpg 。笔记封面与正文。主页、申诉页不上公开站。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/lifescholarzyj/status/2127129060471968216",
+          "collectedAt": "2026-11-30 03:54:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@lifescholarzyj 所转小红书相关截图",
+          "href": "https://x.com/lifescholarzyj/status/2127129060471968216",
+          "site": "X",
+          "date": "2026-11-30 03:54:22"
+        },
+        {
+          "title": "@lifescholarzyj 所转同一笔记的补充截图（不计新的境内样本）",
+          "href": "https://x.com/lifescholarzyj/status/2127129295675851166",
+          "site": "X",
+          "date": "2026-11-30 03:55:18"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:54:22 北京时间",
+          "text": "境外监测发现 https://x.com/lifescholarzyj/status/2127129060471968216（@lifescholarzyj，11月30日 03:54）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-190",
+      "title": "小红书英文笔记，作者 ALEXANDER，「坐下休息一秒钟被搭讪三次」",
+      "summary": "境外转发小红书相关界面截图：「小红书英文笔记，作者 ALEXANDER，「坐下休息一秒钟被搭讪三次」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "lastUpdated": "2026-11-30 03:59:49 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "ALEXANDER\nI sat down to rest for 1 second and got approached 3 times\n坐下休息一秒钟被搭讪三次",
+      "quotes": "小红书笔记作者「ALEXANDER」，属地澳大利亚，英文标题「I sat down to rest for 1 second and got approached 3 times」。正文写在广州街头休息时三次被搭讪：第一次「a pretty Chinese girl wanted me to go to a bar」，第二次「She was a massage lady」，第三次「She was a pretty massage lady as well」，并写「I'm not interested in massage ladies so I just wanted to share this experience」。话题「#lifeinGuangzhou #lifeinchina #guangzhou #中国生活」。同条评论区可见作者自述「黑人摸了我的手 说你的手很小 很可爱 喜欢你的眼睫毛 微笑 他说他有腹肌 狮子座 04 179」，以及「还见了他们几个教授 问我来自哪个国家…晚上回公共食堂跟两个老友做饭」。评论可见「野人魔了」「这都能黑你服了」。底栏赞 8、收藏 3、评论 42，「Say something」。",
+      "domesticPosts": "小红书笔记作者「ALEXANDER」，属地澳大利亚，英文标题「I sat down to rest for 1 second and got approached 3 times」。正文写在广州街头休息时三次被搭讪：第一次「a pretty Chinese girl wanted me to go to a bar」，第二次「She was a massage lady」，第三次「She was a pretty massage lady as well」，并写「I'm not interested in massage ladies so I just wanted to share this experience」。话题「#lifeinGuangzhou #lifeinchina #guangzhou #中国生活」。同条评论区可见作者自述「黑人摸了我的手 说你的手很小 很可爱 喜欢你的眼睫毛 微笑 他说他有腹肌 狮子座 04 179」，以及「还见了他们几个教授 问我来自哪个国家…晚上回公共食堂跟两个老友做饭」。评论可见「野人魔了」「这都能黑你服了」。底栏赞 8、收藏 3、评论 42，「Say something」。",
+      "publishTime": "尚未站内核对。境外发现时间：@DrcDAO 于 2026-11-30 03:59:49。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @DrcDAO 于 2026-11-30 03:59 转发。已打开配图，确认是小红书英文笔记。按既有英文笔记口径收录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-190-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-190-02.jpg 。笔记页与评论区。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/DrcDAO/status/2127130429455269888",
+          "collectedAt": "2026-11-30 03:59:49 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@DrcDAO 所转小红书相关截图",
+          "href": "https://x.com/DrcDAO/status/2127130429455269888",
+          "site": "X",
+          "date": "2026-11-30 03:59:49"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 03:59:49 北京时间",
+          "text": "境外监测发现 https://x.com/DrcDAO/status/2127130429455269888（@DrcDAO，11月30日 03:59）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-191",
+      "title": "闲鱼商品页「【自动发货】Google谷歌浏览器 Chrome浏览器安装包」",
+      "summary": "境外转发闲鱼商品页截图：「【自动发货】Google谷歌浏览器 Chrome浏览器安装包」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入支付宝 SkillPay 组。",
+      "lastUpdated": "2026-11-30 04:05:00 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "闲鱼"
+      ],
+      "roundNew": "",
+      "searchTerms": "Google谷歌浏览器 Chrome浏览器安装包\n一键安装 永久使用\n官方正版",
+      "quotes": "闲鱼商品页标题「【自动发货】Google谷歌浏览器 Chrome浏览器安装包」。已售 4700+，好评 97%，评价 142，现价 ¥0.50（2 人小刀价），并可见划线价。商品图大字「官方正版」「一键安装 永久使用」「Google Chrome」。详情可见「下单自动发货，离线安装包 Chrome离线安装包 官方正版」。底栏可见收藏、赞 225、「聊一聊」、¥1 直接买、¥0.5「2人小刀」。刀价区可见已被打码的买家昵称与「还差 1 人刀成」。未见订单号或聊天窗口。",
+      "domesticPosts": "闲鱼商品页标题「【自动发货】Google谷歌浏览器 Chrome浏览器安装包」。已售 4700+，好评 97%，评价 142，现价 ¥0.50（2 人小刀价），并可见划线价。商品图大字「官方正版」「一键安装 永久使用」「Google Chrome」。详情可见「下单自动发货，离线安装包 Chrome离线安装包 官方正版」。底栏可见收藏、赞 225、「聊一聊」、¥1 直接买、¥0.5「2人小刀」。刀价区可见已被打码的买家昵称与「还差 1 人刀成」。未见订单号或聊天窗口。",
+      "publishTime": "尚未站内核对。境外发现时间：@xiao92666 于 2026-11-30 04:05:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @xiao92666 于 2026-11-30 04:05 转发。已打开配图，确认是闲鱼商品页。软件安装包售卖不妨碍收录。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-191-01.jpg 。商品页界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/xiao92666/status/2127131734130979132",
+          "collectedAt": "2026-11-30 04:05:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xiao92666 所转闲鱼相关截图",
+          "href": "https://x.com/xiao92666/status/2127131734130979132",
+          "site": "X",
+          "date": "2026-11-30 04:05:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:05:00 北京时间",
+          "text": "境外监测发现 https://x.com/xiao92666/status/2127131734130979132（@xiao92666，11月30日 04:05）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-192",
+      "title": "淘宝店铺「漫家动漫正版周边商城」宝贝列表＋「闻声逢故 入耳知君」商品详情",
+      "summary": "境外转发淘宝店铺「漫家动漫正版周边商城」宝贝列表与「闻声逢故 入耳知君」商品详情。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入既有淘宝条目。",
+      "lastUpdated": "2026-11-30 04:06:53 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "淘宝"
+      ],
+      "roundNew": "",
+      "searchTerms": "漫家动漫正版周边商城\n闻声逢故 入耳知君\n魔道祖师魏无羡蓝忘机",
+      "quotes": "淘宝店铺「漫家动漫正版周边商城」，可见「金牌卖家」、评分 5.0、10.7 万粉丝，以及「近一年 4000+88VIP下单」「近90天 5千回头客」「近7天 3万件」。宝贝 Tab 下综合排序。商品格子可见「闻声逢故 入耳知君」「魔道祖师动画典藏耳机礼盒」，标注「12.05 11:00 开售」、全套早鸟价 ¥199；「【预约加购有礼】漫家」¥35、「0人付款」；「【漫家出品】官方正版 本店动漫挂件收藏第1名」¥1、「1000+人付款」。另有「购物金 充2000得2100」。详情页标题「【预约加购有礼】漫家正版魔道祖师魏无羡蓝忘机ows耳夹式耳机」，¥35 起，已售 0；可见「店铺超46%的人复购」「超7千人加购」「店铺评分超过99%同行」；「预售，120天内发货 浙江杭州 快递：6.00」；「即将开始，12.05 11:00开售」。收藏 4117。未见订单号。",
+      "domesticPosts": "淘宝店铺「漫家动漫正版周边商城」，可见「金牌卖家」、评分 5.0、10.7 万粉丝，以及「近一年 4000+88VIP下单」「近90天 5千回头客」「近7天 3万件」。宝贝 Tab 下综合排序。商品格子可见「闻声逢故 入耳知君」「魔道祖师动画典藏耳机礼盒」，标注「12.05 11:00 开售」、全套早鸟价 ¥199；「【预约加购有礼】漫家」¥35、「0人付款」；「【漫家出品】官方正版 本店动漫挂件收藏第1名」¥1、「1000+人付款」。另有「购物金 充2000得2100」。详情页标题「【预约加购有礼】漫家正版魔道祖师魏无羡蓝忘机ows耳夹式耳机」，¥35 起，已售 0；可见「店铺超46%的人复购」「超7千人加购」「店铺评分超过99%同行」；「预售，120天内发货 浙江杭州 快递：6.00」；「即将开始，12.05 11:00开售」。收藏 4117。未见订单号。",
+      "publishTime": "尚未站内核对。境外发现时间：@jiji175786 于 2026-11-30 04:06:53。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @jiji175786 于 2026-11-30 04:06 转发。已打开配图，确认是淘宝店铺宝贝列表与商品详情。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-192-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-192-02.jpg 。店铺列表与详情各一帧。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/jiji175786/status/2127132210046320708",
+          "collectedAt": "2026-11-30 04:06:53 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jiji175786 所转淘宝相关截图",
+          "href": "https://x.com/jiji175786/status/2127132210046320708",
+          "site": "X",
+          "date": "2026-11-30 04:06:53"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:06:53 北京时间",
+          "text": "境外监测发现 https://x.com/jiji175786/status/2127132210046320708（@jiji175786，11月30日 04:06）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-193",
+      "title": "小红书英文笔记「What can you do in Guangzhou?」，作者 Anthony",
+      "summary": "境外转发小红书相关界面截图：「小红书英文笔记「What can you do in Guangzhou?」，作者 Anthony」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "lastUpdated": "2026-11-30 04:21:55 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "What can you do in Guangzhou\nAnthony\ncan't speak chinese in a high level",
+      "quotes": "小红书笔记作者「Anthony」，标题「What can you do in Guangzhou?」。正文写自己中文「can't speak chinese in a high level」，希望找人练口语。评论区可见有人愿意聊天；另有作者「I've tried bullfrog it's nice」（属地荷兰），以及 momo 解释「abandon，死嘴快背啊」和「Abandon is the first word in many Chinese English vocabulary books.」。还有人写「你来的时候带上郁金香，我在广州等你，收到花就带你去喝早茶吃点心」。有人问是否用微信，画面未出现微信号或二维码，文案不当作已公开的联系方式。底栏可见赞 1,106、收藏 32、评论 1,402。",
+      "domesticPosts": "小红书笔记作者「Anthony」，标题「What can you do in Guangzhou?」。正文写自己中文「can't speak chinese in a high level」，希望找人练口语。评论区可见有人愿意聊天；另有作者「I've tried bullfrog it's nice」（属地荷兰），以及 momo 解释「abandon，死嘴快背啊」和「Abandon is the first word in many Chinese English vocabulary books.」。还有人写「你来的时候带上郁金香，我在广州等你，收到花就带你去喝早茶吃点心」。有人问是否用微信，画面未出现微信号或二维码，文案不当作已公开的联系方式。底栏可见赞 1,106、收藏 32、评论 1,402。",
+      "publishTime": "尚未站内核对。境外发现时间：@jackcjyu 于 2026-11-30 04:21:55。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @jackcjyu 于 2026-11-30 04:21 转发。已打开配图，确认是同一条小红书英文笔记的作品页与评论区。按既有英文笔记口径收录。评论中提到微信但未见号码。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-193-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-193-02.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-193-03.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-193-04.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-193-05.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-193-06.jpg 。作品页加评论区，含第 6 帧。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/jackcjyu/status/2127135991018524693",
+          "collectedAt": "2026-11-30 04:21:55 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@jackcjyu 所转小红书相关截图",
+          "href": "https://x.com/jackcjyu/status/2127135991018524693",
+          "site": "X",
+          "date": "2026-11-30 04:21:55"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:21:55 北京时间",
+          "text": "境外监测发现 https://x.com/jackcjyu/status/2127135991018524693（@jackcjyu，11月30日 04:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-194",
+      "title": "抖音作品页「正装奶蛙」，账号「爱画画的坤坤」",
+      "summary": "境外转发抖音作品页「正装奶蛙」及两条评论区截图，账号「爱画画的坤坤」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。",
+      "lastUpdated": "2026-11-30 04:23:14 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "正装奶蛙\n爱画画的坤坤\n奶蛙摆件",
+      "quotes": "抖音作品页账号「@爱画画的坤坤」，标注「动图」「7小时前」。文案可见「正装奶蛙」「#奶蛙 #手工 diy #搞笑 #特朗普」。相关搜索「奶蛙摆件」。可见「点击推荐」「拍同款」，赞 432、评 117、藏 64、转 547；图片计数 2/5。评论区标「大家都在搜：奶蛙摆件」「评论 114」「AI 解析」。可见评论「能不能做奶瓶」（申子，四川，144 赞）、「奶昔亦可以」（HCO，美国）、「半夜的抖音就是精彩」（qq9721，中国台湾）、「你们那边不是随便看」（广东）、「成品啥颜色好难猜」（四川）、「我咧奶瓶啊」（广东）、「礼貌投稿」（牛马，广东）、「朝鲜领导能做吗」（广东）、「我在北京」（阴天心好冷，上海，39 赞）、「发抖音，我直接给你点赞」（陈仰彬，广东）。文案不写评论区里的纯数字用户名。",
+      "domesticPosts": "抖音作品页账号「@爱画画的坤坤」，标注「动图」「7小时前」。文案可见「正装奶蛙」「#奶蛙 #手工 diy #搞笑 #特朗普」。相关搜索「奶蛙摆件」。可见「点击推荐」「拍同款」，赞 432、评 117、藏 64、转 547；图片计数 2/5。评论区标「大家都在搜：奶蛙摆件」「评论 114」「AI 解析」。可见评论「能不能做奶瓶」（申子，四川，144 赞）、「奶昔亦可以」（HCO，美国）、「半夜的抖音就是精彩」（qq9721，中国台湾）、「你们那边不是随便看」（广东）、「成品啥颜色好难猜」（四川）、「我咧奶瓶啊」（广东）、「礼貌投稿」（牛马，广东）、「朝鲜领导能做吗」（广东）、「我在北京」（阴天心好冷，上海，39 赞）、「发抖音，我直接给你点赞」（陈仰彬，广东）。文案不写评论区里的纯数字用户名。",
+      "publishTime": "尚未站内核对。境外发现时间：@Eliauk617 于 2026-11-30 04:23:14。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Eliauk617 于 2026-11-30 04:23 转发。已打开配图，确认是同一作品的作品页与评论区。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-194-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-194-02.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-194-03.jpg 。作品页加两条评论。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/Eliauk617/status/2127136324956336590",
+          "collectedAt": "2026-11-30 04:23:14 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Eliauk617 所转抖音相关截图",
+          "href": "https://x.com/Eliauk617/status/2127136324956336590",
+          "site": "X",
+          "date": "2026-11-30 04:23:14"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:23:14 北京时间",
+          "text": "境外监测发现 https://x.com/Eliauk617/status/2127136324956336590（@Eliauk617，11月30日 04:23）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-195",
+      "title": "B站评论区，视频「4岁女孩偷喝红牛，出现幻觉狂奔600米，结果被自己绊倒了」",
+      "summary": "境外转发哔哩哔哩相关界面截图：「B站评论区，视频「4岁女孩偷喝红牛，出现幻觉狂奔600米，结果被自己绊倒了」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入既有 B 站评论区组。",
+      "lastUpdated": "2026-11-30 04:30:34 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "4岁女孩偷喝红牛\n出现幻觉狂奔600米\n结果被自己绊倒了",
+      "quotes": "B 站评论区，视频标题「4岁女孩偷喝红牛，出现幻觉狂奔600米，结果被自己绊倒了」。评论名单经过模糊处理，画面未见儿童正脸。公开站按裁定收入该评论区截图。",
+      "domesticPosts": "B 站评论区，视频标题「4岁女孩偷喝红牛，出现幻觉狂奔600米，结果被自己绊倒了」。评论名单经过模糊处理，画面未见儿童正脸。公开站按裁定收入该评论区截图。",
+      "publishTime": "尚未站内核对。境外发现时间：@KanagawaWave 于 2026-11-30 04:30:34。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @KanagawaWave 于 2026-11-30 04:30 转发。已打开配图，确认是 B 站评论区。娱乐向评论不妨碍收录。画面未见儿童正脸，按站内裁定收入公开配图。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-195-01.jpg 。评论区界面；名单已模糊，未见儿童正脸。",
+          "source": "巡查截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y8ont8/",
+          "collectedAt": "2026-11-30 04:30:34 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@KanagawaWave 所转哔哩哔哩相关截图",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y8ont8/",
+          "site": "Reddit",
+          "date": "2026-11-30 04:30:34"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:30:34 北京时间",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y8ont8/（@KanagawaWave，11月30日 04:30）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-196",
+      "title": "抖音作品页「随机抓拍路人／菲律宾混血女孩街拍」",
+      "summary": "境外转发抖音相关界面截图：「抖音作品页「随机抓拍路人／菲律宾混血女孩街拍」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。公开图不用未裁的街拍肖像帧，也不用带儿童背景的那一帧。",
+      "lastUpdated": "2026-11-30 04:33:46 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "随机抓拍路人\n菲律宾混血女孩街拍",
+      "quotes": "抖音图文声明页可见长文，开头「首先说明一下 视频女主为混血（菲律宾和美国）。此视频为完整街拍视频中截取的部分花絮」。文中还可见「由于听不懂中文 基本都是男朋友在帮忙沟通」「说女生英语口语不好的 我就问了这两个简单的问题」，以及「针对 2026 年 11 月 15 日视频和 pl 区作出如下声明」。账号可见「@阿江」。相关搜索「菲律宾混血女孩街拍」。赞 913、评 62、藏 59、转 296；计数 2/2。评论区标题「观看完整合集: 随机抓拍路人」，「评论 8040」。可见「吃拌面给自己胀住了是吧帕提古丽」（新疆，4810 赞，展开 108 条回复），以及「经典馕装披萨」（江苏，3768 赞，展开 107 条回复）。公开配图已裁掉视频区路人肖像，只保留声明页与评论区文字。",
+      "domesticPosts": "抖音图文声明页可见长文，开头「首先说明一下 视频女主为混血（菲律宾和美国）。此视频为完整街拍视频中截取的部分花絮」。文中还可见「由于听不懂中文 基本都是男朋友在帮忙沟通」「说女生英语口语不好的 我就问了这两个简单的问题」，以及「针对 2026 年 11 月 15 日视频和 pl 区作出如下声明」。账号可见「@阿江」。相关搜索「菲律宾混血女孩街拍」。赞 913、评 62、藏 59、转 296；计数 2/2。评论区标题「观看完整合集: 随机抓拍路人」，「评论 8040」。可见「吃拌面给自己胀住了是吧帕提古丽」（新疆，4810 赞，展开 108 条回复），以及「经典馕装披萨」（江苏，3768 赞，展开 107 条回复）。公开配图已裁掉视频区路人肖像，只保留声明页与评论区文字。",
+      "publishTime": "尚未站内核对。境外发现时间：@Baileyforever99 于 2026-11-30 04:33:46。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Baileyforever99 于 2026-11-30 04:33 转发。已打开配图，确认是抖音作品页声明页与评论区。街拍肖像过露，公开配图已裁掉视频区路人像。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-196-01-work.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-196-02-comments.jpg 。声明页加已裁掉路人肖像的评论区。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/Baileyforever99/status/2127138972677898434",
+          "collectedAt": "2026-11-30 04:33:46 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Baileyforever99 所转抖音相关截图",
+          "href": "https://x.com/Baileyforever99/status/2127138972677898434",
+          "site": "X",
+          "date": "2026-11-30 04:33:46"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:33:46 北京时间",
+          "text": "境外监测发现 https://x.com/Baileyforever99/status/2127138972677898434（@Baileyforever99，11月30日 04:33）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-197",
+      "title": "抖音合集「饼干看世界」评论区，字幕「言论自由不了一点」",
+      "summary": "境外转发抖音相关界面截图：「抖音合集「饼干看世界」评论区，字幕「言论自由不了一点」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。",
+      "lastUpdated": "2026-11-30 04:36:31 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "饼干看世界\n言论自由不了一点",
+      "quotes": "画面字幕可见「言论自由不了一点」「想喷就喷」。评论区顶部「观看完整合集: 饼干看世界」，「241 条评论」。可见评论「在美国要是骂资本家试试，骂犹太人试试」（巴伦支海空中手术刀，02-27 · 山东，71 赞），「会怎样？」（钱程似锦，广西），「去搜搜反犹太人法就知道了」，「你想想肯尼迪 怎么死的，总统都这样何况普通人。」（02-28 · 山东），以及「其实并不会怎么祥，相反，我国也有保…」（后文被截断）。",
+      "domesticPosts": "画面字幕可见「言论自由不了一点」「想喷就喷」。评论区顶部「观看完整合集: 饼干看世界」，「241 条评论」。可见评论「在美国要是骂资本家试试，骂犹太人试试」（巴伦支海空中手术刀，02-27 · 山东，71 赞），「会怎样？」（钱程似锦，广西），「去搜搜反犹太人法就知道了」，「你想想肯尼迪 怎么死的，总统都这样何况普通人。」（02-28 · 山东），以及「其实并不会怎么祥，相反，我国也有保…」（后文被截断）。",
+      "publishTime": "尚未站内核对。境外发现时间：@hjj7ft 于 2026-11-30 04:36:31。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @hjj7ft 于 2026-11-30 04:36 转发。已打开配图，确认是抖音合集作品与评论区。揭批配文不计入原生样本，但截图本身要收录。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-197-01.jpg 。合集页与评论区，界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/hjj7ft/status/2127139667246285226",
+          "collectedAt": "2026-11-30 04:36:31 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@hjj7ft 所转抖音相关截图",
+          "href": "https://x.com/hjj7ft/status/2127139667246285226",
+          "site": "X",
+          "date": "2026-11-30 04:36:31"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 04:36:31 北京时间",
+          "text": "境外监测发现 https://x.com/hjj7ft/status/2127139667246285226（@hjj7ft，11月30日 04:36）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-198",
+      "title": "闲鱼搜索结果页「简历模板」",
+      "summary": "境外转发闲鱼相关界面截图：「闲鱼搜索结果页「简历模板」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。不要并入既有闲鱼商品页。",
+      "lastUpdated": "2026-11-30 05:04:00 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "闲鱼"
+      ],
+      "roundNew": "",
+      "searchTerms": "简历模板\n闲鱼 简历",
+      "quotes": "闲鱼搜索结果页，筛选项可见「综合／价格／降价／新发／区域」，标签可见「官方认证」「制作优化」「简历模板」「个人闲置」。商品可见：「包邮 免费送1000套简历模板个人求职极简制作优化 word…」，¥0.01「2人小刀价」，已售 9000+，卖家「zozo 绮妙」，四川；「【秒发|高质量】精选3000套简历模板…」，¥0.10，已售 3000+，卖家「沐汐3号」，黑龙江；「【简历代制作】简历制作」，¥20，已降 33%，已售 1.1 万+，「99%买过的都说好」，卖家「HR王哥」，陕西；「【简历优化】简历制作/简历修」，¥4.55，已售 1450+，「真实案例 592」，卖家「艺璇简历」，上海，「24小时发货」。",
+      "domesticPosts": "闲鱼搜索结果页，筛选项可见「综合／价格／降价／新发／区域」，标签可见「官方认证」「制作优化」「简历模板」「个人闲置」。商品可见：「包邮 免费送1000套简历模板个人求职极简制作优化 word…」，¥0.01「2人小刀价」，已售 9000+，卖家「zozo 绮妙」，四川；「【秒发|高质量】精选3000套简历模板…」，¥0.10，已售 3000+，卖家「沐汐3号」，黑龙江；「【简历代制作】简历制作」，¥20，已降 33%，已售 1.1 万+，「99%买过的都说好」，卖家「HR王哥」，陕西；「【简历优化】简历制作/简历修」，¥4.55，已售 1450+，「真实案例 592」，卖家「艺璇简历」，上海，「24小时发货」。",
+      "publishTime": "尚未站内核对。境外发现时间：@kfhshl 于 2026-11-30 05:04:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @kfhshl 于 2026-11-30 05:04 转发。已打开配图，确认是闲鱼搜索结果页。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-198-01.jpg 。搜索结果页界面完整。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/kfhshl/status/2127146582072303616",
+          "collectedAt": "2026-11-30 05:04:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@kfhshl 所转闲鱼相关截图",
+          "href": "https://x.com/kfhshl/status/2127146582072303616",
+          "site": "X",
+          "date": "2026-11-30 05:04:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 05:04:00 北京时间",
+          "text": "境外监测发现 https://x.com/kfhshl/status/2127146582072303616（@kfhshl，11月30日 05:04）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-199",
+      "title": "B站「豆包」娘化／性化封面与评论区",
+      "summary": "境外转发哔哩哔哩相关界面截图：「B站「豆包」娘化／性化封面与评论区」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。公开站不上图。",
+      "lastUpdated": "2026-11-30 05:07:43 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "豆包 娘化\n哔哩哔哩 豆包",
+      "quotes": "B 站相关列表与评论区可见将「豆包」做娘化／性化处理的封面与跟帖。列表封面偏暴露，公开站不上图；评论区也不上公开站。文案只保留检索与界面描述，不转写露骨跟帖。",
+      "domesticPosts": "B 站相关列表与评论区可见将「豆包」做娘化／性化处理的封面与跟帖。列表封面偏暴露，公开站不上图；评论区也不上公开站。文案只保留检索与界面描述，不转写露骨跟帖。",
+      "publishTime": "尚未站内核对。境外发现时间：@BrainHeart5 于 2026-11-30 05:07:43。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @BrainHeart5 于 2026-11-30 05:07 转发。已打开配图，确认是 B 站列表与评论区。封面偏暴露，公开站不上图。目前可计 1 条境内样本（文案收录，公开站无图）。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站不上图。列表封面偏暴露，评论区也不上公开站。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/BrainHeart5/status/2127147517259260068",
+          "collectedAt": "2026-11-30 05:07:43 北京时间",
+          "kind": "备查，不公开"
+        }
+      ],
+      "links": [
+        {
+          "title": "@BrainHeart5 所转哔哩哔哩相关截图",
+          "href": "https://x.com/BrainHeart5/status/2127147517259260068",
+          "site": "X",
+          "date": "2026-11-30 05:07:43"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 05:07:43 北京时间",
+          "text": "境外监测发现 https://x.com/BrainHeart5/status/2127147517259260068（@BrainHeart5，11月30日 05:07）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-200",
+      "title": "小红书直播间「Yuna」",
+      "summary": "境外转发小红书相关界面截图：「小红书直播间「Yuna」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。评论区与主页不上公开站；数字号已遮盖。",
+      "lastUpdated": "2026-11-30 05:43:38 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "Yuna\n小红书直播",
+      "quotes": "小红书直播间画面可见主播标识「Yuna」及平台直播控件。公开配图已遮盖画面底部的平台数字号水印，保留平台标识。同帖笔记评论区含私人诉讼陈述及另一组平台数字号，不上公开站；两个平台主页只作补充，不另建组、不上公开站。",
+      "domesticPosts": "小红书直播间画面可见主播标识「Yuna」及平台直播控件。公开配图已遮盖画面底部的平台数字号水印，保留平台标识。同帖笔记评论区含私人诉讼陈述及另一组平台数字号，不上公开站；两个平台主页只作补充，不另建组、不上公开站。",
+      "publishTime": "尚未站内核对。境外发现时间：@cu070528 于 2026-11-30 05:43:38。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @cu070528 于 2026-11-30 05:43 转发。已打开配图，确认是小红书直播间。笔记评论区与两个主页只作补充，不另建组。公开配图已遮盖平台数字号。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-200-01-live.jpg 。只用已遮盖平台数字号的直播间帧。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/cu070528/status/2127156558157013455",
+          "collectedAt": "2026-11-30 05:43:38 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@cu070528 所转小红书相关截图",
+          "href": "https://x.com/cu070528/status/2127156558157013455",
+          "site": "X",
+          "date": "2026-11-30 05:43:38"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 05:43:38 北京时间",
+          "text": "境外监测发现 https://x.com/cu070528/status/2127156558157013455（@cu070528，11月30日 05:43）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-201",
+      "title": "抖音直播间「崔好好」，两帧",
+      "summary": "境外转发抖音相关界面截图：「抖音直播间「崔好好」，两帧」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。两帧同一场，不拆组。",
+      "lastUpdated": "2026-11-30 06:12:00 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "崔好好\n抖音直播",
+      "quotes": "抖音直播间主播名「崔好好」，两帧为同一场连线。第一帧可见「6307本场点赞」、连线中 02:48、「欢迎到直播间！抖音严禁未成年人直播或礼物消费。」「开播地：北京」，介绍「AAA显卡批发小黄总聊一聊英伟达RTX5090小显卡！」。评论可见「黄总你怎么跟老婆交代」「紧跟实事」「纯爱少年终成渣男」「对面怎么不说话」，以及「非心等 35 人来了」。第二帧可见「1417本场点赞」、人气榜、PK 倒计时 01:27、「加我粉丝团」。评论可见「小黄」「你俩？？？」「你女朋友」「来了」。出镜两人均为着装成人。",
+      "domesticPosts": "抖音直播间主播名「崔好好」，两帧为同一场连线。第一帧可见「6307本场点赞」、连线中 02:48、「欢迎到直播间！抖音严禁未成年人直播或礼物消费。」「开播地：北京」，介绍「AAA显卡批发小黄总聊一聊英伟达RTX5090小显卡！」。评论可见「黄总你怎么跟老婆交代」「紧跟实事」「纯爱少年终成渣男」「对面怎么不说话」，以及「非心等 35 人来了」。第二帧可见「1417本场点赞」、人气榜、PK 倒计时 01:27、「加我粉丝团」。评论可见「小黄」「你俩？？？」「你女朋友」「来了」。出镜两人均为着装成人。",
+      "publishTime": "尚未站内核对。境外发现时间：@xnjingzhang 于 2026-11-30 06:12:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @xnjingzhang 于 2026-11-30 06:12 转发。已打开配图，确认是同一抖音直播间的两帧。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-201-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-201-02.jpg 。同一场直播两帧。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/xnjingzhang/status/2127163694551564516",
+          "collectedAt": "2026-11-30 06:12:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xnjingzhang 所转抖音相关截图",
+          "href": "https://x.com/xnjingzhang/status/2127163694551564516",
+          "site": "X",
+          "date": "2026-11-30 06:12:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 06:12:00 北京时间",
+          "text": "境外监测发现 https://x.com/xnjingzhang/status/2127163694551564516（@xnjingzhang，11月30日 06:12）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-202",
+      "title": "淘宝／天猫下单页，主商品 OLLY 睡眠糖，顺手买「贝印修眉刀」",
+      "summary": "境外转发淘宝／天猫下单页：主商品为 OLLY 睡眠糖，下方「顺手买」推荐贝印修眉刀。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。文案不写订单号。不要并入既有淘宝条目。",
+      "lastUpdated": "2026-11-30 06:25:35 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "淘宝"
+      ],
+      "roundNew": "",
+      "searchTerms": "OLLY 睡眠糖\n贝印修眉刀安全型\n顺手买",
+      "quotes": "下单页主商品可见 OLLY「赶走压力 植萃自然睡眠」，「实付 ¥132｜优惠前 ¥179」，「共减 ¥47」「官方立减22元」，数量 1。颜色分类「【轻度睡眠困扰】3mg睡眠糖50粒 ¥132」。可见「进口税（含运费税款）／价格已含税」，「订单备注／无备注」。下方「顺手买·天猫 天猫国际自营…」推荐「贝印修眉刀安全型日本原装进口 蓝色3把（带护网/更安全）」，「退货宝｜已售3万+」，现价 ¥8.90（划线 ¥19.80）。画面未见订单号。",
+      "domesticPosts": "下单页主商品可见 OLLY「赶走压力 植萃自然睡眠」，「实付 ¥132｜优惠前 ¥179」，「共减 ¥47」「官方立减22元」，数量 1。颜色分类「【轻度睡眠困扰】3mg睡眠糖50粒 ¥132」。可见「进口税（含运费税款）／价格已含税」，「订单备注／无备注」。下方「顺手买·天猫 天猫国际自营…」推荐「贝印修眉刀安全型日本原装进口 蓝色3把（带护网/更安全）」，「退货宝｜已售3万+」，现价 ¥8.90（划线 ¥19.80）。画面未见订单号。",
+      "publishTime": "尚未站内核对。境外发现时间：@Yumenosakurr 于 2026-11-30 06:25:35。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Yumenosakurr 于 2026-11-30 06:25 转发。已打开配图，确认是淘宝／天猫下单页与「顺手买」栏。未见订单号。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-202-01.jpg 。下单页界面完整，未见订单号。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/Yumenosakurr/status/2127167113496576376",
+          "collectedAt": "2026-11-30 06:25:35 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Yumenosakurr 所转淘宝相关截图",
+          "href": "https://x.com/Yumenosakurr/status/2127167113496576376",
+          "site": "X",
+          "date": "2026-11-30 06:25:35"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 06:25:35 北京时间",
+          "text": "境外监测发现 https://x.com/Yumenosakurr/status/2127167113496576376（@Yumenosakurr，11月30日 06:25）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-203",
+      "title": "小红书笔记「我们正在见证第四次工业革命的诞生」，作者「一个无聊的人」",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「我们正在见证第四次工业革命的诞生」，作者「一个无聊的人」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。三帧同一笔记，不拆组；校服造型帧不上公开站。",
+      "lastUpdated": "2026-11-30 06:28:00 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "一个无聊的人\n我们正在见证第四次工业革命的诞生",
+      "quotes": "小红书笔记作者「一个无聊的人」。正文可见「我们正在见证第四次工业革命的诞生！！」，并标注「可能含 AI生成内容」。相关搜索「第四次工业革命」。赞 1817、收藏 316、评论 254，底栏「说点什么…」。公开配图为同一笔记的后两帧（便利店与持枪画面），均带「弹／全屏观看」控件；校服造型那一帧未上公开站。",
+      "domesticPosts": "小红书笔记作者「一个无聊的人」。正文可见「我们正在见证第四次工业革命的诞生！！」，并标注「可能含 AI生成内容」。相关搜索「第四次工业革命」。赞 1817、收藏 316、评论 254，底栏「说点什么…」。公开配图为同一笔记的后两帧（便利店与持枪画面），均带「弹／全屏观看」控件；校服造型那一帧未上公开站。",
+      "publishTime": "尚未站内核对。境外发现时间：@chenhai74501114 于 2026-11-30 06:28:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @chenhai74501114 于 2026-11-30 06:28 转发。已打开配图，确认是同一条小红书笔记的三帧，只建一组。校服造型帧不上公开站。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-203-01.jpg /workspace/radar-patrol/publish-pending-205/media-src/rad-203-02.jpg 。只用作品页后两帧，未使用校服造型帧。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/chenhai74501114/status/2127167721188294894",
+          "collectedAt": "2026-11-30 06:28:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@chenhai74501114 所转小红书相关截图",
+          "href": "https://x.com/chenhai74501114/status/2127167721188294894",
+          "site": "X",
+          "date": "2026-11-30 06:28:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 06:28:00 北京时间",
+          "text": "境外监测发现 https://x.com/chenhai74501114/status/2127167721188294894（@chenhai74501114，11月30日 06:28）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-204",
+      "title": "小红书图文「微博2026财年三季报」，作者「小泵」",
+      "summary": "境外转发小红书相关界面截图：「小红书图文「微博2026财年三季报」，作者「小泵」」。评论／揭批向配文不计入原生样本，但截图本身要收录。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。境外配文为评论／转述／揭批向，不计入原生样本，但截图本身要收录。文案不写平台数字号。",
+      "lastUpdated": "2026-11-30 06:54:06 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "小泵\n微博2026财年三季报",
+      "quotes": "小红书图文作者「小泵」，标题可见「微博2026财年三季报」。公开配图已遮盖画面底部的平台数字号水印，保留平台标识。文案不写平台数字号。财务评论不妨碍收录。",
+      "domesticPosts": "小红书图文作者「小泵」，标题可见「微博2026财年三季报」。公开配图已遮盖画面底部的平台数字号水印，保留平台标识。文案不写平台数字号。财务评论不妨碍收录。",
+      "publishTime": "尚未站内核对。境外发现时间：@erchenlu1 于 2026-11-30 06:54:06。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @erchenlu1 于 2026-11-30 06:54 转发。已打开配图，确认是小红书图文笔记。公开配图已遮盖平台数字号。财务评论不妨碍收录，不计入原生样本。目前建议不计入原生样本数。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-204-01.jpg 。已遮盖平台数字号水印。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/erchenlu1/status/2127174290315346189",
+          "collectedAt": "2026-11-30 06:54:06 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@erchenlu1 所转小红书相关截图",
+          "href": "https://x.com/erchenlu1/status/2127174290315346189",
+          "site": "X",
+          "date": "2026-11-30 06:54:06"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 06:54:06 北京时间",
+          "text": "境外监测发现 https://x.com/erchenlu1/status/2127174290315346189（@erchenlu1，11月30日 06:54）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-205",
+      "title": "小红书笔记「我并不知道这个瑞幸员工怎么了」，作品页",
+      "summary": "境外转发小红书相关界面截图：「小红书笔记「我并不知道这个瑞幸员工怎么了」，作品页」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。只用作品页；评论区不上公开站。不对涂抹照片作身份指认。",
+      "lastUpdated": "2026-11-30 06:57:40 北京时间",
+      "discoveredAt": "2026-11-30",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "我并不知道这个瑞幸员工怎么了\n瑞幸员工",
+      "quotes": "小红书笔记标题「我并不知道这个瑞幸员工怎么了」。正文可见「我也不知道她是不是 on duty 我只知道瑞幸应该不太能让狗狗进去（还是体型巨大的萨摩耶）」。「猜你想搜」可见「带狗进餐厅规定」。属地「3小时前 广东」。公开配图只用作品页：人物为背影，旁边是一只白色萨摩耶，画面未见正脸。同帖评论区不上公开站，也不对涂抹照片作身份指认。",
+      "domesticPosts": "小红书笔记标题「我并不知道这个瑞幸员工怎么了」。正文可见「我也不知道她是不是 on duty 我只知道瑞幸应该不太能让狗狗进去（还是体型巨大的萨摩耶）」。「猜你想搜」可见「带狗进餐厅规定」。属地「3小时前 广东」。公开配图只用作品页：人物为背影，旁边是一只白色萨摩耶，画面未见正脸。同帖评论区不上公开站，也不对涂抹照片作身份指认。",
+      "publishTime": "尚未站内核对。境外发现时间：@yangxin_6 于 2026-11-30 06:57:40。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yangxin_6 于 2026-11-30 06:57 转发。已打开配图，确认是同一条小红书笔记的作品页与评论区。评论区不上公开站。不对涂抹照片作身份指认。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-pending-205/media-src/rad-205-01.jpg 。只用作品页，评论区不上公开站。",
+          "source": "巡查截图",
+          "postUrl": "https://x.com/yangxin_6/status/2127175188848496711",
+          "collectedAt": "2026-11-30 06:57:40 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yangxin_6 所转小红书相关截图",
+          "href": "https://x.com/yangxin_6/status/2127175188848496711",
+          "site": "X",
+          "date": "2026-11-30 06:57:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-11-30 06:57:40 北京时间",
+          "text": "境外监测发现 https://x.com/yangxin_6/status/2127175188848496711（@yangxin_6，11月30日 06:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
         }
       ]
     }
