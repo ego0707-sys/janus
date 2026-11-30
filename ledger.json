@@ -1,11 +1,83 @@
 {
   "schema": 1,
-  "revision": "d52b98ac2b5120be",
-  "updatedAt": "2026-11-30 17:41 北京时间",
-  "updatedLabel": "11月30日 17:41",
-  "clueCount": 316,
-  "topId": "RAD-316",
+  "revision": "e3b4b0047536314c",
+  "updatedAt": "2026-11-30 21:40 北京时间",
+  "updatedLabel": "11月30日 21:40",
+  "clueCount": 328,
+  "topId": "RAD-328",
   "clues": [
+    {
+      "id": "RAD-328",
+      "title": "微博热搜合集＋话题页「冯骥建议AI红利全民分红」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-327",
+      "title": "小红书笔记＋评论区「农民工大叔一抱就沦陷吗」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-326",
+      "title": "抖音作品页「万达广场附近有人吗」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-325",
+      "title": "抖音地点评价／打卡评论页「金华市 横店圆明新园」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-324",
+      "title": "小红书文字笔记「父母在国家电网属于小康吗」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-323",
+      "title": "闲鱼商品页「公牛插排……出厂18年」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-322",
+      "title": "抖音「大家都在搜：中文推特现状」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-321",
+      "title": "微博作品页「女生回应酒吧蹦迪偶遇于东来」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-320",
+      "title": "抖音「大家都在搜:情侣aa制」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-319",
+      "title": "拼多多商品页「500克 手工自剥T2紫铜 裸铜丝」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-318",
+      "title": "小红书搜索页「开源股票复盘工具爆火」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-317",
+      "title": "微博热搜条＋话题页「厄尔尼诺的蝴蝶效应来了」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-316",
       "title": "小红书搜索页「杭州双子星豆包」",
@@ -478,9 +550,9 @@
     {
       "id": "RAD-238",
       "title": "微博热搜＋话题讨论「澳洲杨兰兰庭审曝光新人物」",
-      "imageCount": 2,
-      "sampleCount": 2,
-      "supplementedAt": "2026-11-30 13:36 北京时间"
+      "imageCount": 3,
+      "sampleCount": 3,
+      "supplementedAt": "2026-11-30 19:22 北京时间"
     },
     {
       "id": "RAD-237",

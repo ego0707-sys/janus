@@ -295,6 +295,24 @@ EXCLUDE_SUBSTR = [
     "2127312772438671495-2",  # 同帖考试页平台框不足，未上站
     "2127336987388711221-2",  # 同帖评论区不是搜索页，未上站
     "2127335353493438953-3",  # 同帖评论续图，公开只用含话题名的一帧
+    "2127350873735221634-2",  # RAD-318 同帖其他配图未上站
+    "2127361547857264881-1",  # RAD-320 未裁私信通知条的原图，公开只用已裁评论区
+    "2127361547857264881-2",  # RAD-320 同帖微信私聊未上站
+    "2127361547857264881-3",  # RAD-320 同帖微信私聊未上站
+    "09-aa-1",  # RAD-320 未裁私信通知条的交回图，公开只用已裁评论区
+    "2127366171779297463-2",  # RAD-322 同帖私聊未上站
+    "2127380429158367684-2",  # RAD-324 评论区未上站
+    "2127380429158367684-3",  # RAD-324 评论区未上站
+    "2127380429158367684-4",  # RAD-324 评论区未上站
+    "2127380429158367684-5",  # RAD-324 评论区未上站
+    "2127380429158367684-6",  # RAD-324 评论区未上站
+    "1y95wss-",  # RAD-321 未涂原图与带内部用语的涂改图未上站
+    "1y95wss-weibo-redacted",  # RAD-321 带内部用语的涂改图未上站
+    "2127362725407756749-1",  # RAD-238 与已发布构图相同的热搜列表，不加重复配图
+    "2127362725407756749-3",  # RAD-238 与已发布构图相同的话题页，不加重复配图
+    "2127363899963957519-1",  # RAD-238 同组另一帖热搜列表，不加重复配图
+    "2127363899963957519-2",  # RAD-238 同组另一帖解读页，公开只用已收录的补充图
+    "2127363899963957519-3",  # RAD-238 同组另一帖话题页，不加重复配图
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",
@@ -502,12 +520,18 @@ def expand_pending_paths(text: str) -> list[Path]:
         raw = m.group(0).rstrip("。；，、）)")
         add(Path(raw))
 
-    # bare filenames mentioned in pending
+    # bare filenames mentioned in pending.
+    # If an explicit path already provided this name, do not also pick up
+    # same-named files from other packages (a superseded draft can collide).
+    already_names = {p.name for p in found}
     for m in FILE_RE.finditer(text):
         name = m.group(1)
+        if name in already_names:
+            continue
         hits = file_index().get(name, [])
         for p in hits:
             add(p)
+            already_names.add(p.name)
 
     return found
 
@@ -515,6 +539,7 @@ def expand_pending_paths(text: str) -> list[Path]:
 SKIP_DIR_PARTS = {
     "pulse-work", "thread-work", "img-staging", "tmp", "cmp-rad052-preview",
     "r2-slim",  # prefer canonical first-round paths when mapped; still allowed via FIRST_ROUND
+    "publish-rad317-329",  # superseded unused package; same rad-NNN names, different pictures
 }
 
 def is_work_copy(path: Path) -> bool:
@@ -523,6 +548,9 @@ def is_work_copy(path: Path) -> bool:
     if "tmp" in parts or "pulse-work" in parts or "thread-work" in parts or "img-staging" in parts:
         return True
     if "cmp-rad052-preview" in parts:
+        return True
+    # unused package kept as a draft; its rad-NNN filenames collide with later packages
+    if "publish-rad317-329" in parts:
         return True
     return False
 
@@ -1126,8 +1154,8 @@ def main():
             image_note = "公开配图只用店铺商品列表两张，同帖续页未上站。"
             special.append("RAD-237：同帖续页未上站。")
         if raw["id"] == "RAD-238":
-            image_note = "公开配图只用热搜列表与话题讨论，同帖检索结果与解读页未上站。"
-            special.append("RAD-238：同帖检索结果与解读页未上站。")
+            image_note = "智搜解读现作为补充配图上站。热搜列表与话题页与已发布构图相同，不加重复配图。热搜原图红笔保留。"
+            special.append("RAD-238：智搜解读现作为补充配图上站。热搜列表与话题页与已发布构图相同，不加重复配图。热搜原图红笔保留。")
         if raw["id"] == "RAD-242":
             image_note = "公开配图只用两张商品页，同帖合同／协议类页面未上站。"
             special.append("RAD-242：同帖合同／协议类页面未上站。")
@@ -1209,6 +1237,34 @@ def main():
         if raw["id"] == "RAD-316":
             image_note = "公开配图只用搜索页，同帖其他配图未上站。"
             special.append("RAD-316：公开配图只用搜索页，同帖其他配图未上站。")
+        if raw["id"] == "RAD-318":
+            image_note = "公开配图只用搜索页，同帖其他配图未上站。"
+            special.append("RAD-318：公开配图只用搜索页，同帖其他配图未上站。")
+        if raw["id"] == "RAD-319":
+            image_note = "用字是「剥」（U+5265），不要改成其他形近字。"
+            special.append("RAD-319：用字是「剥」（U+5265），不要改成其他形近字。")
+        if raw["id"] == "RAD-320":
+            image_note = "公开配图已裁掉顶部私信通知条，只保留「大家都在搜」评论区。同帖微信私聊未上站。"
+            special.append("RAD-320：公开配图已裁掉顶部私信通知条，只保留「大家都在搜」评论区。同帖微信私聊未上站。")
+        if raw["id"] == "RAD-321":
+            image_note = "公开配图已涂去内嵌配图与底栏缩略图，仅保留微博框。账号名不写入检索词。"
+            special.append("RAD-321：公开配图已涂去内嵌配图与底栏缩略图，仅保留微博框。账号名不写入检索词。")
+        if raw["id"] == "RAD-322":
+            image_note = "公开配图只用评论区，同帖私聊未上站。"
+            special.append("RAD-322：公开配图只用评论区，同帖私聊未上站。")
+        if raw["id"] == "RAD-324":
+            image_note = "公开配图只用笔记正文页，评论区未上站。"
+            special.append("RAD-324：公开配图只用笔记正文页，评论区未上站。")
+        if raw["id"] == "RAD-325":
+            image_note = "用户名已涂，保持。"
+            special.append("RAD-325：用户名已涂，保持。")
+        if raw["id"] == "RAD-326":
+            image_note = "画面嵌套的 X 帖不是第二条境内样本。嵌套 X 账号与抖音作者标识不写入检索词。"
+            special.append("RAD-326：画面嵌套的 X 帖不是第二条境内样本。嵌套 X 账号与抖音作者标识不写入检索词。")
+        if raw["id"] == "RAD-327":
+            image_note = "评论区用户名已打码，保持。"
+            special.append("RAD-327：评论区用户名已打码，保持。")
+
 
 
 
@@ -1228,6 +1284,8 @@ def main():
             sample_count,
             meta_in.get("updatedAt") or "",
         )
+        if raw["id"] == "RAD-238" and sample_count >= 3 and len(keys) >= 3:
+            supplemented = "2026-11-30 19:22 北京时间"
         if supplemented:
             clue["supplementedAt"] = supplemented
         # count unique overseas sample posts = number of links that are not marked 不计新样本 in title
