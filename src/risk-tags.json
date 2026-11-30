@@ -3181,6 +3181,110 @@
       ],
       "reason": "一般热点讨论，不纳入治理重点",
       "oldTag": "noise"
+    },
+    "RAD-329": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "单条商品追评，讲述购机后的使用体验，尚未构成词表中的不实信息专项情形，按生活见闻分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-330": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "日常娱乐分享，不纳入治理重点"
+      ],
+      "reason": "游戏作品页与怀旧评论，属于日常娱乐分享，不纳入治理重点。",
+      "oldTag": "noise"
+    },
+    "RAD-331": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "作品页与「大家都在搜」评论区讨论注册境外平台的一般议论，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-332": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "reason": "普通商品交易，不纳入治理重点",
+      "oldTag": "noise"
+    },
+    "RAD-333": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "新闻／公共讨论包装的问答题目，不计入原生，按一般新闻转载处理；不套用整治重点词。",
+      "oldTag": "noise"
+    },
+    "RAD-334": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "娱乐八卦类作品页，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-335": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "科普健康类谣言"
+      ],
+      "reason": "评论将常见食品与有害添加物、身体伤害相联系，符合「编造民生健康网络谣言；刻意夸大食品、药品、生活用品副作用」的词表表述。",
+      "oldTag": "trackable"
+    },
+    "RAD-336": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "reason": "普通商品交易，不纳入治理重点",
+      "oldTag": "noise"
+    },
+    "RAD-337": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "情感笔记与个人经历评论，虽涉及两性话题，但未见明确的对立动员或专项话术，保守标为一般热点讨论。",
+      "oldTag": "noise"
+    },
+    "RAD-338": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "时政意见讨论，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-339": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般职场讨论，不纳入治理重点"
+      ],
+      "reason": "年终总结写法的职场讨论，不纳入治理重点。",
+      "oldTag": "noise"
+    },
+    "RAD-340": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "同事用餐优惠的生活见闻，尚未达到违规引流营销或黑灰产的词表情形，按生活见闻分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-341": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "新闻／公共讨论包装的问题页，不计入原生，按一般新闻转载处理。",
+      "oldTag": "noise"
     }
   }
 }

@@ -1,11 +1,141 @@
 {
   "schema": 1,
-  "revision": "e3b4b0047536314c",
-  "updatedAt": "2026-11-30 21:40 北京时间",
-  "updatedLabel": "11月30日 21:40",
-  "clueCount": 328,
-  "topId": "RAD-328",
+  "revision": "ff4dd2e9e0e9dc51",
+  "updatedAt": "2026-12-01 01:25 北京时间",
+  "updatedLabel": "12月1日 01:25",
+  "clueCount": 341,
+  "topId": "RAD-341",
   "clues": [
+    {
+      "id": "RAD-341",
+      "title": "知乎问题页「如何看待女子称因年龄超 40 岁被酒店拒绝入住？」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-340",
+      "title": "贴吧「同事用小红书的方法薅羊毛，我该不该劝她」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-339",
+      "title": "微博网页版帖页「就这么写 就这么交」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般职场讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-338",
+      "title": "知乎回答「全球第一大工业国，工业占比是整个世界的30%左右」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-337",
+      "title": "小红书笔记「论男人有多现实」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-336",
+      "title": "京东商品页「新鲜腱子5斤带芯腱子」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-335",
+      "title": "抖音评论「小时候留守儿童／香飘飘／洗洁精」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "科普健康类谣言"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-334",
+      "title": "抖音作品页「百万女主播的新瓜」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-333",
+      "title": "知乎问答「如何评价澳大利亚华人杨兰兰开着订制款劳斯莱斯撞车，事后身价身份查无此人？」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-332",
+      "title": "抖音商品页「泡沫圆锥体马卡龙塔模型圣诞材料」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-331",
+      "title": "抖音作品页＋大家都在搜「推特苹果」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-330",
+      "title": "B站作品页＋评论「全国前10黄金矿工都匹配在一起了！」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "日常娱乐分享，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-329",
+      "title": "京东追评页「购后109天追评／这手机新机就被预装了木马」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-328",
       "title": "微博热搜合集＋话题页「冯骥建议AI红利全民分红」",
