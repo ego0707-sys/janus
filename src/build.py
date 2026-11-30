@@ -27,6 +27,7 @@ RAW = ROOT / "clues-raw.json"
 OUT = SITE / "index.html"
 TEMPLATE = ROOT / "template.html"
 LEDGER = SITE / "ledger.json"
+RISK_TAGS = ROOT / "risk-tags.json"
 CLOUDBASE_CONFIG = ROOT / "cloudbase-config.json"
 PUBLIC_CLOUDBASE_KEYS = {"envId", "region", "accessKey"}
 
@@ -1035,11 +1036,68 @@ def extract_js_json(html: str, const_name: str):
         return None
 
 
+
+ALLOWED_RISK_TAGS = {"trackable", "noise"}
+
+
+def load_risk_tags() -> dict[str, str]:
+    """Stable public field riskTag; values are only trackable or noise."""
+    data = json.loads(RISK_TAGS.read_text(encoding="utf-8"))
+    tags = data.get("tags") or {}
+    out = {}
+    for cid, item in tags.items():
+        tag = item.get("riskTag") if isinstance(item, dict) else item
+        if tag not in ALLOWED_RISK_TAGS:
+            raise SystemExit(f"invalid riskTag for {cid}: {tag!r}")
+        out[cid] = tag
+    return out
+
+
+def keep_update_requested() -> bool:
+    if "--keep-update" in sys.argv:
+        return True
+    return os.environ.get("JANUS_KEEP_UPDATE", "").strip() == "1"
+
+
+def apply_frozen_update(meta: dict, clues: list, computed_revision: str) -> tuple[str, str]:
+    """Reuse live update.json so a tag-only rebuild does not pop「发现新线索」."""
+    frozen_path = SITE / "update.json"
+    if not frozen_path.exists():
+        raise SystemExit("--keep-update requires an existing update.json")
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+    needed = ("revision", "updatedAt", "updatedLabel", "clueCount", "topId")
+    missing = [k for k in needed if k not in frozen]
+    if missing:
+        raise SystemExit(f"--keep-update update.json missing {missing}")
+    if frozen["clueCount"] != len(clues):
+        raise SystemExit(
+            f"--keep-update clueCount {frozen['clueCount']} != built {len(clues)}"
+        )
+    top = clues[0]["id"] if clues else ""
+    if frozen.get("topId") and frozen["topId"] != top:
+        raise SystemExit(f"--keep-update topId {frozen['topId']} != {top}")
+    meta["revision"] = frozen["revision"]
+    meta["updatedAt"] = frozen["updatedAt"]
+    meta["updatedLabel"] = frozen["updatedLabel"]
+    meta["sourceNote"] = f"含至 {frozen['updatedLabel']}（北京时间）已立案线索"
+    print(
+        f"kept update.json revision {frozen['revision']} "
+        f"(computed {computed_revision} unused)"
+    )
+    return frozen["revision"], frozen["updatedLabel"]
+
+
 def main():
     raw_data = json.loads(RAW.read_text(encoding="utf-8"))
     raw_clues = raw_data["clues"]
     meta_in = raw_data["meta"]
     previous = load_previous_clues()
+    risk_tags = load_risk_tags()
+    raw_ids = {c["id"] for c in raw_clues}
+    missing = sorted(raw_ids - set(risk_tags))
+    extra = sorted(set(risk_tags) - raw_ids)
+    if missing or extra:
+        raise SystemExit(f"risk-tags.json mismatch missing={missing} extra={extra}")
 
     images = {}
     clues = []
@@ -1275,6 +1333,10 @@ def main():
             no_image.append(raw["id"])
 
         clue = transform_clue(raw, keys, image_note)
+        tag = risk_tags.get(raw["id"])
+        if tag not in ALLOWED_RISK_TAGS:
+            raise SystemExit(f"missing riskTag for {raw['id']}")
+        clue["riskTag"] = tag
         sample_count = published_sample_count(raw, len(keys))
         clue["imageCount"] = len(keys)
         clue["sampleCount"] = sample_count
@@ -1332,6 +1394,8 @@ def main():
     )
     revision = hashlib.sha256(revision_src.encode("utf-8")).hexdigest()[:16]
     meta["revision"] = revision
+    if keep_update_requested():
+        revision, updated_label = apply_frozen_update(meta, clues, revision)
 
 
     reused_marks = False
@@ -1396,6 +1460,11 @@ def main():
     list_fn = html.split("function listRowsHtml", 1)[-1].split("function renderListChrome", 1)[0]
     if "有新样本" in list_fn:
         raise SystemExit("列表行不能出现「有新样本」")
+    tag_vals = [c.get("riskTag") for c in clues]
+    if any(t not in ALLOWED_RISK_TAGS for t in tag_vals) or len(tag_vals) != len(clues):
+        raise SystemExit("每条线索必须且只能有一个 riskTag（trackable 或 noise）")
+    if any(c.get("status") != "待站内回查" for c in clues):
+        raise SystemExit("不得改动公开状态「待站内回查」")
 
     OUT.write_text(html, encoding="utf-8")
 
@@ -1423,6 +1492,7 @@ def main():
             {
                 "id": c["id"],
                 "title": c.get("title") or "",
+                "riskTag": c.get("riskTag") or "",
                 "imageCount": c.get("imageCount") or 0,
                 "sampleCount": c.get("sampleCount") or 0,
                 **({"supplementedAt": c["supplementedAt"]} if c.get("supplementedAt") else {}),
@@ -1464,6 +1534,10 @@ def main():
         "platform marks: reused published" if reused_marks else "platform marks: drawn",
         f"media: {MEDIA} ({media_bytes/1024/1024:.2f} MB, {len(images)} JPEG + logos)",
         f"clues: {len(clues)}  sample-posts(est): {sample_posts}  images: {len(images)}",
+        "risk tags: "
+        + f"trackable {sum(1 for c in clues if c.get('riskTag')=='trackable')}  "
+        + f"noise {sum(1 for c in clues if c.get('riskTag')=='noise')}"
+        + ("  (update.json frozen)" if keep_update_requested() else ""),
         f"no image: {no_image}",
         f"uncertain/missing time: {[m['id'] for m in missing_time]}",
         "special:",

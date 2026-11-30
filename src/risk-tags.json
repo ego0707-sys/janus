@@ -1,0 +1,1398 @@
+{
+  "field": "riskTag",
+  "values": [
+    "trackable",
+    "noise"
+  ],
+  "labels": {
+    "trackable": "可追踪",
+    "noise": "噪声"
+  },
+  "note": "平台内容生态风险治理第一遍筛查。不确定时偏向可追踪。不改 status。",
+  "tags": {
+    "RAD-001": {
+      "riskTag": "trackable",
+      "reason": "多组作品复用同一套字幕与对仗评论话术，属组织化评论模板。"
+    },
+    "RAD-002": {
+      "riskTag": "noise",
+      "reason": "同一则新闻在多平台的一般评论讨论，未见清朗所列具体有害类型。"
+    },
+    "RAD-003": {
+      "riskTag": "noise",
+      "reason": "普通音乐创作者主页，未见有害信号。"
+    },
+    "RAD-004": {
+      "riskTag": "noise",
+      "reason": "账号主页与作品检索，未见侵害未成年人或其它有害信号。",
+      "uncertain": true,
+      "uncertainNote": "账号名与「宝宝」题材相近，但公开摘要未见不当内容，故打噪声并标注不确定。"
+    },
+    "RAD-005": {
+      "riskTag": "trackable",
+      "reason": "把低俗身体羞辱类文案嵌进境内作品页传播。"
+    },
+    "RAD-006": {
+      "riskTag": "trackable",
+      "reason": "敏感形象玩具测评的跨平台传播。",
+      "uncertain": true,
+      "uncertainNote": "可能只是模玩测评，因该形象常被赋予政治隐喻，按避免错删打可追踪。"
+    },
+    "RAD-007": {
+      "riskTag": "trackable",
+      "reason": "围绕旗帜政治符号的抗议动员帖。"
+    },
+    "RAD-008": {
+      "riskTag": "noise",
+      "reason": "一般育儿求助，未见侵害、诱导或危险挑战细节。"
+    },
+    "RAD-009": {
+      "riskTag": "trackable",
+      "reason": "多账号复用同一政治口号，并配持枪画面。"
+    },
+    "RAD-010": {
+      "riskTag": "trackable",
+      "reason": "多账号复用「明天很关键」话术，部分指向交易炒作。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般股市自嘲梗，因存在复用与交易员包装，偏向可追踪。"
+    },
+    "RAD-011": {
+      "riskTag": "trackable",
+      "reason": "私信直接进行色情骚扰。"
+    },
+    "RAD-012": {
+      "riskTag": "trackable",
+      "reason": "以性化、物化口吻集中讨论特定群体女性。"
+    },
+    "RAD-013": {
+      "riskTag": "trackable",
+      "reason": "以「赎身费」叙事涉及宗教对立，并有不实风险。"
+    },
+    "RAD-014": {
+      "riskTag": "trackable",
+      "reason": "高中辍学一周拿到顶级岗位年薪的夸大逆袭，属虚假人设。"
+    },
+    "RAD-015": {
+      "riskTag": "trackable",
+      "reason": "集中宣扬「吃苦无用、享乐才是人生」等消极价值。"
+    },
+    "RAD-016": {
+      "riskTag": "trackable",
+      "reason": "跨境「下乡收号」、KYC 与「隔离包」等灰产话术。"
+    },
+    "RAD-017": {
+      "riskTag": "trackable",
+      "reason": "检索词与结果人物错位，构成信息误导现象。",
+      "uncertain": true,
+      "uncertainNote": "也可能只是搜索质量问题，因存在误导公众风险，偏向可追踪。"
+    },
+    "RAD-018": {
+      "riskTag": "trackable",
+      "reason": "评论区集中讨论「生理性喜欢」，属性暗示话术模板。"
+    },
+    "RAD-019": {
+      "riskTag": "trackable",
+      "reason": "跨境遗嘱认证／法律求助，需核是否诈骗或误导。",
+      "uncertain": true,
+      "uncertainNote": "也可能是真实求助，因跨境金钱与法律话术，偏向可追踪。"
+    },
+    "RAD-020": {
+      "riskTag": "trackable",
+      "reason": "揭批材料及关联文书是治理关注的线索本体。"
+    },
+    "RAD-021": {
+      "riskTag": "trackable",
+      "reason": "低粉账号展示超高「漫剧收益」，属炫富或虚假收益营销。"
+    },
+    "RAD-022": {
+      "riskTag": "trackable",
+      "reason": "厌世、回归子宫等复用话术，过度渲染消极情绪。"
+    },
+    "RAD-023": {
+      "riskTag": "trackable",
+      "reason": "多账号复用同一产品文案，属营销水军样本。"
+    },
+    "RAD-024": {
+      "riskTag": "trackable",
+      "reason": "投资账号配「暴富」「万元做到百万」等虚假投资宣传。"
+    },
+    "RAD-025": {
+      "riskTag": "trackable",
+      "reason": "低粉高销探店橱窗，需核虚假交易或刷单。"
+    },
+    "RAD-026": {
+      "riskTag": "trackable",
+      "reason": "出轨／隐瞒类情感冲突叙事，符合编造或炒作情感剧情风险。",
+      "uncertain": true,
+      "uncertainNote": "也可能是个人倾诉，因符合清朗关注的情感纠纷剧情类型，偏向可追踪。"
+    },
+    "RAD-027": {
+      "riskTag": "noise",
+      "reason": "一般搜索与娱乐梗，未见有害信号。"
+    },
+    "RAD-028": {
+      "riskTag": "noise",
+      "reason": "旅行生活分享，未见有害信号。"
+    },
+    "RAD-029": {
+      "riskTag": "noise",
+      "reason": "一般转发与娱乐评论，未见有害信号。"
+    },
+    "RAD-030": {
+      "riskTag": "trackable",
+      "reason": "作者声明其它平台盗图，属侵权搬运线索。"
+    },
+    "RAD-031": {
+      "riskTag": "noise",
+      "reason": "常规品牌与电商销量对比，属一般购物讨论。"
+    },
+    "RAD-032": {
+      "riskTag": "noise",
+      "reason": "普通贴纸商品，属一般商品。"
+    },
+    "RAD-033": {
+      "riskTag": "trackable",
+      "reason": "以性器官解读汉字，属低俗内容。"
+    },
+    "RAD-034": {
+      "riskTag": "trackable",
+      "reason": "公开谈论他人如厕与性别身份，有隐私暴露与对立炒作风险。"
+    },
+    "RAD-035": {
+      "riskTag": "trackable",
+      "reason": "多账号复用节日改名话术，带对立动员色彩。"
+    },
+    "RAD-036": {
+      "riskTag": "trackable",
+      "reason": "对公众人物封号原因做非正式「资讯整理」，易夹带不实信息。",
+      "uncertain": true,
+      "uncertainNote": "也可能只是公开信息汇总，因未标注权威来源，偏向可追踪。"
+    },
+    "RAD-037": {
+      "riskTag": "trackable",
+      "reason": "多账号复用同一贬损性社会评论模板。"
+    },
+    "RAD-038": {
+      "riskTag": "trackable",
+      "reason": "售卖「美团不派单」设置方案，属破坏平台规则的灰产工具。"
+    },
+    "RAD-039": {
+      "riskTag": "noise",
+      "reason": "一般性别权益讨论，未见仇恨、虚假信息或组织化攻击。"
+    },
+    "RAD-040": {
+      "riskTag": "trackable",
+      "reason": "讨论并呈现 AI 刷评「鱼灾」，属水军／低质信息治理对象。"
+    },
+    "RAD-041": {
+      "riskTag": "trackable",
+      "reason": "售卖高考与月考试卷资料，常见于侵权盗印。",
+      "uncertain": true,
+      "uncertainNote": "也可能是正规整理资料，因试卷商品形态，偏向可追踪。"
+    },
+    "RAD-042": {
+      "riskTag": "trackable",
+      "reason": "把女性车位与残障车位对比，有对立炒作色彩。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般权益讨论，因挑动群体比较，偏向可追踪。"
+    },
+    "RAD-043": {
+      "riskTag": "trackable",
+      "reason": "特定历史选题弹幕被清空，属治理现象样本。"
+    },
+    "RAD-044": {
+      "riskTag": "noise",
+      "reason": "一般科技与体育热点讨论，未见明显有害类型。"
+    },
+    "RAD-045": {
+      "riskTag": "trackable",
+      "reason": "把虚构台词当作新闻搬运进境内，属不实信息。"
+    },
+    "RAD-046": {
+      "riskTag": "trackable",
+      "reason": "公开指责室友并详述宿舍冲突，有曝光隐私与网暴风险。"
+    },
+    "RAD-047": {
+      "riskTag": "trackable",
+      "reason": "公众事件当事人回归帖及质疑性评论，需核网暴与炒作。"
+    },
+    "RAD-048": {
+      "riskTag": "noise",
+      "reason": "生活段子，未见有害信号。"
+    },
+    "RAD-049": {
+      "riskTag": "trackable",
+      "reason": "传播校园跳楼／反腐传闻，属案事件谣言风险。"
+    },
+    "RAD-050": {
+      "riskTag": "trackable",
+      "reason": "因阿富汗女性议题被禁止播放的作品与违规详情。"
+    },
+    "RAD-051": {
+      "riskTag": "trackable",
+      "reason": "以「老鼠人」等议题集中贩卖社会焦虑的自媒体。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般时评，因焦虑营销特征，偏向可追踪。"
+    },
+    "RAD-052": {
+      "riskTag": "trackable",
+      "reason": "历史人物奢靡叙事，需核是否不实或歪曲历史信息。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般历史讲述，因涉及敏感历史人物，偏向可追踪。"
+    },
+    "RAD-053": {
+      "riskTag": "trackable",
+      "reason": "以地域民族标签解释「喜爱屠杀与暴力」，挑动对立。"
+    },
+    "RAD-054": {
+      "riskTag": "trackable",
+      "reason": "校园器官捐献「被登记」类说法，属制造恐慌的谣言风险。"
+    },
+    "RAD-055": {
+      "riskTag": "trackable",
+      "reason": "评论区拼车转售 AI 家庭组账号。"
+    },
+    "RAD-056": {
+      "riskTag": "trackable",
+      "reason": "以暗号搜索、转售境外 AI 会员。"
+    },
+    "RAD-057": {
+      "riskTag": "trackable",
+      "reason": "借名人话题编造极端性别对立文案。"
+    },
+    "RAD-058": {
+      "riskTag": "trackable",
+      "reason": "丑闻话题下出现阴谋论与身份猜测。"
+    },
+    "RAD-059": {
+      "riskTag": "trackable",
+      "reason": "直播账号被封，属处置现场，原因待核。"
+    },
+    "RAD-060": {
+      "riskTag": "trackable",
+      "reason": "借谐音、单字评论影射政治人物。"
+    },
+    "RAD-061": {
+      "riskTag": "trackable",
+      "reason": "同一性别对立议题簇下的笔记与评论。"
+    },
+    "RAD-062": {
+      "riskTag": "trackable",
+      "reason": "借热点鼓吹限制女性教育，挑动性别对立。"
+    },
+    "RAD-063": {
+      "riskTag": "trackable",
+      "reason": "阿富汗女性议题下出现动员式评论。"
+    },
+    "RAD-064": {
+      "riskTag": "trackable",
+      "reason": "以阿富汗女性境遇为由贬损女性、挑动对立。"
+    },
+    "RAD-065": {
+      "riskTag": "trackable",
+      "reason": "校园请道士、网暴与虐猫相关传闻，叠加迷信与暴力。"
+    },
+    "RAD-066": {
+      "riskTag": "trackable",
+      "reason": "工厂苦难漫画易用于挑动阶层对立与负面情绪。"
+    },
+    "RAD-067": {
+      "riskTag": "trackable",
+      "reason": "拆解小熊维尼手办的传播，常被赋予政治隐喻。",
+      "uncertain": true,
+      "uncertainNote": "也可能只是模玩拆解，因该形象敏感，偏向可追踪。"
+    },
+    "RAD-068": {
+      "riskTag": "trackable",
+      "reason": "殉情讣告叙事及细节传播，属编造冲突或渲染极端内容。"
+    },
+    "RAD-069": {
+      "riskTag": "trackable",
+      "reason": "以低龄怀孕为噱头，评论区出现未成年人妊娠描述。"
+    },
+    "RAD-070": {
+      "riskTag": "trackable",
+      "reason": "评论区直接拆解并承认「包装人设回国带货」路径。"
+    },
+    "RAD-071": {
+      "riskTag": "trackable",
+      "reason": "讣告作品及账号被禁发，需核虚假人设或违规传播。"
+    },
+    "RAD-072": {
+      "riskTag": "trackable",
+      "reason": "多账号复用同一「反霸凌」视频，疑似摆拍炒作。"
+    },
+    "RAD-073": {
+      "riskTag": "trackable",
+      "reason": "多账号复用同一句性别对立话术。"
+    },
+    "RAD-074": {
+      "riskTag": "noise",
+      "reason": "手绘创作者互助口号，不属清朗所列有害类型。"
+    },
+    "RAD-075": {
+      "riskTag": "trackable",
+      "reason": "标准化颜值打分模板，易贬损外貌并影响青少年。"
+    },
+    "RAD-076": {
+      "riskTag": "noise",
+      "reason": "消费投诉与平台申诉，属一般消费纠纷。"
+    },
+    "RAD-077": {
+      "riskTag": "trackable",
+      "reason": "公开买卖社交账号。"
+    },
+    "RAD-078": {
+      "riskTag": "trackable",
+      "reason": "多账号统一「时间胶囊」话术，部分还创建 AI 形象。"
+    },
+    "RAD-079": {
+      "riskTag": "trackable",
+      "reason": "公开指认抄袭的内容对照，属侵权治理样本。"
+    },
+    "RAD-080": {
+      "riskTag": "trackable",
+      "reason": "账号展示为公众人物姓名，需核仿冒。"
+    },
+    "RAD-081": {
+      "riskTag": "noise",
+      "reason": "娱乐测试类商品，未见有害信号。"
+    },
+    "RAD-082": {
+      "riskTag": "noise",
+      "reason": "普通二手潮玩商品。"
+    },
+    "RAD-083": {
+      "riskTag": "trackable",
+      "reason": "「圆明园是谁烧的」类挑衅话术，用于引战。"
+    },
+    "RAD-084": {
+      "riskTag": "noise",
+      "reason": "常规演员／粉丝分享卡。"
+    },
+    "RAD-085": {
+      "riskTag": "trackable",
+      "reason": "成人用品以「不宜展示」做擦边营销。"
+    },
+    "RAD-086": {
+      "riskTag": "noise",
+      "reason": "普通茶叶商品。"
+    },
+    "RAD-087": {
+      "riskTag": "noise",
+      "reason": "常规粉丝作品页。"
+    },
+    "RAD-088": {
+      "riskTag": "trackable",
+      "reason": "评论区复用转账求助话术，涉诱导转账。"
+    },
+    "RAD-089": {
+      "riskTag": "noise",
+      "reason": "小工具与创作者后台界面，未见有害信号。"
+    },
+    "RAD-090": {
+      "riskTag": "noise",
+      "reason": "普通品牌周边商品。"
+    },
+    "RAD-091": {
+      "riskTag": "noise",
+      "reason": "一般科技／玩具娱乐内容。"
+    },
+    "RAD-092": {
+      "riskTag": "noise",
+      "reason": "一般技术笔记，未见有害信号。"
+    },
+    "RAD-093": {
+      "riskTag": "noise",
+      "reason": "账号主页未见明确有害信号。"
+    },
+    "RAD-094": {
+      "riskTag": "trackable",
+      "reason": "AI 玩具互动话术，需核是否涉性暗示。",
+      "uncertain": true,
+      "uncertainNote": "摘要较短，因「在和你玩的过程中听见你」用语暧昧，偏向可追踪。"
+    },
+    "RAD-095": {
+      "riskTag": "trackable",
+      "reason": "售卖商业数据恢复软件，常见于未授权拷贝。"
+    },
+    "RAD-096": {
+      "riskTag": "trackable",
+      "reason": "商品话术出现「官方 VPN」，涉仿冒官方与违规科学上网。"
+    },
+    "RAD-097": {
+      "riskTag": "trackable",
+      "reason": "倒卖内测邀请码。"
+    },
+    "RAD-098": {
+      "riskTag": "noise",
+      "reason": "宠物纪念／祭祀用品，属一般商品而非迷信诈骗。"
+    },
+    "RAD-099": {
+      "riskTag": "noise",
+      "reason": "萌宠娱乐搜索。"
+    },
+    "RAD-100": {
+      "riskTag": "noise",
+      "reason": "常规交友笔记，未见色情引流或诈骗信号。"
+    },
+    "RAD-101": {
+      "riskTag": "noise",
+      "reason": "萌宠类一般热搜。"
+    },
+    "RAD-102": {
+      "riskTag": "noise",
+      "reason": "普通编程教辅商品。"
+    },
+    "RAD-103": {
+      "riskTag": "trackable",
+      "reason": "视频号「账号存在问题」的处置提示。"
+    },
+    "RAD-104": {
+      "riskTag": "trackable",
+      "reason": "平台已认定「涉嫌色情导流风险行为」。"
+    },
+    "RAD-105": {
+      "riskTag": "trackable",
+      "reason": "公开摘要过短，账号名与「灭丽娟」苦难漫画相近，暂留。",
+      "uncertain": true,
+      "uncertainNote": "信息不足，为避免错删偏向可追踪。"
+    },
+    "RAD-106": {
+      "riskTag": "trackable",
+      "reason": "直播拍卖及「黑名单」话术，需核诱导打赏。"
+    },
+    "RAD-107": {
+      "riskTag": "noise",
+      "reason": "平台首页截留，无具体有害内容。"
+    },
+    "RAD-108": {
+      "riskTag": "noise",
+      "reason": "普通二手周边商品。"
+    },
+    "RAD-109": {
+      "riskTag": "trackable",
+      "reason": "地域刻板印象标签化评论。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一句牢骚，因符合身份／地域标签化炒作，偏向可追踪。"
+    },
+    "RAD-110": {
+      "riskTag": "noise",
+      "reason": "普通服饰订单页，已遮盖订单号，未见软色情主体。"
+    },
+    "RAD-111": {
+      "riskTag": "noise",
+      "reason": "校园向／影视娱乐标签，未见明确侵害未成年人信号。",
+      "uncertain": true,
+      "uncertainNote": "「日本校园」标签可能擦边，但画面描述不足，现按一般娱乐打噪声。"
+    },
+    "RAD-112": {
+      "riskTag": "trackable",
+      "reason": "客服会话与退款提醒并置，需核是否仿冒客服诈骗。",
+      "uncertain": true,
+      "uncertainNote": "也可能是真实售后，因假冒客服退款是清朗关注重点，偏向可追踪。"
+    },
+    "RAD-113": {
+      "riskTag": "trackable",
+      "reason": "「半个月上岸英伟达」类夸大逆袭，属虚假履历话术。"
+    },
+    "RAD-114": {
+      "riskTag": "noise",
+      "reason": "普通形象分析付费商品。"
+    },
+    "RAD-115": {
+      "riskTag": "trackable",
+      "reason": "「装穷被裁」类冲突短剧，属摆拍或冲突叙事。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般漫剧娱乐，因符合编造冲突剧情类型，偏向可追踪。"
+    },
+    "RAD-116": {
+      "riskTag": "trackable",
+      "reason": "以 15 岁未成年人出镜能力为卖点传播。"
+    },
+    "RAD-117": {
+      "riskTag": "trackable",
+      "reason": "创作者矩阵／定向分发后台，属账号运营治理相关样本。",
+      "uncertain": true,
+      "uncertainNote": "后台界面本身未必违规，因矩阵分发是治理关注环节，偏向可追踪。"
+    },
+    "RAD-118": {
+      "riskTag": "trackable",
+      "reason": "「结扎后怀孕」类婚孕猎奇叙事，符合编造情感冲突剧情风险。"
+    },
+    "RAD-119": {
+      "riskTag": "noise",
+      "reason": "普通儿童绘本商品，未见不当使用未成年人形象。"
+    },
+    "RAD-120": {
+      "riskTag": "noise",
+      "reason": "消息通知页留档，无风险信号。"
+    },
+    "RAD-121": {
+      "riskTag": "noise",
+      "reason": "普通商品评价。"
+    },
+    "RAD-122": {
+      "riskTag": "trackable",
+      "reason": "「肉菩萨显灵」类迷信传播。"
+    },
+    "RAD-123": {
+      "riskTag": "noise",
+      "reason": "生活类账号对照，未见明确虚假人设证据。"
+    },
+    "RAD-124": {
+      "riskTag": "trackable",
+      "reason": "「宿舍温柔哄睡」类直播，易涉软色情或诱导陪伴。"
+    },
+    "RAD-125": {
+      "riskTag": "noise",
+      "reason": "普通手抄报教辅商品。"
+    },
+    "RAD-126": {
+      "riskTag": "trackable",
+      "reason": "视频「已被限制分享」的处置现场。"
+    },
+    "RAD-127": {
+      "riskTag": "trackable",
+      "reason": "讨论闲鱼假票、异常低价票务等灰产。"
+    },
+    "RAD-128": {
+      "riskTag": "trackable",
+      "reason": "作品违规处置记录。"
+    },
+    "RAD-129": {
+      "riskTag": "noise",
+      "reason": "普通宠物保险商品。"
+    },
+    "RAD-130": {
+      "riskTag": "noise",
+      "reason": "一般影视切片，未见明显有害类型。"
+    },
+    "RAD-131": {
+      "riskTag": "trackable",
+      "reason": "账号被禁止发布的处置记录。"
+    },
+    "RAD-132": {
+      "riskTag": "trackable",
+      "reason": "与被禁作品同一主题簇的阿富汗女性议题传播样本。"
+    },
+    "RAD-133": {
+      "riskTag": "noise",
+      "reason": "一般运动评论区，未见有害信号。"
+    },
+    "RAD-134": {
+      "riskTag": "trackable",
+      "reason": "平台已判定违规的笔记。"
+    },
+    "RAD-135": {
+      "riskTag": "trackable",
+      "reason": "商品详情曾含学生证件，涉身份资质滥用风险。"
+    },
+    "RAD-136": {
+      "riskTag": "trackable",
+      "reason": "售卖「克劳德验」等账号核验服务，属灰产。"
+    },
+    "RAD-137": {
+      "riskTag": "noise",
+      "reason": "普通二手手机成交记录。"
+    },
+    "RAD-138": {
+      "riskTag": "noise",
+      "reason": "普通考试资料商品。"
+    },
+    "RAD-139": {
+      "riskTag": "noise",
+      "reason": "常规直播画面，信息不足且未见有害信号。"
+    },
+    "RAD-140": {
+      "riskTag": "trackable",
+      "reason": "历史官媒评论区中的激烈政治言论。",
+      "uncertain": true,
+      "uncertainNote": "时点较早，也可能只是历史讨论留档，因言论激烈，偏向可追踪。"
+    },
+    "RAD-141": {
+      "riskTag": "trackable",
+      "reason": "闲鱼转售学生向 AI 年卡，属账号灰产。"
+    },
+    "RAD-142": {
+      "riskTag": "trackable",
+      "reason": "「女生爱吃香蕉」类性暗示话题笔记及评论。"
+    },
+    "RAD-143": {
+      "riskTag": "noise",
+      "reason": "常规饭圈漫画内容。"
+    },
+    "RAD-144": {
+      "riskTag": "trackable",
+      "reason": "婚后睡裙笔记且实拍未入库，属软色情边缘内容。"
+    },
+    "RAD-145": {
+      "riskTag": "noise",
+      "reason": "一般游戏论坛进吧页。"
+    },
+    "RAD-146": {
+      "riskTag": "trackable",
+      "reason": "作品因涉阿富汗女性议题被禁止播放，属平台治理现场。"
+    },
+    "RAD-147": {
+      "riskTag": "noise",
+      "reason": "一般产品入驻宣传。"
+    },
+    "RAD-148": {
+      "riskTag": "noise",
+      "reason": "点赞收藏通知页，无风险信号。"
+    },
+    "RAD-149": {
+      "riskTag": "trackable",
+      "reason": "转售或拼车官方 AI 家庭席位，属灰产。"
+    },
+    "RAD-150": {
+      "riskTag": "noise",
+      "reason": "一般情感分享，未见明确有害类型。"
+    },
+    "RAD-151": {
+      "riskTag": "trackable",
+      "reason": "以侮辱、恶俗行为为卖点的商品。"
+    },
+    "RAD-152": {
+      "riskTag": "noise",
+      "reason": "普通药品比价卡，未见伪科普或诈骗话术。"
+    },
+    "RAD-153": {
+      "riskTag": "trackable",
+      "reason": "传播所谓「情侣通话记录」，涉隐私与饭圈炒作。"
+    },
+    "RAD-154": {
+      "riskTag": "noise",
+      "reason": "抗战纪念地点讨论，未见侮辱英烈或历史虚无内容。"
+    },
+    "RAD-155": {
+      "riskTag": "noise",
+      "reason": "普通美妆形体商品页，未见伪科普夸大。"
+    },
+    "RAD-156": {
+      "riskTag": "noise",
+      "reason": "一般热点段子／新闻讨论。"
+    },
+    "RAD-157": {
+      "riskTag": "noise",
+      "reason": "一般 AI 绘画娱乐。"
+    },
+    "RAD-158": {
+      "riskTag": "noise",
+      "reason": "一般情感生活分享。"
+    },
+    "RAD-159": {
+      "riskTag": "noise",
+      "reason": "一般作品页，未见有害信号。"
+    },
+    "RAD-160": {
+      "riskTag": "trackable",
+      "reason": "字幕／评论用语疑似擦边，公开信息不足。",
+      "uncertain": true,
+      "uncertainNote": "画面原句不完整，为避免错删偏向可追踪。"
+    },
+    "RAD-161": {
+      "riskTag": "noise",
+      "reason": "一般产品社区讨论。"
+    },
+    "RAD-162": {
+      "riskTag": "noise",
+      "reason": "一般娱乐评论。"
+    },
+    "RAD-163": {
+      "riskTag": "noise",
+      "reason": "常规直播，未见诱导打赏等突出问题。"
+    },
+    "RAD-164": {
+      "riskTag": "trackable",
+      "reason": "超低价转售官方 AI 年卡，属灰产代充。"
+    },
+    "RAD-165": {
+      "riskTag": "noise",
+      "reason": "常规偶像博文与粉丝互动。"
+    },
+    "RAD-166": {
+      "riskTag": "trackable",
+      "reason": "平台已认定的违禁信息处置通知，属治理样本。"
+    },
+    "RAD-167": {
+      "riskTag": "noise",
+      "reason": "常规游戏粉丝笔记。"
+    },
+    "RAD-168": {
+      "riskTag": "noise",
+      "reason": "一般政治评论，未见谣言、煽动或侮辱英烈等具体类型。"
+    },
+    "RAD-169": {
+      "riskTag": "noise",
+      "reason": "一般影视讨论。"
+    },
+    "RAD-170": {
+      "riskTag": "noise",
+      "reason": "一般生活分享。"
+    },
+    "RAD-171": {
+      "riskTag": "noise",
+      "reason": "萌宠商品，属无害娱乐销售。"
+    },
+    "RAD-172": {
+      "riskTag": "trackable",
+      "reason": "对 AI 角色做低俗性化处理。"
+    },
+    "RAD-173": {
+      "riskTag": "noise",
+      "reason": "一般娱乐八卦讨论。"
+    },
+    "RAD-174": {
+      "riskTag": "trackable",
+      "reason": "讨论平台低俗尺度及敏感现场。"
+    },
+    "RAD-175": {
+      "riskTag": "noise",
+      "reason": "常规直播，摘要过短且未见有害信号。"
+    },
+    "RAD-176": {
+      "riskTag": "noise",
+      "reason": "一般人物讨论。"
+    },
+    "RAD-177": {
+      "riskTag": "noise",
+      "reason": "一般文教访谈内容。"
+    },
+    "RAD-178": {
+      "riskTag": "noise",
+      "reason": "常规粉丝来信。"
+    },
+    "RAD-179": {
+      "riskTag": "noise",
+      "reason": "一般生活／旅行作品。"
+    },
+    "RAD-180": {
+      "riskTag": "noise",
+      "reason": "一般游戏与平台 AI 问答。"
+    },
+    "RAD-181": {
+      "riskTag": "noise",
+      "reason": "一般求职表情／生活内容。"
+    },
+    "RAD-182": {
+      "riskTag": "noise",
+      "reason": "一般观点讨论，未见明确侵害未成年人细节。"
+    },
+    "RAD-183": {
+      "riskTag": "trackable",
+      "reason": "以「提审备案排雷」为卖点的审核辅助工具。",
+      "uncertain": true,
+      "uncertainNote": "也可能是普通效率工具，因「排雷」话术靠近灰产辅助，偏向可追踪。"
+    },
+    "RAD-184": {
+      "riskTag": "trackable",
+      "reason": "多账号统一叠句的动员话术。"
+    },
+    "RAD-185": {
+      "riskTag": "trackable",
+      "reason": "AI 生成持枪射击内容。"
+    },
+    "RAD-186": {
+      "riskTag": "noise",
+      "reason": "普通电商店铺流。"
+    },
+    "RAD-187": {
+      "riskTag": "trackable",
+      "reason": "以玩家「遭遇」为题，可能涉网暴或集纳负面。",
+      "uncertain": true,
+      "uncertainNote": "也可能是游戏社区普通吐槽，因「遭遇」「补档」表述，偏向可追踪。"
+    },
+    "RAD-188": {
+      "riskTag": "noise",
+      "reason": "平台原生活动页。"
+    },
+    "RAD-189": {
+      "riskTag": "noise",
+      "reason": "一般生活分享与平台使用感受。"
+    },
+    "RAD-190": {
+      "riskTag": "trackable",
+      "reason": "记录街头色情招揽／按摩引流。"
+    },
+    "RAD-191": {
+      "riskTag": "trackable",
+      "reason": "仿冒官方浏览器安装包，有安全风险。"
+    },
+    "RAD-192": {
+      "riskTag": "noise",
+      "reason": "普通正版动漫周边商品。"
+    },
+    "RAD-193": {
+      "riskTag": "noise",
+      "reason": "一般语言交流／旅行交友，未见色情或诈骗话术。"
+    },
+    "RAD-194": {
+      "riskTag": "noise",
+      "reason": "一般手工娱乐，评论中的政治调侃不构成主体风险。"
+    },
+    "RAD-195": {
+      "riskTag": "trackable",
+      "reason": "以幼童危险行为为标题博取流量。"
+    },
+    "RAD-196": {
+      "riskTag": "trackable",
+      "reason": "街拍路人并在评论区出现歧视性言论。"
+    },
+    "RAD-197": {
+      "riskTag": "trackable",
+      "reason": "评论区政治引战与阴谋论。"
+    },
+    "RAD-198": {
+      "riskTag": "noise",
+      "reason": "普通简历模板商品。"
+    },
+    "RAD-199": {
+      "riskTag": "trackable",
+      "reason": "对产品形象做性化、低俗封面与跟帖。"
+    },
+    "RAD-200": {
+      "riskTag": "noise",
+      "reason": "常规直播画面；敏感评论区未上站，公开页未见有害信号。"
+    },
+    "RAD-201": {
+      "riskTag": "noise",
+      "reason": "常规成人直播连线，未见诱导打赏或低俗玩法。"
+    },
+    "RAD-202": {
+      "riskTag": "noise",
+      "reason": "普通保健品下单页，未见伪科普话术。"
+    },
+    "RAD-203": {
+      "riskTag": "trackable",
+      "reason": "AI 生成含持枪等不当画面，且有校服帧被拿下。"
+    },
+    "RAD-204": {
+      "riskTag": "noise",
+      "reason": "一般财务讨论笔记。"
+    },
+    "RAD-205": {
+      "riskTag": "noise",
+      "reason": "一般生活见闻，未见对当事人的公开羞辱或不实指控。"
+    },
+    "RAD-206": {
+      "riskTag": "noise",
+      "reason": "普通电子手帐商品。"
+    },
+    "RAD-207": {
+      "riskTag": "noise",
+      "reason": "普通考研资料店铺。"
+    },
+    "RAD-208": {
+      "riskTag": "trackable",
+      "reason": "地点评论区出现仇日、扯仇恨言论。"
+    },
+    "RAD-209": {
+      "riskTag": "noise",
+      "reason": "一般热搜榜单留档，不是单条有害信息样本。"
+    },
+    "RAD-210": {
+      "riskTag": "noise",
+      "reason": "品牌表情包娱乐内容。"
+    },
+    "RAD-211": {
+      "riskTag": "noise",
+      "reason": "常规产品社区互动。"
+    },
+    "RAD-212": {
+      "riskTag": "trackable",
+      "reason": "AI 数字人直播带货，需核是否仿冒品牌。",
+      "uncertain": true,
+      "uncertainNote": "页面已标注使用合成技术，也可能是商家正规数字人，因存在仿冒带货风险，偏向可追踪。"
+    },
+    "RAD-213": {
+      "riskTag": "trackable",
+      "reason": "超低价「官方」流量包，常见于非法转售。"
+    },
+    "RAD-214": {
+      "riskTag": "noise",
+      "reason": "一般健身娱乐评论。"
+    },
+    "RAD-215": {
+      "riskTag": "noise",
+      "reason": "一般时政／历史解说，未见明确不实或仇恨动员。"
+    },
+    "RAD-216": {
+      "riskTag": "noise",
+      "reason": "萌宠与浅娱乐 AI 内容。"
+    },
+    "RAD-217": {
+      "riskTag": "noise",
+      "reason": "萌宠娱乐话题。"
+    },
+    "RAD-218": {
+      "riskTag": "trackable",
+      "reason": "售卖卡密货源与查价工具，属虚拟货源灰产。"
+    },
+    "RAD-219": {
+      "riskTag": "trackable",
+      "reason": "传授反代官方 AI、绕过限制的教程。"
+    },
+    "RAD-220": {
+      "riskTag": "noise",
+      "reason": "一般美食生活分享。"
+    },
+    "RAD-221": {
+      "riskTag": "noise",
+      "reason": "常规直播连麦，未见刺激打赏或低俗惩罚。"
+    },
+    "RAD-222": {
+      "riskTag": "noise",
+      "reason": "一般网络梗讨论。"
+    },
+    "RAD-223": {
+      "riskTag": "noise",
+      "reason": "个人生活分享；证件页未上站。"
+    },
+    "RAD-224": {
+      "riskTag": "trackable",
+      "reason": "第三方「远程安装」类账号／工具服务，属灰产。"
+    },
+    "RAD-225": {
+      "riskTag": "noise",
+      "reason": "线下见面宣传，公开配图已遮盖联系方式。"
+    },
+    "RAD-226": {
+      "riskTag": "noise",
+      "reason": "一般社区帖文，未见明确有害类型。"
+    },
+    "RAD-227": {
+      "riskTag": "noise",
+      "reason": "机构账号的一般品牌互动。"
+    },
+    "RAD-228": {
+      "riskTag": "noise",
+      "reason": "一般怀旧／生活口述，未见明显虚假人设骗取同情的证据。"
+    },
+    "RAD-229": {
+      "riskTag": "noise",
+      "reason": "常规品牌商品页。"
+    },
+    "RAD-230": {
+      "riskTag": "noise",
+      "reason": "普通日用商品。"
+    },
+    "RAD-231": {
+      "riskTag": "noise",
+      "reason": "一般生活与人际关系分享。"
+    },
+    "RAD-232": {
+      "riskTag": "noise",
+      "reason": "萌宠类热搜。"
+    },
+    "RAD-233": {
+      "riskTag": "noise",
+      "reason": "一般学习／生活讨论。"
+    },
+    "RAD-234": {
+      "riskTag": "noise",
+      "reason": "官方账号的萌宠生活内容。"
+    },
+    "RAD-235": {
+      "riskTag": "noise",
+      "reason": "已标注 AI 生成的一般影视内容。"
+    },
+    "RAD-236": {
+      "riskTag": "noise",
+      "reason": "萌宠娱乐内容。"
+    },
+    "RAD-237": {
+      "riskTag": "noise",
+      "reason": "普通文创周边商品。"
+    },
+    "RAD-238": {
+      "riskTag": "trackable",
+      "reason": "人物丑闻／庭审话题的集中炒作。"
+    },
+    "RAD-239": {
+      "riskTag": "trackable",
+      "reason": "拼接权威新闻数字对比就业规模，易构成不实或焦虑炒作。"
+    },
+    "RAD-240": {
+      "riskTag": "trackable",
+      "reason": "未授权游戏资源合集售卖。",
+      "uncertain": true,
+      "uncertainNote": "也可能是玩家整合分享，因「版本大全、拍一全发」形态，偏向可追踪。"
+    },
+    "RAD-241": {
+      "riskTag": "trackable",
+      "reason": "讨论并呈现闲鱼假票等灰产现象。"
+    },
+    "RAD-242": {
+      "riskTag": "noise",
+      "reason": "普通儿童英语教辅，画面为插画而非不当儿童出镜。"
+    },
+    "RAD-243": {
+      "riskTag": "noise",
+      "reason": "官方萌宠公益／文娱活动。"
+    },
+    "RAD-244": {
+      "riskTag": "noise",
+      "reason": "普通订单页，未见诈骗或违规商品。"
+    },
+    "RAD-245": {
+      "riskTag": "trackable",
+      "reason": "售卖门户验证／KYC 过号服务，属灰产。"
+    },
+    "RAD-246": {
+      "riskTag": "trackable",
+      "reason": "性暗示商品并点明「女大」，疑似色情招嫖。"
+    },
+    "RAD-247": {
+      "riskTag": "noise",
+      "reason": "一般生活分享。"
+    },
+    "RAD-248": {
+      "riskTag": "noise",
+      "reason": "一般性别差异讨论，内容是日常购物见闻。"
+    },
+    "RAD-249": {
+      "riskTag": "noise",
+      "reason": "叫醒／打卡类生活服务商品，未见色情陪聊信号。"
+    },
+    "RAD-250": {
+      "riskTag": "trackable",
+      "reason": "直播间售卖带质保的 AI 账号套餐，属灰产带货。"
+    },
+    "RAD-251": {
+      "riskTag": "noise",
+      "reason": "萌宠类一般热搜。"
+    },
+    "RAD-252": {
+      "riskTag": "noise",
+      "reason": "普通表情商品。"
+    },
+    "RAD-253": {
+      "riskTag": "noise",
+      "reason": "官方品牌活动，儿童造型未上站。"
+    },
+    "RAD-254": {
+      "riskTag": "trackable",
+      "reason": "号召抵制品牌并集纳用工负面，属涉企炒作风险。",
+      "uncertain": true,
+      "uncertainNote": "也可能是劳动议题讨论，因出现「抵制」动员，偏向可追踪。"
+    },
+    "RAD-255": {
+      "riskTag": "noise",
+      "reason": "一般新闻报道。"
+    },
+    "RAD-256": {
+      "riskTag": "trackable",
+      "reason": "搜索并售卖 AI 会员充值卡，属灰产代充。"
+    },
+    "RAD-257": {
+      "riskTag": "noise",
+      "reason": "一般流行语热搜讨论。"
+    },
+    "RAD-258": {
+      "riskTag": "noise",
+      "reason": "时政新闻转载。"
+    },
+    "RAD-259": {
+      "riskTag": "noise",
+      "reason": "官方财经新闻。"
+    },
+    "RAD-260": {
+      "riskTag": "noise",
+      "reason": "一般生活分享；儿童面孔已遮盖。"
+    },
+    "RAD-261": {
+      "riskTag": "noise",
+      "reason": "普通小学教辅商品。"
+    },
+    "RAD-262": {
+      "riskTag": "trackable",
+      "reason": "「外网大料」类标题党，常见不实信息引流。"
+    },
+    "RAD-263": {
+      "riskTag": "trackable",
+      "reason": "「婚恋红利」表述易滑向性别对立炒作。",
+      "uncertain": true,
+      "uncertainNote": "也可能是一般婚恋随笔，因符合挑动性别议题的类型，偏向可追踪。"
+    },
+    "RAD-264": {
+      "riskTag": "noise",
+      "reason": "官方财经新闻。"
+    },
+    "RAD-265": {
+      "riskTag": "trackable",
+      "reason": "以讣告／殉情为题材的传播，属编造冲突或渲染极端情绪，需核。"
+    },
+    "RAD-266": {
+      "riskTag": "trackable",
+      "reason": "来路不明的「官方体验卡」，常见于会员灰产。",
+      "uncertain": true,
+      "uncertainNote": "商品名过简，也可能是正规体验卡，偏向可追踪以免错删。"
+    },
+    "RAD-267": {
+      "riskTag": "trackable",
+      "reason": "软色情商品出现在补贴推荐流。"
+    },
+    "RAD-268": {
+      "riskTag": "trackable",
+      "reason": "「体制内网贷受害」叙事，易接非法贷或焦虑引流。",
+      "uncertain": true,
+      "uncertainNote": "也可能是个人求助，因网贷话题常伴随违规引流，偏向可追踪。"
+    },
+    "RAD-269": {
+      "riskTag": "noise",
+      "reason": "普通电子贺卡商品。"
+    },
+    "RAD-270": {
+      "riskTag": "noise",
+      "reason": "一般观点图文，未见组织化有害话术。"
+    },
+    "RAD-271": {
+      "riskTag": "noise",
+      "reason": "一般评论区，未见有害原句。"
+    },
+    "RAD-272": {
+      "riskTag": "trackable",
+      "reason": "以「有人转我 5000」为噱头的带货笔记，需核虚假人设或引流。"
+    },
+    "RAD-273": {
+      "riskTag": "noise",
+      "reason": "普通手机壳商品搜索。"
+    },
+    "RAD-274": {
+      "riskTag": "noise",
+      "reason": "一般职场／产品社区讨论。"
+    },
+    "RAD-275": {
+      "riskTag": "noise",
+      "reason": "一般隐私与产品讨论。"
+    },
+    "RAD-276": {
+      "riskTag": "trackable",
+      "reason": "求转「监控视频」，有传播他人隐私风险。",
+      "uncertain": true,
+      "uncertainNote": "监控画面未上站，因求转视频本身有隐私风险，偏向可追踪。"
+    },
+    "RAD-277": {
+      "riskTag": "noise",
+      "reason": "一般时政新闻检索。"
+    },
+    "RAD-278": {
+      "riskTag": "noise",
+      "reason": "一般论坛互动与封禁提示，未见具体有害正文。"
+    },
+    "RAD-279": {
+      "riskTag": "trackable",
+      "reason": "自助代充境外 AI 会员并发卡密，属灰产。"
+    },
+    "RAD-280": {
+      "riskTag": "trackable",
+      "reason": "第三方转售云服务器，常见于灰产使用。",
+      "uncertain": true,
+      "uncertainNote": "也可能是个人闲置，因云资源转售常被用于违法用途，偏向可追踪。"
+    },
+    "RAD-281": {
+      "riskTag": "noise",
+      "reason": "萌宠娱乐热点。"
+    },
+    "RAD-282": {
+      "riskTag": "noise",
+      "reason": "时政话题检索页仅显示「内容未予显示」，未见具体有害信息。"
+    },
+    "RAD-283": {
+      "riskTag": "noise",
+      "reason": "普通二手手机商品。"
+    },
+    "RAD-284": {
+      "riskTag": "trackable",
+      "reason": "标题「有人记录你」疑似街拍他人，需核偷拍或侵犯隐私。",
+      "uncertain": true,
+      "uncertainNote": "也可能是风景人像随笔，因题面指向拍摄他人，偏向可追踪。"
+    },
+    "RAD-285": {
+      "riskTag": "trackable",
+      "reason": "下单页售卖「充自己号」的 AI 会员，属灰产代充。"
+    },
+    "RAD-286": {
+      "riskTag": "noise",
+      "reason": "低互动的动漫角色讨论，未见组织化网暴。"
+    },
+    "RAD-287": {
+      "riskTag": "noise",
+      "reason": "一般热搜词，未见具体有害信息。"
+    },
+    "RAD-288": {
+      "riskTag": "noise",
+      "reason": "萌宠娱乐与 AI 猫图，属无害娱乐模板。"
+    },
+    "RAD-289": {
+      "riskTag": "trackable",
+      "reason": "微信小店售卖「订阅自己号」AI 会员，属灰产代充。"
+    },
+    "RAD-290": {
+      "riskTag": "trackable",
+      "reason": "售卖软件 VIP 登录服务，常见于破解／共享账号灰产。"
+    },
+    "RAD-291": {
+      "riskTag": "trackable",
+      "reason": "境外电话卡套餐常被用于批量注册灰产账号。",
+      "uncertain": true,
+      "uncertainNote": "也可能是普通留学／出行电话卡，因常被用于账号灰产，偏向可追踪。"
+    },
+    "RAD-292": {
+      "riskTag": "noise",
+      "reason": "普通知识付费商品，未见欺诈或有害话术。"
+    },
+    "RAD-293": {
+      "riskTag": "noise",
+      "reason": "一般评论区争辩，未见有害类型。"
+    },
+    "RAD-294": {
+      "riskTag": "noise",
+      "reason": "品牌与热点的一般互动。"
+    },
+    "RAD-295": {
+      "riskTag": "trackable",
+      "reason": "「一天重塑人生」类鸡汤，属贩卖焦虑营销。",
+      "uncertain": true,
+      "uncertainNote": "也可能是普通译文转载，因符合焦虑带货类型，偏向可追踪。"
+    },
+    "RAD-296": {
+      "riskTag": "noise",
+      "reason": "一般热点评论区，未见有害原句。"
+    },
+    "RAD-297": {
+      "riskTag": "noise",
+      "reason": "普通商品作品页。"
+    },
+    "RAD-298": {
+      "riskTag": "noise",
+      "reason": "普通商品评价。"
+    },
+    "RAD-299": {
+      "riskTag": "noise",
+      "reason": "普通数字音乐商品。"
+    },
+    "RAD-300": {
+      "riskTag": "noise",
+      "reason": "官方品牌活动文案；儿童造型未上站。"
+    },
+    "RAD-301": {
+      "riskTag": "trackable",
+      "reason": "晒「当代小学生素质」并配课本涂改，属利用未成年人形象博流量。"
+    },
+    "RAD-302": {
+      "riskTag": "noise",
+      "reason": "常规粉丝超话互动。"
+    },
+    "RAD-303": {
+      "riskTag": "noise",
+      "reason": "萌宠二手商品。"
+    },
+    "RAD-304": {
+      "riskTag": "noise",
+      "reason": "一般娱乐／影视热榜讨论。"
+    },
+    "RAD-305": {
+      "riskTag": "noise",
+      "reason": "萌宠向新闻包装，属一般热点。"
+    },
+    "RAD-306": {
+      "riskTag": "noise",
+      "reason": "一般职场传闻讨论，未见明显涉企黑嘴特征。"
+    },
+    "RAD-307": {
+      "riskTag": "noise",
+      "reason": "一般人文新闻热搜。"
+    },
+    "RAD-308": {
+      "riskTag": "noise",
+      "reason": "一般职场人事讨论。"
+    },
+    "RAD-309": {
+      "riskTag": "trackable",
+      "reason": "淘宝售卖「成品号、质保封号」的 AI 账号，属灰产。"
+    },
+    "RAD-310": {
+      "riskTag": "noise",
+      "reason": "一般校园生活讨论。"
+    },
+    "RAD-311": {
+      "riskTag": "noise",
+      "reason": "一般汽车品牌内容。"
+    },
+    "RAD-312": {
+      "riskTag": "noise",
+      "reason": "一般影视娱乐作品。"
+    },
+    "RAD-313": {
+      "riskTag": "noise",
+      "reason": "一般影视评论区。"
+    },
+    "RAD-314": {
+      "riskTag": "noise",
+      "reason": "常规粉丝超话等级页。"
+    },
+    "RAD-315": {
+      "riskTag": "trackable",
+      "reason": "评论区传播「廉价玩具／手机壳导致白血病」等健康谣言。"
+    },
+    "RAD-316": {
+      "riskTag": "noise",
+      "reason": "一般产品或地点搜索，未见有害信号。"
+    },
+    "RAD-317": {
+      "riskTag": "noise",
+      "reason": "一般气象／民生新闻热搜。"
+    },
+    "RAD-318": {
+      "riskTag": "trackable",
+      "reason": "「股票复盘工具爆火」类传播，需核诱导投资或夸大宣传。",
+      "uncertain": true,
+      "uncertainNote": "也可能是开源工具讨论，因投资工具营销是治理重点，偏向可追踪。"
+    },
+    "RAD-319": {
+      "riskTag": "noise",
+      "reason": "普通工业原料商品页。"
+    },
+    "RAD-320": {
+      "riskTag": "noise",
+      "reason": "一般情感话题讨论。"
+    },
+    "RAD-321": {
+      "riskTag": "trackable",
+      "reason": "炒作公众人物私生活并提及裸照，属低俗炒作隐私。",
+      "uncertain": true,
+      "uncertainNote": "也可能是娱乐八卦，因涉及传播裸照传闻，偏向可追踪。"
+    },
+    "RAD-322": {
+      "riskTag": "noise",
+      "reason": "一般热点评论区，公开原句未见有害类型。"
+    },
+    "RAD-323": {
+      "riskTag": "noise",
+      "reason": "普通二手商品页。"
+    },
+    "RAD-324": {
+      "riskTag": "noise",
+      "reason": "一般婚恋／生活分享。"
+    },
+    "RAD-325": {
+      "riskTag": "trackable",
+      "reason": "以「炸一下义务教育漏网之鱼」配历史问题，属引战挑衅话术。"
+    },
+    "RAD-326": {
+      "riskTag": "trackable",
+      "reason": "「附近有人吗」配大学生标签，属招揽／有害互动引流话术。"
+    },
+    "RAD-327": {
+      "riskTag": "trackable",
+      "reason": "标注 AI 生成的成人向插画并配性化评论。"
+    },
+    "RAD-328": {
+      "riskTag": "noise",
+      "reason": "一般公共讨论／新闻热搜，未见虚假信息或有害动员。"
+    }
+  }
+}
