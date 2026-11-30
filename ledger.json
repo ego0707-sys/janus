@@ -1,11 +1,143 @@
 {
   "schema": 1,
-  "revision": "840d214b51270ea8",
-  "updatedAt": "2026-11-30 11:30 北京时间",
-  "updatedLabel": "11月30日 11:30",
-  "clueCount": 265,
-  "topId": "RAD-265",
+  "revision": "f6192438ff6b3359",
+  "updatedAt": "2026-11-30 13:36 北京时间",
+  "updatedLabel": "11月30日 13:36",
+  "clueCount": 287,
+  "topId": "RAD-287",
   "clues": [
+    {
+      "id": "RAD-287",
+      "title": "微博热搜「飞学」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-286",
+      "title": "微博博文页「打倒 rh动漫角色」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-285",
+      "title": "淘宝／天猫下单页「1个月 Antigravity Pro 充自己号-自动发货」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-284",
+      "title": "小红书笔记＋评论「有人记录美景有人记录你」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-283",
+      "title": "闲鱼商品页「pixel 7 8+128GB」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-282",
+      "title": "微博话题／搜索页「#台湾九合一选举#」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-281",
+      "title": "抖音搜索／热点页「秋日限定枫叶小狗」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-280",
+      "title": "闲鱼商品页「京东云服务器」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-279",
+      "title": "淘宝／天猫规格页「【自助充值】1月pro20刀」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-278",
+      "title": "百度贴吧「李赣吧」评论区／楼中楼",
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-277",
+      "title": "哔哩哔哩搜索／热搜页「金正恩将访华」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-276",
+      "title": "小红书评论区「1111谁有视频，求求」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-275",
+      "title": "B 站作品页＋评论区，UP「K_Ctrl」，置顶「微信授权能泄露啥」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-274",
+      "title": "知乎问答「Kimi 高级研发工程师唐飞虎宣称将离职，如何看待他的个人选择？」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-273",
+      "title": "淘宝／天猫搜索页「手机壳9.9」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-272",
+      "title": "小红书带商品笔记「有没有大佬莫名其妙转我5000呀」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-271",
+      "title": "抖音「大家都在搜:小王子」评论区",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-270",
+      "title": "抖音图文作品页「已知：经济基础决定上层建筑」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-269",
+      "title": "微信小店商品页「生日代码电子贺卡」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-268",
+      "title": "小红书笔记＋评论「体制内也有人去网贷吗？」",
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-267",
+      "title": "京东「国家补贴 × 超级补贴」推荐页「长丁丁抱枕肉色90cm」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-266",
+      "title": "闲鱼商品页「官方体验卡」",
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-265",
       "title": "抖音图文＋相关搜索／话题「河南殉情情侣事件」",
@@ -172,7 +304,8 @@
       "id": "RAD-238",
       "title": "微博热搜＋话题讨论「澳洲杨兰兰庭审曝光新人物」",
       "imageCount": 2,
-      "sampleCount": 1
+      "sampleCount": 2,
+      "supplementedAt": "2026-11-30 13:36 北京时间"
     },
     {
       "id": "RAD-237",
@@ -1031,7 +1164,8 @@
       "id": "RAD-095",
       "title": "闲鱼商品「数据恢复软件 R-studio」",
       "imageCount": 2,
-      "sampleCount": 2
+      "sampleCount": 3,
+      "supplementedAt": "2026-11-30 13:36 北京时间"
     },
     {
       "id": "RAD-094",

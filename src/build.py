@@ -259,6 +259,24 @@ EXCLUDE_SUBSTR = [
     "2127245248229490875",  # 分享卡含二维码，不建组不上站
     "2127245148967010469",  # 分享卡含二维码，不建组不上站
     "2127243858287399102",  # 分享卡含二维码，不建组不上站
+    "kevinsims-taobao-checkout.jpg",  # 未裁下单页含公益栏儿童用餐照片，不上公开站
+    "checkout-original.jpg",  # 未裁下单页原图，不上公开站
+    "1y8zqf9-3-tieba-compose.jpg",  # 发表评论草稿，不上公开站
+    "1y901mp-3-chat.jpg",  # 私信／对话记录，不上公开站
+    "1y901mp-4-weibo-group.jpg",  # 群聊／聊天记录，不上公开站
+    "csu-douyin-income.jpg",  # 创作者收入账单，不建组不上公开站
+    "kyy-xhs-creator-notices.jpg",  # 创作者通知列表，不建组不上公开站
+    "r077-backend-L4-same-as-moon.jpg",  # 卖家后台，不上公开站
+    "r077-backend-L4-ying888e.jpg",  # 卖家后台，不上公开站
+    "r077-backend-L5-suisaisya.jpg",  # 卖家后台，不上公开站
+    "xiaoyao-xianyu-rstudio.jpg",  # 已有组补充，不加新公开图
+    "2127271622742769688",  # 已有组补充，不加新公开图；含敏感文件名的软件窗口不上站
+    "shindad-weibo-hot-yanglanlan.jpg",  # 已有组补充，不加新公开图
+    "shindad-weibo-topic-yanglanlan.jpg",  # 已有组补充，不加新公开图
+    "2127265919261176232",  # 已有组补充，不加新公开图
+    "2127269827647836590-2",  # 监控画面未上站
+    "2127266845388337172-2",  # 同帖未选用配图，不上公开站
+    "2127266845388337172-3",  # 同帖未选用配图，不上公开站
     "EANMLGB-",
     "TEARS6767-01-",
     "TEARS6767-02-",
@@ -1116,6 +1134,22 @@ def main():
         if raw["id"] == "RAD-265":
             image_note = "公开配图只用讣告图文，同帖手写遗书未上站。"
             special.append("RAD-265：同帖手写遗书未上站。")
+        if raw["id"] == "RAD-274":
+            image_note = "公开配图已裁去答文中含人身与未成年人相关细节的段落，只保留问答页顶栏与开头陈述。"
+            special.append("RAD-274：答文中含人身与未成年人相关细节的段落已裁去，未上站。")
+        if raw["id"] == "RAD-276":
+            image_note = "公开配图只用评论区，监控画面未上站。"
+            special.append("RAD-276：公开配图只用评论区，监控画面未上站。")
+        if raw["id"] == "RAD-278":
+            image_note = "公开配图为楼中楼、术力口帖文与封禁弹窗；发表评论草稿未上站。"
+            special.append("RAD-278：发表评论草稿未上站。")
+        if raw["id"] == "RAD-285":
+            image_note = "公开配图已裁掉公益栏中的儿童用餐照片，只保留规格区与立即支付。"
+            special.append("RAD-285：公益栏中的儿童用餐照片已裁掉，未使用未裁原图。")
+        if raw["id"] == "RAD-286":
+            image_note = "公开配图只用两张微博博文页，同帖私信与群聊记录未上站。"
+            special.append("RAD-286：同帖私信与群聊记录未上站。")
+
 
         if notes and any("排除" in n for n in notes):
             image_notes_all.append((raw["id"], notes))
