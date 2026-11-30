@@ -1040,17 +1040,38 @@ def extract_js_json(html: str, const_name: str):
 ALLOWED_RISK_TAGS = {"trackable", "noise"}
 
 
-def load_risk_tags() -> dict[str, str]:
-    """Stable public field riskTag; values are only trackable or noise."""
+def load_risk_tags() -> tuple[dict[str, str], dict[str, list[str]], dict]:
+    """Stable public fields: riskTag (trackable/noise) and riskPoints."""
     data = json.loads(RISK_TAGS.read_text(encoding="utf-8"))
     tags = data.get("tags") or {}
-    out = {}
+    vocab = data.get("vocabulary") or {}
+    noise_reasons = set(data.get("noiseReasons") or [])
+    out_tags = {}
+    out_points = {}
     for cid, item in tags.items():
-        tag = item.get("riskTag") if isinstance(item, dict) else item
+        if not isinstance(item, dict):
+            raise SystemExit(f"risk-tags.json {cid} must be an object")
+        tag = item.get("riskTag")
+        points = item.get("riskPoints") or []
         if tag not in ALLOWED_RISK_TAGS:
             raise SystemExit(f"invalid riskTag for {cid}: {tag!r}")
-        out[cid] = tag
-    return out
+        if not isinstance(points, list) or not points or any(not str(p).strip() for p in points):
+            raise SystemExit(f"riskPoints missing or blank for {cid}")
+        points = [str(p).strip() for p in points]
+        if any(x in "".join(points) for x in ("可追踪", "噪声")):
+            raise SystemExit(f"riskPoints must not repeat 可追踪/噪声: {cid}")
+        if len(points) > 2:
+            raise SystemExit(f"riskPoints too many for {cid}")
+        if tag == "trackable":
+            bad = [p for p in points if p not in vocab]
+            if bad:
+                raise SystemExit(f"riskPoints not in vocabulary for {cid}: {bad}")
+        else:
+            if len(points) != 1 or points[0] not in noise_reasons:
+                raise SystemExit(f"noise riskPoints must be one set phrase: {cid}")
+        out_tags[cid] = tag
+        out_points[cid] = points
+    return out_tags, out_points, data
 
 
 def keep_update_requested() -> bool:
@@ -1092,7 +1113,7 @@ def main():
     raw_clues = raw_data["clues"]
     meta_in = raw_data["meta"]
     previous = load_previous_clues()
-    risk_tags = load_risk_tags()
+    risk_tags, risk_points, _risk_meta = load_risk_tags()
     raw_ids = {c["id"] for c in raw_clues}
     missing = sorted(raw_ids - set(risk_tags))
     extra = sorted(set(risk_tags) - raw_ids)
@@ -1337,6 +1358,7 @@ def main():
         if tag not in ALLOWED_RISK_TAGS:
             raise SystemExit(f"missing riskTag for {raw['id']}")
         clue["riskTag"] = tag
+        clue["riskPoints"] = list(risk_points[raw["id"]])
         sample_count = published_sample_count(raw, len(keys))
         clue["imageCount"] = len(keys)
         clue["sampleCount"] = sample_count
@@ -1465,6 +1487,10 @@ def main():
         raise SystemExit("每条线索必须且只能有一个 riskTag（trackable 或 noise）")
     if any(c.get("status") != "待站内回查" for c in clues):
         raise SystemExit("不得改动公开状态「待站内回查」")
+    if any(not c.get("riskPoints") for c in clues):
+        raise SystemExit("每条线索的风险点不能为空")
+    if "风险标签" in html:
+        raise SystemExit("详情字段应使用「风险点」，不要保留「风险标签」")
 
     OUT.write_text(html, encoding="utf-8")
 
@@ -1493,6 +1519,7 @@ def main():
                 "id": c["id"],
                 "title": c.get("title") or "",
                 "riskTag": c.get("riskTag") or "",
+                "riskPoints": list(c.get("riskPoints") or []),
                 "imageCount": c.get("imageCount") or 0,
                 "sampleCount": c.get("sampleCount") or 0,
                 **({"supplementedAt": c["supplementedAt"]} if c.get("supplementedAt") else {}),
