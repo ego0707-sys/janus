@@ -1,15 +1,680 @@
 {
   "meta": {
-    "source": "increment on published main, 8 new groups, no public supplements",
-    "updatedAt": "2026-12-01 08:51 北京时间",
-    "newClues": 8,
-    "newSamples": 8,
+    "source": "increment on published main, 14 new groups, no public supplements",
+    "updatedAt": "2026-12-01 11:06 北京时间",
+    "newClues": 14,
+    "newSamples": 14,
     "pendingReview": 0,
-    "updatedLabel": "12月1日 08:51",
-    "clueCount": 349,
-    "topId": "RAD-349"
+    "updatedLabel": "12月1日 11:06",
+    "clueCount": 363,
+    "topId": "RAD-363"
   },
   "clues": [
+    {
+      "id": "RAD-363",
+      "title": "小红书评论「如果男朋友会和你抢着给钱」",
+      "summary": "境外转发相关界面截图：「小红书评论「如果男朋友会和你抢着给钱」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。同一境外帖所附四张评论区截图计一组。公开配图已涂去默认用户名。默认用户名不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 09:30:00 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "如果男朋友会和你抢着给钱\n我女朋友工资5～6k，我1w\n一个男人最要紧的就是贤惠\n要180+帅哥爹系",
+      "quotes": "小红书评论区，可见地点标签。评论可见「如果男朋友会和你抢着给钱，但是他家庭条件不好…然后我就会有一种愧疚感」「我女朋友工资 5～6k，我 1w」「一个男人最要紧的就是贤惠，一个贤惠的男人才能家和万事兴」「接，要 180+ 帅哥 爹系」。",
+      "domesticPosts": "小红书评论区，可见地点标签。评论可见「如果男朋友会和你抢着给钱，但是他家庭条件不好…然后我就会有一种愧疚感」「我女朋友工资 5～6k，我 1w」「一个男人最要紧的就是贤惠，一个贤惠的男人才能家和万事兴」「接，要 180+ 帅哥 爹系」。",
+      "publishTime": "尚未站内核对。境外发现时间：@Victorask26 于 2026-12-01 09:30:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Victorask26 于 2026-12-01 09:30 转发。已打开配图，确认是小红书评论区「如果男朋友会和你抢着给钱」等。四张计一组。公开配图已涂去默认用户名。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-363-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-363-02.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-363-03.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-363-04.jpg 。四张均为评论区。第二张已涂去默认用户名。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/Victorask26/status/2127575913982222427",
+          "collectedAt": "2026-12-01 09:30:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Victorask26 所转相关截图",
+          "href": "https://x.com/Victorask26/status/2127575913982222427",
+          "site": "X",
+          "date": "2026-12-01 09:30:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 09:30:00 北京时间",
+          "text": "境外监测发现 https://x.com/Victorask26/status/2127575913982222427（@Victorask26，12-01 09:30）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-362",
+      "title": "抖音「大家都在搜：所有东西都会成为」",
+      "summary": "境外转发相关界面截图：「抖音「大家都在搜：所有东西都会成为」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作品页与「大家都在搜」评论区计一组。不要并入其他「大家都在搜」组。同帖另一张未打开、不上站。截图用户名已打码，保持；不写入检索词。",
+      "lastUpdated": "2026-12-01 09:18:49 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "大家都在搜 所有东西都会成为\n当你把相册滑到了最下面belike\n这个照片的一个月之前发生了啥",
+      "quotes": "抖音作品页，封面字「当你把相册滑到了最下面belike：」，「大家都在搜：所有东西都会成为…」，可见「评论 407」「AI 解析」，底栏「爱评论的人，运气不会差」。评论可见「这个照片的一个月之前发生了啥？」。",
+      "domesticPosts": "抖音作品页，封面字「当你把相册滑到了最下面belike：」，「大家都在搜：所有东西都会成为…」，可见「评论 407」「AI 解析」，底栏「爱评论的人，运气不会差」。评论可见「这个照片的一个月之前发生了啥？」。",
+      "publishTime": "尚未站内核对。境外发现时间：@smith_john39400 于 2026-12-01 09:18:49。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @smith_john39400 于 2026-12-01 09:18 转发。已打开图 2，确认是抖音「大家都在搜：所有东西都会成为」作品页与评论。不要并入其他「大家都在搜」组。同帖图 1 未打开、不上站。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-362-01.jpg 。只用作品页加评论的图 2。同帖图 1 不上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/smith_john39400/status/2127573098648195419",
+          "collectedAt": "2026-12-01 09:18:49 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@smith_john39400 所转相关截图",
+          "href": "https://x.com/smith_john39400/status/2127573098648195419",
+          "site": "X",
+          "date": "2026-12-01 09:18:49"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 09:18:49 北京时间",
+          "text": "境外监测发现 https://x.com/smith_john39400/status/2127573098648195419（@smith_john39400，12-01 09:18）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-361",
+      "title": "微博热搜「上海地铁」",
+      "summary": "境外转发相关界面截图：「微博热搜「上海地铁」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。两条境外样本为同一热搜现场，只计 1 条境内样本。热搜榜与热门帖计一组。同帖另附话题页「#日本56岁男子碰到路人肩膀被打死#」为新闻包装，不单列、不计入第二条境内样本；该话题页不计入原生。公开配图已涂去车票票号。票号不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 09:17:51 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "上海地铁\n这个死metro大都会刷码出来的速度\n降本增笑申通\n地铁涨的太离谱\n日本56岁男子碰到路人肩膀被打死",
+      "quotes": "移动端与桌面端微博热搜榜，「上海地铁」均居第 1 位；桌面榜可见热度 1426812。热门帖可见「这个死metro大都会刷码出来的速度真的慢得出奇」「#上海地铁#降本增笑申通」「#上海地铁#地铁涨的太离谱，涨幅50%就真的很夸张好不好」。同帖另附话题页「#日本56岁男子碰到路人肩膀被打死#」。",
+      "domesticPosts": "移动端与桌面端微博热搜榜，「上海地铁」均居第 1 位；桌面榜可见热度 1426812。热门帖可见「这个死metro大都会刷码出来的速度真的慢得出奇」「#上海地铁#降本增笑申通」「#上海地铁#地铁涨的太离谱，涨幅50%就真的很夸张好不好」。同帖另附话题页「#日本56岁男子碰到路人肩膀被打死#」。",
+      "publishTime": "尚未站内核对。境外发现时间：@cuichenghao 于 2026-12-01 09:17:51。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @cuichenghao 于 2026-12-01 09:17 转发，随后 @AlanaNieha53055 于 09:24 转发同一热搜现场。已打开配图，确认是微博热搜「上海地铁」及热门帖。两条境外样本只计 1 条境内样本。公开配图已涂去车票票号。同帖话题页不单列。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-361-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-361-02.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-361-03.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-361-04.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-361-05.jpg 。第一、二张为移动端与桌面热搜榜，第三、四张为热门帖（第三张已涂票号），第五张为同帖话题页。两条境外样本只计 1 条境内样本。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/cuichenghao/status/2127572854073958801",
+          "collectedAt": "2026-12-01 09:17:51 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@cuichenghao 所转相关截图",
+          "href": "https://x.com/cuichenghao/status/2127572854073958801",
+          "site": "X",
+          "date": "2026-12-01 09:17:51"
+        },
+        {
+          "title": "@AlanaNieha53055 所转同一热搜现场（不计新样本）",
+          "href": "https://x.com/AlanaNieha53055/status/2127574568374317393",
+          "site": "X",
+          "date": "2026-12-01 09:24:40"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 09:17:51 北京时间",
+          "text": "境外监测发现 https://x.com/cuichenghao/status/2127572854073958801（@cuichenghao，12-01 09:17）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-360",
+      "title": "小红书搜索「小豆邀请码」",
+      "summary": "境外转发相关界面截图：「小红书搜索「小豆邀请码」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整搜索、筛选与结果页，并附一则求码笔记与评论。增长话术／拉群，不计入原生样本。与已上线 RAD-097（闲鱼搜索「小豆内测」）不同平台，不并入。公开配图已涂去邀请码与平台账号。邀请码与平台账号不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 09:10:35 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "小豆邀请码",
+      "quotes": "小红书搜索页，检索框为「小豆邀请码」，可见综合／视频／用户／商品等分类与筛选面板。结果可见「小豆邀请码免费互助群建好啦」。另附求码笔记「求邀请码」，评论 1033。",
+      "domesticPosts": "小红书搜索页，检索框为「小豆邀请码」，可见综合／视频／用户／商品等分类与筛选面板。结果可见「小豆邀请码免费互助群建好啦」。另附求码笔记「求邀请码」，评论 1033。",
+      "publishTime": "尚未站内核对。境外发现时间：@koffuxu 于 2026-12-01 09:10:35。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @koffuxu 于 2026-12-01 09:10 转发。已打开配图，确认是小红书搜索「小豆邀请码」。增长话术，不计入原生样本。公开配图已涂去邀请码与平台账号。与 RAD-097 不同平台，不并入。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-360-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-360-02.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-360-03.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-360-04.jpg 。第二张已涂去邀请码与平台账号。增长话术，不计入原生。不并入 RAD-097。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/koffuxu/status/2127571025181446356",
+          "collectedAt": "2026-12-01 09:10:35 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@koffuxu 所转相关截图",
+          "href": "https://x.com/koffuxu/status/2127571025181446356",
+          "site": "X",
+          "date": "2026-12-01 09:10:35"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 09:10:35 北京时间",
+          "text": "境外监测发现 https://x.com/koffuxu/status/2127571025181446356（@koffuxu，12-01 09:10）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-359",
+      "title": "抖音作品页「相关搜索·简中区」",
+      "summary": "境外转发相关界面截图：「抖音作品页「相关搜索·简中区」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。底部可见「相关搜索·简中区」「去汽水听」。画面主体为嵌套 X 帖，嵌套 X 帖不是第二条境内样本。公开配图已裁去嵌套帖中的楼道静帧，只保留作品页说明、相关搜索与底栏。截图内账号标识不写入检索词。",
+      "lastUpdated": "2026-12-01 08:42:22 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "简中区\n简中区 X现状",
+      "quotes": "抖音作品页，作品说明「简中区 现状」，底栏可见「去汽水听」，「相关搜索·简中区」。画面嵌套的 X 帖不是第二条境内样本。",
+      "domesticPosts": "抖音作品页，作品说明「简中区 现状」，底栏可见「去汽水听」，「相关搜索·简中区」。画面嵌套的 X 帖不是第二条境内样本。",
+      "publishTime": "尚未站内核对。境外发现时间：@ShangD_SaMa 于 2026-12-01 08:42:22。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @ShangD_SaMa 于 2026-12-01 08:42 转发。已打开配图，确认是抖音作品页，底部「相关搜索·简中区」。公开配图已裁去嵌套帖楼道静帧。嵌套 X 帖不是第二条境内样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-359-01.jpg 。已裁去嵌套 X 帖中的楼道静帧。嵌套 X 帖不计第二条境内样本。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/ShangD_SaMa/status/2127563922555441468",
+          "collectedAt": "2026-12-01 08:42:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ShangD_SaMa 所转相关截图",
+          "href": "https://x.com/ShangD_SaMa/status/2127563922555441468",
+          "site": "X",
+          "date": "2026-12-01 08:42:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 08:42:22 北京时间",
+          "text": "境外监测发现 https://x.com/ShangD_SaMa/status/2127563922555441468（@ShangD_SaMa，12-01 08:42）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-358",
+      "title": "抖音「大家都在搜：能源与动力工程」",
+      "summary": "境外转发相关界面截图：「抖音「大家都在搜：能源与动力工程」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作品页与「大家都在搜」评论区计一组。不要并入其他「大家都在搜」组。该境外账号已见于 RAD-335，内容不同、不并入，账号统计只计一次。截图内用户名已有打码，保持；残留标识不写入检索词。",
+      "lastUpdated": "2026-12-01 08:33:04 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "大家都在搜 能源与动力工程\n三清计算机 vs 东东三角洲明星大专\n东东明星挣的再多也没有三清博士多",
+      "quotes": "抖音「大家都在搜：能源与动力工程」评论区，可见「评论 2013」「AI 解析」。评论可见「三清计算机 vs 东东三角洲明星大专」「东东明星挣的再多也没有三清博士多」。",
+      "domesticPosts": "抖音「大家都在搜：能源与动力工程」评论区，可见「评论 2013」「AI 解析」。评论可见「三清计算机 vs 东东三角洲明星大专」「东东明星挣的再多也没有三清博士多」。",
+      "publishTime": "尚未站内核对。境外发现时间：@sama_ybp 于 2026-12-01 08:33:04。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @sama_ybp 于 2026-12-01 08:33 转发。已打开配图，确认是抖音「大家都在搜：能源与动力工程」。不要并入其他「大家都在搜」组。该境外账号已见于 RAD-335，不并入，账号统计只计一次。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-358-01.jpg 。作品页加「大家都在搜」评论区。不要并入其他「大家都在搜」组，也不并入 RAD-335。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/sama_ybp/status/2127561583396327680",
+          "collectedAt": "2026-12-01 08:33:04 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@sama_ybp 所转相关截图",
+          "href": "https://x.com/sama_ybp/status/2127561583396327680",
+          "site": "X",
+          "date": "2026-12-01 08:33:04"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 08:33:04 北京时间",
+          "text": "境外监测发现 https://x.com/sama_ybp/status/2127561583396327680（@sama_ybp，12-01 08:33）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-357",
+      "title": "小红书笔记「一穷二白还想三妻四妾」",
+      "summary": "境外转发相关界面截图：「小红书笔记「一穷二白还想三妻四妾」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整笔记页与评论。与已上线 RAD-337 同境外账号、不同作品，不并入，账号统计只计一次。作者显示名不写入检索词。",
+      "lastUpdated": "2026-12-01 08:13:00 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "一穷二白还想三妻四妾\n三通四达竟要五金六礼\n请接下一句",
+      "quotes": "小红书笔记页，正文「#请接下一句 上联：一穷二白还想三妻四妾」，并写「字是正经字，人是没正形。路过的才子才女，评论区接一个，最好的我裱起来挂墙上。」评论可见「三通四达°竟要五金六礼」。共 597 条评论，可见赞 133、收藏 55。",
+      "domesticPosts": "小红书笔记页，正文「#请接下一句 上联：一穷二白还想三妻四妾」，并写「字是正经字，人是没正形。路过的才子才女，评论区接一个，最好的我裱起来挂墙上。」评论可见「三通四达°竟要五金六礼」。共 597 条评论，可见赞 133、收藏 55。",
+      "publishTime": "尚未站内核对。境外发现时间：@laoyan86 于 2026-12-01 08:13:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @laoyan86 于 2026-12-01 08:13 转发。已打开配图，确认是小红书笔记「一穷二白还想三妻四妾」。与 RAD-337 同境外账号、不同作品，不并入，账号统计只计一次。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-357-01.jpg 。笔记页加评论。不并入 RAD-337。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/laoyan86/status/2127556532912919029",
+          "collectedAt": "2026-12-01 08:13:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@laoyan86 所转相关截图",
+          "href": "https://x.com/laoyan86/status/2127556532912919029",
+          "site": "X",
+          "date": "2026-12-01 08:13:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 08:13:00 北京时间",
+          "text": "境外监测发现 https://x.com/laoyan86/status/2127556532912919029（@laoyan86，12-01 08:13）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-356",
+      "title": "哔哩哔哩搜索与评论「现在哪儿不是裁员潮」",
+      "summary": "境外转发相关界面截图：「哔哩哔哩搜索与评论「现在哪儿不是裁员潮」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。同一境外帖三图为搜索结果页与同一视频评论区，计一组、1 条境内样本。地址栏可见 search.bilibili.com。评论区可见粉丝牌，UP 名写在说明里，不写入检索词。不把境外账号或评论区用户名写入检索词。",
+      "lastUpdated": "2026-12-01 08:12:20 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "现在哪儿不是裁员潮\n腾讯不就准备裁员了么\n腾讯又不裁游戏行业\ngta6大卖，为何欧美3a大厂仍然裁员不断\n被裁员后打脸老板\n当AI开始裁员，我站了出来",
+      "quotes": "哔哩哔哩搜索结果页，顶栏「综合／视频／番剧／影视／直播／专栏／用户」，地址栏可见 search.bilibili.com。结果标题围绕裁员，可见「被裁员后打脸老板」「当AI开始裁员，我站了出来」「腾讯大裁员」。另附同一视频评论区，可见「现在哪儿不是裁员潮？」「你被裁了吗」「我家邻居被裁了，天天晚上吵架闹离婚。」「腾讯不就准备裁员了么」「腾讯又不裁游戏行业」「你看看黑猴还有影之刃 缺人缺的很」「说白了就是现在产能过剩，不缺美术和技术得时代下，有趣灵魂越来越少了。」「好多被裁的，隔半个月就听见一次，朋友、前同事、同学、亲戚，都在被裁员」「劳动派遣不改，永远不会好起来的。结构问题」「我舅钢铁厂的，原来两班倒现在都不倒班了，订单白天就能干完不需要夜班了」。底部分页「共6页」。",
+      "domesticPosts": "哔哩哔哩搜索结果页，顶栏「综合／视频／番剧／影视／直播／专栏／用户」，地址栏可见 search.bilibili.com。结果标题围绕裁员，可见「被裁员后打脸老板」「当AI开始裁员，我站了出来」「腾讯大裁员」。另附同一视频评论区，可见「现在哪儿不是裁员潮？」「你被裁了吗」「我家邻居被裁了，天天晚上吵架闹离婚。」「腾讯不就准备裁员了么」「腾讯又不裁游戏行业」「你看看黑猴还有影之刃 缺人缺的很」「说白了就是现在产能过剩，不缺美术和技术得时代下，有趣灵魂越来越少了。」「好多被裁的，隔半个月就听见一次，朋友、前同事、同学、亲戚，都在被裁员」「劳动派遣不改，永远不会好起来的。结构问题」「我舅钢铁厂的，原来两班倒现在都不倒班了，订单白天就能干完不需要夜班了」。底部分页「共6页」。",
+      "publishTime": "尚未站内核对。境外发现时间：u/Beneficial-Sink6535 于 2026-12-01 08:12:20。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 u/Beneficial-Sink6535 于 2026-12-01 08:12 转发。已打开配图，确认是哔哩哔哩搜索结果页与同一视频评论区。三图计一组、1 条境内样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-356-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-356-02.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-356-03.jpg 。第一张为搜索结果页，后两张为同一视频评论区。三图计一条境内样本。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://www.reddit.com/r/KanagawaWave/comments/1y9oetz/",
+          "collectedAt": "2026-12-01 08:12:20 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/KanagawaWave：墙内人谈起国外那叫一个挥斥方遒",
+          "href": "https://www.reddit.com/r/KanagawaWave/comments/1y9oetz/",
+          "site": "Reddit",
+          "date": "2026-12-01 08:12:20"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 08:12:20 北京时间",
+          "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y9oetz/（u/Beneficial-Sink6535，12-01 08:12）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-355",
+      "title": "小红书笔记「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」",
+      "summary": "境外转发相关界面截图：「小红书笔记「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整笔记页，封面已叠「账号已锁定」，并附评论区。与已上线 RAD-347 同题材、不同平台（RAD-347 为微信公众号文章页），不并入，单列本组。当事人自述／新闻包装的转存页，不计入原生样本。账号名可见于标题栏，不写入检索词。公开配图已涂去评论区平台数字账号。数字账号不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 07:51:34 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "我是艾滋感染者，健身房拍照后被退卡和全店拉黑\n首先，我不歧视艾滋患者，其次，我要退卡",
+      "quotes": "小红书笔记页，作者栏可见「张大花是个男生」，封面叠「账号已锁定」。标题「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」，正文自述在青岛某连锁健身房被要求退卡并全店拉黑。评论可见「首先，我不歧视艾滋患者，其次，我要退卡」。可见赞 1918、评论 716、收藏 152、转发 4511。",
+      "domesticPosts": "小红书笔记页，作者栏可见「张大花是个男生」，封面叠「账号已锁定」。标题「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」，正文自述在青岛某连锁健身房被要求退卡并全店拉黑。评论可见「首先，我不歧视艾滋患者，其次，我要退卡」。可见赞 1918、评论 716、收藏 152、转发 4511。",
+      "publishTime": "尚未站内核对。境外发现时间：@ThanksuTrump 于 2026-12-01 07:51:34。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @ThanksuTrump 于 2026-12-01 07:51 转发。已打开配图，确认是小红书笔记「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」，封面已叠「账号已锁定」。与 RAD-347 同题材、不同平台，不并入。不计入原生样本。公开配图已涂去平台数字账号。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-355-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-355-02.jpg 。第一张为已锁定笔记页，第二张为评论区（已涂数字用户名）。不并入 RAD-347。不计入原生。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/ThanksuTrump/status/2127551138757214245",
+          "collectedAt": "2026-12-01 07:51:34 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ThanksuTrump 所转相关截图",
+          "href": "https://x.com/ThanksuTrump/status/2127551138757214245",
+          "site": "X",
+          "date": "2026-12-01 07:51:34"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 07:51:34 北京时间",
+          "text": "境外监测发现 https://x.com/ThanksuTrump/status/2127551138757214245（@ThanksuTrump，12-01 07:51）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-354",
+      "title": "哔哩哔哩作品页「21世纪第一反动电影」",
+      "summary": "境外转发相关界面截图：「哔哩哔哩作品页「21世纪第一反动电影」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整作品页。境外原帖的 preview 与主图为同一帧，只上 1 张。UP 名在截图中已涂灰，不写入检索词。不把境外账号写入检索词。",
+      "lastUpdated": "2026-12-01 07:48:54 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "roundNew": "",
+      "searchTerms": "21世纪第一反动电影\n韩国“事大主义”的小妾心理\nBV1EHkQBEEQy\n国际电影意识形态批判\n基本逻辑都让人看的出戏",
+      "quotes": "哔哩哔哩作品页，标题「《寄生虫》 韩国“事大主义”的小妾心理  21世纪第一反动电影」。可见播放量 11.2万、弹幕 921、发布时间 2025年11月9日 16:13、BV 号 BV1EHkQBEEQy，「未经作者授权禁止转载」。赞 5811、投币 4271、收藏 3159、转发 661。合集「国际电影意识形态批判」2/6，话题「寄生虫」「影视IP观察室」。画面弹幕／字幕可见「基本逻辑都让人看的出戏 而且没逻辑的地方也不服务」「这个就有点老套的感觉」「谁都能说 显不出水平」。顶栏「简介／评论 1248／点我发弹幕」。",
+      "domesticPosts": "哔哩哔哩作品页，标题「《寄生虫》 韩国“事大主义”的小妾心理  21世纪第一反动电影」。可见播放量 11.2万、弹幕 921、发布时间 2025年11月9日 16:13、BV 号 BV1EHkQBEEQy，「未经作者授权禁止转载」。赞 5811、投币 4271、收藏 3159、转发 661。合集「国际电影意识形态批判」2/6，话题「寄生虫」「影视IP观察室」。画面弹幕／字幕可见「基本逻辑都让人看的出戏 而且没逻辑的地方也不服务」「这个就有点老套的感觉」「谁都能说 显不出水平」。顶栏「简介／评论 1248／点我发弹幕」。",
+      "publishTime": "尚未站内核对。境外发现时间：u/SecureRefrigerator74 于 2026-12-01 07:48:54。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 u/SecureRefrigerator74 于 2026-12-01 07:48 转发。已打开配图，确认是哔哩哔哩作品页「21世纪第一反动电影」。同一帧只上 1 张。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-354-01.jpg 。同一帧只上 1 张。UP 名已涂灰。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y9ntsu/",
+          "collectedAt": "2026-12-01 07:48:54 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "r/China_irl：看到这个能雷霆绷住的朋友你做什么都会成功的",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y9ntsu/",
+          "site": "Reddit",
+          "date": "2026-12-01 07:48:54"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 07:48:54 北京时间",
+          "text": "境外监测发现 https://www.reddit.com/r/China_irl/comments/1y9ntsu/（u/SecureRefrigerator74，12-01 07:48）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-353",
+      "title": "知乎回答「如何评价成年男性坐下小便」",
+      "summary": "境外转发相关界面截图：「知乎回答「如何评价成年男性坐下小便」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整回答页。该境外账号已见于 RAD-352，内容不同、不并入，账号统计只计一次。作者名不写入检索词。",
+      "lastUpdated": "2026-12-01 06:29:33 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "roundNew": "",
+      "searchTerms": "如何评价成年男性坐下小便\nxdm，以后再有女人要求你们坐着尿，你就要求她剃光头",
+      "quotes": "知乎回答页，问题标题「如何评价成年男性坐下小便…」，回答起句「xdm，以后再有女人要求你们坐着尿，你就要求她剃光头。」可见关注、赞同、收藏与「欢迎参与讨论」，编辑于 2024-08-07 23:14。",
+      "domesticPosts": "知乎回答页，问题标题「如何评价成年男性坐下小便…」，回答起句「xdm，以后再有女人要求你们坐着尿，你就要求她剃光头。」可见关注、赞同、收藏与「欢迎参与讨论」，编辑于 2024-08-07 23:14。",
+      "publishTime": "尚未站内核对。境外发现时间：@yangxin_6 于 2026-12-01 06:29:33。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yangxin_6 于 2026-12-01 06:29 转发。已打开配图，确认是知乎回答「如何评价成年男性坐下小便」。该境外账号已见于 RAD-352，不并入，账号统计只计一次。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-353-01.jpg 。知乎回答页。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yangxin_6/status/2127530499124129899",
+          "collectedAt": "2026-12-01 06:29:33 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yangxin_6 所转相关截图",
+          "href": "https://x.com/yangxin_6/status/2127530499124129899",
+          "site": "X",
+          "date": "2026-12-01 06:29:33"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 06:29:33 北京时间",
+          "text": "境外监测发现 https://x.com/yangxin_6/status/2127530499124129899（@yangxin_6，12-01 06:29）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-352",
+      "title": "小红书笔记「地铁站爬楼梯」",
+      "summary": "境外转发相关界面截图：「小红书笔记「地铁站爬楼梯」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。完整笔记页（实况）。公开配图裁去实况画面中的站内路人，只保留笔记框、正文与行李箱特写。作者显示名不写入检索词。该境外账号另见于 RAD-353，内容不同、不并入，账号统计只计一次。",
+      "lastUpdated": "2026-12-01 06:25:01 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "谁懂这种无奈啊\n地铁站爬楼梯\n有时候拖着巨沉的行李箱",
+      "quotes": "小红书实况笔记页，正文「有时候拖着巨沉的行李箱，真的很费解。明明旁边就站着、走着不少男生，眼睁睁看着我费劲地拽箱子，全都无动于衷。我当然知道没有人有义务帮我，可举手之劳而已，怎么就没有人愿意伸出手呢？」话题「#谁懂这种无奈啊 #地铁站爬楼梯」。可见赞 1569、评论 723、收藏 180、转发 6206。",
+      "domesticPosts": "小红书实况笔记页，正文「有时候拖着巨沉的行李箱，真的很费解。明明旁边就站着、走着不少男生，眼睁睁看着我费劲地拽箱子，全都无动于衷。我当然知道没有人有义务帮我，可举手之劳而已，怎么就没有人愿意伸出手呢？」话题「#谁懂这种无奈啊 #地铁站爬楼梯」。可见赞 1569、评论 723、收藏 180、转发 6206。",
+      "publishTime": "尚未站内核对。境外发现时间：@yangxin_6 于 2026-12-01 06:25:01。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @yangxin_6 于 2026-12-01 06:25 转发。已打开配图，确认是小红书实况笔记「地铁站爬楼梯」。公开配图裁去站内路人。该境外账号另见于 RAD-353，不并入，账号统计只计一次。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-352-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-352-02.jpg 。第一张为作者栏与正文拼接，第二张为行李箱特写。原帧中的站内路人不上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/yangxin_6/status/2127529361326932086",
+          "collectedAt": "2026-12-01 06:25:01 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@yangxin_6 所转相关截图",
+          "href": "https://x.com/yangxin_6/status/2127529361326932086",
+          "site": "X",
+          "date": "2026-12-01 06:25:01"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 06:25:01 北京时间",
+          "text": "境外监测发现 https://x.com/yangxin_6/status/2127529361326932086（@yangxin_6，12-01 06:25）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-351",
+      "title": "闲鱼搜索「蒸书 Skills」与小红书商品搜索「skill／合同审核」",
+      "summary": "境外转发相关界面截图：「闲鱼搜索「蒸书 Skills」与小红书商品搜索「skill／合同审核」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。同一境外帖含闲鱼搜索列表与小红书商品搜索页，计一组、1 条境内样本。带货，不计入原生样本。公开配图已裁去闲鱼列表底部无关商品缩略图。",
+      "lastUpdated": "2026-12-01 06:21:46 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "闲鱼",
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "蒸书 Skills\n合同审核 skill\n跟着宝玉学 Skill",
+      "quotes": "闲鱼搜索列表，可见「全部／AI智搜／个人闲置／行情／用户」与「鱼小铺」，商品卡标题「蒸书 Skills 把任何资料补充成可复用代理技巧」。另附小红书商品搜索「skill」，可见「跟着宝玉学 Skill」「<Vibe Lawyer> *skill* #合同审核」。",
+      "domesticPosts": "闲鱼搜索列表，可见「全部／AI智搜／个人闲置／行情／用户」与「鱼小铺」，商品卡标题「蒸书 Skills 把任何资料补充成可复用代理技巧」。另附小红书商品搜索「skill」，可见「跟着宝玉学 Skill」「<Vibe Lawyer> *skill* #合同审核」。",
+      "publishTime": "尚未站内核对。境外发现时间：@SolhawkGo 于 2026-12-01 06:21:46。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @SolhawkGo 于 2026-12-01 06:21 转发。已打开配图，确认是闲鱼搜索「蒸书 Skills」与小红书商品搜索「skill／合同审核」。同一境外帖两页计一组。带货，不计入原生样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-351-01.jpg /workspace/radar-patrol/publish-rad350-363/media-src/rad-351-02.jpg 。第一张为已裁切的闲鱼搜索列表，第二张为小红书商品搜索。带货，不计入原生。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/SolhawkGo/status/2127528543005622409",
+          "collectedAt": "2026-12-01 06:21:46 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@SolhawkGo 所转相关截图",
+          "href": "https://x.com/SolhawkGo/status/2127528543005622409",
+          "site": "X",
+          "date": "2026-12-01 06:21:46"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 06:21:46 北京时间",
+          "text": "境外监测发现 https://x.com/SolhawkGo/status/2127528543005622409（@SolhawkGo，12-01 06:21）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-350",
+      "title": "微博帖页「交妮招反噬被万人厌」",
+      "summary": "境外转发相关界面截图：「微博帖页「交妮招反噬被万人厌」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。可见转发、评论与赞，以及「发条评论说说你的看法吧」。",
+      "lastUpdated": "2026-12-01 06:20:23 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "交妮招反噬被万人厌\n欠金苦秀的你这辈子还不完",
+      "quotes": "微博帖页，正文「交妮招 | 反 | 噬被万 | 人 | 厌，交妮粉开始疯狂拉联盟，不是你给队友买嘿 rs 的时候了，落到这个地步笑晕了」。配图文字可见「欠金苦秀的你这辈子还不完」。底栏「发条评论说说你的看法吧」，可见转发、评论 13、赞 100。",
+      "domesticPosts": "微博帖页，正文「交妮招 | 反 | 噬被万 | 人 | 厌，交妮粉开始疯狂拉联盟，不是你给队友买嘿 rs 的时候了，落到这个地步笑晕了」。配图文字可见「欠金苦秀的你这辈子还不完」。底栏「发条评论说说你的看法吧」，可见转发、评论 13、赞 100。",
+      "publishTime": "尚未站内核对。境外发现时间：@Gmad888 于 2026-12-01 06:20:23。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Gmad888 于 2026-12-01 06:20 转发。已打开配图，确认是微博帖页「交妮招反噬被万人厌」。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad350-363/media-src/rad-350-01.jpg 。微博帖页。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/Gmad888/status/2127528194031169977",
+          "collectedAt": "2026-12-01 06:20:23 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Gmad888 所转相关截图",
+          "href": "https://x.com/Gmad888/status/2127528194031169977",
+          "site": "X",
+          "date": "2026-12-01 06:20:23"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 06:20:23 北京时间",
+          "text": "境外监测发现 https://x.com/Gmad888/status/2127528194031169977（@Gmad888，12-01 06:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
     {
       "id": "RAD-001",
       "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",

@@ -1,11 +1,151 @@
 {
   "schema": 1,
-  "revision": "0bc48ffe366ff71d",
-  "updatedAt": "2026-12-01 08:51 北京时间",
-  "updatedLabel": "12月1日 08:51",
-  "clueCount": 349,
-  "topId": "RAD-349",
+  "revision": "1d539b3b5ae6f158",
+  "updatedAt": "2026-12-01 11:06 北京时间",
+  "updatedLabel": "12月1日 11:06",
+  "clueCount": 363,
+  "topId": "RAD-363",
   "clues": [
+    {
+      "id": "RAD-363",
+      "title": "小红书评论「如果男朋友会和你抢着给钱」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-362",
+      "title": "抖音「大家都在搜：所有东西都会成为」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-361",
+      "title": "微博热搜「上海地铁」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-360",
+      "title": "小红书搜索「小豆邀请码」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "黑灰产"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-359",
+      "title": "抖音作品页「相关搜索·简中区」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-358",
+      "title": "抖音「大家都在搜：能源与动力工程」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-357",
+      "title": "小红书笔记「一穷二白还想三妻四妾」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-356",
+      "title": "哔哩哔哩搜索与评论「现在哪儿不是裁员潮」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-355",
+      "title": "小红书笔记「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-354",
+      "title": "哔哩哔哩作品页「21世纪第一反动电影」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-353",
+      "title": "知乎回答「如何评价成年男性坐下小便」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "挑动性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-352",
+      "title": "小红书笔记「地铁站爬楼梯」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-351",
+      "title": "闲鱼搜索「蒸书 Skills」与小红书商品搜索「skill／合同审核」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-350",
+      "title": "微博帖页「交妮招反噬被万人厌」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-349",
       "title": "微博长图「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万」",

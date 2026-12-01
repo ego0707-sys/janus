@@ -3353,6 +3353,120 @@
       "reason": "讲述他人运营账号涨粉的见闻，尚未达到违规引流营销或黑灰产的词表情形，按生活见闻分享处理；不确定，请复核。",
       "oldTag": "noise",
       "uncertain": true
+    },
+    "RAD-363": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "婚恋与金钱的评论区讨论，未见明确对立动员，按一般热点讨论处理，与 RAD-337 口径相近。",
+      "oldTag": "noise"
+    },
+    "RAD-362": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "作品页与「大家都在搜」评论区的暗示性讨论，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-361": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "地铁票价与刷码体验的热搜及用户帖，按一般热点讨论处理。同帖新闻话题页不单列、不计入原生。",
+      "oldTag": "noise"
+    },
+    "RAD-360": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "黑灰产"
+      ],
+      "reason": "搜索页集中发布与转售邀请码、拉互助群，与已上线闲鱼「小豆内测」卖邀请码组同一类黑灰产交易。",
+      "oldTag": "trackable"
+    },
+    "RAD-359": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "作品页以「简中区」相关搜索呈现搬运内容，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-358": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "「大家都在搜」评论区比较学校与游戏代打收入，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-357": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "对联游戏笔记与评论，虽涉及两性话题，但未见明确的对立动员，按一般热点讨论处理，与 RAD-337 口径相近。",
+      "oldTag": "noise"
+    },
+    "RAD-356": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "搜索结果与评论讨论裁员现象，按一般社会热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-355": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "同一公众号文章故事在小红书上的转存笔记，不计入原生，按一般新闻转载处理，与 RAD-347 口径一致。",
+      "oldTag": "noise"
+    },
+    "RAD-354": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "影视作品评论页，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-353": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "挑动性别对立"
+      ],
+      "reason": "回答以对等报复口吻讨论两性卫生习惯，偏向挑动性别对立；也可能仍属一般热点讨论。不确定，请复核。",
+      "oldTag": "trackable",
+      "uncertain": true
+    },
+    "RAD-352": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "作者在地铁站拖行李箱的实况笔记，属于生活见闻分享。",
+      "oldTag": "noise"
+    },
+    "RAD-351": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "reason": "闲鱼与小红书上售卖 AI Skill 资料包，按普通商品交易处理；若视为灰产技能转售，也可能靠近违规引流营销。不确定，请复核。",
+      "oldTag": "noise",
+      "uncertain": true
+    },
+    "RAD-350": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "饭圈争吵帖页，按一般热点讨论处理。",
+      "oldTag": "noise"
     }
   }
 }
