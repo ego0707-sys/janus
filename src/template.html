@@ -1127,6 +1127,144 @@
       .industry-item-row { grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; }
       .industry.is-collapsed .industry-pair:nth-child(n+2) { display: none; }
     }
+    /* 发现时间筛选：紧凑排印体选项，放在搜索框与风险领域筛选之间 */
+    .time-filters-wrap { margin-top: 14px; }
+    .time-filters {
+      display: flex;
+      align-items: baseline;
+      gap: 14px 18px;
+      flex-wrap: wrap;
+    }
+    .time-filters-kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #7A7368;
+      flex: 0 0 auto;
+      line-height: 1.3;
+      padding-bottom: 6px;
+    }
+    .time-filters-opts {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0 2px;
+      min-width: 0;
+    }
+    .time-filter {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: #5C574F;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 4px 10px 6px;
+      cursor: pointer;
+      line-height: 1.3;
+      border-bottom: 1px solid transparent;
+      border-radius: 0;
+    }
+    .time-filter:hover { color: #12141A; }
+    .time-filter.is-on {
+      color: #12141A;
+      font-weight: 600;
+      border-bottom-color: #C4A35A;
+    }
+    .time-filter-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 400;
+      letter-spacing: 0;
+      opacity: 0.72;
+      margin-left: 5px;
+    }
+    .time-custom {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 10px;
+    }
+    .time-filters-wrap.is-custom .time-custom { display: flex; }
+    .time-custom-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #7A7368;
+    }
+    .time-custom-shell {
+      position: relative;
+      display: inline-grid;
+      align-items: center;
+      min-width: 9.5em;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.18);
+    }
+    .time-filters-wrap.is-custom .time-custom-shell:focus-within {
+      border-bottom-color: #C4A35A;
+    }
+    .time-custom-value,
+    .time-custom-shell input[type="date"] {
+      grid-area: 1 / 1;
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      padding: 3px 2px 5px;
+    }
+    .time-custom-value {
+      font-variant-numeric: tabular-nums;
+      color: #12141A;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .time-custom-shell input[type="date"] {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: transparent;
+      caret-color: transparent;
+      cursor: pointer;
+      width: 100%;
+      min-width: 0;
+      color-scheme: light;
+    }
+    .time-custom-shell input[type="date"]:focus { outline: none; }
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit,
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit-text,
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit-year-field,
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit-month-field,
+    .time-custom-shell input[type="date"]::-webkit-datetime-edit-day-field {
+      color: transparent;
+    }
+    .time-custom-shell input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .time-custom-sep {
+      color: #C4A35A;
+      letter-spacing: 0;
+      font-size: 13px;
+    }
+    @media (max-width: 800px) {
+      .time-filters-wrap { margin-top: 12px; }
+      .time-filters {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .time-filters-kicker { padding-bottom: 0; }
+      .time-filter { padding: 4px 8px 6px; }
+    }
   </style>
 </head>
 <body>
@@ -1281,6 +1419,91 @@
     const UNTAGGED_FILTER = "untagged";
     let riskFilter = "all";
 
+    let timeFilter = "all";
+    let customStart = "";
+    let customEnd = "";
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+    function beijingDateISO(ms) {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date(ms));
+      const get = (t) => parts.find((p) => p.type === t).value;
+      return get("year") + "-" + get("month") + "-" + get("day");
+    }
+    function beijingTodayISO() {
+      return beijingDateISO(Date.now());
+    }
+    function addDaysISO(iso, n) {
+      const bits = String(iso).split("-").map(Number);
+      const dt = new Date(Date.UTC(bits[0], bits[1] - 1, bits[2] + n));
+      return dt.getUTCFullYear() + "-" + pad2(dt.getUTCMonth() + 1) + "-" + pad2(dt.getUTCDate());
+    }
+    function formatDateLabel(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "";
+      return Number(m[1]) + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
+    }
+    function corpusDateSpan() {
+      let min = "";
+      let max = "";
+      for (const c of CLUES) {
+        const ms = parseFound(c.foundAt);
+        if (!ms) continue;
+        const day = beijingDateISO(ms);
+        if (!min || day < min) min = day;
+        if (!max || day > max) max = day;
+      }
+      const today = beijingTodayISO();
+      return { min: min || today, max: max && max > today ? max : today };
+    }
+    function matchesSearch(c, q) {
+      const needle = (q == null ? query : q).trim().toLowerCase();
+      if (!needle) return true;
+      const tags = domainTagsOf(c);
+      /* 检索字段须与改动前 filteredClues 中的 blob 一致。若当前模板已另有字段，保留那些字段。 */
+      const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
+      return blob.includes(needle);
+    }
+    function matchesRisk(c, filter) {
+      const risk = filter == null ? riskFilter : filter;
+      const tags = domainTagsOf(c);
+      if (risk === UNTAGGED_FILTER) return !tags.length;
+      if (risk !== "all") return tags.indexOf(risk) >= 0;
+      return true;
+    }
+    function inTimeRange(c, filter, start, end) {
+      const which = filter == null ? timeFilter : filter;
+      const from = start == null ? customStart : start;
+      const to = end == null ? customEnd : end;
+      const ms = parseFound(c.foundAt);
+      if (!ms) return false;
+      const day = beijingDateISO(ms);
+      const today = beijingTodayISO();
+      if (which === "all") return true;
+      if (which === "today") return day === today;
+      if (which === "days3") {
+        return day >= addDaysISO(today, -2) && day <= today;
+      }
+      if (which === "custom") {
+        if (!from || !to) return true;
+        if (from > to) return false;
+        return day >= from && day <= to;
+      }
+      return true;
+    }
+    function ensureCustomDates() {
+      if (customStart && customEnd) return;
+      const span = corpusDateSpan();
+      if (!customStart) customStart = span.min;
+      if (!customEnd) customEnd = span.max;
+    }
+
     function domainTagsOf(c) {
       return (c && Array.isArray(c.domainTags)) ? c.domainTags : [];
     }
@@ -1300,10 +1523,12 @@
     }
 
     function riskCounts() {
-      const counts = { all: CLUES.length, untagged: 0 };
+      const counts = { all: 0, untagged: 0 };
       for (const name of DOMAIN_TAGS) counts[name] = 0;
       for (const c of CLUES) {
+        if (!matchesSearch(c) || !inTimeRange(c)) continue;
         const tags = domainTagsOf(c);
+        counts.all++;
         if (!tags.length) counts.untagged++;
         for (const name of tags) {
           if (Object.prototype.hasOwnProperty.call(counts, name)) counts[name]++;
@@ -1360,18 +1585,7 @@
     }
 
     function filteredClues() {
-      const q = query.trim().toLowerCase();
-      const rows = CLUES.filter((c) => {
-        const tags = domainTagsOf(c);
-        if (riskFilter === UNTAGGED_FILTER) {
-          if (tags.length) return false;
-        } else if (riskFilter !== "all") {
-          if (tags.indexOf(riskFilter) < 0) return false;
-        }
-        if (!q) return true;
-        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
-        return blob.includes(q);
-      });
+      const rows = CLUES.filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c));
       return rows.slice().sort((a, b) => {
         const dt = parseFound(b.foundAt) - parseFound(a.foundAt);
         if (dt !== 0) return dt;
@@ -1603,6 +1817,7 @@
         ${industryHtmlA()}
         <div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
+          ${timeFiltersHtml()}
           ${riskFiltersHtml()}
         </div>
         <div class="list" id="clue-list"></div>`;
@@ -1611,6 +1826,7 @@
     function refreshList() {
       const list = document.getElementById("clue-list");
       if (list) list.innerHTML = listRowsHtml();
+      syncFilterChrome();
     }
 
     // The list DOM is replaced while a clue is open. Keep the browse position
@@ -1685,6 +1901,120 @@
       input.addEventListener("input", function (e) {
         if (composing || e.isComposing) return;
         query = e.target.value;
+        refreshList();
+      });
+    }
+
+    function timeCounts() {
+      const counts = { all: 0, today: 0, days3: 0, custom: 0 };
+      const customReady = !!(customStart && customEnd);
+      for (const c of CLUES) {
+        if (!matchesRisk(c) || !matchesSearch(c)) continue;
+        counts.all++;
+        if (inTimeRange(c, "today")) counts.today++;
+        if (inTimeRange(c, "days3")) counts.days3++;
+        if (customReady && inTimeRange(c, "custom", customStart, customEnd)) counts.custom++;
+      }
+      if (!customReady) counts.custom = counts.all;
+      return counts;
+    }
+
+    function timeButtonsHtml() {
+      const counts = timeCounts();
+      const items = [
+        ["all", "全部", counts.all],
+        ["today", "今日", counts.today],
+        ["days3", "近 3 日", counts.days3],
+        ["custom", "自选", timeFilter === "custom" && customStart && customEnd ? counts.custom : ""]
+      ];
+      return items.map(([id, label, n]) => {
+        const on = timeFilter === id ? " is-on" : "";
+        const pressed = timeFilter === id ? "true" : "false";
+        const count = n === "" ? "" : `<span class="time-filter-count" data-time-count="${esc(id)}">${n}</span>`;
+        return `<button type="button" class="time-filter${on}" data-time-filter="${esc(id)}" aria-pressed="${pressed}">${esc(label)}${count}</button>`;
+      }).join("");
+    }
+
+    function timeCustomHtml() {
+      const span = corpusDateSpan();
+      const max = span.max;
+      const start = customStart || "";
+      const end = customEnd || "";
+      return `<div class="time-custom">
+        <label class="time-custom-field"><span>起</span><span class="time-custom-shell"><span class="time-custom-value" data-time-start-label aria-hidden="true">${esc(formatDateLabel(start))}</span><input type="date" data-time-start min="${esc(span.min)}" max="${esc(max)}" value="${esc(start)}" aria-label="起" /></span></label>
+        <span class="time-custom-sep" aria-hidden="true">–</span>
+        <label class="time-custom-field"><span>止</span><span class="time-custom-shell"><span class="time-custom-value" data-time-end-label aria-hidden="true">${esc(formatDateLabel(end))}</span><input type="date" data-time-end min="${esc(span.min)}" max="${esc(max)}" value="${esc(end)}" aria-label="止" /></span></label>
+      </div>`;
+    }
+
+    function timeFiltersHtml() {
+      return `<div class="time-filters-wrap${timeFilter === "custom" ? " is-custom" : ""}">
+        <div class="time-filters" role="group" aria-label="按发现时间筛选">
+          <span class="time-filters-kicker" title="${esc(FOUND_TIP)}">发现时间</span>
+          <div class="time-filters-opts">${timeButtonsHtml()}</div>
+        </div>
+        ${timeCustomHtml()}
+      </div>`;
+    }
+
+    function syncFilterChrome(root) {
+      const scope = root || document;
+      const wrap = scope.querySelector(".time-filters-wrap");
+      if (wrap) wrap.classList.toggle("is-custom", timeFilter === "custom");
+      const tCounts = timeCounts();
+      scope.querySelectorAll("[data-time-filter]").forEach((el) => {
+        const id = el.getAttribute("data-time-filter");
+        const on = id === timeFilter;
+        el.classList.toggle("is-on", on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+        const slot = el.querySelector("[data-time-count]");
+        if (slot) {
+          if (id === "custom" && !(customStart && customEnd)) slot.textContent = "";
+          else slot.textContent = String(tCounts[id] ?? "");
+        }
+      });
+      const start = scope.querySelector("[data-time-start]");
+      const end = scope.querySelector("[data-time-end]");
+      const startLabel = scope.querySelector("[data-time-start-label]");
+      const endLabel = scope.querySelector("[data-time-end-label]");
+      if (start && customStart && start.value !== customStart) start.value = customStart;
+      if (end && customEnd && end.value !== customEnd) end.value = customEnd;
+      if (startLabel) startLabel.textContent = formatDateLabel(customStart || (start && start.value) || "");
+      if (endLabel) endLabel.textContent = formatDateLabel(customEnd || (end && end.value) || "");
+      const rCounts = riskCounts();
+      scope.querySelectorAll("[data-risk-filter]").forEach((el) => {
+        const id = el.getAttribute("data-risk-filter");
+        const n = id === "all" ? rCounts.all : id === UNTAGGED_FILTER ? rCounts.untagged : (rCounts[id] || 0);
+        const slot = el.querySelector(".risk-filter-count");
+        if (slot) slot.textContent = String(n);
+      });
+    }
+
+    function selectTimeFilter(next) {
+      if (next === "custom") ensureCustomDates();
+      if (next !== timeFilter) timeFilter = next;
+      syncFilterChrome();
+      refreshList();
+    }
+
+    function bindTimeFilters(root) {
+      const scope = root || document;
+      const wrap = scope.querySelector(".time-filters-wrap");
+      if (!wrap || wrap.dataset.bound === "1") return;
+      wrap.dataset.bound = "1";
+      wrap.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-time-filter]");
+        if (!btn) return;
+        selectTimeFilter(btn.getAttribute("data-time-filter") || "all");
+      });
+      wrap.addEventListener("change", function (e) {
+        const start = e.target.closest("[data-time-start]");
+        const end = e.target.closest("[data-time-end]");
+        if (!start && !end) return;
+        if (start) customStart = start.value || "";
+        if (end) customEnd = end.value || "";
+        timeFilter = "custom";
+        syncFilterChrome(scope);
         refreshList();
       });
     }
@@ -2043,6 +2373,7 @@
           bindSearch(input);
         }
         bindFilters(app);
+        bindTimeFilters(app);
         bindIndustry(app);
         refreshList();
         syncOverlays();
