@@ -1265,6 +1265,220 @@
       .time-filters-kicker { padding-bottom: 0; }
       .time-filter { padding: 4px 8px 6px; }
     }
+
+    /* Site nav: 线索目录 / 经验分享 */
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 22px 0 0;
+    }
+    .site-nav a {
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: #7A7368;
+      text-decoration: none;
+      padding: 4px 0 8px;
+      border-bottom: 1px solid transparent;
+    }
+    .site-nav a:hover { color: #12141A; text-decoration: none; }
+    .site-nav a.is-on {
+      color: #12141A;
+      font-weight: 600;
+      border-bottom-color: rgba(196, 163, 90, 0.9);
+    }
+
+    /* 经验分享 pages, scoped to avoid catalog clashes */
+    .share-page { min-height: 40vh; }
+    .share-page .page-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; margin: 36px 0 8px;
+    }
+    .share-page .page-title { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+    .share-page .dek { margin-top: 10px; font-size: 15px; line-height: 1.7; color: #5C574F; max-width: 38em; }
+    .share-page .btn-primary {
+      border: 0; background: #12141A; color: #F7F4EE; font-size: 15px;
+      padding: 9px 18px; cursor: pointer; border-radius: 980px; white-space: nowrap;
+    }
+    .share-page .btn-primary:disabled { opacity: 0.55; cursor: default; }
+    .share-page .btn-secondary {
+      border: 1px solid rgba(18, 20, 26, 0.16);
+      background: #F7F4EE; color: #12141A; font-size: 15px;
+      padding: 8px 16px; cursor: pointer; border-radius: 980px; white-space: nowrap;
+    }
+    .share-page .tabs { display: flex; gap: 8px; margin: 28px 0 4px; }
+    .share-page .tab {
+      appearance: none; border: 1px solid rgba(18, 20, 26, 0.10); background: #F7F4EE;
+      color: #5C574F; font-size: 13px; letter-spacing: 0.04em; padding: 6px 12px;
+      border-radius: 980px; cursor: pointer; line-height: 1.3;
+    }
+    .share-page .tab.is-on { background: #12141A; color: #F7F4EE; border-color: #12141A; }
+    .share-page .list { margin-top: 12px; }
+    .share-page .row {
+      display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      padding: 22px 4px; border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      cursor: pointer;
+    }
+    .share-page .row:hover .row-title { color: #1A3A5C; }
+    .share-page .row-title { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; }
+    .share-page .row-meta { margin-top: 6px; font-size: 14px; color: #7A7368; }
+    .share-page .status { font-size: 13px; letter-spacing: 0.04em; white-space: nowrap; }
+    .share-page .status-ask { color: #1A3A5C; font-weight: 600; }
+    .share-page .status-wait { color: #8E7340; }
+    .share-page .status-done { color: #5C574F; }
+    .share-page .back { display: inline-block; margin: 28px 0 0; font-size: 14px; color: #7A7368; text-decoration: none; }
+    .share-page .back:hover { color: #12141A; }
+    .share-page .form { margin-top: 28px; display: flex; flex-direction: column; gap: 22px; max-width: 760px; }
+    .share-page label.field-label { display: block; font-size: 13px; letter-spacing: 0.06em; color: #5C574F; margin-bottom: 8px; }
+    .share-page .input, .share-page .textarea {
+      display: block; width: 100%; border: 1px solid rgba(18, 20, 26, 0.08);
+      background: #F7F4EE; border-radius: 12px; padding: 12px 18px;
+      font-size: 17px; color: #12141A; outline: none; font-family: inherit;
+    }
+    .share-page .textarea { min-height: 200px; resize: vertical; line-height: 1.7; }
+    .share-page .hint { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #7A7368; }
+    .share-page .uploads { display: flex; gap: 12px; flex-wrap: wrap; }
+    .share-page .thumb, .share-page .upload-add {
+      width: 120px; height: 120px; border-radius: 10px;
+      background: #E3DDD3; color: #7A7368; font-size: 13px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      letter-spacing: 0.04em; overflow: hidden; position: relative;
+    }
+    .share-page .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .share-page .thumb-remove {
+      position: absolute; top: 6px; right: 6px; border: 0; background: rgba(18,20,26,0.72);
+      color: #F7F4EE; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 22px;
+    }
+    .share-page .upload-add {
+      border: 1px dashed rgba(18, 20, 26, 0.2); background: #F7F4EE; color: #5C574F; cursor: pointer;
+    }
+    .share-page .form-actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+    .share-page .form-note { font-size: 13px; color: #7A7368; }
+    .share-page .form-error { font-size: 14px; color: #8E3A2F; }
+    .share-page .article-head { margin: 32px 0 0; }
+    .share-page .kicker { font-size: 13px; letter-spacing: 0.06em; color: #7A7368; }
+    .share-page .article-title { margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; }
+    .share-page .article-meta { margin-top: 10px; font-size: 14px; color: #7A7368; }
+    .share-page .article-meta .status { margin-left: 12px; }
+    .share-page .xp-body { margin-top: 28px; font-size: 17px; line-height: 1.8; color: #3A3834; max-width: 42em; }
+    .share-page .xp-body p + p { margin-top: 1em; }
+    .share-page .figs { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .share-page .fig {
+      width: 200px; height: 140px; border-radius: 10px; background: #E3DDD3;
+      overflow: hidden;
+    }
+    .share-page .fig img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .share-page .thread { margin-top: 40px; max-width: 760px; padding-top: 8px; }
+    .share-page .thread-label { font-size: 13px; letter-spacing: 0.08em; color: #7A7368; margin-bottom: 14px; }
+    .share-page .turn { padding: 20px 22px; border-radius: 14px; margin-bottom: 12px; }
+    .share-page .turn-alan { background: #EEF2F6; border: 1px solid rgba(26, 58, 92, 0.10); }
+    .share-page .turn-me { background: #F7F4EE; border: 1px solid rgba(18, 20, 26, 0.06); }
+    .share-page .turn-who { font-size: 12px; letter-spacing: 0.08em; color: #1A3A5C; margin-bottom: 8px; }
+    .share-page .turn-me .turn-who { color: #5C574F; }
+    .share-page .turn-body { font-size: 16px; line-height: 1.75; color: #3A3834; white-space: pre-wrap; }
+    .share-page .turn-pending { outline: 1px solid rgba(26, 58, 92, 0.18); }
+    .share-page .reply {
+      margin-top: 8px; padding: 18px 22px 20px;
+      background: #F7F4EE; border: 1px solid rgba(18, 20, 26, 0.08);
+      border-radius: 14px;
+    }
+    .share-page .reply .textarea { min-height: 96px; background: #FFFcf7; }
+    .share-page .reply-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 12px; }
+    .share-page .banner {
+      margin-top: 28px; padding: 18px 22px;
+      background: #EEF2F6; border: 1px solid rgba(26, 58, 92, 0.10);
+      border-radius: 14px; max-width: 760px;
+    }
+    .share-page .banner p { font-size: 15px; line-height: 1.7; color: #3A3834; }
+    .share-page .banner-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .share-page .empty { margin: 36px 4px; font-size: 15px; color: #7A7368; line-height: 1.7; }
+    .share-page .gate {
+      margin: 48px 0; max-width: 28em;
+    }
+    .share-page .gate p { font-size: 16px; line-height: 1.75; color: #5C574F; }
+    .share-page .row-file {
+      display: grid; grid-template-columns: 36px 1fr auto; gap: 14px;
+      align-items: center; padding: 20px 4px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08); cursor: pointer;
+    }
+    .share-page .row-file:hover .row-title { color: #1A3A5C; }
+    .share-page .file-icon {
+      width: 36px; height: 42px; border: 1px solid rgba(18, 20, 26, 0.10);
+      background: #FFFcf7; border-radius: 6px; position: relative;
+      box-shadow: 0 1px 0 rgba(18, 20, 26, 0.04);
+    }
+    .share-page .file-icon::before {
+      content: ""; position: absolute; top: 0; right: 0;
+      border-width: 0 9px 9px 0; border-style: solid; border-color: #E3DDD3 #EFECE6;
+    }
+    .share-page .file-icon .ext {
+      position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+      font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      font-size: 8px; font-weight: 700; letter-spacing: 0.02em; color: #1A3A5C;
+    }
+    .share-page .file-chip {
+      font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      font-size: 12px; font-weight: 600; letter-spacing: 0;
+      color: #1A3A5C; background: #EEF2F6;
+      border: 1px solid rgba(26, 58, 92, 0.12); border-radius: 6px; padding: 2px 8px;
+    }
+    .share-page .file-path {
+      margin: 28px 0 0; display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap; font-size: 13px; color: #7A7368; letter-spacing: 0.01em;
+    }
+    .share-page .file-path .sep { color: #C4B8A4; }
+    .share-page .file-path .leaf {
+      color: #12141A; font-weight: 600;
+      font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      letter-spacing: 0; white-space: nowrap;
+    }
+    .share-page .file-head { margin: 16px 0 0; }
+    .share-page .file-title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .share-page .file-title { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; }
+    .share-page .file-meta { margin-top: 10px; font-size: 14px; color: #7A7368; }
+    .share-page .file-frame {
+      margin-top: 24px; background: #FFFcf7; border: 1px solid rgba(18, 20, 26, 0.10);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 rgba(18, 20, 26, 0.03);
+    }
+    .share-page .file-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 10px 16px; background: #F3EFE6; border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .share-page .file-bar-name {
+      display: flex; align-items: center; gap: 8px;
+      font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      font-size: 13px; font-weight: 600; color: #12141A;
+    }
+    .share-page .file-dot { width: 8px; height: 8px; border-radius: 50%; background: #8E7340; flex: 0 0 8px; }
+    .share-page .file-bar-note { font-size: 12px; color: #7A7368; letter-spacing: 0.04em; }
+    .share-page .md { padding: 0 0 28px; font-size: 15.5px; line-height: 1.7; color: #2C2A26; }
+    .share-page .fm {
+      margin: 0 0 8px; padding: 18px 28px 16px; background: #F4F1EA;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.06);
+      font-family: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      font-size: 13px; line-height: 1.65; color: #3A3834; white-space: pre-wrap;
+    }
+    .share-page .fm .key { color: #1A3A5C; }
+    .share-page .fm .punct { color: #9A8F7D; }
+    .share-page .fm .val { color: #2C2A26; }
+    .share-page .md-body { padding: 8px 28px 0; max-width: 52em; }
+    .share-page .md h1 { font-size: 22px; font-weight: 650; letter-spacing: -0.03em; margin: 20px 0 14px; line-height: 1.3; }
+    .share-page .md h2 {
+      font-size: 15px; font-weight: 650; letter-spacing: -0.01em;
+      margin: 26px 0 10px; color: #12141A; padding-bottom: 6px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .share-page .md p { margin: 0 0 12px; }
+    .share-page .md ol, .share-page .md ul { margin: 0 0 12px; padding: 0 0 0 1.35em; }
+    .share-page .md li { margin: 0 0 8px; padding-left: 2px; }
+    .share-page .md li::marker { color: #8E7340; font-weight: 600; }
+    .share-page .md .src { margin-top: 28px; font-size: 13px; color: #7A7368; line-height: 1.6; }
+    .share-page .draft-md { margin-top: 24px; }
+    @media (max-width: 720px) {
+      .share-page .page-head { flex-direction: column; align-items: flex-start; }
+      .share-page .fig { width: 100%; max-width: 240px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1814,6 +2028,7 @@
             <div id="account-slot">${accountHtml()}</div>
           </div>
         </header>
+        ${siteNavHtml("catalog")}
         ${industryHtmlA()}
         <div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
@@ -2318,6 +2533,7 @@
             </a>
           </div>
         </header>
+        ${siteNavHtml("catalog")}
         <header class="case-head">
           <div class="detail-idline">
             <div class="detail-id">${esc(c.id)}</div>
@@ -2355,6 +2571,11 @@
     }
 
     function render() {
+      const share = typeof sharePath === "function" ? sharePath() : null;
+      if (share) {
+        renderShare(share);
+        return;
+      }
       const id = currentId();
       const clue = id && CLUES.find((c) => c.id === id);
       const app = document.getElementById("app");
@@ -2653,13 +2874,7 @@
       item.unread = false;
       pendingReads.add(item.id);
       if (!cbApp) return;
-      cbApp.callFunction({
-        name: "markNoticeRead",
-        data: { id: item.id }
-      }).then((res) => {
-        const result = fnResult(res);
-        if (!result || result.ok !== true) throw new Error("read");
-      }).catch(() => {
+      callFn("markNoticeRead", { id: item.id }).catch(() => {
         pendingReads.delete(item.id);
         item.unread = true;
         syncOverlays();
@@ -2734,10 +2949,38 @@
       syncOverlays();
     }
 
+    function unwrapFnPayload(value) {
+      if (typeof value === "string") {
+        const text = value.trim();
+        if (!text) return null;
+        try { value = JSON.parse(text); } catch (err) { return null; }
+      }
+      return value && typeof value === "object" ? value : null;
+    }
+
     function fnResult(res) {
       if (!res || typeof res !== "object") return null;
-      if (res.result && typeof res.result === "object") return res.result;
-      return res;
+      if (res.error && res.data == null && !res.result && !res.ok) return null;
+      const payload = unwrapFnPayload(res.data) || res;
+      const direct = unwrapFnPayload(payload.result);
+      if (direct) return direct;
+      if (payload && (payload.ok === true || payload.ok === false || payload.notices || payload.action)) return payload;
+      if (res.result != null) return unwrapFnPayload(res.result);
+      return payload;
+    }
+
+    async function callFn(name, data) {
+      if (!cbApp) throw new Error("sdk");
+      const res = await cbApp.callFunction({ name: name, data: data || {}, parse: true });
+      if (res && res.error && !res.result && !res.data) {
+        throw new Error((res.error && (res.error.message || res.error)) || "fn");
+      }
+      const result = fnResult(res);
+      if (!result || result.ok !== true) {
+        const code = result && result.error;
+        throw new Error(code || "fn");
+      }
+      return result;
     }
 
     function authOf(app) {
@@ -2753,9 +2996,7 @@
     }
 
     async function fetchNotices() {
-      const res = await cbApp.callFunction({ name: "listNotices", data: {} });
-      const result = fnResult(res);
-      if (!result || result.ok !== true) throw new Error("list");
+      const result = await callFn("listNotices", {});
       return result.notices || [];
     }
 
@@ -2777,15 +3018,10 @@
     }
 
     async function ensureUser(user) {
-      const res = await cbApp.callFunction({
-        name: "ensureUser",
-        data: {
-          displayName: clipText(displayNameOf(user), 80),
-          email: clipText(user.email || "", 160)
-        }
+      await callFn("ensureUser", {
+        displayName: clipText(displayNameOf(user), 80),
+        email: clipText(user.email || "", 160)
       });
-      const result = fnResult(res);
-      if (!result || result.ok !== true) throw new Error("profile");
     }
 
     let profileUid = "";
@@ -2796,7 +3032,8 @@
         currentUser = null;
         stopNotices();
         inboxOpen = false;
-        syncOverlays();
+        if (typeof sharePath === "function" && sharePath()) render();
+        else syncOverlays();
         return;
       }
       if (profileUid === user.uid && unsubNotices) {
@@ -2811,7 +3048,8 @@
         await ensureUser(user);
         if (profileUid !== user.uid) return;
         listenNotices(user.uid);
-        syncOverlays();
+        if (typeof sharePath === "function" && sharePath()) render();
+        else syncOverlays();
       } catch (err) {
         if (profileUid !== user.uid) return;
         noticesReady = true;
@@ -2976,7 +3214,696 @@
       handleUser(null);
     }
 
+    function siteNavHtml(active) {
+      const catOn = active === "catalog" ? " is-on" : "";
+      const shareOn = active === "share" ? " is-on" : "";
+      return `<nav class="site-nav" aria-label="栏目">
+        <a href="#" data-nav-catalog class="${catOn.trim()}">线索目录</a>
+        <a href="#share" data-nav-share class="${shareOn.trim()}">经验分享</a>
+      </nav>`;
+    }
+
+    function sharePath() {
+      const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (raw === "share" || raw.startsWith("share/")) {
+        return raw.split("/").filter(Boolean);
+      }
+      return null;
+    }
+
+    function goShare(path) {
+      const hash = "#" + String(path || "share");
+      if (location.hash === hash) render();
+      else location.hash = path || "share";
+    }
+
+    let shareCache = { posts: [], methods: [], loaded: false, error: "" };
+    let shareDraftImages = [];
+    let shareBusy = false;
+
+    function resetShareImages() {
+      shareDraftImages = [];
+    }
+
+    function shareStatusClass(status) {
+      if (status === "published") return "status-done";
+      if (status === "pending_confirm") return "status-wait";
+      return "status-ask";
+    }
+
+    function shareThreadStatus(status) {
+      if (status === "published") return "已形成方法";
+      if (status === "pending_confirm") return "已整理，待确认";
+      return "补充中";
+    }
+
+    function shareGateHtml() {
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
+        </header>
+        ${siteNavHtml("share")}
+        <div class="share-page">
+          <div class="gate">
+            <h1 class="page-title">经验分享</h1>
+            <p class="dek">登录后可以提交经验、与阿兰往来，并查阅已确认的方法。线索目录仍可不登录浏览。</p>
+            <p style="margin-top:22px;"><button type="button" class="btn-primary" data-open-login>登录</button></p>
+          </div>
+        </div>`;
+    }
+
+    function shareChrome(title, extraClass) {
+      document.title = (title ? title + " · " : "") + "清澜书";
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
+        </header>
+        ${siteNavHtml("share")}`;
+    }
+
+    function shareListHtml(tab) {
+      const onMine = tab !== "methods";
+      const dek = onMine
+        ? "把找到线索的过程写下来。阿兰会在这条记录下提问，并帮你整理成可以复用的方法。确认后，方法会出现在本页供同事查阅。"
+        : "确认后的方法会保存为可复用的 Skill。点开即可查看完整的 SKILL.md 文件，也可供团队中的不同 AI 加载。";
+      let body = `<div class="empty">正在读取</div>`;
+      if (shareCache.error) body = `<div class="empty">${esc(shareCache.error)}</div>`;
+      else if (shareCache.loaded && onMine) {
+        const posts = shareCache.posts || [];
+        body = posts.length ? `<div class="list">${posts.map((p) => `
+          <div class="row" data-share-open="${esc(p.id)}" role="button" tabindex="0">
+            <div>
+              <div class="row-title">${esc(p.title)}</div>
+              <div class="row-meta">${esc(p.submittedLabel || "")}</div>
+            </div>
+            <div class="status ${shareStatusClass(p.status)}">${esc(p.statusLabel || "")}</div>
+          </div>`).join("")}</div>` : `<div class="empty">还没有提交。写下一件你当天是怎么找到线索的即可。</div>`;
+      } else if (shareCache.loaded) {
+        const methods = shareCache.methods || [];
+        body = methods.length ? `<div class="list">${methods.map((s) => `
+          <div class="row-file" data-share-skill="${esc(s.slug)}" role="button" tabindex="0">
+            <div class="file-icon" aria-hidden="true"><span class="ext">MD</span></div>
+            <div>
+              <div class="row-title">${esc(s.name)}</div>
+              <div class="row-meta">SKILL.md · 根据${esc(s.authorName || "同事")}的经验整理${s.confirmedLabel ? " · " + esc(s.confirmedLabel) : ""}</div>
+            </div>
+            <span class="file-chip">SKILL.md</span>
+          </div>`).join("")}</div>` : `<div class="empty">还没有已确认的方法。</div>`;
+      }
+      return shareChrome(onMine ? "经验分享" : "已分享的方法") + `
+        <div class="share-page">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">经验分享</h1>
+              <p class="dek">${dek}</p>
+            </div>
+            <button type="button" class="btn-primary" data-share-new>提交经验</button>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab ${onMine ? "is-on" : ""}" data-share-tab="mine">我的提交</button>
+            <button type="button" class="tab ${onMine ? "" : "is-on"}" data-share-tab="methods">已分享的方法</button>
+          </div>
+          ${body}
+        </div>`;
+    }
+
+    function shareSubmitHtml() {
+      const thumbs = shareDraftImages.map((img, i) => `
+        <div class="thumb">
+          <img src="${esc(img.preview)}" alt="附图 ${i + 1}" />
+          <button type="button" class="thumb-remove" data-share-remove-image="${i}" aria-label="移除附图 ${i + 1}">×</button>
+        </div>`).join("");
+      return shareChrome("提交经验") + `
+        <div class="share-page">
+          <a class="back" href="#share" data-share-home>返回经验分享</a>
+          <div class="page-head" style="margin-top:16px;">
+            <div>
+              <h1 class="page-title">提交经验</h1>
+              <p class="dek">写下当天是怎么找到这条线索的。不必一次写完。若还有不清楚的地方，发送后阿兰会在这条记录下提问。</p>
+            </div>
+          </div>
+          <form class="form" id="share-form" action="#" onsubmit="return false;">
+            <div>
+              <label class="field-label" for="share-title">标题</label>
+              <input class="input" id="share-title" maxlength="80" />
+            </div>
+            <div>
+              <label class="field-label" for="share-body">过程</label>
+              <textarea class="textarea" id="share-body" maxlength="8000"></textarea>
+              <p class="hint">可以写你当时的判断、用过的原句或做法。截图里的账号名、证件和私人信息请不要写进来，也不必上传这类材料。</p>
+            </div>
+            <div>
+              <label class="field-label">附图</label>
+              <div class="uploads">
+                ${thumbs}
+                ${shareDraftImages.length < 6 ? `<button type="button" class="upload-add" data-share-add-image>添加图片</button>` : ""}
+              </div>
+              <input type="file" id="share-file" accept="image/jpeg,image/png,image/webp" hidden multiple />
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-primary" data-share-submit>发送</button>
+              <span class="form-note">发送后可随时回来补充</span>
+            </div>
+            <p class="form-error" id="share-form-error" hidden></p>
+          </form>
+        </div>`;
+    }
+
+    function shareFigsHtml(images) {
+      const list = images || [];
+      if (!list.length) return "";
+      return `<div class="figs">${list.map((img, i) => {
+        const src = img.url || img.preview || "";
+        const label = img.name || ("附图 " + (i + 1));
+        return src
+          ? `<div class="fig"><img src="${esc(src)}" alt="${esc(label)}" data-share-fig="${esc(src)}" /></div>`
+          : `<div class="fig" style="display:flex;align-items:center;justify-content:center;color:#7A7368;font-size:13px;">${esc(label)}</div>`;
+      }).join("")}</div>`;
+    }
+
+    function shareThreadHtml(post, messages) {
+      const pending = post.status === "asking";
+      const turns = (messages || []).map((m, i, arr) => {
+        const isAlan = m.role === "alan";
+        const lastAlan = isAlan && pending && i === arr.length - 1;
+        const who = isAlan ? (lastAlan ? "阿兰 · 待回复" : "阿兰") : esc(m.authorName || "我");
+        return `<div class="turn ${isAlan ? "turn-alan" : "turn-me"}${lastAlan ? " turn-pending" : ""}">
+          <div class="turn-who">${who}</div>
+          <div class="turn-body">${esc(m.body)}</div>
+        </div>`;
+      }).join("");
+      const reply = post.status === "published" ? "" : `
+        <div class="reply">
+          <textarea class="textarea" id="share-reply" placeholder="回复阿兰" maxlength="8000"></textarea>
+          <div class="reply-actions">
+            <span class="form-note">可以直接在这里补，不必另发一封</span>
+            <button type="button" class="btn-primary" data-share-reply="${esc(post.id)}">回复</button>
+          </div>
+          <p class="form-error" id="share-form-error" hidden></p>
+        </div>`;
+      const confirmLink = post.status === "pending_confirm"
+        ? `<p class="form-note" style="margin-top:8px;"><a href="#share/p/${esc(post.id)}/confirm">查看待确认的方法</a></p>`
+        : "";
+      const methodLink = post.status === "published" && post.skillSlug
+        ? `<p class="form-note" style="margin-top:8px;"><a href="#share/skill/${esc(post.skillSlug)}">查看 SKILL.md</a></p>`
+        : "";
+      return shareChrome(post.title) + `
+        <div class="share-page">
+          <a class="back" href="#share" data-share-home>返回经验分享</a>
+          <div class="article-head">
+            <div class="kicker">我的提交</div>
+            <h1 class="article-title">${esc(post.title)}</h1>
+            <div class="article-meta">${esc(post.authorName || "")} · ${esc(post.submittedLabel || "")}<span class="status ${shareStatusClass(post.status)}">${esc(shareThreadStatus(post.status))}</span></div>
+          </div>
+          <div class="xp-body">
+            ${String(post.body || "").split(/\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("") || `<p>${esc(post.body || "")}</p>`}
+            ${shareFigsHtml(post.images)}
+          </div>
+          <div class="thread">
+            <div class="thread-label">与阿兰的往来</div>
+            ${turns || `<div class="empty">发送后，阿兰会在这里提问。</div>`}
+            ${confirmLink}
+            ${methodLink}
+            ${reply}
+          </div>
+        </div>`;
+    }
+
+    function parseSkillMarkdown(markdown) {
+      const text = String(markdown || "");
+      const fm = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+      if (!fm) return { front: "", body: text };
+      return { front: fm[1], body: fm[2] };
+    }
+
+    function renderFrontMatter(front) {
+      const lines = String(front || "").split("\n");
+      return lines.map((line) => {
+        const m = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+        if (m) return `<span class="key">${esc(m[1])}</span><span class="punct">:</span> <span class="val">${esc(m[2])}</span>`;
+        if (line.trim() === "---") return `<span class="punct">---</span>`;
+        return esc(line);
+      }).join("\n");
+    }
+
+    function renderMarkdownBody(body) {
+      const lines = String(body || "").replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let list = null;
+      const flushList = () => {
+        if (!list) return;
+        out.push(list.type === "ol" ? `<ol>${list.items.join("")}</ol>` : `<ul>${list.items.join("")}</ul>`);
+        list = null;
+      };
+      const pushPara = (buf) => {
+        const text = buf.join(" ").trim();
+        if (text) out.push(`<p>${esc(text)}</p>`);
+      };
+      let para = [];
+      for (const raw of lines) {
+        const line = raw;
+        const heading = line.match(/^(#{1,3})\s+(.*)$/);
+        const ol = line.match(/^\s*\d+\.\s+(.*)$/);
+        const ul = line.match(/^\s*[-*]\s+(.*)$/);
+        if (heading) {
+          flushList();
+          if (para.length) { pushPara(para); para = []; }
+          const tag = heading[1].length === 1 ? "h1" : "h2";
+          const cls = /整理自/.test(heading[2]) ? "" : "";
+          out.push(`<${tag}>${esc(heading[2])}</${tag}>`);
+          continue;
+        }
+        if (ol || ul) {
+          if (para.length) { pushPara(para); para = []; }
+          const type = ol ? "ol" : "ul";
+          if (!list || list.type !== type) { flushList(); list = { type: type, items: [] }; }
+          list.items.push(`<li>${esc((ol || ul)[1])}</li>`);
+          continue;
+        }
+        if (!line.trim()) {
+          flushList();
+          if (para.length) { pushPara(para); para = []; }
+          continue;
+        }
+        flushList();
+        para.push(line.trim());
+      }
+      flushList();
+      if (para.length) pushPara(para);
+      if (out.length) {
+        const last = out[out.length - 1];
+        if (/整理自/.test(last)) out[out.length - 1] = last.replace("<p>", '<p class="src">');
+      }
+      return out.join("");
+    }
+
+    function shareSkillViewHtml(skill, backHref, backLabel) {
+      const parsed = parseSkillMarkdown(skill.markdown || "");
+      const fm = "---\n" + parsed.front + "\n---";
+      const meta = [
+        skill.authorName ? "根据" + skill.authorName + "的经验整理" : "",
+        skill.confirmedLabel || "",
+        "可供团队中的不同 AI 加载",
+      ].filter(Boolean).join(" · ");
+      return shareChrome(skill.name || "SKILL.md") + `
+        <div class="share-page">
+          <a class="back" href="${esc(backHref)}" data-share-link="${esc(backHref)}">${esc(backLabel)}</a>
+          <div class="file-path">
+            <span>skills</span><span class="sep">/</span>
+            <span>${esc(skill.slug || "skill")}</span><span class="sep">/</span>
+            <span class="leaf">SKILL.md</span>
+          </div>
+          <div class="file-head">
+            <div class="file-title-row">
+              <h1 class="file-title">${esc(skill.name || "")}</h1>
+              <span class="file-chip">SKILL.md</span>
+            </div>
+            <div class="file-meta">${esc(meta)}</div>
+          </div>
+          <div class="file-frame">
+            <div class="file-bar">
+              <div class="file-bar-name"><span class="file-dot"></span>SKILL.md</div>
+              <div class="file-bar-note">源文件</div>
+            </div>
+            <div class="md">
+              <pre class="fm">${renderFrontMatter(fm)}</pre>
+              <div class="md-body">${renderMarkdownBody(parsed.body)}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function shareConfirmHtml(post) {
+      const skill = {
+        name: post.draftName || post.title,
+        slug: post.draftSlug || ("skill-" + post.id),
+        markdown: post.draftMarkdown || "",
+        authorName: post.authorName,
+        confirmedLabel: "尚未发布",
+      };
+      const parsed = parseSkillMarkdown(skill.markdown);
+      return shareChrome("确认方法") + `
+        <div class="share-page">
+          <a class="back" href="#share/p/${esc(post.id)}" data-share-open="${esc(post.id)}">返回经验分享</a>
+          <div class="banner">
+            <p>阿兰已根据你的描述，整理出下面的方法。请确认是否与你当时的做法一致。</p>
+            <div class="banner-actions">
+              <button type="button" class="btn-primary" data-share-confirm="${esc(post.id)}">确认无误</button>
+              <button type="button" class="btn-secondary" data-share-revise="${esc(post.id)}">我要修改</button>
+            </div>
+            <p class="form-error" id="share-form-error" hidden></p>
+          </div>
+          <div class="file-path">
+            <span>skills</span><span class="sep">/</span>
+            <span>${esc(skill.slug)}</span><span class="sep">/</span>
+            <span class="leaf">SKILL.md</span>
+          </div>
+          <div class="file-head">
+            <div class="file-title-row">
+              <h1 class="file-title">${esc(skill.name)}</h1>
+              <span class="file-chip">SKILL.md</span>
+            </div>
+            <div class="file-meta">根据${esc(skill.authorName || "")}的经验整理 · 尚未发布</div>
+          </div>
+          <div class="file-frame draft-md">
+            <div class="file-bar">
+              <div class="file-bar-name"><span class="file-dot"></span>SKILL.md</div>
+              <div class="file-bar-note">待确认的源文件</div>
+            </div>
+            <div class="md">
+              <pre class="fm">${renderFrontMatter("---\n" + parsed.front + "\n---")}</pre>
+              <div class="md-body">${renderMarkdownBody(parsed.body)}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function loadShareLists() {
+      const result = await callFn("experienceApi", { action: "list" });
+      shareCache.posts = result.posts || [];
+      shareCache.methods = result.methods || [];
+      shareCache.loaded = true;
+      shareCache.error = "";
+    }
+
+    async function renderShare(parts) {
+      const app = document.getElementById("app");
+      if (!currentUser) {
+        document.title = "经验分享 · 清澜书";
+        app.innerHTML = shareGateHtml();
+        syncOverlays();
+        return;
+      }
+      const rest = parts.slice(1);
+      try {
+        if (!rest.length || rest[0] === "mine") {
+          if (!shareCache.loaded) {
+            app.innerHTML = shareListHtml("mine");
+            syncOverlays();
+            await loadShareLists();
+          }
+          app.innerHTML = shareListHtml("mine");
+        } else if (rest[0] === "methods") {
+          if (!shareCache.loaded) {
+            app.innerHTML = shareListHtml("methods");
+            syncOverlays();
+            await loadShareLists();
+          }
+          app.innerHTML = shareListHtml("methods");
+        } else if (rest[0] === "new") {
+          app.innerHTML = shareSubmitHtml();
+        } else if (rest[0] === "p" && rest[1]) {
+          const postId = rest[1];
+          const result = await callFn("experienceApi", { action: "get", postId: postId });
+          if (rest[2] === "confirm") {
+            if (result.post && result.post.status === "published" && result.post.skillSlug) {
+              goShare("share/skill/" + result.post.skillSlug);
+              return;
+            }
+            app.innerHTML = shareConfirmHtml(result.post);
+          } else {
+            app.innerHTML = shareThreadHtml(result.post, result.messages || []);
+          }
+        } else if (rest[0] === "skill" && rest[1]) {
+          const result = await callFn("experienceApi", { action: "getSkill", slug: rest[1] });
+          app.innerHTML = shareSkillViewHtml(result.skill, "#share/methods", "返回已分享的方法");
+        } else {
+          goShare("share");
+          return;
+        }
+      } catch (err) {
+        document.title = "经验分享 · 清澜书";
+        app.innerHTML = shareChrome("经验分享") + `<div class="share-page"><div class="empty">暂时无法打开这一页，请稍后再试。</div></div>`;
+      }
+      window.scrollTo(0, 0);
+      syncOverlays();
+    }
+
+    function showShareError(text) {
+      const el = document.getElementById("share-form-error");
+      if (!el) return;
+      if (!text) { el.hidden = true; el.textContent = ""; return; }
+      el.hidden = false;
+      el.textContent = text;
+    }
+
+    function readFileAsImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+          reject(new Error("type"));
+          return;
+        }
+        if (file.size > 6 * 1024 * 1024) {
+          reject(new Error("size"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const max = 1600;
+            let w = img.width;
+            let h = img.height;
+            if (w > max || h > max) {
+              const scale = max / Math.max(w, h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const data = canvas.toDataURL("image/jpeg", 0.82);
+            resolve({ mime: "image/jpeg", data: data, preview: data });
+          };
+          img.onerror = () => reject(new Error("image"));
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = () => reject(new Error("read"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addShareImages(fileList) {
+      const files = Array.from(fileList || []);
+      for (const file of files) {
+        if (shareDraftImages.length >= 6) break;
+        try {
+          shareDraftImages.push(await readFileAsImage(file));
+        } catch (err) {
+          showShareError("有的图片未能添加。请使用较小的 JPEG 或 PNG。");
+        }
+      }
+      const title = document.getElementById("share-title");
+      const body = document.getElementById("share-body");
+      const keepTitle = title ? title.value : "";
+      const keepBody = body ? body.value : "";
+      const app = document.getElementById("app");
+      app.innerHTML = shareSubmitHtml();
+      const t2 = document.getElementById("share-title");
+      const b2 = document.getElementById("share-body");
+      if (t2) t2.value = keepTitle;
+      if (b2) b2.value = keepBody;
+      syncOverlays();
+    }
+
+    async function submitExperience() {
+      if (shareBusy) return;
+      const titleEl = document.getElementById("share-title");
+      const bodyEl = document.getElementById("share-body");
+      const title = titleEl ? titleEl.value.trim() : "";
+      const body = bodyEl ? bodyEl.value.trim() : "";
+      if (!title || !body) {
+        showShareError("请填写标题和过程。");
+        return;
+      }
+      shareBusy = true;
+      showShareError("");
+      const btn = document.querySelector("[data-share-submit]");
+      if (btn) btn.disabled = true;
+      try {
+        const images = shareDraftImages.map((img) => ({ mime: img.mime, data: img.data }));
+        const result = await callFn("experienceApi", { action: "submit", title: title, body: body, images: images, displayName: displayNameOf(currentUser) });
+        resetShareImages();
+        shareCache.loaded = false;
+        if (result.post && result.post.id) goShare("share/p/" + result.post.id);
+        else goShare("share");
+      } catch (err) {
+        showShareError("发送未能完成，请稍后再试。");
+        if (btn) btn.disabled = false;
+      } finally {
+        shareBusy = false;
+      }
+    }
+
+    async function replyExperience(postId) {
+      if (shareBusy) return;
+      const area = document.getElementById("share-reply");
+      const body = area ? area.value.trim() : "";
+      if (!body) {
+        showShareError("请写下回复再发送。");
+        return;
+      }
+      shareBusy = true;
+      const btn = document.querySelector("[data-share-reply]");
+      if (btn) btn.disabled = true;
+      try {
+        const result = await callFn("experienceApi", { action: "reply", postId: postId, body: body });
+        shareCache.loaded = false;
+        if (result.post && result.post.status === "pending_confirm") goShare("share/p/" + postId + "/confirm");
+        else {
+          const app = document.getElementById("app");
+          app.innerHTML = shareThreadHtml(result.post, result.messages || []);
+          window.scrollTo(0, document.body.scrollHeight);
+          syncOverlays();
+        }
+      } catch (err) {
+        showShareError("回复未能送出，请稍后再试。");
+        if (btn) btn.disabled = false;
+      } finally {
+        shareBusy = false;
+      }
+    }
+
+    async function confirmExperience(postId) {
+      if (shareBusy) return;
+      shareBusy = true;
+      try {
+        const result = await callFn("experienceApi", { action: "confirm", postId: postId });
+        shareCache.loaded = false;
+        const slug = (result.skill && result.skill.slug) || (result.post && result.post.skillSlug);
+        if (slug) goShare("share/skill/" + slug);
+        else goShare("share/methods");
+      } catch (err) {
+        showShareError("确认未能完成，请稍后再试。");
+      } finally {
+        shareBusy = false;
+      }
+    }
+
+    async function reviseExperience(postId) {
+      if (shareBusy) return;
+      shareBusy = true;
+      try {
+        await callFn("experienceApi", { action: "revise", postId: postId });
+        shareCache.loaded = false;
+        goShare("share/p/" + postId);
+      } catch (err) {
+        showShareError("暂时无法改回讨论，请稍后再试。");
+      } finally {
+        shareBusy = false;
+      }
+    }
+
+    function handleShareClick(e) {
+      const catalog = e.target.closest("[data-nav-catalog]");
+      if (catalog) {
+        e.preventDefault();
+        if (location.hash) location.hash = "";
+        else render();
+        return true;
+      }
+      const shareNav = e.target.closest("[data-nav-share], [data-share-home]");
+      if (shareNav) {
+        e.preventDefault();
+        goShare("share");
+        return true;
+      }
+      const tab = e.target.closest("[data-share-tab]");
+      if (tab) {
+        e.preventDefault();
+        goShare(tab.getAttribute("data-share-tab") === "methods" ? "share/methods" : "share");
+        return true;
+      }
+      const neu = e.target.closest("[data-share-new]");
+      if (neu) {
+        e.preventDefault();
+        resetShareImages();
+        goShare("share/new");
+        return true;
+      }
+      const open = e.target.closest("[data-share-open]");
+      if (open) {
+        e.preventDefault();
+        goShare("share/p/" + open.getAttribute("data-share-open"));
+        return true;
+      }
+      const skill = e.target.closest("[data-share-skill]");
+      if (skill) {
+        e.preventDefault();
+        goShare("share/skill/" + skill.getAttribute("data-share-skill"));
+        return true;
+      }
+      const link = e.target.closest("[data-share-link]");
+      if (link) {
+        e.preventDefault();
+        const href = link.getAttribute("data-share-link") || "#share";
+        location.hash = href.replace(/^#/, "");
+        return true;
+      }
+      const addImg = e.target.closest("[data-share-add-image]");
+      if (addImg) {
+        e.preventDefault();
+        const input = document.getElementById("share-file");
+        if (input) input.click();
+        return true;
+      }
+      const remove = e.target.closest("[data-share-remove-image]");
+      if (remove) {
+        e.preventDefault();
+        const idx = Number(remove.getAttribute("data-share-remove-image"));
+        if (!Number.isNaN(idx)) shareDraftImages.splice(idx, 1);
+        const title = document.getElementById("share-title");
+        const body = document.getElementById("share-body");
+        const keepTitle = title ? title.value : "";
+        const keepBody = body ? body.value : "";
+        document.getElementById("app").innerHTML = shareSubmitHtml();
+        const t2 = document.getElementById("share-title");
+        const b2 = document.getElementById("share-body");
+        if (t2) t2.value = keepTitle;
+        if (b2) b2.value = keepBody;
+        syncOverlays();
+        return true;
+      }
+      const submit = e.target.closest("[data-share-submit]");
+      if (submit) { e.preventDefault(); submitExperience(); return true; }
+      const reply = e.target.closest("[data-share-reply]");
+      if (reply) { e.preventDefault(); replyExperience(reply.getAttribute("data-share-reply")); return true; }
+      const confirm = e.target.closest("[data-share-confirm]");
+      if (confirm) { e.preventDefault(); confirmExperience(confirm.getAttribute("data-share-confirm")); return true; }
+      const revise = e.target.closest("[data-share-revise]");
+      if (revise) { e.preventDefault(); reviseExperience(revise.getAttribute("data-share-revise")); return true; }
+      const fig = e.target.closest("[data-share-fig]");
+      if (fig) {
+        const box = document.getElementById("lightbox");
+        if (box) {
+          box.querySelector("img").src = fig.getAttribute("data-share-fig");
+          box.classList.add("show");
+        }
+        return true;
+      }
+      return false;
+    }
+
+    document.addEventListener("change", function (e) {
+      if (e.target && e.target.id === "share-file") {
+        addShareImages(e.target.files);
+        e.target.value = "";
+      }
+    });
+
+
     document.addEventListener("click", function (e) {
+      if (typeof handleShareClick === "function" && handleShareClick(e)) return;
       if (e.target.closest("[data-open-login]")) {
         e.preventDefault();
         openLogin();

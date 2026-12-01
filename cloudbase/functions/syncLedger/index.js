@@ -54,16 +54,41 @@ function firstRow(res) {
 
 async function listUserIds(db) {
   const ids = [];
+  const seen = new Set();
   const page = 100;
   for (let skip = 0; skip < 10000; skip += page) {
     const res = await db.collection("users").skip(skip).limit(page).get();
     const rows = res.data || [];
     rows.forEach((row) => {
-      if (row && row._id) ids.push(row._id);
+      if (!row) return;
+      const id = String(row.uid || row._id || "").trim();
+      if (!id || seen.has(id)) return;
+      seen.add(id);
+      ids.push(id);
     });
     if (rows.length < page) break;
   }
   return ids;
+}
+
+async function writeLedgerEvents(db, events, createdAtMs, timeLabel) {
+  if (!events.length) return;
+  for (let index = 0; index < events.length; index += 1) {
+    const event = events[index];
+    const id = notificationId(event);
+    const ref = db.collection("ledger_events").doc(id);
+    const existing = firstRow(await ref.get());
+    if (existing) continue;
+    await ref.set({
+      type: event.type,
+      clueId: event.clueId,
+      title: event.title,
+      createdAt: db.serverDate(),
+      createdAtMs: createdAtMs,
+      timeLabel: timeLabel || "",
+      seq: events.length - index,
+    });
+  }
 }
 
 function noticeDocId(uid, event) {
@@ -84,6 +109,7 @@ async function writeEvents(db, uids, events, createdAtMs, timeLabel) {
       readAt: null,
       timeLabel: timeLabel || "",
       seq: events.length - index,
+      eventId: notificationId(event),
     };
     for (const uid of uids) {
       const id = noticeDocId(uid, event);
@@ -115,6 +141,7 @@ async function syncLedger() {
   let users = 0;
   if (!diff.seeded && diff.events.length) {
     const createdAtMs = parseBeijing(ledger.updatedAt) || Date.now();
+    await writeLedgerEvents(db, diff.events, createdAtMs, ledger.updatedLabel || "");
     const uids = await listUserIds(db);
     users = uids.length;
     await writeEvents(db, uids, diff.events, createdAtMs, ledger.updatedLabel || "");

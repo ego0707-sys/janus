@@ -20,11 +20,12 @@
 ├── update.json         # 每次构建生成的版本清单，供已打开的页面检查更新
 ├── ledger.json         # 每次构建生成的编号与样本计数，供消息通知比对
 ├── media/              # 线索配图（JPEG）与标志 SVG
-├── cloudbase/          # 消息通知云函数。浏览器不直接读写数据库。
+├── cloudbase/          # 消息通知与经验分享云函数。浏览器不直接读写数据库。
 ├── cloudbaserc.json    # 云函数部署清单（环境编号是公开的）
 ├── src/                # 构建与产品源码
 │   ├── build.py        # 生成首页、update.json、ledger.json 与 media/
 │   ├── template.html
+│   ├── experience.css / experience.js   # 经验分享界面（构建时已写入 template.html）
 │   ├── cloudbase-config.json         # 公开环境编号；缺省则登录关闭
 │   ├── logo.py / professionalize.py
 │   ├── clues-raw.json  # 立案原始数据
@@ -79,10 +80,12 @@ python3 src/build.py
    - `https://ego0707-sys.github.io/janus/`
    - 本地预览时的 `http://localhost:端口/`（例如 `http://localhost:8765/`）
    Client Secret 仍然只放在云开发控制台，不要写进仓库。
-3. 在文档型数据库建立三个集合。这个环境不使用经典安全规则，请把每个集合的基础权限设为「所有用户不可读写」。浏览器只通过云函数访问：
-   - `users`：`ensureUser` 在登录后写入 `displayName`、`email`、`createdAt`。
-   - `notices`：字段有 `uid`、`type`（`new_clue` 或 `new_sample`）、`clueId`、`title`、`timeLabel`、`createdAt`、`createdAtMs`、`readAt`、`seq`。`listNotices` 只返回本人的，`markNoticeRead` 只改本人的 `readAt`。
+3. 在文档型数据库建立集合。这个环境不使用经典安全规则，请把每个集合的基础权限设为「所有用户不可读写」。浏览器只通过云函数访问：
+   - `users`：`ensureUser` 在登录后写入 `uid`、`displayName`、`email`、`createdAt`。
+   - `notices`：字段有 `uid`、`type`（`new_clue` 或 `new_sample`）、`clueId`、`title`、`timeLabel`、`createdAt`、`createdAtMs`、`readAt`、`seq`、`eventId`。`listNotices` 只返回本人的，`markNoticeRead` 只改本人的 `readAt`。
    - `ledger_state`：云函数用文档 `current` 记住上次比对结果。
+   - `ledger_events`：已分发的新线索 / 新样本事件，供后来登录的账号补齐注册之后的通知。
+   - `experience_posts`、`experience_messages`、`experience_skills`：经验分享。
 4. 安装 CLI 后登录（不要把密钥写进仓库）：
 
 ```bash
@@ -92,6 +95,7 @@ tcb fn deploy syncLedger -e janus-d7gifeeqt48ea7361
 tcb fn deploy ensureUser -e janus-d7gifeeqt48ea7361
 tcb fn deploy listNotices -e janus-d7gifeeqt48ea7361
 tcb fn deploy markNoticeRead -e janus-d7gifeeqt48ea7361
+tcb fn deploy experienceApi -e janus-d7gifeeqt48ea7361
 ```
 
 5. 在控制台确认 `syncLedger` 有每 5 分钟一次的定时触发器，时区按控制台显示的上海时间核对。`cloudbaserc.json` 里的表达式是 `0 */5 * * * * *`。
@@ -106,6 +110,33 @@ tcb fn deploy markNoticeRead -e janus-d7gifeeqt48ea7361
 `sampleCount` 是可计入的境外链接数（标题标明不计的链接会跳过）。没有这种链接时，用已发布配图张数。`imageCount` 是配图张数。只有比上一份 `src/clues.json` 变多时，构建才会写上 `supplementedAt`。眼下已发布的线索不会因此被标成新样本。
 
 已读由云函数 `markNoticeRead` 写入。浏览器不能直接改通知正文。
+
+
+
+已登录用户的「消息通知」由云函数 `listNotices` 读取。页面每 60 秒拉取一次；同时 `syncLedger` 仍每 5 分钟比对公开的 `update.json` 与 `ledger.json`。增量事件会写入 `ledger_events`，再按用户生成通知。新登录的同事只会看到自己注册之后发布的更新，不会把更早的台账补发成未读。
+
+若 Web SDK 把云函数结果包在 `data` 里，或把对象写成 JSON 字符串，页面会按几种常见返回形状解析，只要函数返回 `{ ok: true, ... }` 就能显示。
+
+## 经验分享
+
+经验分享需要登录。未登录时可以在栏目里看到入口，完整提交、往来和方法页需登录后查看。这一栏不上公开线索目录。
+
+同事在「提交经验」写下标题、过程和可选附图。每一条提交下单独与阿兰往来，只讨论这一条；确认阿兰整理出的方法无误后即生效，不需要再由其他人批准。确认后的方法保存为完整的 `SKILL.md`（含路径、YAML 头和步骤），出现在「已分享的方法」里，点开即可查阅，也可供团队中的不同 AI 加载。
+
+浏览器只通过云函数 `experienceApi` 访问，不直接读写数据库。相关集合：
+
+- `experience_posts`：提交
+- `experience_messages`：该条下的往来
+- `experience_skills`：确认后的 SKILL.md
+- `ledger_events`：已分发的新线索 / 新样本事件（供通知补齐）
+
+部署时除原有四个函数外，增加：
+
+```bash
+tcb fn deploy experienceApi -e janus-d7gifeeqt48ea7361
+```
+
+并在文档型数据库建立上述集合，基础权限仍为「所有用户不可读写」。如需把阿兰接到真实对话，只在函数环境变量里设置 `ALAN_WEBHOOK_URL` 和 `ALAN_WEBHOOK_SECRET`，不要写进仓库。未配置时，云函数会先按提交内容提出一两个澄清问题，并在补充后生成一份可供确认的 SKILL.md 草稿，便于走完提交流程。
 
 ## 版本
 

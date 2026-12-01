@@ -1,6 +1,8 @@
 "use strict";
 
 const cloudbase = require("@cloudbase/node-sdk");
+const { callerUid, firstRow, createdAtMs } = require("./callerUid");
+const { backfillUserNotices } = require("./backfill");
 
 function openApp() {
   return cloudbase.init({ env: cloudbase.SYMBOL_CURRENT_ENV });
@@ -11,25 +13,9 @@ function clipText(value, max) {
   return text.length > max ? text.slice(0, max) : text;
 }
 
-async function callerUid(app) {
-  try {
-    let info = app.auth().getUserInfo();
-    if (info && typeof info.then === "function") info = await info;
-    if (!info) return "";
-    return String(info.uid || info.customUserId || (info.userInfo && info.userInfo.uid) || "");
-  } catch (err) {
-    return "";
-  }
-}
-
-function firstRow(res) {
-  if (!res || !Array.isArray(res.data)) return null;
-  return res.data[0] || null;
-}
-
-exports.main = async (event) => {
+exports.main = async (event, context) => {
   const app = openApp();
-  const uid = await callerUid(app);
+  const uid = await callerUid(app, event, context);
   if (!uid) return { ok: false, error: "auth" };
   const displayName = clipText(event && event.displayName, 80) || "已登录";
   const email = clipText(event && event.email, 160);
@@ -38,15 +24,25 @@ exports.main = async (event) => {
   const row = firstRow(await ref.get());
   if (!row) {
     await ref.set({
+      uid: uid,
       displayName: displayName,
       email: email,
       createdAt: db.serverDate(),
     });
-  } else if (row.displayName !== displayName || row.email !== email) {
-    await ref.update({
-      displayName: displayName,
-      email: email,
-    });
+  } else {
+    const patch = {};
+    if (row.uid !== uid) patch.uid = uid;
+    if (row.displayName !== displayName) patch.displayName = displayName;
+    if (row.email !== email) patch.email = email;
+    if (Object.keys(patch).length) await ref.update(patch);
   }
-  return { ok: true };
+  const latest = firstRow(await ref.get()) || row || {};
+  const sinceMs = createdAtMs(latest.createdAt);
+  let backfilled = 0;
+  try {
+    backfilled = await backfillUserNotices(db, uid, sinceMs);
+  } catch (err) {
+    console.error("backfill", err && err.message ? err.message : "failed");
+  }
+  return { ok: true, backfilled: backfilled };
 };
