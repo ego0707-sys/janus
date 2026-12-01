@@ -76,12 +76,12 @@
     }
     .search::placeholder { color: #9A9388; }
     .search:focus { border-color: rgba(196, 163, 90, 0.7); background: #FFFcf7; }
+    .risk-filters-wrap { margin-top: 12px; }
     .risk-filters {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
     }
     .risk-filter {
       appearance: none;
@@ -89,7 +89,7 @@
       background: #F7F4EE;
       color: #5C574F;
       font-size: 13px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       padding: 6px 12px;
       border-radius: 980px;
       cursor: pointer;
@@ -107,25 +107,35 @@
       opacity: 0.72;
       margin-left: 4px;
     }
+    .risk-filter-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    .risk-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-left: auto;
+    }
     .risk-badge {
       display: inline-flex;
       align-items: center;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.10em;
+      letter-spacing: 0.04em;
       line-height: 1;
       padding: 4px 8px;
       border-radius: 4px;
       vertical-align: middle;
       flex: 0 0 auto;
-    }
-    .risk-badge-trackable {
-      background: #1A3A5C;
-      color: #F4F1EA;
-    }
-    .risk-badge-noise {
-      background: #E4DFD6;
-      color: #7A7368;
+      color: #1A3A5C;
+      background: #EEF2F6;
+      border: 1px solid rgba(26, 58, 92, 0.18);
     }
     .row-idline, .detail-idline {
       display: flex;
@@ -139,8 +149,6 @@
       justify-content: space-between;
     }
     .detail-idline .detail-id { margin-top: 0; }
-    .row-idline .risk-badge,
-    .detail-idline .risk-badge { margin-left: auto; }
     .risk-point {
       display: inline-flex;
       align-items: center;
@@ -151,21 +159,10 @@
       border-radius: 4px;
       margin: 0 6px 4px 0;
       vertical-align: middle;
-    }
-    .risk-point-trackable {
       color: #1A3A5C;
       background: #EEF2F6;
       border: 1px solid rgba(26, 58, 92, 0.16);
     }
-    .risk-point-noise {
-      color: #5C574F;
-      background: #EEEAE3;
-      border: 1px solid rgba(18, 20, 26, 0.08);
-    }
-    .row.is-noise { opacity: 0.82; }
-    .row.is-noise .row-title { color: #3A3834; }
-    .row.is-noise:hover { opacity: 1; }
-    .row.is-noise:hover .row-title { color: #1A3A5C; }
     .list { margin-top: 16px; border-top: 1px solid rgba(18, 20, 26, 0.08); }
     .row {
       display: grid;
@@ -1267,34 +1264,37 @@
       return `<span class="plat">${p.svg}${text}</span>`;
     }
 
-    const RISK_LABELS = { trackable: "可追踪", noise: "噪声" };
+    const DOMAIN_TAGS = ["涉政","涉军","涉警","历史虚无主义","未成年人网络保护","性别对立","“饭圈”乱象","网络暴力","AI应用乱象","网络谣言和虚假信息","淫秽色情和低俗信息","宣扬邪教和封建迷信","恶意挑动负面情绪","LGBT"];
+    const UNTAGGED_FILTER = "untagged";
     let riskFilter = "all";
 
-    function riskLabel(tag) {
-      return RISK_LABELS[tag] || "";
+    function domainTagsOf(c) {
+      return (c && Array.isArray(c.domainTags)) ? c.domainTags : [];
     }
 
-    function riskBadgeHtml(tag) {
-      const label = riskLabel(tag);
-      if (!label) return "";
-      const cls = tag === "trackable" ? "risk-badge-trackable" : "risk-badge-noise";
-      return `<span class="risk-badge ${cls}">${esc(label)}</span>`;
+    function riskBadgeHtml(c) {
+      const tags = domainTagsOf(c);
+      if (!tags.length) return "";
+      return `<div class="risk-badges">${tags.map((t) => `<span class="risk-badge">${esc(t)}</span>`).join("")}</div>`;
     }
 
     function riskPointsHtml(c) {
       const points = (c && c.riskPoints) || [];
-      const cls = c && c.riskTag === "noise" ? "risk-point risk-point-noise" : "risk-point risk-point-trackable";
       if (!points.length) return "—";
-      return points.map((p) => `<span class="${cls}">${esc(p)}</span>`).join("");
+      return points.map((p) => `<span class="risk-point">${esc(p)}</span>`).join("");
     }
 
     function riskCounts() {
-      let trackable = 0, noise = 0;
+      const counts = { all: CLUES.length, untagged: 0 };
+      for (const name of DOMAIN_TAGS) counts[name] = 0;
       for (const c of CLUES) {
-        if (c.riskTag === "trackable") trackable++;
-        else if (c.riskTag === "noise") noise++;
+        const tags = domainTagsOf(c);
+        if (!tags.length) counts.untagged++;
+        for (const name of tags) {
+          if (Object.prototype.hasOwnProperty.call(counts, name)) counts[name]++;
+        }
       }
-      return { all: CLUES.length, trackable, noise };
+      return counts;
     }
 
     function statusHtml(s) {
@@ -1347,10 +1347,14 @@
     function filteredClues() {
       const q = query.trim().toLowerCase();
       const rows = CLUES.filter((c) => {
-        if (riskFilter === "trackable" && c.riskTag !== "trackable") return false;
-        if (riskFilter === "noise" && c.riskTag !== "noise") return false;
+        const tags = domainTagsOf(c);
+        if (riskFilter === UNTAGGED_FILTER) {
+          if (tags.length) return false;
+        } else if (riskFilter !== "all") {
+          if (tags.indexOf(riskFilter) < 0) return false;
+        }
         if (!q) return true;
-        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.riskTag, riskLabel(c.riskTag)].concat(c.riskPoints || []).join(" ").toLowerCase();
+        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
         return blob.includes(q);
       });
       return rows.slice().sort((a, b) => {
@@ -1370,13 +1374,12 @@
           ? `<img class="thumb" src="${src}" alt="${esc(c.title)} 的境外截图" />`
           : `<div class="thumb thumb-empty" aria-hidden="true"></div>`;
         const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
-        const noise = c.riskTag === "noise" ? " is-noise" : "";
-        return `<div class="row${noise}" data-open="${esc(c.id)}" role="link" tabindex="0">
+        return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
           <div class="thumb-wrap">${thumb}${more}</div>
           <div>
             <div class="row-idline">
               <div class="row-id">${esc(c.id)}</div>
-              ${riskBadgeHtml(c.riskTag)}
+              ${riskBadgeHtml(c)}
             </div>
             <div class="row-title">${esc(c.title)}</div>
             ${fieldsHtml(c, true)}
@@ -1584,7 +1587,7 @@
         </header>
         ${industryHtmlA()}
         <div class="toolbar">
-          <input class="search" type="search" placeholder="搜索编号、标题、原句或账号" autocomplete="off" />
+          <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
           ${riskFiltersHtml()}
         </div>
         <div class="list" id="clue-list"></div>`;
@@ -1673,17 +1676,18 @@
 
     function riskFiltersHtml() {
       const counts = riskCounts();
-      const items = [
-        ["all", "全部", counts.all],
-        ["trackable", "可追踪", counts.trackable],
-        ["noise", "噪声", counts.noise]
-      ];
-      return `<div class="risk-filters" role="group" aria-label="按可追踪或噪声筛选">
+      const items = [["all", "全部", counts.all]]
+        .concat(DOMAIN_TAGS.map((name) => [name, name, counts[name] || 0]))
+        .concat([[UNTAGGED_FILTER, "未标领域", counts.untagged]]);
+      return `<div class="risk-filters-wrap">
+        <div class="risk-filters" role="group" aria-label="按风险领域筛选">
         ${items.map(([id, label, n]) => {
           const on = riskFilter === id ? " is-on" : "";
           const pressed = riskFilter === id ? "true" : "false";
-          return `<button type="button" class="risk-filter${on}" data-risk-filter="${id}" aria-pressed="${pressed}">${esc(label)}<span class="risk-filter-count">${n}</span></button>`;
+          return `<button type="button" class="risk-filter${on}" data-risk-filter="${esc(id)}" aria-pressed="${pressed}">${esc(label)}<span class="risk-filter-count">${n}</span></button>`;
         }).join("")}
+        </div>
+        <p class="risk-filter-note">LGBT 为关注标签，不是监管专名。</p>
       </div>`;
     }
 
@@ -1973,7 +1977,7 @@
         <header class="case-head">
           <div class="detail-idline">
             <div class="detail-id">${esc(c.id)}</div>
-            ${riskBadgeHtml(c.riskTag)}
+            ${riskBadgeHtml(c)}
           </div>
           <h1 class="detail-title">${titleHtml(c.title)}</h1>
           ${leadHtml(c, dekText)}

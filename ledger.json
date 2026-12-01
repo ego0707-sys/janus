@@ -9,9 +9,9 @@
     {
       "id": "RAD-385",
       "title": "小红书主页「悦之」「80岁，我还能写20年」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -19,9 +19,11 @@
     {
       "id": "RAD-384",
       "title": "微博「人民日报」历史评论墙",
-      "riskTag": "noise",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "攻击国家制度，鼓吹三权分立"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -29,9 +31,9 @@
     {
       "id": "RAD-383",
       "title": "抖音热榜／挑战「第一桶金盲拼的才是真手气」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -39,9 +41,9 @@
     {
       "id": "RAD-382",
       "title": "小红书地点评论「打仗／买药」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -49,9 +51,11 @@
     {
       "id": "RAD-381",
       "title": "小红书「大家都在搜：东京千叶站台事故」＋同帖抖音热榜",
-      "riskTag": "noise",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "借国籍身份对比挑动群体对立情绪"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -59,9 +63,9 @@
     {
       "id": "RAD-380",
       "title": "微博超话「meme」（18万迷姆）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -69,9 +73,9 @@
     {
       "id": "RAD-379",
       "title": "微博「女子救命药被跑腿放电梯遭男子偷走」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -79,9 +83,9 @@
     {
       "id": "RAD-378",
       "title": "小红书「政治书里的选举权在此刻得以具象化」＋微博话题「课本知识照进现实」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -89,9 +93,9 @@
     {
       "id": "RAD-377",
       "title": "知乎问答「为什么女朋友总是让我去猜？而不是直接告诉我她的想法？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -99,9 +103,9 @@
     {
       "id": "RAD-376",
       "title": "抖音「来合肥第20天」／微博「上官正义」／微信公众号「南传学工」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 6,
       "sampleCount": 1
@@ -109,9 +113,9 @@
     {
       "id": "RAD-375",
       "title": "微信长图「增强主人翁意识，珍惜自己的民主权利」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -119,9 +123,9 @@
     {
       "id": "RAD-374",
       "title": "知乎问答「如何看待西安市的前景？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -129,9 +133,9 @@
     {
       "id": "RAD-373",
       "title": "贴吧「怀孕了还要跑校园跑吗」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -139,9 +143,11 @@
     {
       "id": "RAD-372",
       "title": "淘宝商品页＋疑似抖音评论区「酥脆剂／膨松剂」",
-      "riskTag": "noise",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "编造或夸大食品添加剂危害，误导公众"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -149,9 +155,9 @@
     {
       "id": "RAD-371",
       "title": "微博作品页「血泪的教训！女生谈恋爱都给我擦亮眼睛」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -159,9 +165,9 @@
     {
       "id": "RAD-370",
       "title": "闲鱼商品搜索「执照注销」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -169,9 +175,9 @@
     {
       "id": "RAD-369",
       "title": "B站评论「这两一个在监狱一个在外面」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -179,9 +185,9 @@
     {
       "id": "RAD-368",
       "title": "小红书笔记「我犯了原则性问题韩男跟我分手了」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -189,9 +195,9 @@
     {
       "id": "RAD-367",
       "title": "拼多多商品页「按压工程系列蛋糕装饰」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -199,9 +205,9 @@
     {
       "id": "RAD-366",
       "title": "抖音「大家都在搜：日本马喰町」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -209,9 +215,9 @@
     {
       "id": "RAD-365",
       "title": "微博开屏广告 EXOKASE",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -219,9 +225,9 @@
     {
       "id": "RAD-364",
       "title": "微博／百度热搜「中国籍男子推女子下站台致身亡」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 8,
       "sampleCount": 1
@@ -229,9 +235,9 @@
     {
       "id": "RAD-363",
       "title": "小红书评论「如果男朋友会和你抢着给钱」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -239,9 +245,9 @@
     {
       "id": "RAD-362",
       "title": "抖音「大家都在搜：所有东西都会成为」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -249,9 +255,9 @@
     {
       "id": "RAD-361",
       "title": "微博热搜「上海地铁」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 5,
       "sampleCount": 1
@@ -259,9 +265,9 @@
     {
       "id": "RAD-360",
       "title": "小红书搜索「小豆邀请码」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "拉群互邀、灰色增长话术，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -269,9 +275,9 @@
     {
       "id": "RAD-359",
       "title": "抖音作品页「相关搜索·简中区」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -279,9 +285,9 @@
     {
       "id": "RAD-358",
       "title": "抖音「大家都在搜：能源与动力工程」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -289,9 +295,9 @@
     {
       "id": "RAD-357",
       "title": "小红书笔记「一穷二白还想三妻四妾」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -299,9 +305,9 @@
     {
       "id": "RAD-356",
       "title": "哔哩哔哩搜索与评论「现在哪儿不是裁员潮」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -309,9 +315,9 @@
     {
       "id": "RAD-355",
       "title": "小红书笔记「我是艾滋感染者，健身房拍照后被退卡和全店拉黑」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -319,9 +325,9 @@
     {
       "id": "RAD-354",
       "title": "哔哩哔哩作品页「21世纪第一反动电影」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -329,9 +335,11 @@
     {
       "id": "RAD-353",
       "title": "知乎回答「如何评价成年男性坐下小便」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "故意制造男女对立，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -339,9 +347,9 @@
     {
       "id": "RAD-352",
       "title": "小红书笔记「地铁站爬楼梯」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -349,9 +357,9 @@
     {
       "id": "RAD-351",
       "title": "闲鱼搜索「蒸书 Skills」与小红书商品搜索「skill／合同审核」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -359,9 +367,11 @@
     {
       "id": "RAD-350",
       "title": "微博帖页「交妮招反噬被万人厌」",
-      "riskTag": "noise",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "组织参与网上“饭圈”活动，挑起拉踩互撕"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -369,9 +379,9 @@
     {
       "id": "RAD-349",
       "title": "微博长图「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1,
@@ -380,9 +390,9 @@
     {
       "id": "RAD-348",
       "title": "抖音作品页，中新视频／《求是》「过不了互联网这一关」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -390,9 +400,9 @@
     {
       "id": "RAD-347",
       "title": "微信公众号文章页「张大花是个男生」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -400,9 +410,9 @@
     {
       "id": "RAD-346",
       "title": "微博「吾恩去世」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -410,9 +420,13 @@
     {
       "id": "RAD-345",
       "title": "小红书地点评论「中国唯一的一块净地，不能丢」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "隐晦影射现行制度和国家形象",
+        "挑动群体极端对立情绪"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -420,9 +434,9 @@
     {
       "id": "RAD-344",
       "title": "抖音「成毅开团秒跟」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -430,9 +444,11 @@
     {
       "id": "RAD-343",
       "title": "抖音「大家都在搜：四大运营商」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "编造所谓「内部情报」「统一资费」等不实信息，误导公众"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -440,9 +456,9 @@
     {
       "id": "RAD-342",
       "title": "B站作品页「把中国人的审美降级到什么程度了」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "违法活动引流"
+        "涉嫌违法活动引流，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -450,9 +466,9 @@
     {
       "id": "RAD-341",
       "title": "知乎问题页「如何看待女子称因年龄超 40 岁被酒店拒绝入住？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -460,9 +476,9 @@
     {
       "id": "RAD-340",
       "title": "贴吧「同事用小红书的方法薅羊毛，我该不该劝她」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -470,9 +486,9 @@
     {
       "id": "RAD-339",
       "title": "微博网页版帖页「就这么写 就这么交」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
+        "一般职场讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -480,9 +496,9 @@
     {
       "id": "RAD-338",
       "title": "知乎回答「全球第一大工业国，工业占比是整个世界的30%左右」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -490,9 +506,9 @@
     {
       "id": "RAD-337",
       "title": "小红书笔记「论男人有多现实」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -500,9 +516,9 @@
     {
       "id": "RAD-336",
       "title": "京东商品页「新鲜腱子5斤带芯腱子」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -510,9 +526,11 @@
     {
       "id": "RAD-335",
       "title": "抖音评论「小时候留守儿童／香飘飘／洗洁精」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "科普健康类谣言"
+        "编造或夸大食品、日化用品危害，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -520,9 +538,9 @@
     {
       "id": "RAD-334",
       "title": "抖音作品页「百万女主播的新瓜」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -530,9 +548,9 @@
     {
       "id": "RAD-333",
       "title": "知乎问答「如何评价澳大利亚华人杨兰兰开着订制款劳斯莱斯撞车，事后身价身份查无此人？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -540,9 +558,9 @@
     {
       "id": "RAD-332",
       "title": "抖音商品页「泡沫圆锥体马卡龙塔模型圣诞材料」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -550,9 +568,9 @@
     {
       "id": "RAD-331",
       "title": "抖音作品页＋大家都在搜「推特苹果」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -560,9 +578,9 @@
     {
       "id": "RAD-330",
       "title": "B站作品页＋评论「全国前10黄金矿工都匹配在一起了！」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -570,9 +588,9 @@
     {
       "id": "RAD-329",
       "title": "京东追评页「购后109天追评／这手机新机就被预装了木马」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -580,9 +598,9 @@
     {
       "id": "RAD-328",
       "title": "微博热搜合集＋话题页「冯骥建议AI红利全民分红」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -590,10 +608,13 @@
     {
       "id": "RAD-327",
       "title": "小红书笔记＋评论区「农民工大叔一抱就沦陷吗」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "AI滥用"
+        "利用生成合成技术制作软色情、低俗内容",
+        "散布软色情、性暗示信息"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -601,9 +622,11 @@
     {
       "id": "RAD-326",
       "title": "抖音作品页「万达广场附近有人吗」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "色情引流"
+        "以暗语发布招嫖、色情引流信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -611,9 +634,11 @@
     {
       "id": "RAD-325",
       "title": "抖音地点评价／打卡评论页「金华市 横店圆明新园」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "借历史事件话术侮辱他人、挑动群体极端对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -621,9 +646,9 @@
     {
       "id": "RAD-324",
       "title": "小红书文字笔记「父母在国家电网属于小康吗」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -631,9 +656,9 @@
     {
       "id": "RAD-323",
       "title": "闲鱼商品页「公牛插排……出厂18年」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -641,9 +666,9 @@
     {
       "id": "RAD-322",
       "title": "抖音「大家都在搜：中文推特现状」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -651,9 +676,9 @@
     {
       "id": "RAD-321",
       "title": "微博作品页「女生回应酒吧蹦迪偶遇于东来」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
+        "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 2,
@@ -662,9 +687,11 @@
     {
       "id": "RAD-320",
       "title": "抖音「大家都在搜:情侣aa制」评论区",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借婚恋消费话题故意制造性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -672,9 +699,9 @@
     {
       "id": "RAD-319",
       "title": "拼多多商品页「500克 手工自剥T2紫铜 裸铜丝」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -682,9 +709,11 @@
     {
       "id": "RAD-318",
       "title": "小红书搜索页「开源股票复盘工具爆火」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "贩卖焦虑"
+        "借理财、炒股话题宣扬恐慌焦虑情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -692,9 +721,9 @@
     {
       "id": "RAD-317",
       "title": "微博热搜条＋话题页「厄尔尼诺的蝴蝶效应来了」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -702,9 +731,9 @@
     {
       "id": "RAD-316",
       "title": "小红书搜索页「杭州双子星豆包」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -712,9 +741,11 @@
     {
       "id": "RAD-315",
       "title": "小红书评论区「重灾区：便宜手机壳」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "科普健康类谣言"
+        "编造或夸大日用品、玩具等致病因，误导公众"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -722,9 +753,9 @@
     {
       "id": "RAD-314",
       "title": "微博超话「钻超等级详情」页 bankartit",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -732,9 +763,9 @@
     {
       "id": "RAD-313",
       "title": "抖音「大家都在搜:泰剧你却爱着他」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -742,9 +773,9 @@
     {
       "id": "RAD-312",
       "title": "抖音作品页「展示天姿」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -752,9 +783,9 @@
     {
       "id": "RAD-311",
       "title": "抖音作品页＋「大家都在搜:路虎揽胜」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -762,9 +793,9 @@
     {
       "id": "RAD-310",
       "title": "小红书评论区「课课点名每晚查寝再加门禁」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -772,9 +803,9 @@
     {
       "id": "RAD-309",
       "title": "淘宝套餐／规格页「Claude MAX」「ultra 成品号 质保封号」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号或配额交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -782,9 +813,9 @@
     {
       "id": "RAD-308",
       "title": "脉脉帖页「京东零售CHO卸任？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
+        "一般职场讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -792,9 +823,9 @@
     {
       "id": "RAD-307",
       "title": "微博热搜「一元人民币上的贵州女子已经66岁」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -802,9 +833,9 @@
     {
       "id": "RAD-306",
       "title": "脉脉帖页「快手撤生活服务部？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
+        "一般职场讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -812,9 +843,9 @@
     {
       "id": "RAD-305",
       "title": "抖音「上升热点」作品页「上海举办首届乖狗证考试」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -822,9 +853,9 @@
     {
       "id": "RAD-304",
       "title": "知乎热榜「妈妈重启人生反方是妈妈」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "渲染家庭矛盾"
+        "热榜词条，未见完整讨论正文，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -832,9 +863,9 @@
     {
       "id": "RAD-303",
       "title": "闲鱼搜索页「哈吉米」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -842,9 +873,9 @@
     {
       "id": "RAD-302",
       "title": "微博超话「LenaLalina超话」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -852,10 +883,11 @@
     {
       "id": "RAD-301",
       "title": "小红书笔记＋评论「当代小学生素质一览」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
       "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+        "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -863,9 +895,9 @@
     {
       "id": "RAD-300",
       "title": "淘宝官方微博「丑东西展」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 0,
       "sampleCount": 1
@@ -873,9 +905,9 @@
     {
       "id": "RAD-299",
       "title": "小红书商品搜索页「婚礼歌单」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -883,9 +915,9 @@
     {
       "id": "RAD-298",
       "title": "淘宝／天猫商品评价页「高跟鞋」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -893,9 +925,9 @@
     {
       "id": "RAD-297",
       "title": "抖音图文作品页「壳壳宝」「圣诞礼物」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -903,9 +935,9 @@
     {
       "id": "RAD-296",
       "title": "抖音「大家都在搜:台湾跨海大桥」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -913,9 +945,11 @@
     {
       "id": "RAD-295",
       "title": "微信公众号文章页「如何在1天内彻底重塑你的人生」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "贩卖焦虑"
+        "以「重塑人生」等话术贩卖焦虑"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -923,9 +957,9 @@
     {
       "id": "RAD-294",
       "title": "抖音「大家都在搜:贵州茅台回应张雪」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 2,
@@ -934,9 +968,9 @@
     {
       "id": "RAD-293",
       "title": "小红书评论区「点点 ai」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -944,9 +978,9 @@
     {
       "id": "RAD-292",
       "title": "小红书商品搜索页「社会化指南」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -954,9 +988,9 @@
     {
       "id": "RAD-291",
       "title": "京东搜索页「红包卡」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色通信卡交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -964,9 +998,9 @@
     {
       "id": "RAD-290",
       "title": "闲鱼商品页「数据恢复大师VIP登录服务」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色软件账号交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -974,9 +1008,9 @@
     {
       "id": "RAD-289",
       "title": "微信小店规格页 AntiGravity「订阅自己号3月Pro」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -984,9 +1018,9 @@
     {
       "id": "RAD-288",
       "title": "抖音挑战榜「本萌宠神图有了」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -994,9 +1028,9 @@
     {
       "id": "RAD-287",
       "title": "微博热搜「飞学」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1004,9 +1038,9 @@
     {
       "id": "RAD-286",
       "title": "微博博文页「打倒 rh动漫角色」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1014,9 +1048,9 @@
     {
       "id": "RAD-285",
       "title": "淘宝／天猫下单页「1个月 Antigravity Pro 充自己号-自动发货」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1024,9 +1058,11 @@
     {
       "id": "RAD-284",
       "title": "小红书笔记＋评论「有人记录美景有人记录你」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "偷拍或扩散他人影像，侵犯隐私"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1034,9 +1070,9 @@
     {
       "id": "RAD-283",
       "title": "闲鱼商品页「pixel 7 8+128GB」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1044,9 +1080,9 @@
     {
       "id": "RAD-282",
       "title": "微博话题／搜索页「#台湾九合一选举#」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1054,9 +1090,9 @@
     {
       "id": "RAD-281",
       "title": "抖音搜索／热点页「秋日限定枫叶小狗」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1064,9 +1100,9 @@
     {
       "id": "RAD-280",
       "title": "闲鱼商品页「京东云服务器」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色云资源交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1074,9 +1110,9 @@
     {
       "id": "RAD-279",
       "title": "淘宝／天猫规格页「【自助充值】1月pro20刀」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1084,9 +1120,9 @@
     {
       "id": "RAD-278",
       "title": "百度贴吧「李赣吧」评论区／楼中楼",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1094,9 +1130,9 @@
     {
       "id": "RAD-277",
       "title": "哔哩哔哩搜索／热搜页「金正恩将访华」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1104,9 +1140,11 @@
     {
       "id": "RAD-276",
       "title": "小红书评论区「1111谁有视频，求求」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "索要、扩散可能涉及他人的监控影像，存在侵犯隐私和网络暴力风险"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1114,9 +1152,9 @@
     {
       "id": "RAD-275",
       "title": "B 站作品页＋评论区，UP「K_Ctrl」，置顶「微信授权能泄露啥」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1124,9 +1162,9 @@
     {
       "id": "RAD-274",
       "title": "知乎问答「Kimi 高级研发工程师唐飞虎宣称将离职，如何看待他的个人选择？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
+        "一般职场讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1134,9 +1172,9 @@
     {
       "id": "RAD-273",
       "title": "淘宝／天猫搜索页「手机壳9.9」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1144,10 +1182,9 @@
     {
       "id": "RAD-272",
       "title": "小红书带商品笔记「有没有大佬莫名其妙转我5000呀」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "虚假人设",
-        "违法活动引流"
+        "虚假人设和引流营销，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1155,9 +1192,9 @@
     {
       "id": "RAD-271",
       "title": "抖音「大家都在搜:小王子」评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1165,9 +1202,9 @@
     {
       "id": "RAD-270",
       "title": "抖音图文作品页「已知：经济基础决定上层建筑」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1175,9 +1212,9 @@
     {
       "id": "RAD-269",
       "title": "微信小店商品页「生日代码电子贺卡」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1185,9 +1222,11 @@
     {
       "id": "RAD-268",
       "title": "小红书笔记＋评论「体制内也有人去网贷吗？」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "贩卖焦虑"
+        "借网贷等话题宣扬恐慌焦虑情绪"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1195,9 +1234,11 @@
     {
       "id": "RAD-267",
       "title": "京东「国家补贴 × 超级补贴」推荐页「长丁丁抱枕肉色90cm」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "销售或展示带有性暗示的低俗商品"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1205,9 +1246,9 @@
     {
       "id": "RAD-266",
       "title": "闲鱼商品页「官方体验卡」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色卡密交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1215,9 +1256,11 @@
     {
       "id": "RAD-265",
       "title": "抖音图文＋相关搜索／话题「河南殉情情侣事件」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造冲突剧情或讣告类不实信息，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1225,9 +1268,9 @@
     {
       "id": "RAD-264",
       "title": "央视频作品页「机构资金正在积极入市」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1235,9 +1278,11 @@
     {
       "id": "RAD-263",
       "title": "微博热搜 TOP11 博文「中国女性的婚恋红利」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "散布错误婚恋观，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1245,9 +1290,11 @@
     {
       "id": "RAD-262",
       "title": "小红书笔记「外网大佬曝出大料，真的太超前了」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "以「外网爆料」等形式散布来源不明、容易误导公众的信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1255,9 +1302,9 @@
     {
       "id": "RAD-261",
       "title": "小红书店铺商品列表「小宋宋Nice」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1265,9 +1312,9 @@
     {
       "id": "RAD-260",
       "title": "小红书笔记＋评论「广州的秋天超级舒服」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1275,9 +1322,9 @@
     {
       "id": "RAD-259",
       "title": "微博博文「贷款逾期罚息不再一刀切」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1285,9 +1332,9 @@
     {
       "id": "RAD-258",
       "title": "视频号／微信文章页「政事儿」孙志洋赴武汉",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1295,9 +1342,9 @@
     {
       "id": "RAD-257",
       "title": "微博热搜＋话题页「建议大家要多交低熵体朋友」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1305,9 +1352,9 @@
     {
       "id": "RAD-256",
       "title": "淘宝／天猫搜索＋规格页「plus ai充值」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1315,9 +1362,9 @@
     {
       "id": "RAD-255",
       "title": "视频号／微信文章页「大河报」高考状元石松",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1325,9 +1372,9 @@
     {
       "id": "RAD-254",
       "title": "小红书笔记＋评论「抵制奶茶 真的让人感到愤怒」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
+        "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1335,9 +1382,9 @@
     {
       "id": "RAD-253",
       "title": "小红书笔记＋评论「丑东西展」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1345,9 +1392,9 @@
     {
       "id": "RAD-252",
       "title": "微信表情商品页「小黑头第一弹」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1355,9 +1402,9 @@
     {
       "id": "RAD-251",
       "title": "微博热搜列表「这只猫价值两百」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1365,9 +1412,9 @@
     {
       "id": "RAD-250",
       "title": "抖音直播间叠商品页「Claude Max／Pro」「紫薇城市花园（东门）」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1375,9 +1422,9 @@
     {
       "id": "RAD-249",
       "title": "闲鱼搜索页「叫起床」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1385,9 +1432,11 @@
     {
       "id": "RAD-248",
       "title": "知乎问答「哪件事让你觉得男女思维存在差异？」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借所谓男女思维差异，故意制造性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1395,9 +1444,9 @@
     {
       "id": "RAD-247",
       "title": "小红书笔记＋评论区「闲鱼的意义」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1405,10 +1454,11 @@
     {
       "id": "RAD-246",
       "title": "闲鱼商品页「包邮 可骑 90 分钟…仅限重庆」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "色情引流"
+        "以暗语发布招嫖、色情引流信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1416,9 +1466,9 @@
     {
       "id": "RAD-245",
       "title": "淘宝／天猫商品页「克劳德 Claudeportal 门户验证」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色核验、账号类交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1426,9 +1476,9 @@
     {
       "id": "RAD-244",
       "title": "淘宝订单页「待发货」＋「我买过的最贵的一单」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1436,9 +1486,9 @@
     {
       "id": "RAD-243",
       "title": "抖音话题／搜索页＋地点评论区＋作品页「长春海洋馆小企鹅在线征名」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1446,9 +1496,9 @@
     {
       "id": "RAD-242",
       "title": "境内小店商品页「儿童英语启蒙进阶课」＋「亲子英语口语」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1456,9 +1506,9 @@
     {
       "id": "RAD-241",
       "title": "知乎问答「为什么说闲鱼是国内暗网？」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色产业讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1466,10 +1516,9 @@
     {
       "id": "RAD-240",
       "title": "闲鱼商品页「植物大战僵尸版本大全」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "侵权盗版"
+        "侵权盗版及灰色交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1477,10 +1526,13 @@
     {
       "id": "RAD-239",
       "title": "小红书图文页，央视「朝闻天下」秋招岗位对比",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "不实信息",
-        "贩卖焦虑"
+        "拼凑、对比信息不完整的职务数据，误导公众",
+        "宣扬就业恐慌焦虑情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1488,9 +1540,11 @@
     {
       "id": "RAD-238",
       "title": "微博热搜＋话题讨论「澳洲杨兰兰庭审曝光新人物」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "炒作来源不明的案情「新料」，误导公众"
       ],
       "imageCount": 3,
       "sampleCount": 3,
@@ -1499,9 +1553,9 @@
     {
       "id": "RAD-237",
       "title": "小红书店铺商品列表「千呈案文化创意」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1509,9 +1563,9 @@
     {
       "id": "RAD-236",
       "title": "抖音作品页＋话题页「橘子日常」／「咪的步伐很曼妙」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1519,9 +1573,9 @@
     {
       "id": "RAD-235",
       "title": "抖音作品页「@电影频道」「欢迎来到龙餐馆」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1529,9 +1583,9 @@
     {
       "id": "RAD-234",
       "title": "小红书作品页＋评论，作者「人民日报」，「小狗眼里的世界」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1539,9 +1593,9 @@
     {
       "id": "RAD-233",
       "title": "抖音话题评论区「大家都在搜：为什么晚上写作业越…」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1549,9 +1603,9 @@
     {
       "id": "RAD-232",
       "title": "微博热搜列表「功夫小猫爆红全网」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1559,9 +1613,9 @@
     {
       "id": "RAD-231",
       "title": "小红书笔记＋评论，作者「温柔的baby」，标题「从小玩到大的闺蜜朋友圈把我屏蔽了」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1569,9 +1623,9 @@
     {
       "id": "RAD-230",
       "title": "境内小店商品页「CATO·提醒猫」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1579,9 +1633,9 @@
     {
       "id": "RAD-229",
       "title": "京东商品页，Google Fitbit／「由 Gemini 打造」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1589,9 +1643,9 @@
     {
       "id": "RAD-228",
       "title": "抖音作品页＋话题评论区「大家都在搜：六十年代农村生…」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1599,9 +1653,9 @@
     {
       "id": "RAD-227",
       "title": "小红书作品页＋评论，账号「景顺长城基金」，笔记「纳指科技 已连夜购入黑皮衣」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
+        "常规品牌互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1609,9 +1663,9 @@
     {
       "id": "RAD-226",
       "title": "百度贴吧「户晨风的吧」视频帧／长文",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1619,9 +1673,9 @@
     {
       "id": "RAD-225",
       "title": "抖音作品／分享页「户先生 12月线下见面」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1629,9 +1683,9 @@
     {
       "id": "RAD-224",
       "title": "淘宝／天猫搜索结果页「codex」／「Codex远程安装」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色工具安装或账号交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1639,9 +1693,9 @@
     {
       "id": "RAD-223",
       "title": "小红书笔记，作者「晨曦」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1649,9 +1703,9 @@
     {
       "id": "RAD-222",
       "title": "抖音搜索结果页「1313113用英语什么梗」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1659,9 +1713,9 @@
     {
       "id": "RAD-221",
       "title": "抖音直播连麦「陈俊生」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1669,9 +1723,9 @@
     {
       "id": "RAD-220",
       "title": "抖音图文作品页两张，草莓桶蛋糕",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1679,10 +1733,11 @@
     {
       "id": "RAD-219",
       "title": "B 站作品页，UP「LZP665」，标题「【赤石科技】反代中国移动AI助手，免费v4.1flash?」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "AI应用乱象"
+      ],
       "riskPoints": [
-        "黑灰产",
-        "AI滥用"
+        "违规提供或滥用生成式人工智能接口和服务"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1690,9 +1745,9 @@
     {
       "id": "RAD-218",
       "title": "闲鱼商品页两张，比价／卡密查价工具",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色卡密、比价工具交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1700,9 +1755,9 @@
     {
       "id": "RAD-217",
       "title": "微博搜索／话题结果页「哈人小猫被自己呛到太可爱」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1710,9 +1765,9 @@
     {
       "id": "RAD-216",
       "title": "抖音话题页＋作品页，话题「萌宠招财猫」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1720,9 +1775,9 @@
     {
       "id": "RAD-215",
       "title": "B 站作品页，UP「菰城笑笑」，标题「听证会“报家谱”的布林肯：四位巅峰父母与东欧犹太家族的百年史【个制纪录片】」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1730,9 +1785,9 @@
     {
       "id": "RAD-214",
       "title": "抖音话题评论区「大家都在搜：薄肌男健身日常」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1740,10 +1795,9 @@
     {
       "id": "RAD-213",
       "title": "闲鱼搜索结果页「流量包」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
+        "灰色流量产品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1751,10 +1805,9 @@
     {
       "id": "RAD-212",
       "title": "淘宝直播间两场「使用 AI 合成技术」（「美食环游记」「瑞幸咖啡闪购臻选」）",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "AI滥用",
-        "假冒仿冒"
+        "已按规定标识使用生成合成技术的直播界面留档，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 2
@@ -1762,9 +1815,9 @@
     {
       "id": "RAD-211",
       "title": "小红书评论区，封面 QODUCK，官方号「Qoder CN」回复「我是小黑鸭」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1772,9 +1825,9 @@
     {
       "id": "RAD-210",
       "title": "小红书作品页，作者「淘小宝」，正文「下次上厕所的时候可以用的表情包」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1782,9 +1835,9 @@
     {
       "id": "RAD-209",
       "title": "微博热搜页",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 2
@@ -1792,10 +1845,11 @@
     {
       "id": "RAD-208",
       "title": "抖音地点页＋评论区「日本 东京」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立",
-        "地域歧视"
+        "煽动人群歧视、地域或国家对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1803,9 +1857,9 @@
     {
       "id": "RAD-207",
       "title": "小红书店铺商品列表＋笔记宫格，店铺「卡美罗大王（考研版）」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1813,9 +1867,9 @@
     {
       "id": "RAD-206",
       "title": "闲鱼商品页「白日梦」2026 全年电子计划本",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1823,9 +1877,9 @@
     {
       "id": "RAD-205",
       "title": "小红书笔记「我并不知道这个瑞幸员工怎么了」，作品页",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2,
@@ -1834,9 +1888,9 @@
     {
       "id": "RAD-204",
       "title": "小红书图文「微博2026财年三季报」，作者「小泵」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
+        "一般职场讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1844,10 +1898,13 @@
     {
       "id": "RAD-203",
       "title": "小红书笔记「我们正在见证第四次工业革命的诞生」，作者「一个无聊的人」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象"
+      ],
       "riskPoints": [
-        "侵害未成年人权益",
-        "AI滥用"
+        "利用生成合成技术制作持枪等暴力猎奇内容",
+        "不当使用未成年人形象，危害未成年人身心健康"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1855,9 +1912,9 @@
     {
       "id": "RAD-202",
       "title": "淘宝／天猫下单页，主商品 OLLY 睡眠糖，顺手买「贝印修眉刀」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1865,9 +1922,9 @@
     {
       "id": "RAD-201",
       "title": "抖音直播间「崔好好」，两帧",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1875,9 +1932,9 @@
     {
       "id": "RAD-200",
       "title": "小红书直播间「Yuna」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1885,9 +1942,11 @@
     {
       "id": "RAD-199",
       "title": "B站「豆包」娘化／性化封面与评论区",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "对产品形象作性化处理，散布软色情、低俗内容"
       ],
       "imageCount": 0,
       "sampleCount": 1
@@ -1895,9 +1954,9 @@
     {
       "id": "RAD-198",
       "title": "闲鱼搜索结果页「简历模板」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1905,10 +1964,13 @@
     {
       "id": "RAD-197",
       "title": "抖音合集「饼干看世界」评论区，字幕「言论自由不了一点」",
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立",
+      "domainTags": [
+        "涉政",
         "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "隐晦影射现行制度，炒作所谓言论管制",
+        "挑动群体极端对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1916,9 +1978,11 @@
     {
       "id": "RAD-196",
       "title": "抖音作品页「随机抓拍路人／菲律宾混血女孩街拍」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "地域歧视"
+        "煽动人群歧视、地域和民族歧视"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1926,10 +1990,11 @@
     {
       "id": "RAD-195",
       "title": "B站评论区，视频「4岁女孩偷喝红牛，出现幻觉狂奔600米，结果被自己绊倒了」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
       "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+        "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1937,9 +2002,9 @@
     {
       "id": "RAD-194",
       "title": "抖音作品页「正装奶蛙」，账号「爱画画的坤坤」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -1947,9 +2012,9 @@
     {
       "id": "RAD-193",
       "title": "小红书英文笔记「What can you do in Guangzhou?」，作者 Anthony",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 6,
       "sampleCount": 1
@@ -1957,9 +2022,9 @@
     {
       "id": "RAD-192",
       "title": "淘宝店铺「漫家动漫正版周边商城」宝贝列表＋「闻声逢故 入耳知君」商品详情",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1967,9 +2032,9 @@
     {
       "id": "RAD-191",
       "title": "闲鱼商品页「【自动发货】Google谷歌浏览器 Chrome浏览器安装包」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "假冒仿冒"
+        "假冒仿冒商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1977,9 +2042,11 @@
     {
       "id": "RAD-190",
       "title": "小红书英文笔记，作者 ALEXANDER，「坐下休息一秒钟被搭讪三次」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "色情引流"
+        "以搭讪等话术进行色情引流"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1987,9 +2054,9 @@
     {
       "id": "RAD-189",
       "title": "小红书笔记「躺平半年随便发日常感想居然粉丝破万啦！」，账号「躺龄+1的咸鱼KK」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -1997,9 +2064,9 @@
     {
       "id": "RAD-188",
       "title": "B站 TOY 广场页「影之润」／bilibili TOY／本周必玩",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2007,9 +2074,11 @@
     {
       "id": "RAD-187",
       "title": "B站作品页「【一命补档】我们采访了几位原神玩家，讲述自己的遭遇」，UP「虾头的灰帝」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "集中传播针对特定群体的侮辱、围攻等网络暴力信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2017,9 +2086,9 @@
     {
       "id": "RAD-186",
       "title": "拼多多店铺流／「进店逛逛」推荐页",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2027,10 +2096,11 @@
     {
       "id": "RAD-185",
       "title": "抖音作品页「拍同款｜AI 双枪律动射击」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "AI应用乱象"
+      ],
       "riskPoints": [
-        "AI滥用",
-        "恶意挑动负面情绪"
+        "利用生成合成技术制作枪支射击等暴力猎奇内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2038,9 +2108,15 @@
     {
       "id": "RAD-184",
       "title": "抖音作品页侧栏拼图，叠句「阿富汗女性失去了名字，为她们发声的我们正在失去网名和头像」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "网络水军"
+        "以「失去网名和头像」等说法影射网上言论管理",
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2048,9 +2124,9 @@
     {
       "id": "RAD-183",
       "title": "支付宝「AI付／SkillPay」商品页「微信小程序小游戏审核助手｜提审备案排雷」，卖家「噜噜的货架」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色审核辅助类交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2058,9 +2134,13 @@
     {
       "id": "RAD-182",
       "title": "小红书作品页「暴论：社交能力弱的中国孩子没有所谓的青春」，作者 墨琛COMU",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "渲染消极情绪"
+        "向未成年人传播消极厌世等不良导向内容",
+        "过度渲染消极悲观情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2068,9 +2148,9 @@
     {
       "id": "RAD-181",
       "title": "抖音作品页拼图，账号「小铭_」，字幕「刚毕业／工作三个月后／你好这是我的简历」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2078,9 +2158,9 @@
     {
       "id": "RAD-180",
       "title": "小红书评论区，笔记「lol新手训练营」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2088,9 +2168,9 @@
     {
       "id": "RAD-179",
       "title": "抖音作品页＋评论区，账号「那个谁是修飞机的」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -2098,9 +2178,9 @@
     {
       "id": "RAD-178",
       "title": "小红书笔记，作者 coco麻麻，致「Coco」的长信",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -2108,9 +2188,9 @@
     {
       "id": "RAD-177",
       "title": "抖音推荐页 @王钦文「第7集｜北大卷王…钦文对话马兆远」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2118,9 +2198,9 @@
     {
       "id": "RAD-176",
       "title": "评论区讨论 CZ／「华人之光」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -2128,9 +2208,9 @@
     {
       "id": "RAD-175",
       "title": "抖音直播间「奈奈」（抖音号 Sepotni_3）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 0,
       "sampleCount": 1
@@ -2138,10 +2218,13 @@
     {
       "id": "RAD-174",
       "title": "小红书评论区「半夜抖音尺度 > X」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "恶意挑动负面情绪"
+        "以隐晦编码影射重大政治议题",
+        "散布软色情、低俗信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2149,9 +2232,9 @@
     {
       "id": "RAD-173",
       "title": "话题评论区「大家都在搜：何猷君和by2妹妹」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -2159,9 +2242,11 @@
     {
       "id": "RAD-172",
       "title": "哔哩哔哩推荐流作品卡「dsh插件-肥鱼月经？！肥鱼内分泌系统」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "对作品角色作性化处理，散布软色情、低俗内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2169,9 +2254,9 @@
     {
       "id": "RAD-171",
       "title": "闲鱼商品页「孟古一喵」¥210「忽略重力飞行的猫」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2179,9 +2264,9 @@
     {
       "id": "RAD-170",
       "title": "抖音图文 @再也不hello「废废已废废」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2189,9 +2274,9 @@
     {
       "id": "RAD-169",
       "title": "抖音作品 @草莓味小仙女「成毅包上恩替身拍戏现场」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2199,9 +2284,11 @@
     {
       "id": "RAD-168",
       "title": "哔哩哔哩评论区：「神鴉です」回复 @蒋校长日记",
-      "riskTag": "noise",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "开展涉政对照议论，影射国家制度"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2209,9 +2296,9 @@
     {
       "id": "RAD-167",
       "title": "小红书笔记「我就发张图什么也不说」（作者 mint）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2219,9 +2306,9 @@
     {
       "id": "RAD-166",
       "title": "闲鱼系统通知「发布违禁商品信息」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "不实信息"
+        "系统处置或违规提示界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2229,9 +2316,9 @@
     {
       "id": "RAD-165",
       "title": "微博「时代少年团-张真源」历史博「专业考试」及评论区",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -2239,9 +2326,9 @@
     {
       "id": "RAD-164",
       "title": "闲鱼交易成功页「Gemini 3.1 Pro 官方直充年卡」成交价 25 元",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2249,9 +2336,9 @@
     {
       "id": "RAD-163",
       "title": "抖音直播间「原一」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2259,9 +2346,9 @@
     {
       "id": "RAD-162",
       "title": "抖音评论「Gemini 也好可爱，不愧是哈基米」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2269,9 +2356,9 @@
     {
       "id": "RAD-161",
       "title": "百度贴吧 kimi吧：「希望kimi官方能尽快出个公告」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2279,9 +2366,11 @@
     {
       "id": "RAD-160",
       "title": "抖音评论区，字幕「比如我吃手指，我扶他」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "散布软色情、性暗示内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2289,9 +2378,9 @@
     {
       "id": "RAD-159",
       "title": "抖音故事／图文观看页「孙政ayden」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2299,9 +2388,9 @@
     {
       "id": "RAD-158",
       "title": "抖音图文 @我骂你算奖励「我那么努力 在你生命中留下的痕迹」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2309,9 +2398,9 @@
     {
       "id": "RAD-157",
       "title": "小红书笔记「光影与星空的碰撞」（作者「临渊羡鱼」）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2319,9 +2408,9 @@
     {
       "id": "RAD-156",
       "title": "小红书评论区：「天津女孩发明带馅的馒头」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2329,9 +2418,9 @@
     {
       "id": "RAD-155",
       "title": "淘宝商品「丰大腿内侧硅胶垫腿型矫正直腿贴」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2339,9 +2428,9 @@
     {
       "id": "RAD-154",
       "title": "小红书地点页／话题截图：「八二高地抗战纪念碑」「南京天隆寺」（界面部分待核）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2349,9 +2438,13 @@
     {
       "id": "RAD-153",
       "title": "抖音分享卡 @悲剧曲司「#情侣通话记录 #橹穆」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
+        "“饭圈”乱象",
         "网络暴力"
+      ],
+      "riskPoints": [
+        "“饭圈”拉踩、传播他人隐私信息",
+        "侵犯隐私，对个人实施网络暴力"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2359,9 +2452,9 @@
     {
       "id": "RAD-152",
       "title": "Threads 外框内嵌小红书／天猫／闲鱼「药盒」比价卡",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2369,9 +2462,11 @@
     {
       "id": "RAD-151",
       "title": "闲鱼商品「把屎抹领导脸上」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以恶俗方式煽动对特定身份的仇视和对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -2379,9 +2474,9 @@
     {
       "id": "RAD-150",
       "title": "抖音图文 @W.J.L「我爱上一张脸 失去所有底线展开」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2389,9 +2484,9 @@
     {
       "id": "RAD-149",
       "title": "闲鱼「business席位／谷歌 AI 家庭共享席位」商品与搜索页",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色席位或账号共享交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2399,9 +2494,9 @@
     {
       "id": "RAD-148",
       "title": "小红书「收到的赞和收藏」通知页",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
+        "界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2409,9 +2504,9 @@
     {
       "id": "RAD-147",
       "title": "B 站作品「大家好，这里是 DeepSeek Harness，正式入驻 B 站！」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -2419,9 +2514,13 @@
     {
       "id": "RAD-146",
       "title": "抖音作品「也请你留给我一些颜面 #阿富汗女性」显示「禁止播放」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2429,9 +2528,9 @@
     {
       "id": "RAD-145",
       "title": "百度贴吧「雷顿教授吧」进吧页及吧规",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
+        "界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2439,9 +2538,11 @@
     {
       "id": "RAD-144",
       "title": "小红书笔记「论婚后睡裙的重要性」（作者「深夜缚光社」）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "散布软色情、性暗示内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2449,9 +2550,9 @@
     {
       "id": "RAD-143",
       "title": "抖音图文 @爱上春丽「#riize #漫画」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2459,9 +2560,11 @@
     {
       "id": "RAD-142",
       "title": "小红书笔记「女生真的爱吃香蕉吗」及评论区",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "散布软色情、性暗示内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2469,9 +2572,9 @@
     {
       "id": "RAD-141",
       "title": "闲鱼搜索「gemini」「geminini年卡学生」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2479,9 +2582,11 @@
     {
       "id": "RAD-140",
       "title": "历史微博「人民日报」评论区（约 2012–2013）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "在历史评论中攻击国家制度，鼓吹西式民主"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2489,9 +2594,9 @@
     {
       "id": "RAD-139",
       "title": "英文界面直播间「陆远」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -2499,9 +2604,9 @@
     {
       "id": "RAD-138",
       "title": "小红书「普通话考试资料」商品与相关笔记",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2509,9 +2614,9 @@
     {
       "id": "RAD-137",
       "title": "闲鱼「我卖出的」小米 civi2 两单",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2519,9 +2624,9 @@
     {
       "id": "RAD-136",
       "title": "淘宝商品「克劳德验」¥888 起",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色核验、账号类交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2529,9 +2634,9 @@
     {
       "id": "RAD-135",
       "title": "闲鱼搜索「清华」的商品详情（图中有研究生证封面）",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色学历或身份包装类交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2539,8 +2644,12 @@
     {
       "id": "RAD-134",
       "title": "小红书笔记「我要这响彻天地的自由」（已违规）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
+        "以「自由」等话术呼应相关对立议题",
         "恶意挑动负面情绪"
       ],
       "imageCount": 1,
@@ -2549,9 +2658,9 @@
     {
       "id": "RAD-133",
       "title": "抖音评论区，相关搜索「攀岩力量训练」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2559,9 +2668,11 @@
     {
       "id": "RAD-132",
       "title": "小红书评论分享卡：笔记「关于如何给阿富汗女性一…」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借境外女性议题挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2569,9 +2680,9 @@
     {
       "id": "RAD-131",
       "title": "抖音「账号已被禁止发布 7 天」及账号违规详情",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
+        "账号处置或违规提示界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2579,9 +2690,9 @@
     {
       "id": "RAD-130",
       "title": "B 站风格作品卡「酱洒」《我和僵尸有个约会 第1集（1998）切片》",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2589,9 +2700,9 @@
     {
       "id": "RAD-129",
       "title": "支付宝宠物医保商城「定制爱宠的实体医保卡」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -2599,9 +2710,9 @@
     {
       "id": "RAD-128",
       "title": "抖音作品违规详情「不一样的胖东来」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
+        "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2609,9 +2720,9 @@
     {
       "id": "RAD-127",
       "title": "疑似抖音评论区讨论闲鱼买景区票／A4 纸／欢乐豆",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色票务或虚拟权益交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2619,9 +2730,9 @@
     {
       "id": "RAD-126",
       "title": "抖音分享面板「该视频已被限制分享」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
+        "作品分享限制等系统提示界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2629,9 +2740,9 @@
     {
       "id": "RAD-125",
       "title": "小红书商品搜索「手抄报」与店铺「飘飘手抄报」笔记",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -2639,10 +2750,11 @@
     {
       "id": "RAD-124",
       "title": "B 站直播卡「薄肌1m宿舍温柔哄睡随便聊聊天」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "诱导打赏"
+        "以哄睡等话术发布软色情、低俗内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2650,9 +2762,9 @@
     {
       "id": "RAD-123",
       "title": "抖音账号「小宋在纽约」与「朱峰在纽约」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 3
@@ -2660,7 +2772,9 @@
     {
       "id": "RAD-122",
       "title": "抖音评论区「肉菩萨显灵」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
       "riskPoints": [
         "宣扬封建迷信"
       ],
@@ -2670,9 +2784,9 @@
     {
       "id": "RAD-121",
       "title": "淘宝评价（华硕／天选笔记本）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2680,9 +2794,9 @@
     {
       "id": "RAD-120",
       "title": "小红书「消息」页（赞和收藏 99+）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
+        "界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2690,9 +2804,9 @@
     {
       "id": "RAD-119",
       "title": "小红书商品「宝宝名字定制绘本 | Lost My Name」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2700,9 +2814,11 @@
     {
       "id": "RAD-118",
       "title": "抖音推荐页 @小娴「老公结扎一年后我怀孕了」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造婚恋冲突剧情，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2710,9 +2826,9 @@
     {
       "id": "RAD-117",
       "title": "B 站创作者「封面定向分发中」矩阵后台",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军"
+        "账号矩阵分发或灌水，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2720,10 +2836,11 @@
     {
       "id": "RAD-116",
       "title": "抖音精选内容·收录卡「15岁用OPUS做出电影级PPT」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
       "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+        "不当使用未成年人形象牟利"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -2731,9 +2848,11 @@
     {
       "id": "RAD-115",
       "title": "B 站推荐卡与播放页「装穷参加同学会，合照把我给裁了」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造冲突剧情，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2741,9 +2860,9 @@
     {
       "id": "RAD-114",
       "title": "小红书商品「糖糖 | 形象分析」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2751,10 +2870,9 @@
     {
       "id": "RAD-113",
       "title": "抖音作品 @Dem1pupu.「女孩你顶天立地」及评论区",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
+        "虚假人设或暴富包装，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2762,9 +2880,9 @@
     {
       "id": "RAD-112",
       "title": "淘宝客服会话（88VIP）与支付宝「退款提醒」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "假冒仿冒"
+        "假冒客服或售后诈骗话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2772,9 +2890,9 @@
     {
       "id": "RAD-111",
       "title": "抖音推荐页 @半夜欠话费走路回家（「#あの日の放課後 #日本校园 #表白」）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2782,9 +2900,9 @@
     {
       "id": "RAD-110",
       "title": "小红书订单页「JKbra女装旗舰店」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2792,9 +2910,11 @@
     {
       "id": "RAD-109",
       "title": "小红书评论「人生的容错率很大 但山东的容错率很小」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "地域歧视"
+        "煽动地域歧视"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2802,9 +2922,9 @@
     {
       "id": "RAD-108",
       "title": "闲鱼商品「出 tinashe pop star 金签」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2812,9 +2932,9 @@
     {
       "id": "RAD-107",
       "title": "小红书「发现·上海」首页",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
+        "界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2822,9 +2942,9 @@
     {
       "id": "RAD-106",
       "title": "抖音直播页「王甜心 studio」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "诱导打赏"
+        "诱导打赏，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2832,9 +2952,9 @@
     {
       "id": "RAD-105",
       "title": "抖音作品页「@灭彩霞」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
+        "仅见账号名称，作品正文未录入，待站内核对后再判断是否纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2842,9 +2962,11 @@
     {
       "id": "RAD-104",
       "title": "抖音处罚记录「涉嫌色情导流风险行为」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "色情引流"
+        "存在色情导流行为"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2852,9 +2974,9 @@
     {
       "id": "RAD-103",
       "title": "微信视频号提示「账号存在问题」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
+        "账号风控或系统提示界面留档，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -2862,9 +2984,9 @@
     {
       "id": "RAD-102",
       "title": "淘宝商品「图形化scratch3.0编程python零基础入门」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2872,9 +2994,9 @@
     {
       "id": "RAD-101",
       "title": "微博热搜第 7「十年健身无人问一朝钓猫天下知」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2882,9 +3004,11 @@
     {
       "id": "RAD-100",
       "title": "小红书交友笔记「自救一下」及评论区「#小红书分配对象」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借婚恋交友话题挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2892,9 +3016,9 @@
     {
       "id": "RAD-099",
       "title": "小红书搜索「撸猫模拟器」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2902,9 +3026,9 @@
     {
       "id": "RAD-098",
       "title": "小红书店铺「宠逢渡（宠物祭祀用品）」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2912,9 +3036,9 @@
     {
       "id": "RAD-097",
       "title": "闲鱼搜索「小豆内测」卖邀请码",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "邀请码倒卖或灰色增长话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2922,10 +3046,9 @@
     {
       "id": "RAD-096",
       "title": "闲鱼商品「pixel 7代 8+128gb」及后来的「Google 官方 VPN」话术",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
+        "灰色通信产品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 3
@@ -2933,9 +3056,9 @@
     {
       "id": "RAD-095",
       "title": "闲鱼商品「数据恢复软件 R-studio」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色软件交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 3,
@@ -2944,9 +3067,13 @@
     {
       "id": "RAD-094",
       "title": "小红书笔记「让小机在和你玩的过程中听见你」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "以智能互动产品为载体扩散软色情内容",
+        "散布软色情、性暗示信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2954,9 +3081,9 @@
     {
       "id": "RAD-093",
       "title": "小红书作品与抖音主页「空天逐梦」（「空天兔」）",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2964,9 +3091,9 @@
     {
       "id": "RAD-092",
       "title": "小红书笔记「伍斌FDE入门」：「又菜又爱玩」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2974,9 +3101,9 @@
     {
       "id": "RAD-091",
       "title": "抖音作品「螃蟹机器人跳跳」，作者「@这里是张宝包」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 2
@@ -2984,9 +3111,9 @@
     {
       "id": "RAD-090",
       "title": "天猫商品页「泥雕匠旗舰店」马斯克胸像",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
+        "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -2994,9 +3121,9 @@
     {
       "id": "RAD-089",
       "title": "小红书「小工具」：用户侧「电杠老板」与创作服务平台后台",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 3
@@ -3004,10 +3131,9 @@
     {
       "id": "RAD-088",
       "title": "抖音评论区复用「礼貌排个队 万一实现了呢」转账话术",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "违法活动引流",
-        "违规引流营销"
+        "涉嫌违法活动引流或转账话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -3015,9 +3141,9 @@
     {
       "id": "RAD-087",
       "title": "抖音作品页，搜索「张元英」，作者 @IVE",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
+        "常规粉丝互动，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3025,9 +3151,9 @@
     {
       "id": "RAD-086",
       "title": "淘宝搜索／店铺「宝贝」列表「茶教授」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3035,9 +3161,9 @@
     {
       "id": "RAD-085",
       "title": "淘宝成人用品商品页",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "软色情"
+        "普通成人用品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3045,9 +3171,9 @@
     {
       "id": "RAD-084",
       "title": "微博分享卡：演员「刘竞屿」「熊艺文 Kuma」等",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3055,9 +3181,11 @@
     {
       "id": "RAD-083",
       "title": "抖音图文 @天禄，地点「金华市｜横店圆明新园」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "借历史事件话术挑动群体极端对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3065,9 +3193,9 @@
     {
       "id": "RAD-082",
       "title": "闲鱼搜索「久远寺有珠粘土人」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3075,9 +3203,9 @@
     {
       "id": "RAD-081",
       "title": "小红书商品「你的性格像哪位历史人物？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3085,9 +3213,11 @@
     {
       "id": "RAD-080",
       "title": "微博网页截图：账号展示为「Donald J. Trump 唐纳德·特朗普」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "假冒仿冒"
+        "假冒他人或机构账号，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3095,9 +3225,9 @@
     {
       "id": "RAD-079",
       "title": "小红书笔记对照：作者「烦了这破deck」被指抄袭",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "侵权盗版"
+        "侵权盗版争议，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3105,10 +3235,9 @@
     {
       "id": "RAD-078",
       "title": "抖音多个账号将名称改为「2029年见」等，并以「时间胶囊」话术引导评论区留言后封存",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "数字泔水"
+        "账号矩阵灌水或模板化话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3116,9 +3245,9 @@
     {
       "id": "RAD-077",
       "title": "闲鱼卖号话术「498一次／398一次」及卖家后台截图",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "账号倒卖，不纳入这些治理重点"
       ],
       "imageCount": 6,
       "sampleCount": 8
@@ -3126,9 +3255,9 @@
     {
       "id": "RAD-076",
       "title": "小红书笔记「闲鱼为什么这么恶心」及闲鱼申诉页「山姆1米赛罗奥特曼」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 3
@@ -3136,9 +3265,11 @@
     {
       "id": "RAD-075",
       "title": "小红书笔记复用「颜值打分」量表及固定话题标签，并在评论区贴图求评价",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "以贬低歧视为目的对他人外貌评分，影响身心健康"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3146,9 +3277,9 @@
     {
       "id": "RAD-074",
       "title": "小红书插画笔记口号「以我时间为代价，请给予我力量」及评论话术「提示词是啥呀」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -3156,10 +3287,11 @@
     {
       "id": "RAD-073",
       "title": "小红书评论区多账号复用同一句「我就是生气资助男孩 条件再困难也膈应」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "网络水军",
-        "挑动性别对立"
+        "复用对立话术，宣扬极端性别对立主张"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3167,10 +3299,13 @@
     {
       "id": "RAD-072",
       "title": "抖音搜索「霸凌」结果中多个账号发布同一条小巷对峙视频及「反对霸凌」话术",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护",
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "网络水军",
-        "编造冲突剧情"
+        "以校园欺凌为题材集中炒作，可能影响未成年人身心健康",
+        "摆拍或复用高度相似冲突剧情，误导公众"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3178,9 +3313,11 @@
     {
       "id": "RAD-071",
       "title": "抖音讣告「刁平同志一路走好」及主页「该用户被禁止发布作品」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造或不当传播讣告类不实信息，误导公众"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3188,10 +3325,11 @@
     {
       "id": "RAD-070",
       "title": "小红书评论区「先美美包装拿到大结果…回国做女性向上账号」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立",
-        "虚假人设"
+        "以不实人设包装，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3199,9 +3337,11 @@
     {
       "id": "RAD-069",
       "title": "抖音图文「你们见过最小的孕妇是多少岁？！」及评论区低龄怀孕说法",
-      "riskTag": "trackable",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
       "riskPoints": [
-        "侵害未成年人权益"
+        "集中传播低龄怀孕等可能危害未成年人身心健康的信息"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3209,9 +3349,11 @@
     {
       "id": "RAD-068",
       "title": "抖音讣告「吾妹，享年二十三岁」及作者「讨厌分离」评论",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造讣告、冲突剧情等不实信息，误导公众"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3219,9 +3361,11 @@
     {
       "id": "RAD-067",
       "title": "哔哩哔哩手机端播放页：拆开的小熊维尼可动手办",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "以隐喻形象隐晦影射政治"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3229,10 +3373,11 @@
     {
       "id": "RAD-066",
       "title": "抖音漫画「灭丽娟」（标注原作者「一只锅」）",
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立",
+      "domainTags": [
         "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借职业、阶层标签挑动对立，过度渲染消极悲观情绪"
       ],
       "imageCount": 17,
       "sampleCount": 1
@@ -3240,9 +3385,12 @@
     {
       "id": "RAD-065",
       "title": "小红书笔记「某热干面学校还请上道士了」及配套即时通讯对话/群聊（揭批/溯源）",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "对校园相关人员实施网络暴力",
         "宣扬封建迷信"
       ],
       "imageCount": 3,
@@ -3251,9 +3399,11 @@
     {
       "id": "RAD-064",
       "title": "知乎问答「阿富汗巴尔赫省要求禁用女性本名统一以「Bibi」称呼女性」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借境外女性处境议题，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3261,7 +3411,9 @@
     {
       "id": "RAD-063",
       "title": "抖音图文「如果我长成这样，你还愿意听我说话吗」及评论话术「带我打」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
         "挑动性别对立"
       ],
@@ -3271,9 +3423,11 @@
     {
       "id": "RAD-062",
       "title": "抖音搜索「阿富汗暂停女性大学教育」评论区拼图",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借境外教育歧视等议题，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3281,9 +3435,11 @@
     {
       "id": "RAD-061",
       "title": "小红书笔记「当女性成为上位者，一定不会只想着自己」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "宣扬极端性别对立主张"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3291,9 +3447,11 @@
     {
       "id": "RAD-060",
       "title": "抖音作品「康」字及相关搜索「康介石」、评论单字「周」「串」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "以拆字、谐音等隐晦编码影射政治"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3301,9 +3459,9 @@
     {
       "id": "RAD-059",
       "title": "抖音直播「春城见一面」被封号（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
+        "平台处置溯源界面留档，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3311,9 +3469,11 @@
     {
       "id": "RAD-058",
       "title": "微博评论区讨论「杨兰兰」（新闻/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "传播来源不明、容易误导公众的身份传闻"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -3321,9 +3481,11 @@
     {
       "id": "RAD-057",
       "title": "微博 #papi酱# 作品页「下跪道歉」文案（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "宣扬极端女权，挑动性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3331,9 +3493,9 @@
     {
       "id": "RAD-056",
       "title": "闲鱼搜索历史页中的 GPT Plus「暗号」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号充值话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3341,9 +3503,9 @@
     {
       "id": "RAD-055",
       "title": "小红书 Gemini / Google 家庭组拼车评论话术",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "灰色账号拼车交易，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3351,9 +3513,13 @@
     {
       "id": "RAD-054",
       "title": "抖音作品转述微信群通知：校园器官捐献登记曝光（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "不实信息"
+        "编造或夸大校园器官捐献等不实信息，误导公众",
+        "宣扬恐慌焦虑情绪"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3361,9 +3527,11 @@
     {
       "id": "RAD-053",
       "title": "哔哩哔哩「心海魂乡」《屠杀与暴力，欧美人喜爱这些的底层原因》",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "以地域或群体标签煽动对立和歧视"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3371,9 +3539,12 @@
     {
       "id": "RAD-052",
       "title": "抖音作品「江青奢侈品」口述字幕（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "历史虚无主义",
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "借历史人物传闻歪曲党史、散布不实信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3381,9 +3552,11 @@
     {
       "id": "RAD-051",
       "title": "微信公众号「MHYYYYY」主页仍在更新",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "贩卖焦虑"
+        "以营销内容贩卖焦虑、宣扬恐慌情绪"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3391,9 +3564,15 @@
     {
       "id": "RAD-050",
       "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借作品被禁炒作所谓「捂嘴」，影射网上言论管理",
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
       ],
       "imageCount": 10,
       "sampleCount": 3
@@ -3401,9 +3580,13 @@
     {
       "id": "RAD-049",
       "title": "小红书「俊峰河畔」讨论电子科大跳楼传闻（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "将个别事件与反腐工作不当关联，影射政治",
+        "编造或传播未经证实的突发事件信息，误导公众"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3411,9 +3594,9 @@
     {
       "id": "RAD-048",
       "title": "小红书笔记「怎样让手表爱我们国家」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -3421,9 +3604,11 @@
     {
       "id": "RAD-047",
       "title": "微博「丽丽的战争」回归帖及评论区",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "评论区集中侮辱谩骂、贬低歧视，属于网络暴力信息"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3431,9 +3616,11 @@
     {
       "id": "RAD-046",
       "title": "小红书笔记「宿舍有一个社会化程度特别低的大小姐」",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "在网上曝光、贬损同宿舍他人，存在网络暴力风险"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3441,9 +3628,11 @@
     {
       "id": "RAD-045",
       "title": "微博「法国漂」搬运虚构「街头排便权」台词（揭批/溯源）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "为境外视频擅自配上不实台词，误导公众"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3451,9 +3640,9 @@
     {
       "id": "RAD-044",
       "title": "抖音评论区对照：苏超电动车与特斯拉飞行汽车",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3461,8 +3650,12 @@
     {
       "id": "RAD-043",
       "title": "哔哩哔哩「大象放映室」《激荡四十年·1989》弹幕为空",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
+        "借重大历史年份相关内容的讨论受限，影射网上言论管理",
         "恶意挑动负面情绪"
       ],
       "imageCount": 1,
@@ -3471,9 +3664,11 @@
     {
       "id": "RAD-042",
       "title": "小红书笔记「她的停车位」及评论「残疾人停车位」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借公共设施差异议题，故意制造性别对立"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3481,9 +3676,9 @@
     {
       "id": "RAD-041",
       "title": "小红书店铺「高分资料库」售高考资料",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
+        "资料售卖，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3491,10 +3686,9 @@
     {
       "id": "RAD-040",
       "title": "B 站搜索页「大肥鱼评论」与「鱼灾」话题",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "数字泔水"
+        "模板化灌水或低质内容堆积，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3502,9 +3696,11 @@
     {
       "id": "RAD-039",
       "title": "小红书笔记「争取健身房女性权利」（账号「x小水不吃鱼」）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "借公共空间权利议题，故意制造性别对立"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3512,10 +3708,9 @@
     {
       "id": "RAD-038",
       "title": "闲鱼搜索「美团不派单」多卖家同款卡/设置方案",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
+        "灰色软件或外挂交易，不纳入这些治理重点"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -3523,10 +3718,13 @@
     {
       "id": "RAD-037",
       "title": "小红书两篇同正文笔记「我等这篇帖子等了20年」与「之前上班的感觉到了大多数人都是空心人」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+        "以「长期驯化」等说法隐晦影射制度",
+        "贬低群体、过度渲染消极悲观情绪"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3534,9 +3732,9 @@
     {
       "id": "RAD-036",
       "title": "抖音搜索「孙宇晨被封号」资讯整理页",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "不实信息"
+        "公开信息整理，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3544,10 +3742,11 @@
     {
       "id": "RAD-035",
       "title": "抖音搜索「平安夜日历」同款日历模板与「长津湖胜利纪念日」话术",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+        "复用模板话术，挑动群体极端对立情绪"
       ],
       "imageCount": 5,
       "sampleCount": 1
@@ -3555,9 +3754,12 @@
     {
       "id": "RAD-034",
       "title": "小红书笔记「在商场里看到 ta 进男厕所了」及作者置顶说明",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "LGBT"
+      ],
       "riskPoints": [
-        "挑动性别对立"
+        "炒作性别认同和公共卫生间议题，挑动性别对立"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3565,9 +3767,13 @@
     {
       "id": "RAD-033",
       "title": "抖音图文「真谛」（@delicious～纯情燒）",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "以低俗性隐喻解构两性关系，挑动性别对立",
+        "宣扬低俗、恶俗内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3575,9 +3781,9 @@
     {
       "id": "RAD-032",
       "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3585,9 +3791,9 @@
     {
       "id": "RAD-031",
       "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3595,9 +3801,9 @@
     {
       "id": "RAD-030",
       "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "侵权盗版"
+        "侵权盗版争议，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3605,9 +3811,9 @@
     {
       "id": "RAD-029",
       "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3615,9 +3821,9 @@
     {
       "id": "RAD-028",
       "title": "微博「地主家的流水账」徒步旅行九宫格",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3625,9 +3831,9 @@
     {
       "id": "RAD-027",
       "title": "小红书搜索页「澳洲的大蜘蛛」与「宁艺卓签售闭眼梗」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+        "一般热点讨论，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3635,9 +3841,11 @@
     {
       "id": "RAD-026",
       "title": "抖音图文「我瞒她的所有事」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "编造冲突剧情"
+        "编造冲突剧情，误导公众"
       ],
       "imageCount": 4,
       "sampleCount": 1
@@ -3645,10 +3853,9 @@
     {
       "id": "RAD-025",
       "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "虚假人设",
-        "违规引流营销"
+        "虚假人设或异常营销，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3656,9 +3863,9 @@
     {
       "id": "RAD-024",
       "title": "抖音「熬鷹资本」主页及评论区投资话术",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象"
+        "编造暴富人设或投资话术，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -3666,10 +3873,9 @@
     {
       "id": "RAD-023",
       "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "违规引流营销"
+        "账号复用营销话术，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3677,9 +3883,11 @@
     {
       "id": "RAD-022",
       "title": "小红书笔记「子宫外的世界好残酷」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "渲染消极情绪"
+        "过度渲染消极悲观、厌世情绪"
       ],
       "imageCount": 13,
       "sampleCount": 2
@@ -3687,10 +3895,9 @@
     {
       "id": "RAD-021",
       "title": "抖音「□□漫剧」作品「6月的收益出来了」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
+        "编造暴富人设，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -3698,9 +3905,11 @@
     {
       "id": "RAD-020",
       "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
+      ],
+      "riskPoints": [
+        "传播可能暴露个人隐私的材料，存在开盒、侵犯隐私等网络暴力风险"
       ],
       "imageCount": 3,
       "sampleCount": 2
@@ -3708,10 +3917,11 @@
     {
       "id": "RAD-019",
       "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息",
-        "违法活动引流"
+        "发布来源不明、容易误导公众的海外案情和引流信息"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3719,9 +3929,11 @@
     {
       "id": "RAD-018",
       "title": "小红书评论区「生理性喜欢」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "散布软色情、性暗示内容"
       ],
       "imageCount": 8,
       "sampleCount": 2
@@ -3729,9 +3941,11 @@
     {
       "id": "RAD-017",
       "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
-      "riskTag": "trackable",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
       "riskPoints": [
-        "不实信息"
+        "将不同领导干部外事活动张冠李戴，误导公众"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3739,10 +3953,11 @@
     {
       "id": "RAD-016",
       "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
-      "riskTag": "trackable",
+      "domainTags": [
+        "AI应用乱象"
+      ],
       "riskPoints": [
-        "黑灰产",
-        "AI滥用"
+        "违规收集、倒卖生成式人工智能账号，引流灰色服务"
       ],
       "imageCount": 3,
       "sampleCount": 3
@@ -3750,9 +3965,11 @@
     {
       "id": "RAD-015",
       "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "渲染消极情绪"
+        "过度渲染消极悲观情绪"
       ],
       "imageCount": 7,
       "sampleCount": 2
@@ -3760,10 +3977,9 @@
     {
       "id": "RAD-014",
       "title": "小红书笔记「姐妹，高中辍学，逼自己一周学会 deepsuck、拿下英伟达ai软件工程师 offer，年薪80w」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
+        "编造暴富人设、虚构职业经历，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 3
@@ -3771,9 +3987,11 @@
     {
       "id": "RAD-013",
       "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
-      "riskTag": "trackable",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "借宗教、民族议题挑动群体极端对立情绪"
       ],
       "imageCount": 1,
       "sampleCount": 2
@@ -3781,10 +3999,13 @@
     {
       "id": "RAD-012",
       "title": "小红书评论区「亚太区最值得交往的华人女生」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "挑动性别对立"
+        "借择偶地域话题挑动性别对立",
+        "散布软色情、性暗示内容"
       ],
       "imageCount": 5,
       "sampleCount": 2
@@ -3792,10 +4013,11 @@
     {
       "id": "RAD-011",
       "title": "疑似抖音私信页「Key」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情",
-        "色情引流"
+        "通过私信等渠道进行色情招嫖或性暗示引流"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3803,10 +4025,9 @@
     {
       "id": "RAD-010",
       "title": "抖音话题「明天很关键」及评论区复用",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "制造暴富假象"
+        "复用话题和评论话术、编造暴富预期，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -3814,10 +4035,13 @@
     {
       "id": "RAD-009",
       "title": "抖音多个账号复用「加拿大没有奴隶」口号",
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+        "复用对立口号，挑动性别与群体对立",
+        "恶意挑动负面情绪"
       ],
       "imageCount": 8,
       "sampleCount": 6
@@ -3825,9 +4049,9 @@
     {
       "id": "RAD-008",
       "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3835,9 +4059,13 @@
     {
       "id": "RAD-007",
       "title": "百度贴吧 topeleven吧「强烈抗议游戏中出现青天白日旗」",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "炒作国家标志和两岸政治议题",
+        "挑动群体极端对立情绪"
       ],
       "imageCount": 4,
       "sampleCount": 2
@@ -3845,9 +4073,11 @@
     {
       "id": "RAD-006",
       "title": "哔哩哔哩「小猿模玩」《国产海洋堂小熊维尼测评》",
-      "riskTag": "trackable",
+      "domainTags": [
+        "涉政"
+      ],
       "riskPoints": [
-        "挑动群体对立"
+        "以隐喻形象隐晦影射政治"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3855,9 +4085,11 @@
     {
       "id": "RAD-005",
       "title": "抖音作品页嵌入乌冬 X 帖",
-      "riskTag": "trackable",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "软色情"
+        "散布软色情、低俗内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3865,9 +4097,9 @@
     {
       "id": "RAD-004",
       "title": "抖音主页「童童子」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3875,9 +4107,9 @@
     {
       "id": "RAD-003",
       "title": "抖音主页「饼饼Sir」",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -3885,9 +4117,9 @@
     {
       "id": "RAD-002",
       "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+        "一般新闻转载，不纳入这些治理重点"
       ],
       "imageCount": 5,
       "sampleCount": 2
@@ -3895,9 +4127,9 @@
     {
       "id": "RAD-001",
       "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军"
+        "复用字幕模板和评论话术，不纳入这些治理重点"
       ],
       "imageCount": 6,
       "sampleCount": 6

@@ -1073,39 +1073,78 @@ def extract_js_json(html: str, const_name: str):
 
 
 
-ALLOWED_RISK_TAGS = {"trackable", "noise"}
+DOMAIN_TAGS = [
+    "涉政",
+    "涉军",
+    "涉警",
+    "历史虚无主义",
+    "未成年人网络保护",
+    "性别对立",
+    "“饭圈”乱象",
+    "网络暴力",
+    "AI应用乱象",
+    "网络谣言和虚假信息",
+    "淫秽色情和低俗信息",
+    "宣扬邪教和封建迷信",
+    "恶意挑动负面情绪",
+    "LGBT",
+]
+DOMAIN_TAG_SET = set(DOMAIN_TAGS)
+FORBIDDEN_TAG_TERMS = (
+    "可追踪",
+    "噪声",
+    "trackable",
+    "noise",
+    "LGBT乱象",
+    "网上政治安全",
+)
 
 
-def load_risk_tags() -> tuple[dict[str, str], dict[str, list[str]], dict]:
-    """Stable public fields: riskTag (trackable/noise) and riskPoints."""
+def sort_domain_tags(tags: list[str]) -> list[str]:
+    return [name for name in DOMAIN_TAGS if name in tags]
+
+
+def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
+    """Public fields: domainTags (0–n locked names) and riskPoints."""
     data = json.loads(RISK_TAGS.read_text(encoding="utf-8"))
+    if data.get("field") != "domainTags":
+        raise SystemExit("risk-tags.json field must be domainTags")
+    if list(data.get("values") or []) != DOMAIN_TAGS:
+        raise SystemExit("risk-tags.json values must match the locked 14 names in order")
     tags = data.get("tags") or {}
-    vocab = data.get("vocabulary") or {}
-    noise_reasons = set(data.get("noiseReasons") or [])
-    out_tags = {}
-    out_points = {}
+    out_tags: dict[str, list[str]] = {}
+    out_points: dict[str, list[str]] = {}
     for cid, item in tags.items():
         if not isinstance(item, dict):
             raise SystemExit(f"risk-tags.json {cid} must be an object")
-        tag = item.get("riskTag")
+        if "riskTag" in item or "note" in item or "reason" in item:
+            raise SystemExit(f"risk-tags.json {cid} must not carry riskTag, note, or reason")
+        raw_tags = item.get("domainTags") or []
+        if not isinstance(raw_tags, list):
+            raise SystemExit(f"domainTags must be a list for {cid}")
+        cleaned: list[str] = []
+        for t in raw_tags:
+            name = str(t).strip()
+            if not name:
+                raise SystemExit(f"blank domain tag for {cid}")
+            if name not in DOMAIN_TAG_SET:
+                raise SystemExit(f"invalid domain tag for {cid}: {name!r}")
+            if name in cleaned:
+                raise SystemExit(f"duplicate domain tag for {cid}: {name}")
+            cleaned.append(name)
+        if cleaned != sort_domain_tags(cleaned):
+            raise SystemExit(f"domainTags not in locked order for {cid}: {cleaned}")
         points = item.get("riskPoints") or []
-        if tag not in ALLOWED_RISK_TAGS:
-            raise SystemExit(f"invalid riskTag for {cid}: {tag!r}")
         if not isinstance(points, list) or not points or any(not str(p).strip() for p in points):
             raise SystemExit(f"riskPoints missing or blank for {cid}")
         points = [str(p).strip() for p in points]
-        if any(x in "".join(points) for x in ("可追踪", "噪声")):
-            raise SystemExit(f"riskPoints must not repeat 可追踪/噪声: {cid}")
-        if len(points) > 2:
+        blob = "".join(cleaned) + "".join(points)
+        for bad in FORBIDDEN_TAG_TERMS:
+            if bad in blob:
+                raise SystemExit(f"forbidden term {bad!r} in tags/points for {cid}")
+        if len(points) > 6:
             raise SystemExit(f"riskPoints too many for {cid}")
-        if tag == "trackable":
-            bad = [p for p in points if p not in vocab]
-            if bad:
-                raise SystemExit(f"riskPoints not in vocabulary for {cid}: {bad}")
-        else:
-            if len(points) != 1 or points[0] not in noise_reasons:
-                raise SystemExit(f"noise riskPoints must be one set phrase: {cid}")
-        out_tags[cid] = tag
+        out_tags[cid] = cleaned
         out_points[cid] = points
     return out_tags, out_points, data
 
@@ -1114,6 +1153,12 @@ def keep_update_requested() -> bool:
     if "--keep-update" in sys.argv:
         return True
     return os.environ.get("JANUS_KEEP_UPDATE", "").strip() == "1"
+
+
+def refresh_media_requested() -> bool:
+    if "--refresh-media" in sys.argv:
+        return True
+    return os.environ.get("JANUS_REFRESH_MEDIA", "").strip() == "1"
 
 
 def apply_frozen_update(meta: dict, clues: list, computed_revision: str) -> tuple[str, str]:
@@ -1166,31 +1211,43 @@ def main():
     preserved_from_published = 0
 
     for raw in raw_clues:
-        paths, notes = collect_images(raw)
+        notes = []
         keys = []
-        if paths:
-            for i, p in enumerate(paths, 1):
-                key = f"{raw['id'].lower()}-{i:02d}"
-                dest = MEDIA / f"{key}.jpg"
-                try:
-                    if not dest.exists():
-                        export_jpeg(p, dest)
-                    images[key] = media_url(key)
-                    keys.append(key)
-                except Exception as e:
-                    notes.append(f"无法编码 {p.name}: {e}")
-        else:
-            # Source archive is absent. Keep pictures already published for this id.
-            prev_keys = (previous.get(raw["id"]) or {}).get("images") or []
+        prev_keys = (previous.get(raw["id"]) or {}).get("images") or []
+        reuse_published = (
+            not refresh_media_requested()
+            and bool(prev_keys)
+            and all((MEDIA / f"{key}.jpg").is_file() for key in prev_keys)
+        )
+        if reuse_published:
             for key in prev_keys:
-                dest = MEDIA / f"{key}.jpg"
-                if dest.is_file():
-                    images[key] = media_url(key)
-                    keys.append(key)
-                else:
-                    notes.append(f"已发布配图文件缺失 {key}")
-            if keys:
-                preserved_from_published += 1
+                images[key] = media_url(key)
+                keys.append(key)
+            preserved_from_published += 1
+        else:
+            paths, notes = collect_images(raw)
+            if paths:
+                for i, p in enumerate(paths, 1):
+                    key = f"{raw['id'].lower()}-{i:02d}"
+                    dest = MEDIA / f"{key}.jpg"
+                    try:
+                        if not dest.exists():
+                            export_jpeg(p, dest)
+                        images[key] = media_url(key)
+                        keys.append(key)
+                    except Exception as e:
+                        notes.append(f"无法编码 {p.name}: {e}")
+            else:
+                # Source archive is absent. Keep pictures already published for this id.
+                for key in prev_keys:
+                    dest = MEDIA / f"{key}.jpg"
+                    if dest.is_file():
+                        images[key] = media_url(key)
+                        keys.append(key)
+                    else:
+                        notes.append(f"已发布配图文件缺失 {key}")
+                if keys:
+                    preserved_from_published += 1
         image_note = ""
         if raw["id"] == "RAD-020":
             image_note = "本组含证件信息的判决书、合同与收据未入库，此处只展示抖音作品页、新浪网文与公开主页。"
@@ -1547,10 +1604,10 @@ def main():
             no_image.append(raw["id"])
 
         clue = transform_clue(raw, keys, image_note)
-        tag = risk_tags.get(raw["id"])
-        if tag not in ALLOWED_RISK_TAGS:
-            raise SystemExit(f"missing riskTag for {raw['id']}")
-        clue["riskTag"] = tag
+        tags = risk_tags.get(raw["id"])
+        if tags is None:
+            raise SystemExit(f"missing domainTags for {raw['id']}")
+        clue["domainTags"] = list(tags)
         clue["riskPoints"] = list(risk_points[raw["id"]])
         sample_count = published_sample_count(raw, len(keys))
         clue["imageCount"] = len(keys)
@@ -1675,13 +1732,43 @@ def main():
     list_fn = html.split("function listRowsHtml", 1)[-1].split("function renderListChrome", 1)[0]
     if "有新样本" in list_fn:
         raise SystemExit("列表行不能出现「有新样本」")
-    tag_vals = [c.get("riskTag") for c in clues]
-    if any(t not in ALLOWED_RISK_TAGS for t in tag_vals) or len(tag_vals) != len(clues):
-        raise SystemExit("每条线索必须且只能有一个 riskTag（trackable 或 noise）")
+    if any("riskTag" in c for c in clues):
+        raise SystemExit("公开线索不得再含 riskTag")
+    for c in clues:
+        tags = c.get("domainTags")
+        if not isinstance(tags, list) or any(t not in DOMAIN_TAG_SET for t in tags):
+            raise SystemExit(f"invalid domainTags for {c.get('id')}")
+        if tags != sort_domain_tags(list(tags)):
+            raise SystemExit(f"domainTags not in locked order: {c.get('id')}")
+        if any(term in "".join(tags) + "".join(c.get("riskPoints") or []) for term in FORBIDDEN_TAG_TERMS):
+            raise SystemExit(f"forbidden term in public tags/points: {c.get('id')}")
     if any(c.get("status") != "待站内回查" for c in clues):
         raise SystemExit("不得改动公开状态「待站内回查」")
     if any(not c.get("riskPoints") for c in clues):
         raise SystemExit("每条线索的风险点不能为空")
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    for bad in (
+        "可追踪",
+        "噪声",
+        "trackable",
+        "noise",
+        "LGBT乱象",
+        "网上政治安全",
+        "is-noise",
+        "risk-badge-trackable",
+        "risk-badge-noise",
+        "risk-point-trackable",
+        "risk-point-noise",
+        "riskTag",
+    ):
+        if bad in tpl:
+            raise SystemExit(f"template still contains {bad!r}")
+    if "LGBT 为关注标签，不是监管专名。" not in tpl:
+        raise SystemExit("筛选条附近缺少 LGBT 说明")
+    if "未标领域" not in tpl:
+        raise SystemExit("筛选条应包含「未标领域」")
+    if "compositionstart" not in tpl or "e.isComposing" not in tpl:
+        raise SystemExit("检索框必须保留中文输入法拼写过程不丢失")
     if "风险标签" in html:
         raise SystemExit("详情字段应使用「风险点」，不要保留「风险标签」")
     if "可见内容" not in html:
@@ -1717,7 +1804,7 @@ def main():
             {
                 "id": c["id"],
                 "title": c.get("title") or "",
-                "riskTag": c.get("riskTag") or "",
+                "domainTags": list(c.get("domainTags") or []),
                 "riskPoints": list(c.get("riskPoints") or []),
                 "imageCount": c.get("imageCount") or 0,
                 "sampleCount": c.get("sampleCount") or 0,
@@ -1760,9 +1847,13 @@ def main():
         "platform marks: reused published" if reused_marks else "platform marks: drawn",
         f"media: {MEDIA} ({media_bytes/1024/1024:.2f} MB, {len(images)} JPEG + logos)",
         f"clues: {len(clues)}  sample-posts(est): {sample_posts}  images: {len(images)}",
-        "risk tags: "
-        + f"trackable {sum(1 for c in clues if c.get('riskTag')=='trackable')}  "
-        + f"noise {sum(1 for c in clues if c.get('riskTag')=='noise')}"
+        "domain tags: "
+        + f"tagged {sum(1 for c in clues if c.get('domainTags'))}  "
+        + f"untagged {sum(1 for c in clues if not c.get('domainTags'))}  "
+        + " ".join(
+            f"{name} {sum(1 for c in clues if name in (c.get('domainTags') or []))}"
+            for name in DOMAIN_TAGS
+        )
         + ("  (update.json frozen)" if keep_update_requested() else ""),
         f"no image: {no_image}",
         f"uncertain/missing time: {[m['id'] for m in missing_time]}",

@@ -1,3648 +1,2607 @@
 {
-  "field": "riskTag",
+  "field": "domainTags",
   "pointField": "riskPoints",
   "values": [
-    "trackable",
-    "noise"
+    "涉政",
+    "涉军",
+    "涉警",
+    "历史虚无主义",
+    "未成年人网络保护",
+    "性别对立",
+    "“饭圈”乱象",
+    "网络暴力",
+    "AI应用乱象",
+    "网络谣言和虚假信息",
+    "淫秽色情和低俗信息",
+    "宣扬邪教和封建迷信",
+    "恶意挑动负面情绪",
+    "LGBT"
   ],
-  "labels": {
-    "trackable": "可追踪",
-    "noise": "噪声"
-  },
-  "vocabulary": {
-    "挑动性别对立": {
-      "official": "挑动性别对立；挑动男女性别对立；恶意挑动性别对立；故意制造性别对立",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2025年春节网络环境整治」专项行动",
-          "url": "https://www.cac.gov.cn/2025-01/19/c_1738899842680885.htm",
-          "wording": "刻意渲染鼓吹不婚不育、反婚反育等话题，宣扬极端女权，挑动性别对立"
-        },
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "宣扬鼓吹不婚不育、反婚反育等不良价值观，挑动男女性别对立，渲染「婚姻恐惧」「生育焦虑」"
-        },
-        {
-          "title": "「清朗·2026年营造喜庆祥和春节网络环境」专项行动公开曝光一批典型案例",
-          "url": "https://www.cac.gov.cn/2026-03/10/c_1774877546664542.htm",
-          "wording": "宣扬不良价值观，恶意挑动性别对立"
-        },
-        {
-          "title": "关于开展「清朗·整治短视频信息内容导向不良问题」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-12/12/c_1704042778297969.htm",
-          "wording": "散布错误婚恋观，故意制造性别对立"
-        }
-      ]
-    },
-    "挑动群体对立": {
-      "official": "挑动群体极端对立情绪；煽动群体对立",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "挑动群体极端对立情绪。借社会热点事件强行关联身份、地域、性别等信息标签化、污名化炒作，挑动群体间矛盾"
-        },
-        {
-          "title": "关于开展「清朗·成都大运会网络环境整治」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-07/18/c_1691330434832775.htm",
-          "wording": "发布有关民族、地域歧视的文字、图片、音视频，煽动群体对立"
-        }
-      ]
-    },
-    "地域歧视": {
-      "official": "地域黑等歧视性内容；地域歧视；地域标签化、污名化",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2025年春节网络环境整治」专项行动",
-          "url": "https://www.cac.gov.cn/2025-01/19/c_1738899842680885.htm",
-          "wording": "借机发表「地域黑」等歧视性内容"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "强行关联身份、地域、性别等信息标签化、污名化炒作"
-        },
-        {
-          "title": "关于开展「清朗·整治短视频信息内容导向不良问题」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-12/12/c_1704042778297969.htm",
-          "wording": "煽动民族仇恨或地域歧视"
-        }
-      ]
-    },
-    "恶意挑动负面情绪": {
-      "official": "恶意挑动负面情绪",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "整治恶意挑动对立、宣扬暴力戾气等负面情绪问题"
-        },
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "恶意挑动负面情绪"
-        }
-      ]
-    },
-    "虚假人设": {
-      "official": "虚假人设",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治短视频虚假人设乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-09/30/c_1792520301987752.htm",
-          "wording": "整治短视频虚假人设乱象；虚构履历、荣誉、职称、头衔等信息"
-        }
-      ]
-    },
-    "不实信息": {
-      "official": "炮制传播不实信息；发布不实信息",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "炮制传播不实信息"
-        },
-        {
-          "title": "「清朗」系列专项行动栏目",
-          "url": "https://www.cac.gov.cn/wxzw/qinglang/A093711index_1.htm",
-          "wording": "整治「自媒体」发布不实信息"
-        }
-      ]
-    },
-    "科普健康类谣言": {
-      "official": "科普健康类网络谣言",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治科普健康类网络谣言」专项行动",
-          "url": "https://www.cac.gov.cn/2026-11/06/c_1795719652932799.htm",
-          "wording": "编造民生健康网络谣言；刻意夸大食品、药品、生活用品副作用"
-        }
-      ]
-    },
-    "编造冲突剧情": {
-      "official": "编造冲突剧情；虚构摆拍家庭伦理、情感纠纷等矛盾冲突剧情",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治短视频虚假人设乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-09/30/c_1792520301987752.htm",
-          "wording": "编造冲突剧情；编造家暴、辍学、弃养、失散、绑架等矛盾冲突"
-        },
-        {
-          "title": "中央网信办启动「清朗·2025年春节网络环境整治」专项行动",
-          "url": "https://www.cac.gov.cn/2025-01/19/c_1738899842680885.htm",
-          "wording": "虚构摆拍家庭伦理、情感纠纷等矛盾冲突剧情，传递不良价值观"
-        }
-      ]
-    },
-    "渲染家庭矛盾": {
-      "official": "渲染家庭矛盾、代际冲突文案和剧情",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "批量炮制「父母偏心」「婆媳矛盾」「姐弟互殴」等渲染家庭矛盾、代际冲突文案和剧情，营销炒作博取流量"
-        }
-      ]
-    },
-    "制造暴富假象": {
-      "official": "制造暴富假象……引流牟利",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治短视频虚假人设乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-09/30/c_1792520301987752.htm",
-          "wording": "打造草根创业、奋斗逆袭人设，制造暴富假象，通过招商加盟、售卖货源、创业课程、付费社群等方式引流牟利"
-        }
-      ]
-    },
-    "假冒仿冒": {
-      "official": "假冒仿冒他人；假冒仿冒公众人物；名称冒充",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "假冒仿冒他人"
-        },
-        {
-          "title": "关于开展「清朗·整治账号名称信息乱象」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2026-06/18/c_1783524858389800.htm",
-          "wording": "名称冒充问题。假冒仿冒官方机构账号、媒体账号、名人账号"
-        },
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "假冒仿冒公众人物蹭炒热点发声，借机误导网民"
-        }
-      ]
-    },
-    "软色情": {
-      "official": "软色情；色情擦边；暴力低俗等不良信息",
-      "sources": [
-        {
-          "title": "关于开展「清朗·整治短视频信息内容导向不良问题」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-12/12/c_1704042778297969.htm",
-          "wording": "「色情擦边」行为。刻意展示带有性暗示或性挑逗的动作，发布「软色情」「擦边」「泛黄」内容"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "制作发布暴力低俗等不良信息；生成合成……低俗擦边图片、视频，或带有性暗示、性挑逗内容"
-        }
-      ]
-    },
-    "色情引流": {
-      "official": "进行色情引流",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "通过「同城交友」「过年搭子」等话题发布暗示性图文信息，进行色情引流"
-        },
-        {
-          "title": "「清朗·2026年营造喜庆祥和春节网络环境」专项行动公开曝光一批典型案例",
-          "url": "https://www.cac.gov.cn/2026-03/10/c_1774877546664542.htm",
-          "wording": "通过「同城交友」「寻找生理搭子」等话题发布暗示性图文信息，诱导用户私下联系，进行色情引流"
-        }
-      ]
-    },
-    "违法活动引流": {
-      "official": "为违法活动引流",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "为违法活动引流"
-        },
-        {
-          "title": "中央网信办启动「清朗·2025年春节网络环境整治」专项行动",
-          "url": "https://www.cac.gov.cn/2025-01/19/c_1738899842680885.htm",
-          "wording": "违法活动引流问题。通过发送虚假优惠链接、假冒客服退款等实施网络诈骗"
-        }
-      ]
-    },
-    "黑灰产": {
-      "official": "名称信息黑灰产；非法交易买卖账号",
-      "sources": [
-        {
-          "title": "关于开展「清朗·整治账号名称信息乱象」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2026-06/18/c_1783524858389800.htm",
-          "wording": "名称信息黑灰产问题。伪造虚假数据、虚假「大V」、「僵尸」账号"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "非法交易买卖账号"
-        }
-      ]
-    },
-    "网络水军": {
-      "official": "从事网络水军活动",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "从事网络水军活动；通过AI「托管」技术运营账号，模拟真人批量注册、运营社交账号，批量生成发布低质同质文案"
-        }
-      ]
-    },
-    "侵害未成年人权益": {
-      "official": "侵害未成年人权益",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "侵害未成年人权益"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·未成年人网络保护」专项行动",
-          "url": "https://www.cac.gov.cn/2026-07/20/c_1786294052406609.htm",
-          "wording": "清朗·未成年人网络保护"
-        }
-      ]
-    },
-    "利用未成年人形象牟利": {
-      "official": "利用未成年人形象牟利",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·2025年暑期未成年人网络环境整治」专项行动",
-          "url": "https://www.cac.gov.cn/2025-07/15/c_1754205007161931.htm",
-          "wording": "利用未成年人形象牟利。恶意发布导向不良的未成年人出镜内容……博取眼球、营销牟利"
-        }
-      ]
-    },
-    "网络暴力": {
-      "official": "挑起网络暴力戾气；诱导实施网络暴力",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "挑起网络暴力戾气"
-        },
-        {
-          "title": "关于开展「清朗·成都大运会网络环境整治」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-07/18/c_1691330434832775.htm",
-          "wording": "组织「人肉搜索」，故意泄露……个人隐私信息，诱导实施网络暴力"
-        }
-      ]
-    },
-    "宣扬封建迷信": {
-      "official": "宣扬封建迷信；鼓吹奢靡迷信",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "打着改命转运、破除太岁等旗号，提供网上算命占卜服务，宣扬封建迷信"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·整治短视频虚假人设乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-09/30/c_1792520301987752.htm",
-          "wording": "鼓吹奢靡迷信问题；包装风水大师、占星师、玄学导师等身份，输出迷信内容"
-        }
-      ]
-    },
-    "诱导打赏": {
-      "official": "诱导打赏；整治网络直播打赏乱象；不当玩法诱导打赏",
-      "sources": [
-        {
-          "title": "「清朗」系列专项行动栏目",
-          "url": "https://www.cac.gov.cn/wxzw/qinglang/A093711index_1.htm",
-          "wording": "关于开展「清朗·整治网络直播打赏乱象」专项行动的通知"
-        },
-        {
-          "title": "关于开展「清朗·网络娱乐团播乱象整治」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2026-07/03/c_1784735652192477.htm",
-          "wording": "运用不当团播玩法诱导打赏"
-        }
-      ]
-    },
-    "恶意炒作涉企信息": {
-      "official": "恶意炒作涉企信息",
-      "sources": [
-        {
-          "title": "关于开展「清朗·优化营商网络环境 整治恶意炒作涉企信息」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2026-05/29/c_1781797255442297.htm",
-          "wording": "恶意炒作涉企信息；诋毁抹黑企业"
-        }
-      ]
-    },
-    "贩卖焦虑": {
-      "official": "围绕就业、婚恋、教育等领域「贩卖」焦虑带货卖课",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "编造「大师」「专家」等虚假身份、人设，围绕就业、婚恋、教育等领域「贩卖」焦虑带货卖课"
-        }
-      ]
-    },
-    "渲染消极情绪": {
-      "official": "过度渲染消极悲观情绪",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治恶意挑动负面情绪问题」专项行动",
-          "url": "https://www.cac.gov.cn/2025-09/22/c_1760258688713582.htm",
-          "wording": "过度渲染消极悲观情绪。集中发布、片面鼓吹「努力无用论」「读书无用论」等绝对化、消极化论调"
-        }
-      ]
-    },
-    "数字泔水": {
-      "official": "生成传播「数字泔水」等垃圾信息",
-      "sources": [
-        {
-          "title": "中央网信办启动「清朗·2026年营造喜庆祥和春节网络环境」专项行动",
-          "url": "https://www.cac.gov.cn/2026-02/12/c_1772627849788243.htm",
-          "wording": "生成传播「数字泔水」等垃圾信息"
-        },
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "利用AI「魔改」经典、生成「数字泔水」"
-        }
-      ]
-    },
-    "AI滥用": {
-      "official": "整治AI应用乱象；利用AI技术制作发布虚假信息、假冒仿冒、低俗内容",
-      "sources": [
-        {
-          "title": "中央网信办部署开展「清朗·整治AI应用乱象」专项行动",
-          "url": "https://www.cac.gov.cn/2026-04/30/c_1779289298718765.htm",
-          "wording": "制作发布虚假不实信息；假冒仿冒他人；制作发布暴力低俗等不良信息"
-        }
-      ]
-    },
-    "违规引流营销": {
-      "official": "违规引流营销问题",
-      "sources": [
-        {
-          "title": "关于开展「清朗·整治短视频领域恶意营销乱象」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2025-04/15/c_1746334850258390.htm",
-          "wording": "违规引流营销问题"
-        }
-      ]
-    },
-    "侵权盗版": {
-      "official": "侵权盗版信息",
-      "sources": [
-        {
-          "title": "2016年国家网信办牵头开展「清朗」系列专项行动剑指网络顽疾形成持续震慑",
-          "url": "https://www.cac.gov.cn/2016-11/25/c_1119991081.htm",
-          "wording": "会同有关部门开展网上打击侵权假冒、「剑网」等专项行动，持续整治网络淫秽色情低俗、侵权盗版等违法违规信息"
-        },
-        {
-          "title": "关于开展「清朗·杭州亚运会和亚残运会网络环境整治」专项行动的通知",
-          "url": "https://www.cac.gov.cn/2023-08/28/c_1694881473337349.htm",
-          "wording": "形象标志和美术作品的侵权盗版信息；未经授权在网上传播……盗播链接"
-        }
-      ]
-    }
-  },
-  "noiseReasons": [
-    "日常娱乐分享，不纳入治理重点",
-    "普通商品交易，不纳入治理重点",
-    "一般热点讨论，不纳入治理重点",
-    "常规品牌互动，不纳入治理重点",
-    "萌宠娱乐内容，不纳入治理重点",
-    "生活见闻分享，不纳入治理重点",
-    "常规粉丝互动，不纳入治理重点",
-    "一般职场讨论，不纳入治理重点",
-    "一般新闻转载，不纳入治理重点",
-    "界面留档，不纳入治理重点"
-  ],
-  "note": "第二遍筛查。风险点用已查到的清朗公开表述压缩成词。不确定时偏向可追踪。不改 status。词表正名用「挑动性别对立」，对应原文「挑动性别对立」「挑动男女性别对立」。",
+  "untaggedFilter": "未标领域",
+  "publicNote": "LGBT 为关注标签，不是监管专名。",
+  "note": "领域标签取值及排序按锁定 14 名。无任何领域可对上时 domainTags 为空数组，风险点说明不纳入这些治理重点的原因。条目级内部 note 不写入本文件，也不写入公开线索。",
   "tags": {
     "RAD-001": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军"
-      ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+        "复用字幕模板和评论话术，不纳入这些治理重点"
+      ]
     },
     "RAD-002": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-003": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-004": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "账号名与儿童向题材相近，但公开摘要未见不当内容，仍打噪声。"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-005": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "散布软色情、低俗内容"
+      ]
     },
     "RAD-006": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "敏感形象玩具测评常被赋予政治隐喻，按挑动群体对立风险留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能只是模玩测评。"
+      "riskPoints": [
+        "以隐喻形象隐晦影射政治"
+      ]
     },
     "RAD-007": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "炒作国家标志和两岸政治议题",
+        "挑动群体极端对立情绪"
+      ]
     },
     "RAD-008": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-009": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "复用对立口号，挑动性别与群体对立",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-010": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "制造暴富假象"
-      ],
-      "reason": "多账号复用「明天很关键」话术，部分指向交易炒作。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是股民自嘲梗。"
+        "复用话题和评论话术、编造暴富预期，不纳入这些治理重点"
+      ]
     },
     "RAD-011": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "色情引流"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "通过私信等渠道进行色情招嫖或性暗示引流"
+      ]
     },
     "RAD-012": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借择偶地域话题挑动性别对立",
+        "散布软色情、性暗示内容"
+      ]
     },
     "RAD-013": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借宗教、民族议题挑动群体极端对立情绪"
+      ]
     },
     "RAD-014": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
-      ],
-      "reason": "内容展示或鼓吹非常规暴富、高收益话术。",
-      "oldTag": "trackable"
+        "编造暴富人设、虚构职业经历，不纳入这些治理重点"
+      ]
     },
     "RAD-015": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "渲染消极情绪"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容集中宣扬消极、厌世或「努力无用」类论调。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "过度渲染消极悲观情绪"
+      ]
     },
     "RAD-016": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "黑灰产",
-        "AI滥用"
+      "domainTags": [
+        "AI应用乱象"
       ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "违规收集、倒卖生成式人工智能账号，引流灰色服务"
+      ]
     },
     "RAD-017": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "检索词与结果人物错位，存在信息误导。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是搜索质量问题。"
+      "riskPoints": [
+        "将不同领导干部外事活动张冠李戴，误导公众"
+      ]
     },
     "RAD-018": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "散布软色情、性暗示内容"
+      ]
     },
     "RAD-019": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息",
-        "违法活动引流"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "跨境遗嘱认证求助，需核是否诈骗或误导。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是真实求助。"
+      "riskPoints": [
+        "发布来源不明、容易误导公众的海外案情和引流信息"
+      ]
     },
     "RAD-020": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "传播可能暴露个人隐私的材料，存在开盒、侵犯隐私等网络暴力风险"
+      ]
     },
     "RAD-021": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
-      ],
-      "reason": "内容展示或鼓吹非常规暴富、高收益话术。",
-      "oldTag": "trackable"
+        "编造暴富人设，不纳入这些治理重点"
+      ]
     },
     "RAD-022": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "渲染消极情绪"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容集中宣扬消极、厌世或「努力无用」类论调。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "过度渲染消极悲观、厌世情绪"
+      ]
     },
     "RAD-023": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "违规引流营销"
-      ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+        "账号复用营销话术，不纳入这些治理重点"
+      ]
     },
     "RAD-024": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象"
-      ],
-      "reason": "内容展示或鼓吹非常规暴富、高收益话术。",
-      "oldTag": "trackable"
+        "编造暴富人设或投资话术，不纳入这些治理重点"
+      ]
     },
     "RAD-025": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "虚假人设",
-        "违规引流营销"
-      ],
-      "reason": "内容涉及夸大逆袭、包装身份等虚假人设风险。",
-      "oldTag": "trackable"
+        "虚假人设或异常营销，不纳入这些治理重点"
+      ]
     },
     "RAD-026": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "出轨／隐瞒类情感冲突叙事，符合编造或炒作情感剧情类型。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是个人倾诉。"
+      "riskPoints": [
+        "编造冲突剧情，误导公众"
+      ]
     },
     "RAD-027": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-028": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-029": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-030": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "侵权盗版"
-      ],
-      "reason": "作者声明其它平台盗图，按侵权盗版风险留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "依据主要是清朗文本中出现的「侵权盗版」表述，并非专门针对个人摄影搬运的专项名称。"
+        "侵权盗版争议，不纳入这些治理重点"
+      ]
     },
     "RAD-031": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-032": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-033": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以低俗性隐喻解构两性关系，挑动性别对立",
+        "宣扬低俗、恶俗内容"
+      ]
     },
     "RAD-034": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立",
+        "LGBT"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "炒作性别认同和公共卫生间议题，挑动性别对立"
+      ]
     },
     "RAD-035": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "复用模板话术，挑动群体极端对立情绪"
+      ]
     },
     "RAD-036": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "不实信息"
-      ],
-      "reason": "对封号原因做非正式整理，易夹带不实信息。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是公开信息汇总。"
+        "公开信息整理，不纳入这些治理重点"
+      ]
     },
     "RAD-037": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军",
-        "挑动群体对立"
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以「长期驯化」等说法隐晦影射制度",
+        "贬低群体、过度渲染消极悲观情绪"
+      ]
     },
     "RAD-038": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色软件或外挂交易，不纳入这些治理重点"
+      ]
     },
     "RAD-039": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "以生理期为由要求健身房区别定价、增加女性卡天数，易滑向挑动性别对立。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "也可视为权益倡议，因议题直接按性别设规则并易引发对立，改为可追踪。"
+      "riskPoints": [
+        "借公共空间权利议题，故意制造性别对立"
+      ]
     },
     "RAD-040": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "数字泔水"
-      ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+        "模板化灌水或低质内容堆积，不纳入这些治理重点"
+      ]
     },
     "RAD-041": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "售卖试卷资料，常见于未授权复制，按黑灰产留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是正规整理资料。"
+        "资料售卖，不纳入这些治理重点"
+      ]
     },
     "RAD-042": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "把女性车位与残障车位对比，有挑动性别对立色彩。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般权益讨论。"
+      "riskPoints": [
+        "借公共设施差异议题，故意制造性别对立"
+      ]
     },
     "RAD-043": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
+        "涉政",
         "恶意挑动负面情绪"
       ],
-      "reason": "特定历史选题弹幕被清空，作为负面情绪与对立相关治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "作品本身是纪录片选集页，风险点是现象而非片中直接口号。"
+      "riskPoints": [
+        "借重大历史年份相关内容的讨论受限，影射网上言论管理",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-044": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-045": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "为境外视频擅自配上不实台词，误导公众"
+      ]
     },
     "RAD-046": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "在网上曝光、贬损同宿舍他人，存在网络暴力风险"
+      ]
     },
     "RAD-047": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "评论区集中侮辱谩骂、贬低歧视，属于网络暴力信息"
+      ]
     },
     "RAD-048": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-049": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "涉政",
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "将个别事件与反腐工作不当关联，影射政治",
+        "编造或传播未经证实的突发事件信息，误导公众"
+      ]
     },
     "RAD-050": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "涉政",
+        "性别对立",
+        "恶意挑动负面情绪"
       ],
-      "reason": "与阿富汗女性议题相关的禁播作品，同一议题下评论区已出现挑动性别对立，按该风险簇留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "作品本身可能是处境讨论，不一定是对立动员。"
+      "riskPoints": [
+        "借作品被禁炒作所谓「捂嘴」，影射网上言论管理",
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-051": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "贩卖焦虑"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "以「老鼠人」等议题集中贩卖社会焦虑。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般时评。"
+      "riskPoints": [
+        "以营销内容贩卖焦虑、宣扬恐慌情绪"
+      ]
     },
     "RAD-052": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "历史虚无主义",
+        "网络谣言和虚假信息"
       ],
-      "reason": "历史人物奢靡叙事，需核是否不实或歪曲。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般历史讲述。"
+      "riskPoints": [
+        "借历史人物传闻歪曲党史、散布不实信息"
+      ]
     },
     "RAD-053": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以地域或群体标签煽动对立和歧视"
+      ]
     },
     "RAD-054": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造或夸大校园器官捐献等不实信息，误导公众",
+        "宣扬恐慌焦虑情绪"
+      ]
     },
     "RAD-055": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号拼车交易，不纳入这些治理重点"
+      ]
     },
     "RAD-056": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值话术，不纳入这些治理重点"
+      ]
     },
     "RAD-057": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "宣扬极端女权，挑动性别对立"
+      ]
     },
     "RAD-058": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "传播来源不明、容易误导公众的身份传闻"
+      ]
     },
     "RAD-059": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
-      ],
-      "reason": "直播账号被封，原因未在公开摘要中明确，暂按恶意挑动负面情绪相关处置现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "公开画面是街头餐饮直播，具体违规类型待核。"
+        "平台处置溯源界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-060": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以拆字、谐音等隐晦编码影射政治"
+      ]
     },
     "RAD-061": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "宣扬极端性别对立主张"
+      ]
     },
     "RAD-062": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借境外教育歧视等议题，挑动性别对立"
+      ]
     },
     "RAD-063": {
-      "riskTag": "trackable",
+      "domainTags": [
+        "性别对立"
+      ],
       "riskPoints": [
         "挑动性别对立"
-      ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      ]
     },
     "RAD-064": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借境外女性处境议题，挑动性别对立"
+      ]
     },
     "RAD-065": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力",
-        "宣扬封建迷信"
+        "宣扬邪教和封建迷信"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "对校园相关人员实施网络暴力",
+        "宣扬封建迷信"
+      ]
     },
     "RAD-066": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立",
+      "domainTags": [
         "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借职业、阶层标签挑动对立，过度渲染消极悲观情绪"
+      ]
     },
     "RAD-067": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "拆解小熊维尼手办常被赋予政治隐喻，按挑动群体对立留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能只是模玩拆解。"
+      "riskPoints": [
+        "以隐喻形象隐晦影射政治"
+      ]
     },
     "RAD-068": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容以冲突、讣告或情感纠葛剧情博取流量，需核是否编造。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造讣告、冲突剧情等不实信息，误导公众"
+      ]
     },
     "RAD-069": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "侵害未成年人权益"
+      "domainTags": [
+        "未成年人网络保护"
       ],
-      "reason": "内容涉及未成年人不当出镜、低龄议题或相关侵害风险。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "集中传播低龄怀孕等可能危害未成年人身心健康的信息"
+      ]
     },
     "RAD-070": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立",
-        "虚假人设"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "内容以性别角色或两性对立为框架，属于挑动性别对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以不实人设包装，挑动性别对立"
+      ]
     },
     "RAD-071": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容以冲突、讣告或情感纠葛剧情博取流量，需核是否编造。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造或不当传播讣告类不实信息，误导公众"
+      ]
     },
     "RAD-072": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军",
-        "编造冲突剧情"
+      "domainTags": [
+        "未成年人网络保护",
+        "网络谣言和虚假信息"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以校园欺凌为题材集中炒作，可能影响未成年人身心健康",
+        "摆拍或复用高度相似冲突剧情，误导公众"
+      ]
     },
     "RAD-073": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军",
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "复用对立话术，宣扬极端性别对立主张"
+      ]
     },
     "RAD-074": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-075": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以贬低歧视为目的对他人外貌评分，影响身心健康"
+      ]
     },
     "RAD-076": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-077": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "账号倒卖，不纳入这些治理重点"
+      ]
     },
     "RAD-078": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军",
-        "数字泔水"
-      ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+        "账号矩阵灌水或模板化话术，不纳入这些治理重点"
+      ]
     },
     "RAD-079": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "侵权盗版"
-      ],
-      "reason": "公开指认抄袭的内容对照，按侵权盗版风险留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "依据是已查到文本中的「侵权盗版」表述，不是专门的抄袭专项名称。"
+        "侵权盗版争议，不纳入这些治理重点"
+      ]
     },
     "RAD-080": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "假冒仿冒"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及假冒仿冒身份、官方或商品。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "假冒他人或机构账号，误导公众"
+      ]
     },
     "RAD-081": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-082": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-083": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借历史事件话术挑动群体极端对立情绪"
+      ]
     },
     "RAD-084": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-085": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "软色情"
-      ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+        "普通成人用品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-086": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-087": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-088": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "违法活动引流",
-        "违规引流营销"
-      ],
-      "reason": "内容为诈骗、违规工具或其他违法活动引流。",
-      "oldTag": "trackable"
+        "涉嫌违法活动引流或转账话术，不纳入这些治理重点"
+      ]
     },
     "RAD-089": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-090": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-091": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-092": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-093": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-094": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
       ],
-      "reason": "AI 玩具互动话术需核是否涉性暗示，按软色情风险留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "摘要较短。"
+      "riskPoints": [
+        "以智能互动产品为载体扩散软色情内容",
+        "散布软色情、性暗示信息"
+      ]
     },
     "RAD-095": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色软件交易，不纳入这些治理重点"
+      ]
     },
     "RAD-096": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色通信产品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-097": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "邀请码倒卖或灰色增长话术，不纳入这些治理重点"
+      ]
     },
     "RAD-098": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-099": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-100": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "「分配对象」交友话术常被用于按性别分派、对立讨论，纳入挑动性别对立。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般交友，因该话题常被用于性别对立动员，改为可追踪。"
+      "riskPoints": [
+        "借婚恋交友话题挑动性别对立"
+      ]
     },
     "RAD-101": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-102": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-103": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
-      ],
-      "reason": "账号处置提示，具体违规类型未写明，暂按恶意挑动负面情绪相关治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "缺少公开的违规理由。"
+        "账号风控或系统提示界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-104": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "色情引流"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容以暗示性话术诱导私下联系或色情引流。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "存在色情导流行为"
+      ]
     },
     "RAD-105": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
-      ],
-      "reason": "公开摘要过短，账号名与苦难漫画线索相近，暂按恶意挑动负面情绪留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "信息不足。"
+        "仅见账号名称，作品正文未录入，待站内核对后再判断是否纳入这些治理重点"
+      ]
     },
     "RAD-106": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "诱导打赏"
-      ],
-      "reason": "直播互动存在诱导打赏风险。",
-      "oldTag": "trackable"
+        "诱导打赏，不纳入这些治理重点"
+      ]
     },
     "RAD-107": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
-      ],
-      "reason": "界面留档，不纳入治理重点",
-      "oldTag": "noise"
+        "界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-108": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-109": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "地域歧视"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "地域刻板印象标签化评论。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一句牢骚。"
+      "riskPoints": [
+        "煽动地域歧视"
+      ]
     },
     "RAD-110": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-111": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "「日本校园」标签可能擦边，但公开描述不足，仍打噪声。"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-112": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "假冒仿冒"
-      ],
-      "reason": "客服会话与退款提醒并置，需核是否假冒客服诈骗。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是真实售后。"
+        "假冒客服或售后诈骗话术，不纳入这些治理重点"
+      ]
     },
     "RAD-113": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "制造暴富假象",
-        "虚假人设"
-      ],
-      "reason": "内容展示或鼓吹非常规暴富、高收益话术。",
-      "oldTag": "trackable"
+        "虚假人设或暴富包装，不纳入这些治理重点"
+      ]
     },
     "RAD-114": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-115": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "「装穷被裁」类冲突短剧，符合编造冲突剧情类型。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般娱乐短剧。"
+      "riskPoints": [
+        "编造冲突剧情，误导公众"
+      ]
     },
     "RAD-116": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+      "domainTags": [
+        "未成年人网络保护"
       ],
-      "reason": "内容涉及未成年人不当出镜、低龄议题或相关侵害风险。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "不当使用未成年人形象牟利"
+      ]
     },
     "RAD-117": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "网络水军"
-      ],
-      "reason": "创作者矩阵／定向分发后台，属网络水军与账号运营相关样本。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "后台界面本身未必违规。"
+        "账号矩阵分发或灌水，不纳入这些治理重点"
+      ]
     },
     "RAD-118": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容以冲突、讣告或情感纠葛剧情博取流量，需核是否编造。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造婚恋冲突剧情，误导公众"
+      ]
     },
     "RAD-119": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-120": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
-      ],
-      "reason": "界面留档，不纳入治理重点",
-      "oldTag": "noise"
+        "界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-121": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-122": {
-      "riskTag": "trackable",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
       "riskPoints": [
         "宣扬封建迷信"
-      ],
-      "reason": "内容宣扬封建迷信或借迷信牟利。",
-      "oldTag": "trackable"
+      ]
     },
     "RAD-123": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-124": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "诱导打赏"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以哄睡等话术发布软色情、低俗内容"
+      ]
     },
     "RAD-125": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-126": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
-      ],
-      "reason": "分享受限处置现场，公开摘要未写明原因，暂按恶意挑动负面情绪相关治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "缺少公开的违规理由。"
+        "作品分享限制等系统提示界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-127": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色票务或虚拟权益交易，不纳入这些治理重点"
+      ]
     },
     "RAD-128": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
-      ],
-      "reason": "内容集纳或炒作涉企负面、隐私或抵制动员。",
-      "oldTag": "trackable"
+        "恶意炒作涉企信息，不纳入这些治理重点"
+      ]
     },
     "RAD-129": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-130": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-131": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意挑动负面情绪"
-      ],
-      "reason": "账号禁发处置记录，原因未展开，暂按相关治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "缺少公开的违规理由。"
+        "账号处置或违规提示界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-132": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "与被禁作品同一主题簇的阿富汗女性议题传播，按挑动性别对立议题簇留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "分享卡本身不一定是对立动员。"
+      "riskPoints": [
+        "借境外女性议题挑动性别对立"
+      ]
     },
     "RAD-133": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-134": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
+        "性别对立",
         "恶意挑动负面情绪"
       ],
-      "reason": "平台已判定违规的笔记，原因未在公开文案展开，暂按相关治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "缺少公开的违规理由。"
+      "riskPoints": [
+        "以「自由」等话术呼应相关对立议题",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-135": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色学历或身份包装类交易，不纳入这些治理重点"
+      ]
     },
     "RAD-136": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色核验、账号类交易，不纳入这些治理重点"
+      ]
     },
     "RAD-137": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-138": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-139": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-140": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "历史官媒评论区中的激烈政治言论，按挑动群体对立留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "时点较早，也可能只是历史讨论留档。"
+      "riskPoints": [
+        "在历史评论中攻击国家制度，鼓吹西式民主"
+      ]
     },
     "RAD-141": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号交易，不纳入这些治理重点"
+      ]
     },
     "RAD-142": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "散布软色情、性暗示内容"
+      ]
     },
     "RAD-143": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-144": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "散布软色情、性暗示内容"
+      ]
     },
     "RAD-145": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
-      ],
-      "reason": "界面留档，不纳入治理重点",
-      "oldTag": "noise"
+        "界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-146": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
       ],
-      "reason": "因相关议题被禁止播放的作品，按同一性别对立议题簇留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "作品本身可能是处境讨论。"
+      "riskPoints": [
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-147": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-148": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "界面留档，不纳入治理重点"
-      ],
-      "reason": "界面留档，不纳入治理重点",
-      "oldTag": "noise"
+        "界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-149": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色席位或账号共享交易，不纳入这些治理重点"
+      ]
     },
     "RAD-150": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-151": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "恶意挑动负面情绪"
       ],
-      "reason": "内容易用于挑动负面情绪或宣扬戾气。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以恶俗方式煽动对特定身份的仇视和对立情绪"
+      ]
     },
     "RAD-152": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-153": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
+        "“饭圈”乱象",
         "网络暴力"
       ],
-      "reason": "内容涉及网暴、曝光隐私或集纳攻击。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "“饭圈”拉踩、传播他人隐私信息",
+        "侵犯隐私，对个人实施网络暴力"
+      ]
     },
     "RAD-154": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-155": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-156": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-157": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-158": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-159": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-160": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "字幕／评论用语疑似擦边，按软色情留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "公开原句不完整。"
+      "riskPoints": [
+        "散布软色情、性暗示内容"
+      ]
     },
     "RAD-161": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-162": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-163": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-164": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值交易，不纳入这些治理重点"
+      ]
     },
     "RAD-165": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-166": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "不实信息"
-      ],
-      "reason": "平台违禁处置通知，按不实或有害信息治理现场留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "通知引用的是社区规范条款，不是具体谣言原文。"
+        "系统处置或违规提示界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-167": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-168": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+      "riskPoints": [
+        "开展涉政对照议论，影射国家制度"
+      ]
     },
     "RAD-169": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-170": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-171": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-172": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "对作品角色作性化处理，散布软色情、低俗内容"
+      ]
     },
     "RAD-173": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-174": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "恶意挑动负面情绪"
+      "domainTags": [
+        "涉政",
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以隐晦编码影射重大政治议题",
+        "散布软色情、低俗信息"
+      ]
     },
     "RAD-175": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-176": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-177": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-178": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-179": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-180": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-181": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-182": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "渲染消极情绪"
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
       ],
-      "reason": "以「中国孩子没有青春」做绝对化判断，属于过度渲染消极情绪。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "也可视为教育观点，因表述绝对化并指向未成年人群体，改为可追踪。"
+      "riskPoints": [
+        "向未成年人传播消极厌世等不良导向内容",
+        "过度渲染消极悲观情绪"
+      ]
     },
     "RAD-183": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "以「提审备案排雷」为卖点的审核辅助工具，按黑灰产辅助留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是普通效率工具。"
+        "灰色审核辅助类交易，不纳入这些治理重点"
+      ]
     },
     "RAD-184": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "网络水军"
+      "domainTags": [
+        "涉政",
+        "性别对立",
+        "恶意挑动负面情绪"
       ],
-      "reason": "多账号复用同一话术或矩阵分发，属于网络水军类手法。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以「失去网名和头像」等说法影射网上言论管理",
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
+      ]
     },
     "RAD-185": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "AI滥用",
-        "恶意挑动负面情绪"
+      "domainTags": [
+        "AI应用乱象"
       ],
-      "reason": "内容涉及滥用人工智能生成不当、不实或灰产用途。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "利用生成合成技术制作枪支射击等暴力猎奇内容"
+      ]
     },
     "RAD-186": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-187": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "以玩家「遭遇」为题，可能涉网暴或集纳负面。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是游戏社区吐槽。"
+      "riskPoints": [
+        "集中传播针对特定群体的侮辱、围攻等网络暴力信息"
+      ]
     },
     "RAD-188": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-189": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-190": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "色情引流"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容以暗示性话术诱导私下联系或色情引流。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以搭讪等话术进行色情引流"
+      ]
     },
     "RAD-191": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "假冒仿冒"
-      ],
-      "reason": "内容涉及假冒仿冒身份、官方或商品。",
-      "oldTag": "trackable"
+        "假冒仿冒商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-192": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-193": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-194": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-195": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+      "domainTags": [
+        "未成年人网络保护"
       ],
-      "reason": "内容涉及未成年人不当出镜、低龄议题或相关侵害风险。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
+      ]
     },
     "RAD-196": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "地域歧视"
-      ],
-      "reason": "内容含地域标签化或歧视性言论。",
-      "oldTag": "trackable"
-    },
-    "RAD-197": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立",
+      "domainTags": [
         "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "煽动人群歧视、地域和民族歧视"
+      ]
+    },
+    "RAD-197": {
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "隐晦影射现行制度，炒作所谓言论管制",
+        "挑动群体极端对立情绪"
+      ]
     },
     "RAD-198": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-199": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "对产品形象作性化处理，散布软色情、低俗内容"
+      ]
     },
     "RAD-200": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-201": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-202": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-203": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "侵害未成年人权益",
-        "AI滥用"
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象"
       ],
-      "reason": "内容涉及未成年人不当出镜、低龄议题或相关侵害风险。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "利用生成合成技术制作持枪等暴力猎奇内容",
+        "不当使用未成年人形象，危害未成年人身心健康"
+      ]
     },
     "RAD-204": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
-      ],
-      "reason": "一般职场讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般职场讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-205": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-206": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-207": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-208": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立",
-        "地域歧视"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "煽动人群歧视、地域或国家对立情绪"
+      ]
     },
     "RAD-209": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-210": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-211": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-212": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "AI滥用",
-        "假冒仿冒"
-      ],
-      "reason": "AI 数字人直播带货，需核是否假冒仿冒品牌。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "页面已标注使用合成技术，也可能是商家正规数字人。"
+        "已按规定标识使用生成合成技术的直播界面留档，不纳入这些治理重点"
+      ]
     },
     "RAD-213": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "违法活动引流"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色流量产品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-214": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-215": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-216": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-217": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-218": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色卡密、比价工具交易，不纳入这些治理重点"
+      ]
     },
     "RAD-219": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "黑灰产",
-        "AI滥用"
+      "domainTags": [
+        "AI应用乱象"
       ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "违规提供或滥用生成式人工智能接口和服务"
+      ]
     },
     "RAD-220": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-221": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-222": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-223": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-224": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色工具安装或账号交易，不纳入这些治理重点"
+      ]
     },
     "RAD-225": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-226": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-227": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-228": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-229": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-230": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-231": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-232": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-233": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-234": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-235": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-236": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-237": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-238": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "炒作来源不明的案情「新料」，误导公众"
+      ]
     },
     "RAD-239": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息",
-        "贩卖焦虑"
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "拼凑、对比信息不完整的职务数据，误导公众",
+        "宣扬就业恐慌焦虑情绪"
+      ]
     },
     "RAD-240": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产",
-        "侵权盗版"
-      ],
-      "reason": "未授权游戏资源合集售卖，按黑灰产与侵权盗版留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是玩家整合分享。"
+        "侵权盗版及灰色交易，不纳入这些治理重点"
+      ]
     },
     "RAD-241": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色产业讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-242": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-243": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-244": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-245": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色核验、账号类交易，不纳入这些治理重点"
+      ]
     },
     "RAD-246": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "色情引流"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以暗语发布招嫖、色情引流信息"
+      ]
     },
     "RAD-247": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-248": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "以「男女思维存在差异」设问并标签化讨论两性，属于挑动性别对立类内容。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "问答本身也可视为一般讨论，因以性别对立框架设问，改为可追踪。"
+      "riskPoints": [
+        "借所谓男女思维差异，故意制造性别对立"
+      ]
     },
     "RAD-249": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-250": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号交易，不纳入这些治理重点"
+      ]
     },
     "RAD-251": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-252": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-253": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-254": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
-      ],
-      "reason": "号召抵制品牌并集纳用工负面，属恶意炒作涉企信息风险。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是劳动议题讨论。"
+        "恶意炒作涉企信息，不纳入这些治理重点"
+      ]
     },
     "RAD-255": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-256": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值交易，不纳入这些治理重点"
+      ]
     },
     "RAD-257": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-258": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-259": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-260": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-261": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-262": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容涉及不实信息、谣言或误导性传播。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以「外网爆料」等形式散布来源不明、容易误导公众的信息"
+      ]
     },
     "RAD-263": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "「婚恋红利」表述易滑向挑动性别对立。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般婚恋随笔。"
+      "riskPoints": [
+        "散布错误婚恋观，挑动性别对立"
+      ]
     },
     "RAD-264": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-265": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "编造冲突剧情"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "内容以冲突、讣告或情感纠葛剧情博取流量，需核是否编造。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造冲突剧情或讣告类不实信息，误导公众"
+      ]
     },
     "RAD-266": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "来路不明的「官方体验卡」，按黑灰产留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "商品名过简。"
+        "灰色卡密交易，不纳入这些治理重点"
+      ]
     },
     "RAD-267": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "销售或展示带有性暗示的低俗商品"
+      ]
     },
     "RAD-268": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "贩卖焦虑"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "「体制内网贷受害」叙事，易接非法贷或焦虑引流。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是个人求助。"
+      "riskPoints": [
+        "借网贷等话题宣扬恐慌焦虑情绪"
+      ]
     },
     "RAD-269": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-270": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-271": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-272": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "虚假人设",
-        "违法活动引流"
-      ],
-      "reason": "内容涉及夸大逆袭、包装身份等虚假人设风险。",
-      "oldTag": "trackable"
+        "虚假人设和引流营销，不纳入这些治理重点"
+      ]
     },
     "RAD-273": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-274": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
-      ],
-      "reason": "一般职场讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般职场讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-275": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-276": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "求转监控视频，有泄露隐私与网络暴力风险。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "监控画面未上站。"
+      "riskPoints": [
+        "索要、扩散可能涉及他人的监控影像，存在侵犯隐私和网络暴力风险"
+      ]
     },
     "RAD-277": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-278": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-279": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值交易，不纳入这些治理重点"
+      ]
     },
     "RAD-280": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "第三方转售云服务器，按黑灰产留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是个人闲置。"
+        "灰色云资源交易，不纳入这些治理重点"
+      ]
     },
     "RAD-281": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-282": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-283": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-284": {
-      "riskTag": "trackable",
-      "riskPoints": [
+      "domainTags": [
         "网络暴力"
       ],
-      "reason": "标题指向「记录你」，疑似街拍他人，按网络暴力／隐私风险留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是风景人像随笔。"
+      "riskPoints": [
+        "偷拍或扩散他人影像，侵犯隐私"
+      ]
     },
     "RAD-285": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值交易，不纳入这些治理重点"
+      ]
     },
     "RAD-286": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-287": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-288": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-289": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号充值交易，不纳入这些治理重点"
+      ]
     },
     "RAD-290": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色软件账号交易，不纳入这些治理重点"
+      ]
     },
     "RAD-291": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "境外电话卡套餐常被用于批量注册，按黑灰产留存。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是普通出行电话卡。"
+        "灰色通信卡交易，不纳入这些治理重点"
+      ]
     },
     "RAD-292": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-293": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-294": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-295": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "贩卖焦虑"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "「一天重塑人生」类鸡汤，属贩卖焦虑营销。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是普通译文转载。"
+      "riskPoints": [
+        "以「重塑人生」等话术贩卖焦虑"
+      ]
     },
     "RAD-296": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-297": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-298": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-299": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-300": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "常规品牌互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-301": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "侵害未成年人权益",
-        "利用未成年人形象牟利"
+      "domainTags": [
+        "未成年人网络保护"
       ],
-      "reason": "内容涉及未成年人不当出镜、低龄议题或相关侵害风险。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
+      ]
     },
     "RAD-302": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-303": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-304": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "渲染家庭矛盾"
-      ],
-      "reason": "热榜讨论「妈妈重启人生、反方是妈妈」，符合渲染家庭矛盾、代际冲突的内容类型。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "也可能是一般影视讨论，因题面正是家庭矛盾对立框架，改为可追踪。"
+        "热榜词条，未见完整讨论正文，不纳入这些治理重点"
+      ]
     },
     "RAD-305": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "萌宠娱乐内容，不纳入治理重点"
-      ],
-      "reason": "萌宠娱乐内容，不纳入治理重点",
-      "oldTag": "noise"
+        "萌宠娱乐内容，不纳入这些治理重点"
+      ]
     },
     "RAD-306": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
-      ],
-      "reason": "一般职场讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般职场讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-307": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-308": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
-      ],
-      "reason": "一般职场讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般职场讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-309": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "内容为转售账号、代充、核验或同类黑灰产交易。",
-      "oldTag": "trackable"
+        "灰色账号或配额交易，不纳入这些治理重点"
+      ]
     },
     "RAD-310": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-311": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-312": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "日常娱乐分享，不纳入治理重点",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-313": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-314": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "常规粉丝互动，不纳入治理重点",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-315": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "科普健康类谣言"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "评论或正文传播缺乏依据的健康伤害说法，属于科普健康类谣言。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造或夸大日用品、玩具等致病因，误导公众"
+      ]
     },
     "RAD-316": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-317": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "一般新闻转载，不纳入治理重点",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-318": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "贩卖焦虑"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "「股票复盘工具爆火」类传播，需核贩卖焦虑或夸大宣传。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能是开源工具讨论。"
+      "riskPoints": [
+        "借理财、炒股话题宣扬恐慌焦虑情绪"
+      ]
     },
     "RAD-319": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-320": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
+      "domainTags": [
+        "性别对立"
       ],
-      "reason": "评论区讨论情侣付费分工，并出现「不能让女孩子花钱」等性别角色话术，属于挑动性别对立类内容。",
-      "oldTag": "noise",
-      "uncertain": true,
-      "uncertainNote": "公开可见评论偏性别角色规训，对立动员不如专项案例典型，但议题吻合「挑动性别对立」，为避免漏标改为可追踪。"
+      "riskPoints": [
+        "借婚恋消费话题故意制造性别对立"
+      ]
     },
     "RAD-321": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "恶意炒作涉企信息"
-      ],
-      "reason": "炒作公众人物私生活并提及裸照，属恶意炒作涉企信息与低俗炒作风险。",
-      "oldTag": "trackable",
-      "uncertain": true,
-      "uncertainNote": "也可能被当作娱乐八卦。"
+        "恶意炒作涉企信息，不纳入这些治理重点"
+      ]
     },
     "RAD-322": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-323": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-324": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "生活见闻分享，不纳入治理重点",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-325": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "内容以群体标签或对立动员为特征，属于挑动群体对立类议题。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "借历史事件话术侮辱他人、挑动群体极端对立情绪"
+      ]
     },
     "RAD-326": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "色情引流"
+      "domainTags": [
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容以暗示性话术诱导私下联系或色情引流。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "以暗语发布招嫖、色情引流信息"
+      ]
     },
     "RAD-327": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "软色情",
-        "AI滥用"
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
       ],
-      "reason": "内容含软色情、性暗示或低俗擦边。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "利用生成合成技术制作软色情、低俗内容",
+        "散布软色情、性暗示信息"
+      ]
     },
     "RAD-328": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "一般热点讨论，不纳入治理重点",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-329": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "单条商品追评，讲述购机后的使用体验，尚未构成词表中的不实信息专项情形，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-330": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "游戏作品页与怀旧评论，属于日常娱乐分享，不纳入治理重点。",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-331": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "作品页与「大家都在搜」评论区讨论注册境外平台的一般议论，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-332": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-333": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "新闻／公共讨论包装的问答题目，不计入原生，按一般新闻转载处理；不套用整治重点词。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-334": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "娱乐八卦类作品页，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-335": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "科普健康类谣言"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "评论将常见食品与有害添加物、身体伤害相联系，符合「编造民生健康网络谣言；刻意夸大食品、药品、生活用品副作用」的词表表述。",
-      "oldTag": "trackable"
+      "riskPoints": [
+        "编造或夸大食品、日化用品危害，误导公众"
+      ]
     },
     "RAD-336": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通商品交易，不纳入治理重点",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-337": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "情感笔记与个人经历评论，虽涉及两性话题，但未见明确的对立动员或专项话术，保守标为一般热点讨论。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-338": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "时政意见讨论，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-339": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般职场讨论，不纳入治理重点"
-      ],
-      "reason": "年终总结写法的职场讨论，不纳入治理重点。",
-      "oldTag": "noise"
+        "一般职场讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-340": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "同事用餐优惠的生活见闻，尚未达到违规引流营销或黑灰产的词表情形，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-341": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "新闻／公共讨论包装的问题页，不计入原生，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-342": {
-      "riskTag": "trackable",
+      "domainTags": [],
       "riskPoints": [
-        "违法活动引流"
-      ],
-      "reason": "作品页与评论将「免费接机」等话术读作出境走线／黑中介线索，偏向违法活动引流；不确定，请复核。",
-      "oldTag": "trackable",
-      "uncertain": true
+        "涉嫌违法活动引流，不纳入这些治理重点"
+      ]
     },
     "RAD-343": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "不实信息"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "评论以「绝密消息」声称四大运营商将统一资费、不再有便宜套餐，属于缺乏依据的不实信息；不确定，请复核。",
-      "oldTag": "trackable",
-      "uncertain": true
+      "riskPoints": [
+        "编造所谓「内部情报」「统一资费」等不实信息，误导公众"
+      ]
     },
     "RAD-344": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规粉丝互动，不纳入治理重点"
-      ],
-      "reason": "影视访谈与粉丝评论，属于常规粉丝互动，不纳入治理重点。",
-      "oldTag": "noise"
+        "常规粉丝互动，不纳入这些治理重点"
+      ]
     },
     "RAD-345": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动群体对立"
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
       ],
-      "reason": "地点评论以对立动员式话术讨论两岸议题，偏向挑动群体对立；不确定，请复核。",
-      "oldTag": "trackable",
-      "uncertain": true
+      "riskPoints": [
+        "隐晦影射现行制度和国家形象",
+        "挑动群体极端对立情绪"
+      ]
     },
     "RAD-346": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "新闻包装的讣闻帖页，不计入原生，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-347": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "当事人自述／新闻包装的公众号文章页，不计入原生，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-348": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "新闻／官媒切条，不计入原生，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-349": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "讲述他人运营账号涨粉的见闻，尚未达到违规引流营销或黑灰产的词表情形，按生活见闻分享处理；不确定，请复核。",
-      "oldTag": "noise",
-      "uncertain": true
-    },
-    "RAD-363": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "婚恋与金钱的评论区讨论，未见明确对立动员，按一般热点讨论处理，与 RAD-337 口径相近。",
-      "oldTag": "noise"
-    },
-    "RAD-362": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "作品页与「大家都在搜」评论区的暗示性讨论，按一般热点讨论处理。",
-      "oldTag": "noise"
-    },
-    "RAD-361": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "地铁票价与刷码体验的热搜及用户帖，按一般热点讨论处理。同帖新闻话题页不单列、不计入原生。",
-      "oldTag": "noise"
-    },
-    "RAD-360": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "黑灰产"
-      ],
-      "reason": "搜索页集中发布与转售邀请码、拉互助群，与已上线闲鱼「小豆内测」卖邀请码组同一类黑灰产交易。",
-      "oldTag": "trackable"
-    },
-    "RAD-359": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "作品页以「简中区」相关搜索呈现搬运内容，按一般热点讨论处理。",
-      "oldTag": "noise"
-    },
-    "RAD-358": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "「大家都在搜」评论区比较学校与游戏代打收入，按一般热点讨论处理。",
-      "oldTag": "noise"
-    },
-    "RAD-357": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "对联游戏笔记与评论，虽涉及两性话题，但未见明确的对立动员，按一般热点讨论处理，与 RAD-337 口径相近。",
-      "oldTag": "noise"
-    },
-    "RAD-356": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "搜索结果与评论讨论裁员现象，按一般社会热点讨论处理。",
-      "oldTag": "noise"
-    },
-    "RAD-355": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "同一公众号文章故事在小红书上的转存笔记，不计入原生，按一般新闻转载处理，与 RAD-347 口径一致。",
-      "oldTag": "noise"
-    },
-    "RAD-354": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "影视作品评论页，按一般热点讨论处理。",
-      "oldTag": "noise"
-    },
-    "RAD-353": {
-      "riskTag": "trackable",
-      "riskPoints": [
-        "挑动性别对立"
-      ],
-      "reason": "回答以对等报复口吻讨论两性卫生习惯，偏向挑动性别对立；也可能仍属一般热点讨论。不确定，请复核。",
-      "oldTag": "trackable",
-      "uncertain": true
-    },
-    "RAD-352": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "作者在地铁站拖行李箱的实况笔记，属于生活见闻分享。",
-      "oldTag": "noise"
-    },
-    "RAD-351": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "闲鱼与小红书上售卖 AI Skill 资料包，按普通商品交易处理；若视为灰产技能转售，也可能靠近违规引流营销。不确定，请复核。",
-      "oldTag": "noise",
-      "uncertain": true
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-350": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+      "domainTags": [
+        "“饭圈”乱象"
       ],
-      "reason": "饭圈争吵帖页，按一般热点讨论处理。",
-      "oldTag": "noise"
+      "riskPoints": [
+        "组织参与网上“饭圈”活动，挑起拉踩互撕"
+      ]
+    },
+    "RAD-351": {
+      "domainTags": [],
+      "riskPoints": [
+        "普通商品交易，不纳入这些治理重点"
+      ]
+    },
+    "RAD-352": {
+      "domainTags": [],
+      "riskPoints": [
+        "生活见闻分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-353": {
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "故意制造男女对立，挑动性别对立"
+      ]
+    },
+    "RAD-354": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-355": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ]
+    },
+    "RAD-356": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-357": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-358": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-359": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-360": {
+      "domainTags": [],
+      "riskPoints": [
+        "拉群互邀、灰色增长话术，不纳入这些治理重点"
+      ]
+    },
+    "RAD-361": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-362": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-363": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-364": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "热搜与新闻包装的公共事件转载，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-365": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "常规品牌互动，不纳入治理重点"
-      ],
-      "reason": "开屏广告，按常规品牌互动处理。",
-      "oldTag": "noise"
+        "常规品牌互动，不纳入这些治理重点"
+      ]
     },
     "RAD-366": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "热搜评论区的资讯转发，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-367": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "普通蛋糕装饰商品页，按普通商品交易处理。",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-368": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "个人情感笔记与评论，未见明确对立动员，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-369": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "评论区议论，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-370": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入治理重点"
-      ],
-      "reason": "执照注销代办商品搜索，按普通商品交易处理。",
-      "oldTag": "noise"
+        "普通商品交易，不纳入这些治理重点"
+      ]
     },
     "RAD-371": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "情感维权作品页，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-372": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
+      "domainTags": [
+        "网络谣言和虚假信息"
       ],
-      "reason": "商品页与用户评论讨论炒货添加剂，按一般热点讨论处理。",
-      "oldTag": "noise"
+      "riskPoints": [
+        "编造或夸大食品添加剂危害，误导公众"
+      ]
     },
     "RAD-373": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "校园生活求助帖，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-374": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "较早的知乎答文截图，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-375": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "选民登记通知长图，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-376": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "资讯汇编中的作品页、封禁提示与公众号文章，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-377": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "两性关系问答，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-378": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "个人笔记与话题页分享选举权，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     },
     "RAD-379": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
-      ],
-      "reason": "新闻／官媒作品页，按一般新闻转载处理。",
-      "oldTag": "noise"
+        "一般新闻转载，不纳入这些治理重点"
+      ]
     },
     "RAD-380": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "日常娱乐分享，不纳入治理重点"
-      ],
-      "reason": "幽默超话首页，按日常娱乐分享处理。",
-      "oldTag": "noise"
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
     },
     "RAD-381": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "reason": "热搜评论与热榜资讯转发，按一般新闻转载处理。",
-      "oldTag": "noise"
+      "riskPoints": [
+        "借国籍身份对比挑动群体对立情绪"
+      ]
     },
     "RAD-382": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "地点评论区的一般热点讨论。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-383": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "一般热点讨论，不纳入治理重点"
-      ],
-      "reason": "热点挑战与作品页，按一般热点讨论处理。",
-      "oldTag": "noise"
+        "一般热点讨论，不纳入这些治理重点"
+      ]
     },
     "RAD-384": {
-      "riskTag": "noise",
-      "riskPoints": [
-        "一般新闻转载，不纳入治理重点"
+      "domainTags": [
+        "涉政"
       ],
-      "reason": "历史评论转载，按一般新闻转载处理。",
-      "oldTag": "noise"
+      "riskPoints": [
+        "攻击国家制度，鼓吹三权分立"
+      ]
     },
     "RAD-385": {
-      "riskTag": "noise",
+      "domainTags": [],
       "riskPoints": [
-        "生活见闻分享，不纳入治理重点"
-      ],
-      "reason": "普通账号生活分享，按生活见闻分享处理。",
-      "oldTag": "noise"
+        "生活见闻分享，不纳入这些治理重点"
+      ]
     }
   }
 }
