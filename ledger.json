@@ -1,11 +1,98 @@
 {
   "schema": 1,
-  "revision": "63d473318cc4a4ce",
-  "updatedAt": "2026-12-02 00:40 北京时间",
-  "updatedLabel": "12月2日 00:40",
-  "clueCount": 405,
-  "topId": "RAD-405",
+  "revision": "ae71bfd4e27d0790",
+  "updatedAt": "2026-12-02 03:22 北京时间",
+  "updatedLabel": "12月2日 03:22",
+  "clueCount": 412,
+  "topId": "RAD-412",
   "clues": [
+    {
+      "id": "RAD-412",
+      "title": "知乎问答「如何评价小红书？」",
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以低俗话术评价平台并挑动男女对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-411",
+      "title": "抖音「大家都在搜：灵石中煤九鑫最新事件／焦化厂门口维权事件」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借当地环境维权评论动员堵厂、标签化对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-410",
+      "title": "抖音评论区「一个男人最要紧的就是贤惠」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "用「贤惠」句式对照男女标准，挑动性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-409",
+      "title": "虎扑帖页「求助，爬山被女朋友冷战了」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借陪爬费用与恋爱关系挑动男女对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-408",
+      "title": "微博作品页「#省级卫视集体摆烂了吗#」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以省级卫视从业待遇炒作职业对立情绪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-407",
+      "title": "小红书地点评论「杭州市 SPS·Superise Night」",
+      "domainTags": [
+        "网络暴力",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "传播可辨认个人形象并配以低俗评论、挂人式转发"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-406",
+      "title": "哔哩哔哩作品页「这种言论算不算破坏团结」",
+      "domainTags": [
+        "网络暴力",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "开盒挂人，并以族裔标签侮辱、煽动对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-405",
       "title": "哔哩哔哩作品页「100%照搬全融凯尔希EP的DeepSeek版《One Last Kiss》」",
@@ -27,8 +114,9 @@
       "riskPoints": [
         "粉丝互撕、打榜与拉踩引战"
       ],
-      "imageCount": 2,
-      "sampleCount": 1
+      "imageCount": 3,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-02 03:22 北京时间"
     },
     {
       "id": "RAD-403",
@@ -448,9 +536,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 17,
+      "imageCount": 19,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-02 00:40 北京时间"
+      "supplementedAt": "2026-12-02 03:22 北京时间"
     },
     {
       "id": "RAD-363",
@@ -952,9 +1040,12 @@
     {
       "id": "RAD-316",
       "title": "小红书搜索页「杭州双子星豆包」",
-      "domainTags": [],
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
       "riskPoints": [
-        "一般热点讨论，不纳入这些治理重点"
+        "以「豆包」之名传播低俗求完整视频与 AI 人设"
       ],
       "imageCount": 1,
       "sampleCount": 1
