@@ -1830,7 +1830,13 @@ def main():
     if "可见内容" not in html:
         raise SystemExit("详情页应使用「可见内容」")
     if "添加图片" in html:
-        raise SystemExit("公开详情页不应出现「添加图片」")
+        # 经验分享的提交页可以出现「添加图片」；线索详情页不能出现。
+        detail_fn = html.split("function renderDetail", 1)[-1].split("function render()", 1)[0]
+        list_fn_again = html.split("function listRowsHtml", 1)[-1].split("function renderListChrome", 1)[0]
+        if "添加图片" in detail_fn or "添加图片" in list_fn_again:
+            raise SystemExit("公开详情页或线索列表不应出现「添加图片」")
+        if "data-share-add-image" not in html:
+            raise SystemExit("公开详情页不应出现「添加图片」")
     if "meta-rail" not in html:
         raise SystemExit("详情页应使用对齐的记录摘要栏")
     if "未标领域" in html:
