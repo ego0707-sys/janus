@@ -139,6 +139,11 @@ FIRST_ROUND = {
         PATROL / "2026-11-29-r46/ledger-images/rad-075-02.jpg",
         PATROL / "2026-11-29-r46/ledger-images/rad-075-03.jpg",
     ],
+    "RAD-349": [
+        Path("/workspace/rad-349-preview/rad-349-01.jpg"),
+        Path("/workspace/rad-349-preview/rad-349-02.jpg"),
+        Path("/workspace/rad-349-preview/rad-349-03.jpg"),
+    ],
 }
 
 # Hard exclusions: ID documents, registration cards, securities accounts, captcha, non-domestic frames
@@ -332,7 +337,7 @@ EXCLUDE_SUBSTR = [
     "KanagawaWave_1y7mjmn_a4xnn4yzyc4i1",  # 纯实拍，非 App 界面
     "2127468446955000316-3",  # RAD-343 手机通知条且评论与原句无关，不上站
     "2127509217817002047-1",  # RAD-347 自拍且框不完整，不上站
-    "2127518029261005219",  # RAD-349 可能含儿童面孔的原图，公开站不上图
+    "2127518029261005219",  # RAD-349 未遮盖原图（可能含儿童面孔），不上公开站
     "2127457877401247960",  # 证件信息，不建组不上站
     "2127481754432794666",  # 裸露画面，不建组不上站
 ]
@@ -1394,8 +1399,8 @@ def main():
             image_note = "两帧为同一作品，只计一条境内样本。新闻／官媒切条，不计入原生样本。「中新视频」为图内台标。不把境外账号写入检索词。"
             special.append("RAD-348：两帧为同一作品，只计一条境内样本。新闻／官媒切条，不计入原生样本。")
         if raw["id"] == "RAD-349":
-            image_note = "公开站不上图。未使用可能含儿童面孔的原图，只保留文字条目。与 RAD-340 不是同一作品，不并入，账号统计只计一次。"
-            special.append("RAD-349：公开站不上图。未使用可能含儿童面孔的原图，只保留文字条目。与 RAD-340 不是同一作品，不并入。")
+            image_note = "公开配图已遮盖第一张图中的账号头像（可能含儿童面孔）。后两张为原文续页。与 RAD-340 不是同一作品，不并入，账号统计只计一次。"
+            special.append("RAD-349：公开配图已遮盖第一张图中的账号头像（可能含儿童面孔）。后两张为原文续页。与 RAD-340 不是同一作品，不并入。")
 
 
 
