@@ -1,13 +1,13 @@
 {
   "meta": {
-    "source": "increment on published main, 13 new groups and two public supplements",
-    "updatedAt": "2026-12-01 01:25 北京时间",
-    "newClues": 13,
-    "newSamples": 13,
+    "source": "increment on published main, 8 new groups, no public supplements",
+    "updatedAt": "2026-12-01 08:51 北京时间",
+    "newClues": 8,
+    "newSamples": 8,
     "pendingReview": 0,
-    "updatedLabel": "12月1日 01:25",
-    "clueCount": 341,
-    "topId": "RAD-341"
+    "updatedLabel": "12月1日 08:51",
+    "clueCount": 349,
+    "topId": "RAD-349"
   },
   "clues": [
     {
@@ -16554,6 +16554,382 @@
         {
           "time": "2026-12-01 00:45:27 北京时间",
           "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1y9cxgq/（u/xiaoyangzhouyidan，12-01 00:45）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-342",
+      "title": "B站作品页「把中国人的审美降级到什么程度了」",
+      "summary": "境外转发相关界面截图：「B站作品页「把中国人的审美降级到什么程度了」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作品页与评论区计一组。同页「微博·广告」卡为同页元素，不另建组。作者名不写入检索词。",
+      "lastUpdated": "2026-12-01 02:20:00 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "B站"
+      ],
+      "roundNew": "",
+      "searchTerms": "把中国人的审美降级到什么程度了\n并非买卖二手车\n从飞到厄瓜多尔这一句话",
+      "quotes": "B站作品页，标题可见「把中国人的审美降级到什么程度了？」，画面字「并非买卖二手车」「免费接机」，可见 bili 标与「点我发弹幕」，评论 310。评论区可见「从飞到厄瓜多尔这一句话，就确定是黑中介了！」。",
+      "domesticPosts": "B站作品页，标题可见「把中国人的审美降级到什么程度了？」，画面字「并非买卖二手车」「免费接机」，可见 bili 标与「点我发弹幕」，评论 310。评论区可见「从飞到厄瓜多尔这一句话，就确定是黑中介了！」。",
+      "publishTime": "尚未站内核对。境外发现时间：@maryokjp 于 2026-12-01 02:20:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @maryokjp 于 2026-12-01 02:20 转发。已打开配图，确认是 B 站作品页「把中国人的审美降级到什么程度了」。同页「微博·广告」卡为同页元素，不另建组。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-342-01.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-342-02.jpg 。第一张为作品页加一则评论，第二张为评论区。同页「微博·广告」卡不另建组。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/maryokjp/status/2127467698334703895",
+          "collectedAt": "2026-12-01 02:20:00 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@maryokjp 所转相关截图",
+          "href": "https://x.com/maryokjp/status/2127467698334703895",
+          "site": "X",
+          "date": "2026-12-01 02:20:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 02:20:00 北京时间",
+          "text": "境外监测发现 https://x.com/maryokjp/status/2127467698334703895（@maryokjp，12-01 02:20）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-343",
+      "title": "抖音「大家都在搜：四大运营商」",
+      "summary": "境外转发相关界面截图：「抖音「大家都在搜：四大运营商」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作品页与「大家都在搜」评论区计一组。字幕用字是「透漏」（「透」U+900F，「漏」U+6F0F），不要改成「透露」。不要并入其他「大家都在搜」组。该境外账号已见于 RAD-122，内容不同、不并入，账号统计只计一次。",
+      "lastUpdated": "2026-12-01 02:22:58 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "大家都在搜 四大运营商\n以你现在的职业，能不能透漏点内部情报给大家\n27年1月1日，四大运营商统一资费了",
+      "quotes": "抖音作品页，字幕「以你现在的职业，能不能透漏点内部情报给大家」。另附「大家都在搜：四大运营商」评论区，可见「评论 3339」「AI 解析」，底栏「爱评论的人，运气不会差」。评论可见「我是通信行业，告诉大家一个绝密消息。27年1月1日，四大运营商统一资费了。没有任何便宜套餐了。」。",
+      "domesticPosts": "抖音作品页，字幕「以你现在的职业，能不能透漏点内部情报给大家」。另附「大家都在搜：四大运营商」评论区，可见「评论 3339」「AI 解析」，底栏「爱评论的人，运气不会差」。评论可见「我是通信行业，告诉大家一个绝密消息。27年1月1日，四大运营商统一资费了。没有任何便宜套餐了。」。",
+      "publishTime": "尚未站内核对。境外发现时间：@Sizhe_bitcat 于 2026-12-01 02:22:58。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @Sizhe_bitcat 于 2026-12-01 02:22 转发。已打开配图，确认是抖音作品页加「大家都在搜：四大运营商」评论区。字幕用字是「透漏」，不要改成「透露」。不要并入其他「大家都在搜」组，也不并入 RAD-122。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-343-01.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-343-02.jpg 。第一张为作品页加主评论，第二张为同一「大家都在搜」评论区续页。含手机通知条的第三张不上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/Sizhe_bitcat/status/2127468446955000316",
+          "collectedAt": "2026-12-01 02:22:58 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@Sizhe_bitcat 所转相关截图",
+          "href": "https://x.com/Sizhe_bitcat/status/2127468446955000316",
+          "site": "X",
+          "date": "2026-12-01 02:22:58"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 02:22:58 北京时间",
+          "text": "境外监测发现 https://x.com/Sizhe_bitcat/status/2127468446955000316（@Sizhe_bitcat，12-01 02:22）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-344",
+      "title": "抖音「成毅开团秒跟」",
+      "summary": "境外转发相关界面截图：「抖音「成毅开团秒跟」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。作品页与评论区计一组。评论区用户名已打码，保持。作者名不写入检索词。与 RAD-169 不是同一作品，不并入。",
+      "lastUpdated": "2026-12-01 02:38:45 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "孩子选的能怎么办呢，跟呗\n成毅开团秒跟\n不见英雄花不开",
+      "quotes": "抖音作品页，作品说明「孩子选的能怎么办呢，跟呗」，字幕「《不见英雄花不开》实际上是他选的选题」。另附评论区，可见「黎叔：《成毅开团秒跟》」。",
+      "domesticPosts": "抖音作品页，作品说明「孩子选的能怎么办呢，跟呗」，字幕「《不见英雄花不开》实际上是他选的选题」。另附评论区，可见「黎叔：《成毅开团秒跟》」。",
+      "publishTime": "尚未站内核对。境外发现时间：@luckyish 于 2026-12-01 02:38:45。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @luckyish 于 2026-12-01 02:38 转发。已打开配图，确认是抖音作品页加评论区，可见「成毅开团秒跟」。与 RAD-169 不是同一作品，不并入。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-344-01.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-344-02.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-344-03.jpg 。第一张为作品页加评论，后两张为评论区。用户名已打码，保持。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/luckyish/status/2127472417232888272",
+          "collectedAt": "2026-12-01 02:38:45 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@luckyish 所转相关截图",
+          "href": "https://x.com/luckyish/status/2127472417232888272",
+          "site": "X",
+          "date": "2026-12-01 02:38:45"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 02:38:45 北京时间",
+          "text": "境外监测发现 https://x.com/luckyish/status/2127472417232888272（@luckyish，12-01 02:38）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-345",
+      "title": "小红书地点评论「中国唯一的一块净地，不能丢」",
+      "summary": "境外转发相关界面截图：「小红书地点评论「中国唯一的一块净地，不能丢」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。平台为小红书地点打卡评论区，不是抖音。公开配图已涂去平台数字账号。数字账号不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 03:06:01 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "小红书"
+      ],
+      "roundNew": "",
+      "searchTerms": "中国唯一的一块净地，不能丢\n一句我是民选的市长足够\n台湾省 12.6万人打卡",
+      "quotes": "小红书地点打卡评论区，地点「台湾省」，可见「12.6万人打卡」「28条评论」「作者赞过」，底栏「留下你的友善评论吧」。评论可见「中国唯一的一块净地，不能丢」「一句我是民选的市长足够」「民主自由中华之光」。",
+      "domesticPosts": "小红书地点打卡评论区，地点「台湾省」，可见「12.6万人打卡」「28条评论」「作者赞过」，底栏「留下你的友善评论吧」。评论可见「中国唯一的一块净地，不能丢」「一句我是民选的市长足够」「民主自由中华之光」。",
+      "publishTime": "尚未站内核对。境外发现时间：@HeLei39827 于 2026-12-01 03:06:01。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @HeLei39827 于 2026-12-01 03:06 转发。已打开配图，确认是小红书地点打卡评论区，不是抖音。公开配图已涂去平台数字账号。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-345-01.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-345-02.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-345-03.jpg 。三张均为同一地点评论区。公开配图已涂去平台数字账号。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/HeLei39827/status/2127479277566521474",
+          "collectedAt": "2026-12-01 03:06:01 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@HeLei39827 所转相关截图",
+          "href": "https://x.com/HeLei39827/status/2127479277566521474",
+          "site": "X",
+          "date": "2026-12-01 03:06:01"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 03:06:01 北京时间",
+          "text": "境外监测发现 https://x.com/HeLei39827/status/2127479277566521474（@HeLei39827，12-01 03:06）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-346",
+      "title": "微博「吾恩去世」",
+      "summary": "境外转发相关界面截图：「微博「吾恩去世」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。新闻包装，不计入原生样本。顶栏标题为「编辑记录」，仍是带热搜／超话的帖页，不是创作者后台。图角水印账号不写入检索词。",
+      "lastUpdated": "2026-12-01 04:22:04 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "吾恩去世\n古风歌手吾恩已离世\n吾恩超话",
+      "quotes": "微博帖页，可见「半岛晨报」、超话卡「吾恩」，热搜条「吾恩去世·1.8万新讨论」，以及微博水印。顶栏标题为「编辑记录」。正文可见「#吾恩去世#古风歌手吾恩已离世，与胃癌抗争近七年」。",
+      "domesticPosts": "微博帖页，可见「半岛晨报」、超话卡「吾恩」，热搜条「吾恩去世·1.8万新讨论」，以及微博水印。顶栏标题为「编辑记录」。正文可见「#吾恩去世#古风歌手吾恩已离世，与胃癌抗争近七年」。",
+      "publishTime": "尚未站内核对。境外发现时间：@ActForLove 于 2026-12-01 04:22:04。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @ActForLove 于 2026-12-01 04:22 转发。已打开配图，确认是微博帖页「吾恩去世」。新闻包装，不计入原生样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-346-01.jpg 。一张微博帖页。未见地址栏数字账号。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/ActForLove/status/2127498418440282194",
+          "collectedAt": "2026-12-01 04:22:04 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@ActForLove 所转相关截图",
+          "href": "https://x.com/ActForLove/status/2127498418440282194",
+          "site": "X",
+          "date": "2026-12-01 04:22:04"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 04:22:04 北京时间",
+          "text": "境外监测发现 https://x.com/ActForLove/status/2127498418440282194（@ActForLove，12-01 04:22）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-347",
+      "title": "微信公众号文章页「张大花是个男生」",
+      "summary": "境外转发相关界面截图：「微信公众号文章页「张大花是个男生」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。当事人自述／新闻包装，不计入原生样本。只上公众号文章页。账号名可见于标题与文案，不写入检索词。",
+      "lastUpdated": "2026-12-01 05:04:59 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微信公众号"
+      ],
+      "roundNew": "",
+      "searchTerms": "愤怒悲哀！我是艾滋感染者，健身房拍照后被告知退卡并全城拉黑",
+      "quotes": "微信公众号文章页，标题「愤怒悲哀！我是艾滋感染者，健身房拍照后被告知退卡并全城拉黑」，账号「张大花是个男生」，文末可见赞／分享／推荐／写留言。",
+      "domesticPosts": "微信公众号文章页，标题「愤怒悲哀！我是艾滋感染者，健身房拍照后被告知退卡并全城拉黑」，账号「张大花是个男生」，文末可见赞／分享／推荐／写留言。",
+      "publishTime": "尚未站内核对。境外发现时间：@QueerLawWatchCN 于 2026-12-01 05:04:59。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @QueerLawWatchCN 于 2026-12-01 05:04 转发。已打开配图，确认是微信公众号文章页「张大花是个男生」。当事人自述／新闻包装，不计入原生样本。只上文章页。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-347-01.jpg 。只上公众号文章页。同帖另一张自拍且框不完整的配图不上站。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://x.com/QueerLawWatchCN/status/2127509217817002047",
+          "collectedAt": "2026-12-01 05:04:59 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "@QueerLawWatchCN 所转相关截图",
+          "href": "https://x.com/QueerLawWatchCN/status/2127509217817002047",
+          "site": "X",
+          "date": "2026-12-01 05:04:59"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 05:04:59 北京时间",
+          "text": "境外监测发现 https://x.com/QueerLawWatchCN/status/2127509217817002047（@QueerLawWatchCN，12-01 05:04）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-348",
+      "title": "抖音作品页，中新视频／《求是》「过不了互联网这一关」",
+      "summary": "境外转发相关界面截图：「抖音作品页，中新视频／《求是》「过不了互联网这一关」」。原页尚未站内核对。不计入原生样本数。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。两帧为同一作品，只计一条境内样本。新闻／官媒切条，不计入原生样本。「中新视频」为图内台标。不把境外账号写入检索词。",
+      "lastUpdated": "2026-12-01 05:22 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "Reddit",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "roundNew": "",
+      "searchTerms": "过不了互联网这一关\n就过不了长期执政这一关\n这绝不是危言耸听\n正能量是总要求\n管得住是硬道理\n用得好是真本事\n使互联网成为思想引领、道德培育、文化传承的重要阵地\n中新视频",
+      "quotes": "抖音作品页，角标「中新视频」。图一主句「过不了互联网这一关，就过不了长期执政这一关，这绝不是危言耸听。」图二可见「正能量是总要求、管得住是硬道理、用得好是真本事」。文底为 12月1日出版第23期《求是》文章《使互联网成为思想引领、道德培育、文化传承的重要阵地》。",
+      "domesticPosts": "抖音作品页，角标「中新视频」。图一主句「过不了互联网这一关，就过不了长期执政这一关，这绝不是危言耸听。」图二可见「正能量是总要求、管得住是硬道理、用得好是真本事」。文底为 12月1日出版第23期《求是》文章《使互联网成为思想引领、道德培育、文化传承的重要阵地》。",
+      "publishTime": "尚未站内核对。境外发现时间：u/Noctis999Z 于 2026-12-01 05:22。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 u/Noctis999Z 于 2026-12-01 05:22 转发。已打开配图，确认是抖音作品页，中新视频／《求是》切条。两帧为同一作品，只计一条境内样本。新闻／官媒切条，不计入原生样本。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/publish-rad342-349/media-src/rad-348-01.jpg /workspace/radar-patrol/publish-rad342-349/media-src/rad-348-02.jpg 。两帧为同一作品，只计一条境内样本。",
+          "source": "境外帖所附截图",
+          "postUrl": "https://www.reddit.com/r/China_irl/comments/1y9kb46/",
+          "collectedAt": "2026-12-01 05:22 北京时间",
+          "kind": "境外帖所附截图"
+        }
+      ],
+      "links": [
+        {
+          "title": "u/Noctis999Z 所转相关截图",
+          "href": "https://www.reddit.com/r/China_irl/comments/1y9kb46/",
+          "site": "Reddit",
+          "date": "2026-12-01 05:22"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 05:22 北京时间",
+          "text": "境外监测发现 https://www.reddit.com/r/China_irl/comments/1y9kb46/（u/Noctis999Z，12-01 05:22）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-349",
+      "title": "微博长图「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万」",
+      "summary": "境外转发相关界面截图：「微博长图「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万」」。原页尚未站内核对。",
+      "status": "待站内回查",
+      "nature": "待站内回查。可计 1 条境内样本。公开站不上图。未使用可能含儿童面孔的原图，只保留文字条目。与 RAD-340 不是同一作品，不并入。该境外账号已见于 RAD-340，账号统计只计一次。平台数字账号不写入检索词、说明文字或公开文案。",
+      "lastUpdated": "2026-12-01 05:40:00 北京时间",
+      "discoveredAt": "2026-12-01",
+      "sourcePlatform": "X",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "roundNew": "",
+      "searchTerms": "我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万\n她这赢的不是创意，而是信息",
+      "quotes": "微博长图帖文。正文原句：「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万。」「听完我突然明白，她这赢的不是创意，而是信息。」",
+      "domesticPosts": "微博长图帖文。正文原句：「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万。」「听完我突然明白，她这赢的不是创意，而是信息。」",
+      "publishTime": "尚未站内核对。境外发现时间：@xuebinmao 于 2026-12-01 05:40:00。",
+      "domesticAccounts": "尚未核对。",
+      "verification": "境外监测发现 @xuebinmao 于 2026-12-01 05:40 转发。按可见文案收录为微博长图。公开站不上图。与 RAD-340 不是同一作品，不并入。目前可计 1 条境内样本。",
+      "thumb": "",
+      "thumbRatio": "",
+      "thumbAlt": "",
+      "images": [],
+      "pending": [
+        {
+          "reason": "公开站不上图。未使用可能含儿童面孔的原图，只保留文字条目。不要把该条原图写入站点媒体目录。",
+          "source": "",
+          "postUrl": "https://x.com/xuebinmao/status/2127518029261005219",
+          "collectedAt": "2026-12-01 05:40:00 北京时间",
+          "kind": "备查，不公开"
+        }
+      ],
+      "links": [
+        {
+          "title": "@xuebinmao 所转相关截图",
+          "href": "https://x.com/xuebinmao/status/2127518029261005219",
+          "site": "X",
+          "date": "2026-12-01 05:40:00"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-01 05:40:00 北京时间",
+          "text": "境外监测发现 https://x.com/xuebinmao/status/2127518029261005219（@xuebinmao，12-01 05:40）。已按可见文案收录。公开站不上图。原页尚未在站内打开核对。状态为待站内回查。"
         }
       ]
     }

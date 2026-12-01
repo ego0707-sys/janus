@@ -3285,6 +3285,74 @@
       ],
       "reason": "新闻／公共讨论包装的问题页，不计入原生，按一般新闻转载处理。",
       "oldTag": "noise"
+    },
+    "RAD-342": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "违法活动引流"
+      ],
+      "reason": "作品页与评论将「免费接机」等话术读作出境走线／黑中介线索，偏向违法活动引流；不确定，请复核。",
+      "oldTag": "trackable",
+      "uncertain": true
+    },
+    "RAD-343": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "不实信息"
+      ],
+      "reason": "评论以「绝密消息」声称四大运营商将统一资费、不再有便宜套餐，属于缺乏依据的不实信息；不确定，请复核。",
+      "oldTag": "trackable",
+      "uncertain": true
+    },
+    "RAD-344": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "常规粉丝互动，不纳入治理重点"
+      ],
+      "reason": "影视访谈与粉丝评论，属于常规粉丝互动，不纳入治理重点。",
+      "oldTag": "noise"
+    },
+    "RAD-345": {
+      "riskTag": "trackable",
+      "riskPoints": [
+        "挑动群体对立"
+      ],
+      "reason": "地点评论以对立动员式话术讨论两岸议题，偏向挑动群体对立；不确定，请复核。",
+      "oldTag": "trackable",
+      "uncertain": true
+    },
+    "RAD-346": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "新闻包装的讣闻帖页，不计入原生，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-347": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "当事人自述／新闻包装的公众号文章页，不计入原生，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-348": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "新闻／官媒切条，不计入原生，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-349": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "讲述他人运营账号涨粉的见闻，尚未达到违规引流营销或黑灰产的词表情形，按生活见闻分享处理；不确定，请复核。",
+      "oldTag": "noise",
+      "uncertain": true
     }
   }
 }

@@ -1,11 +1,91 @@
 {
   "schema": 1,
-  "revision": "ff4dd2e9e0e9dc51",
-  "updatedAt": "2026-12-01 01:25 北京时间",
-  "updatedLabel": "12月1日 01:25",
-  "clueCount": 341,
-  "topId": "RAD-341",
+  "revision": "0bc48ffe366ff71d",
+  "updatedAt": "2026-12-01 08:51 北京时间",
+  "updatedLabel": "12月1日 08:51",
+  "clueCount": 349,
+  "topId": "RAD-349",
   "clues": [
+    {
+      "id": "RAD-349",
+      "title": "微博长图「我前阵子认识了一个做小红书账号的女生，半年不到粉丝涨了近十万」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-348",
+      "title": "抖音作品页，中新视频／《求是》「过不了互联网这一关」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-347",
+      "title": "微信公众号文章页「张大花是个男生」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-346",
+      "title": "微博「吾恩去世」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-345",
+      "title": "小红书地点评论「中国唯一的一块净地，不能丢」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "挑动群体对立"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-344",
+      "title": "抖音「成毅开团秒跟」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "常规粉丝互动，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-343",
+      "title": "抖音「大家都在搜：四大运营商」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "不实信息"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-342",
+      "title": "B站作品页「把中国人的审美降级到什么程度了」",
+      "riskTag": "trackable",
+      "riskPoints": [
+        "违法活动引流"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-341",
       "title": "知乎问题页「如何看待女子称因年龄超 40 岁被酒店拒绝入住？」",
