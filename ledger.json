@@ -1,11 +1,73 @@
 {
   "schema": 1,
-  "revision": "0c320421d00e6f0e",
-  "updatedAt": "2026-12-01 22:18 北京时间",
-  "updatedLabel": "12月1日 22:18",
-  "clueCount": 400,
-  "topId": "RAD-400",
+  "revision": "63d473318cc4a4ce",
+  "updatedAt": "2026-12-02 00:40 北京时间",
+  "updatedLabel": "12月2日 00:40",
+  "clueCount": 405,
+  "topId": "RAD-405",
   "clues": [
+    {
+      "id": "RAD-405",
+      "title": "哔哩哔哩作品页「100%照搬全融凯尔希EP的DeepSeek版《One Last Kiss》」",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "生成式人工智能照搬、全融商业作品"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-404",
+      "title": "微博正文＋评论「人家个站只拍自家爱豆很正常」",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "粉丝互撕、打榜与拉踩引战"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-403",
+      "title": "微信公众号文章「如果你想当一个女权博主，会面对什么？」",
+      "domainTags": [
+        "涉政",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "叙述辱骂、死亡威胁、人肉开盒与公开挂人，并称账号被列为重点管控"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-402",
+      "title": "淘宝搜索页「muse ai会员／Muse AI成品账号」",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "成品账号与代激活售卖"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-401",
+      "title": "知乎问答「20岁中国籍男子东京将人推下站台致死…」＋贴吧「2ch吧」评论区",
+      "domainTags": [
+        "历史虚无主义",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "将在日华人标签化并借英雄话语美化刑事案件"
+      ],
+      "imageCount": 5,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-400",
       "title": "闲鱼商品页「pro5x扫地机器人」",
@@ -33,8 +95,9 @@
       "riskPoints": [
         "一般新闻转载，不纳入这些治理重点"
       ],
-      "imageCount": 2,
-      "sampleCount": 1
+      "imageCount": 3,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-02 00:40 北京时间"
     },
     {
       "id": "RAD-397",
@@ -379,13 +442,15 @@
     {
       "id": "RAD-364",
       "title": "微博／百度热搜「中国籍男子推女子下站台致身亡」",
-      "domainTags": [],
-      "riskPoints": [
-        "一般新闻转载，不纳入这些治理重点"
+      "domainTags": [
+        "恶意挑动负面情绪"
       ],
-      "imageCount": 14,
-      "sampleCount": 2,
-      "supplementedAt": "2026-12-01 21:50 北京时间"
+      "riskPoints": [
+        "借中日身份对照挑动群体对立情绪"
+      ],
+      "imageCount": 17,
+      "sampleCount": 3,
+      "supplementedAt": "2026-12-02 00:40 北京时间"
     },
     {
       "id": "RAD-363",
