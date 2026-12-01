@@ -1,11 +1,165 @@
 {
   "schema": 1,
-  "revision": "0e027a95dbc4ff58",
-  "updatedAt": "2026-12-01 15:25 北京时间",
-  "updatedLabel": "12月1日 15:25",
-  "clueCount": 385,
-  "topId": "RAD-385",
+  "revision": "0c320421d00e6f0e",
+  "updatedAt": "2026-12-01 22:18 北京时间",
+  "updatedLabel": "12月1日 22:18",
+  "clueCount": 400,
+  "topId": "RAD-400",
   "clues": [
+    {
+      "id": "RAD-400",
+      "title": "闲鱼商品页「pro5x扫地机器人」",
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-399",
+      "title": "西瓜视频作品页「06年的女生，211法学大三在读…」",
+      "domainTags": [],
+      "riskPoints": [
+        "个人投稿分享，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-398",
+      "title": "微博作品页「#户晨风见面会3000元一小时#」",
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-397",
+      "title": "微博热搜＋作品页＋话题页「突然意识到豆包就是傻妞」",
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-396",
+      "title": "微博作品页「看海～」",
+      "domainTags": [],
+      "riskPoints": [
+        "日常娱乐分享，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-395",
+      "title": "小红书笔记「这数字人民币就是个笑话」",
+      "domainTags": [],
+      "riskPoints": [
+        "一般消费投诉，不纳入这些治理重点"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-394",
+      "title": "京东排行榜「送女友手机热卖榜」",
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-393",
+      "title": "京东商品页「补佳乐 戊酸雌二醇片」",
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-392",
+      "title": "微博作品页／评论区「稍微透露一点消息吧：现在有地方电视台的员工工资低到500元每月」",
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-391",
+      "title": "微博正文＋评论「#现场查无偷拍证据女子该担责吗#」",
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-390",
+      "title": "知乎回答「真是穿和服的日本人，他们又唯唯诺诺了。」",
+      "domainTags": [],
+      "riskPoints": [
+        "时事争议讨论，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-389",
+      "title": "抖音作品页「我脚趾很长都有别人手指那么长了」",
+      "domainTags": [],
+      "riskPoints": [
+        "生活见闻分享，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-388",
+      "title": "微博作品页「#非洲女留学生中国月领2500#」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借留学资助话题挑动群体对立情绪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-387",
+      "title": "百度贴吧评论区「抗压背锅吧」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借中日身份对比挑动群体对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-386",
+      "title": "小红书笔记「一篇公众号文章，差点带走我妈妈」",
+      "domainTags": [],
+      "riskPoints": [
+        "生活见闻分享，不纳入这些治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-385",
       "title": "小红书主页「悦之」「80岁，我还能写20年」",
@@ -229,8 +383,9 @@
       "riskPoints": [
         "一般新闻转载，不纳入这些治理重点"
       ],
-      "imageCount": 8,
-      "sampleCount": 1
+      "imageCount": 14,
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-01 21:50 北京时间"
     },
     {
       "id": "RAD-363",
@@ -299,8 +454,9 @@
       "riskPoints": [
         "一般热点讨论，不纳入这些治理重点"
       ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 2,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-01 21:50 北京时间"
     },
     {
       "id": "RAD-356",

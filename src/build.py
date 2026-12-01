@@ -1111,6 +1111,12 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
         raise SystemExit("risk-tags.json field must be domainTags")
     if list(data.get("values") or []) != DOMAIN_TAGS:
         raise SystemExit("risk-tags.json values must match the locked 14 names in order")
+    if "人工复核" in DOMAIN_TAGS or "人工复核" in (data.get("values") or []):
+        raise SystemExit("人工复核 is a filter/badge label, not a locked domain tag")
+    if data.get("untaggedFilter") != "人工复核":
+        raise SystemExit("risk-tags.json untaggedFilter must be 人工复核")
+    if data.get("publicNote"):
+        raise SystemExit("risk-tags.json must not carry a public footnote")
     tags = data.get("tags") or {}
     out_tags: dict[str, list[str]] = {}
     out_points: dict[str, list[str]] = {}
@@ -1224,6 +1230,20 @@ def main():
                 images[key] = media_url(key)
                 keys.append(key)
             preserved_from_published += 1
+            # Also pick up newly placed sequential files already in media/
+            nums = []
+            for key in keys:
+                m = re.fullmatch(rf"{re.escape(raw['id'].lower())}-(\d+)", key)
+                if m:
+                    nums.append(int(m.group(1)))
+            n = (max(nums) + 1) if nums else 1
+            while True:
+                key = f"{raw['id'].lower()}-{n:02d}"
+                if not (MEDIA / f"{key}.jpg").is_file():
+                    break
+                images[key] = media_url(key)
+                keys.append(key)
+                n += 1
         else:
             paths, notes = collect_images(raw)
             if paths:
@@ -1506,7 +1526,7 @@ def main():
             image_note = "搜索结果页与同一视频评论区计一组、1 条境内样本。UP 名写在说明里，不写入检索词。不把境外账号或评论区用户名写入检索词。"
             special.append("RAD-356：三图计一组、1 条境内样本。UP 名与评论区用户名不写入检索词。")
         if raw["id"] == "RAD-357":
-            image_note = "与 RAD-337 同境外账号、不同作品，不并入，账号统计只计一次。作者显示名不写入检索词。"
+            image_note = "与 RAD-337 同境外账号、不同作品，不并入，账号统计只计一次。本窗口补充已涂去用户名的评论区配图。作者显示名与评论区用户名不写入检索词。不要与其他对联笔记并组。"
             special.append("RAD-357：与 RAD-337 同境外账号、不同作品，不并入，账号统计只计一次。")
         if raw["id"] == "RAD-358":
             image_note = "不要并入其他「大家都在搜」组。该境外账号已见于 RAD-335，不并入，账号统计只计一次。用户名已打码，保持。"
@@ -1528,7 +1548,7 @@ def main():
             special.append("RAD-363：四张评论区计一组。公开配图已涂去默认用户名。")
 
         if raw["id"] == "RAD-364":
-            image_note = "微博热搜、百度热搜与同事件新闻包装／话题评论并为一组。不要并入已有的「上海地铁」条目，也不并入其他「大家都在搜」组。截图上红字日文是境外标注，不是界面原有。资讯／新闻包装，不计入原生样本。账号名与评论区用户名不写入检索词。"
+            image_note = "微博热搜、百度热搜与同事件新闻包装／话题评论并为一组；本窗口补充热搜变体、回复层与抖音作品页。不要并入已有的「上海地铁」条目，也不并入其他热搜或「大家都在搜」组。截图上红字日文是境外标注，不是界面原有。资讯／新闻包装，不计入原生样本。公开配图已涂去评论区用户名与回复层显示名。热搜变体已裁去外框与窗口铬。账号名、评论区用户名与回复层显示名不写入检索词、图片说明或公开文案。"
             special.append("RAD-364：热搜与新闻包装并为一组。红字日文是境外标注。不并入「上海地铁」或其他「大家都在搜」组。")
         if raw["id"] == "RAD-365":
             image_note = "微博开屏广告。广告，不计入原生样本。"
@@ -1582,7 +1602,7 @@ def main():
             image_note = "评论区底栏是小红书「留下你的友善评论吧」，不要整组写成抖音；同帖热榜图才是抖音热榜。不要并入其他「大家都在搜」组，也不并入站台热搜组。用户名已涂，保持。资讯转发，不计入原生样本。"
             special.append("RAD-381：评论区是小红书，不要整组写成抖音。不要并入其他「大家都在搜」组或站台热搜组。")
         if raw["id"] == "RAD-382":
-            image_note = "检索词用「买药」，不要写成「卖药」。电视广告热线号码不写入检索词、说明文字或公开文案。资讯转发，不计入原生样本。公开只用带评论区界面的截图。"
+            image_note = "检索词用「买药」，不要写成「卖药」。公开配图已彻底涂去电视画面上的热线。热线号码不写入检索词、说明文字或公开文案。资讯转发，不计入原生样本。公开只用带评论区界面的截图。"
             special.append("RAD-382：检索词用「买药」，不要写成「卖药」。热线号码不写入检索词。")
         if raw["id"] == "RAD-383":
             image_note = "不要并入其他热搜组。红框红箭为境外原标记，保留。作者显示名不写入检索词。"
@@ -1592,6 +1612,36 @@ def main():
             special.append("RAD-384：资讯／历史转载，不计入原生样本。")
         if raw["id"] == "RAD-385":
             image_note = "公开配图已涂去平台纯数字账号。平台数字账号不写入检索词、说明文字或公开文案。"
+        if raw["id"] == "RAD-386":
+            image_note = "作者名已涂，保持。作者显示名不写入检索词。"
+        if raw["id"] == "RAD-387":
+            image_note = "公开配图已涂去贴吧用户名。贴吧用户名不写入检索词或说明文字。不要与站台热搜条并组。用字锁定「素」「刀」。资讯／话题评论，不计入原生样本。"
+        if raw["id"] == "RAD-388":
+            image_note = "用户名已涂，保持。正文中的学生姓名不写入检索词或说明文字。资讯／争议，不计入原生样本。"
+        if raw["id"] == "RAD-389":
+            image_note = "作者显示名不写入检索词。"
+        if raw["id"] == "RAD-390":
+            image_note = "题面未完整入画。答主显示名不写入检索词。时事争议，不计入原生样本。"
+        if raw["id"] == "RAD-391":
+            image_note = "公开配图已涂去评论区用户名。已见画面为文字评论，未见儿童面孔。评论区用户名不写入检索词或说明文字。资讯／争议，不计入原生样本。"
+        if raw["id"] == "RAD-392":
+            image_note = "正文用字锁定「透露」。评论区用户名不写入检索词或说明文字。资讯，不计入原生样本。"
+        if raw["id"] == "RAD-393":
+            image_note = "图内锁定「365天最低价」，图内未见「国补」。带货，不计入原生样本。"
+        if raw["id"] == "RAD-394":
+            image_note = "同组对页「送男友手机热卖榜」计一组。带货，不计入原生样本。"
+        if raw["id"] == "RAD-395":
+            image_note = "两则笔记与钱包弹窗计一组。公开配图已涂去钱包弹窗中的热线。热线不写入检索词、说明文字或公开文案。资讯，不计入原生样本。"
+        if raw["id"] == "RAD-396":
+            image_note = "旧作完整页，属资讯转发，不计入原生样本。不要与其他已有条目并组。"
+        if raw["id"] == "RAD-397":
+            image_note = "检索词用完整热搜原文「突然意识到豆包就是傻妞」，不要缩短。用字锁定「傻妞」。不要并入其他热搜组。账号显示名不写入检索词。资讯／热搜，不计入原生样本。"
+        if raw["id"] == "RAD-398":
+            image_note = "公开配图已涂去海报中的联系方式。即时通讯账号与号码不写入检索词或说明文字。朋友圈截图壳不完整，未作公开配图；本组以微博作品页为准。不要与已有的抖音分享页或贴吧条目并组。资讯，不计入原生样本。"
+        if raw["id"] == "RAD-399":
+            image_note = "平台定为西瓜视频，不要写成抖音。账号显示名不写入检索词。"
+        if raw["id"] == "RAD-400":
+            image_note = "同帖多件商品页计一组。卖家显示名不写入检索词。带货，不计入原生样本。不是已有的卖号广告条目。"
             special.append("RAD-385：公开配图已涂去平台纯数字账号。")
 
 
@@ -1763,10 +1813,16 @@ def main():
     ):
         if bad in tpl:
             raise SystemExit(f"template still contains {bad!r}")
-    if "LGBT 为关注标签，不是监管专名。" not in tpl:
-        raise SystemExit("筛选条附近缺少 LGBT 说明")
-    if "未标领域" not in tpl:
-        raise SystemExit("筛选条应包含「未标领域」")
+    if "人工复核" not in tpl:
+        raise SystemExit("筛选条与空标签徽章应使用「人工复核」")
+    if "未标领域" in tpl:
+        raise SystemExit("模板不得再出现「未标领域」")
+    if "LGBT 为关注标签，不是监管专名。" in tpl:
+        raise SystemExit("模板不得再出现 LGBT 脚注")
+    if "risk-filter-note" in tpl:
+        raise SystemExit("已无脚注，应去掉无用的 .risk-filter-note")
+    if "if (!tags.length) return \"\";" in tpl or "if (!tags.length) return '';" in tpl:
+        raise SystemExit("空标签条目必须显示「人工复核」徽章，不能返回空串")
     if "compositionstart" not in tpl or "e.isComposing" not in tpl:
         raise SystemExit("检索框必须保留中文输入法拼写过程不丢失")
     if "风险标签" in html:
@@ -1777,6 +1833,16 @@ def main():
         raise SystemExit("公开详情页不应出现「添加图片」")
     if "meta-rail" not in html:
         raise SystemExit("详情页应使用对齐的记录摘要栏")
+    if "未标领域" in html:
+        raise SystemExit("构建产物不得出现「未标领域」")
+    if "LGBT 为关注标签，不是监管专名。" in html:
+        raise SystemExit("构建产物不得出现 LGBT 脚注")
+    if "人工复核" not in html:
+        raise SystemExit("构建产物应包含「人工复核」")
+    if "risk-badge-review" not in html:
+        raise SystemExit("空标签徽章应使用 risk-badge-review 区分色")
+    if "risk-filter-note" in html:
+        raise SystemExit("构建产物不应再含 risk-filter-note")
 
     OUT.write_text(html, encoding="utf-8")
 

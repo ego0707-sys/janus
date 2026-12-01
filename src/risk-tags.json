@@ -17,8 +17,7 @@
     "恶意挑动负面情绪",
     "LGBT"
   ],
-  "untaggedFilter": "未标领域",
-  "publicNote": "LGBT 为关注标签，不是监管专名。",
+  "untaggedFilter": "人工复核",
   "note": "领域标签取值及排序按锁定 14 名。无任何领域可对上时 domainTags 为空数组，风险点说明不纳入这些治理重点的原因。条目级内部 note 不写入本文件，也不写入公开线索。",
   "tags": {
     "RAD-001": {
@@ -2601,6 +2600,100 @@
       "domainTags": [],
       "riskPoints": [
         "生活见闻分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-386": {
+      "domainTags": [],
+      "riskPoints": [
+        "生活见闻分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-387": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借中日身份对比挑动群体对立情绪"
+      ]
+    },
+    "RAD-388": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借留学资助话题挑动群体对立情绪"
+      ]
+    },
+    "RAD-389": {
+      "domainTags": [],
+      "riskPoints": [
+        "生活见闻分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-390": {
+      "domainTags": [],
+      "riskPoints": [
+        "时事争议讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-391": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-392": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ]
+    },
+    "RAD-393": {
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
+      ]
+    },
+    "RAD-394": {
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
+      ]
+    },
+    "RAD-395": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般消费投诉，不纳入这些治理重点"
+      ]
+    },
+    "RAD-396": {
+      "domainTags": [],
+      "riskPoints": [
+        "日常娱乐分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-397": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般热点讨论，不纳入这些治理重点"
+      ]
+    },
+    "RAD-398": {
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ]
+    },
+    "RAD-399": {
+      "domainTags": [],
+      "riskPoints": [
+        "个人投稿分享，不纳入这些治理重点"
+      ]
+    },
+    "RAD-400": {
+      "domainTags": [],
+      "riskPoints": [
+        "商品销售，不纳入这些治理重点"
       ]
     }
   }

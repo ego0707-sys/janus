@@ -101,18 +101,26 @@
       color: #F7F4EE;
       border-color: #12141A;
     }
+    .risk-filter[data-risk-filter="untagged"] {
+      color: #6B4E2E;
+      background: #F3E6D0;
+      border-color: rgba(107, 78, 46, 0.28);
+    }
+    .risk-filter[data-risk-filter="untagged"]:hover {
+      color: #6B4E2E;
+      border-color: rgba(107, 78, 46, 0.45);
+    }
+    .risk-filter[data-risk-filter="untagged"].is-on,
+    .risk-filter[data-risk-filter="untagged"].is-on:hover {
+      background: #6B4E2E;
+      color: #F7F0E4;
+      border-color: #6B4E2E;
+    }
     .risk-filter-count {
       font-variant-numeric: tabular-nums;
       letter-spacing: 0;
       opacity: 0.72;
       margin-left: 4px;
-    }
-    .risk-filter-note {
-      margin: 8px 0 0;
-      font-size: 12px;
-      color: #7A7368;
-      letter-spacing: 0.04em;
-      line-height: 1.5;
     }
     .risk-badges {
       display: inline-flex;
@@ -136,6 +144,11 @@
       color: #1A3A5C;
       background: #EEF2F6;
       border: 1px solid rgba(26, 58, 92, 0.18);
+    }
+    .risk-badge-review {
+      color: #6B4E2E;
+      background: #F3E6D0;
+      border-color: rgba(107, 78, 46, 0.28);
     }
     .row-idline, .detail-idline {
       display: flex;
@@ -1274,7 +1287,9 @@
 
     function riskBadgeHtml(c) {
       const tags = domainTagsOf(c);
-      if (!tags.length) return "";
+      if (!tags.length) {
+        return `<div class="risk-badges"><span class="risk-badge risk-badge-review">人工复核</span></div>`;
+      }
       return `<div class="risk-badges">${tags.map((t) => `<span class="risk-badge">${esc(t)}</span>`).join("")}</div>`;
     }
 
@@ -1354,7 +1369,7 @@
           if (tags.indexOf(riskFilter) < 0) return false;
         }
         if (!q) return true;
-        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
+        const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
         return blob.includes(q);
       });
       return rows.slice().sort((a, b) => {
@@ -1678,7 +1693,7 @@
       const counts = riskCounts();
       const items = [["all", "全部", counts.all]]
         .concat(DOMAIN_TAGS.map((name) => [name, name, counts[name] || 0]))
-        .concat([[UNTAGGED_FILTER, "未标领域", counts.untagged]]);
+        .concat([[UNTAGGED_FILTER, "人工复核", counts.untagged]]);
       return `<div class="risk-filters-wrap">
         <div class="risk-filters" role="group" aria-label="按风险领域筛选">
         ${items.map(([id, label, n]) => {
@@ -1687,7 +1702,6 @@
           return `<button type="button" class="risk-filter${on}" data-risk-filter="${esc(id)}" aria-pressed="${pressed}">${esc(label)}<span class="risk-filter-count">${n}</span></button>`;
         }).join("")}
         </div>
-        <p class="risk-filter-note">LGBT 为关注标签，不是监管专名。</p>
       </div>`;
     }
 
