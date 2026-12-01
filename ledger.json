@@ -1,11 +1,231 @@
 {
   "schema": 1,
-  "revision": "1d539b3b5ae6f158",
-  "updatedAt": "2026-12-01 11:06 北京时间",
-  "updatedLabel": "12月1日 11:06",
-  "clueCount": 363,
-  "topId": "RAD-363",
+  "revision": "0e027a95dbc4ff58",
+  "updatedAt": "2026-12-01 15:25 北京时间",
+  "updatedLabel": "12月1日 15:25",
+  "clueCount": 385,
+  "topId": "RAD-385",
   "clues": [
+    {
+      "id": "RAD-385",
+      "title": "小红书主页「悦之」「80岁，我还能写20年」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-384",
+      "title": "微博「人民日报」历史评论墙",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-383",
+      "title": "抖音热榜／挑战「第一桶金盲拼的才是真手气」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-382",
+      "title": "小红书地点评论「打仗／买药」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-381",
+      "title": "小红书「大家都在搜：东京千叶站台事故」＋同帖抖音热榜",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-380",
+      "title": "微博超话「meme」（18万迷姆）",
+      "riskTag": "noise",
+      "riskPoints": [
+        "日常娱乐分享，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-379",
+      "title": "微博「女子救命药被跑腿放电梯遭男子偷走」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-378",
+      "title": "小红书「政治书里的选举权在此刻得以具象化」＋微博话题「课本知识照进现实」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-377",
+      "title": "知乎问答「为什么女朋友总是让我去猜？而不是直接告诉我她的想法？」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-376",
+      "title": "抖音「来合肥第20天」／微博「上官正义」／微信公众号「南传学工」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-375",
+      "title": "微信长图「增强主人翁意识，珍惜自己的民主权利」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-374",
+      "title": "知乎问答「如何看待西安市的前景？」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-373",
+      "title": "贴吧「怀孕了还要跑校园跑吗」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-372",
+      "title": "淘宝商品页＋疑似抖音评论区「酥脆剂／膨松剂」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-371",
+      "title": "微博作品页「血泪的教训！女生谈恋爱都给我擦亮眼睛」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-370",
+      "title": "闲鱼商品搜索「执照注销」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-369",
+      "title": "B站评论「这两一个在监狱一个在外面」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-368",
+      "title": "小红书笔记「我犯了原则性问题韩男跟我分手了」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-367",
+      "title": "拼多多商品页「按压工程系列蛋糕装饰」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-366",
+      "title": "抖音「大家都在搜：日本马喰町」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-365",
+      "title": "微博开屏广告 EXOKASE",
+      "riskTag": "noise",
+      "riskPoints": [
+        "常规品牌互动，不纳入治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-364",
+      "title": "微博／百度热搜「中国籍男子推女子下站台致身亡」",
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "imageCount": 8,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-363",
       "title": "小红书评论「如果男朋友会和你抢着给钱」",
@@ -435,8 +655,9 @@
       "riskPoints": [
         "恶意炒作涉企信息"
       ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 3,
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-01 15:25 北京时间"
     },
     {
       "id": "RAD-320",

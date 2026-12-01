@@ -3467,6 +3467,182 @@
       ],
       "reason": "饭圈争吵帖页，按一般热点讨论处理。",
       "oldTag": "noise"
+    },
+    "RAD-364": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "热搜与新闻包装的公共事件转载，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-365": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "常规品牌互动，不纳入治理重点"
+      ],
+      "reason": "开屏广告，按常规品牌互动处理。",
+      "oldTag": "noise"
+    },
+    "RAD-366": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "热搜评论区的资讯转发，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-367": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "reason": "普通蛋糕装饰商品页，按普通商品交易处理。",
+      "oldTag": "noise"
+    },
+    "RAD-368": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "个人情感笔记与评论，未见明确对立动员，按生活见闻分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-369": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "评论区议论，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-370": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "普通商品交易，不纳入治理重点"
+      ],
+      "reason": "执照注销代办商品搜索，按普通商品交易处理。",
+      "oldTag": "noise"
+    },
+    "RAD-371": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "情感维权作品页，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-372": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "商品页与用户评论讨论炒货添加剂，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-373": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "校园生活求助帖，按生活见闻分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-374": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "较早的知乎答文截图，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-375": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "选民登记通知长图，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-376": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "资讯汇编中的作品页、封禁提示与公众号文章，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-377": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "两性关系问答，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-378": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "个人笔记与话题页分享选举权，按生活见闻分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-379": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "新闻／官媒作品页，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-380": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "日常娱乐分享，不纳入治理重点"
+      ],
+      "reason": "幽默超话首页，按日常娱乐分享处理。",
+      "oldTag": "noise"
+    },
+    "RAD-381": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "热搜评论与热榜资讯转发，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-382": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "地点评论区的一般热点讨论。",
+      "oldTag": "noise"
+    },
+    "RAD-383": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般热点讨论，不纳入治理重点"
+      ],
+      "reason": "热点挑战与作品页，按一般热点讨论处理。",
+      "oldTag": "noise"
+    },
+    "RAD-384": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "一般新闻转载，不纳入治理重点"
+      ],
+      "reason": "历史评论转载，按一般新闻转载处理。",
+      "oldTag": "noise"
+    },
+    "RAD-385": {
+      "riskTag": "noise",
+      "riskPoints": [
+        "生活见闻分享，不纳入治理重点"
+      ],
+      "reason": "普通账号生活分享，按生活见闻分享处理。",
+      "oldTag": "noise"
     }
   }
 }
