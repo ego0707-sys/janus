@@ -968,6 +968,155 @@
       .inbox-panel { top: 64px; right: 16px; width: calc(100vw - 32px); }
       .auth-card { padding: 28px 24px 24px; }
     }
+
+    /* 行业动态：标题区下的紧凑简报条带 */
+    .industry-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #8E7340;
+    }
+    .industry-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px 24px;
+      flex-wrap: nowrap;
+    }
+    .industry-head-main {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .industry-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #12141A;
+    }
+    .industry-note {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.01em;
+    }
+    .industry-toggle {
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: 13px;
+      color: #1A3A5C;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      flex: 0 0 auto;
+    }
+    .industry-toggle:hover { color: #8E7340; text-decoration: underline; }
+
+    .industry-item {
+      color: inherit;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .industry-item:hover { text-decoration: none; }
+    .industry-item:hover .industry-item-title { color: #1A3A5C; }
+    .industry-date {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #7A7368;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .industry-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: #12141A;
+    }
+    .industry-byline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-top: 5px;
+    }
+    .industry-source {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.02em;
+    }
+    .industry-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.10em;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 2px;
+      color: #1A3A5C;
+      border: 1px solid rgba(26, 58, 92, 0.22);
+      background: transparent;
+    }
+    .industry-dek {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #5C574F;
+    }
+    .industry.is-collapsed .industry-dek { display: none; }
+
+    .industry {
+      margin: 24px 0 0;
+      padding: 20px 0 22px;
+      border-bottom: 1px solid rgba(196, 163, 90, 0.48);
+    }
+    .industry-lead {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 4px 16px;
+      margin-top: 16px;
+      padding: 0 0 16px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .industry-lead .industry-item-title {
+      font-size: 17px;
+      letter-spacing: -0.025em;
+    }
+    .industry-lead .industry-date { padding-top: 4px; }
+    .industry-grid {
+      display: flex;
+      flex-direction: column;
+    }
+    .industry-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 48px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .industry-item-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 4px 16px;
+      padding: 11px 0;
+      align-content: start;
+    }
+    .industry-item-row .industry-date { padding-top: 2px; }
+    .industry.is-open .industry-pair {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+    }
+    /* Default: lead + first 3 digest rows (6 items). The rest appear after 「显示全部」. */
+    .industry.is-collapsed .industry-pair:nth-child(n+4) { display: none; }
+    @media (max-width: 800px) {
+      .industry-pair { grid-template-columns: 1fr; column-gap: 0; }
+      .industry-lead,
+      .industry-item-row { grid-template-columns: 64px minmax(0, 1fr); gap: 2px 12px; }
+      .industry.is-collapsed .industry-pair:nth-child(n+2) { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1236,6 +1385,194 @@
       }).join("");
     }
 
+    const INDUSTRY_ITEMS = [
+      {
+        date: "2026-12-01",
+        dateLabel: "12月1日",
+        source: "中央网信办 / 《求是》",
+        tag: "领导发文",
+        title: "庄荣文在《求是》发表署名文章，论述以网络生态治理服务国家、造福人民",
+        dek: "《求是》2026年第23期刊发中央宣传部副部长、中央网信办主任、国家网信办主任庄荣文文章，提出健全网络生态治理长效机制，提升治理的前瞻性、精准性、系统性与协同性。中央网信办网站12月1日09:40转载。",
+        href: "https://www.cac.gov.cn/2026-12/01/c_1797881483340723.htm"
+      },
+      {
+        date: "2026-12-01",
+        dateLabel: "12月1日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书发布公告，打击利用黑帽搜索优化手段干预搜索结果",
+        dek: "平台治理账号「小红书薯管家」公布重点治理行为，包括操纵笔记搜索排名、操纵搜索联想词、批量发布同质内容制造虚假声量，以及提供或招揽搜索作弊服务。",
+        href: "https://weibo.com/2/detail/5371267001877678"
+      },
+      {
+        date: "2026-11-28",
+        dateLabel: "11月28日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书发布网络视听传播生态治理公告，清理盗版与不当剪辑内容",
+        dek: "官方账号称，少数用户借影视剧、短剧和人工智能动画热度传播盗版片源、搬运未经审核剧集，或用人工智能篡改经典作品。公告写明，自该项治理开展以来已累计处置相关违规信息8万条、违规账号324个。此处链至21世纪经济报道对公告全文的转载。",
+        href: "https://www.21jingji.com/article/20261128/herald/30532582922444d2ed3c9fb2fb77b857.html"
+      },
+      {
+        date: "2026-11-26",
+        dateLabel: "11月26日",
+        source: "微博",
+        tag: "平台公告",
+        title: "微博管理员发布11月社区治理工作公告",
+        dek: "微博社区管理中心按月公示违规违法内容及账号处置情况。该公告写明，站方依据《微博社区公约》等规则，对时政有害信息、违法信息、不实信息、用户纠纷及垃圾信息开展清查处置。请求该官方帖链时可能跳转访客或登录页。",
+        href: "https://weibo.com/1934183965/Rtadfsbay"
+      },
+      {
+        date: "2026-11-26",
+        dateLabel: "11月26日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书通报“清朗·整治短视频虚假人设乱象”阶段处置情况",
+        dek: "官方账号围绕假扮弱势群体、虚构职业资质、利用人工智能仿冒人物、鼓吹奢靡迷信、编造冲突剧情五类问题通报治理进展。极目新闻转载称，近期平台处置涉及虚假人设的违规笔记1万余篇、违规账号547个。此处链至该转载页。",
+        href: "https://news.qq.com/rain/a/20261126A089UP00"
+      },
+      {
+        date: "2026-11-25",
+        dateLabel: "11月25日",
+        source: "抖音",
+        tag: "平台公告",
+        title: "抖音发布公告，持续治理危害野生动植物的违法违规内容",
+        dek: "新京报报道，抖音于11月25日发布该公告。近一个月平台共处置违规内容4.4万条，对1100个违规账号采取梯度处置，并针对以「护农」「救助」「境外合法拍摄」等名义伪装的猎捕或交易暗示升级识别。此处链至新京报转载页。",
+        href: "https://www.bjnews.com.cn/detail/1796031171129948.html"
+      },
+      {
+        date: "2026-11-24",
+        dateLabel: "11月24日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书发布公告，持续加强微短剧内容治理",
+        dek: "官方账号11月24日发文。南方都市报11月25日报道，平台重点治理低俗化、同质化、套路化微短剧，并打击以剪辑、改名、换皮规避审核，以及利用人工智能冒用他人肖像、声音等行为；截至报道时已累计处置相关笔记4万余篇，对5000余个账号采取措施。此处链至该报道的转载页。",
+        href: "https://feng.ifeng.com/c/8yLi288BJxq"
+      },
+      {
+        date: "2026-11-23",
+        dateLabel: "11月23日",
+        source: "快手",
+        tag: "平台公告",
+        title: "快手黑板报发布最新一期违规微短剧治理公告",
+        dek: "公告称，依据国家广播电视总局和北京市广播电视局部署，平台加强对片名低俗、危害未成年人、美化畸形婚恋关系、宣扬极端暴力及「换马甲」反复传播等问题的治理，并深化儿童类微短剧管理。近期累计前置拦截、整改、下架违规微短剧（含动画微短剧）近二百部，并处置一批违规账号。此处链至腾讯新闻转载页。",
+        href: "https://news.qq.com/rain/a/20261123A08B7S00"
+      },
+      {
+        date: "2026-11-20",
+        dateLabel: "11月20日",
+        source: "抖音",
+        tag: "平台公告",
+        title: "抖音发布公告，持续治理涉未成年人不良内容",
+        dek: "「抖音黑板报」微信公众号11月20日发布。公告列举三类重点情形：传播身体伤害经验与操作教程、利用日常文具制作危险玩具并诱导模仿、美化未成年人危险驾驶。近一个月平台共处置相关违规内容3.5万条，对1770个违规账号采取梯度处置。此处链至北京市网络舆情和举报中心转载页。",
+        href: "https://www.bjjubao.org.cn/2026-11/23/content_49699.html"
+      },
+      {
+        date: "2026-11-19",
+        dateLabel: "11月19日",
+        source: "抖音",
+        tag: "平台公告",
+        title: "抖音发布公告，深入治理「代解封」黑灰产",
+        dek: "「抖音黑板报」11月19日发布。公告称，近一个月平台处置传播「账号代解封」攻略及宣传代解封服务的违规内容1878条，对137个违规账号予以禁言；2026年以来协助有关部门抓获相关产业链犯罪嫌疑人11人。此处链至京报网转载页，来源标注为抖音黑板报。",
+        href: "https://news.bjd.com.cn/2026/11/19/12036385.shtml"
+      },
+      {
+        date: "2026-11-18",
+        dateLabel: "11月18日",
+        source: "微信",
+        tag: "平台公告",
+        title: "微信安全中心发布月度公告，重点处置买卖群、群内骚扰引流和外挂",
+        dek: "11月18日发布的治理月度公告提出，将对买卖群或换群、在群聊中以求助分享为包装进行虚假营销或欺诈引流、使用外挂软件批量操作等突出问题持续治理，并视情节对相关账号或微信群作阶梯式处理。此处链至光明网转载页，文末注明转自微信安全中心。",
+        href: "https://m.gmw.cn/2026-11/19/content_1304587462.htm"
+      },
+      {
+        date: "2026-11-18",
+        dateLabel: "11月18日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书发布公告，治理以虚假招聘引流卖课的行为",
+        dek: "公告称，部分账号以「单位招聘」「不限专业」等名义批量发布虚假招聘笔记，再将求职者引流至站外卖课。平台已排查清理相关违规招聘笔记超3500篇，并将集中回扫模板化招聘信息、关联处置批量账号。此处链至新京报当日报道。",
+        href: "https://www.bjnews.com.cn/detail/1794987678129354.html"
+      },
+      {
+        date: "2026-11-16",
+        dateLabel: "11月16日",
+        source: "小红书",
+        tag: "平台公告",
+        title: "小红书发布涉军不当营销和炒作信息专项治理公告",
+        dek: "公告称，平台响应中央网信办、退役军人事务部、中央军委政治工作部、中央军委政法委员会部署的专项整治，重点查处涉军虚假营销、曲解涉军政策引流牟利，以及利用人工智能编造涉军虚假信息。自专项治理开展以来，已累计处置相关违规笔记5376篇、违规账号324个。此处链至北京日报客户端转载的公告全文。",
+        href: "https://xinwen.bjd.com.cn/content/s6afae386e4b0e42f8f02fd32.html"
+      }
+    ];
+
+    let industryOpen = false;
+
+    function industryItemInner(item, withDek) {
+      const dek = withDek
+        ? `<p class="industry-dek">${esc(item.dek)}</p>`
+        : `<p class="industry-dek">${esc(item.dek)}</p>`;
+      return `
+        <time class="industry-date" datetime="${esc(item.date)}">${esc(item.dateLabel)}</time>
+        <div class="industry-body">
+          <div class="industry-item-title">${esc(item.title)}</div>
+          <div class="industry-byline">
+            <span class="industry-tag">${esc(item.tag)}</span>
+            <span class="industry-source">${esc(item.source)}</span>
+          </div>
+          ${dek}
+        </div>`;
+    }
+
+    function industryHtmlA() {
+      const lead = INDUSTRY_ITEMS[0];
+      const rest = INDUSTRY_ITEMS.slice(1);
+      const openClass = industryOpen ? " is-open" : " is-collapsed";
+      const hidden = Math.max(0, INDUSTRY_ITEMS.length - 7);
+      const toggleLabel = industryOpen ? "收起" : (hidden ? "显示全部 · 另有" + hidden + "条" : "展开摘要");
+      const pairs = [];
+      for (let i = 0; i < rest.length; i += 2) {
+        const slice = rest.slice(i, i + 2);
+        pairs.push(`<div class="industry-pair">${slice.map((item) => `
+              <a class="industry-item industry-item-row" href="${esc(item.href)}" target="_blank" rel="noopener noreferrer">
+                ${industryItemInner(item, true)}
+              </a>`).join("")}</div>`);
+      }
+      return `
+        <section class="industry${openClass}" id="industry-brief" aria-labelledby="industry-name">
+          <div class="industry-head">
+            <div class="industry-head-main">
+              <p class="industry-kicker">简报</p>
+              <h2 class="industry-name" id="industry-name">行业动态</h2>
+              <p class="industry-note">11月16日至12月1日 · 公开信源摘录 · 日期为北京时间</p>
+            </div>
+            <button type="button" class="industry-toggle" data-industry-toggle aria-expanded="${industryOpen ? "true" : "false"}" aria-controls="industry-brief">${toggleLabel}</button>
+          </div>
+          <a class="industry-item industry-lead" href="${esc(lead.href)}" target="_blank" rel="noopener noreferrer">
+            ${industryItemInner(lead, true)}
+          </a>
+          <div class="industry-grid">
+            ${pairs.join("")}
+          </div>
+        </section>`;
+    }
+
+    function bindIndustry(root) {
+      const btn = (root || document).querySelector("[data-industry-toggle]");
+      if (!btn || btn.dataset.bound === "1") return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () {
+        industryOpen = !industryOpen;
+        const section = document.getElementById("industry-brief");
+        if (section) {
+          section.classList.toggle("is-open", industryOpen);
+          section.classList.toggle("is-collapsed", !industryOpen);
+        }
+        btn.setAttribute("aria-expanded", industryOpen ? "true" : "false");
+        const hidden = Math.max(0, INDUSTRY_ITEMS.length - 7);
+        btn.textContent = industryOpen ? "收起" : (hidden ? "显示全部 · 另有" + hidden + "条" : "展开摘要");
+      });
+    }
+
     function renderListChrome() {
       return `
         <header class="mast">
@@ -1245,6 +1582,7 @@
             <div id="account-slot">${accountHtml()}</div>
           </div>
         </header>
+        ${industryHtmlA()}
         <div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句或账号" autocomplete="off" />
           ${riskFiltersHtml()}
@@ -1687,6 +2025,7 @@
           bindSearch(input);
         }
         bindFilters(app);
+        bindIndustry(app);
         refreshList();
         syncOverlays();
         listScrollCaptured = false;
