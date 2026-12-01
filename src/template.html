@@ -412,7 +412,6 @@
 
     /* Archive-style detail page (confirmed preview) */
     .case-head {
-      max-width: 720px;
       margin-top: 40px;
     }
     .case-head .detail-idline {
@@ -428,9 +427,11 @@
       margin-top: 14px;
       line-height: 1.22;
       letter-spacing: -0.03em;
-      text-wrap: pretty;
+      word-break: keep-all;
+      line-break: strict;
+      overflow-wrap: break-word;
     }
-    .title-rest { display: block; }
+    .title-rest { white-space: nowrap; }
     .dek {
       margin-top: 20px;
       font-size: 17px;
@@ -469,6 +470,7 @@
       color: #12141A;
       line-height: 1.5;
       letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
     }
     .meta-cell .v-sub {
       display: block;
@@ -1376,7 +1378,7 @@
 
     function isProductionSentence(s) {
       const t = String(s || "");
-      return /不要并入|不并入本组|不并入其他|不合并|单独建组|不另建组|公开配图|未上站|未上公开站|公开站不上|不进入公开站|已遮盖|已裁掉|已裁去|已涂去|已涂抹|已打码|平台数字号|不写入检索|不展开转录|未转录订单|公开文案不写|评论／揭批向配文不计入|不计入原生样本|不计原生账号|不计入抖音|观察／评述向配文|用字是「|不要改成其他形近字|只作备查|仍收录|不把未核对|不把截图内账号/.test(t);
+      return /不要并入|不并入|不合并|单独建组|不另建组|不建组|公开配图|未上站|未上公开站|公开站不上|不上公开站|不进入公开站|已遮盖|已裁掉|已裁去|已涂去|已涂抹|被涂抹|已打码|被打码|已涂黑|已涂红|已涂白|用户名已涂|作者名已涂|卖家名已涂|店名已涂|平台数字号|不写入检索|写入检索词|不展开转录|不要转录|未转录订单|公开文案不写|公开文案只|文案不写|文案只保留|评论／揭批向配文不计入|不计入原生样本|不计原生账号|不计入抖音|观察／评述向配文|用字是「|用字为「|不要改成其他形近字|只作备查|仍收录|不把未核对|不把截图内账号|未入库|不入库/.test(t);
     }
 
     function splitSentences(text) {
@@ -1403,31 +1405,63 @@
       const t = String(title || "").trim();
       if (!t) return s;
       const needle = "：「" + t + "」";
-      if (s.indexOf(needle) < 0) return s;
-      s = s.replace(needle, "");
+      if (s.indexOf(needle) >= 0) {
+        s = s.replace(needle, "");
+      } else {
+        // Drop a shorter 「…」 embed after 截图 when that inner text is already in the title.
+        s = s.replace(/截图：「([^」]+)」/g, function (m, inner) {
+          if (inner && t.indexOf(inner) >= 0) return "截图";
+          return m;
+        });
+      }
       s = s.replace(/截图。+/g, "截图。");
       s = s.replace(/。。+/g, "。");
       return s.trim();
     }
 
-    function leadHtml(c) {
+    function isVerifySentence(s) {
+      const t = String(s || "").trim();
+      return /^(?:原页|原帖)尚未(?:站内核对|在站内打开核对|在站内打开)。$/.test(t)
+        || /^(?:仍?未|尚未)在站内打开(?:原帖)?。$/.test(t)
+        || /^原帖尚未在[^，。；]{0,12}打开核对。$/.test(t)
+        || /^原(?:页|帖|商品页|店铺)尚未在站内打开。$/.test(t);
+    }
+
+    function isFormulaLeftover(s) {
+      const t = String(s || "").trim();
+      return /^境外转发.{0,80}(?:相关界面)?截图。?$/.test(t)
+        || /^境外转发[^「」：]{0,40}。?$/.test(t);
+    }
+
+    function isWeakRemnant(s) {
+      const t = String(s || "").trim();
+      return /^平台(?:尚未|暂不)定死。?$/.test(t)
+        || /^暂不完全定死。?$/.test(t);
+    }
+
+    const VERIFY_CLAUSE = "(?:仍?未在站内打开(?:原帖(?:核对)?)?|原页尚未站内核对|原帖尚未(?:站内核对|在站内打开核对|在站内打开)|原(?:商品页|店铺|帖)尚未在(?:站内|哔哩哔哩)打开(?:核对)?|尚未在站内打开(?:原帖(?:核对)?)?)";
+
+    function trimVerifyClauses(s) {
+      let t = String(s || "").trim();
+      t = t.replace(new RegExp("^" + VERIFY_CLAUSE + "[，；]", "g"), "");
+      t = t.replace(new RegExp("[，；]" + VERIFY_CLAUSE + "。?$", "g"), "。");
+      t = t.trim();
+      if (t && !/[。！？]$/.test(t) && /[\u4e00-\u9fff]$/.test(t)) t += "。";
+      return t;
+    }
+
+    function cleanSummaryForDek(c) {
       const raw = String((c && c.summary) || "").trim();
       if (!raw) return "";
-      let s = stripRedundantTitleEmbed(raw, c && c.title);
-      if (!s) s = raw;
-      const verifyRe = /((?:原页|原帖)尚未(?:站内核对|在站内打开核对)。|尚未在站内打开原帖。)$/;
-      const m = s.match(verifyRe);
-      let main = s;
-      let verify = "";
-      if (m && s.length > m[1].length) {
-        main = s.slice(0, s.length - m[1].length).trim();
-        verify = m[1];
+      const s = stripRedundantTitleEmbed(raw, c && c.title);
+      const kept = [];
+      for (let sent of splitSentences(s)) {
+        if (isProductionSentence(sent) || isVerifySentence(sent) || isFormulaLeftover(sent) || isWeakRemnant(sent)) continue;
+        sent = trimVerifyClauses(sent);
+        if (!sent || isProductionSentence(sent) || isVerifySentence(sent) || isFormulaLeftover(sent) || isWeakRemnant(sent)) continue;
+        kept.push(sent);
       }
-      const parts = [];
-      if (main) parts.push(`<span class="dek-line">${decorateText(main)}</span>`);
-      if (verify) parts.push(`<span class="dek-status">${decorateText(verify)}</span>`);
-      if (!parts.length) return "";
-      return `<p class="dek">${parts.join("")}</p>`;
+      return kept.join("");
     }
 
     function titleHtml(title) {
@@ -1461,12 +1495,31 @@
       return html;
     }
 
-    function quotesHtml(c) {
+    function dekPlainText(c) {
+      const cleaned = cleanSummaryForDek(c);
+      if (cleaned) return cleaned;
+      return visibleQuotes(c).join("");
+    }
+
+    function leadHtml(c, text) {
+      const s = String(text || "").trim();
+      if (!s) return "";
+      return `<p class="dek">${formatVisibleText(c, s, true)}</p>`;
+    }
+
+    function quotesHtml(c, dekText) {
       const quotes = visibleQuotes(c);
       if (!quotes.length) return "";
-      const lead = `<p class="quote-lead">${formatVisibleText(c, quotes[0], true)}</p>`;
-      const rest = quotes.slice(1).map((t) => `<p>${formatVisibleText(c, t, false)}</p>`).join("");
-      const stack = rest ? `<div class="quote-stack">${rest}</div>` : "";
+      const dek = String(dekText || "").trim();
+      let rest = quotes;
+      if (dek) {
+        if (dek === quotes.join("")) rest = [];
+        else if (dek === quotes[0]) rest = quotes.slice(1);
+      }
+      if (!rest.length) return "";
+      const lead = `<p class="quote-lead">${formatVisibleText(c, rest[0], true)}</p>`;
+      const more = rest.slice(1).map((t) => `<p>${formatVisibleText(c, t, false)}</p>`).join("");
+      const stack = more ? `<div class="quote-stack">${more}</div>` : "";
       return `<section class="section prose">
               <h2 class="section-label">可见内容</h2>
               ${lead}${stack}
@@ -1544,6 +1597,7 @@
     }
 
     function renderDetail(c) {
+      const dekText = dekPlainText(c);
       const links = (c.links || []).map((l) =>
         `<li>${linkLabel(l.label, l.href)}</li>`
       ).join("");
@@ -1584,7 +1638,7 @@
             ${riskBadgeHtml(c.riskTag)}
           </div>
           <h1 class="detail-title">${titleHtml(c.title)}</h1>
-          ${leadHtml(c)}
+          ${leadHtml(c, dekText)}
         </header>
         <div class="meta-rail" role="group" aria-label="记录摘要">
           <div class="meta-cell">
@@ -1609,7 +1663,7 @@
           </div>
         </div>
         ${exhibitsHtml(c)}
-        ${quotesHtml(c)}
+        ${quotesHtml(c, dekText)}
         ${linksSection}
         ${histSection}`;
     }
