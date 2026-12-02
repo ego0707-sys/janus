@@ -1,11 +1,71 @@
 {
   "schema": 1,
-  "revision": "af4819b86fe33e8e",
-  "updatedAt": "2026-12-02 07:05 北京时间",
-  "updatedLabel": "12月2日 07:05",
-  "clueCount": 416,
-  "topId": "RAD-416",
+  "revision": "ae782a8e61eb40b4",
+  "updatedAt": "2026-12-02 11:05 北京时间",
+  "updatedLabel": "12月2日 11:05",
+  "clueCount": 421,
+  "topId": "RAD-421",
   "clues": [
+    {
+      "id": "RAD-421",
+      "title": "抖音「光棍的逍遥生活」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借「坚决不给女人花」「绝种的一代」等话术挑动性别对立"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-420",
+      "title": "抖音「大家都在搜：为什么教师外出要报备」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借教师出门条、打卡与扣绩效话术集中渲染对立情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-419",
+      "title": "微博「28岁于先生／为何还要这股无情」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借出轨叙事挑动男女对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-418",
+      "title": "抖音「大家都在搜：中国政府网」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借「捂嘴式管理／关评」等话术对政务舆情管控作体制批评"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-417",
+      "title": "小红书评论区／微博话题「很好奇商务团队的背调流程」",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "控评复制粘贴，呈饭圈应援乱象"
+      ],
+      "imageCount": 3,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-416",
       "title": "小红书「我要是女性领袖…200到五百津贴」",
@@ -585,9 +645,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 23,
+      "imageCount": 26,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-02 07:05 北京时间"
+      "supplementedAt": "2026-12-02 11:05 北京时间"
     },
     {
       "id": "RAD-363",
