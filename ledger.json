@@ -1,11 +1,58 @@
 {
   "schema": 1,
-  "revision": "ed0212b92162105c",
-  "updatedAt": "2026-12-03 00:12 北京时间",
-  "updatedLabel": "12月3日 00:12",
-  "clueCount": 430,
-  "topId": "RAD-430",
+  "revision": "d5205ff119a70f75",
+  "updatedAt": "2026-12-03 05:07 北京时间",
+  "updatedLabel": "12月3日 05:07",
+  "clueCount": 434,
+  "topId": "RAD-434",
   "clues": [
+    {
+      "id": "RAD-434",
+      "title": "抖音「大家都在搜：哈尔滨一中学仅3名新生」",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以「校方公示」呈现招生与校服采购传闻，评论借此嘲讽地域"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-433",
+      "title": "抖音「大家都在搜：中建五局」",
+      "domainTags": [],
+      "riskPoints": [
+        "具体工程项目欠薪、讨薪讨论"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-432",
+      "title": "知乎问答 + 抖音搜索／评论「阿富汗暂停女性大学教育」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "抖音评论鼓吹「建议中国也开始实施」暂停女性大学教育，并出现「女人书读多了变坏了」「女子无才便是德」等极端性别对立主张"
+      ],
+      "imageCount": 2,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-431",
+      "title": "抖音「大家都在搜：砀山广播电视台」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "评论以反讽嘲讽官方「自用翻墙违法」普法短视频，并出现对重大政策与政党方向的影射攻击"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-430",
       "title": "抖音「大家都在搜：家长护学岗是否违规」",
@@ -27,8 +74,9 @@
       "riskPoints": [
         "以 AI 指令生成高度相似的写真并发布，引发仿冒与授权争议后公开致歉"
       ],
-      "imageCount": 2,
-      "sampleCount": 1
+      "imageCount": 7,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-03 05:07 北京时间"
     },
     {
       "id": "RAD-428",
@@ -754,9 +802,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 34,
+      "imageCount": 38,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-03 00:12 北京时间"
+      "supplementedAt": "2026-12-03 05:07 北京时间"
     },
     {
       "id": "RAD-363",
