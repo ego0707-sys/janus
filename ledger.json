@@ -1,11 +1,72 @@
 {
   "schema": 1,
-  "revision": "224d1ea547749d08",
-  "updatedAt": "2026-12-02 18:25 北京时间",
-  "updatedLabel": "12月2日 18:25",
-  "clueCount": 425,
-  "topId": "RAD-425",
+  "revision": "ed0212b92162105c",
+  "updatedAt": "2026-12-03 00:12 北京时间",
+  "updatedLabel": "12月3日 00:12",
+  "clueCount": 430,
+  "topId": "RAD-430",
   "clues": [
+    {
+      "id": "RAD-430",
+      "title": "抖音「大家都在搜：家长护学岗是否违规」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "围绕家长护学岗是否违规的评论区，挑动家校、岗位与地域对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-429",
+      "title": "小红书对比＋微博致歉「谢娜AI换脸」",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以 AI 指令生成高度相似的写真并发布，引发仿冒与授权争议后公开致歉"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-428",
+      "title": "抖音评论「到底是谁独裁」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "在北伐史料叙述作品下以「到底是谁独裁」影射"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-427",
+      "title": "哔哩哔哩搜索「朝鲜饥荒」「朝鲜」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "以检索对照展示「朝鲜」相关结果被收缩或清空，影射信息管控"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-426",
+      "title": "抖音评论区「恭喜我前夫哥抱得美人归，谢谢新娘，为民除害」",
+      "domainTags": [
+        "网络暴力",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "在婚礼作品下以「前夫哥／为民除害」跟帖骚扰当事人，并编造身份关系"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-425",
       "title": "微博热搜「厉娜10个商务被抵制」等饭圈词条",
@@ -693,9 +754,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 27,
+      "imageCount": 34,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-02 18:25 北京时间"
+      "supplementedAt": "2026-12-03 00:12 北京时间"
     },
     {
       "id": "RAD-363",
@@ -2018,7 +2079,7 @@
       "riskPoints": [
         "炒作来源不明的案情「新料」，误导公众"
       ],
-      "imageCount": 3,
+      "imageCount": 4,
       "sampleCount": 3,
       "supplementedAt": "2026-11-30 19:22 北京时间"
     },
