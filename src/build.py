@@ -874,6 +874,33 @@ def split_quotes(text: str) -> list[str]:
 FORBIDDEN = ("巡查雷达", "Qinglan", "qinglan")
 
 
+def normalize_ledger_path(value) -> str:
+    """Published ledger path. Omitted or unknown values are 境外回查."""
+    raw = str(value or "").strip().lower()
+    if raw in {"domestic", "inland"}:
+        return "domestic"
+    return "outbound"
+
+
+def transform_related(raw) -> list[dict]:
+    items = []
+    for row in raw or []:
+        if not isinstance(row, dict):
+            continue
+        title = clean_visible(row.get("title") or "", add_period=False)
+        if not title:
+            continue
+        item = {"title": title}
+        platform = clean_visible(row.get("platform") or "", add_period=False)
+        note = clean_visible(row.get("note") or "", add_period=False)
+        if platform:
+            item["platform"] = platform
+        if note:
+            item["note"] = note
+        items.append(item)
+    return items
+
+
 def transform_clue(raw: dict, img_keys: list[str], image_note: str) -> dict:
     times = discovery_times(raw)
     found_at, uncertain = found_at_text(times, raw)
@@ -914,7 +941,7 @@ def transform_clue(raw: dict, img_keys: list[str], image_note: str) -> dict:
         (" " + raw.get("verification")) if raw.get("verification") else ""
     )
 
-    return {
+    item = {
         "id": raw["id"],
         "title": raw.get("title") or raw["id"],
         "summary": clean_visible(raw.get("summary") or ""),
@@ -936,6 +963,19 @@ def transform_clue(raw: dict, img_keys: list[str], image_note: str) -> dict:
         "imageNote": clean_visible(image_note, add_period=False) if image_note else "",
         "nature": clean_visible(raw.get("nature") or ""),
     }
+    path = normalize_ledger_path(raw.get("path"))
+    if path != "outbound":
+        item["path"] = path
+    found_place = clean_visible(raw.get("foundPlace") or "", add_period=False)
+    signal = clean_visible(raw.get("signal") or "", add_period=False)
+    related = transform_related(raw.get("related"))
+    if found_place:
+        item["foundPlace"] = found_place
+    if signal:
+        item["signal"] = signal
+    if related:
+        item["related"] = related
+    return item
 
 
 def load_previous_clues() -> dict:

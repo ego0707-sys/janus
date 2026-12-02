@@ -1266,6 +1266,87 @@
       .time-filter { padding: 4px 8px 6px; }
     }
 
+
+    /* 线索台账：目录路径切换，放在行业动态之下、搜索与筛选之上 */
+    .path-switch {
+      margin: 28px 0 0;
+      padding: 0;
+    }
+    .path-switch + .toolbar {
+      margin-top: 22px;
+    }
+    .path-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #8E7340;
+      margin-bottom: 8px;
+    }
+    .path-switch-tabs {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0 8px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.10);
+    }
+    .path-tab {
+      appearance: none;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #7A7368;
+      padding: 6px 2px 14px;
+      margin-right: 32px;
+      margin-bottom: -1px;
+      cursor: pointer;
+      line-height: 1.2;
+      border-bottom: 2px solid transparent;
+    }
+    .path-tab:hover { color: #12141A; }
+    .path-tab.is-on {
+      color: #12141A;
+      font-weight: 600;
+      border-bottom-color: #C4A35A;
+    }
+    .path-tab-count {
+      font-size: 13px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      color: #7A7368;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .path-tab.is-on .path-tab-count { color: #5C574F; }
+
+    .related-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .related-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      font-size: 15px;
+      line-height: 1.55;
+      color: #12141A;
+    }
+    .related-list li:last-child { border-bottom: 0; }
+    .related-plat {
+      color: #5C574F;
+      margin-right: 8px;
+    }
+    @media (max-width: 800px) {
+      .path-tab {
+        font-size: 18px;
+        margin-right: 18px;
+        padding-bottom: 12px;
+      }
+    }
+
     /* Site nav: 线索目录 / 经验分享 */
     .site-nav {
       display: flex;
@@ -1539,6 +1620,39 @@
     const added = {};
 
     const FOUND_TIP = "该组第一条境外样本被发现的时刻";
+    const PATH_OUT = "outbound";
+    const PATH_IN = "domestic";
+    const PATH_FOUND_TIP = {
+      outbound: FOUND_TIP,
+      domestic: "该组第一条境内信号被发现的时间"
+    };
+    let catalogPath = PATH_OUT;
+
+    function cluePath(c) {
+      return (c && c.path === PATH_IN) ? PATH_IN : PATH_OUT;
+    }
+    function isDomesticClue(c) {
+      return cluePath(c) === PATH_IN;
+    }
+    function activeClues() {
+      return CLUES.filter((c) => cluePath(c) === catalogPath);
+    }
+    function pathFromQuery() {
+      try {
+        return new URL(location.href).searchParams.get("path") === "domestic" ? PATH_IN : PATH_OUT;
+      } catch (err) {
+        return PATH_OUT;
+      }
+    }
+    function foundTipFor(c) {
+      return isDomesticClue(c) ? PATH_FOUND_TIP.domestic : PATH_FOUND_TIP.outbound;
+    }
+    function pathCount(which) {
+      const path = which === PATH_IN ? PATH_IN : PATH_OUT;
+      let n = 0;
+      for (const c of CLUES) if (cluePath(c) === path) n++;
+      return n;
+    }
 
     const esc = (s) => String(s ?? "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -1666,7 +1780,7 @@
     function corpusDateSpan() {
       let min = "";
       let max = "";
-      for (const c of CLUES) {
+      for (const c of activeClues()) {
         const ms = parseFound(c.foundAt);
         if (!ms) continue;
         const day = beijingDateISO(ms);
@@ -1681,7 +1795,7 @@
       if (!needle) return true;
       const tags = domainTagsOf(c);
       /* 检索字段须与改动前 filteredClues 中的 blob 一致。若当前模板已另有字段，保留那些字段。 */
-      const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
+      const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.foundPlace, c.signal, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
       return blob.includes(needle);
     }
     function matchesRisk(c, filter) {
@@ -1739,7 +1853,7 @@
     function riskCounts() {
       const counts = { all: 0, untagged: 0 };
       for (const name of DOMAIN_TAGS) counts[name] = 0;
-      for (const c of CLUES) {
+      for (const c of activeClues()) {
         if (!matchesSearch(c) || !inTimeRange(c)) continue;
         const tags = domainTagsOf(c);
         counts.all++;
@@ -1756,15 +1870,27 @@
     }
 
     function fieldsHtml(c, compact) {
-      const items = [
+      const tip = foundTipFor(c);
+      const items = isDomesticClue(c) ? [
         ["状态", statusHtml(c.status), "", ""],
         ["风险点", riskPointsHtml(c), "span-2", ""],
         ["平台", plat(c.foundPlatform), "", ""],
-        ["发现时间", esc(c.foundAt), "", FOUND_TIP],
+        ["发现时间", esc(c.foundAt), "", tip],
+        ["账号", esc(c.account), "", ""],
+        ["发现位置", esc(c.foundPlace || "—"), "", ""],
+        ["信号", esc(c.signal || "—"), "", ""],
+        ["关键原句", esc(c.quote), "span-2", ""]
+      ] : [
+        ["状态", statusHtml(c.status), "", ""],
+        ["风险点", riskPointsHtml(c), "span-2", ""],
+        ["平台", plat(c.foundPlatform), "", ""],
+        ["发现时间", esc(c.foundAt), "", tip],
         ["账号", esc(c.account), "", ""],
         ["回查平台", plat(c.lookupPlatform), "", ""],
         ["境内结果", esc(c.domestic), "", ""],
-        ["境外原帖", `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel)}</a>`, ""],
+        ["境外原帖", c.postUrl
+          ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel)}</a>`
+          : esc(c.postLabel || ""), ""],
         ["关键原句", esc(c.quote), "span-2", ""]
       ];
       return `<div class="${compact ? "fields" : "detail-fields"}">${
@@ -1799,7 +1925,7 @@
     }
 
     function filteredClues() {
-      const rows = CLUES.filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c));
+      const rows = activeClues().filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c));
       return rows.slice().sort((a, b) => {
         const dt = parseFound(b.foundAt) - parseFound(a.foundAt);
         if (dt !== 0) return dt;
@@ -1814,7 +1940,7 @@
         const key = (c.images && c.images[0]) || "";
         const src = key && IMAGES[key];
         const thumb = src
-          ? `<img class="thumb" src="${src}" alt="${esc(c.title)} 的境外截图" />`
+          ? `<img class="thumb" src="${src}" alt="${esc(c.title)}${isDomesticClue(c) ? " 的样本" : " 的境外截图"}" />`
           : `<div class="thumb thumb-empty" aria-hidden="true"></div>`;
         const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
         return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
@@ -2055,17 +2181,32 @@
       });
     }
 
+    function pathSwitchHtml() {
+      const outN = pathCount(PATH_OUT);
+      const inN = pathCount(PATH_IN);
+      const outOn = catalogPath === PATH_OUT ? " is-on" : "";
+      const inOn = catalogPath === PATH_IN ? " is-on" : "";
+      return `<div class="path-switch" id="path-switch" data-active-path="${catalogPath}">
+        <p class="path-kicker">线索台账</p>
+        <div class="path-switch-tabs" role="tablist" aria-label="线索台账">
+          <button type="button" class="path-tab${outOn}" data-catalog-path="${PATH_OUT}" role="tab" aria-selected="${catalogPath === PATH_OUT ? "true" : "false"}">境外回查<span class="path-tab-count">${outN}</span></button>
+          <button type="button" class="path-tab${inOn}" data-catalog-path="${PATH_IN}" role="tab" aria-selected="${catalogPath === PATH_IN ? "true" : "false"}">境内巡查<span class="path-tab-count">${inN}</span></button>
+        </div>
+      </div>`;
+    }
+
     function renderListChrome() {
       return `
         <header class="mast">
           ${brandHtml()}
           <div class="mast-end">
-            <div class="updated"><b>共 ${CLUES.length} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
+            <div class="updated"><b>共 ${pathCount(catalogPath)} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
             <div id="account-slot">${accountHtml()}</div>
           </div>
         </header>
         ${siteNavHtml("catalog")}
         ${industryHtmlA()}
+        ${pathSwitchHtml()}
         <div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
           ${timeFiltersHtml()}
@@ -2098,9 +2239,47 @@
     function openClue(id) {
       if (!id) return;
       rememberListPlace(id);
-      const next = "#" + encodeURIComponent(id);
-      if (location.hash === next) render();
-      else location.hash = encodeURIComponent(id);
+      const clue = CLUES.find((c) => c.id === id);
+      const url = new URL(location.href);
+      if (clue && isDomesticClue(clue)) url.searchParams.set("path", "domestic");
+      else url.searchParams.delete("path");
+      url.hash = "#" + encodeURIComponent(id);
+      const next = url.pathname + url.search + url.hash;
+      const here = location.pathname + location.search + location.hash;
+      if (here === next) render();
+      else {
+        history.pushState({ path: clue ? cluePath(clue) : catalogPath }, "", next);
+        render();
+      }
+    }
+
+    function setCatalogPath(next) {
+      catalogPath = next === PATH_IN ? PATH_IN : PATH_OUT;
+      const url = new URL(location.href);
+      if (catalogPath === PATH_IN) url.searchParams.set("path", "domestic");
+      else url.searchParams.delete("path");
+      url.hash = "";
+      history.pushState({ path: catalogPath }, "", url.pathname + url.search);
+      const app = document.getElementById("app");
+      if (!app) return;
+      document.title = "清澜书";
+      app.innerHTML = renderListChrome();
+      const input = app.querySelector(".search");
+      if (input) {
+        input.value = query;
+        input.dataset.bound = "";
+        bindSearch(input);
+      }
+      const filters = app.querySelector(".risk-filters");
+      if (filters) filters.dataset.bound = "";
+      const timeWrap = app.querySelector(".time-filters-wrap");
+      if (timeWrap) timeWrap.dataset.bound = "";
+      bindFilters(app);
+      bindTimeFilters(app);
+      bindIndustry(app);
+      refreshList();
+      syncOverlays();
+      window.scrollTo(0, 0);
     }
 
     function showList() {
@@ -2159,7 +2338,7 @@
     function timeCounts() {
       const counts = { all: 0, today: 0, days3: 0, custom: 0 };
       const customReady = !!(customStart && customEnd);
-      for (const c of CLUES) {
+      for (const c of activeClues()) {
         if (!matchesRisk(c) || !matchesSearch(c)) continue;
         counts.all++;
         if (inTimeRange(c, "today")) counts.today++;
@@ -2478,7 +2657,7 @@
         const capHtml = cap ? `<p class="exhibit-label">${esc(cap)}</p>` : "";
         return `<div class="exhibit">
             <figure>
-              <img src="${src}" alt="${esc(c.title)} 的境外截图" data-full="${key}" />
+              <img src="${src}" alt="${esc(c.title)}${isDomesticClue(c) ? " 的样本" : " 的境外截图"}" data-full="${key}" />
             </figure>
             ${capHtml}
           </div>`;
@@ -2544,7 +2723,8 @@
       const postLink = c.postUrl
         ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
         : esc(c.postLabel || "");
-      const linksSection = links
+      const domestic = isDomesticClue(c);
+      const linksSection = (!domestic && links)
         ? `<section class="section prose">
               <h2 class="section-label">境外入口</h2>
               <ul class="links">${links}</ul>
@@ -2556,6 +2736,62 @@
               <ul class="history">${hist}</ul>
             </section>`
         : "";
+      const relatedItems = (c.related || []).map((r) => {
+        const platName = r.platform ? plat(r.platform) : "";
+        const note = r.note ? `<span class="v-sub">${esc(r.note)}</span>` : "";
+        return `<li><span class="related-plat">${platName}</span>${esc(r.title || "")}${note}</li>`;
+      }).join("");
+      const relatedSection = (domestic && relatedItems)
+        ? `<section class="section prose">
+              <h2 class="section-label">扩查关系</h2>
+              <ul class="related-list">${relatedItems}</ul>
+            </section>`
+        : "";
+      const meta = domestic
+        ? `<div class="meta-rail" role="group" aria-label="记录摘要">
+          <div class="meta-cell">
+            <div class="k">状态</div>
+            <div class="v">${statusHtml(c.status)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">风险点</div>
+            <div class="v">${riskPointsHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k" title="${esc(PATH_FOUND_TIP.domestic)}">发现</div>
+            <div class="v">${foundLineHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">发现位置</div>
+            <div class="v">${esc(c.foundPlace || "—")}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">信号</div>
+            <div class="v">${esc(c.signal || "—")}</div>
+          </div>
+        </div>`
+        : `<div class="meta-rail" role="group" aria-label="记录摘要">
+          <div class="meta-cell">
+            <div class="k">状态</div>
+            <div class="v">${statusHtml(c.status)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">风险点</div>
+            <div class="v">${riskPointsHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">发现</div>
+            <div class="v">${foundLineHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">回查</div>
+            <div class="v">${lookupLineHtml(c)}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">境外原帖</div>
+            <div class="v">${postLink}</div>
+          </div>
+        </div>`;
       return `
         <header class="mast">
           ${brandHtml()}
@@ -2578,31 +2814,10 @@
           <h1 class="detail-title">${titleHtml(c.title)}</h1>
           ${leadHtml(c, dekText)}
         </header>
-        <div class="meta-rail" role="group" aria-label="记录摘要">
-          <div class="meta-cell">
-            <div class="k">状态</div>
-            <div class="v">${statusHtml(c.status)}</div>
-          </div>
-          <div class="meta-cell">
-            <div class="k">风险点</div>
-            <div class="v">${riskPointsHtml(c)}</div>
-          </div>
-          <div class="meta-cell">
-            <div class="k">发现</div>
-            <div class="v">${foundLineHtml(c)}</div>
-          </div>
-          <div class="meta-cell">
-            <div class="k">回查</div>
-            <div class="v">${lookupLineHtml(c)}</div>
-          </div>
-          <div class="meta-cell">
-            <div class="k">境外原帖</div>
-            <div class="v">${postLink}</div>
-          </div>
-        </div>
+        ${meta}
         ${exhibitsHtml(c)}
         ${quotesHtml(c, dekText)}
-        ${linksSection}
+        ${domestic ? relatedSection : linksSection}
         ${histSection}`;
     }
 
@@ -2614,10 +2829,14 @@
       }
       const id = currentId();
       const clue = id && CLUES.find((c) => c.id === id);
+      if (clue) catalogPath = cluePath(clue);
+      else catalogPath = pathFromQuery();
       const app = document.getElementById("app");
       if (!clue) {
         document.title = "清澜书";
-        if (app.querySelector("#clue-list") && app.querySelector(".search")) {
+        const switcher = app.querySelector("#path-switch");
+        const shown = switcher && switcher.getAttribute("data-active-path");
+        if (app.querySelector("#clue-list") && app.querySelector(".search") && shown === catalogPath) {
           refreshList();
           syncOverlays();
           applyHighlight();
@@ -3986,6 +4205,19 @@
 
     window.addEventListener("resize", function () {
       if (inboxOpen) positionInbox();
+    });
+
+    document.getElementById("app").addEventListener("click", function (e) {
+      const pathBtn = e.target.closest("[data-catalog-path]");
+      if (!pathBtn) return;
+      e.preventDefault();
+      const next = pathBtn.getAttribute("data-catalog-path") || PATH_OUT;
+      if (next !== catalogPath) setCatalogPath(next);
+    }, true);
+
+    window.addEventListener("popstate", function () {
+      catalogPath = pathFromQuery();
+      render();
     });
 
     window.addEventListener("hashchange", render);
