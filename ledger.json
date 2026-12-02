@@ -1,11 +1,59 @@
 {
   "schema": 1,
-  "revision": "ae782a8e61eb40b4",
-  "updatedAt": "2026-12-02 11:05 北京时间",
-  "updatedLabel": "12月2日 11:05",
-  "clueCount": 421,
-  "topId": "RAD-421",
+  "revision": "224d1ea547749d08",
+  "updatedAt": "2026-12-02 18:25 北京时间",
+  "updatedLabel": "12月2日 18:25",
+  "clueCount": 425,
+  "topId": "RAD-425",
   "clues": [
+    {
+      "id": "RAD-425",
+      "title": "微博热搜「厉娜10个商务被抵制」等饭圈词条",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "热搜集中展示艺人商务抵制、互撕对比等饭圈拉踩词条"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-424",
+      "title": "V2EX 评论区「大肥鱼是男是女本质上还是定义权与话语权的问题」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借圈层人物性别与「定义权／话语权」话术挑动男女对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-423",
+      "title": "微信搜一搜「哈尔滨 34人死」／微博、微信公众号辟谣「哈尔滨洗浴中心警情通报」",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "网传伪造警情通报，将洗浴中心事件表述为欠薪导致重大伤亡并在搜索页扩散"
+      ],
+      "imageCount": 5,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-422",
+      "title": "抖音「大家都在搜：1984年中国发生了哪些大事」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借「1984年中国发生了哪些大事」评论戏谑党史材料、调侃「敢不敢如实回答」"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-421",
       "title": "抖音「光棍的逍遥生活」",
@@ -645,9 +693,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 26,
+      "imageCount": 27,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-02 11:05 北京时间"
+      "supplementedAt": "2026-12-02 18:25 北京时间"
     },
     {
       "id": "RAD-363",
@@ -678,9 +726,9 @@
       "riskPoints": [
         "借地铁调价话术渲染「刀砍」式民生受损情绪"
       ],
-      "imageCount": 6,
+      "imageCount": 10,
       "sampleCount": 2,
-      "supplementedAt": "2026-12-02 07:05 北京时间"
+      "supplementedAt": "2026-12-02 18:25 北京时间"
     },
     {
       "id": "RAD-360",
