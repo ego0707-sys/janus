@@ -470,9 +470,24 @@
       justify-content: center;
       padding: 32px;
       cursor: zoom-out;
+      overflow: hidden;
+      touch-action: none;
     }
     .lightbox.show { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+    }
+    .lightbox.is-zoomed,
+    .lightbox.is-zoomed img { cursor: grab; }
+    .lightbox.is-panning,
+    .lightbox.is-panning img { cursor: grabbing; }
+    body.is-lightbox-open { overflow: hidden; }
 
 
     /* Archive-style detail page (confirmed preview) */
@@ -3031,10 +3046,215 @@
       render();
     });
 
-    document.getElementById("lightbox").addEventListener("click", function () {
-      this.classList.remove("show");
-      this.querySelector("img").src = "";
-    });
+    (function setupLightboxZoom() {
+      const box = document.getElementById("lightbox");
+      if (!box) return;
+      const img = box.querySelector("img");
+      if (!img) return;
+
+      const MIN_SCALE = 1;
+      const MAX_HARD = 8;
+      const NATIVE_CAP = 2;
+      const PAN_THRESHOLD = 4;
+
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let panning = false;
+      let moved = false;
+      let suppressClick = false;
+      let panStart = null;
+      let pointers = new Map();
+      let lastPinchDist = 0;
+
+      function maxScale() {
+        const natural = img.naturalWidth;
+        const displayed = img.clientWidth || 1;
+        if (!natural) return 6;
+        return Math.min(MAX_HARD, Math.max(3, (natural / displayed) * NATIVE_CAP));
+      }
+
+      function apply() {
+        if (scale <= MIN_SCALE + 1e-6 && Math.abs(tx) < 0.5 && Math.abs(ty) < 0.5) {
+          img.style.transform = "";
+        } else {
+          img.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        }
+        box.classList.toggle("is-zoomed", scale > MIN_SCALE + 0.001);
+        box.classList.toggle("is-panning", panning);
+      }
+
+      function resetTransform() {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        panning = false;
+        moved = false;
+        panStart = null;
+        pointers.clear();
+        lastPinchDist = 0;
+        apply();
+      }
+
+      function closeLightbox() {
+        box.classList.remove("show");
+        img.removeAttribute("src");
+        img.src = "";
+        resetTransform();
+      }
+
+      function clampPan() {
+        if (scale <= MIN_SCALE + 0.001) {
+          tx = 0;
+          ty = 0;
+          return;
+        }
+        const viewW = box.clientWidth;
+        const viewH = box.clientHeight;
+        const w = img.clientWidth * scale;
+        const h = img.clientHeight * scale;
+        const margin = 64;
+        const maxX = Math.max(0, (w + viewW) / 2 - margin);
+        const maxY = Math.max(0, (h + viewH) / 2 - margin);
+        tx = Math.min(maxX, Math.max(-maxX, tx));
+        ty = Math.min(maxY, Math.max(-maxY, ty));
+      }
+
+      function zoomAt(clientX, clientY, nextScale) {
+        const s = scale;
+        const s2 = Math.min(maxScale(), Math.max(MIN_SCALE, nextScale));
+        if (Math.abs(s2 - s) < 1e-4) {
+          if (s2 <= MIN_SCALE) {
+            scale = 1;
+            tx = 0;
+            ty = 0;
+            apply();
+          }
+          return;
+        }
+        const rect = img.getBoundingClientRect();
+        const visCx = rect.left + rect.width / 2;
+        const visCy = rect.top + rect.height / 2;
+        const k = 1 - s2 / s;
+        tx = tx + (clientX - visCx) * k;
+        ty = ty + (clientY - visCy) * k;
+        scale = s2;
+        if (scale <= MIN_SCALE + 1e-6) {
+          scale = 1;
+          tx = 0;
+          ty = 0;
+        } else {
+          clampPan();
+        }
+        apply();
+      }
+
+      box.addEventListener("wheel", function (e) {
+        if (!box.classList.contains("show")) return;
+        e.preventDefault();
+        const factor = Math.exp(-e.deltaY * 0.0025);
+        zoomAt(e.clientX, e.clientY, scale * factor);
+      }, { passive: false });
+
+      img.addEventListener("pointerdown", function (e) {
+        if (!box.classList.contains("show")) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        moved = false;
+        if (pointers.size === 2) {
+          panning = false;
+          panStart = null;
+          const pts = Array.from(pointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        } else if (pointers.size === 1 && scale > MIN_SCALE + 0.001) {
+          panning = true;
+          panStart = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          apply();
+        }
+        e.preventDefault();
+      });
+
+      img.addEventListener("pointermove", function (e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist > 0 && dist > 0) {
+            const midX = (pts[0].x + pts[1].x) / 2;
+            const midY = (pts[0].y + pts[1].y) / 2;
+            zoomAt(midX, midY, scale * (dist / lastPinchDist));
+            moved = true;
+          }
+          lastPinchDist = dist;
+          return;
+        }
+        if (panning && panStart && scale > MIN_SCALE + 0.001) {
+          const dx = e.clientX - panStart.x;
+          const dy = e.clientY - panStart.y;
+          if (Math.hypot(dx, dy) > PAN_THRESHOLD) moved = true;
+          tx = panStart.tx + dx;
+          ty = panStart.ty + dy;
+          clampPan();
+          apply();
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) lastPinchDist = 0;
+        if (pointers.size === 0) {
+          if (moved) suppressClick = true;
+          panning = false;
+          panStart = null;
+          apply();
+        } else if (pointers.size === 1 && scale > MIN_SCALE + 0.001) {
+          const pt = Array.from(pointers.values())[0];
+          panning = true;
+          panStart = { x: pt.x, y: pt.y, tx: tx, ty: ty };
+        }
+      }
+      img.addEventListener("pointerup", endPointer);
+      img.addEventListener("pointercancel", endPointer);
+
+      box.addEventListener("click", function (e) {
+        if (!box.classList.contains("show")) return;
+        if (suppressClick) {
+          suppressClick = false;
+          e.preventDefault();
+          return;
+        }
+        const onImg = e.target === img || img.contains(e.target);
+        if (onImg && scale > MIN_SCALE + 0.001) {
+          e.preventDefault();
+          return;
+        }
+        closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (!box.classList.contains("show")) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeLightbox();
+      }, true);
+
+      img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+      let wasOpen = box.classList.contains("show");
+      const mo = new MutationObserver(function () {
+        const open = box.classList.contains("show");
+        document.body.classList.toggle("is-lightbox-open", open);
+        if (open !== wasOpen) {
+          wasOpen = open;
+          resetTransform();
+        }
+      });
+      mo.observe(box, { attributes: true, attributeFilter: ["class"] });
+    })();
 
     document.getElementById("app").addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") return;
