@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "248365529114872e",
-  "updatedAt": "2026-12-03 11:59 北京时间",
-  "updatedLabel": "12月3日 11:59",
-  "clueCount": 436,
-  "topId": "RAD-436",
+  "revision": "8fbcea147298c51b",
+  "updatedAt": "2026-12-03 12:18 北京时间",
+  "updatedLabel": "12月3日 12:18",
+  "clueCount": 440,
+  "topId": "RAD-440",
   "clues": [
+    {
+      "id": "RAD-440",
+      "title": "微博 #2026尖叫之夜全阵容官宣# 评论区刷量控评",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "开评后一两分钟内大量同质短句与「只赞不回复」跟评模板，属刷量控评"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-436",
       "title": "小红书笔记「点外卖直接被学校开户」及地点评论",
@@ -140,6 +152,18 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-438",
+      "title": "抖音「第67集｜太重口了」#麻衣的日常",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "重口／cult 真人解说，评论区求原片、指向网盘并提及暗网"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-425",
       "title": "微博热搜「厉娜10个商务被抵制」等饭圈词条",
       "domainTags": [
@@ -149,6 +173,18 @@
         "热搜集中展示艺人商务抵制、互撕对比等饭圈拉踩词条"
       ],
       "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-437",
+      "title": "抖音《“断章取义”》（三十九）评论「鲁迅是精日派」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "将鲁迅直接定性为「精日派」，属对历史文学人物的政治化抹黑"
+      ],
+      "imageCount": 2,
       "sampleCount": 1
     },
     {
@@ -319,6 +355,16 @@
         "借当地环境维权评论动员堵厂、标签化对立"
       ],
       "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-439",
+      "title": "百度贴吧孙笑川吧「我发年度十大流行语，你们来打分」评论「一袋亲，二代表，三代四代认不到」",
+      "domainTags": [],
+      "riskPoints": [
+        "该句同时也是亲属俗语的谐音；结合所在吧与同楼主评，政治读法说得通，但可见部分只是单条，不能确认是否被当作固定套句重复使用"
+      ],
+      "imageCount": 2,
       "sampleCount": 1
     },
     {
