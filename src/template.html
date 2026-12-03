@@ -468,6 +468,10 @@
       gap: 20px 32px;
       align-items: start;
     }
+    /* Sixth cell for 境内原帖 only. Outbound rails keep the five-column grid. */
+    .meta-rail.meta-rail-in {
+      grid-template-columns: 0.9fr 1.2fr 1.25fr 1.45fr 1.4fr 0.9fr;
+    }
     .meta-cell .k {
       font-size: 12px;
       color: #7A7368;
@@ -1805,7 +1809,7 @@
       if (!needle) return true;
       const tags = domainTagsOf(c);
       /* 检索字段须与改动前 filteredClues 中的 blob 一致。若当前模板已另有字段，保留那些字段。 */
-      const blob = [c.id, c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.foundPlace, c.signal, tags.length ? "" : "人工复核"].concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
+      const blob = [c.id].concat(previousIdsOf(c)).concat([c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.foundPlace, c.signal, tags.length ? "" : "人工复核"]).concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
       return blob.includes(needle);
     }
     function matchesRisk(c, filter) {
@@ -1881,6 +1885,9 @@
 
     function fieldsHtml(c, compact) {
       const tip = foundTipFor(c);
+      const postLinkField = c.postUrl
+        ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
+        : esc(c.postLabel || "—");
       const items = isDomesticClue(c) ? [
         ["状态", statusHtml(c.status), "", ""],
         ["风险点", riskPointsHtml(c), "span-2", ""],
@@ -1889,6 +1896,7 @@
         ["账号", esc(c.account), "", ""],
         ["发现位置", esc(c.foundPlace || "—"), "", ""],
         ["信号", esc(c.signal || "—"), "", ""],
+        ["境内原帖", postLinkField, ""],
         ["关键原句", esc(c.quote), "span-2", ""]
       ] : [
         ["状态", statusHtml(c.status), "", ""],
@@ -1930,8 +1938,35 @@
       return Date.parse(`2026-${pad(m[1])}-${pad(m[2])}T${pad(m[3] || "00")}:${pad(m[4] || "00")}:${pad(m[5] || "00")}+08:00`) || 0;
     }
     function radNum(id) {
-      const m = String(id || "").match(/RAD-(\d+)/i);
+      const m = String(id || "").match(/^(?:RAD|DOM)-(\d+)$/i);
       return m ? parseInt(m[1], 10) : 0;
+    }
+
+    // Old public hashes for the seven remapped domestic clues; display and data use DOM-n.
+    const DOMESTIC_ID_REDIRECT = {
+      "RAD-443": "DOM-1",
+      "RAD-441": "DOM-2",
+      "RAD-437": "DOM-3",
+      "RAD-438": "DOM-4",
+      "RAD-439": "DOM-5",
+      "RAD-440": "DOM-6",
+      "RAD-442": "DOM-7"
+    };
+    function canonicalClueId(id) {
+      const raw = decodeURIComponent(String(id || ""));
+      return DOMESTIC_ID_REDIRECT[raw] || raw;
+    }
+    function findClue(id) {
+      const raw = canonicalClueId(id);
+      if (!raw) return null;
+      return CLUES.find((c) => c.id === raw) || null;
+    }
+    function previousIdsOf(c) {
+      const hits = [];
+      for (const [oldId, newId] of Object.entries(DOMESTIC_ID_REDIRECT)) {
+        if (c && c.id === newId) hits.push(oldId);
+      }
+      return hits;
     }
 
     function filteredClues() {
@@ -2257,12 +2292,13 @@
 
     function openClue(id) {
       if (!id) return;
-      rememberListPlace(id);
-      const clue = CLUES.find((c) => c.id === id);
+      const clue = findClue(id);
+      const openId = clue ? clue.id : canonicalClueId(id);
+      rememberListPlace(openId);
       const url = new URL(location.href);
       if (clue && isDomesticClue(clue)) url.searchParams.set("path", "domestic");
       else url.searchParams.delete("path");
-      url.hash = "#" + encodeURIComponent(id);
+      url.hash = "#" + encodeURIComponent(openId);
       const next = url.pathname + url.search + url.hash;
       const here = location.pathname + location.search + location.hash;
       if (here === next) render();
@@ -2313,7 +2349,7 @@
       const apply = () => {
         if (token !== listPlaceToken) return;
         if (!document.getElementById("clue-list")) return;
-        if (currentId() && CLUES.find((c) => c.id === currentId())) return;
+        if (currentId() && findClue(currentId())) return;
         const row = place.id
           ? document.querySelector('.row[data-open="' + String(place.id).replace(/"/g, "") + '"]')
           : null;
@@ -2767,7 +2803,7 @@
             </section>`
         : "";
       const meta = domestic
-        ? `<div class="meta-rail" role="group" aria-label="记录摘要">
+        ? `<div class="meta-rail meta-rail-in" role="group" aria-label="记录摘要">
           <div class="meta-cell">
             <div class="k">状态</div>
             <div class="v">${statusHtml(c.status)}</div>
@@ -2777,7 +2813,7 @@
             <div class="v">${riskPointsHtml(c)}</div>
           </div>
           <div class="meta-cell">
-            <div class="k" title="${esc(PATH_FOUND_TIP.domestic)}">发现</div>
+            <div class="k" title="${esc(PATH_FOUND_TIP.domestic)}">发现时间</div>
             <div class="v">${foundLineHtml(c)}</div>
           </div>
           <div class="meta-cell">
@@ -2787,6 +2823,10 @@
           <div class="meta-cell">
             <div class="k">信号</div>
             <div class="v">${esc(c.signal || "—")}</div>
+          </div>
+          <div class="meta-cell">
+            <div class="k">境内原帖</div>
+            <div class="v">${postLink}</div>
           </div>
         </div>`
         : `<div class="meta-rail" role="group" aria-label="记录摘要">
@@ -2799,7 +2839,7 @@
             <div class="v">${riskPointsHtml(c)}</div>
           </div>
           <div class="meta-cell">
-            <div class="k">发现</div>
+            <div class="k">发现时间</div>
             <div class="v">${foundLineHtml(c)}</div>
           </div>
           <div class="meta-cell">
@@ -2847,7 +2887,7 @@
         return;
       }
       const id = currentId();
-      const clue = id && CLUES.find((c) => c.id === id);
+      const clue = id && findClue(id);
       if (clue) catalogPath = cluePath(clue);
       else catalogPath = pathFromQuery();
       const app = document.getElementById("app");
