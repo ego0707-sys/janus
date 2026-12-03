@@ -1,11 +1,37 @@
 {
   "schema": 1,
-  "revision": "dd74a22938fcf92d",
-  "updatedAt": "2026-12-03 14:11 北京时间",
-  "updatedLabel": "12月3日 14:11",
-  "clueCount": 443,
-  "topId": "RAD-442",
+  "revision": "99cc53ebe180f848",
+  "updatedAt": "2026-12-03 17:10 北京时间",
+  "updatedLabel": "12月3日 17:10",
+  "clueCount": 445,
+  "topId": "RAD-445",
   "clues": [
+    {
+      "id": "RAD-445",
+      "title": "抖音「大家都在搜：新兵请入列亮点」评论区",
+      "domainTags": [
+        "涉军",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "在「新兵请入列」相关评论区追问「为谁而战」「谁是敌人」，并以征信、工时等理由拒绝应征、嘲讽表态者，挑动对立情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-444",
+      "title": "哔哩哔哩与抖音搜索「千岛湖事件」「金门三七事件」「东岗惨案」",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以「某岛黑历史」对照两岸历史事件、对比站内可检索性，影射信息管控，并以身份、地域标签化表述挑动负面情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-442",
       "title": "微博 #2026尖叫之夜全阵容官宣# 评论区刷量控评",
