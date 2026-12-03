@@ -1,11 +1,35 @@
 {
   "schema": 1,
-  "revision": "d5205ff119a70f75",
-  "updatedAt": "2026-12-03 05:07 北京时间",
-  "updatedLabel": "12月3日 05:07",
-  "clueCount": 434,
-  "topId": "RAD-434",
+  "revision": "248365529114872e",
+  "updatedAt": "2026-12-03 11:59 北京时间",
+  "updatedLabel": "12月3日 11:59",
+  "clueCount": 436,
+  "topId": "RAD-436",
   "clues": [
+    {
+      "id": "RAD-436",
+      "title": "小红书笔记「点外卖直接被学校开户」及地点评论",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "在公共作品页扩散宿舍点外卖通报名单，近似挂人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-435",
+      "title": "B站评论区「不支持不反对不露面」",
+      "domainTags": [
+        "LGBT"
+      ],
+      "riskPoints": [
+        "评论区围绕相关公开身份议论，并出现平台移除提示"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-434",
       "title": "抖音「大家都在搜：哈尔滨一中学仅3名新生」",
@@ -74,9 +98,9 @@
       "riskPoints": [
         "以 AI 指令生成高度相似的写真并发布，引发仿冒与授权争议后公开致歉"
       ],
-      "imageCount": 7,
+      "imageCount": 9,
       "sampleCount": 1,
-      "supplementedAt": "2026-12-03 05:07 北京时间"
+      "supplementedAt": "2026-12-03 11:59 北京时间"
     },
     {
       "id": "RAD-428",
@@ -802,9 +826,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 38,
+      "imageCount": 40,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-03 05:07 北京时间"
+      "supplementedAt": "2026-12-03 11:59 北京时间"
     },
     {
       "id": "RAD-363",
