@@ -187,7 +187,7 @@ def professionalize(text: str, add_period: bool = True) -> str:
     s = re.sub(r"\b(?:Pulse|Thread|Frame|Note|Radar)\b", "", s)
     s = re.sub(r"Grok\s*Bot", "", s)
     s = re.sub(r"\bGrok\b", "", s)
-    s = s.replace("巡查雷达", "清澜书")
+    s = s.replace("巡查雷达", "红孩子")
 
     s = s.replace("\x00THREADS\x00", "Threads")
 

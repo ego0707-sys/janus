@@ -61,7 +61,7 @@
     }
 
     function shareChrome(title, extraClass) {
-      document.title = (title ? title + " · " : "") + "清澜书";
+      document.title = (title ? title + " · " : "") + "红孩子";
       return `
         <header class="mast">
           ${brandHtml()}
@@ -404,7 +404,7 @@
     async function renderShare(parts) {
       const app = document.getElementById("app");
       if (!currentUser) {
-        document.title = "经验分享 · 清澜书";
+        document.title = "经验分享 · 红孩子";
         app.innerHTML = shareGateHtml();
         syncOverlays();
         return;
@@ -447,7 +447,7 @@
           return;
         }
       } catch (err) {
-        document.title = "经验分享 · 清澜书";
+        document.title = "经验分享 · 红孩子";
         app.innerHTML = shareChrome("经验分享") + `<div class="share-page"><div class="empty">暂时无法打开这一页，请稍后再试。</div></div>`;
       }
       window.scrollTo(0, 0);

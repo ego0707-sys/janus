@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""清澜书 / Janus formal ledger — website build (external JPEG media)."""
+"""红孩子 / Janus formal ledger — website build (external JPEG media)."""
 from __future__ import annotations
 
 import hashlib
@@ -1090,6 +1090,28 @@ def cloudbase_config_js(data) -> str:
     return blob.replace("<", "\\u003c")
 
 
+
+BRAND_ASSET_FILES = (
+    "logo-twin-gaze.svg",
+    "logo-twin-gaze.png",
+    "apple-touch-icon.png",
+    "favicon-32.png",
+    "favicon-64.png",
+    "og-image.png",
+)
+
+
+def install_brand_assets() -> None:
+    """Copy the locked twin-gaze mark and share icons into media/. Never redraw the old emblem."""
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    for name in BRAND_ASSET_FILES:
+        src = ROOT / "assets" / name
+        if not src.exists():
+            raise SystemExit(f"missing brand asset src/assets/{name}")
+        dest = MEDIA / name
+        dest.write_bytes(src.read_bytes())
+
+
 def mark_fonts_ready() -> bool:
     """True when the machine has the fonts the published marks were drawn with."""
     noto = Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
@@ -1770,26 +1792,18 @@ def main():
             reused_marks = True
     if not reused_marks:
         icon_paths = json.loads((ROOT / "icon_paths.json").read_text(encoding="utf-8"))
-        seal, wordmark, subtitle, tieba = make_logo()
+        _seal, _wordmark, _subtitle, tieba = make_logo()
         platforms = build_platforms(tieba, icon_paths, make_platform_marks())
-
-        MEDIA.mkdir(parents=True, exist_ok=True)
-        (MEDIA / "logo-emblem.svg").write_text(seal, encoding="utf-8")
-        (MEDIA / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
-        (MEDIA / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
-        # keep a copy next to the builder for font-free rebuilds
-        (ROOT / "assets" / "logo-emblem.svg").write_text(seal, encoding="utf-8")
-        (ROOT / "assets" / "logo-wordmark.svg").write_text(wordmark, encoding="utf-8")
-        (ROOT / "assets" / "logo-subtitle.svg").write_text(subtitle, encoding="utf-8")
     else:
-        MEDIA.mkdir(parents=True, exist_ok=True)
+        pass
+
+    MEDIA.mkdir(parents=True, exist_ok=True)
+    install_brand_assets()
 
     cloudbase_web = load_cloudbase_web_config()
 
     html = TEMPLATE.read_text(encoding="utf-8")
-    html = html.replace("__SEAL_URI__", "media/logo-emblem.svg")
-    html = html.replace("__WORDMARK_URI__", "media/logo-wordmark.svg")
-    html = html.replace("__SUBTITLE_URI__", "media/logo-subtitle.svg")
+    html = html.replace("__SEAL_URI__", "media/logo-twin-gaze.svg")
     html = html.replace("__CLOUDBASE_CONFIG__", cloudbase_config_js(cloudbase_web))
     html = html.replace("__IMAGES__", json.dumps(images, ensure_ascii=False))
     html = html.replace("__CLUES__", json.dumps(clues, ensure_ascii=False))
@@ -1806,8 +1820,12 @@ def main():
     for bad in FORBIDDEN:
         if bad.lower() in chrome.lower():
             raise SystemExit(f"branding chrome still contains {bad}")
+    if "清澜书" in chrome:
+        raise SystemExit("branding chrome still contains 清澜书")
+    if "Qinglan" in chrome or "Qing Lan" in chrome:
+        raise SystemExit("branding chrome still contains Qinglan")
     leftover = [t for t in (
-        "__SEAL_URI__", "__WORDMARK_URI__", "__SUBTITLE_URI__",
+        "__SEAL_URI__",
         "__CLOUDBASE_CONFIG__",
         "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__",
     ) if t in html]
