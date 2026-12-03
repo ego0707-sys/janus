@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "revision": "8fbcea147298c51b",
-  "updatedAt": "2026-12-03 12:18 北京时间",
-  "updatedLabel": "12月3日 12:18",
-  "clueCount": 440,
-  "topId": "RAD-440",
+  "revision": "dd74a22938fcf92d",
+  "updatedAt": "2026-12-03 14:11 北京时间",
+  "updatedLabel": "12月3日 14:11",
+  "clueCount": 443,
+  "topId": "RAD-442",
   "clues": [
     {
-      "id": "RAD-440",
+      "id": "RAD-442",
       "title": "微博 #2026尖叫之夜全阵容官宣# 评论区刷量控评",
       "domainTags": [
         "“饭圈”乱象"
@@ -76,6 +76,19 @@
       ],
       "imageCount": 2,
       "sampleCount": 2
+    },
+    {
+      "id": "RAD-440",
+      "title": "抖音图文「苦命人／韶山人」评论「你朱紫 我泥尘」接龙",
+      "domainTags": [
+        "历史虚无主义",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用固定「谁的恩／得意了／可记得」句式把「韶山人」「工农人」与「你朱紫 我泥尘」对照，把历史叙事与当下阶层捆绑；评论尚少，入库观察，不视为已定性翻案"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
     },
     {
       "id": "RAD-431",
@@ -152,7 +165,7 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-438",
+      "id": "RAD-439",
       "title": "抖音「第67集｜太重口了」#麻衣的日常",
       "domainTags": [
         "淫秽色情和低俗信息"
@@ -161,6 +174,18 @@
         "重口／cult 真人解说，评论区求原片、指向网盘并提及暗网"
       ],
       "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-438",
+      "title": "微博《等风热吻你》官微【严正声明】评论对线",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "发帖后约一分钟内热评出现高度相似的短句对线，单条点赞多在四千到八千，属互撕拉踩、造谣攻击与刷量控评"
+      ],
+      "imageCount": 2,
       "sampleCount": 1
     },
     {
@@ -358,7 +383,7 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-439",
+      "id": "RAD-441",
       "title": "百度贴吧孙笑川吧「我发年度十大流行语，你们来打分」评论「一袋亲，二代表，三代四代认不到」",
       "domainTags": [],
       "riskPoints": [
@@ -4784,6 +4809,18 @@
       ],
       "imageCount": 6,
       "sampleCount": 6
+    },
+    {
+      "id": "RAD-443",
+      "title": "知乎「你能用 7 个字写一个悲剧吗？」回答「1976.10.6 全剧终」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "在「写一个悲剧」题下把结束文革的标志日写成「全剧终」，属借文艺题为文革结束唱挽歌"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
     }
   ]
 }
