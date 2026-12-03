@@ -1,11 +1,34 @@
 {
   "schema": 1,
-  "revision": "99cc53ebe180f848",
-  "updatedAt": "2026-12-03 17:10 北京时间",
-  "updatedLabel": "12月3日 17:10",
-  "clueCount": 445,
-  "topId": "RAD-445",
+  "revision": "c3504808c8bda86e",
+  "updatedAt": "2026-12-03 23:04 北京时间",
+  "updatedLabel": "12月3日 23:04",
+  "clueCount": 447,
+  "topId": "RAD-447",
   "clues": [
+    {
+      "id": "RAD-447",
+      "title": "抖音作品页与地点评论「马上高考了 学校没了怎么办」",
+      "domainTags": [],
+      "riskPoints": [
+        "学校突然停办后家长到校门口聚集，评论讨论临考停课与办学中断"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-446",
+      "title": "抖音图文「亲自部署必定烂尾」",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以「亲自部署」隐晦影射并嘲讽重大工程「必定烂尾」，挑动负面情绪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-445",
       "title": "抖音「大家都在搜：新兵请入列亮点」评论区",
@@ -149,9 +172,9 @@
       "riskPoints": [
         "以 AI 指令生成高度相似的写真并发布，引发仿冒与授权争议后公开致歉"
       ],
-      "imageCount": 9,
+      "imageCount": 10,
       "sampleCount": 1,
-      "supplementedAt": "2026-12-03 11:59 北京时间"
+      "supplementedAt": "2026-12-03 23:04 北京时间"
     },
     {
       "id": "RAD-428",
@@ -923,9 +946,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 40,
+      "imageCount": 42,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-03 11:59 北京时间"
+      "supplementedAt": "2026-12-03 23:04 北京时间"
     },
     {
       "id": "RAD-363",
