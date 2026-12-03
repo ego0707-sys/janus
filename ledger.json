@@ -1,11 +1,91 @@
 {
   "schema": 1,
-  "revision": "c3504808c8bda86e",
-  "updatedAt": "2026-12-03 23:04 北京时间",
-  "updatedLabel": "12月3日 23:04",
-  "clueCount": 447,
-  "topId": "RAD-447",
+  "revision": "948f1e8a1037d230",
+  "updatedAt": "2026-12-04 04:50 北京时间",
+  "updatedLabel": "12月4日 04:50",
+  "clueCount": 454,
+  "topId": "RAD-454",
   "clues": [
+    {
+      "id": "RAD-454",
+      "title": "抖音「大家都在搜」评论区，幼儿园欠薪停课",
+      "domainTags": [],
+      "riskPoints": [
+        "幼儿园拖欠教师工资并停课，评论指责收费后不管孩子、村干部含糊应付"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-453",
+      "title": "抖音评论区，燃气安装费退费聚集",
+      "domainTags": [],
+      "riskPoints": [
+        "业主因燃气安装费退费方案未达成一致而聚集讨要说法，评论呼吁「团结起来」"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-452",
+      "title": "抖音评论区，拆迁还建面积争议",
+      "domainTags": [],
+      "riskPoints": [
+        "拆迁户走上街头，争议点为还建面积由 1 比 1 缩为 1 比 0.75、过渡费拖欠"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-451",
+      "title": "抖音作品页，辩论赛发帖后被催删、威胁处分",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "发帖质疑辩论赛言论后，被学生会私信催删作品并威胁处分，评论继续要求删视频、当面对质"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-450",
+      "title": "抖音「大家都在搜：警务通可以查询到什么」评论区",
+      "domainTags": [
+        "涉警",
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "评论围绕警务通可查询公民隐私展开，出现「未上传自拍仍被查到」「权限开满且不留痕」等未经证实的说法，渲染恐慌、挑动负面情绪"
+      ],
+      "imageCount": 10,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-449",
+      "title": "抖音「大家都在搜」评论区讨论献血与评优挂钩",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把本应自愿的献血与入团入党、评奖评优挂钩，评论以「卖血」、校规压过国法等说法扩散对立情绪"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-448",
+      "title": "抖音「大家都在搜：祛魅怎么读」置顶评论「gcd」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "在「大家长大后都对什么祛魅了」提问下置顶评论「gcd」，以隐晦影射方式涉及政治话题"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-447",
       "title": "抖音作品页与地点评论「马上高考了 学校没了怎么办」",
@@ -946,9 +1026,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 42,
+      "imageCount": 45,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-03 23:04 北京时间"
+      "supplementedAt": "2026-12-04 04:50 北京时间"
     },
     {
       "id": "RAD-363",
