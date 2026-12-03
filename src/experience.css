@@ -166,7 +166,17 @@
       letter-spacing: 0; white-space: nowrap;
     }
     .share-page .file-head { margin: 16px 0 0; }
-    .share-page .file-title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .share-page .file-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .share-page .file-title-row .btn-download {
+      margin-left: auto;
+      font-size: 13px;
+      padding: 6px 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.3;
+    }
+    .share-page .file-title-row .btn-download:hover { color: #12141A; text-decoration: none; }
     .share-page .file-title { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; }
     .share-page .file-meta { margin-top: 10px; font-size: 14px; color: #7A7368; }
     .share-page .file-frame {

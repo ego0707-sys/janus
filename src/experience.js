@@ -24,6 +24,7 @@
     let shareCache = { posts: [], methods: [], loaded: false, error: "" };
     let shareDraftImages = [];
     let shareBusy = false;
+    let shareSkillDownload = null;
 
     function resetShareImages() {
       shareDraftImages = [];
@@ -71,6 +72,30 @@
         ${siteNavHtml("share")}`;
     }
 
+    function skillSourceLabel(skill) {
+      if (skill && skill.sourceLabel) return String(skill.sourceLabel);
+      const author = (skill && skill.authorName) || "同事";
+      return "根据" + author + "的经验整理";
+    }
+
+    function skillListMeta(skill) {
+      const parts = ["SKILL.md", skillSourceLabel(skill)];
+      if (skill && skill.confirmedLabel) parts.push(skill.confirmedLabel);
+      return parts.join(" · ");
+    }
+
+    function skillFileMeta(skill) {
+      return [skillSourceLabel(skill), (skill && skill.confirmedLabel) || "", "可供团队中的不同 AI 加载"]
+        .filter(Boolean)
+        .join(" · ");
+    }
+
+    function skillDownloadFilename(skill) {
+      if (skill && skill.downloadFilename) return String(skill.downloadFilename);
+      const name = skill && skill.name ? String(skill.name).trim() : "";
+      return (name || "SKILL") + ".md";
+    }
+
     function shareListHtml(tab) {
       const onMine = tab !== "methods";
       const dek = onMine
@@ -95,7 +120,7 @@
             <div class="file-icon" aria-hidden="true"><span class="ext">MD</span></div>
             <div>
               <div class="row-title">${esc(s.name)}</div>
-              <div class="row-meta">SKILL.md · 根据${esc(s.authorName || "同事")}的经验整理${s.confirmedLabel ? " · " + esc(s.confirmedLabel) : ""}</div>
+              <div class="row-meta">${esc(skillListMeta(s))}</div>
             </div>
             <span class="file-chip">SKILL.md</span>
           </div>`).join("")}</div>` : `<div class="empty">还没有已确认的方法。</div>`;
@@ -290,11 +315,10 @@
     function shareSkillViewHtml(skill, backHref, backLabel) {
       const parsed = parseSkillMarkdown(skill.markdown || "");
       const fm = "---\n" + parsed.front + "\n---";
-      const meta = [
-        skill.authorName ? "根据" + skill.authorName + "的经验整理" : "",
-        skill.confirmedLabel || "",
-        "可供团队中的不同 AI 加载",
-      ].filter(Boolean).join(" · ");
+      const meta = skillFileMeta(skill);
+      const filename = skillDownloadFilename(skill);
+      shareSkillDownload = { filename: filename, text: skill.markdown || "" };
+      const href = "data:text/markdown;charset=utf-8," + encodeURIComponent(skill.markdown || "");
       return shareChrome(skill.name || "SKILL.md") + `
         <div class="share-page">
           <a class="back" href="${esc(backHref)}" data-share-link="${esc(backHref)}">${esc(backLabel)}</a>
@@ -307,6 +331,7 @@
             <div class="file-title-row">
               <h1 class="file-title">${esc(skill.name || "")}</h1>
               <span class="file-chip">SKILL.md</span>
+              <a class="btn-secondary btn-download" href="${href}" download="${esc(filename)}" data-share-download>下载</a>
             </div>
             <div class="file-meta">${esc(meta)}</div>
           </div>
@@ -589,6 +614,21 @@
     }
 
     function handleShareClick(e) {
+      const download = e.target.closest("a.btn-download, [data-share-download]");
+      if (download) {
+        if (!shareSkillDownload) return false;
+        e.preventDefault();
+        const blob = new Blob([shareSkillDownload.text], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = shareSkillDownload.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        return true;
+      }
       const catalog = e.target.closest("[data-nav-catalog]");
       if (catalog) {
         e.preventDefault();
