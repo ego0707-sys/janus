@@ -2063,7 +2063,7 @@
         const key = (c.images && c.images[0]) || "";
         const src = key && IMAGES[key];
         const thumb = src
-          ? `<img class="thumb" src="${src}" alt="${esc(c.title)}${isDomesticClue(c) ? " 的样本" : " 的境外截图"}" />`
+          ? `<img class="thumb" src="${src}" alt="${esc(c.title)}${isDomesticClue(c) ? " 的样本" : " 的境外截图"}" loading="lazy" decoding="async" />`
           : `<div class="thumb thumb-empty" aria-hidden="true"></div>`;
         const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
         return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
