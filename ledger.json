@@ -1,40 +1,49 @@
 {
   "schema": 1,
-  "revision": "22f62046597d00a7",
-  "updatedAt": "2026-12-04 04:50 北京时间",
-  "updatedLabel": "12月4日 04:50",
+  "revision": "b695b2f882279a76",
+  "updatedAt": "2026-12-04 10:50 北京时间",
+  "updatedLabel": "12月4日 10:50",
   "clueCount": 454,
   "topId": "RAD-454",
   "clues": [
     {
       "id": "RAD-454",
       "title": "抖音「大家都在搜」评论区，幼儿园欠薪停课",
-      "domainTags": [],
+      "domainTags": [
+        "涉稳"
+      ],
       "riskPoints": [
         "幼儿园拖欠教师工资并停课，评论指责收费后不管孩子、村干部含糊应付"
       ],
-      "imageCount": 0,
-      "sampleCount": 1
+      "imageCount": 1,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-04 10:50 北京时间"
     },
     {
       "id": "RAD-453",
       "title": "抖音评论区，燃气安装费退费聚集",
-      "domainTags": [],
+      "domainTags": [
+        "涉稳"
+      ],
       "riskPoints": [
         "业主因燃气安装费退费方案未达成一致而聚集讨要说法，评论呼吁「团结起来」"
       ],
-      "imageCount": 0,
-      "sampleCount": 1
+      "imageCount": 1,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-04 10:50 北京时间"
     },
     {
       "id": "RAD-452",
       "title": "抖音评论区，拆迁还建面积争议",
-      "domainTags": [],
+      "domainTags": [
+        "涉稳"
+      ],
       "riskPoints": [
         "拆迁户走上街头，争议点为还建面积由 1 比 1 缩为 1 比 0.75、过渡费拖欠"
       ],
-      "imageCount": 0,
-      "sampleCount": 1
+      "imageCount": 1,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-04 10:50 北京时间"
     },
     {
       "id": "RAD-451",
@@ -71,8 +80,9 @@
       "riskPoints": [
         "把本应自愿的献血与入团入党、评奖评优挂钩，评论以「卖血」、校规压过国法等说法扩散对立情绪"
       ],
-      "imageCount": 0,
-      "sampleCount": 1
+      "imageCount": 3,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-04 10:50 北京时间"
     },
     {
       "id": "RAD-448",
@@ -89,7 +99,9 @@
     {
       "id": "RAD-447",
       "title": "抖音作品页与地点评论「马上高考了 学校没了怎么办」",
-      "domainTags": [],
+      "domainTags": [
+        "涉稳"
+      ],
       "riskPoints": [
         "学校突然停办后家长到校门口聚集，评论讨论临考停课与办学中断"
       ],
@@ -187,7 +199,9 @@
     {
       "id": "RAD-433",
       "title": "抖音「大家都在搜：中建五局」",
-      "domainTags": [],
+      "domainTags": [
+        "涉稳"
+      ],
       "riskPoints": [
         "具体工程项目欠薪、讨薪讨论"
       ],
