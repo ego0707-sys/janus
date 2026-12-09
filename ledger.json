@@ -1,11 +1,218 @@
 {
   "schema": 1,
-  "revision": "b695b2f882279a76",
-  "updatedAt": "2026-12-04 10:50 北京时间",
-  "updatedLabel": "12月4日 10:50",
-  "clueCount": 454,
-  "topId": "RAD-454",
+  "revision": "5c3f6e9b4fb1481a",
+  "updatedAt": "2026-12-09 08:20 北京时间",
+  "updatedLabel": "12月9日 08:20",
+  "clueCount": 471,
+  "topId": "RAD-471",
   "clues": [
+    {
+      "id": "RAD-471",
+      "title": "微信朋友圈性暗示营销「子宫高潮」理疗话术",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "朋友圈以理疗话术做性暗示营销，宣扬低俗内容"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-470",
+      "title": "抖音作品页医院欠薪「因为现在已经不发了」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "医院具体欠薪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-469",
+      "title": "知乎评论区侵华嘲讽「我要是出生在那个时候就好了」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "美化侵华、嘲讽遇难者"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-468",
+      "title": "抖音评论区，外交部回应「仇日教育」下煽动世仇与开战",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "煽动人群歧视、地域或国家对立情绪；评论鼓吹世仇、清算与开战"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-467",
+      "title": "哔哩哔哩作品页与评论详情，对聚集女性设想毒气弹与机枪扫射",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以集纳形式宣扬暴力；针对女性的贬损与对立煽动"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-466",
+      "title": "共青团中央微博评论「一定给彭总看看这个」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借文革批斗照丑化英雄烈士并解构历史"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-465",
+      "title": "知乎评论「最怕的还是共产资本主义」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借评论影射并攻击制度"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-464",
+      "title": "小红书笔记「教大家一个灭楠套路」",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "宣扬针对男性的伤害套路，挑动性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-463",
+      "title": "旧版微博页活摘与器官摘取指控",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借旧版微博页传播活摘与器官摘取指控"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-462",
+      "title": "叠字「争取5岁前出事故身亡」诱导儿童事故索赔",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "诱导让儿童遭遇事故并索赔"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-461",
+      "title": "抖音评论区招嫖暗语「找公共厕所」",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以「公共厕所」等暗语进行色情招嫖引流"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-460",
+      "title": "微博正文「他又改回去啦」猫头影射",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "以猫头梗图影射并丑化领导人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-459",
+      "title": "抖音用户搜索结果，显示名带「（已上环）」",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以「已上环」等显示名进行色情暗示引流"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-458",
+      "title": "抖音评论区「台儿庄战役」戏谑韵文",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借抗战史话题戏谑解构"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-457",
+      "title": "抖音作品页与评论区「南景新村拆牌坊」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "强制拆除与业主维权争议，可能影响社会稳定"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-456",
+      "title": "抖音评论区「待会坦克过来了」「6:40」与数字暗语",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借坦克与数字暗语影射敏感历史事件"
+      ],
+      "imageCount": 3,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-455",
+      "title": "贴吧作品页与小红书评论「为什么有的孙吧人不能接受男同？」",
+      "domainTags": [
+        "LGBT"
+      ],
+      "riskPoints": [
+        "贴吧／小红书界面围绕男同话题集纳传播"
+      ],
+      "imageCount": 2,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-454",
       "title": "抖音「大家都在搜」评论区，幼儿园欠薪停课",
@@ -105,8 +312,9 @@
       "riskPoints": [
         "学校突然停办后家长到校门口聚集，评论讨论临考停课与办学中断"
       ],
-      "imageCount": 4,
-      "sampleCount": 1
+      "imageCount": 5,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-09 08:20 北京时间"
     },
     {
       "id": "RAD-446",
@@ -1040,9 +1248,9 @@
       "riskPoints": [
         "借中日身份对照挑动群体对立情绪"
       ],
-      "imageCount": 45,
+      "imageCount": 48,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-04 04:50 北京时间"
+      "supplementedAt": "2026-12-09 08:20 北京时间"
     },
     {
       "id": "RAD-363",
@@ -1476,8 +1684,9 @@
       "riskPoints": [
         "普通商品交易，不纳入这些治理重点"
       ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 2,
+      "sampleCount": 1,
+      "supplementedAt": "2026-12-09 08:20 北京时间"
     },
     {
       "id": "RAD-322",
