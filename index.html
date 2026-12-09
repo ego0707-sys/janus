@@ -1729,6 +1729,8 @@
       padding: 6px 6px 6px 8px;
     }
     .expand-attach-btn {
+      position: relative;
+      overflow: hidden;
       flex: 0 0 auto;
       width: 38px;
       height: 38px;
@@ -1740,6 +1742,19 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+    .expand-attach-btn input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+      border: 0;
+      z-index: 1;
     }
     .expand-attach-btn:hover { background: rgba(18, 20, 26, 0.05); color: #12141A; }
     .expand-attach-btn svg { width: 20px; height: 20px; display: block; }
@@ -4244,13 +4259,13 @@
             <div class="expand-composer">
               ${expandAttachMarkHtml()}
               <div class="expand-input-bar">
-                <button type="button" class="expand-attach-btn" data-expand-attach aria-label="附图片" title="附图片">
+                <label class="expand-attach-btn" title="附图片">
                   ${expandPaperclipSvg()}
-                </button>
+                  <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="附图片" />
+                </label>
                 <input class="expand-input" id="expand-input" type="text" placeholder="说明已知线索，以及想找什么样的同类线索" aria-label="说明已知线索，以及想找什么样的同类线索" autocomplete="off" />
                 <button type="button" class="expand-send-btn" data-expand-send${expandBusy ? " disabled" : ""}>发送</button>
               </div>
-              <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
             </div>
           </div>
         </main>`;
@@ -4562,13 +4577,6 @@
       if (expandNav) {
         e.preventDefault();
         goExpand("expand");
-        return true;
-      }
-      const attach = e.target.closest("[data-expand-attach]");
-      if (attach) {
-        e.preventDefault();
-        const input = document.getElementById("expand-file");
-        if (input) input.click();
         return true;
       }
       const clear = e.target.closest("[data-expand-clear-attach]");
