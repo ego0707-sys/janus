@@ -1766,6 +1766,147 @@
       letter-spacing: 0.04em;
     }
     .expand-send-btn:hover { background: #2A2C34; }
+    .expand-send-btn:disabled { opacity: 0.55; cursor: default; }
+    .expand-turn { display: flex; flex-direction: column; }
+    .expand-turn-member { align-items: flex-end; }
+    .expand-turn-reply { align-items: flex-start; }
+    .expand-bubble-member {
+      max-width: 78%;
+      background: #E9E3D8;
+      border: 1px solid rgba(18, 20, 26, 0.06);
+      border-radius: 14px 14px 4px 14px;
+      padding: 12px 18px 11px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #1E1E22;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .expand-bubble-member .expand-attach-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 3px 9px 3px 7px;
+      border-radius: 6px;
+      background: #F7F4EE;
+      border: 1px solid rgba(18, 20, 26, 0.10);
+      font-size: 12px;
+      color: #5C574F;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: normal;
+    }
+    .expand-bubble-member .expand-attach-chip svg { width: 13px; height: 13px; display: block; }
+    .expand-bubble-reply {
+      max-width: 88%;
+      background: #FFFcf7;
+      border: 1px solid rgba(18, 20, 26, 0.08);
+      border-radius: 14px 14px 14px 4px;
+      padding: 14px 20px 14px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #3A3834;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .expand-bubble-reply.is-status { color: #5C574F; }
+    .expand-found-list { display: flex; flex-direction: column; gap: 10px; }
+    .expand-bubble-reply .expand-found-list { margin-top: 10px; white-space: normal; }
+    .expand-found {
+      background: #F7F4EE;
+      border: 1px solid rgba(18, 20, 26, 0.07);
+      border-radius: 10px;
+      padding: 12px 16px 12px;
+    }
+    .expand-found-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .expand-found-id {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      color: #6B4E2E;
+      background: #F3E6D0;
+      border: 1px solid rgba(107, 78, 46, 0.28);
+      text-decoration: none;
+    }
+    a.expand-found-id:hover { text-decoration: underline; }
+    .expand-plat-label {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #5C574F;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(18, 20, 26, 0.10);
+      background: #FFFcf7;
+      line-height: 1;
+    }
+    .expand-domain-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #1A3A5C;
+      background: #EEF2F6;
+      border: 1px solid rgba(26, 58, 92, 0.18);
+    }
+    .expand-found-quote {
+      margin-top: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: #12141A;
+    }
+    .expand-found-title {
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #5C574F;
+    }
+    .expand-why {
+      margin-top: 10px;
+      padding: 9px 14px;
+      background: #F4F1EA;
+      border-left: 2px solid rgba(196, 163, 90, 0.8);
+      border-radius: 0 8px 8px 0;
+    }
+    .expand-why-label {
+      font-size: 12px;
+      color: #7A7368;
+      letter-spacing: 0.10em;
+      margin-bottom: 4px;
+    }
+    .expand-why p { font-size: 15px; line-height: 1.75; color: #3A3834; }
+    .expand-login-btn {
+      display: inline-block;
+      margin-top: 10px;
+      border: 0;
+      background: #12141A;
+      color: #F7F4EE;
+      font-size: 14px;
+      padding: 7px 16px;
+      cursor: pointer;
+      border-radius: 980px;
+      white-space: nowrap;
+    }
+    @media (max-width: 800px) {
+      .expand-bubble-member, .expand-bubble-reply { max-width: 100%; }
+    }
     @media (max-width: 900px) {
       .expand-chat-col { width: 100%; }
     }
@@ -3148,6 +3289,8 @@
     document.getElementById("app").addEventListener("change", function (e) {
       const input = e.target;
       if (!input || input.type !== "file") return;
+      // 线索扩线的附件由 expand-file 自己读取。这里若清空并重新渲染，会丢掉图片和已输入的文字。
+      if (input.id === "expand-file") return;
       const id = (input.id || "").replace(/^file-/, "");
       const names = Array.from(input.files || []).map((f) => f.name);
       if (!id || !names.length) return;
@@ -3960,7 +4103,22 @@
     }
 
     let expandDraftName = "";
-    const EXPAND_HAS_BACKEND = false;
+    let expandDraftImage = "";
+    let expandDraftImageRead = null;
+    let expandDraftImageError = "";
+    let expandAttachSeq = 0;
+    let expandTurns = [];
+    let expandBusy = false;
+    let expandComposing = false;
+    let expandActiveThreadId = "";
+    let expandPollTimer = null;
+    let expandHistoryLoaded = false;
+
+    const EXPAND_PENDING = "正在查找同类线索…";
+    const EXPAND_LOGIN_REQUIRED = "请先登录。";
+    const EXPAND_HANDOFF_FAIL = "这次没能交出去，请稍后再试。";
+    const EXPAND_EMPTY = "请先写明已知线索，或附上一张图片。";
+    const EXPAND_IMAGE_BAD = "这张图片没有交出去，请重新选择后再试。";
 
     function expandPaperclipSvg() {
       return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5 L12.2 19.3 a4.6 4.6 0 0 1-6.5-6.5 L13.4 5.1 a3 3 0 0 1 4.3 4.3 L10 17.1 a1.5 1.5 0 0 1-2.1-2.1 L15 7.9" /></svg>`;
@@ -4006,11 +4164,83 @@
         </div>`;
     }
 
+    function expandCatalogHas(id) {
+      try {
+        return typeof findClue === "function" && !!findClue(id);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function expandEnrichMatch(raw) {
+      const id = String((raw && (raw.id || raw.clueId)) || "").trim();
+      if (!id) return null;
+      const clue = expandCatalogHas(id) ? findClue(id) : null;
+      const reason = String((raw && (raw.reason || raw.why)) || "").trim();
+      return {
+        id: id,
+        title: clue ? String(clue.title || "").trim() : String((raw && raw.title) || "").trim(),
+        quote: clue ? String(clue.quote || "").trim() : String((raw && raw.quote) || "").trim(),
+        foundPlatform: clue ? String(clue.foundPlatform || "").trim() : String((raw && raw.foundPlatform) || "").trim(),
+        domainTags: clue && typeof domainTagsOf === "function" ? domainTagsOf(clue) : (Array.isArray(raw && raw.domainTags) ? raw.domainTags : []),
+        reason: reason,
+        inCatalog: !!clue,
+      };
+    }
+
+    function expandMatchHtml(match) {
+      const m = expandEnrichMatch(match);
+      if (!m) return "";
+      const idHtml = m.inCatalog
+        ? `<a class="expand-found-id" href="#${esc(encodeURIComponent(m.id))}">${esc(m.id)}</a>`
+        : `<span class="expand-found-id">${esc(m.id)}</span>`;
+      const main = m.title || m.quote;
+      const sub = m.title && m.quote && m.quote !== m.title ? m.quote : "";
+      const tags = Array.isArray(m.domainTags) ? m.domainTags.map((t) => String(t || "").trim()).filter(Boolean) : [];
+      return `<div class="expand-found">
+            <div class="expand-found-top">
+              ${idHtml}
+              ${m.foundPlatform ? `<span class="expand-plat-label">${esc(m.foundPlatform)}</span>` : ""}
+              ${tags.map((t) => `<span class="expand-domain-badge">${esc(t)}</span>`).join("")}
+            </div>
+            ${main ? `<div class="expand-found-quote">${esc(main)}</div>` : ""}
+            ${sub ? `<div class="expand-found-title">${esc(sub)}</div>` : ""}
+            ${m.reason ? `<div class="expand-why">
+              <div class="expand-why-label">为什么算同一风险领域</div>
+              <p>${esc(m.reason)}</p>
+            </div>` : ""}
+          </div>`;
+    }
+
+    function expandTurnHtml(turn) {
+      if (turn.role === "member") {
+        const chip = turn.hasImage
+          ? `<div><span class="expand-attach-chip">${expandPaperclipSvg()}图片</span></div>`
+          : "";
+        const body = turn.text ? esc(turn.text) : (turn.hasImage ? "" : "");
+        return `<div class="expand-turn expand-turn-member">
+            <div class="expand-bubble-member">${body}${chip}</div>
+          </div>`;
+      }
+      const status = turn.kind === "reply" ? "" : " is-status";
+      const found = (turn.matches || []).map(expandMatchHtml).filter(Boolean);
+      const login = turn.login
+        ? `<div><button type="button" class="expand-login-btn" data-open-login>登录</button></div>`
+        : "";
+      return `<div class="expand-turn expand-turn-reply">
+            <div class="expand-bubble-reply${status}">${esc(turn.text || "")}${found.length ? `<div class="expand-found-list">${found.join("")}</div>` : ""}${login}</div>
+          </div>`;
+    }
+
+    function expandThreadHtml() {
+      return expandTurns.map(expandTurnHtml).join("");
+    }
+
     function expandChatHtml() {
       return expandChrome() + `
         <main class="expand-chat-col">
           <div class="expand-chat">
-            <div class="expand-thread is-empty" id="expand-thread" aria-live="polite"></div>
+            <div class="expand-thread${expandTurns.length ? "" : " is-empty"}" id="expand-thread" aria-live="polite">${expandThreadHtml()}</div>
             <div class="expand-composer">
               ${expandAttachMarkHtml()}
               <div class="expand-input-bar">
@@ -4018,7 +4248,7 @@
                   ${expandPaperclipSvg()}
                 </button>
                 <input class="expand-input" id="expand-input" type="text" placeholder="说明已知线索，以及想找什么样的同类线索" aria-label="说明已知线索，以及想找什么样的同类线索" autocomplete="off" />
-                <button type="button" class="expand-send-btn" data-expand-send>发送</button>
+                <button type="button" class="expand-send-btn" data-expand-send${expandBusy ? " disabled" : ""}>发送</button>
               </div>
               <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
             </div>
@@ -4026,10 +4256,158 @@
         </main>`;
     }
 
+    function refreshExpandThread(scroll) {
+      const thread = document.getElementById("expand-thread");
+      if (!thread) return;
+      thread.innerHTML = expandThreadHtml();
+      thread.classList.toggle("is-empty", expandTurns.length === 0);
+      if (scroll) {
+        const last = thread.lastElementChild;
+        if (last && typeof last.scrollIntoView === "function") {
+          try { last.scrollIntoView({ block: "nearest" }); } catch (err) {}
+        }
+      }
+    }
+
+    function stopExpandPoll() {
+      if (expandPollTimer) {
+        clearTimeout(expandPollTimer);
+        expandPollTimer = null;
+      }
+    }
+
+    function expandResultMessages(result) {
+      if (!result || typeof result !== "object") return [];
+      if (Array.isArray(result.messages)) return result.messages;
+      if (Array.isArray(result.turns)) return result.turns;
+      return [];
+    }
+
+    function expandResultThread(result) {
+      if (!result || typeof result !== "object") return null;
+      const thread = result.thread && typeof result.thread === "object" ? Object.assign({}, result.thread) : {};
+      const id = thread.id || result.threadId || "";
+      if (!id && !result.thread) return null;
+      thread.id = id;
+      if (!thread.status && result.status) thread.status = result.status;
+      return thread;
+    }
+
+    function messagesToExpandTurns(messages) {
+      const turns = [];
+      const rows = Array.isArray(messages) ? messages : [];
+      for (const row of rows) {
+        if (!row) continue;
+        if (row.role === "member" || row.role === "user") {
+          turns.push({
+            role: "member",
+            text: String(row.body || row.text || "").trim(),
+            hasImage: !!(row.images && row.images.length) || !!row.hasImage,
+          });
+          continue;
+        }
+        if (row.role === "reply" || row.role === "alan" || row.kind === "reply") {
+          turns.push({
+            role: "reply",
+            kind: "reply",
+            text: String(row.body || row.text || "").trim(),
+            matches: Array.isArray(row.matches) ? row.matches : [],
+          });
+        }
+      }
+      return turns;
+    }
+
+    function expandHasReply(messages) {
+      return (messages || []).some((row) => row && (row.role === "reply" || row.role === "alan" || row.kind === "reply"));
+    }
+
+    async function callExpandExperience(data) {
+      // 走已有 experienceApi 的扩线动作；不调用未部署的旧扩线判断接口。
+      if (!cbApp) return { ok: false, error: "unavailable", message: EXPAND_HANDOFF_FAIL };
+      try {
+        const res = await cbApp.callFunction({ name: "experienceApi", data: data || {}, parse: true });
+        if (res && res.error && !res.result && !res.data) {
+          return { ok: false, error: "server", message: EXPAND_HANDOFF_FAIL };
+        }
+        const result = fnResult(res);
+        if (!result || typeof result !== "object") {
+          return { ok: false, error: "server", message: EXPAND_HANDOFF_FAIL };
+        }
+        return result;
+      } catch (err) {
+        return { ok: false, error: "server", message: EXPAND_HANDOFF_FAIL };
+      }
+    }
+
+    function expandFailureText(result) {
+      const code = String((result && result.error) || "");
+      if (code === "auth") return EXPAND_LOGIN_REQUIRED;
+      const message = String((result && result.message) || "").trim();
+      if (message && /[\u4e00-\u9fff]/.test(message) && !/[A-Za-z_]{3,}/.test(message)) return message;
+      return EXPAND_HANDOFF_FAIL;
+    }
+
+    // 连续对话里可能已有更早的回复；只有最后一条还是成员消息时，才在末尾显示「正在查找同类线索…」。
+    function expandAwaitingReply(thread, messages) {
+      const rows = Array.isArray(messages) ? messages.filter(Boolean) : [];
+      if (!rows.length) return !!(thread && thread.status === "pending");
+      const last = rows[rows.length - 1];
+      const isReply = last.role === "reply" || last.role === "alan" || last.kind === "reply";
+      return !isReply;
+    }
+
+    function applyExpandServerState(thread, messages, opts) {
+      const keepPending = !!(opts && opts.keepPending);
+      const turns = messagesToExpandTurns(messages);
+      if (keepPending && expandAwaitingReply(thread, messages)) {
+        turns.push({ role: "reply", kind: "pending", text: EXPAND_PENDING, threadId: thread && thread.id });
+      }
+      expandTurns = turns;
+      expandActiveThreadId = thread && thread.id ? String(thread.id) : expandActiveThreadId;
+      refreshExpandThread(true);
+    }
+
+    async function pollExpandThread(threadId, attempt) {
+      stopExpandPoll();
+      if (!threadId || !currentUser) return;
+      const n = Number(attempt) || 0;
+      const result = await callExpandExperience({ action: "expand_get", threadId: threadId });
+      if (result && result.ok === true) {
+        const thread = expandResultThread(result);
+        const messages = expandResultMessages(result);
+        applyExpandServerState(thread, messages, { keepPending: true });
+        if (!expandAwaitingReply(thread, messages)) {
+          return;
+        }
+      }
+      // 写回是事后异步：继续轮询，不把一次查询失败当成已查完。
+      const delay = n < 10 ? 2500 : (n < 30 ? 5000 : 10000);
+      if (n > 80) return;
+      expandPollTimer = setTimeout(function () { pollExpandThread(threadId, n + 1); }, delay);
+    }
+
+    async function loadExpandHistory() {
+      if (!currentUser || expandHistoryLoaded) return;
+      expandHistoryLoaded = true;
+      // 同一成员的线索扩线是一条连续对话：expand_list 直接带回这条对话的全部消息。
+      const list = await callExpandExperience({ action: "expand_list" });
+      if (!(list && list.ok === true)) return;
+      const thread = expandResultThread(list) || (Array.isArray(list.threads) ? list.threads[0] : null);
+      const messages = expandResultMessages(list);
+      if (!messages.length) return;
+      applyExpandServerState(thread, messages, { keepPending: true });
+      if (expandAwaitingReply(thread, messages)) {
+        pollExpandThread((thread && thread.id) || "conversation", 0);
+      }
+    }
+
     function renderExpand(parts) {
       const app = document.getElementById("app");
       document.title = "线索扩线 · 红孩子";
       if (!currentUser) {
+        stopExpandPoll();
+        expandHistoryLoaded = false;
         app.innerHTML = expandGateHtml();
         syncOverlays();
         return;
@@ -4038,7 +4416,18 @@
       window.scrollTo(0, 0);
       syncOverlays();
       const input = document.getElementById("expand-input");
-      if (input) input.focus();
+      if (input) {
+        input.addEventListener("compositionstart", function () { expandComposing = true; });
+        input.addEventListener("compositionend", function () { expandComposing = false; });
+        input.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" || e.shiftKey) return;
+          if (expandComposing || e.isComposing || e.keyCode === 229) return;
+          e.preventDefault();
+          expandSend();
+        });
+        input.focus();
+      }
+      loadExpandHistory();
     }
 
     function refreshExpandAttachMark() {
@@ -4054,6 +4443,118 @@
       mark.classList.add("is-on");
       mark.innerHTML = `<span class="chip" title="${esc(expandDraftName)}">${expandPaperclipSvg()}图片</span>
           <button type="button" class="clear" data-expand-clear-attach>去掉</button>`;
+    }
+
+    function clearExpandAttach() {
+      expandDraftName = "";
+      expandDraftImage = "";
+      expandDraftImageRead = null;
+      expandDraftImageError = "";
+      expandAttachSeq += 1;
+      refreshExpandAttachMark();
+      const file = document.getElementById("expand-file");
+      if (file) file.value = "";
+    }
+
+    function readExpandImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !/^image\/(jpeg|jpg|png|webp|gif)$/i.test(file.type || "")) {
+          reject(new Error("type"));
+          return;
+        }
+        if (file.size > 1.5 * 1024 * 1024) {
+          reject(new Error("too_large"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          const dataUrl = String(reader.result || "");
+          if (/^data:image\/(jpeg|jpg|png|webp|gif);/i.test(dataUrl)) resolve(dataUrl);
+          else reject(new Error("read"));
+        };
+        reader.onerror = () => reject(new Error("read"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function expandSend() {
+      if (expandBusy) return;
+      const input = document.getElementById("expand-input");
+      const text = String((input && input.value) || "").trim();
+      if (expandDraftImageRead) {
+        try { await expandDraftImageRead; } catch (err) {}
+      }
+      if (expandDraftImageError) {
+        expandTurns.push({ role: "reply", kind: "error", text: expandDraftImageError });
+        refreshExpandThread(true);
+        return;
+      }
+      const image = expandDraftImage;
+      const hasImage = !!image;
+      if (expandDraftName && !image) {
+        expandTurns.push({ role: "reply", kind: "error", text: EXPAND_IMAGE_BAD });
+        refreshExpandThread(true);
+        return;
+      }
+      if (!text && !hasImage) {
+        const last = expandTurns[expandTurns.length - 1];
+        if (!(last && last.role === "reply" && last.kind === "hint")) {
+          expandTurns.push({ role: "reply", kind: "hint", text: EXPAND_EMPTY });
+        }
+        refreshExpandThread(true);
+        if (input) input.focus();
+        return;
+      }
+
+      // 连续对话：若末尾已有「正在查找同类线索…」，复用它，不再多出一条。
+      const tail = expandTurns[expandTurns.length - 1];
+      const tailPending = !!(tail && tail.role === "reply" && tail.kind === "pending");
+      if (tailPending) expandTurns.pop();
+      expandTurns.push({ role: "member", text: text, hasImage: hasImage });
+      const pending = tailPending ? tail : { role: "reply", kind: "pending", text: EXPAND_PENDING };
+      expandTurns.push(pending);
+      expandBusy = true;
+      if (input) input.value = "";
+      const payloadImages = hasImage ? [image] : [];
+      clearExpandAttach();
+      refreshExpandThread(true);
+      const btn = document.querySelector("[data-expand-send]");
+      if (btn) btn.disabled = true;
+
+      const payload = {
+        action: "expand_submit",
+        text: text,
+        images: payloadImages,
+        displayName: typeof displayNameOf === "function" ? displayNameOf(currentUser) : "",
+      };
+      // 后续发送带上当前连续对话的 threadId；没有时服务端仍归到该成员的同一条对话。
+      if (expandActiveThreadId) payload.threadId = expandActiveThreadId;
+      let result;
+      try {
+        result = await callExpandExperience(payload);
+      } catch (err) {
+        result = { ok: false, error: "server", message: EXPAND_HANDOFF_FAIL };
+      }
+
+      const submittedThread = expandResultThread(result);
+      if (!(result && result.ok === true && submittedThread && submittedThread.id)) {
+        const at = expandTurns.indexOf(pending);
+        const fail = { role: "reply", kind: "error", text: expandFailureText(result), login: String((result && result.error) || "") === "auth" };
+        if (at >= 0) expandTurns.splice(at, 1, fail);
+        else expandTurns.push(fail);
+        expandBusy = false;
+        if (btn) btn.disabled = false;
+        refreshExpandThread(true);
+        return;
+      }
+
+      expandActiveThreadId = String(submittedThread.id);
+      // 提交成功：用服务器上这条连续对话的全部消息重绘，末尾保留「正在查找同类线索…」，再轮询写回。
+      applyExpandServerState(submittedThread, expandResultMessages(result), { keepPending: true });
+      // 已交出去即可继续发下一条；等待回复不锁住发送。
+      expandBusy = false;
+      if (btn) btn.disabled = false;
+      pollExpandThread(expandActiveThreadId, 0);
     }
 
     function handleExpandClick(e) {
@@ -4073,17 +4574,13 @@
       const clear = e.target.closest("[data-expand-clear-attach]");
       if (clear) {
         e.preventDefault();
-        expandDraftName = "";
-        refreshExpandAttachMark();
-        const file = document.getElementById("expand-file");
-        if (file) file.value = "";
+        clearExpandAttach();
         return true;
       }
       const send = e.target.closest("[data-expand-send]");
       if (send) {
         e.preventDefault();
-        // 后端尚未接入：不假装找到同类线索，不弹技术报错，对话区不新增结果。
-        if (!EXPAND_HAS_BACKEND) return true;
+        expandSend();
         return true;
       }
       return false;
@@ -4793,11 +5290,29 @@
       }
       if (e.target && e.target.id === "expand-file") {
         const files = e.target.files;
-        if (files && files[0] && /^image\//i.test(files[0].type)) {
-          expandDraftName = files[0].name || "图片";
-          refreshExpandAttachMark();
-        }
-        // keep file input value so a re-pick of same name still fires change after clear
+        const file = files && files[0];
+        if (!file) return;
+        expandAttachSeq += 1;
+        const seq = expandAttachSeq;
+        expandDraftName = file.name || "图片";
+        expandDraftImage = "";
+        expandDraftImageError = "";
+        refreshExpandAttachMark();
+        expandDraftImageRead = readExpandImage(file).then((dataUrl) => {
+          if (seq !== expandAttachSeq) return;
+          expandDraftImage = dataUrl;
+          expandDraftImageError = "";
+        }).catch((err) => {
+          if (seq !== expandAttachSeq) return;
+          expandDraftImage = "";
+          const code = String((err && err.message) || "");
+          if (code === "too_large") expandDraftImageError = "这张图片超过 1.5MB，请压缩后再试。";
+          else if (code === "type") expandDraftImageError = "这张图片格式不受支持，请使用 JPEG、PNG、WebP 或 GIF。";
+          else expandDraftImageError = EXPAND_IMAGE_BAD;
+          expandTurns.push({ role: "reply", kind: "error", text: expandDraftImageError });
+          clearExpandAttach();
+          refreshExpandThread(true);
+        });
       }
     });
 
