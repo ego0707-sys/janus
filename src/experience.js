@@ -1,9 +1,11 @@
     function siteNavHtml(active) {
       const catOn = active === "catalog" ? " is-on" : "";
       const shareOn = active === "share" ? " is-on" : "";
+      const expandOn = active === "expand" ? " is-on" : "";
       return `<nav class="site-nav" aria-label="栏目">
         <a href="#" data-nav-catalog class="${catOn.trim()}">线索目录</a>
         <a href="#share" data-nav-share class="${shareOn.trim()}">经验分享</a>
+        <a href="#expand" data-nav-expand class="${expandOn.trim()}">线索扩线</a>
       </nav>`;
     }
 

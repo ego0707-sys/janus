@@ -1427,7 +1427,7 @@
       }
     }
 
-    /* Site nav: 线索目录 / 经验分享 */
+    /* Site nav: 线索目录 / 经验分享 / 线索扩线 */
     .site-nav {
       display: flex;
       align-items: center;
@@ -1648,6 +1648,136 @@
     @media (max-width: 720px) {
       .share-page .page-head { flex-direction: column; align-items: flex-start; }
       .share-page .fig { width: 100%; max-width: 240px; }
+    }
+
+
+    /* 线索扩线：简化版对话框（登录后成员模块） */
+    .expand-page { min-height: 40vh; }
+    .expand-page .gate {
+      margin: 48px 0; max-width: 28em;
+    }
+    .expand-page .gate .page-title {
+      font-size: 28px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2;
+    }
+    .expand-page .gate .dek {
+      margin-top: 10px; font-size: 15px; line-height: 1.7; color: #5C574F; max-width: 38em;
+    }
+    .expand-page .gate .btn-primary {
+      border: 0; background: #12141A; color: #F7F4EE; font-size: 15px;
+      padding: 9px 18px; cursor: pointer; border-radius: 980px; white-space: nowrap;
+    }
+    .expand-chat-col {
+      width: 820px;
+      max-width: 100%;
+      margin: 16px auto 0;
+    }
+    .expand-chat-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .expand-chat {
+      background: #F7F4EE;
+      border: 1px solid rgba(18, 20, 26, 0.08);
+      border-top: 2px solid rgba(196, 163, 90, 0.75);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .expand-thread {
+      padding: 18px 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 280px;
+    }
+    .expand-thread.is-empty {
+      align-items: stretch;
+    }
+    .expand-composer {
+      border-top: 1px solid rgba(196, 163, 90, 0.36);
+      background: #F3EFE7;
+      padding: 12px 18px;
+    }
+    .expand-attach-mark {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px 46px;
+      font-size: 12px;
+      color: #5C574F;
+      letter-spacing: 0.02em;
+    }
+    .expand-attach-mark.is-on { display: inline-flex; }
+    .expand-attach-mark .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 7px;
+      border-radius: 6px;
+      background: #FFFcf7;
+      border: 1px solid rgba(18, 20, 26, 0.10);
+      line-height: 1.3;
+    }
+    .expand-attach-mark .chip svg { width: 13px; height: 13px; display: block; }
+    .expand-attach-mark .clear {
+      border: 0; background: none; color: #7A7368; cursor: pointer;
+      font-size: 12px; padding: 2px 4px;
+    }
+    .expand-attach-mark .clear:hover { color: #12141A; }
+    .expand-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFcf7;
+      border: 1px solid rgba(18, 20, 26, 0.12);
+      border-radius: 980px;
+      padding: 6px 6px 6px 8px;
+    }
+    .expand-attach-btn {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #5C574F;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .expand-attach-btn:hover { background: rgba(18, 20, 26, 0.05); color: #12141A; }
+    .expand-attach-btn svg { width: 20px; height: 20px; display: block; }
+    .expand-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      color: #12141A;
+      padding: 6px 4px;
+    }
+    .expand-input::placeholder { color: #9A9388; }
+    .expand-send-btn {
+      flex: 0 0 auto;
+      border: 0;
+      background: #12141A;
+      color: #F7F4EE;
+      font-size: 15px;
+      padding: 9px 20px;
+      border-radius: 980px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .expand-send-btn:hover { background: #2A2C34; }
+    @media (max-width: 900px) {
+      .expand-chat-col { width: 100%; }
+    }
+    @media (max-width: 800px) {
+      .expand-attach-mark { margin-left: 8px; }
     }
 
   </style>
@@ -2940,6 +3070,11 @@
     }
 
     function render() {
+      const expand = typeof expandPath === "function" ? expandPath() : null;
+      if (expand) {
+        renderExpand(expand);
+        return;
+      }
       const share = typeof sharePath === "function" ? sharePath() : null;
       if (share) {
         renderShare(share);
@@ -3610,7 +3745,7 @@
         currentUser = null;
         stopNotices();
         inboxOpen = false;
-        if (typeof sharePath === "function" && sharePath()) render();
+        if ((typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
         else syncOverlays();
         return;
       }
@@ -3626,7 +3761,7 @@
         await ensureUser(user);
         if (profileUid !== user.uid) return;
         listenNotices(user.uid);
-        if (typeof sharePath === "function" && sharePath()) render();
+        if ((typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
         else syncOverlays();
       } catch (err) {
         if (profileUid !== user.uid) return;
@@ -3795,9 +3930,11 @@
     function siteNavHtml(active) {
       const catOn = active === "catalog" ? " is-on" : "";
       const shareOn = active === "share" ? " is-on" : "";
+      const expandOn = active === "expand" ? " is-on" : "";
       return `<nav class="site-nav" aria-label="栏目">
         <a href="#" data-nav-catalog class="${catOn.trim()}">线索目录</a>
         <a href="#share" data-nav-share class="${shareOn.trim()}">经验分享</a>
+        <a href="#expand" data-nav-expand class="${expandOn.trim()}">线索扩线</a>
       </nav>`;
     }
 
@@ -3813,6 +3950,151 @@
       const hash = "#" + String(path || "share");
       if (location.hash === hash) render();
       else location.hash = path || "share";
+    }
+
+    function expandPath() {
+      const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (raw === "expand" || raw.startsWith("expand/")) {
+        return raw.split("/").filter(Boolean);
+      }
+      return null;
+    }
+
+    function goExpand(path) {
+      const hash = "#" + String(path || "expand");
+      if (location.hash === hash) render();
+      else location.hash = path || "expand";
+    }
+
+    let expandDraftName = "";
+    const EXPAND_HAS_BACKEND = false;
+
+    function expandPaperclipSvg() {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5 L12.2 19.3 a4.6 4.6 0 0 1-6.5-6.5 L13.4 5.1 a3 3 0 0 1 4.3 4.3 L10 17.1 a1.5 1.5 0 0 1-2.1-2.1 L15 7.9" /></svg>`;
+    }
+
+    function expandGateHtml() {
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
+        </header>
+        ${siteNavHtml("expand")}
+        <div class="expand-page">
+          <div class="gate">
+            <h1 class="page-title">线索扩线</h1>
+            <p class="dek">登录后可以使用线索扩线。</p>
+            <p style="margin-top:22px;"><button type="button" class="btn-primary" data-open-login>登录</button></p>
+          </div>
+        </div>`;
+    }
+
+    function expandChrome() {
+      document.title = "线索扩线 · 红孩子";
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
+        </header>
+        ${siteNavHtml("expand")}`;
+    }
+
+    function expandAttachMarkHtml() {
+      if (!expandDraftName) {
+        return `<div class="expand-attach-mark" id="expand-attach-mark" hidden></div>`;
+      }
+      return `<div class="expand-attach-mark is-on" id="expand-attach-mark">
+          <span class="chip" title="${esc(expandDraftName)}">${expandPaperclipSvg()}图片</span>
+          <button type="button" class="clear" data-expand-clear-attach>去掉</button>
+        </div>`;
+    }
+
+    function expandChatHtml() {
+      return expandChrome() + `
+        <main class="expand-chat-col">
+          <h1 class="expand-chat-title">线索扩线</h1>
+          <div class="expand-chat">
+            <div class="expand-thread is-empty" id="expand-thread" aria-live="polite"></div>
+            <div class="expand-composer">
+              ${expandAttachMarkHtml()}
+              <div class="expand-input-bar">
+                <button type="button" class="expand-attach-btn" data-expand-attach aria-label="附图片" title="附图片">
+                  ${expandPaperclipSvg()}
+                </button>
+                <input class="expand-input" id="expand-input" type="text" placeholder="说明已知线索，以及想找什么样的同类线索" aria-label="说明已知线索，以及想找什么样的同类线索" autocomplete="off" />
+                <button type="button" class="expand-send-btn" data-expand-send>发送</button>
+              </div>
+              <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            </div>
+          </div>
+        </main>`;
+    }
+
+    function renderExpand(parts) {
+      const app = document.getElementById("app");
+      document.title = "线索扩线 · 红孩子";
+      if (!currentUser) {
+        app.innerHTML = expandGateHtml();
+        syncOverlays();
+        return;
+      }
+      app.innerHTML = expandChatHtml();
+      window.scrollTo(0, 0);
+      syncOverlays();
+      const input = document.getElementById("expand-input");
+      if (input) input.focus();
+    }
+
+    function refreshExpandAttachMark() {
+      const mark = document.getElementById("expand-attach-mark");
+      if (!mark) return;
+      if (!expandDraftName) {
+        mark.classList.remove("is-on");
+        mark.hidden = true;
+        mark.innerHTML = "";
+        return;
+      }
+      mark.hidden = false;
+      mark.classList.add("is-on");
+      mark.innerHTML = `<span class="chip" title="${esc(expandDraftName)}">${expandPaperclipSvg()}图片</span>
+          <button type="button" class="clear" data-expand-clear-attach>去掉</button>`;
+    }
+
+    function handleExpandClick(e) {
+      const expandNav = e.target.closest("[data-nav-expand]");
+      if (expandNav) {
+        e.preventDefault();
+        goExpand("expand");
+        return true;
+      }
+      const attach = e.target.closest("[data-expand-attach]");
+      if (attach) {
+        e.preventDefault();
+        const input = document.getElementById("expand-file");
+        if (input) input.click();
+        return true;
+      }
+      const clear = e.target.closest("[data-expand-clear-attach]");
+      if (clear) {
+        e.preventDefault();
+        expandDraftName = "";
+        refreshExpandAttachMark();
+        const file = document.getElementById("expand-file");
+        if (file) file.value = "";
+        return true;
+      }
+      const send = e.target.closest("[data-expand-send]");
+      if (send) {
+        e.preventDefault();
+        // 后端尚未接入：不假装找到同类线索，不弹技术报错，对话区不新增结果。
+        if (!EXPAND_HAS_BACKEND) return true;
+        return true;
+      }
+      return false;
     }
 
     let shareCache = { posts: [], methods: [], loaded: false, error: "" };
@@ -4517,10 +4799,19 @@
         addShareImages(e.target.files);
         e.target.value = "";
       }
+      if (e.target && e.target.id === "expand-file") {
+        const files = e.target.files;
+        if (files && files[0] && /^image\//i.test(files[0].type)) {
+          expandDraftName = files[0].name || "图片";
+          refreshExpandAttachMark();
+        }
+        // keep file input value so a re-pick of same name still fires change after clear
+      }
     });
 
 
     document.addEventListener("click", function (e) {
+      if (typeof handleExpandClick === "function" && handleExpandClick(e)) return;
       if (typeof handleShareClick === "function" && handleShareClick(e)) return;
       if (e.target.closest("[data-open-login]")) {
         e.preventDefault();
