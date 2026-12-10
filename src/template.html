@@ -1539,7 +1539,33 @@
       line-height: 1.8;
       color: #1C1B18;
       margin: 0;
-      max-width: 46em;
+      max-width: none;
+    }
+    .brief-chrono { list-style: none; margin: 0; padding: 0; }
+    .brief-chrono li {
+      display: grid;
+      grid-template-columns: 138px minmax(0, 1fr);
+      column-gap: 22px;
+      align-items: baseline;
+      padding: 2px 0 14px;
+    }
+    .brief-chrono li + li {
+      padding-top: 14px;
+      border-top: 1px solid rgba(18, 20, 26, 0.06);
+    }
+    .brief-chrono li:last-child { padding-bottom: 0; }
+    .brief-chrono time {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #8E7340;
+      white-space: nowrap;
+    }
+    .brief-chrono p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #1C1B18;
     }
     .briefing-body p { margin: 0 0 1em; }
     .briefing-body p:last-child { margin-bottom: 0; }
@@ -4330,7 +4356,7 @@
     }
 
 
-    const TOPICS = [{"id": "xiaoluoxi", "name": "小洛熙", "status": "监看中", "startedAt": "2026-12-10", "startedLabel": "12月10日", "briefHtml": "<p>2025年11月11日，患儿许某熙（公开称呼「小洛熙」）入住宁波大学附属妇女儿童医院，被诊断为混合型房间隔缺损、冠状静脉窦无顶综合征、肺动脉高压。公开报道称，这是一名约5个月大的早产女婴。11月14日开展手术。术后出现心力衰竭、呼吸衰竭，经抢救无效，于当日22时03分宣布临床死亡。患儿母亲邓蓉蓉、父亲许春彪此后持续就诊疗经过公开发声。</p><p>2025年11月17日起，宁波市卫生健康委启动行政调查，并开展医疗事故技术鉴定。2026年1月12日，在公证机构公证及市人大代表、市政协委员监督下，按家属要求进行专家回避，宁波市医学会从专家库随机抽取国内权威专家9人组成鉴定组。2026年2月5日，宁波市委市政府调查组通报：鉴定认为，患儿存在混合型房间隔缺损，大小分别约3毫米和7毫米，右房右室稍增大，同时存在肺动脉高压，有择期手术指征。医方存在以下过失：术前「冠状静脉窦无顶综合征」诊断依据不足；未进行术前多学科讨论，术前评估欠充分；手术时机选择欠妥当；手术入路选择欠谨慎，手术操作出现失误，导致二次房间隔缺损修补，手术时间过长；术中突发情况处理及告知欠及时、欠规范；对术后病情严重程度和病情变化预判不足，术后监测不到位。上述过失与患儿术后并发心力衰竭、呼吸功能衰竭而死亡存在直接因果关系。患儿自身存在混合型房间隔缺损、肺动脉高压和右肺静脉单干变异，房间隔缺损靠近右肺静脉及下腔静脉开口，增加了手术难度和风险，也与死亡存在一定关联。本例属于一级甲等医疗事故，医方承担主要责任。医患双方对鉴定结论已签字确认。</p><p>处理方面，宁波市公安局海曙区分局已依法立案侦查。主刀医师陈某贤被免去外二科（心胸）主任职务，医师执业证书被吊销；麻醉医师严某雅被免去麻醉科主任职务；儿童重症监护病房医师董某亚被暂停执业活动6个月。三人均被给予警告、罚款。医院被责令限期改正，并被给予警告、罚款。医院党委书记陈某受到警告处分，院长陈某水被记大过并免职，副院长郑某善被免职。宁波市政府责令市卫生健康委作出深刻检查并整改。</p><p>2025年12月，家属公开部分尸检材料，对切口是否缝合、术前诊断和手术必要性提出质疑。2026年2月5日的通报就此说明：鉴定认为，肋间肌切口已用可吸收线缝合固定，心包切口为避免心包压塞一般不缝合，医方相关处理未违反诊疗常规；病历书写不够准确、全面。此后家属仍持续公开追问。2026年6月及12月，新唐人等境外媒体转述家属和自媒体说法，称小洛熙父母因公开发声被公安机关传唤。截至目前，未见宁波方面就这些后续发布新的公开通报。</p>", "summary": "尚无已收录动态。", "feeds": [], "watchlist": [], "platforms": []}];
+    const TOPICS = [{"id": "xiaoluoxi", "name": "宁波「小洛熙」术后离世医疗事件", "status": "监看中", "startedAt": "2026-12-10", "startedLabel": "12月10日", "briefHtml": "<ol class=\"brief-chrono\">\n  <li>\n    <time>2025年11月14日</time>\n    <p>约5个月大的早产女婴「小洛熙」在宁波大学附属妇女儿童医院接受心脏手术，当晚死亡。</p>\n  </li>\n  <li>\n    <time>2026年2月5日</time>\n    <p>宁波调查组认定本例为一级甲等医疗事故，医方承担主要责任；主刀医师被吊销执业证书，公安机关已立案侦查。</p>\n  </li>\n</ol>", "summary": "主页简介：12.9👨❌🍎@许春彪 专案组交卷倒计时4️⃣3️⃣天！", "feeds": [{"role": "小洛熙妈妈", "account": "zhongguoxuluoxi", "platform": "抖音", "atLabel": "12月9日", "summary": "主页简介：12.9👨❌🍎@许春彪 专案组交卷倒计时4️⃣3️⃣天！", "riskPoint": "—", "url": "https://www.douyin.com/user/MS4wLjABAAAAJbjO9H_G6GVkDNCt9vRXKrrRAEZHliP2Gz2SY0UkkWY"}], "watchlist": [{"role": "小洛熙妈妈", "platform": "抖音", "account": "zhongguoxuluoxi", "addedLabel": "12月10日"}], "platforms": ["抖音"]}];
 
     function topicPath() {
       const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
