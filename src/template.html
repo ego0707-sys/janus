@@ -1427,7 +1427,7 @@
       }
     }
 
-    /* Site nav: 线索目录 / 经验分享 / 线索扩线 */
+    /* Site nav: 线索目录 / 经验分享 / 线索扩线 / 专题监测 */
     .site-nav {
       display: flex;
       align-items: center;
@@ -1447,6 +1447,225 @@
       color: #12141A;
       font-weight: 600;
       border-bottom-color: rgba(196, 163, 90, 0.9);
+    }
+
+    /* 专题监测 */
+    .topics-page { min-height: 40vh; }
+    .topics-page .page-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; margin: 36px 0 8px;
+    }
+    .topics-page .page-title { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    .topics-page .page-dek { margin-top: 8px; font-size: 15px; color: #5C574F; max-width: 720px; }
+    .topic-status {
+      display: inline-flex; align-items: center;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+      padding: 4px 8px; border-radius: 4px;
+      color: #1A3A5C; background: #EEF2F6;
+      border: 1px solid rgba(26, 58, 92, 0.18);
+    }
+    .topic-list { margin-top: 28px; border-top: 1px solid rgba(18, 20, 26, 0.10); }
+    .topic-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 220px;
+      gap: 28px;
+      padding: 28px 4px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      color: inherit; text-decoration: none; cursor: pointer;
+    }
+    .topic-row:hover { text-decoration: none; }
+    .topic-row:hover .topic-name { color: #1A3A5C; }
+    .topic-name-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topic-name {
+      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
+      color: #12141A; transition: color 0.15s ease;
+    }
+    .topic-meta {
+      margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-size: 14px; color: #7A7368;
+    }
+    .topic-meta b { color: #12141A; font-weight: 600; }
+    .topic-summary {
+      font-size: 15px; color: #3A3832; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .topic-summary .label {
+      display: block; font-size: 12px; letter-spacing: 0.04em;
+      color: #7A7368; margin-bottom: 6px; font-weight: 600;
+    }
+    .topic-plats {
+      display: flex; flex-wrap: wrap; gap: 8px 12px;
+      align-items: flex-start; justify-content: flex-end;
+      font-size: 14px; color: #5C574F;
+    }
+    .topic-plats .muted { color: #9A9388; font-size: 13px; }
+    .topics-page .crumb {
+      margin-top: 28px; font-size: 14px; color: #7A7368;
+    }
+    .topics-page .crumb a { color: #7A7368; }
+    .topics-page .crumb a:hover { color: #1A3A5C; }
+    .topic-hero {
+      margin-top: 16px; padding: 24px 0 8px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.10);
+    }
+    .topic-hero-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .topic-hero h1 {
+      font-size: 32px; font-weight: 600; letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .briefing {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      column-gap: 28px;
+      align-items: start;
+      padding: 22px 8px 22px 0;
+      border-top: 1px solid rgba(142, 115, 64, 0.55);
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .briefing-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #8E7340;
+      padding-top: 5px;
+      margin: 0;
+    }
+    .briefing-body {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #1C1B18;
+      margin: 0;
+      max-width: 46em;
+    }
+    .briefing-body p { margin: 0 0 1em; }
+    .briefing-body p:last-child { margin-bottom: 0; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 16px; margin-top: 22px;
+    }
+    .hero-stats .stat {
+      padding: 14px 16px;
+      background: #F7F4EE;
+      border: 1px solid rgba(196, 163, 90, 0.35);
+      border-radius: 10px;
+    }
+    .hero-stats .stat .k { font-size: 12px; letter-spacing: 0.04em; color: #7A7368; font-weight: 600; }
+    .hero-stats .stat .v { margin-top: 6px; font-size: 18px; font-weight: 600; color: #12141A; letter-spacing: -0.02em; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 40px;
+      margin-top: 28px;
+      align-items: start;
+    }
+    .topics-page .section-title {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.02em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(196, 163, 90, 0.45);
+      margin-bottom: 4px;
+    }
+    .feed-empty, .watch-empty {
+      margin-top: 18px; padding: 18px 16px;
+      background: #F7F4EE;
+      border: 1px dashed rgba(196, 163, 90, 0.45);
+      border-radius: 10px;
+      font-size: 14px; color: #5C574F; line-height: 1.55;
+    }
+    .feed-item {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .feed-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .feed-who {
+      font-size: 16px; font-weight: 600; color: #12141A;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .feed-who .role { font-weight: 600; color: #1A3A5C; }
+    .feed-who .acct { color: #5C574F; font-weight: 500; font-size: 14px; }
+    .feed-times { font-size: 13px; color: #7A7368; text-align: right; }
+    .feed-fields {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 8px 14px;
+      font-size: 15px;
+    }
+    .feed-fields .k { color: #7A7368; font-size: 13px; letter-spacing: 0.02em; padding-top: 2px; }
+    .feed-fields .v { color: #12141A; }
+    .feed-fields .v.muted { color: #5C574F; }
+    .watch-panel {
+      background: #F7F4EE;
+      border: 1px solid rgba(196, 163, 90, 0.42);
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      position: sticky; top: 24px;
+    }
+    .watch-panel .section-title {
+      border-bottom-color: rgba(196, 163, 90, 0.35);
+      margin-bottom: 12px;
+    }
+    .watch-list { list-style: none; margin: 0; padding: 0; }
+    .watch-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .watch-item:last-child { border-bottom: 0; }
+    .watch-item .who { font-size: 15px; font-weight: 600; color: #12141A; }
+    .watch-item .meta { margin-top: 4px; font-size: 13px; color: #7A7368;
+      display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+    .watch-form {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px dashed rgba(196, 163, 90, 0.45);
+    }
+    .watch-form h3 {
+      font-size: 14px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 10px;
+    }
+    .watch-form .form-row { display: grid; gap: 8px; margin-bottom: 10px; }
+    .watch-form .form-row label { font-size: 12px; color: #7A7368; letter-spacing: 0.03em; font-weight: 600; }
+    .watch-form .form-row input, .watch-form .form-row select {
+      height: 40px; padding: 0 12px;
+      border: 1px solid rgba(18, 20, 26, 0.16);
+      border-radius: 8px; background: #FFFcf7; color: #12141A; font-size: 14px;
+    }
+    .watch-form .form-row input:focus, .watch-form .form-row select:focus {
+      outline: none; border-color: rgba(26, 58, 92, 0.45);
+      box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.08);
+    }
+    .watch-form .btn-primary {
+      appearance: none; border: 0; cursor: pointer;
+      height: 40px; padding: 0 16px; border-radius: 8px;
+      background: #1A3A5C; color: #F7F4EE;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+      width: 100%;
+    }
+    .watch-form .btn-primary:hover { background: #16324F; }
+    .watch-form .btn-primary:disabled {
+      opacity: 0.55; cursor: not-allowed; background: #1A3A5C;
+    }
+    .watch-form .form-note { margin-top: 10px; font-size: 12px; color: #7A7368; line-height: 1.45; }
+    .lock-note {
+      margin-top: 14px; padding: 12px 14px;
+      background: rgba(18, 20, 26, 0.04);
+      border-radius: 8px; font-size: 13px; color: #5C574F; line-height: 1.45;
+    }
+    @media (max-width: 1100px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .topic-row { grid-template-columns: 1fr; }
+      .topic-plats { justify-content: flex-start; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .briefing { grid-template-columns: 1fr; row-gap: 10px; }
+      .watch-panel { position: static; }
+    }
+    @media (max-width: 720px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .briefing-body { font-size: 16px; }
     }
 
     /* 经验分享 pages, scoped to avoid catalog clashes */
@@ -3219,6 +3438,11 @@
     }
 
     function render() {
+      const topics = typeof topicPath === "function" ? topicPath() : null;
+      if (topics) {
+        renderTopics(topics);
+        return;
+      }
       const expand = typeof expandPath === "function" ? expandPath() : null;
       if (expand) {
         renderExpand(expand);
@@ -3896,7 +4120,7 @@
         currentUser = null;
         stopNotices();
         inboxOpen = false;
-        if ((typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
+        if ((typeof topicPath === "function" && topicPath()) || (typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
         else syncOverlays();
         return;
       }
@@ -3912,7 +4136,7 @@
         await ensureUser(user);
         if (profileUid !== user.uid) return;
         listenNotices(user.uid);
-        if ((typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
+        if ((typeof topicPath === "function" && topicPath()) || (typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
         else syncOverlays();
       } catch (err) {
         if (profileUid !== user.uid) return;
@@ -4082,10 +4306,12 @@
       const catOn = active === "catalog" ? " is-on" : "";
       const shareOn = active === "share" ? " is-on" : "";
       const expandOn = active === "expand" ? " is-on" : "";
+      const topicsOn = active === "topics" ? " is-on" : "";
       return `<nav class="site-nav" aria-label="栏目">
         <a href="#" data-nav-catalog class="${catOn.trim()}">线索目录</a>
         <a href="#share" data-nav-share class="${shareOn.trim()}">经验分享</a>
         <a href="#expand" data-nav-expand class="${expandOn.trim()}">线索扩线</a>
+        <a href="#topics" data-nav-topics class="${topicsOn.trim()}">专题监测</a>
       </nav>`;
     }
 
@@ -4101,6 +4327,208 @@
       const hash = "#" + String(path || "share");
       if (location.hash === hash) render();
       else location.hash = path || "share";
+    }
+
+
+    const TOPICS = [{"id": "xiaoluoxi", "name": "小洛熙", "status": "监看中", "startedAt": "2026-12-10", "startedLabel": "12月10日", "briefHtml": "<p>2025年11月11日，患儿许某熙（公开称呼「小洛熙」）入住宁波大学附属妇女儿童医院，被诊断为混合型房间隔缺损、冠状静脉窦无顶综合征、肺动脉高压。公开报道称，这是一名约5个月大的早产女婴。11月14日开展手术。术后出现心力衰竭、呼吸衰竭，经抢救无效，于当日22时03分宣布临床死亡。患儿母亲邓蓉蓉、父亲许春彪此后持续就诊疗经过公开发声。</p><p>2025年11月17日起，宁波市卫生健康委启动行政调查，并开展医疗事故技术鉴定。2026年1月12日，在公证机构公证及市人大代表、市政协委员监督下，按家属要求进行专家回避，宁波市医学会从专家库随机抽取国内权威专家9人组成鉴定组。2026年2月5日，宁波市委市政府调查组通报：鉴定认为，患儿存在混合型房间隔缺损，大小分别约3毫米和7毫米，右房右室稍增大，同时存在肺动脉高压，有择期手术指征。医方存在以下过失：术前「冠状静脉窦无顶综合征」诊断依据不足；未进行术前多学科讨论，术前评估欠充分；手术时机选择欠妥当；手术入路选择欠谨慎，手术操作出现失误，导致二次房间隔缺损修补，手术时间过长；术中突发情况处理及告知欠及时、欠规范；对术后病情严重程度和病情变化预判不足，术后监测不到位。上述过失与患儿术后并发心力衰竭、呼吸功能衰竭而死亡存在直接因果关系。患儿自身存在混合型房间隔缺损、肺动脉高压和右肺静脉单干变异，房间隔缺损靠近右肺静脉及下腔静脉开口，增加了手术难度和风险，也与死亡存在一定关联。本例属于一级甲等医疗事故，医方承担主要责任。医患双方对鉴定结论已签字确认。</p><p>处理方面，宁波市公安局海曙区分局已依法立案侦查。主刀医师陈某贤被免去外二科（心胸）主任职务，医师执业证书被吊销；麻醉医师严某雅被免去麻醉科主任职务；儿童重症监护病房医师董某亚被暂停执业活动6个月。三人均被给予警告、罚款。医院被责令限期改正，并被给予警告、罚款。医院党委书记陈某受到警告处分，院长陈某水被记大过并免职，副院长郑某善被免职。宁波市政府责令市卫生健康委作出深刻检查并整改。</p><p>2025年12月，家属公开部分尸检材料，对切口是否缝合、术前诊断和手术必要性提出质疑。2026年2月5日的通报就此说明：鉴定认为，肋间肌切口已用可吸收线缝合固定，心包切口为避免心包压塞一般不缝合，医方相关处理未违反诊疗常规；病历书写不够准确、全面。此后家属仍持续公开追问。2026年6月及12月，新唐人等境外媒体转述家属和自媒体说法，称小洛熙父母因公开发声被公安机关传唤。截至目前，未见宁波方面就这些后续发布新的公开通报。</p>", "summary": "尚无已收录动态。", "feeds": [], "watchlist": [], "platforms": []}];
+
+    function topicPath() {
+      const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (raw === "topics" || raw.startsWith("topics/")) {
+        return raw.split("/").filter(Boolean);
+      }
+      return null;
+    }
+
+    function goTopic(path) {
+      const hash = "#" + String(path || "topics");
+      if (location.hash === hash) render();
+      else location.hash = path || "topics";
+    }
+
+    function findTopic(id) {
+      return TOPICS.find((t) => t.id === id) || null;
+    }
+
+    function topicsChrome() {
+      return `
+        <header class="mast">
+          ${brandHtml()}
+          <div class="mast-end">
+            <div id="account-slot">${accountHtml()}</div>
+          </div>
+        </header>
+        ${siteNavHtml("topics")}`;
+    }
+
+    function topicWatchFormHtml(topic) {
+      if (!currentUser) {
+        return `<div class="lock-note">登录后可加入监看名单。</div>`;
+      }
+      return `
+        <div class="watch-form">
+          <h3>加入监看</h3>
+          <div class="form-row">
+            <label for="topic-plat">平台</label>
+            <select id="topic-plat">
+              <option>抖音</option>
+              <option>微博</option>
+              <option>小红书</option>
+              <option>哔哩哔哩</option>
+              <option>X</option>
+              <option>知乎</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="topic-acct">账号</label>
+            <input id="topic-acct" type="text" placeholder="输入平台账号" value="" />
+          </div>
+          <div class="form-row">
+            <label for="topic-role">相关方称呼（可选）</label>
+            <input id="topic-role" type="text" placeholder="例如：小洛熙妈妈" value="" />
+          </div>
+          <button type="button" class="btn-primary">加入监看</button>
+        </div>`;
+    }
+
+    function topicListHtml() {
+      document.title = "专题监测 · 红孩子";
+      const rows = TOPICS.map((t) => {
+        const feedCount = (t.feeds || []).length;
+        const watchCount = (t.watchlist || []).length;
+        const recent = feedCount ? (t.feeds[0].listedAtLabel || t.feeds[0].atLabel || "—") : "尚无";
+        const summary = feedCount
+          ? (t.feeds[0].summary || t.summary || "")
+          : (t.summary || "尚无已收录动态。");
+        const plats = (t.platforms || []).length
+          ? (t.platforms || []).map((p) => `<span class="plat"><span class="plat-name">${esc(p)}</span></span>`).join("")
+          : "";
+        return `<a class="topic-row" href="#topics/${esc(encodeURIComponent(t.id))}" data-topic-open="${esc(t.id)}">
+      <div>
+        <div class="topic-name-line">
+          <div class="topic-name">${esc(t.name)}</div>
+          <span class="topic-status is-watch">${esc(t.status || "监看中")}</span>
+        </div>
+        <div class="topic-meta">
+          <span>最近收录 <b>${esc(recent)}</b></span>
+          <span>已收录动态 <b>${feedCount}</b></span>
+          <span>监看账号 <b>${watchCount}</b></span>
+        </div>
+      </div>
+      <div class="topic-summary">
+        <span class="label">最新动态摘要</span>
+        ${esc(summary)}
+      </div>
+      <div class="topic-plats">${plats}</div>
+    </a>`;
+      }).join("");
+      return topicsChrome() + `
+        <div class="topics-page">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">专题监测</h1>
+              <p class="page-dek">按专题台账查看持续关注的事件，以及相关方账号的已收录动态。公开可浏览；加入监看名单需登录。</p>
+            </div>
+          </div>
+          <div class="topic-list">${rows || `<div class="feed-empty">暂无专题。</div>`}</div>
+        </div>`;
+    }
+
+    function topicFeedHtml(topic) {
+      const feeds = topic.feeds || [];
+      if (!feeds.length) {
+        return `<div class="feed-empty">还没有收录动态。相关方账号发布的风险内容经核实后，会按时间出现在这里。</div>`;
+      }
+      return feeds.map((f) => `
+        <article class="feed-item">
+          <div class="feed-head">
+            <div class="feed-who">
+              <span class="role">${esc(f.role || "相关方")}</span>
+              <span class="acct">${esc(f.account || "")}</span>
+            </div>
+            <div class="feed-times">${esc(f.atLabel || "")}</div>
+          </div>
+          <div class="feed-fields">
+            <div class="k">平台</div><div class="v">${esc(f.platform || "—")}</div>
+            <div class="k">可见内容</div><div class="v muted">${esc(f.summary || "")}</div>
+            <div class="k">风险点</div><div class="v">${esc(f.riskPoint || "—")}</div>
+            <div class="k">原帖</div><div class="v">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">打开原帖</a>` : "—"}</div>
+          </div>
+        </article>`).join("");
+    }
+
+    function topicWatchListHtml(topic) {
+      const list = topic.watchlist || [];
+      if (!list.length) {
+        return `<div class="watch-empty">监看名单为空。</div>`;
+      }
+      return `<ul class="watch-list">${list.map((w) => `
+        <li class="watch-item">
+          <div class="who">${esc(w.role || w.account || "账号")}</div>
+          <div class="meta">
+            <span>${esc(w.platform || "")}</span>
+            <span>${esc(w.account || "")}</span>
+            <span>${w.addedLabel ? "加入 " + esc(w.addedLabel) : ""}</span>
+          </div>
+        </li>`).join("")}</ul>`;
+    }
+
+    function topicDetailHtml(topic) {
+      document.title = "专题监测 · " + topic.name + " · 红孩子";
+      const feedCount = (topic.feeds || []).length;
+      const watchCount = (topic.watchlist || []).length;
+      const recent = feedCount ? (topic.feeds[0].listedAtLabel || topic.feeds[0].atLabel || "—") : "尚无";
+      return topicsChrome() + `
+        <div class="topics-page">
+          <div class="crumb"><a href="#topics" data-nav-topics>专题监测</a> · ${esc(topic.name)}</div>
+          <section class="topic-hero">
+            <div class="topic-hero-top">
+              <h1>${esc(topic.name)} <span class="topic-status is-watch">${esc(topic.status || "监看中")}</span></h1>
+            </div>
+            <section class="briefing" aria-label="背景提要">
+              <p class="briefing-kicker">背景提要</p>
+              <div class="briefing-body">${topic.briefHtml || ""}</div>
+            </section>
+            <div class="hero-stats">
+              <div class="stat"><div class="k">专题状态</div><div class="v">${esc(topic.status || "监看中")}</div></div>
+              <div class="stat"><div class="k">已收录动态</div><div class="v">${feedCount}</div></div>
+              <div class="stat"><div class="k">监看账号</div><div class="v">${watchCount}</div></div>
+              <div class="stat"><div class="k">最近收录</div><div class="v">${esc(recent)}</div></div>
+            </div>
+          </section>
+          <div class="detail-grid">
+            <section>
+              <h2 class="section-title">已收录动态 · 按时间倒序</h2>
+              ${topicFeedHtml(topic)}
+            </section>
+            <aside class="watch-panel" aria-label="监看名单">
+              <h2 class="section-title">监看名单</h2>
+              ${topicWatchListHtml(topic)}
+              ${topicWatchFormHtml(topic)}
+            </aside>
+          </div>
+        </div>`;
+    }
+
+    function renderTopics(parts) {
+      const app = document.getElementById("app");
+      if (!parts || !parts.length || parts[0] !== "topics") return;
+      const id = parts[1] ? decodeURIComponent(parts[1]) : "";
+      if (id) {
+        const topic = findTopic(id);
+        if (!topic) {
+          document.title = "专题监测 · 红孩子";
+          app.innerHTML = topicsChrome() + `<div class="topics-page"><div class="feed-empty">没有找到这个专题。</div></div>`;
+          syncOverlays();
+          window.scrollTo(0, 0);
+          return;
+        }
+        app.innerHTML = topicDetailHtml(topic);
+      } else {
+        app.innerHTML = topicListHtml();
+      }
+      syncOverlays();
+      window.scrollTo(0, 0);
     }
 
     function expandPath() {
@@ -5207,6 +5635,18 @@
         e.preventDefault();
         if (location.hash) location.hash = "";
         else render();
+        return true;
+      }
+      const topicsNav = e.target.closest("[data-nav-topics]");
+      if (topicsNav) {
+        e.preventDefault();
+        goTopic("topics");
+        return true;
+      }
+      const topicOpen = e.target.closest("[data-topic-open]");
+      if (topicOpen) {
+        e.preventDefault();
+        goTopic("topics/" + topicOpen.getAttribute("data-topic-open"));
         return true;
       }
       const shareNav = e.target.closest("[data-nav-share], [data-share-home]");
