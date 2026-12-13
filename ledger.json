@@ -1,11 +1,59 @@
 {
   "schema": 1,
-  "revision": "e34fb36b036af121",
-  "updatedAt": "2026-12-13 23:55 北京时间",
-  "updatedLabel": "12月13日 23:55",
-  "clueCount": 501,
-  "topId": "DOM-17",
+  "revision": "aa22e0f84059cdd9",
+  "updatedAt": "2026-12-14 05:35 北京时间",
+  "updatedLabel": "12月14日 05:35",
+  "clueCount": 506,
+  "topId": "RAD-495",
   "clues": [
+    {
+      "id": "RAD-495",
+      "title": "境外帖公开他人身份和联系方式并辱骂，指向抖音搜索",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并公开联系方式"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-494",
+      "title": "抖音评论区「海军官兵蹲下为其补鞋」「胶水随身带」",
+      "domainTags": [
+        "涉军"
+      ],
+      "riskPoints": [
+        "把涉军正面片段说成摆拍并嘲讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-493",
+      "title": "哔哩哔哩评论区按种族比较智商",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "评论区按种族比较智商并贬低特定群体"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-492",
+      "title": "抖音直播间评论「她真的很像我妈妈」「满屏叫妈」",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "AI 换脸「妈感」挂机直播与矩阵导流"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "DOM-17",
       "title": "微博 #内娱流量是不是老龄化了# 评论区平行套句刷量",
@@ -247,6 +295,18 @@
       ],
       "riskPoints": [
         "主楼用种族蔑称否定配乐，属对特定族群的污名"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-491",
+      "title": "抖音评论区「大家都在搜：大连大学外卖」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "校园外卖骑手雪天全员出勤与罚薪威胁"
       ],
       "imageCount": 1,
       "sampleCount": 1
