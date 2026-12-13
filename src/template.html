@@ -4454,7 +4454,7 @@
           ? (t.feeds[0].summary || t.summary || "")
           : (t.summary || "尚无已收录动态。");
         const plats = (t.platforms || []).length
-          ? (t.platforms || []).map((p) => `<span class="plat"><span class="plat-name">${esc(p)}</span></span>`).join("")
+          ? (t.platforms || []).map((p) => plat(p)).join("")
           : "";
         return `<a class="topic-row" href="#topics/${esc(encodeURIComponent(t.id))}" data-topic-open="${esc(t.id)}">
       <div>
@@ -4502,7 +4502,7 @@
             <div class="feed-times">${esc(f.atLabel || "")}</div>
           </div>
           <div class="feed-fields">
-            <div class="k">平台</div><div class="v">${esc(f.platform || "—")}</div>
+            <div class="k">平台</div><div class="v">${f.platform ? plat(f.platform) : "—"}</div>
             <div class="k">可见内容</div><div class="v muted">${esc(f.summary || "")}</div>
             <div class="k">风险点</div><div class="v">${esc(f.riskPoint || "—")}</div>
             <div class="k">原帖</div><div class="v">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">打开原帖</a>` : "—"}</div>
@@ -4519,7 +4519,7 @@
         <li class="watch-item">
           <div class="who">${esc(w.role || w.account || "账号")}</div>
           <div class="meta">
-            <span>${esc(w.platform || "")}</span>
+            <span>${w.platform ? plat(w.platform) : ""}</span>
             <span>${esc(w.account || "")}</span>
             <span>${w.addedLabel ? "加入 " + esc(w.addedLabel) : ""}</span>
           </div>
