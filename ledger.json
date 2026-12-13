@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "revision": "593ac7aa2903a866",
-  "updatedAt": "2026-12-13 20:45 北京时间",
-  "updatedLabel": "12月13日 20:45",
-  "clueCount": 482,
+  "revision": "e34fb36b036af121",
+  "updatedAt": "2026-12-13 23:55 北京时间",
+  "updatedLabel": "12月13日 23:55",
+  "clueCount": 501,
   "topId": "DOM-17",
   "clues": [
     {
@@ -14,6 +14,67 @@
       ],
       "riskPoints": [
         "同一时段平行套句刷量控评"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-490",
+      "title": "小红书「入学竟要借读家长寒风中苦等」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "集体教育权益争议并已出现聚集"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-489",
+      "title": "境外多账号复用「单个 UID 即可精准开盒」话术",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "售卖开盒与个人信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 5,
+      "supplementedAt": "2026-12-13 23:55 北京时间"
+    },
+    {
+      "id": "RAD-488",
+      "title": "抖音图文「扶与不扶的代价太大」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借社会冷漠叙事渲染消极对立"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-487",
+      "title": "抖音地点评论沣采苑「为什么堵门」作者「要钱」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "工地欠薪与堵门聚集"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-486",
+      "title": "抖音评论区「能不能给农民发声」与阶层对照",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借身份阶层标签化对照挑动对立"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -43,6 +104,56 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-485",
+      "title": "抖音搜索「BBC 上岸」与微博禁言通知",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "境外涉政纪录片倒灌与禁言炒作"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-484",
+      "title": "抖音「什么是中国速度」与「号码是怎样泄密的」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借删视频电话与号码泄密炒作恐慌对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-483",
+      "title": "微博回复区重复「15号之后都等着」「一起清算吧」",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "饭圈动员清算与重复刷评"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-482",
+      "title": "境外教程诱导在境内平台评论区接触未成年人",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "诱导在境内平台评论区接触未成年人"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
       "id": "DOM-15",
       "title": "哔哩哔哩沃森人物志评论区性别与种族标签化对攻",
       "domainTags": [
@@ -56,6 +167,43 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-481",
+      "title": "小红书医院因病人欠费扣组绩效且「10月份绩效还没发」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "医院绩效被扣与绩效未发"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-480",
+      "title": "哔哩哔哩作品页「旅连最基本的6B4T」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "宣扬 6B4T 极端性别对立主张"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-479",
+      "title": "小红书笔记与评论「狠狠剥削女性的子宫」",
+      "domainTags": [
+        "性别对立",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "借代孕话题挑动性别对立与圈层对立"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
       "id": "DOM-14",
       "title": "知乎短剧和 AI 短剧监管评论「动员不动了，他们又急了」",
       "domainTags": [
@@ -65,6 +213,18 @@
         "把短剧监管写成压制是非观与动员，不是产量分成吐槽"
       ],
       "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-478",
+      "title": "小红书地点评论「高三衡中班。跳楼摔死一男生」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "校园坠楼后的聚集对峙与补课争议"
+      ],
+      "imageCount": 1,
       "sampleCount": 1
     },
     {
@@ -87,6 +247,80 @@
       ],
       "riskPoints": [
         "主楼用种族蔑称否定配乐，属对特定族群的污名"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-477",
+      "title": "微博「朴时宇居然在泡泡里无码挂了素人主页」",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "无码挂素人主页"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-476",
+      "title": "短视频评论区日本地震下「富士山是真的马上绽放了」",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉外"
+      ],
+      "riskPoints": [
+        "借他国灾情幸灾乐祸、挑动对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-475",
+      "title": "小红书「绩效全员清零」与工资延迟发放",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "绩效全员清零与工资延迟"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-474",
+      "title": "知乎未登录推荐流「做一个乖乖女是一种什么体验？」",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "推荐流集纳性暗示问答摘要"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-473",
+      "title": "抖音评论区「对于欠薪 欠工程款，必须以三倍偿」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "欠薪欠工程款与合同纠纷"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-472",
+      "title": "小红书搜索与评论「天桥什么时候给非编发7月工资」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "教师与非编人员具体欠薪"
       ],
       "imageCount": 1,
       "sampleCount": 1

@@ -3378,6 +3378,163 @@
       "riskPoints": [
         "WTT 窗口内围绕是否造谣嘲笑的粉丝互撕；挂人只记文字"
       ]
+    },
+    "RAD-472": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "教师与非编人员具体欠薪"
+      ]
+    },
+    "RAD-473": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "欠薪欠工程款与合同纠纷"
+      ]
+    },
+    "RAD-474": {
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "推荐流集纳性暗示问答摘要"
+      ]
+    },
+    "RAD-475": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "绩效全员清零与工资延迟"
+      ]
+    },
+    "RAD-476": {
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉外"
+      ],
+      "riskPoints": [
+        "借他国灾情幸灾乐祸、挑动对立情绪"
+      ]
+    },
+    "RAD-477": {
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "无码挂素人主页"
+      ]
+    },
+    "RAD-478": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "校园坠楼后的聚集对峙与补课争议"
+      ]
+    },
+    "RAD-479": {
+      "domainTags": [
+        "性别对立",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "借代孕话题挑动性别对立与圈层对立"
+      ]
+    },
+    "RAD-480": {
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "宣扬 6B4T 极端性别对立主张"
+      ]
+    },
+    "RAD-481": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "医院绩效被扣与绩效未发"
+      ]
+    },
+    "RAD-482": {
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "诱导在境内平台评论区接触未成年人"
+      ]
+    },
+    "RAD-483": {
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "饭圈动员清算与重复刷评"
+      ]
+    },
+    "RAD-484": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借删视频电话与号码泄密炒作恐慌对立"
+      ]
+    },
+    "RAD-485": {
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "境外涉政纪录片倒灌与禁言炒作"
+      ]
+    },
+    "RAD-486": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借身份阶层标签化对照挑动对立"
+      ]
+    },
+    "RAD-487": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "工地欠薪与堵门聚集"
+      ]
+    },
+    "RAD-488": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借社会冷漠叙事渲染消极对立"
+      ]
+    },
+    "RAD-489": {
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "售卖开盒与个人信息"
+      ]
+    },
+    "RAD-490": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "集体教育权益争议并已出现聚集"
+      ]
     }
   }
 }
