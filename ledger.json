@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "revision": "73cc425ec5cf5588",
-  "updatedAt": "2026-12-14 10:20 北京时间",
-  "updatedLabel": "12月14日 10:20",
-  "clueCount": 509,
+  "revision": "949d231c34c96372",
+  "updatedAt": "2026-12-14 13:30 北京时间",
+  "updatedLabel": "12月14日 13:30",
+  "clueCount": 520,
   "topId": "RAD-498",
   "clues": [
     {
@@ -28,6 +28,19 @@
         "公安联考体测淘汰引发家长连续聚集维权"
       ],
       "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-27",
+      "title": "知乎霍启山娜然大婚评论转述花木兰句",
+      "domainTags": [
+        "历史虚无主义",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "婚礼热搜评论区再次出现把花木兰写成蒙古人并主张赶走汉人的原句"
+      ],
+      "imageCount": 1,
       "sampleCount": 1
     },
     {
@@ -62,6 +75,32 @@
       ],
       "riskPoints": [
         "把涉军正面片段说成摆拍并嘲讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-28",
+      "title": "百度贴吧 2ch 吧会宁地震帖评论点名祝祸",
+      "domainTags": [
+        "网络暴力",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借地震伤亡点名祝祸；同页反问不因此排除"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-29",
+      "title": "快手病猪肉评论区「专坑汉族」「不草外人」",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "食品安全话题上的民族标签化说法；强度有限，入库观察"
       ],
       "imageCount": 3,
       "sampleCount": 1
@@ -140,6 +179,32 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-23",
+      "title": "哔哩哔哩「河南犹太人」弹幕与评论驱赶污名",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "对特定族群的驱赶、污名与强制同化说法"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-22",
+      "title": "微博多伦多华人集会帖评论区种族蔑称",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "评论区对特定族群的蔑称与污名"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-487",
       "title": "抖音地点评论沣采苑「为什么堵门」作者「要钱」",
       "domainTags": [
@@ -185,6 +250,46 @@
         "WTT 窗口内围绕是否造谣嘲笑的粉丝互撕；挂人只记文字"
       ],
       "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-24",
+      "title": "百度贴吧抗压背锅吧 Knight 打胎传闻对撕",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "饭圈围绕打胎传闻的造谣对攻；不判断传闻真伪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-25",
+      "title": "抖音霍启山、娜然婚礼作品评论区排华指责",
+      "domainTags": [
+        "网络暴力",
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "借婚礼热点做民族、国籍对立并集中攻击个人"
+      ],
+      "imageCount": 7,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-26",
+      "title": "快手霍启山、娜然婚礼评论区异族辱华标签",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "用异族、反华、辱华标签攻击新娘；同作者补充不另立"
+      ],
+      "imageCount": 4,
       "sampleCount": 1
     },
     {
@@ -251,6 +356,19 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-20",
+      "title": "微博谷爱凌与梁杰财对照帖评论区性化贬损",
+      "domainTags": [
+        "网络暴力",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "对个人集中性化贬损与国籍驱逐说法"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-481",
       "title": "小红书医院因病人欠费扣组绩效且「10月份绩效还没发」",
       "domainTags": [
@@ -283,6 +401,19 @@
       ],
       "riskPoints": [
         "借代孕话题挑动性别对立与圈层对立"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-21",
+      "title": "百度贴吧 2ch 吧炒饭情侣彩礼评论挑对立",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "彩礼话题被用来挑男女对立；关联同现象帖不另立"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -5577,6 +5708,19 @@
       ],
       "imageCount": 6,
       "sampleCount": 6
+    },
+    {
+      "id": "DOM-19",
+      "title": "百度贴吧 gta6 吧评论借游戏挑性别对立",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借游戏评论写成大女主／男主服务，挑性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
     },
     {
       "id": "DOM-1",
