@@ -1,11 +1,96 @@
 {
   "schema": 1,
-  "revision": "a520995cebcd7865",
-  "updatedAt": "2026-12-14 16:55 北京时间",
-  "updatedLabel": "12月14日 16:55",
-  "clueCount": 528,
-  "topId": "RAD-506",
+  "revision": "5196b7788e07d7e3",
+  "updatedAt": "2026-12-14 22:46 北京时间",
+  "updatedLabel": "12月14日 22:46",
+  "clueCount": 535,
+  "topId": "RAD-513",
   "clues": [
+    {
+      "id": "RAD-513",
+      "title": "境外互推列表出现未成年人性化称呼",
+      "domainTags": [
+        "未成年人网络保护",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "互推列表将未成年人与色情并置称呼"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-512",
+      "title": "抖音评论区「人民警察铲雪」质疑摆拍",
+      "domainTags": [
+        "涉警"
+      ],
+      "riskPoints": [
+        "把涉警正面片段说成摆拍并嘲讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-511",
+      "title": "微店商品评价页露骨买家秀",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "在商品评价页公开露骨买家秀"
+      ],
+      "imageCount": 0,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-510",
+      "title": "境外帖指控抖音账号涉及未成年侵害",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "指控境内账号涉及未成年侵害并借此围观"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-509",
+      "title": "境外频道点名并威胁曝光他人身份",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名并威胁曝光他人身份"
+      ],
+      "imageCount": 0,
+      "sampleCount": 5
+    },
+    {
+      "id": "RAD-508",
+      "title": "带「初中生」标签的性暗示帖",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "以未成年人标签叠加性暗示内容"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-507",
+      "title": "小红书笔记「实名爆瓜品品狼人杀」",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "以实名口吻公开点名并曝光情感与刷礼物纠纷"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-506",
       "title": "抖音评论区「高风险人群具体指哪些人」",
@@ -65,7 +150,8 @@
         "非自愿泄露引流与开盒式吃瓜暗语"
       ],
       "imageCount": 2,
-      "sampleCount": 1
+      "sampleCount": 3,
+      "supplementedAt": "2026-12-14 22:46 北京时间"
     },
     {
       "id": "RAD-501",
@@ -78,7 +164,8 @@
         "非法开盒曝光婚姻隐私后饭圈围攻与人设清算"
       ],
       "imageCount": 5,
-      "sampleCount": 1
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-14 22:46 北京时间"
     },
     {
       "id": "RAD-500",
@@ -262,8 +349,8 @@
         "售卖开盒与个人信息"
       ],
       "imageCount": 0,
-      "sampleCount": 7,
-      "supplementedAt": "2026-12-14 16:55 北京时间"
+      "sampleCount": 10,
+      "supplementedAt": "2026-12-14 22:46 北京时间"
     },
     {
       "id": "RAD-488",
