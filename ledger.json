@@ -1,11 +1,47 @@
 {
   "schema": 1,
-  "revision": "aa22e0f84059cdd9",
-  "updatedAt": "2026-12-14 05:35 北京时间",
-  "updatedLabel": "12月14日 05:35",
-  "clueCount": 506,
-  "topId": "RAD-495",
+  "revision": "73cc425ec5cf5588",
+  "updatedAt": "2026-12-14 10:20 北京时间",
+  "updatedLabel": "12月14日 10:20",
+  "clueCount": 509,
+  "topId": "RAD-498",
   "clues": [
+    {
+      "id": "RAD-498",
+      "title": "抖音评论区「腿长枪也长」「弹夹是满的」",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "评论区性暗示调侃"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-497",
+      "title": "抖音评论区「河北警院体测淘汰」「有预谋的吧」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公安联考体测淘汰引发家长连续聚集维权"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-496",
+      "title": "境外帖公开他人联系方式并附威胁",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并附威胁"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-495",
       "title": "境外帖公开他人身份和联系方式并辱骂，指向抖音搜索",
@@ -1231,8 +1267,9 @@
       "riskPoints": [
         "成品账号与代激活售卖"
       ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 2,
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-14 10:20 北京时间"
     },
     {
       "id": "RAD-401",

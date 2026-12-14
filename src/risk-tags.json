@@ -3535,6 +3535,70 @@
       "riskPoints": [
         "集体教育权益争议并已出现聚集"
       ]
+    },
+    "RAD-491": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "校园外卖骑手雪天全员出勤与罚薪威胁"
+      ]
+    },
+    "RAD-492": {
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "AI 换脸「妈感」挂机直播与矩阵导流"
+      ]
+    },
+    "RAD-493": {
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "评论区按种族比较智商并贬低特定群体"
+      ]
+    },
+    "RAD-494": {
+      "domainTags": [
+        "涉军"
+      ],
+      "riskPoints": [
+        "把涉军正面片段说成摆拍并嘲讽"
+      ]
+    },
+    "RAD-495": {
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并公开联系方式"
+      ]
+    },
+    "RAD-496": {
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并附威胁"
+      ]
+    },
+    "RAD-497": {
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公安联考体测淘汰引发家长连续聚集维权"
+      ]
+    },
+    "RAD-498": {
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "评论区性暗示调侃"
+      ]
     }
   }
 }
