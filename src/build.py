@@ -1130,6 +1130,7 @@ BRAND_ASSET_FILES = (
     "favicon-32.png",
     "favicon-64.png",
     "og-image.png",
+    "list-placeholder.png",
 )
 
 

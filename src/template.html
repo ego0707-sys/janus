@@ -258,9 +258,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       color: #9A9388;
       font-size: 14px;
       letter-spacing: 0.08em;
+    }
+    .thumb-empty .thumb-ph {
+      width: 128px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 0;
+      background: transparent;
+      display: block;
+      pointer-events: none;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 720px) {
+      .thumb-empty .thumb-ph {
+        width: 110px;
+        height: 146px;
+      }
     }
     .more {
       position: absolute;
@@ -2496,7 +2513,7 @@
         const src = key && IMAGES[key];
         const thumb = src
           ? `<img class="thumb" src="${src}" alt="${esc(c.title)}${isDomesticClue(c) ? " 的样本" : " 的境外截图"}" loading="lazy" decoding="async" />`
-          : `<div class="thumb thumb-empty" aria-hidden="true"></div>`;
+          : `<div class="thumb thumb-empty" aria-hidden="true"><img class="thumb-ph" src="media/list-placeholder.png" alt="" loading="lazy" decoding="async" /></div>`;
         const more = c.images && c.images.length > 1 ? `<span class="more">+${c.images.length - 1}</span>` : "";
         return `<div class="row" data-open="${esc(c.id)}" role="link" tabindex="0">
           <div class="thumb-wrap">${thumb}${more}</div>
