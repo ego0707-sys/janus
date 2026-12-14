@@ -1,11 +1,109 @@
 {
   "schema": 1,
-  "revision": "ff52e3255a03473a",
-  "updatedAt": "2026-12-14 14:05 北京时间",
-  "updatedLabel": "12月14日 14:05",
-  "clueCount": 520,
-  "topId": "RAD-498",
+  "revision": "a520995cebcd7865",
+  "updatedAt": "2026-12-14 16:55 北京时间",
+  "updatedLabel": "12月14日 16:55",
+  "clueCount": 528,
+  "topId": "RAD-506",
   "clues": [
+    {
+      "id": "RAD-506",
+      "title": "抖音评论区「高风险人群具体指哪些人」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借身份与治理标签化划分挑动对立焦虑"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-505",
+      "title": "境外频道转发抖音评论区挂人线索（上海机场相关话题）",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并煽动围观"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-504",
+      "title": "境外帖宣称开盒曝光并指向相关账号删号",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒挂人并宣称曝光"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-503",
+      "title": "抖音「摆摊炒饭情侣」评论「养个闺女这么倒贴」",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借养儿养女与倒贴话术挑男女对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-502",
+      "title": "抖音「楠·衣橱」主页叠黑料站水印与评论暗语",
+      "domainTags": [
+        "网络暴力",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "非自愿泄露引流与开盒式吃瓜暗语"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-501",
+      "title": "微博谷江山结婚声明与开盒争议",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "非法开盒曝光婚姻隐私后饭圈围攻与人设清算"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-500",
+      "title": "抖音话题「#手绘伟人像」粗陋手绘与评论区指责不尊重",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "以粗陋手绘丑化伟人形象并在评论区发酵"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-499",
+      "title": "哔哩哔哩「孔子第79代裔孙」评论区颂扬砸孔庙",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "评论区贴出砸孔庙历史影像并赞美破坏，对传统文化象征做虚无化"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-498",
       "title": "抖音评论区「腿长枪也长」「弹夹是满的」",
@@ -65,7 +163,8 @@
         "开盒挂人并公开联系方式"
       ],
       "imageCount": 0,
-      "sampleCount": 1
+      "sampleCount": 3,
+      "supplementedAt": "2026-12-14 16:55 北京时间"
     },
     {
       "id": "RAD-494",
@@ -163,8 +262,8 @@
         "售卖开盒与个人信息"
       ],
       "imageCount": 0,
-      "sampleCount": 5,
-      "supplementedAt": "2026-12-13 23:55 北京时间"
+      "sampleCount": 7,
+      "supplementedAt": "2026-12-14 16:55 北京时间"
     },
     {
       "id": "RAD-488",
@@ -175,8 +274,9 @@
       "riskPoints": [
         "借社会冷漠叙事渲染消极对立"
       ],
-      "imageCount": 2,
-      "sampleCount": 1
+      "imageCount": 3,
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-14 16:55 北京时间"
     },
     {
       "id": "DOM-23",
