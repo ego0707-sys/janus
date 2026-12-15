@@ -297,6 +297,59 @@ test("model picker shows configured versions, selected marker and no manual sear
   assert.doesNotMatch(old.el("ex-model").innerHTML + old.el("ex-menu").innerHTML,/6\.3|4\.7|Astra/);
 });
 
+test("product versions follow each turn while the picker updates independently and submits the provider ID", async () => {
+  const raw = "deepseek-flash", displayModel = "DeepSeek V4.1 Flash · 1214", revision = "d".repeat(64);
+  const option = {...textOnly,model:raw,displayModel,revision};
+  const cap = {...capabilities(),models:[option.id],modelOptions:[option]};
+  const active = {...thread,model:option.id};
+  const question = {role:"member",text:"请分析",model:option.id,requestedVersion:raw,displayModel};
+  const p = page(data => {
+    if (data.action === "capabilities") return cap;
+    if (data.action === "submit") return {ok:true,thread:{...active,status:"running"},messages:[question]};
+    if (data.action === "get") return {ok:true,thread:active,messages:[
+      {role:"reply",model:raw,requestedModel:option.id,text:"旧版回答"},
+      question,{role:"reply",model:raw,displayModel,requestedModel:option.id,text:"本轮回答"}
+    ]};
+    return {ok:true,threads:[],messages:[]};
+  });
+  await p.mount();
+  assert.ok(p.el("ex-model").innerHTML.includes(displayModel));
+  assert.equal(p.el("ex-model").title,raw);
+  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash · 1214/);
+  p.draft("请分析"); p.act("send");
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*正在提交/s);
+  await tick();
+  const {data} = submissions(p)[0];
+  assert.equal(data.model,option.id);
+  assert.equal(data.modelRevision,revision);
+  assert.equal("displayModel" in data,false);
+  option.displayModel = "新产品版本";
+  p.act("model"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/新产品版本/);
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*等待回复/s);
+  await p.poll();
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek Flash<.*旧版回答.*title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*本轮回答/s);
+  assert.doesNotMatch(p.transcript(),/新产品版本/);
+});
+
+test("display names are bounded and escaped, and historical turns do not borrow today's version", async () => {
+  const displayModel = '<img src=x> & "型号"' + "名".repeat(80) + "超长尾部";
+  const option = {...textOnly,model:"deepseek-flash",displayModel};
+  const cap = {...capabilities(),models:[option.id],modelOptions:[option]};
+  const p = configured(cap,[{...thread,status:"running",model:option.id}],[
+    {role:"reply",model:"deepseek-flash",requestedModel:option.id,displayModel,text:"旧版"},
+    {role:"reply",model:"deepseek-v3",requestedModel:option.id,displayModel:{},text:"原始版本"},
+    {role:"member",requestedVersion:"deepseek-v2",model:option.id,text:"历史提问"}
+  ]);
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  for (const html of [p.el("ex-model").innerHTML,p.el("ex-menu").innerHTML,p.transcript()]) {
+    assert.match(html,/&lt;img src=x&gt; &amp; &quot;型号&quot;/);
+    assert.doesNotMatch(html,/<img|超长尾部|\[object Object\]/);
+  }
+  assert.match(p.transcript(),/>DeepSeek V3<.*data-ex-pending.*title="deepseek-v2">DeepSeek V2</s);
+});
+
 test("auto mode delegates to the server, old APIs honor explicit offline instructions", async () => {
   for (const text of ["请勿联网","不能联网","不用再帮我搜索","严禁自行打开这些外部网页","仅依据已有材料","只看我提供的截图",
     "禁止访问这个网址","不许抓取公开原帖","不要直接读取原页","no web search","do not  browse","Offline only"]) {

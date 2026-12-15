@@ -145,7 +145,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       const remaining = deadlineMs - Date.now();
       if (remaining <= 0) throw Error();
       return await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
-    } catch { return {status:'failed', reason:Date.now() >= deadlineMs ? '已达到调查时限' : '工具执行失败'}; }
+    } catch (error) {
+      // Only local, fixed messages may enter history. Never expose a raw API error.
+      const failure = error?.code === 'MODEL_TIMEOUT' ? '模型响应超时' :
+        error?.code === 'MODEL_BUSY' ? '模型调用频率受限' :
+        error?.code === 'MODEL_HTTP' ? '模型服务未接受请求' : '';
+      return {status:'failed', reason:Date.now() >= deadlineMs ? '已达到调查时限' : failure || '工具执行失败'};
+    }
     finally { clearTimeout(timer); }
   }
   // A URL in a draft or a quotation is not permission to load it. Only explicit
@@ -169,8 +175,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     ...seedPages.map(p => p.title + ' ' + cut(p.text, 300))].join(' ');
   const plan = await call('plan',{...context, catalog:relevant(catalog,ids,hint)});
   if (!Array.isArray(plan?.queries) || (auto ? typeof plan.needsSearch !== 'boolean' : !plan.focus)) {
-    return {role:'reply', kind:'error', text:'这次没能取得完整的模型回复，请稍后重试。',
-      checks:[{status:'failed',stage:'plan',query:'理解请求',reason:'未取得完整的模型回复'}],
+    const reason = ['模型响应超时','模型调用频率受限','模型服务未接受请求','已达到调查时限'].includes(plan?.reason)
+      ? plan.reason : '这次没能取得完整的模型回复';
+    return {role:'reply', kind:'error', text:reason + '，请稍后重试。',
+      checks:[{status:'failed',stage:'plan',query:'理解请求',reason}],
       sources:[], topics, matches:[...matches.values()]};
   }
   const needsSearch = auto ? plan.needsSearch : input.web === true;

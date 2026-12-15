@@ -30,6 +30,16 @@ function run({ input = {}, plan = {}, findings = [], pages = {}, history = [], m
 }
 const verified = result => result.sources.filter(s => s.verified);
 
+test("模型失败区分限流与超时，云端错误正文不进入对话或核查记录", async () => {
+  for (const [code,reason] of [["MODEL_TIMEOUT","模型响应超时"],["MODEL_BUSY","模型调用频率受限"],["OTHER","没能取得完整"]]) {
+    const result = await run({methods:{plan:async () => { throw Object.assign(Error("PRIVATE"),{code}); }}});
+    assert.equal(result.kind,"error");
+    assert.ok(result.text.includes(reason));
+    assert.ok(result.checks[0].reason.includes(reason));
+    assert.doesNotMatch(JSON.stringify(result),/PRIVATE/);
+  }
+});
+
 test("RAD-075 境外转帖及多张截图不能证明境内原帖，缺评论的帖子不计数", async () => {
   const repost = clue("RAD-075").postUrl;
   const result = await run({

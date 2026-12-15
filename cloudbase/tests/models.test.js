@@ -38,6 +38,10 @@ test("models come only from configured server keys and web access can be disable
     for (const option of cap.modelOptions) if (option.enabled) {
       assert.match(option.revision,/^[0-9a-f]{64}$/);
       assert.equal(option.model, {gpt:"gpt-6.3-astra",grok:"grok-4.7",deepseek:"deepseek-flash"}[option.id]);
+      if (option.id === "deepseek") {
+        assert.equal(option.displayModel,"DeepSeek V4.1 Flash · 1214");
+        delete option.displayModel;
+      }
       delete option.model;
       delete option.revision;
     }

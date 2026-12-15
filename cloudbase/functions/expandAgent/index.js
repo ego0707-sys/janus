@@ -87,6 +87,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (!reply || !reply.text) throw new Error();
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
+        ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
       problem = "未能完整保存调查证据，本次没有计入新增，请稍后重试。";
@@ -122,7 +123,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         const error = unsupported(input, provider);
         if (error) return { ok:false, error };
         return store.submit(uid, requestId, threadId, {
-          ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model
+          ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,
+          ...(provider.displayModel ? {displayModel:provider.displayModel} : {})
         });
       }
       case "execute":

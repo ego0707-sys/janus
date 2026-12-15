@@ -108,6 +108,11 @@ for (const [id,label,base,env] of [
   assert.equal(answer.searchUsed,true);
   assert.equal(answer.requestedModel, id);
   assert.equal(answer.modelLabel, label);
+  if (id === "deepseek") {
+    assert.equal(submitted.displayModel,"DeepSeek V4.1 Flash · 1214");
+    assert.equal(answer.displayModel,submitted.displayModel);
+    assert.equal(answer.model,"deepseek-flash");
+  }
   for (const call of calls) assert.equal(call.url, base +
     (id === "deepseek" && call.kind === "search" ? "/v1/tools/search" : "/responses"));
   assert.ok(calls[0].body.input[0].content[1].image_url === image);
@@ -228,6 +233,7 @@ test("SSE direct answer → owner preview → validated completion and historic 
   assert.equal("preview" in result.thread,false);
   assert.equal(result.messages[1].text,plan.summary);
   assert.equal(result.messages[1].model,"deepseek-flash-2026");
+  assert.equal(result.messages[1].displayModel,undefined);
   assert.equal(requests,1);
   assert.equal(visits,0);
   assert.match(p.transcript(),/DeepSeek Flash-2026.*不能据此认定同源/s);

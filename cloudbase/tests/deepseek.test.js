@@ -36,6 +36,7 @@ for (const [args, answer] of [[plan, { focus: "贴图求评价" }], [assess, { f
     const { path, body } = calls[0];
     assert.equal(path, "/responses");
     assert.equal(body.model, "deepseek-flash");
+    assert.deepEqual(body.reasoning,{effort:"none"});
     assert.equal(body.instructions, args.instructions);
     assert.equal(body.max_output_tokens, args.tokens);
     assert.deepEqual(body.text.format, { type: "json_schema", name: args.task, schema: args.schema });
@@ -46,6 +47,13 @@ for (const [args, answer] of [[plan, { focus: "贴图求评价" }], [assess, { f
     for (const key of ["tools", "include", "store", "previous_response_id"]) assert.equal(body[key], undefined);
   });
 }
+
+test("DeepSeek retains its text-only reasoning setting", async () => {
+  await deepseek.structured({...plan,images:[],post:async (path, body) => {
+    assert.deepEqual(body.reasoning,{effort:"low"});
+    return completed(message('{"focus":"说明"}'));
+  }});
+});
 
 test("DeepSeek rejects remote image references and non-vision model requests before posting", async () => {
   let calls = 0;

@@ -5,6 +5,14 @@ const { isIP } = require("node:net");
 const { responses, chatCompletions } = require("./protocols");
 const { deepseek } = require("./deepseek");
 
+// API aliases are stable across vendor releases. Verified 2026-12-15 at
+// https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ . Keep the alias for
+// routing and persist the release label on new turns only.
+const releases = new Map([
+  ["deepseek-flash", "DeepSeek V4.1 Flash · 1214"],
+  ["deepseek-v4-pro", "DeepSeek V4 Pro · 0813"]
+]);
+
 // Trusted server-side registration only. Clients can request an ID, never a URL,
 // a protocol, a credential name or a replacement for a registered provider.
 const builtins = [
@@ -67,7 +75,8 @@ function providers(env) {
     const web = !!p.adapter.search && p.web !== false && env.EXPAND_WEB !== "0" && env[p.prefix + "_WEB"] !== "0";
     // A queued request must not be rerouted after a configuration change.
     const route = createHash("sha256").update(JSON.stringify([p.id, p.base, p.protocol, model, vision])).digest("hex");
-    return { ...p, model, secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
+    const displayModel = p.id === "deepseek" && enabled && releases.get(model);
+    return { ...p, model, ...(displayModel ? {displayModel} : {}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
   });
 }
 
@@ -76,8 +85,8 @@ function resolveProvider(id, env = process.env) {
 }
 
 function capabilities(env = process.env) {
-  const modelOptions = providers(env).map(({ id, label, model, enabled, vision, web, route }) =>
-    ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}) }));
+  const modelOptions = providers(env).map(({ id, label, model, displayModel, enabled, vision, web, route }) =>
+    ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}), ...(displayModel ? {displayModel} : {}) }));
   const active = modelOptions.filter(p => p.enabled);
   return { models:active.map(p => p.id), web:active.some(p => p.web), searchMode:"auto", modelOptions };
 }

@@ -177,10 +177,12 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         } else if (res.ok) response = await res.json();
         else await res.body?.cancel();
       } catch {
-        if (controller.signal.aborted) throw new Error("模型请求超时或已取消");
+        if (controller.signal.aborted) throw Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT"});
         throw new Error("无法读取模型响应");
       }
-      if (!res.ok) throw new Error("模型服务请求失败（" + res.status + "）");
+      if (!res.ok) throw Object.assign(new Error("模型服务请求失败（" + res.status + "）"), {
+        code:res.status === 429 ? "MODEL_BUSY" : "MODEL_HTTP"
+      });
       if (body.model && modelName(response?.model) && !response.model.includes(key)) {
         actualModel = response.model;
       }

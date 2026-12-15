@@ -8,7 +8,9 @@ async function structured({ post, model, task, instructions, data, images = [], 
     throw new Error("DeepSeek 仅接收已读取的图片");
   }
   const response = await post("/responses", {
-    model, instructions, max_output_tokens: tokens, reasoning: { effort: "low" },
+    // The output limit includes reasoning. Keep the visual evidence and all
+    // structured fields within the budget even when comparing several pictures.
+    model, instructions, max_output_tokens: tokens, reasoning: { effort: images.length ? "none" : "low" },
     text: { format: { type: "json_schema", name: task, schema } },
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },

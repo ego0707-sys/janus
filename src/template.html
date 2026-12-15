@@ -2113,6 +2113,10 @@
       .ex-composer { padding: 13px 10px 10px; }
       .ex-shell .ex-picker { padding: 0; width: 36px; height: 36px; font-size: 16px; }
       .ex-shell .ex-model-btn { padding: 7px 10px; }
+      .ex-model-btn .ex-clip {
+        white-space: normal; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.3;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      }
       .ex-shell .ex-send { width: 38px; height: 38px; margin-left: 2px; }
       .ex-turn, .ex-shell #expand-input { font-size: 16px; }
       .ex-menu { right: -24px; }
@@ -4773,6 +4777,7 @@
       const rows = r => Array.isArray(r) ? r.filter(Boolean) : [];
       const modelId = id => typeof id === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(id) && !Object.hasOwn(Object.prototype, id);
       const modelLabel = label => typeof label === "string" ? label.trim().slice(0,80) : "";
+      const rawModel = value => typeof value === "string" ? value.trim().slice(0,160) : "";
       const labels = { hit: "命中", miss: "已查未命中", restricted: "访问受限", failed: "执行失败" };
       const sourceKinds = {
         trace: "已核实溯源", duplicate: "已收录或重复", topic: "独立选题",
@@ -4946,9 +4951,11 @@
         if (/^grok(?:-[\w.-]+)?$/i.test(id)) return "Grok";
         return modelId(id) ? id : fallback;
       }
-      function formatModel(id, model, label) {
+      function formatModel(id, model, label, displayModel) {
+        const display = modelLabel(displayModel);
+        if (display) return display;
         const name = modelLabel(label) || showModel(id);
-        const raw = typeof model === "string" ? model.trim().slice(0,160) : "";
+        const raw = rawModel(model);
         if (!raw || name.toLowerCase() === raw.toLowerCase()) return name || "红孩子";
         const family = /^(gpt|grok|deepseek)-(.+)$/i.exec(raw);
         if (family && (!name || name.toLowerCase() === family[1].toLowerCase())) {
@@ -4971,7 +4978,7 @@
           const originalApi = !Array.isArray(cap.modelOptions);
           s.options.set(id, {
             label:modelLabel(option?.label) || showModel(id),
-            model:typeof option?.model === "string" ? option.model.trim().slice(0,160) : "",
+            model:rawModel(option?.model), displayModel:modelLabel(option?.displayModel),
             revision:typeof option?.revision === "string" && /^[a-f0-9]{64}$/i.test(option.revision) ? option.revision : "",
             vision:originalApi || option?.vision === true,
             web:cap.web === true && (originalApi || option?.web === true)
@@ -4994,7 +5001,7 @@
           const option = s.options.get(id);
           if (rejectedModel(id)) return "";
           const selected = id === s.model && !needsChoice();
-          const title = formatModel(id, option.model, option.label);
+          const title = formatModel(id, option.model, option.label, option.displayModel);
           const features = [option.vision ? "文字与图片" : "文字", option.web && "网页检索"].filter(Boolean).join(" · ");
           return `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" title="${esc(option.model || title)}">
             <span>${esc(title)}<small>${features}</small></span>${selected ? icon("tick") : ""}</button>`;
@@ -5008,7 +5015,8 @@
           d.model = s.model;
           d.revision = current.revision;
         }
-        const selected = !s.ready ? "连接中" : current && !needsChoice() ? formatModel(s.model, current.model, current.label) : "选择模型";
+        const selected = !s.ready ? "连接中" : current && !needsChoice() ?
+          formatModel(s.model, current.model, current.label, current.displayModel) : "选择模型";
         $("ex-model").innerHTML = `<span class="ex-clip">${esc(selected)}</span>` + icon("down");
         $("ex-model").title = current && !needsChoice() && current.model || selected;
         $("ex-model").disabled = !s.ready || locked();
@@ -5125,7 +5133,8 @@
           </article>`;
         }
         // Past replies keep their own returned model, even after an alias changes.
-        const title = formatModel(m.requestedModel, m.model || m.requestedVersion, m.modelLabel);
+        const version = rawModel(m.model) || rawModel(m.requestedVersion);
+        const title = formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
         const verified = rows(m.sources).filter(item => item.verified === true || item.originalSeed === true || item.kind === "topic");
         const urls = verified.map(item => item.url);
         const citations = verified.slice(0,5).map((item, index) => {
@@ -5138,7 +5147,7 @@
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         return `<article class="ex-turn">
-          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(m.model || "")}">${esc(title)}</strong></div>
+          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
           <div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
@@ -5158,14 +5167,16 @@
         const wasWaiting = !!log.querySelector("[data-ex-pending]");
         const wasStreaming = !!log.querySelector("[data-ex-preview]");
         const pending = s.messages.at(-1), id = s.sending && !legacy() ? s.model : s.active?.model;
-        const option = s.options.get(id);
+        // Once accepted, the question carries the version for this turn, even if the menu changes.
+        const option = s.sending ? selectedModel() : null;
+        const version = rawModel(pending?.requestedVersion) || option?.model || "";
         const name = s.loading ? "正在读取对话…" :
-          formatModel(id, pending?.requestedVersion || option?.model, pending?.modelLabel || option?.label);
+          formatModel(id, version, pending?.modelLabel || option?.label, pending?.displayModel || option?.displayModel);
         const progress = s.sending ? "正在提交…" : s.active?.progress || "已提交，等待回复…";
         const preview = s.pending && !s.loading && !s.sending && !legacy() && typeof s.active?.preview === "string" ?
           s.active.preview.slice(0,12000) : "";
         log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<article class="ex-turn" data-ex-pending>
-          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong>${esc(name)}</strong></div>
+          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(name)}</strong></div>
           ${preview ? `<div class="ex-markdown" data-ex-preview aria-busy="true">${renderExpandMarkdown(preview)}</div>` : ""}
           ${s.loading ? "" : `<span class="ex-progress" role="status">${esc(progress)}</span>`}</article>` : "");
         if (!scroll) {

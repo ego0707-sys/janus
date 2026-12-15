@@ -49,9 +49,9 @@ function view(t) {
 
 function messages(runs) {
   return runs.flatMap(r => {
-    const { text, clueIds, model, modelLabel, requestedVersion } = r.input;
+    const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion, hasImage:r.parts > 0,
-      runId:r.id, createdAtMs:r.createdAtMs };
+      ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
     return r.reply ? [question, { modelLabel, requestedVersion, ...r.reply }] : [question];
   });
 }
@@ -123,7 +123,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     const tid = threadId || hash("thread", uid, requestId);
     if (!isId(tid)) return denied;
     // Keep idempotency tied to the member's original request, including pre-upgrade runs.
-    const { route, modelLabel, requestedVersion, ...original } = input;
+    const { route, modelLabel, requestedVersion, displayModel, ...original } = input;
     const digest = hash(tid, original);
     const result = await db.runTransaction(async tx => {
       const current = doc(tx, "threads", tid), run = doc(tx, "runs", id);

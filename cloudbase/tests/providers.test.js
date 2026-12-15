@@ -29,6 +29,10 @@ test("only explicit server entries become selectable and metadata is safe for th
   assert.equal(option({...env, EXPAND_LAB_API_KEY:" "}).enabled, false);
   assert.equal(option({...env, EXPAND_LAB_ENABLED:"0"}).enabled, false);
   assert.equal(option({...env, DEEPSEEK_MODEL:"other-model"}, "deepseek").vision, false);
+  assert.equal(option(env,"deepseek").model,"deepseek-flash");
+  assert.equal(option(env,"deepseek").displayModel,"DeepSeek V4.1 Flash · 1214");
+  assert.equal(option({...env,DEEPSEEK_MODEL:"other-model"},"deepseek").displayModel,undefined);
+  assert.equal(option({...env,DEEPSEEK_ENABLED:"0"},"deepseek").displayModel,undefined);
   assert.equal(option({...env, DEEPSEEK_VISION:"0"}, "deepseek").vision, false);
   assert.equal(option({...env, DEEPSEEK_WEB:"0"}, "deepseek").web, false);
   assert.equal(capabilities({...env, EXPAND_WEB:"0"}).web, false);
