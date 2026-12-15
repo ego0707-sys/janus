@@ -240,6 +240,62 @@ test("RAD-075 的境内回查目标不被模型改成境外转帖站，明确要
   assert.deepEqual(verified(across).map(s => s.url), [home,weibo]);
 });
 
+test("RAD-075 保留广搜和种子，优先核实排在站外结果之后的小红书作品，预算不变", async () => {
+  const queries = [], visits = [], seed = clue("RAD-075").postUrl;
+  const result = await run({
+    input:{text:"回查小红书原帖", clueIds:["RAD-075"], autoSearch:true},
+    plan:{needsSearch:true, queries:["颜值打分","打分量表","贴图求评价"],targetPlatforms:["X"]},
+    methods:{
+      search:async ({query,round}) => {
+        queries.push(query);
+        const links = Array.from({length:6},(_,i) => "https://other.example/" + round + "/" + i);
+        if (query.startsWith("site:xiaohongshu.com ")) links.push(home);
+        return {status:"ok",results:links.map(url => ({url}))};
+      },
+      inspect:async ({url}) => { visits.push(url); return {status:"ok",url,text}; },
+      assess:async ({round,pages}) => ({
+        findings:pages.map(({url}) => positive(url,{relation:url === home ? "original" : "unknown"})),
+        queries:round === 1 ? ["评论求评价","量表求评价"] : []
+      })
+    }
+  });
+  assert.deepEqual(queries,["颜值打分","打分量表","site:xiaohongshu.com 贴图求评价","评论求评价","量表求评价"]);
+  assert.deepEqual(visits.slice(0,2),[seed,home]);
+  assert.equal(visits.length,8);
+  assert.equal(result.stats.traced,1);
+  assert.equal(result.stats.pending,0);
+  assert.equal(result.checks.filter(c => c.stage === "inspect").length,8);
+  assert.equal(result.sources.find(s => s.url === seed).kind,"seed");
+});
+
+test("只有站外材料时保留转载、引文与受限记录，不称已完成站内检索", async () => {
+  const result = await run({
+    input:{text:"核实小红书原帖"},
+    plan:{queries:["量表","site:xiaohongshu.com 贴图"]},
+    findings:[positive(foreign,{relation:"repost",isOriginal:false}),positive(first),positive(second)],
+    pages:{[second]:{status:"restricted",reason:"请登录"}}
+  });
+  assert.equal(result.stats.reposts,1);
+  assert.equal(result.stats.pending,0);
+  assert.ok(result.checks.some(c => c.query === first && c.status === "miss" && c.reason.includes(text)));
+  assert.ok(result.checks.some(c => c.query === second && c.status === "restricted"));
+  assert.ok(result.checks.some(c => c.query === "site:xiaohongshu.com 贴图" && c.status === "miss"));
+  assert.match(result.text,/公开网页搜索未找到 xiaohongshu.com 的作品链接/);
+  assert.doesNotMatch(result.text,/已查站内|站内检索|待复核/);
+});
+
+test("单条、已限定目标域、跨平台及多目标检索保持原查询", async () => {
+  for (const [question,queries] of [
+    ["查小红书原帖",["单条"]],
+    ["查小红书原帖",["site:www.xiaohongshu.com 评分","保留广搜"]],
+    ["跨平台找同款",["评分","模板"]],
+    ["查小红书和微博的同款",["评分","模板"]]
+  ]) {
+    const result = await run({input:{text:question,clueIds:["RAD-075"]},plan:{queries,targetPlatforms:["小红书"]}});
+    assert.deepEqual(result.checks.filter(c => c.stage === "search").map(c => c.query),queries);
+  }
+});
+
 test("目的平台按用户明确要求取并集，忽略引文、转帖来源、链接和模型误报", async () => {
   for (const [question,want] of [
     ["从 X 转发里找小红书原帖", [home]],

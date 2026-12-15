@@ -82,7 +82,10 @@ function targetCheck(text, directory, planned) {
   const explicit = cross ? [] : named.flatMap(([, ...hosts]) => hosts);
   const trace = directory.flatMap(c => domains(c.lookupPlatform || '', domestic));
   const model = planned.join(' '), inferred = domains(model);
-  return (link, relation, supplied = false) => {
+  const targets = explicit.length ? explicit : trace.length ? trace : inland ? [] : inferred;
+  const sites = platforms.filter(([,host]) => targets.includes(host));
+  const site = !cross && sites.length === 1 ? sites[0][1] : '';
+  const target = (link, relation, supplied = false) => {
     const host = new URL(link).hostname;
     if (!postPage(link) || (inland && !within(host,domesticDomains))) return false;
     if (explicit.length) return within(host, explicit);
@@ -93,6 +96,7 @@ function targetCheck(text, directory, planned) {
     if (!inferred.length && /境内|国内/.test(model)) return within(host,domesticDomains);
     return within(host, inferred);
   };
+  return {target, site};
 }
 function relevant(catalog, ids, text) {
   const phrase = norm(text);
@@ -190,14 +194,17 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const {focus,requireImages} = plan;
   const requireComments = plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text);
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions), targetPlatforms = strings(plan.targetPlatforms);
+  const {target, site} = targetCheck(input.text, directory, targetPlatforms);
+  const targetPost = link => target(link, 'original');
+  const scopedQuery = q => site && q.split(/\s+/).some(t => /^site:/i.test(t) && belongs(t.slice(5).toLowerCase(), site));
+  let hasTargetResult = false;
   for (const m of rows(plan.matches)) match(m.id,m.relation,m.reason);
   let queries = strings(plan.queries);
   const results = [];
   while (investigateWeb && round < 2) {
     const todo = [];
     for (const q of queries) {
-      if (searched.has(norm(q))) continue;
-      searched.add(norm(q));
+      if (searched.has(norm(q)) || todo.some(t => norm(t) === norm(q))) continue;
       todo.push(q);
       if (todo.length === (round ? 2 : 3)) break;
     }
@@ -207,6 +214,15 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       check('search','检索计划','failed','没有可执行的检索式或原页');
       break;
     }
+    // Keep a broad query and spend one existing slot on the requested domain.
+    // Never truncate a query to fit the shortest provider limit or stack site filters.
+    if (site && todo.length && searched.size + todo.length > 1 &&
+        !todo.some(scopedQuery) && !checks.some(c => c.stage === 'search' && scopedQuery(c.query))) {
+      const last = todo.length - 1;
+      const scoped = 'site:' + site + ' ' + todo[last];
+      if (!/\bsite:/i.test(todo[last]) && Array.from(scoped).length <= 128) todo[last] = scoped;
+    }
+    for (const q of todo) searched.add(norm(q));
     if (todo.length) await progress('search', round === 1 ? '正在搜索公开来源…' : '正在换一组关键词继续查找…');
     const groups = await batch(todo, async query => {
       const res = await call('search',{query, round, focus});
@@ -215,13 +231,20 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         return [];
       }
       const candidates = res.results.filter(r => url(r?.url));
+      if (site && candidates.some(c => targetPost(c.url))) hasTargetResult = true;
+      else if (scopedQuery(query) && candidates.length) {
+        check('search',query,'miss','公开搜索返回的链接均非目标站作品页，只作补充核查');
+        return candidates;
+      }
       check('search',query,candidates.length ? 'hit' : res.results.length ? 'failed' : 'miss',
         candidates.length ? '返回 ' + candidates.length + ' 个候选链接，须另核原页' : res.results.length ? '没有有效链接' : '已检索，未找到候选');
       return candidates;
     });
     // Round-robin across searches so one broad search cannot consume the entire page budget.
-    const queue = round === 1 ? [...seeds.values()] : [];
+    const queue = [];
     for (let i=0; i<10; i++) for (const g of groups) if (g[i]) queue.push(g[i]);
+    if (site) queue.sort((a,b) => Number(targetPost(b.url)) - Number(targetPost(a.url)));
+    if (round === 1) queue.unshift(...seeds.values());
     const selected = [];
     for (const c of queue) {
       if (pagesSeen.has(key(c.url))) continue;
@@ -239,7 +262,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         check('inspect',candidate.url,page?.status === 'restricted' ? 'restricted' : 'failed',reason);
         const s = seeds.get(key(candidate.url));
         if (s) s.reason = reason;
-        else sources.push({kind:'pending', verified:false, url:candidate.url, title:cut(candidate.title) || '候选页面', reason});
+        else if (!site || targetPost(final || candidate.url)) sources.push({kind:'pending', verified:false, url:candidate.url, title:cut(candidate.title) || '候选页面', reason});
         return null;
       }
       pagesSeen.add(key(final));
@@ -266,7 +289,6 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   // Treat the catalog, submitted material and verified history as exclusions before
   // looking at newly discovered pages. A later catalog match can describe an earlier hit.
   const excluded = new Set(pastEvents);
-  const target = targetCheck(input.text, directory, targetPlatforms);
   for (const item of results) {
     const {p,f} = item;
     item.seed = seeds.has(key(p.requestedUrl)) || seeds.has(key(p.url));
@@ -296,6 +318,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     if (emitted.has(identity)) continue;
     emitted.add(identity);
     const evidence = quoted(p.text,f.evidence) ? cut(f.evidence,180) : '';
+    if (site && !seed && !targetPost(p.url) && !(f.relation === 'repost' && evidence)) {
+      // Keep supporting material in the check log, not in the queue of potential originals.
+      checks.push({stage:'inspect', round:step, query:p.url, status:f.relation ? 'miss' : 'failed',
+        reason:'非目标站作品页，仅作参考。' + (evidence || cut(p.title)), checkedAt:cut(p.checkedAt), publishedAt:cut(p.publishedAt)});
+      continue;
+    }
     const comment = quoted(p.comments,f.commentEvidence) && norm(cut(f.commentEvidence,180)) !== norm(evidence) ? cut(f.commentEvidence,180) : '';
     const visual = !!(rows(input.images).length && f.imageMatch === true && p.image && p.imageHash && url(p.imageUrl));
     const origin = url(f.originalUrl);
@@ -386,6 +414,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const limited = checks.some(c => c.status === 'restricted');
     const incomplete = checks.some(c => c.status === 'failed');
     if (counts.length) lines.push('这次找到 **' + counts.join('、') + '**。');
+    else if (site && !hasTargetResult && !inspected.some(c => targetPost(c.query)) &&
+        searches.some(c => c.status === 'hit' || c.status === 'miss')) {
+      lines.push('公开网页搜索未找到 ' + site + ' 的作品链接，无法据此判断平台内是否存在原帖。');
+    }
     else if (!supplied.length || searches.length) {
       if (sources.some(s => s.originalSeed)) lines.push('已核对你提供的原页，暂未核实新的独立样本。');
       else if (attempted.length && attempted.every(c => c.status === 'restricted')) lines.push('这次可查的来源都受限，暂时无法确认是否有新样本。');
