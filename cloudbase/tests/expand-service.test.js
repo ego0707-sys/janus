@@ -1,0 +1,254 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { database } = require("./memory-db");
+const { handle, service } = require("../functions/expandAgent");
+const { createStore } = require("../functions/expandAgent/store");
+const { loadCatalog } = require("../functions/expandAgent/materials");
+
+const env = { OPENAI_API_KEY:"test-only", XAI_API_KEY:"test-only", OPENAI_MODEL:"gpt-test", XAI_MODEL:"grok-test" };
+const event = { action:"submit", text:"看评论里是否有贴图求评价", model:"gpt", requestId:"request-01", searchWeb:true };
+const jpeg = "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "../../media/rad-075-01.jpg")).toString("base64");
+const ana = "member-a", bob = "member-b";
+const tools = { load:async input => ({ catalog:[], images:input.images, warnings:[], revision:"snapshot" }),
+  investigate:async () => ({ text:"已查未命中", sources:[], checks:[] }) };
+
+function fixture(options = {}) {
+  const db = database();
+  const api = service({ db, env, ...tools, ...options });
+  const ask = (evt, uid = ana) => api.dispatch(uid, evt);
+  return { db, api, ask };
+}
+
+test("caller identity is server-only, anonymous and HTTP calls cannot read or submit", async () => {
+  const db = database();
+  const app = info => ({ database:() => db, auth:() => ({ getUserInfo:() => info }) });
+  for (const info of [{}, { uid:ana, isAnonymous:true }]) {
+    const res = await handle(app(info), { ...event, uid:ana, TCB_UUID:ana, auth:{ uid:ana } }, env);
+    assert.equal(res.error, "auth");
+  }
+  assert.equal((await handle(app({uid:ana}), { ...event, httpMethod:"GET" }, env)).error, "auth");
+  assert.equal((await handle(app({uid:ana}), event, { ...env, EXPAND_ALLOWED_UIDS:bob })).error, "auth");
+  const cap = await handle(app({uid:ana}), { action:"capabilities" }, {});
+  assert.deepEqual(cap, { ok:true, version:"expand-v1", models:[], web:false, searchMode:"auto",
+    modelOptions:["GPT","Grok","DeepSeek"].map(label => ({
+      id:label.toLowerCase(), label, enabled:false, vision:true, web:true
+    })) });
+  assert.equal((await handle(app({uid:ana}), event, {})).error, "unavailable");
+  const capReq = { action:"capabilities" };
+  assert.equal((await handle(app({}), capReq, env, {TCB_UUID:ana})).ok, true);
+  assert.equal((await handle(app({uid:ana}), capReq, env, {TCB_UUID:bob})).error, "auth");
+  assert.equal((await handle(app({uid:ana}), capReq, env, {TCB_ISANONYMOUS_USER:"true"})).error, "auth");
+});
+
+test("input checks: images, clues, text, disabled search, unknown model and malformed IDs", async () => {
+  const { ask } = fixture();
+  for (const patch of [
+    { text:" " }, { text:"X".repeat(4001) }, { images:[jpeg, jpeg, jpeg, jpeg] },
+    { images:["https://example.org"] }, { images:["data:image/png;base64,ZmFrZQ=="] },
+    { clueIds:["DOM-7","DOM-4", "RAD-075","DOM-4"] }, { clueIds:["__proto__"] },
+    { searchWeb:"yes" }, { requestId:{} }, { threadId:null }
+  ]) assert.equal((await ask({ ...event, ...patch })).error, "invalid");
+  assert.equal((await ask({ ...event, model:"custom" })).error, "unavailable");
+  assert.equal((await fixture({ env:{ ...env, EXPAND_WEB:"0" } }).ask(event)).error, "web_unavailable");
+  assert.deepEqual((await ask({ action:"list" })).threads, []);
+});
+
+test("per-model capabilities reject unsupported inputs even with a second full provider enabled", async () => {
+  const { ask } = fixture({env:{ ...env, DEEPSEEK_API_KEY:"fixture", DEEPSEEK_VISION:"0", DEEPSEEK_WEB:"0" }});
+  const cap = await ask({action:"capabilities"});
+  assert.equal(cap.web,true);
+  const request = { ...event, model:"deepseek", web:true, vision:true };
+  assert.equal((await ask(request)).error,"web_unavailable");
+  assert.equal((await ask({ ...request, searchWeb:false, images:[jpeg] })).error,"vision_unavailable");
+  assert.deepEqual((await ask({ action:"list" })).threads, []);
+  const submitted = await ask({ ...request, searchWeb:false });
+  assert.equal(submitted.thread.model,"deepseek");
+});
+
+test("queued submit, progress, duplicate execution, images, restored evidence and per-account isolation", async () => {
+  let started, finish;
+  const gate = new Promise(resolve => { finish = resolve; });
+  const progress = new Promise(resolve => { started = resolve; });
+  let calls = 0;
+  const { ask, db } = fixture({ investigate:async ({ input, history, skills, onProgress }) => {
+    calls++;
+    assert.deepEqual(input.images, [jpeg]);
+    assert.deepEqual(history, []);
+    assert.deepEqual(skills.map(s => s.name), ["已确认"]);
+    await onProgress({ message:"正在核查第 1 页" });
+    started();
+    await gate;
+    return { text:"一条原页", sources:[{ url:"https://post.example/1", evidenceImage:jpeg }] };
+  } });
+  for (const [status, name] of [["draft","草稿"],["published","已确认"]])
+    await db.collection("experience_skills").doc(status).set({ name, status });
+  const input = { ...event, text:"", images:[jpeg] };
+  const [submitted, retry] = await Promise.all([ask(input), ask(input)]);
+  const id = submitted.thread.id, runId = submitted.messages[0].runId;
+  assert.equal(retry.thread.id, id);
+  assert.equal(submitted.thread.status, "queued");
+  assert.equal((await ask({ ...input, text:"changed" })).error, "conflict");
+  assert.equal((await ask({ ...event, requestId:"request-02", threadId:id })).error, "busy");
+  const exec = { action:"execute", threadId:id };
+  const pending = ask(exec);
+  await progress;
+  const concurrent = await ask(exec);
+  assert.equal(concurrent.thread.progress, "正在核查第 1 页");
+  assert.equal(concurrent.thread.status, "running");
+  finish();
+  const done = await pending;
+  assert.equal(done.thread.status, "done");
+  assert.equal(done.messages[1].model, "gpt-test");
+  assert.equal(done.messages[1].sources[0].evidenceRunId, runId);
+  assert.doesNotMatch(JSON.stringify(done), /data:image/);
+  const reopened = service({ db, env });
+  assert.equal((await reopened.dispatch(ana,{action:"list"})).threads[0].id, id);
+  assert.deepEqual(await reopened.dispatch(ana, {action:"get", threadId:id}), done);
+  assert.equal((await ask(input)).messages.length, 2);
+  assert.equal((await ask(exec)).thread.status, "done");
+  assert.equal(calls, 1);
+  assert.deepEqual((await ask({ action:"list" }, bob)).threads, []);
+  for (const req of [exec, {action:"get",threadId:id}, { ...event,threadId:id }, { action:"attachments",runId }])
+    assert.equal((await ask(req, bob)).error, "not_found");
+  for (const evidence of [true,false]) {
+    assert.deepEqual((await ask({action:"attachments",runId,evidence})).images,[jpeg]);
+    assert.equal((await ask({action:"attachments",runId,evidence},bob)).error,"not_found");
+  }
+});
+
+test("timer runs abandoned queue once, keeps context across models and honors daily quota", async () => {
+  const seen = [];
+  const { api, ask } = fixture({ env:{ ...env, EXPAND_DAILY_LIMIT:"2" },
+    investigate:async ({ history, input }) => {
+      seen.push({ history, input });
+      return { text:"只在评论区核查" };
+    }
+  });
+  const id = (await ask(event)).thread.id;
+  await Promise.all([api.tick(), api.tick()]);
+  const second = { ...event, model:"grok", text:"只查有回复分数的样本", threadId:id, requestId:"request-02" };
+  await ask(second);
+  await api.tick();
+  const restored = await ask({ action:"get", threadId:id });
+  assert.deepEqual(restored.messages.map(m => m.model),["gpt","gpt-test","grok","grok-test"]);
+  assert.equal(seen.length, 2);
+  assert.equal(seen[1].history[1].text, "只在评论区核查");
+  assert.equal(seen[1].input.text, second.text);
+  assert.equal((await ask({ ...event, requestId:"request-03" })).error,"quota");
+  assert.equal((await ask(second)).ok, true);
+});
+
+test("a worker that died mid-call expires to failed with no unrequested second charge", async () => {
+  let clock = Date.now();
+  const now = () => clock;
+  const { ask, db, api } = fixture({ now });
+  const threadId = (await ask(event)).thread.id;
+  const store = createStore(db, { now });
+  const job = await store.claim(ana, threadId);
+  clock += 261000;
+  await api.tick();
+  assert.equal(await store.finish(job, {text:"迟到的结果"}), false);
+  const state = await ask({ action:"get", threadId });
+  assert.equal(state.thread.status, "failed");
+  assert.match(state.messages.at(-1).text,/中断/);
+  assert.equal(state.messages.at(-1).checks[0].status, "failed");
+});
+
+test("failed full-catalog check blocks unverified results and strips internal errors", async () => {
+  const { ask } = fixture({ load:async () => { throw new Error("sensitive content"); } });
+  const threadId = (await ask(event)).thread.id;
+  const result = await ask({ action:"execute", threadId });
+  assert.equal(result.thread.status,"failed");
+  assert.doesNotMatch(JSON.stringify(result),/sensitive content/);
+  assert.match(result.messages.at(-1).text,/目录/);
+});
+
+test("real local catalog and RAD-075 pictures are loaded with upload precedence and fixed paths", async () => {
+  const requests = [];
+  async function local(url) {
+    const resource = new URL(url);
+    assert.equal(resource.origin, "https://ego0707-sys.github.io");
+    const file = resource.pathname.slice("/janus/".length);
+    requests.push(file);
+    return new Response(fs.readFileSync(path.join(__dirname, "../..", file)));
+  }
+  const input = { clueIds:["RAD-075"], images:[jpeg] };
+  const data = await loadCatalog(input,AbortSignal.timeout(2000),local);
+  assert.deepEqual(requests,["src/clues.json","update.json","media/rad-075-01.jpg","media/rad-075-02.jpg"]);
+  assert.equal(data.images[0], jpeg);
+  assert.equal(data.catalog.length, require("../../update.json").clueCount);
+  assert.equal(data.revision, require("../../update.json").revision);
+  for (const id of ["DOM-4", "DOM-7", "RAD-075"]) assert.ok(data.catalog.some(c => c.id === id));
+  requests.length = 0;
+  const textOnly = await loadCatalog({ ...input, images:[], vision:false },AbortSignal.timeout(2000),local);
+  assert.deepEqual(requests,["src/clues.json","update.json"]);
+  assert.deepEqual(textOnly.images, []);
+  assert.deepEqual(textOnly.imageRefs, []);
+  assert.equal(textOnly.warnings[0].status, "restricted");
+  assert.equal(textOnly.catalog.length, data.catalog.length);
+  await assert.rejects(loadCatalog({ ...input, clueIds:["RAD-000000"] },AbortSignal.timeout(2000),local));
+  await assert.rejects(loadCatalog(input,AbortSignal.timeout(2000),async url => url.endsWith("update.json")
+    ? new Response(JSON.stringify({...require("../../update.json"),revision:"stale"})) : local(url)), /invalid catalog/);
+});
+
+test("timer runs only on a trusted CloudBase timer invocation", async () => {
+  const db = database();
+  const app = { database:() => db, auth:() => ({getUserInfo:() => ({})}) };
+  const event = { TRIGGER_SRC:"timer", Type:"Timer", TriggerName:"resumeExpand", Time:"2026-12-15T00:00:00Z" };
+  assert.equal((await handle(app,event,env)).error,"auth");
+  assert.deepEqual(await handle(app,event,env,{TRIGGER_SRC:"timer"}),{ok:true});
+  assert.equal((await handle(app,{...event,action:"list"},env,{TRIGGER_SRC:"timer"})).error,"auth");
+});
+
+test("selection fairly alternates DOM-7 and DOM-4 images and labels input order", async () => {
+  const input = { clueIds:["DOM-7","DOM-4"], images:[] };
+  const data = await loadCatalog(input,AbortSignal.timeout(2000),async url =>
+    new Response(fs.readFileSync(path.join(__dirname, "../..", new URL(url).pathname.slice(7)))));
+  assert.deepEqual(data.imageRefs,["DOM-7","DOM-4","DOM-7"]);
+  assert.equal(data.images.length,3);
+  assert.notEqual(data.images[0] === data.images[1],true);
+});
+
+test("same-millisecond writes paginate without dropping a thread or reusing a turn", async () => {
+  const { ask } = fixture({ now:() => 100, env:{ ...env, EXPAND_DAILY_LIMIT:"120" } });
+  for (let i=0;i<81;i++) await ask({ ...event, requestId:"request-"+i });
+  const first = await ask({ action:"list" });
+  const last = await ask({ action:"list", before:first.before });
+  assert.equal(first.threads.length,80);
+  assert.equal(last.threads.length,1);
+  assert.equal(new Set([...first.threads,...last.threads].map(t=>t.id)).size,81);
+  const threadId = last.threads[0].id;
+  await ask({ action:"execute", threadId });
+  for (let i=0;i<20;i++) {
+    await ask({ ...event, requestId:"followup-"+i, threadId });
+    await ask({ action:"execute", threadId });
+  }
+  const recent = await ask({action:"get", threadId});
+  assert.equal(recent.messages.length,40);
+  const start = await ask({action:"get",threadId,before:recent.before});
+  assert.equal(start.messages.length,2);
+  assert.equal(start.before,0);
+});
+
+test("automatic search honors user and provider limits and saves the real selected version", async () => {
+  for (const [text,web,disabled] of [
+    ["解释这句话，不要联网 https://example.org",false], ["只分析已有材料",false],
+    ["不要打开这个链接",false],["严禁联网",false],["别点开链接",false],["do not browse",false],
+    ["请帮我查原帖",false,true],["你能不能联网查一下这条消息？",true],["找同款",true]
+  ]) {
+    let seen;
+    const { ask } = fixture({env:disabled ? {...env, OPENAI_WEB:"0"} : env,
+      investigate:async ({input}) => { seen = input; return {text:"回答"}; }});
+    const {thread,messages} = await ask({...event,text,searchWeb:"auto"});
+    assert.equal(messages[0].requestedVersion,"gpt-test");
+    const result = await ask({action:"execute",threadId:thread.id});
+    assert.equal(result.thread.status,"done");
+    assert.equal(seen.autoSearch,true);
+    assert.equal(seen.web,web,text);
+    assert.equal(result.messages[1].model,"gpt-test");
+  }
+});

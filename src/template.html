@@ -1977,7 +1977,7 @@
       flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
       padding: 28px 3px 4px; margin-inline: -3px;
     }
-    .ex-transcript, .ex-dock { width: min(100%, 840px); margin-inline: auto; }
+    .ex-transcript, .ex-dock { width: min(100%, 780px); margin-inline: auto; }
     .ex-turn { margin-bottom: 26px; font-size: 16px; overflow-wrap: anywhere; line-height: 1.75; }
     .ex-member {
       width: fit-content; max-width: 86%; margin-left: auto; padding: 12px 19px;
@@ -1988,9 +1988,50 @@
     .ex-ref + .ex-preserve { margin-top: 7px; }
     .ex-shell a { color: #5f4233; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #98796594; }
     .ex-shell a:hover { color: var(--accent); }
-    .ex-reply-head { display: flex; align-items: center; gap: 13px; margin-bottom: 13px; line-height: 1.5; }
-    .ex-reply-head .ex-art { flex: none; width: 45px; height: 45px; background-size: 318% auto; background-position: 45% 17%; border-radius: 50%; }
-    .ex-reply-head strong { font-weight: 650; }
+    .ex-reply-head { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; line-height: 1.5; }
+    .ex-reply-head .ex-art { flex: none; width: 32px; height: 32px; background-size: 318% auto; background-position: 45% 17%; border-radius: 50%; }
+    .ex-reply-head strong { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+    .ex-progress { margin: 4px 0 0 3px; }
+    .ex-progress::before {
+      content: ""; display: inline-block; vertical-align: middle; margin-right: 9px;
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ex-progress::before { animation: ex-pulse 1.3s ease-in-out infinite alternate; }
+      @keyframes ex-pulse { from { opacity: .25; } to { opacity: .95; } }
+    }
+    .ex-markdown { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+    .ex-markdown > * + * { margin-top: .9em; }
+    .ex-markdown :is(h2,h3,h4) { font-weight: 650; font-size: 1.08em; line-height: 1.5; letter-spacing: 0; }
+    .ex-markdown h2 { font-size: 1.26em; }
+    .ex-markdown h3 { font-size: 1.14em; }
+    .ex-markdown :is(h2,h3,h4) + * { margin-top: .4em; }
+    .ex-markdown strong { font-weight: 650; }
+    .ex-markdown :is(ul,ol) { padding-left: 1.6em; }
+    .ex-markdown li { padding-left: .2em; }
+    .ex-markdown li + li { margin-top: .3em; }
+    .ex-markdown blockquote { border-left: 3px solid #bfb6a8; padding-left: 1em; color: #575149; }
+    .ex-markdown hr { border: 0; border-top: 1px solid var(--rule); }
+    .ex-markdown code { font: .9em/1.6 ui-monospace, Menlo, monospace; background: #e8e4de; border-radius: 5px; padding: 2px 5px; }
+    .ex-markdown pre { overflow-x: auto; padding: 14px 16px; background: #faf9f7; border-radius: 13px; }
+    .ex-markdown pre code { background: transparent; padding: 0; }
+    .ex-markdown .ex-md-plain { white-space: pre-wrap; font: inherit; background: transparent; padding: 0; }
+    .ex-md-table { overflow-x: auto; }
+    .ex-md-table table { width: 100%; font-size: .94em; border-collapse: collapse; }
+    .ex-md-table :is(th,td) { text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); padding: 9px 13px 9px 0; min-width: 6em; }
+    .ex-md-table th { font-weight: 600; }
+    .ex-source-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .ex-shell .ex-source-links a {
+      font-size: 12px; line-height: 1.7; padding: 3px 10px; text-decoration: none; color: #544d45;
+      background: #eae5dd; border-radius: 15px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .ex-shell .ex-source-links a:hover { background: #e1dbd0; }
+    .ex-information { margin-top: 13px; border-top: 1px solid var(--rule); }
+    .ex-information summary { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .ex-source p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ex-shell .ex-member .ex-thumb img { width: 90px; height: 90px; border-radius: 10px; }
+    .ex-shell .ex-member .ex-thumb { margin: 3px 4px 2px 0; }
+    .ex-shell .ex-member [data-ex="photos"] { padding-inline: 0; font-size: 14px; }
     .ex-progress, .ex-turn small, .ex-shell .ex-hint { display: block; font-size: 13px; color: var(--muted); }
     .ex-headline { margin-bottom: 9px; font-size: 18px; font-weight: 650; line-height: 1.6; }
     .ex-turn details { margin-top: 12px; }
@@ -2018,20 +2059,26 @@
     .ex-main.is-empty #expand-input { min-height: 71px; }
     .ex-shell #expand-input::placeholder { color: #746f69; opacity: 1; }
     .ex-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-    .ex-model { position: relative; margin-left: auto; }
-    .ex-shell .ex-model-btn { background: #f4f4f3; font-weight: 550; padding-inline: 14px; }
-    .ex-model-btn svg { width: 16px; }
+    .ex-model { position: relative; min-width: 0; margin-left: auto; }
+    .ex-shell .ex-model-btn {
+      max-width: 100%; gap: 7px; padding: 8px 12px; border-radius: 22px;
+      font-size: 14px; font-weight: 550; background: #f6f5f2; color: #37332e;
+    }
+    .ex-model-btn svg { width: 15px; color: var(--muted); }
     .ex-model-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
     .ex-menu {
-      width: 222px; padding: 7px; position: absolute; bottom: calc(100% + 13px); right: 0;
-      border-radius: 14px; border: 1px solid #2e231918; background: #fff; box-shadow: 0 5px 16px #2e231919;
+      width: min(264px, calc(100cqw - 50px)); max-height: min(360px, 42vh); padding: 6px;
+      position: absolute; bottom: calc(100% + 10px); right: 0; z-index: 4; overflow-y: auto;
+      border-radius: 16px; border: 1px solid #2e231919; background: #fff;
+      box-shadow: 0 12px 32px #2e231912, 0 2px 6px #2e23190d;
     }
-    .ex-menu .ex-choice { display: flex; width: 100%; justify-content: space-between; padding: 9px 12px; }
-    .ex-menu .ex-hint { padding: 6px 12px; }
-    .ex-menu .ex-hint:last-child { padding-top: 10px; margin-top: 7px; border-top: 1px solid var(--rule); }
+    .ex-menu .ex-choice { display: flex; width: 100%; justify-content: space-between; padding: 10px 12px; font-size: 14px; }
+    .ex-menu .ex-choice span { overflow-wrap: anywhere; font-weight: 550; }
+    .ex-menu .ex-choice svg { width: 17px; color: var(--accent); }
+    .ex-menu .ex-hint { padding: 9px 12px; }
+    .ex-menu .ex-choice small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
     .ex-shell .ex-send { border-radius: 50%; width: 42px; height: 42px; background: #292827; color: white; font-size: 20px; margin-left: 6px; }
     .ex-shell .ex-send:enabled:hover { background: #0c0b0a; }
-    .ex-shell .ex-web[aria-pressed="true"] { color: #813126; background: #f9f0eb; }
     .ex-shell .ex-attachments { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 2px 12px; }
     .ex-attachments:empty { display: none; }
     .ex-chip { display: inline-flex; align-items: center; max-width: 100%; border-radius: 10px; background: #f5f2ee; overflow: hidden; }
@@ -2064,7 +2111,7 @@
       .ex-controls { gap: 3px; }
       .ex-controls .ex-label { display: none; }
       .ex-composer { padding: 13px 10px 10px; }
-      .ex-shell .ex-web, .ex-shell .ex-picker { padding: 0; width: 36px; height: 36px; font-size: 16px; }
+      .ex-shell .ex-picker { padding: 0; width: 36px; height: 36px; font-size: 16px; }
       .ex-shell .ex-model-btn { padding: 7px 10px; }
       .ex-shell .ex-send { width: 38px; height: 38px; margin-left: 2px; }
       .ex-turn, .ex-shell #expand-input { font-size: 16px; }
@@ -4555,6 +4602,159 @@
       else location.hash = path || "expand";
     }
 
+    // BEGIN expand markdown
+    function renderExpandMarkdown(text, allowedUrls = []) {
+      const source = String(text ?? "").replace(/\r\n?/g, "\n");
+      // Long answers remain readable without turning every delimiter into a DOM node.
+      const plain = () => '<pre class="ex-md-plain">' + esc(source) + '</pre>';
+      if (source.length > 65536) return plain();
+      const lines = source.split("\n");
+      if (lines.length > 1500) return plain();
+
+      // Only URLs supplied by the verifier can produce an href. Never fetch model images.
+      const links = new Map();
+      for (const raw of allowedUrls || []) {
+        if (typeof raw !== "string" || raw.length > 4096 || !/^https?:\/\//i.test(raw) || /[\s\x00-\x1f\x7f"<>\\]/.test(raw)) continue;
+        try {
+          const u = new URL(raw);
+          if (!u.username && !u.password) links.set(raw, u.href);
+        } catch { /* Invalid evidence stays plain text. */ }
+      }
+      function link(label, url, image = false) {
+        const href = !image && links.get(url);
+        if (href) return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label || url) + '</a>';
+        return label && label !== url ? esc(label) + "（" + esc(url) + "）" : esc(url);
+      }
+
+      const tags = { "*":"em", "_":"em", "**":"strong", "__":"strong", "~~":"del" };
+      let budget = 4000;
+      // Tokenize original text once. Never reparse generated tags, link labels or code.
+      function inline(line) {
+        const tokens = /\\[\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]|`([^`]+)`|(!?)\[((?:\\.|[^\[\]\\]){0,256})\]\(((?:[^\s()]|\([^\s()]*\)){1,4096})\)|https?:\/\/[^\s<>"`*，。！？；、（）【】]+|\*{1,3}|_{1,3}|~~/gi;
+        const parts = [], stack = [];
+        let last = 0;
+        if (--budget < 0) return "";
+        for (const match of line.matchAll(tokens)) {
+          if (--budget < 0) return "";
+          const [token, code, image, label, url] = match, pos = match.index;
+          if (pos > last) parts.push(esc(line.slice(last, pos)));
+          last = pos + token.length;
+          if (token[0] === "\\") parts.push(esc(token[1]));
+          else if (code !== undefined) parts.push("<code>" + esc(code) + "</code>");
+          else if (url !== undefined) parts.push(link(label.replace(/\\([\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e])/g, (_, ch) => ch), url, !!image));
+          else if (/^https?:/i.test(token)) {
+            let end = token.length;
+            while (end && /[.,;:!?\])]/.test(token[end-1])) end--;
+            parts.push(link("", token.slice(0, end)), esc(token.slice(end)));
+          } else {
+            const prev = line[pos-1] || "", next = line[last] || "";
+            if (token[0] === "_" && /\w/.test(prev) && /\w/.test(next)) { parts.push(token); continue; }
+            let run = token;
+            while (run) {
+              const mark = stack.at(-1);
+              if (mark && run.startsWith(mark.token) && /\S/.test(prev) && pos > mark.end) {
+                stack.pop();
+                const tag = tags[mark.token];
+                parts[mark.index] = "<" + tag + ">";
+                parts.push("</" + tag + ">");
+                run = run.slice(mark.token.length);
+              } else {
+                const open = run.slice(0, 2);
+                if (/\S/.test(next) && stack.length < 6) stack.push({ token:open, index:parts.length, end:last });
+                parts.push(open);
+                run = run.slice(open.length);
+              }
+            }
+          }
+        }
+        return parts.join("") + esc(line.slice(last));
+      }
+
+      function cells(line) {
+        const row = [], body = line.trim().replace(/^\||\|$/g, "");
+        let cell = "", code = false;
+        for (let i = 0; i < body.length; i++) {
+          const ch = body[i];
+          if (ch === "\\" && i+1 < body.length) { cell += ch + body[++i]; continue; }
+          if (ch === "`") code = !code;
+          if (ch === "|" && !code) { row.push(cell.trim()); cell = ""; }
+          else cell += ch;
+        }
+        return row.concat(cell.trim());
+      }
+      const html = [], paragraph = [];
+      function flush() {
+        if (paragraph.length) html.push("<p>" + paragraph.join("<br>") + "</p>");
+        paragraph.length = 0;
+      }
+      const listItem = /^(?:[-+*]\s+|(\d{1,6})(?:[.)]\s+|、\s*))(.+)$/;
+      for (let i = 0; i < lines.length;) {
+        const line = lines[i++].trim();
+        if (!line) { flush(); continue; }
+        const fence = /^(\x60{3,}|~{3,})/.exec(line);
+        if (fence) {
+          flush();
+          const code = [];
+          while (i < lines.length) {
+            const part = lines[i++];
+            if (part.trim() === fence[1]) break;
+            code.push(part);
+          }
+          html.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>");
+          continue;
+        }
+        const heading = /^(#{1,6})\s+(.+)$/.exec(line);
+        if (heading) {
+          flush();
+          const tag = "h" + Math.min(4, heading[1].length + 1);
+          html.push("<" + tag + ">" + inline(heading[2]) + "</" + tag + ">");
+          continue;
+        }
+        if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) { flush(); html.push("<hr>"); continue; }
+        if (line.startsWith(">")) {
+          flush();
+          const quote = [inline(line.slice(1).trim())];
+          while (lines[i]?.trim().startsWith(">")) quote.push(inline(lines[i++].trim().slice(1).trim()));
+          html.push("<blockquote>" + quote.join("<br>") + "</blockquote>");
+          continue;
+        }
+        let item = listItem.exec(line);
+        if (item) {
+          flush();
+          const ordered = !!item[1], tag = ordered ? "ol" : "ul";
+          const start = ordered && Number(item[1]) !== 1 ? ' start="' + Number(item[1]) + '"' : "";
+          html.push("<" + tag + start + ">");
+          while (item && !!item[1] === ordered) {
+            html.push("<li>" + inline(item[2]) + "</li>");
+            item = listItem.exec(lines[i]?.trim() || "");
+            if (item && !!item[1] === ordered) i++;
+          }
+          html.push("</" + tag + ">");
+          continue;
+        }
+        if (line.includes("|") && lines[i]?.includes("|")) {
+          const header = cells(line), separator = cells(lines[i]);
+          if (header.length <= 32 && header.length === separator.length && separator.every(cell => /^:?-+:?$/.test(cell))) {
+            flush();
+            i++;
+            html.push('<div class="ex-md-table"><table><thead><tr>', ...header.map(s => '<th scope="col">' + inline(s) + '</th>'), '</tr></thead><tbody>');
+            while (lines[i]?.includes("|")) {
+              const row = cells(lines[i]);
+              if (row.length !== header.length) break;
+              html.push("<tr>", ...row.map(s => "<td>" + inline(s) + "</td>"), "</tr>");
+              i++;
+            }
+            html.push("</tbody></table></div>");
+            continue;
+          }
+        }
+        paragraph.push(inline(line));
+      }
+      flush();
+      return budget < 0 ? plain() : html.join("");
+    }
+    // END expand markdown
+
     function expandChrome() {
       document.title = "线索扩线 · 红孩子";
       return `
@@ -4586,8 +4786,8 @@
         conflict: "这次提交与先前记录不一致，请先核对历史，再编辑后发送。",
         invalid: "请检查线索编号、提问和图片格式，图片合计不能超过 2 MB。",
         vision_unavailable: "当前模型不支持截图，请选择支持图片的模型或移除截图。",
-        web_unavailable: "当前模型不支持搜索，请关闭联网或切换模型。",
-        model_changed: "模型配置已变更，草稿已保留。请在模型菜单中刷新列表，再重新选择。",
+        web_unavailable: "当前模型不支持搜索，请选择支持网页检索的模型。",
+        model_changed: "模型配置已变更，草稿已保留。请重新选择模型。",
         unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
       };
       const path = {
@@ -4596,7 +4796,6 @@
         compose: "M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M18 3l3 3-10 10-4 1 1-4Z",
         search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.2 5.3L21 21",
         folder: "M4 5h5l2 2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
-        web: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.3 4-5.3 16 0 20 5.3-4 5.3-16 0-20Z",
         send: "M12 21V4m-8 8 8-8 8 8", down: "m6 9 6 6 6-6", tick: "m4 12 5 5L20 6",
         close: "M5 5l14 14M5 19 19 5", copy: "M5 7H3v14h14v-2M7 3h14v14H7Z",
         retry: "M20 5v6h-6m6 0a8 8 0 1 0-1.6 6"
@@ -4608,14 +4807,14 @@
       const legacyActions = { list:"expand_list", get:"expand_get", submit:"expand_submit" };
       const keyOf = t => t.legacy ? legacyKey + "-" + t.start : "v1-" + t.id;
       const personal = uid => ({
-        uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", online:true, threads:[],
+        uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", autoSearch:false, threads:[],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
         pending: false, fold: false, preview: null,
         listBefore: 0, messagesBefore: 0, listing: false, paging: false
       });
       let s = personal("");
-      let epoch = 0, timer = null, picker = new Set();
+      let epoch = 0, timer = null, picker = new Set(), modelRequest = 0;
       const draft = () => {
         if (!s.drafts.has(s.key)) s.drafts.set(s.key, { text: "", images: [], ids: [], requestId: "" });
         return s.drafts.get(s.key);
@@ -4624,8 +4823,17 @@
       const legacy = () => !!s.active?.legacy || (!s.active && s.ready && !s.modern && s.legacyReady);
       const selectedModel = () => !legacy() && s.models.includes(s.model) ? s.options.get(s.model) : null;
       const needsChoice = () => !!draft().rejected || (draft().revision !== undefined && draft().revision !== selectedModel()?.revision);
+      function rejectedModel(id) {
+        const { model, rejected } = draft(), option = s.options.get(id);
+        return rejected && model === id && (rejected === option || rejected.revision && rejected.revision === option?.revision);
+      }
       const canAttach = () => legacy() || !!selectedModel()?.vision;
-      const canSearch = () => !!selectedModel()?.web;
+      function offlineOnly(text) {
+        const compact = text.replace(/\s+/g,"").replace(/能不能(?=联网|上网|搜索|检索)/g,"能否");
+        return /(?:不要|不用|请勿|无需|别|禁止|严禁|不许|不得|不必|不允许|不能|不准|不需要|不)(?:再|去|进行|使用|做|主动|自行|直接|帮我)*(?:联网|上网|搜索|检索|查网|用网络|(?:访问|打开|点开|浏览|读取|抓取)(?:这个|这些|该|提供的|此|任何|外部|公开)*(?:网址|链接|网络|外网|网站|网页|原页|原帖))/.test(compact)
+          || /(?:仅|只)(?:根据|依据|基于|看|用|分析|参考)(?:我|已|已有|本次|当前|现有|给出|上传|提供|的|给你|这|些|张|条|份|下面|以下|上述|上面)*(?:材料|资料|文字|内容|截图|文本|图片|原文|对话)/.test(compact)
+          || /\b(?:offline only|do not (?:search|browse)|no web search)\b/i.test(text.replace(/\s+/g," "));
+      }
       const locked = () => s.sending || s.reading || s.loading;
       const canSend = () => s.ready && !locked() && !s.pending && !s.restoring &&
         (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach());
@@ -4684,10 +4892,9 @@
                     ${btn("attach", "plus", "上传截图")}
                     <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp" multiple hidden />
                     ${btn("pick", "folder", "选取线索", "ex-picker")}
-                    ${btn("web", "web", "联网搜索", "ex-web")}
-                    <div class="ex-model" style="min-width:0">
-                      <button type="button" class="ex-model-btn" id="ex-model" data-ex="model" aria-expanded="false" aria-controls="ex-menu" style="max-width:100%" disabled>连接中</button>
-                      <div class="ex-menu" id="ex-menu" aria-label="选择模型" style="max-height:48vh;overflow-y:auto" hidden></div>
+                    <div class="ex-model">
+                      <button type="button" class="ex-model-btn" id="ex-model" data-ex="model" aria-expanded="false" aria-controls="ex-menu" disabled>连接中</button>
+                      <div class="ex-menu" id="ex-menu" role="group" aria-label="选择模型" hidden></div>
                     </div>
                     <button type="button" class="ex-icon ex-send" data-ex="send" data-expand-send title="发送" aria-label="发送" disabled>${icon("send")}</button>
                   </div>
@@ -4738,8 +4945,20 @@
         if (/^grok(?:-[\w.-]+)?$/i.test(id)) return "Grok";
         return modelId(id) ? id : fallback;
       }
-      function configureModels(cap) {
+      function formatModel(id, model, label) {
+        const name = modelLabel(label) || showModel(id);
+        const raw = typeof model === "string" ? model.trim().slice(0,160) : "";
+        if (!raw || name.toLowerCase() === raw.toLowerCase()) return name || "红孩子";
+        const family = /^(gpt|grok|deepseek)-(.+)$/i.exec(raw);
+        if (family && (!name || name.toLowerCase() === family[1].toLowerCase())) {
+          const prefix = {gpt:"GPT-", grok:"Grok ", deepseek:"DeepSeek "}[family[1].toLowerCase()];
+          return prefix + family[2].replace(/(^|-)([a-z])/g, (_, gap, letter) => (gap ? " " : "") + letter.toUpperCase());
+        }
+        return !name || raw.toLowerCase().startsWith(name.toLowerCase()) ? raw : name + " · " + raw;
+      }
+      function configureModels(cap, initial = true) {
         // Only the enabled ID list authorizes a submission. Extra options are display-only.
+        s.autoSearch = cap.searchMode === "auto";
         s.models = [...new Set(rows(cap.models).filter(modelId))];
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
@@ -4751,45 +4970,49 @@
           const originalApi = !Array.isArray(cap.modelOptions);
           s.options.set(id, {
             label:modelLabel(option?.label) || showModel(id),
+            model:typeof option?.model === "string" ? option.model.trim().slice(0,160) : "",
             revision:typeof option?.revision === "string" && /^[a-f0-9]{64}$/i.test(option.revision) ? option.revision : "",
             vision:originalApi || option?.vision === true,
             web:cap.web === true && (originalApi || option?.web === true)
           });
         }
         // A missing former choice must not turn a draft into a request to another provider.
-        if (!s.model && !s.active) s.model = s.models[0] || "";
+        if (initial && !s.model && !s.active) s.model = s.models[0] || "";
+      }
+      async function refreshModels() {
+        if (!s.ready || !s.modern || legacy()) return;
+        const n = epoch, request = ++modelRequest;
+        const cap = await call("capabilities");
+        if (!valid(n) || request !== modelRequest || s.sending || !cap.ok || cap.version !== "expand-v1") return;
+        configureModels(cap, false);
+        updateControls();
       }
       function modelMenu(old) {
-        const hint = old ? "旧版对话沿用原服务" : s.models.length ? "从下一条消息生效" : "暂无可用模型";
-        let html = '<small class="ex-hint">选择模型</small>';
-        if (!old) for (const [id, option] of s.options) {
-          const enabled = s.models.includes(id) && option !== draft().rejected;
-          const selected = enabled && id === s.model && !needsChoice();
-          const features = enabled ? [option.vision ? "识图" : "纯文字", option.web && "联网"].filter(Boolean).join(" · ") : "未启用";
-          html += `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" ${enabled ? "" : "disabled"}>
-            <span class="ex-clip" title="${esc(option.label)}">${esc(option.label)}<small class="ex-hint" style="padding:0;border:0;margin:0">${features}</small></span>${selected ? icon("tick") : ""}</button>`;
-        }
-        if (!old && s.modern) html += '<button type="button" class="ex-choice" data-ex="refresh">刷新模型列表</button>';
-        return html + `<small class="ex-hint">${hint}</small>`;
+        if (old) return '<small class="ex-hint">旧版对话沿用原服务</small>';
+        return s.models.map(id => {
+          const option = s.options.get(id);
+          if (rejectedModel(id)) return "";
+          const selected = id === s.model && !needsChoice();
+          const title = formatModel(id, option.model, option.label);
+          const features = [option.vision ? "文字与图片" : "文字", option.web && "网页检索"].filter(Boolean).join(" · ");
+          return `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" title="${esc(option.model || title)}">
+            <span>${esc(title)}<small>${features}</small></span>${selected ? icon("tick") : ""}</button>`;
+        }).join("") || '<small class="ex-hint">暂无可用模型</small>';
       }
       function updateControls() {
         const shell = $("ex-shell"), input = $("expand-input"), old = legacy();
         const current = selectedModel(), d = draft();
-        // Pin the destination as soon as the draft has content, before any reconnect or history switch.
-        if (s.ready && !s.loading && current && d.revision === undefined && (d.text || d.images.length || d.ids.length)) {
+        // Keep the displayed route even for an idle composer. Only an explicit choice accepts a changed route.
+        if (s.ready && !s.loading && current && d.revision === undefined) {
           d.model = s.model;
           d.revision = current.revision;
         }
-        const selected = !s.ready ? "连接中" : current && !needsChoice() ? current.label : "选择模型";
-        const web = shell.querySelector('[data-ex="web"]');
-        const allowWeb = s.ready && canSearch();
-        web.disabled = !allowWeb || locked();
-        web.setAttribute("aria-pressed", String(allowWeb && s.online));
-        web.title = !allowWeb ? "当前模型不支持联网搜索" : s.online ? "关闭联网搜索" : "开启联网搜索";
+        const selected = !s.ready ? "连接中" : current && !needsChoice() ? formatModel(s.model, current.model, current.label) : "选择模型";
         $("ex-model").innerHTML = `<span class="ex-clip">${esc(selected)}</span>` + icon("down");
-        $("ex-model").title = selected;
+        $("ex-model").title = current && !needsChoice() && current.model || selected;
         $("ex-model").disabled = !s.ready || locked();
-        $("ex-menu").innerHTML = modelMenu(old);
+        const menu = $("ex-menu"), content = modelMenu(old);
+        if (menu.innerHTML !== content) menu.innerHTML = content;
         const newOK = s.ready;
         shell.querySelectorAll('[data-ex="new"]').forEach(b => {
           b.disabled = !newOK || s.sending || s.reading;
@@ -4900,13 +5123,24 @@
             ${!legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
           </article>`;
         }
-        const title = modelLabel(m.modelLabel) || showModel(m.requestedModel, showModel(m.model, "红孩子"));
+        // Past replies keep their own returned model, even after an alias changes.
+        const title = formatModel(m.requestedModel, m.model || m.requestedVersion, m.modelLabel);
+        const verified = rows(m.sources).filter(item => item.verified === true || item.originalSeed === true || item.kind === "topic");
+        const urls = verified.map(item => item.url);
+        const citations = verified.slice(0,5).map((item, index) => {
+          try {
+            const host = new URL(item.url).hostname.replace(/^www\./, "");
+            return link(item.url, (index + 1) + " · " + (item.platform || host));
+          } catch { return ""; }
+        }).join("");
+        const evidence = details(m);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(m.model || "")}">${esc(title)}</strong></div>
-          <div class="ex-preserve${error ? " ex-error" : ""}">${esc(textOf(m))}</div>
-          ${details(m)}
+          <div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
+          ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}
+          ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}<span role="status"></span></div>
         </article>`;
@@ -4920,16 +5154,32 @@
         const waiting = s.pending || s.sending;
         $("ex-main").classList.toggle("is-empty", !(s.messages.length || waiting || s.loading));
         const earlier = s.messagesBefore ? `<button type="button" data-ex="more-messages" ${s.paging ? "disabled" : ""}>${s.paging ? "正在读取…" : "加载更早消息"}</button>` : "";
-        log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<div class="ex-reply-head" role="status">
-          <span class="ex-art" aria-hidden="true"></span><div><strong>${esc(showModel(s.sending ? s.model : s.active?.model, "红孩子"))}</strong>
-          <span class="ex-progress">${esc(s.sending ? "正在提交…" : s.loading ? "正在读取对话…" : s.active?.progress || "已提交，等待回复…")}</span></div></div>` : "");
+        const wasWaiting = !!log.querySelector("[data-ex-pending]");
+        const wasStreaming = !!log.querySelector("[data-ex-preview]");
+        const pending = s.messages.at(-1), id = s.sending ? s.model : s.active?.model;
+        const option = s.options.get(id);
+        const name = s.loading ? "正在读取对话…" :
+          formatModel(id, pending?.requestedVersion || option?.model, pending?.modelLabel || option?.label);
+        const progress = s.sending ? "正在提交…" : s.active?.progress || "已提交，等待回复…";
+        const preview = s.pending && !s.loading && !s.sending && !legacy() && typeof s.active?.preview === "string" ?
+          s.active.preview.slice(0,12000) : "";
+        log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<article class="ex-turn" data-ex-pending>
+          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong>${esc(name)}</strong></div>
+          ${preview ? `<div class="ex-markdown" data-ex-preview aria-busy="true">${renderExpandMarkdown(preview)}</div>` : ""}
+          ${s.loading ? "" : `<span class="ex-progress" role="status">${esc(progress)}</span>`}</article>` : "");
         if (!scroll) {
           const details = log.querySelectorAll("details");
           const offset = prepend ? details.length - open.length : 0;
           details.forEach((el,i) => { el.open = !!open[i-offset]; });
         }
         if (prepend) box.scrollTop = oldTop + box.scrollHeight - oldHeight;
-        else if (follow) box.scrollTop = box.scrollHeight;
+        else if (follow) {
+          // A long completed answer should start in view. Never move a reader who scrolled up.
+          const reply = log.lastElementChild;
+          if (!scroll && wasWaiting && !wasStreaming && !waiting && reply && reply.offsetHeight > box.clientHeight * .8) {
+            box.scrollTop += reply.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
+          } else box.scrollTop = box.scrollHeight;
+        }
         updateControls();
       }
       function chips() {
@@ -5113,12 +5363,12 @@
             apply(result, old);
             if (!s.pending) { notice(); return; }
           }
-          if (round >= 80 || result.error === "auth") {
+          if (round >= 110 || result.error === "auth") {
             notice("暂时没能取得最新回复，可稍后再查看。", "load");
             return;
           }
           poll(n, round + 1);
-        }, round < 10 ? 2500 : round < 30 ? 5000 : 10000);
+        }, s.active?.preview ? 900 : s.autoSearch && round < 12 ? 1400 : round < 18 ? 2500 : round < 38 ? 5000 : 10000);
       }
       async function select(t) {
         if (s.sending || s.reading) return;
@@ -5210,9 +5460,12 @@
         if (old) {
           payload.text = [d.ids.map(id => id + " " + (clue(id)?.title || "")).join("\n"), text].filter(Boolean).join("\n");
           payload.displayName = displayNameOf(currentUser);
+          if (offlineOnly(text)) payload.searchWeb = false;
         } else {
           if (!d.requestId) d.requestId = crypto.randomUUID();
-          Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb:canSearch() && s.online, model:s.model });
+          // Auto-capable services interpret the full request, including an explicit offline instruction.
+          const searchWeb = s.autoSearch ? "auto" : selectedModel().web && !offlineOnly(text);
+          Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb, model:s.model });
           if (d.revision) payload.modelRevision = d.revision;
         }
         notice();
@@ -5231,7 +5484,13 @@
           const message = known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
           const retry = old || ["busy","conflict"].includes(data.error) ? "load" : !known || data.error === "unavailable" ? "submit" : "";
           notice(message, retry);
+          if (!old && data.error === "model_changed") void refreshModels();
           return;
+        }
+        // Reuse only the submitting member's in-memory previews until the thread changes.
+        const sent = !old && received(data).filter(member).at(-1);
+        if (sent?.runId && sent.hasImage && payload.images.length) {
+          s.preview = { key:sent.runId + ":-1", loading:false, images:payload.images };
         }
         s.drafts.delete(s.key);
         if (old && !received(data).length) data.messages = [...s.oldMessages, s.messages.at(-1)];
@@ -5318,16 +5577,12 @@
           notice();
           chips();
           input.focus();
-        } else if (a === "web" && canSearch() && !locked()) {
-          s.online = !s.online;
-          d.requestId = "";
-          notice();
-          updateControls();
         } else if (a === "model") {
           const menu = $("ex-menu");
           menu.hidden = !menu.hidden;
-          b.setAttribute("aria-expanded", String(!menu.hidden));
-        } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && d.rejected !== s.options.get(v)) {
+          $("ex-model").setAttribute("aria-expanded", String(!menu.hidden));
+          if (!menu.hidden) void refreshModels();
+        } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && !rejectedModel(v)) {
           s.model = d.model = v;
           d.revision = s.options.get(v).revision;
           d.rejected = null;
@@ -5390,7 +5645,6 @@
           $("ex-history").innerHTML = '<button type="button" class="ex-wide" data-open-login>登录查看历史对话</button>';
           $("ex-model").innerHTML = "选择模型" + icon("down");
           $("ex-menu").innerHTML = '<small class="ex-hint">登录后查看可用模型</small>';
-          $("ex-shell").querySelector('[data-ex="web"]').disabled = true;
           $("ex-model").disabled = false;
           $("ex-shell").querySelector("[data-expand-send]").disabled = false;
           return;
