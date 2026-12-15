@@ -4834,8 +4834,9 @@
           || /(?:仅|只)(?:根据|依据|基于|看|用|分析|参考)(?:我|已|已有|本次|当前|现有|给出|上传|提供|的|给你|这|些|张|条|份|下面|以下|上述|上面)*(?:材料|资料|文字|内容|截图|文本|图片|原文|对话)/.test(compact)
           || /\b(?:offline only|do not (?:search|browse)|no web search)\b/i.test(text.replace(/\s+/g," "));
       }
-      const locked = () => s.sending || s.reading || s.loading;
-      const canSend = () => s.ready && !locked() && !s.pending && !s.restoring &&
+      const openingHistory = () => s.loading || s.restoring;
+      const locked = () => s.sending || s.reading || openingHistory();
+      const canSend = () => s.ready && !locked() && !s.pending &&
         (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach());
       const clue = id => {
         try { return typeof id === "string" && findClue(id) || null; } catch (_) { return null; }
@@ -5003,7 +5004,7 @@
         const shell = $("ex-shell"), input = $("expand-input"), old = legacy();
         const current = selectedModel(), d = draft();
         // Keep the displayed route even for an idle composer. Only an explicit choice accepts a changed route.
-        if (s.ready && !s.loading && current && d.revision === undefined) {
+        if (s.ready && !openingHistory() && current && d.revision === undefined) {
           d.model = s.model;
           d.revision = current.revision;
         }
@@ -5026,11 +5027,11 @@
         $("expand-file").disabled = attach.disabled;
         $("expand-file").multiple = !old;
         $("expand-file").accept = "image/jpeg,image/png,image/webp" + (old ? ",image/gif" : "");
-        input.disabled = s.sending || (s.ready && !old && !s.models.length);
+        input.disabled = s.sending || openingHistory() || (s.ready && !old && !s.models.length);
         input.placeholder = canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
         shell.querySelector("[data-expand-send]").disabled = !canSend() || !(draft().text.trim() || draft().images.length || draft().ids.length);
         $("ex-mode").textContent = old ? (s.memoryOnly ? "对话仅在本次访问分组，原服务仍沿用连续上下文。" : "对话在本机分组，原服务仍沿用连续上下文。") :
-          !s.ready ? "" : !s.models.length ? "暂无可用模型，仅可查看已有对话。" :
+          !s.ready || openingHistory() ? "" : !s.models.length ? "暂无可用模型，仅可查看已有对话。" :
           !current ? "原模型不可用，请选择模型后继续。" :
           needsChoice() ? "请重新选择模型，确认草稿的接收方。" :
           !current.vision && draft().images.length ? submitErrors.vision_unavailable :
@@ -5156,7 +5157,7 @@
         const earlier = s.messagesBefore ? `<button type="button" data-ex="more-messages" ${s.paging ? "disabled" : ""}>${s.paging ? "正在读取…" : "加载更早消息"}</button>` : "";
         const wasWaiting = !!log.querySelector("[data-ex-pending]");
         const wasStreaming = !!log.querySelector("[data-ex-preview]");
-        const pending = s.messages.at(-1), id = s.sending ? s.model : s.active?.model;
+        const pending = s.messages.at(-1), id = s.sending && !legacy() ? s.model : s.active?.model;
         const option = s.options.get(id);
         const name = s.loading ? "正在读取对话…" :
           formatModel(id, pending?.requestedVersion || option?.model, pending?.modelLabel || option?.label);
@@ -5373,7 +5374,7 @@
       async function select(t) {
         if (s.sending || s.reading) return;
         const previous = draft();
-        if (!legacy() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
+        if (!legacy() && !openingHistory() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
         const n = ++epoch;
         clearTimeout(timer);
         clearPreview();
@@ -5381,7 +5382,9 @@
         s.messagesBefore = 0;
         s.key = t ? keyOf(t) : "";
         s.active = t;
+        // Never inherit another conversation's provider while reading or retrying this one.
         if (draft().model) s.model = draft().model;
+        else if (t && !t.legacy) s.model = modelId(t.model) ? t.model : "";
         s.messages = [];
         s.pending = s.restoring = false;
         s.loading = !!t;
@@ -5530,7 +5533,7 @@
         } else if (a === "open") {
           const t = s.threads.find(item => keyOf(item) === v);
           if (t) select(t);
-        } else if (a === "refresh" && !locked()) {
+        } else if (a === "refresh" && !s.sending && !s.reading && !s.loading) {
           closeMenu();
           notice();
           connect();
