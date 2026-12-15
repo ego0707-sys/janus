@@ -442,6 +442,100 @@ test("history restores dynamic providers, preserves archived model labels and re
   assert.equal(submissions(p)[0].data.threadId,"former");
 });
 
+test("legacy follow-ups never inherit a modern draft's model or images in the submission or pending label", async () => {
+  const p = configured(capabilities());
+  await p.mount();
+  p.ui.attach({files:[{type:"image/jpeg",size:10}]}); await tick();
+  p.act("open","legacy-0"); await tick();
+  p.draft("继续旧调查"); p.act("send");
+  assert.match(p.transcript(),/正在提交/);
+  assert.doesNotMatch(p.transcript(),/长图|data:image/);
+  await tick();
+  const [request] = submissions(p);
+  assert.equal(request.data.action,"expand_submit");
+  assert.equal("model" in request.data,false);
+  assert.deepEqual(request.data.images,[]);
+  p.act("new");
+  assert.match(p.el("ex-attachments").innerHTML,/data:image/);
+});
+
+test("retrying a failed history load uses the restored thread's provider and leaves the other draft untouched", async () => {
+  const cap = capabilities();
+  const revision = "b".repeat(64);
+  cap.modelOptions = [{...vision,revision:"a".repeat(64)}, {...textOnly,revision}];
+  const restored = {...thread,model:textOnly.id};
+  let first = true;
+  const p = page(data => {
+    if (data.action === "capabilities") return cap;
+    if (data.action === "expand_list") return {ok:true,messages:[]};
+    if (data.action === "list") return {ok:true,threads:[restored]};
+    if (data.action === "get") {
+      if (first) { first = false; return {ok:false}; }
+      return {ok:true,thread:restored,messages:[{role:"member",model:textOnly.id,text:"已存问题"}]};
+    }
+    return {ok:false,error:"quota"};
+  });
+  await p.mount();
+  p.draft("留给识图模型的草稿");
+  p.ui.attach({files:[{type:"image/jpeg",size:10}]}); await tick();
+  p.act("open","v1-active"); await tick();
+  assert.match(p.el("ex-status").innerHTML,/重新读取/);
+  assert.equal(p.el("ex-model").disabled,true);
+  assert.equal(p.el("expand-input").disabled,true);
+  assert.equal(p.el("ex-attachments").innerHTML,"");
+  p.act("choose",vision.id);
+  assert.match(p.el("ex-status").innerHTML,/重新读取/);
+  p.act("retry"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/DeepSeek/);
+  p.draft("追问"); p.act("send"); await tick();
+  const [request] = submissions(p);
+  assert.equal(request.data.threadId,restored.id);
+  assert.equal(request.data.model,textOnly.id);
+  assert.equal(request.data.modelRevision,revision);
+  assert.deepEqual(request.data.images,[]);
+  p.act("new");
+  assert.equal(p.el("expand-input").value,"留给识图模型的草稿");
+  assert.match(p.el("ex-attachments").innerHTML,/data:image/);
+  assert.match(p.el("ex-model").innerHTML,/长图/);
+});
+
+test("failed and delayed history reads cannot enable follow-ups on a retired provider or leak an old preview", async () => {
+  const restored = {...thread,model:vision.id}, retired = {id:"retired",title:"已停用"};
+  let attempts = 0, releaseImage, releaseThread;
+  const p = page(data => {
+    if (data.action === "capabilities") return capabilities();
+    if (data.action === "expand_list") return {ok:true,messages:[]};
+    if (data.action === "list") return {ok:true,threads:[restored,retired]};
+    if (data.action === "attachments") return new Promise(resolve => { releaseImage = resolve; });
+    if (data.threadId === restored.id) return {ok:true,thread:restored,
+      messages:[{role:"member",runId:"image",text:"原来问题",hasImage:true}]};
+    if (data.action === "get") {
+      if (++attempts === 1) return {ok:false};
+      if (attempts === 2) return new Promise(resolve => { releaseThread = resolve; });
+      return {ok:true,thread:retired,messages:[{role:"member",model:"former",text:"历史问题"}]};
+    }
+    return {ok:false,error:"quota"};
+  });
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  p.draft("图文草稿");
+  p.act("photos","image:-1");
+  p.act("open","v1-retired"); await tick();
+  p.act("retry");
+  p.act("open","v1-active"); await tick();
+  releaseThread({ok:true,thread:retired,messages:[{role:"member",text:"失效回复",model:textOnly.id}]});
+  releaseImage({ok:true,images:["data:image/jpeg;base64,QUJD"]});
+  await tick();
+  assert.equal(p.el("expand-input").value,"图文草稿");
+  assert.doesNotMatch(p.transcript(),/失效回复|data:image/);
+  assert.equal(p.el("img").src,undefined);
+  p.act("open","v1-retired"); await tick();
+  assert.match(p.el("ex-mode").textContent,/原模型不可用/);
+  assert.equal(p.el("expand-input").value,"");
+  p.draft("继续"); p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+});
+
 test("same ID with changed provider cannot receive a draft after refresh or history navigation until explicitly picked", async () => {
   const cap = capabilities(), previous = "a".repeat(64), next = "b".repeat(64);
   cap.modelOptions[0] = {...vision,label:"原服务",revision:previous};

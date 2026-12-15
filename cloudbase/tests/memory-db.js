@@ -1,0 +1,57 @@
+"use strict";
+
+// Narrow in-memory implementation of the CloudBase calls used by expandAgent.
+// Mirrors the SDK's different document return shapes inside/outside transactions.
+function database({ missing } = {}) {
+  let records = new Map(), writes = Promise.resolve();
+  function collection(name, transactional = false) {
+    if (!records.has(name)) records.set(name, new Map());
+    const rows = records.get(name);
+    return {
+      doc(id) {
+        return {
+          async get() {
+            const row = structuredClone(rows.get(id));
+            if (!row && missing) return missing({ transactional });
+            return { data:transactional ? row || null : row ? [row] : [] };
+          },
+          async set(value) {
+            rows.set(id, { _id:id, ...structuredClone(value) });
+          },
+          async update(value) {
+            if (!rows.has(id)) throw new Error("Missing record");
+            Object.assign(rows.get(id), structuredClone(value));
+          }
+        };
+      },
+      where(filter) {
+        const getRows = () => [...rows.values()].filter(row => Object.entries(filter).every(([k, v]) =>
+          typeof v === "function" ? v(row[k]) : row[k] === v));
+        let sort = () => 0, max = 100;
+        return {
+          orderBy(field, dir) {
+            sort = (a, b) => (a[field] - b[field]) * (dir === "desc" ? -1 : 1);
+            return this;
+          },
+          limit(n) { max = n; return this; },
+          async get() { return { data:structuredClone(getRows().sort(sort).slice(0, max)) }; },
+          async update(value) { getRows().forEach(row => Object.assign(row, structuredClone(value))); }
+        };
+      }
+    };
+  }
+  return {
+    command:{ lt:n => x => x < n },
+    collection,
+    runTransaction(fn) {
+      const work = writes.then(async () => {
+        const snapshot = structuredClone(records);
+        try { return await fn({ collection:name => collection(name, true) }); }
+        catch (err) { records = snapshot; throw err; }
+      });
+      writes = work.catch(() => {});
+      return work;
+    }
+  };
+}
+module.exports = { database };
