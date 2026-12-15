@@ -164,10 +164,10 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
 
 async function publishedSkills(db) {
   const { data } = await db.collection("experience_skills").where({ status: "published" })
-    .orderBy("confirmedAtMs", "desc").limit(5).get();
+    .orderBy("confirmedAtMs", "desc").limit(50).get();
   return data.filter(s => s.status === "published").map(s => ({
     name: String(s.name || "").slice(0, 120), description: String(s.description || "").slice(0, 400),
     markdown: String(s.markdown || "").slice(0, 1200)
   }));
 }
-module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog };
+module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly };

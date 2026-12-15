@@ -5,6 +5,7 @@ const { readInput, loadCatalog, publishedSkills } = require("./materials");
 const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
 const { createInspector } = require("./inspect");
+const { selectExperience } = require("./learning");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -44,7 +45,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const signal = controller.signal;
     let problem = "无法读取调查材料，请稍后重试。";
     try {
-      const { input, history } = await store.context(job);
+      const { input, history, rootId, imageWithheld } = await store.context(job);
       const provider = resolveProvider(input.model, env);
       if (!allowed(uid, env) || unsupported(input, provider)) {
         problem = "所选模型已停用或配置已变更，未转交其他模型。请重新选择后提交。";
@@ -71,23 +72,36 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
           warnings:[{status:"failed",query:"线索目录",reason:"未能读取完整目录，本轮没有进行目录比对。"}] };
       }
       const warnings = [...materials.warnings];
+      if (imageWithheld) warnings.push({status:"restricted",query:"上轮上传图片",
+        reason:"模型已更换，本轮未将上次上传的图片发送给新模型。如需核对，请再次上传。"});
       const confirmed = await skills(db).catch(() => {
-        warnings.push({ status:"failed", query:"团队经验", reason:"未取到已确认的经验，本次只使用已提供的材料与历史。" });
+        warnings.push({ status:"failed", query:"团队经验", reason:"未取到已确认的团队经验。" });
         return [];
       });
+      let selected;
+      if (input.autoSearch) {
+        const entries = await store.lessons(uid).catch(() => {
+          warnings.push({status:"failed", query:"个人反馈", reason:"未取到个人反馈，本轮未参考以往取舍。"});
+          return [];
+        });
+        selected = selectExperience(input, materials.catalog, confirmed, entries, rootId);
+        input.discovery = true;
+        input.lessons = selected.lessons;
+      }
       problem = "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
       const reply = await investigate({
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
           catalogSnapshotOnly:!!materials.catalogSnapshotOnly,
           images:provider.vision ? materials.images : [], imageRefs:provider.vision ? materials.imageRefs : [] },
-        history, catalog:materials.catalog, skills:confirmed,
+        history, catalog:materials.catalog, skills:selected?.skills || confirmed.slice(0,5),
         tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && args.requireImages }) }, deadlineMs,
         onProgress:({ message }) => message ? store.progress(job, message).catch(() => {}) : undefined
       });
       if (!reply || !reply.text) throw new Error();
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
+        ...(selected && reply.needsSearch ? {discovery:true,experience:selected.experience} : {}),
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
@@ -112,6 +126,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       case "list": return store.list(uid, before);
       case "get": return store.get(uid, threadId, before);
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
+      case "feedback": return store.feedback(uid, event);
       case "submit": {
         const input = readInput(event);
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||
@@ -123,6 +138,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         if (input.autoSearch) input.web = input.web && !!provider?.web;
         const error = unsupported(input, provider);
         if (error) return { ok:false, error };
+        if (event.continueRunId !== undefined || event.sourceIndex !== undefined) {
+          input.continueRunId = event.continueRunId;
+          input.sourceIndex = event.sourceIndex;
+        }
         return store.submit(uid, requestId, threadId, {
           ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,
           ...(provider.displayModel ? {displayModel:provider.displayModel} : {})

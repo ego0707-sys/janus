@@ -1,6 +1,7 @@
 "use strict";
 
 const { createHash, randomUUID } = require("node:crypto");
+const { wantsFollowup, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
 const running = t => t.status === "queued" || t.status === "running";
@@ -8,7 +9,12 @@ const filePart = 384 * 1024;
 const pageSize = 20;
 const expired = (t, now) => t.status === "running" && t.leaseUntil <= now;
 const denied = { ok:false, error:"not_found" };
+const invalid = { ok:false, error:"invalid" };
 const doc = (db, table, id) => db.collection("expand_" + table).doc(id);
+const notebook = (db, uid) => doc(db, "quota", hash("feedback",uid));
+const validIndex = index => Number.isSafeInteger(index) && index >= -1;
+const reviewable = (r, index) => r?.reply?.discovery && r.reply.needsSearch &&
+  (index === -1 || !!r.reply.sources?.[index]);
 
 function missingDocument(err) {
   if (!err || typeof err !== "object") return false;
@@ -53,7 +59,8 @@ function messages(runs) {
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion, hasImage:r.parts > 0,
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
     return r.reply ? [question, { modelLabel, requestedVersion,
-      ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply }] : [question];
+      ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply,
+      ...(r.reply.discovery ? { runId:r.id, feedback:r.feedback || [] } : {}) }] : [question];
   });
 }
 
@@ -123,6 +130,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     const id = hash("request", uid, requestId);
     const tid = threadId || hash("thread", uid, requestId);
     if (!isId(tid)) return denied;
+    const explicit = input.continueRunId !== undefined || input.sourceIndex !== undefined;
+    if (explicit && (!input.autoSearch || !threadId || !isId(input.continueRunId) ||
+        !validIndex(input.sourceIndex))) return invalid;
     // Keep idempotency tied to the member's original request, including pre-upgrade runs.
     const { route, modelLabel, requestedVersion, displayModel, ...original } = input;
     const digest = hash(tid, original);
@@ -133,18 +143,63 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
       const t = await read(current);
       if (threadId ? t?.uid !== uid : !!t) return denied;
       if (t && running(t)) return { ok:false, error:"busy" };
+      const link = {};
+      if (explicit || (t && wantsFollowup(input))) {
+        const parent = await read(doc(tx, "runs", input.continueRunId || t.runId));
+        if (parent?.uid !== uid || parent.threadId !== tid || !parent.reply) return denied;
+        if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
+        if (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId) {
+          link.parentId = parent.id;
+          link.rootId = parent.rootId || parent.id;
+          link.seedIds = parent.seedIds || seedIds(parent.input);
+          if (input.sourceIndex >= 0) link.source = {runId:parent.id, index:input.sourceIndex};
+          else if (parent.source) link.source = parent.source;
+          link.offline = staysOffline(input, parent);
+        }
+      }
       const at = await activity(tx, uid, true);
       if (at === null) return { ok:false, error:"quota" };
       const { images:files, ...question } = input;
       const parts = await putImages(tx, uid, id, files);
       const seq = (t?.seq || 0) + 1;
-      await run.set({ id, threadId:tid, seq, uid, digest, input:question, parts, createdAtMs:at });
+      await run.set({ id, threadId:tid, seq, uid, digest, input:question, parts, createdAtMs:at, ...link });
       const title = t?.title || input.text.slice(0, 38) || input.clueIds.join("、") || "图片线索";
       await current.set({ id:tid, uid, seq, title, model:input.model, status:"queued", progress:"已排队，等待调查",
         updatedAtMs:at, runId:id, leaseUntil:0, token:"" });
       return { ok:true };
     });
     return result.ok ? get(uid, tid) : result;
+  }
+
+  // The small per-member recall index lives in a separate server-only document.
+  // Run feedback remains available in history even after an index entry expires.
+  async function lessons(uid, dbOrTx = db) {
+    const row = await read(notebook(dbOrTx, uid));
+    if (!row) return [];
+    if (row.uid !== uid || !Array.isArray(row.entries)) throw Error("invalid notebook");
+    return row.entries;
+  }
+  async function feedback(uid, {threadId, runId, index, decision, reason = ""}) {
+    if (!isId(threadId) || !isId(runId) || !validIndex(index) ||
+        !["keep","exclude","clear"].includes(decision) || typeof reason !== "string" ||
+        reason.length > 300 || (decision !== "clear" && !reason.trim())) return invalid;
+    return db.runTransaction(async tx => {
+      const t = await read(doc(tx,"threads",threadId));
+      if (t?.uid !== uid) return denied;
+      const ref = doc(tx,"runs",runId), run = await read(ref);
+      if (run?.uid !== uid || run.threadId !== threadId || !reviewable(run, index)) return denied;
+      if (running(t)) return { ok:false, error:"busy" };
+      const entries = (await lessons(uid, tx)).filter(l => l.runId !== runId || l.index !== index);
+      const feedback = (run.feedback || []).filter(f => f.index !== index);
+      if (decision !== "clear") {
+        const item = {index,decision,reason:reason.trim()};
+        feedback.push(item);
+        entries.unshift(lesson(run,item));
+      }
+      await ref.update({ feedback });
+      await notebook(tx,uid).set({ uid, entries:entries.slice(0,50) });
+      return {ok:true, feedback};
+    });
   }
 
   // Writers race only inside short transactions. No model or network call runs inside one.
@@ -191,7 +246,33 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     const rows = await runs(job.uid, job);
     const current = rows.pop();
     if (current?.id !== job.runId) throw new Error("missing run");
-    return { input:{ ...current.input, images:await images(job.uid, current) }, history:messages(rows) };
+    const input = { ...current.input, images:await images(job.uid, current) };
+    const result = { input, history:messages(rows) };
+    if (!current.parentId) return result;
+    const saved = new Map(rows.map(r => [r.id, r]));
+    async function earlier(id) {
+      const run = saved.get(id) || await read(doc(db,"runs",id));
+      if (run?.uid !== job.uid || run.threadId !== job.id || run.seq >= current.seq || !run.reply)
+        throw Error("missing previous investigation");
+      saved.set(id,run);
+      return run;
+    }
+    const parent = await earlier(current.parentId), root = await earlier(current.rootId);
+    const source = current.source && (await earlier(current.source.runId)).reply.sources[current.source.index];
+    const chain = [parent];
+    while (saved.has(chain[0].parentId) && chain.length < pageSize) chain.unshift(saved.get(chain[0].parentId));
+    // Branching from an older answer must not inherit unrelated later turns.
+    if (chain[0].id !== root.id) chain.unshift(root);
+    result.history = messages(chain);
+    result.rootId = root.id;
+    input.continuation = continuation(parent, root, source, chain);
+    if (current.offline) input.web = false;
+    input.clueIds = [...new Set([...input.clueIds,...root.input.clueIds])].slice(0,3);
+    if (!input.images.length && root.parts) {
+      if (root.input.route === input.route && root.input.model === input.model) input.images = await images(job.uid,root);
+      else result.imageWithheld = true;
+    }
+    return result;
   }
   async function next() {
     // A client may close between submit and execute. The timer never accepts a job
@@ -203,6 +284,6 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     }
     return null;
   }
-  return { list, get, attachments, submit, claim, context, progress, finish, next };
+  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons };
 }
 module.exports = { createStore };

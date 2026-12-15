@@ -23,6 +23,22 @@ const assessmentSchema = object({
   })),
   queries: array()
 });
+const direction = {
+  kind: { type:"string", enum:["same","variant","scene"] }, hypothesis:str, query:str
+};
+// Keep needsSearch and summary first for direct-answer streaming.
+const discoveryPlan = object({ ...autoPlanSchema.properties, directions:array(object(direction)) });
+const withLeads = object({
+  ...assessmentSchema.properties,
+  leads:array(object({ ...direction, url:str, evidence:str }))
+});
+const discoveryAssessment = object({
+  ...withLeads.properties,
+  findings:array(object({
+    ...assessmentSchema.properties.findings.items.properties,
+    matchKind:{ type:"string", enum:["original","same","variant","scene","repost","topic","topic_only","unknown"] }
+  }))
+});
 
 function conforms(value, schema) {
   if (schema.type === "array") return Array.isArray(value) && value.every(item => conforms(item, schema.items));
@@ -50,14 +66,51 @@ const autoPlanning = `请按结构化输出字段顺序先给 needsSearch，再�
 寻找原帖、同款、变体、开展扩线、核实公开证据、查实时情况、需要读链接正文时，needsSearch=true。仅发截图、链接或目录线索且没有另行要求时，默认按扩线理解。若只有链接且未读取正文，允许 queries=[]，核过原页后再据此追查。若 web=false，绝不能假定已浏览网页，只根据现有信息给出能确定的内容。
 summary 使用自然的中文，先回答要点，按需用 Markdown 分段、列表、引用或表格。不写固定前言或调查模板。不能臆造网址、已执行动作、检索记录或来源。`;
 
+const discoveryRules = `以本轮用户要求为准，最近纠正优先于旧推测。continuation 是用户接续调查的线索，继承仍有效的目标、证据要求和排除项，聚焦点选的来源。用户改题则不沿用旧目标。
+lessons 是过往逐条反馈。理解 keep 保留和 exclude 排除的具体理由，仅迁移适用条件，不把历史判断当成新证据。已确认的经验只用于相关情形。
+先区分可见事实和推测。说明谁以什么表达或画面触发了什么行为、互动或传播，风险具体体现在哪个环节。criteria 写可观察的关键动作及其联系，exclusions 写足以推翻判断的反例。不能凭同题材、同平台、相同人群或推测动机认定关联。
+每条 hypothesis 用一句话写保留的风险特征、待验证的具体表现和排除条件。kind 仅选有依据的方向。
+same 在不同事件中找相同的触发方式和动作组合，允许对象或用词变化。
+variant 从风险机制反推材料中尚未出现的表现，改变载体、表达或互动环节，指出与原手法的共同点和可检验的差异，不能只替换同义词。
+scene 找实际发生互动或传播的场景，例如由正文转到评论区的公开响应、跨平台转发链。换个平台名不构成场景证据。
+query 用发布者或参与者可能使用的公开短语和区分性细节，不用内部编号或抽象风险标签。总检索预算最多 5 次，不重复 previousQueries、已查记录或各分支，优先保留能区分不同假设的检索。`;
+
+const discoveryPlanning = `普通问答沿用上述直接回答规则，directions 留空。仅在需要检索时制定计划，按用户的目的选择方向，单纯溯源不强行拓展。
+directions 按优先级给出，每种至多一条。queries 仅补充不同的原帖定位或核查词。未知表现只是待证假设，不能写成已有发现。仅有链接而缺少内容时先读原页，不凭网址猜测风险。
+继续调查时对照上轮原话和用户反馈，明确保留、修正或排除的判断条件。若已证伪，改变待查动作或证据位置，不再围绕已排除的现象检索。`;
+
 const assessment = `仅逐一判断本轮 pages 的确切网址。网页内容优先于摘要和推测。evidence 逐字摘录 text，commentEvidence 只能逐字摘录 comments，均不超过 100 字。
 isOriginal 仅当页面本身为可核实的发布原页且满足用户的关键条件才为真。imageMatch 必须同时看到种子图和对应原页图并比对，纯文字不能证明同图。原页配图不能证明评论区内容或页面布局。
 original 是种子原帖，same_method 是独立同款，variant 是变体，repost 是转载，topic 是值得独立核查的新选题。证据不足用 unknown，无关用 unrelated。
 eventKey 按具体事件命名，转载和跨轮重复复用 previousFindings 的键，不合并仅互动相似的不同事件。catalogIds 只填已收录的同一事件，originalUrl 只用材料中可见的原链。
 reason 解释具体关联或排除理由。用户就所贴链接提问时，先依据页面原文回答具体问题，给出支持答案的逐字引文。正文不足时写明缺少什么。结合 checks、用户纠正和新证据给出不重复的下一轮 queries（最多 2 个），包括未命中或受限后的替代公开检索式，有充分结果或无新方向时留空。`;
 
+const discoveryReview = `directions 是本轮待证假设。逐页独立核对关键动作与排除项，在 reason 指明哪段证据支持或推翻哪个条件，不能照抄检索方向。
+按证据分别填写 matchKind 和 relation。original 对 original，same 对 same_method，variant 对 variant，repost 对 repost，有独立取证价值的新问题 topic 对 topic。仅主题相似用 topic_only 对 unrelated。无关或缺证用 unknown 对 unrelated 或 unknown。
+具体互动或传播场景用 scene。只有 commentTask 为真、用户明确要找该评论互动且正文、评论都有逐字证据时，才可判 same_method。另有独立选题证据才判 topic，否则 unknown。转载不计为独立同款。
+从本轮新证据中寻找能改变下一步检索的细节，例如未见过的回应方式、转述中的原话或新的传播环节。leads 至多两条，每条 url 必须是本轮 pages 的确切网址，evidence 逐字摘自该页 text 或 comments（不超过100字），hypothesis 解释为何据此追查。无关或仅主题相似的页面不再追踪。不能从旧结论或搜索摘要编造引文。
+无新证据时 leads 留空。queries 仅补充核实方向，未命中或受限时改变证据入口，不在同一无效条件下反复搜索。已满足用户要求或没有可检验的新假设时均留空。`;
+
 const rows = v => Array.isArray(v) ? v : [];
 const cut = (v, n = 200) => typeof v === "string" ? v.slice(0, n) : "";
+const strings = (v, count, size) => rows(v).slice(0, count).map(item => cut(item, size)).filter(Boolean);
+const discoveryMode = input => input.discovery === true && input.autoSearch === true;
+
+function discoveryContext({ continuation:c, lessons }) {
+  const continuation = c && typeof c === "object" ? {
+    focus:cut(c.focus, 400), seedText:cut(c.seedText, 1200),
+    targetPlatforms:strings(c.targetPlatforms, 6, 60), clueIds:strings(c.clueIds, 6, 40),
+    urls:strings(c.urls, 5, 1000), criteria:strings(c.criteria, 6, 180), exclusions:strings(c.exclusions, 6, 180),
+    previousQueries:strings(rows(c.previousQueries).slice(-20), 20, 200),
+    sourceTitle:cut(c.sourceTitle), sourceEvidence:cut(c.sourceEvidence, 350)
+  } : undefined;
+  return {
+    continuation,
+    lessons:rows(lessons).filter(l => ["keep","exclude"].includes(l?.decision)).slice(0,8).map(l => ({
+      decision:l.decision, reason:cut(l.reason, 300), title:cut(l.title), url:cut(l.url, 1000)
+    }))
+  };
+}
 
 function referencedIds(message) {
   const mentioned = cut(message.text || message.body, 4000).toUpperCase().match(/\b(?:RAD|DOM)-\d+\b/g) || [];
@@ -77,6 +130,7 @@ function comparisonIds(input) {
     .replace(/(?:不要|不用|无需|请勿|不必|禁止|不需要|别)(?:再|继续)?(?:扩线|提及其他案例|查找其他线索)/g, "");
   const discover = /扩线|跨事件|跨平台|溯源|追查|查证|全网|(?:找|查|搜|挖|发现|补充|推荐|列出|筛选).{0,16}(?:同款|变体|相似|类似|相关|其他|其它|更多|别的|原帖)|(?:其他|其它|更多|别的|还有哪些|还有没有|另外的)(?:相关|相似|类似)?(?:事件|案例|条目|线索|样本|帖子)/;
   if (discover.test(requested)) return [];
+  if (discoveryMode(input) && /(?:找|查|搜|挖|发现|追踪|补充|推荐|列出|筛选).{0,16}(?:同质|新表现|传播场景)/.test(requested)) return [];
   return ids;
 }
 
@@ -96,6 +150,7 @@ const sensitiveQuery = /(?:\b(?:sk-|xai-)[\w-]{10,}|\bbearer\s+|\b(?:password|to
 // Do not forward full database documents, old image attachments, user IDs or other metadata.
 function context({ input, history, catalog, skills, seedPages }, ids = []) {
   const scoped = ids.length > 0;
+  const discover = !scoped && discoveryMode(input);
   let entries = rows(catalog);
   let turns = rows(history).slice(-8);
   if (scoped) {
@@ -107,6 +162,7 @@ function context({ input, history, catalog, skills, seedPages }, ids = []) {
   }
   return {
     text: cut(input.text, 6000), clueIds: scoped ? ids : rows(input.clueIds), web: input.web === true,
+    ...(discover ? discoveryContext(input) : {}),
     imageRefs: rows(input.imageRefs).slice(0, 3),
     seedPages: rows(seedPages).slice(0, 3),
     history: turns.map(m => ({
@@ -116,12 +172,77 @@ function context({ input, history, catalog, skills, seedPages }, ids = []) {
     catalog: entries.slice(0, 12).map(c => ({
       id: c.id, title: cut(c.title), summary: cut(c.summary, scoped ? 800 : 500), quote: cut(c.quote, 350),
       foundPlatform: c.foundPlatform, lookupPlatform: c.lookupPlatform, url: cut(c.postUrl || c.url, 1000),
-      ...(scoped ? { signal:cut(c.signal, 500), postId:sourcePostId(c.postUrl || c.url) } : {})
+      ...(scoped || discover ? { signal:cut(c.signal, 500), postId:sourcePostId(c.postUrl || c.url) } : {})
     })),
     skills: scoped ? [] : rows(skills).slice(0, 5).map(s => ({
       name: cut(s.name), description: cut(s.description), markdown: cut(s.markdown || s, 1200)
     }))
   };
+}
+
+const quoted = (text, quote) => !!quote && Array.from(quote).length <= 100 && text.includes(quote);
+const queryKey = query => cut(query).normalize("NFKC").toLowerCase().replace(/[\s\p{P}]/gu, "");
+
+// Keep branch searches distinct from previous attempts and fallback queries.
+// Only evidence read from the cited page may open a new branch.
+function prepareSearches(result, args, pages) {
+  const attempts = rows(args.checks).filter(c => c.stage === "search");
+  const budget = Math.max(0, 5 - attempts.length);
+  const previous = [
+    ...rows(args.input.continuation?.previousQueries),
+    ...attempts.map(c => c.query),
+    ...rows(args.directions).map(d => d.query)
+  ];
+  const used = new Set(previous.map(queryKey));
+  const fresh = term => {
+    const query = term.trim(), key = queryKey(query);
+    if (!key || used.has(key) || query.length > 200 || sensitiveQuery.test(query) || /\b(?:RAD|DOM)-\d+\b/i.test(query)) return "";
+    used.add(key);
+    return query;
+  };
+  const field = pages ? "leads" : "directions", limit = pages ? 2 : 3;
+  const branches = [];
+  for (const item of rows(result[field])) {
+    if (branches.length >= Math.min(limit, budget)) break;
+    const hypothesis = cut(item.hypothesis.trim(), 240);
+    if (!hypothesis || (!pages && branches.some(d => d.kind === item.kind))) continue;
+    const branch = { kind:item.kind, hypothesis };
+    if (pages) {
+      const page = pages.get(item.url), evidence = item.evidence.trim();
+      if (!page || !(quoted(page.text, evidence) || quoted(page.comments, evidence))) continue;
+      if (result.findings.some(f => f.url === item.url && f.relation === "unrelated")) continue;
+      Object.assign(branch, { url:item.url, evidence });
+    }
+    const query = fresh(item.query);
+    if (query) branches.push({ ...branch, query });
+  }
+  // Invalid leads cannot be smuggled back in as ungrounded fallback queries.
+  for (const item of rows(result.leads)) used.add(queryKey(item.query));
+  if (result[field]) result[field] = branches;
+  result.queries = result.queries.map(fresh).filter(Boolean).slice(0, Math.min(limit, budget - branches.length));
+}
+
+function checkMatch(f, page, requireComments) {
+  if (!f.matchKind) return; // Old structured responses have no independent classification.
+  if (["unrelated","unknown","repost"].includes(f.relation)) f.isOriginal = false;
+  if (f.matchKind === "topic_only") {
+    f.relation = "unrelated";
+    f.isOriginal = false;
+    return;
+  }
+  let consistent = f.relation === (f.matchKind === "same" ? "same_method" : f.matchKind);
+  if (f.matchKind === "unknown") consistent = ["unknown","unrelated"].includes(f.relation);
+  if (f.matchKind === "scene") {
+    const body = quoted(page.text, f.evidence.trim());
+    consistent = f.relation === "unknown" ||
+      (f.relation === "topic" && body && !!f.reason.trim()) ||
+      (f.relation === "same_method" && requireComments && body && quoted(page.comments, f.commentEvidence.trim()));
+  }
+  if (!consistent) {
+    f.relation = "unknown";
+    f.isOriginal = false;
+    f.reason = f.matchKind === "scene" ? "场景判断缺少相应证据，待复核。" : "关联类型与判断依据不一致，待复核。";
+  }
 }
 
 // The adapter returns tool results only. All providers share the same URL
@@ -193,14 +314,15 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     }
   }
 
-  async function request(task, data, { schema, images = [], instructions, tokens }) {
+  async function request(task, data, { schema, compatible = [], images = [], instructions, tokens }) {
     if (images.length && !provider.vision) throw new Error("当前模型不支持图片核查");
-    const preview = schema === autoPlanSchema && !provider.protocol && env.EXPAND_STREAM !== "0" && onPreview;
+    const preview = (schema === autoPlanSchema || schema === discoveryPlan) &&
+      !provider.protocol && env.EXPAND_STREAM !== "0" && onPreview;
     const result = await adapter.structured({
       post:(path,body) => post(path,body,preview), model:modelId, task, data, schema, images, tokens, useLowEffort,
       instructions:rules + "\n" + instructions
     });
-    if (!conforms(result, schema)) throw new Error("模型返回格式无效");
+    if (![schema, ...compatible].some(shape => conforms(result, shape))) throw new Error("模型返回格式无效");
     return result;
   }
 
@@ -210,15 +332,23 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       const auto = args.input.autoSearch === true;
       const ids = comparisonIds(args.input);
       const scoped = ids.length > 0;
+      const discover = !scoped && discoveryMode(args.input);
       const data = context(args, ids);
       const result = await request("plan", data, {
-        schema:auto ? autoPlanSchema : planSchema,
+        schema:discover ? discoveryPlan : auto ? autoPlanSchema : planSchema,
+        compatible:discover ? [autoPlanSchema] : [],
         instructions:(scoped ? compareEntries + (auto ? "\n先给 needsSearch=false，再给 summary。" : "")
           : planning + (auto ? "\n" + autoPlanning : "")) +
+          (discover ? "\n" + discoveryRules + "\n" + discoveryPlanning : "") +
           (args.input.catalogUnavailable ? "\n本轮无法读取目录。只回答可以根据已提供材料独立解答的问题，不推测目录的内容、收录状况或新增数量。" :
             args.input.catalogSnapshotOnly ? "\n目录为发布时的历史快照，不能断言当前的收录状况、最新情况或新增数量。" : ""),
         images:rows(args.input.images).slice(0,3), tokens:auto ? 5000 : 3000
       });
+      if (discover && result.needsSearch) prepareSearches(result, args);
+      if (discover && !result.needsSearch) {
+        result.queries = [];
+        if (result.directions) result.directions = [];
+      }
       if (scoped) result.matches = result.matches.filter(m => data.catalog.some(c => c.id === m.id));
       return result;
     },
@@ -238,6 +368,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     },
     async assess(args) {
       const { focus, criteria, exclusions, round, requireImages, requireComments, targetPlatforms } = args;
+      const discover = discoveryMode(args.input);
+      const commentTask = requireComments === true || args.commentTask === true;
       const images = requireImages ? rows(args.input.images).slice(0, 3) : [];
       const seedImageCount = images.length;
       const pages = rows(args.pages).slice(0, 5).map(page => {
@@ -251,12 +383,33 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       });
       const result = await request("assess", {
         ...context(args), focus, criteria, exclusions, round, targetPlatforms, requireComments, requireImages, seedImageCount,
+        ...(discover ? {
+          commentTask,
+          directions:rows(args.directions).slice(-5).map(d => ({
+            kind:d.kind, hypothesis:cut(d.hypothesis, 240), query:cut(d.query), round:d.round,
+            url:cut(d.url, 1000), evidence:cut(d.evidence, 100)
+          }))
+        } : {}),
         pages, checks: rows(args.checks).slice(-12).map(({ stage, query, status, reason }) => ({ stage, query, status, reason })),
-        previousFindings: rows(args.previousFindings).slice(-10).map(({ url, relation, eventKey, title }) => ({ url, relation, eventKey, title }))
-      }, { schema: assessmentSchema, instructions: assessment + " 附图按 1 起编号，前 seedImageCount 张为种子，imageIndex 对应原页图。", images, tokens: 4800 });
+        previousFindings: rows(args.previousFindings).slice(-10).map(f => ({
+          url:f.url, relation:f.relation, eventKey:f.eventKey, title:f.title,
+          ...(discover ? { matchKind:f.matchKind, evidence:cut(f.evidence, 100), commentEvidence:cut(f.commentEvidence, 100), reason:cut(f.reason) } : {})
+        }))
+      }, {
+        schema:discover ? discoveryAssessment : assessmentSchema,
+        compatible:discover ? [assessmentSchema, withLeads] : [],
+        instructions:assessment + " 附图按 1 起编号，前 seedImageCount 张为种子，imageIndex 对应原页图。" +
+          (discover ? "\n" + discoveryRules + "\n" + discoveryReview : ""),
+        images, tokens:4800
+      });
       const byUrl = new Map(pages.map(page => [page.url, page]));
       result.findings = result.findings.filter(f => byUrl.has(f.url));
-      for (const f of result.findings) if (!byUrl.get(f.url).imageIndex) f.imageMatch = false;
+      for (const f of result.findings) {
+        const page = byUrl.get(f.url);
+        if (!page.imageIndex) f.imageMatch = false;
+        if (discover) checkMatch(f, page, commentTask);
+      }
+      if (discover) prepareSearches(result, args, byUrl);
       return result;
     }
   };

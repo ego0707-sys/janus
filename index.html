@@ -2041,9 +2041,24 @@
     .ex-source p, .ex-check { margin-top: 4px; font-size: 15px; }
     .ex-source strong { font-weight: 600; }
     .ex-source .ex-reason { font-size: 14px; color: #575149; }
+    .ex-turn .ex-focus { margin: 0 0 15px; border-left: 2px solid #ac8567; padding-left: 12px; }
+    .ex-focus > :is(summary,p) { color: #494039; font-size: 15px; font-weight: 400; line-height: 1.65; }
+    .ex-focus strong { font-weight: 600; margin-right: 9px; }
+    .ex-focus small { margin-top: 3px; }
+    .ex-focus dl { font-size: 14px; line-height: 1.65; }
+    .ex-focus dt { margin-top: 10px; font-weight: 550; }
+    .ex-focus dd { color: #5e564d; margin: 2px 0 0; }
+    .ex-turn .ex-trail { padding-left: 14px; border-left: 1px solid #b8aa97; margin: 12px 0 0 4px; }
+    .ex-trail p { font-size: 14px; margin-top: 2px; }
+    .ex-trail b { font-size: 14px; font-weight: 550; }
+    .ex-feedback-note { white-space: pre-wrap; font-size: 14px; color: #5b5248; }
+    .ex-turn .ex-actions { display: flex; align-items: center; flex-wrap: wrap; margin: 5px 0 0 -7px; gap: 2px; }
+    .ex-turn .ex-actions button { padding: 6px 8px; min-height: 34px; font-size: 14px; color: #604b39; gap: 5px; }
+    .ex-actions svg { width: 15px; height: 15px; }
     .ex-check strong { margin-right: 9px; font-weight: 550; }
     .ex-error, .ex-check[data-status="failed"] strong, .ex-check[data-status="restricted"] strong { color: var(--accent); }
-    .ex-tools { display: flex; gap: 7px; margin: 7px 0 0 -7px; color: #575149; }
+    .ex-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 7px 0 0 -7px; color: #575149; }
+    .ex-tools .ex-actions { margin: 0; }
     .ex-tools .ex-icon { width: 32px; height: 32px; font-size: 14px; }
     .ex-tools span { align-self: center; font-size: 13px; }
     .ex-dock { position: relative; flex: none; padding: 7px 0 max(env(safe-area-inset-bottom), 20px); }
@@ -2107,6 +2122,16 @@
     .ex-option span { flex: 1; overflow-wrap: anywhere; }
     .ex-dialog .ex-dialog-done { margin: 14px 0 0 auto; padding: 8px 18px; background: var(--ink); color: white; }
     .ex-dialog .ex-dialog-done:enabled:hover { background: black; }
+    .ex-dialog .ex-subject { margin: 3px 0 14px; overflow-wrap: anywhere; font-size: 14px; color: #554f47; }
+    .ex-decisions { display: flex; gap: 8px; margin-bottom: 15px; }
+    .ex-decisions .ex-choice { flex: 1; display: block; border: 1px solid var(--rule); padding: 10px; }
+    .ex-decisions .ex-choice[aria-pressed="true"] { border-color: #9c8062; }
+    .ex-decisions small { display: block; color: #62594f; font-size: 13px; }
+    .ex-dialog textarea { resize: vertical; min-height: 84px; font-size: 16px; }
+    .ex-dialog .ex-dialog-actions { margin-top: 16px; display: flex; gap: 6px; align-items: center; }
+    .ex-dialog-actions .ex-dialog-done { margin-top: 0; }
+    .ex-dialog .ex-review-status { color: var(--accent); font-size: 14px; }
+    .ex-dialog .ex-review-status:not(:empty) { margin-top: 8px; }
     @container (max-width: 540px) {
       .ex-controls { gap: 3px; }
       .ex-controls .ex-label { display: none; }
@@ -4803,6 +4828,8 @@
         repost: "转载", seed: "已提供", pending: "待复核"
       };
       const stages = { seed: "读取线索", plan: "制定计划", search: "检索", inspect: "原页核查", assess: "判断" };
+      const trailKinds = { same:"同款", variant:"风险新表现", scene:"传播与互动场景" };
+      const feedbackLabels = { keep:"采纳", exclude:"排除" };
       const submitErrors = {
         auth: "登录已失效，请重新登录。",
         quota: "今日扩线次数已用完，草稿已保留，请明天再试。",
@@ -4822,7 +4849,8 @@
         folder: "M4 5h5l2 2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
         send: "M12 21V4m-8 8 8-8 8 8", down: "m6 9 6 6 6-6", tick: "m4 12 5 5L20 6",
         close: "M5 5l14 14M5 19 19 5", copy: "M5 7H3v14h14v-2M7 3h14v14H7Z",
-        retry: "M20 5v6h-6m6 0a8 8 0 1 0-1.6 6"
+        retry: "M20 5v6h-6m6 0a8 8 0 1 0-1.6 6",
+        follow: "M5 4v8a3 3 0 0 0 3 3h12m-5-5 5 5-5 5"
       };
       const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path[key]}"/></svg>`;
       const btn = (act, key, label, cls = "ex-icon", value = "", extra = "") =>
@@ -4834,7 +4862,7 @@
         uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", autoSearch:false, threads:[],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
-        pending: false, fold: false, preview: null,
+        pending: false, fold: false, preview: null, review: null,
         listBefore: 0, messagesBefore: 0, listing: false, paging: false
       });
       let s = personal("");
@@ -4877,6 +4905,7 @@
       function leave() {
         clearTimeout(timer);
         epoch++;
+        closeReview();
         s.reading = s.loading = s.sending = s.listing = s.paging = false;
         s.ready = false;
         clearPreview();
@@ -4933,6 +4962,22 @@
               <p class="ex-hint" id="ex-pick-note"></p>
               <div class="ex-options" id="ex-options"></div>
               <button type="button" class="ex-dialog-done" data-ex="confirm" id="ex-confirm">选好了</button>
+            </dialog>
+            <dialog class="ex-dialog" id="ex-review" aria-labelledby="ex-review-title" aria-describedby="ex-subject ex-review-scope">
+              <div class="ex-dialog-head"><h2 id="ex-review-title">调查反馈</h2>${btn("cancel-review","close","关闭反馈")}</div>
+              <p class="ex-subject" id="ex-subject"></p>
+              <div class="ex-decisions" role="group" aria-label="你的判断">
+                <button type="button" class="ex-choice" id="ex-keep" data-ex="decision" data-value="keep" aria-pressed="false">采纳<small>值得继续关注</small></button>
+                <button type="button" class="ex-choice" id="ex-exclude" data-ex="decision" data-value="exclude" aria-pressed="false">排除<small>不符合关注点</small></button>
+              </div>
+              <label for="ex-reason">原因（最多 300 字）</label>
+              <textarea rows="3" maxlength="300" required class="ex-search" id="ex-reason" placeholder="哪些细节支持你的判断？"></textarea>
+              <small class="ex-hint" id="ex-review-scope">仅供你以后做相关调查时参考，不改变核实结论或线索目录。</small>
+              <div class="ex-review-status" id="ex-review-status" role="status"></div>
+              <div class="ex-dialog-actions">
+                <button type="button" data-ex="clear-review" id="ex-clear-review" hidden>撤回反馈</button>
+                <button type="button" class="ex-dialog-done" data-ex="save-review" id="ex-save-review">保存反馈</button>
+              </div>
             </dialog>
           </div>`;
       }
@@ -5050,7 +5095,8 @@
           b.disabled = !newOK || s.sending || s.reading;
           b.title = !newOK && s.ready ? "新对话暂不可用" : "新对话";
         });
-        shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"]').forEach(b => { b.disabled = !s.ready || locked(); });
+        shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"],[data-ex="detach-source"]').forEach(b => { b.disabled = !s.ready || locked(); });
+        shell.querySelectorAll(".ex-actions button").forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
         shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current);
         const attach = shell.querySelector('[data-ex="attach"]');
         attach.disabled = !s.ready || locked() || !canAttach();
@@ -5119,16 +5165,62 @@
         transcript();
         if (preview.images.length === 1) showPhoto(preview.images[0]);
       }
+      const discovery = m => !legacy() && m?.discovery === true && m.needsSearch === true && !member(m);
+      const words = a => rows(a).filter(v => typeof v === "string" && v.trim());
+      const judgment = (m, index) => rows(m.feedback).find(f => f.index === index && Object.hasOwn(feedbackLabels, f.decision));
+      function focusHtml(m) {
+        if (!discovery(m)) return "";
+        const exp = m.experience || {}, skills = words(exp.skills);
+        const lessons = rows(exp.lessons).filter(f => Object.hasOwn(feedbackLabels, f.decision) && f.reason);
+        const group = (name, list) => list.length ? `<dt>${name}</dt>${list.map(v => `<dd>${esc(v)}</dd>`).join("")}` : "";
+        const basis = group("判断依据", words(m.criteria)) + group("排除条件", words(m.exclusions)) +
+          group("团队经验", skills) + group("参考过的个人反馈", lessons.map(f =>
+            [feedbackLabels[f.decision], f.title, f.reason].filter(Boolean).join(" · ")));
+        const references = [skills.length && skills.length + " 条团队经验", lessons.length && lessons.length + " 条个人反馈"].filter(Boolean);
+        const context = [exp.continued && (exp.seedTitle ? "沿用线索「" + exp.seedTitle + "」" : "接续上轮调查"),
+          references.length && "参考 " + references.join("、")].filter(Boolean);
+        const title = `<strong>本轮关注</strong>${esc(m.focus || "调查依据")}${context.length ? `<small>${esc(context.join(" · "))}</small>` : ""}`;
+        if (basis) return `<details class="ex-focus"><summary>${title}</summary><dl>${basis}</dl></details>`;
+        return m.focus || context.length ? `<div class="ex-focus"><p>${title}</p></div>` : "";
+      }
+      function trailsHtml(m) {
+        if (!discovery(m)) return "";
+        const trails = rows(m.trails).filter(t => Object.hasOwn(trailKinds, t.kind) && t.query);
+        if (!trails.length) return "";
+        const directions = [...new Set(trails.map(t => trailKinds[t.kind]))].join("、");
+        return `<details><summary>已查方向 · ${directions}</summary>${trails.map(t => {
+          const round = Number.isSafeInteger(t.round) && t.round > 0 ? "第 " + t.round + " 轮 · " : "";
+          const origin = t.url && t.evidence ? `<p>${link(t.url, "追查依据")} 「${esc(t.evidence)}」</p>` : "";
+          return `<div class="ex-trail"><b>${round}${trailKinds[t.kind]}</b>
+            ${t.hypothesis ? `<p>${esc(t.hypothesis)}</p>` : ""}${origin}<small>检索词 · ${esc(t.query)}</small></div>`;
+        }).join("")}</details>`;
+      }
+      function reviewActions(m, index) {
+        if (!discovery(m) || typeof m.runId !== "string" || !/^[a-f0-9]{32}$/.test(m.runId)) return "";
+        const key = m.runId + ":" + index, whole = index === -1, saved = judgment(m, index);
+        const button = (action, label, title) =>
+          `<button type="button" data-ex="${action}" data-value="${key}" title="${title}" aria-label="${title}">${label}</button>`;
+        const review = saved ? button("review", "已" + feedbackLabels[saved.decision] + " · 修改", "修改或撤回反馈") :
+          whole ? button("review", "反馈本轮", "反馈整轮调查结果") :
+          button("keep", "采纳", "采纳这条来源，值得继续关注") + button("exclude", "排除", "排除这条来源");
+        return `<div class="ex-actions">${review}${button("continue", icon("follow") + "接着查", whole ? "沿本轮发现接着查" : "沿这条来源接着查")}</div>`;
+      }
       function details(m) {
-        const matches = rows(m.matches), sources = rows(m.sources), checks = rows(m.checks), topics = rows(m.topics);
-        const block = (title, items, renderRow) => items.length ? `<details><summary>${title} · ${items.length}</summary>${items.map(renderRow).join("")}</details>` : "";
-        return block("来源与原页", sources, item => {
+        const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
+        // Keep the original array index even when an incomplete history row is skipped.
+        const sources = Array.isArray(m.sources) ? m.sources.map((item,index) => ({item,index})).filter(row => row.item) : [];
+        const block = (title, items, renderRow, note = "") => items.length ? `<details><summary>${title} · ${items.length}${note}</summary>${items.map(renderRow).join("")}</details>` : "";
+        const reviewed = sources.filter(({index}) => judgment(m, index)).length;
+        const note = discovery(m) ? " 条 · " + (reviewed ? "已反馈 " + reviewed + " 条" : "逐条反馈或追查") : "";
+        return block("来源与原页", sources, ({item,index}) => {
           const kind = Object.hasOwn(sourceKinds, item.kind) ? sourceKinds[item.kind] : item.verified === true ? "已核实原帖" : "待复核";
+          const saved = discovery(m) && judgment(m, index);
           return `<div class="ex-source"><strong>${esc(kind)} · ${link(item.url, item.title || item.platform || "查看原页")}</strong>
             <small>${esc([item.platform, item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
             <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
-            ${!legacy() && item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0 ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}</div>`;
-        }) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
+            ${!legacy() && item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0 ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
+            ${reviewActions(m, index)}${saved ? `<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>` : ""}</div>`;
+        }, note) + trailsHtml(m) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
           block("目录比对，不计入新增", matches, item => {
             const id = item.id || item.clueId, c = clue(id);
             return `<div class="ex-source">${c ? ref(c.id) : esc([id,item.title].filter(Boolean).join(" · "))}
@@ -5167,15 +5259,18 @@
           } catch { return ""; }
         }).join("");
         const evidence = details(m);
+        const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
+          ${focusHtml(m)}
           <div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
-            ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}<span role="status"></span></div>
+            ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
+          ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
         </article>`;
       }
       function transcript(scroll = false, prepend = false) {
@@ -5221,7 +5316,8 @@
         const d = draft();
         $("ex-attachments").innerHTML = d.images.map((img, i) =>
           `<div class="ex-chip"><button type="button" data-ex="zoom" data-value="${i}" class="ex-thumb"><img src="${esc(img.data)}" alt="截图 ${i+1}"/></button>${btn("remove","close","移除图片","ex-icon",i)}</div>`).join("") +
-          d.ids.map(id => `<div class="ex-chip"><span class="ex-clip">${esc(id)} · ${esc(clue(id)?.title || "")}</span>${btn("unpick","close","移除线索","ex-icon",id)}</div>`).join("");
+          d.ids.map(id => `<div class="ex-chip"><span class="ex-clip">${esc(id)} · ${esc(clue(id)?.title || "")}</span>${btn("unpick","close","移除线索","ex-icon",id)}</div>`).join("") +
+          (d.continuation ? `<div class="ex-chip"><span class="ex-clip">接着查 · ${esc(d.continuation.title)}</span>${btn("detach-source","close","取消接续调查")}</div>` : "");
         updateControls();
       }
       function resize() {
@@ -5233,6 +5329,82 @@
         $("expand-input").value = draft().text;
         resize();
         chips();
+      }
+      function closeReview() {
+        s.review = null;
+        const dialog = $("ex-review");
+        if (dialog?.open) dialog.close();
+        if (dialog) $("ex-reason").value = "";
+      }
+      function updateReview() {
+        const r = s.review;
+        for (const decision of Object.keys(feedbackLabels)) {
+          $("ex-" + decision).setAttribute("aria-pressed", String(r.decision === decision));
+        }
+        $("ex-clear-review").hidden = !r.saved;
+        $("ex-save-review").textContent = r.saving ? "正在保存…" : r.saved ? "保存修改" : "保存反馈";
+        $("ex-review").querySelectorAll("button,textarea").forEach(el => { el.disabled = r.saving; });
+        $("ex-review-status").textContent = "";
+      }
+      function useFinding(action, key) {
+        if (s.review || !s.ready || locked() || s.pending || !s.active?.id || legacy()) return;
+        const match = /^([a-f0-9]{32}):(-1|0|[1-9]\d*)$/.exec(key);
+        if (!match) return;
+        const runId = match[1], index = Number(match[2]), whole = index === -1;
+        const m = s.messages.find(row => discovery(row) && row.runId === runId);
+        if (!m || (!whole && (!Array.isArray(m.sources) || !m.sources[index]))) return;
+        const item = m.sources?.[index];
+        const title = whole ? m.focus || "整轮调查" : item.title || item.platform || item.url || "来源 " + (index + 1);
+        const threadId = s.active.id;
+        if (action === "continue") {
+          const d = draft(), prompt = whole ? "沿这轮发现继续查。" : "沿这条来源继续查。";
+          if (!d.text.trim() || d.text === d.continuation?.prompt) d.text = prompt;
+          d.continuation = { threadId, runId, index, title, prompt };
+          d.requestId = "";
+          notice();
+          syncDraft();
+          $("expand-input").focus();
+          return;
+        }
+        const saved = judgment(m, index);
+        s.review = { threadId, runId, index, saved, saving:false, decision:saved?.decision || (action === "review" ? "" : action) };
+        $("ex-review-title").textContent = whole ? "反馈本轮调查" : "反馈这条来源";
+        $("ex-subject").textContent = title;
+        $("ex-reason").value = saved?.reason || "";
+        updateReview();
+        $("ex-review").showModal();
+        (s.review.decision ? $("ex-reason") : $("ex-keep")).focus();
+      }
+      async function saveReview(clear) {
+        const r = s.review, n = epoch;
+        if (!r || r.saving || (clear && !r.saved) || !valid(n) || r.threadId !== s.active?.id) return;
+        const { threadId, runId, index } = r;
+        const reason = clear ? "" : $("ex-reason").value.trim(), decision = clear ? "clear" : r.decision;
+        const status = $("ex-review-status");
+        if (!decision) {
+          status.textContent = "请选择采纳或排除。";
+          return $("ex-keep").focus();
+        }
+        if (!clear && (!reason || reason.length > 300)) {
+          status.textContent = "请填写 1 至 300 字的判断原因。";
+          return $("ex-reason").focus();
+        }
+        r.saving = true;
+        updateReview();
+        const data = await call("feedback", { threadId, runId, index, decision, reason });
+        if (!valid(n) || r !== s.review || threadId !== s.active?.id) return;
+        const m = s.messages.find(row => discovery(row) && row.runId === runId);
+        if (!data.ok || !Array.isArray(data.feedback) || !m) {
+          r.saving = false;
+          updateReview();
+          status.textContent = data.error === "auth" ? submitErrors.auth : data.error === "busy" ? submitErrors.busy :
+            ["invalid","not_found"].includes(data.error) ? "无法确认这条调查记录，请重新打开对话。" : "未能确认保存，原因已保留，请重试。";
+          return;
+        }
+        m.feedback = data.feedback;
+        closeReview();
+        transcript();
+        $("ex-transcript").querySelector(`.ex-actions [data-value="${runId}:${index}"]`)?.focus({ preventScroll:true });
       }
       function options() {
         const query = $("ex-filter").value.toLowerCase().trim();
@@ -5407,6 +5579,7 @@
       }
       async function select(t) {
         if (s.sending || s.reading) return;
+        closeReview();
         const previous = draft();
         if (!legacy() && !openingHistory() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
         const n = ++epoch;
@@ -5450,6 +5623,7 @@
       }
       async function connect() {
         const n = ++epoch;
+        closeReview();
         clearTimeout(timer);
         clearPreview();
         s.listing = s.paging = false;
@@ -5487,13 +5661,18 @@
 
       async function send() {
         if (!currentUser) { openLogin(); return; }
-        if (!canSend()) return;
+        if (!canSend() || s.review) return;
         const d = draft(), n = epoch, old = legacy(), text = d.text.trim();
         if (!text && !d.images.length && !d.ids.length) return;
         const payload = { text, images:d.images.map(f => f.data) };
         const split = old && (!s.active || s.active.end < s.oldMessages.length) ? s.oldMessages.length : null;
         const currentId = old ? s.old?.id : s.active?.id;
         if (currentId) payload.threadId = currentId;
+        if (d.continuation) {
+          if (old || !currentId || currentId !== d.continuation.threadId) return notice("请先取消与其他对话关联的调查。");
+          payload.continueRunId = d.continuation.runId;
+          payload.sourceIndex = d.continuation.index;
+        }
         if (old) {
           payload.text = [d.ids.map(id => id + " " + (clue(id)?.title || "")).join("\n"), text].filter(Boolean).join("\n");
           payload.displayName = displayNameOf(currentUser);
@@ -5518,8 +5697,10 @@
           if (!old && data.error === "model_changed") d.rejected = selectedModel();
           transcript(true);
           const known = Object.hasOwn(submitErrors, data.error) && (!old || data.error === "auth");
-          const message = known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
-          const retry = old || ["busy","conflict"].includes(data.error) ? "load" : !known || data.error === "unavailable" ? "submit" : "";
+          const message = d.continuation && ["invalid","not_found"].includes(data.error) ? "无法接续这条记录，请重新打开对话或取消接续。" :
+            known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
+          const retry = old || ["busy","conflict"].includes(data.error) ? "load" :
+            data.error === "not_found" ? "" : !known || data.error === "unavailable" ? "submit" : "";
           notice(message, retry);
           if (!old && data.error === "model_changed") void refreshModels();
           return;
@@ -5580,6 +5761,22 @@
           else send();
         } else if (a === "send") {
           send();
+        } else if (["review","keep","exclude","continue"].includes(a)) {
+          useFinding(a, v);
+        } else if (a === "decision" && s.review && !s.review.saving && Object.hasOwn(feedbackLabels, v)) {
+          s.review.decision = v;
+          updateReview();
+        } else if (a === "cancel-review" && !s.review?.saving) {
+          closeReview();
+        } else if (a === "save-review" || a === "clear-review") {
+          saveReview(a === "clear-review");
+        } else if (a === "detach-source" && !locked() && d.continuation) {
+          if (d.text === d.continuation.prompt) d.text = "";
+          delete d.continuation;
+          d.requestId = "";
+          notice();
+          syncDraft();
+          input.focus();
         } else if (a === "attach" && canAttach() && !locked()) {
           $("expand-file").click();
         } else if (a === "zoom") {
@@ -5633,7 +5830,7 @@
           navigator.clipboard.writeText(textOf(s.messages[Number(v)])).then(() => label.textContent = "已复制", () => label.textContent = "请手动复制");
           setTimeout(() => label.textContent = "", 2000);
         } else if (a === "reuse" && !locked()) {
-          if (d.text || d.ids.length || d.images.length) return notice("请先处理输入框中的草稿。"), true;
+          if (d.text || d.ids.length || d.images.length || d.continuation) return notice("请先处理输入框中的草稿。"), true;
           const previous = s.messages[Number(v)];
           d.text = textOf(previous);
           d.ids = rows(previous.clueIds).filter(clue);
@@ -5670,8 +5867,12 @@
           if (!currentUser) openLogin();
           else addFiles(files);
         });
+        $("ex-review").addEventListener("cancel", e => {
+          e.preventDefault();
+          if (!s.review?.saving) closeReview();
+        });
         $("ex-shell").addEventListener("keydown", e => {
-          if (e.key !== "Escape" || $("ex-picker").open) return;
+          if (e.key !== "Escape" || $("ex-picker").open || $("ex-review").open) return;
           closeMenu();
           $("ex-shell").classList.remove("ex-drawer");
           $("ex-main").inert = false;

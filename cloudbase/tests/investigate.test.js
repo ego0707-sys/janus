@@ -415,3 +415,130 @@ test("自动判定需要检索但目录不可用时不访问原页，普通问�
   }
   assert.equal(visits,0);
 });
+
+const direction = (kind,query,patch = {}) => ({kind,query,hypothesis:"核对"+query,...patch});
+const discovery = {discovery:true,autoSearch:true};
+
+test("三种查找方向分别执行，按原页和评论的新发现追查两步，最多五次搜索八个原页", async () => {
+  const directions = [direction("same","资产负债表 逐项罗列"),direction("same","次要改写"),
+    direction("variant","资产损失 记分卡"),direction("scene","评论区 晒表格")];
+  const searches = [], visits = [], assessed = [];
+  const result = await run({
+    input:{...discovery,text:"找同款、风险新表现和传播场景"},
+    plan:{needsSearch:true,directions,queries:["补充搜索"]},
+    methods:{
+      search:async ({query,round}) => {
+        searches.push(query);
+        return {status:"ok",results:Array.from({length:6},(_,i) => ({url:"https://post.example/"+round+"/"+i}))};
+      },
+      inspect:async ({url}) => { visits.push(url); return {status:"ok",url,text,comments:comment}; },
+      assess:async ({pages,round,directions}) => {
+        assessed.push(directions);
+        const url = pages[0].url;
+        const finding = [{matchKind:"same"},{matchKind:"variant",relation:"variant"},{matchKind:"scene",relation:"topic"}][round-1];
+        return {findings:pages.map((p,i) => positive(p.url,i ? {relation:"unrelated"} : finding)),
+          leads:[direction("scene",["列表损失 改写","贴图求评价","到此为止"][round-1],{url,evidence:round === 1 ? text : comment})],
+          queries:["补充搜索"]};
+      }
+    }
+  });
+  assert.deepEqual(searches,["资产负债表 逐项罗列","资产损失 记分卡","评论区 晒表格","列表损失 改写","贴图求评价"]);
+  assert.deepEqual(result.trails.map(t => t.query),searches);
+  assert.deepEqual(result.trails,assessed.flat());
+  assert.deepEqual(result.trails.map(t => t.round),[1,1,1,2,3]);
+  assert.deepEqual(result.trails.slice(3).map(t => [t.url,t.evidence]),[[visits[0],text],[visits[5],comment]]);
+  assert.equal(result.discovery,true);
+  assert.equal(visits.length,8);
+  assert.deepEqual([result.stats.verified,result.stats.topics,result.stats.rounds,result.stats.searches],[2,1,3,5]);
+  assert.match(result.text,/同款手法.*风险新表现.*传播场景选题/s);
+});
+
+test("新分支只采用当轮已查原页的逐字引文，不接受搜索摘要、标题或未访问链接", async () => {
+  const searches = [];
+  const result = await run({input:discovery,plan:{needsSearch:true,directions:[direction("same","种子词")],queries:[]},
+    methods:{
+      search:async ({round,query}) => {
+        searches.push(query);
+        return {status:"ok",results:round === 1 ? [{url:first,snippet:"只有摘要"}] : []};
+      },
+      assess:async () => ({findings:[positive(first,{matchKind:"same"})],leads:[
+        direction("same","新分支1",{url:first,evidence:"只有摘要"}),
+        direction("variant","新分支2",{url:first,evidence:"公开原页"}),
+        direction("scene","新分支3",{url:second,evidence:text})
+      ],queries:["新分支1","种子词","换词","补查"]})
+    }});
+  assert.deepEqual(searches,["种子词","换词","补查"]);
+  assert.equal(result.trails.length,1);
+  assert.equal(result.stats.rounds,2);
+});
+
+test("同题材不能算同款或选题，关系矛盾降级，评论区场景须有明确任务及两份原话",async () => {
+  const findings = [positive(first,{matchKind:"topic_only"}),positive(second,{matchKind:"topic_only",relation:"topic"}),
+    positive(home,{matchKind:"variant"}),positive(weibo,{matchKind:"scene",commentEvidence:comment})];
+  for (const [question,comments,want] of [["只找同款",comment,0],["只看正文，不要评论区",comment,0],["查评论互动","",0],["查评论互动",comment,1]]) {
+    const result = await run({input:{...discovery,text:question},plan:{needsSearch:true},findings,pages:{[weibo]:{comments}}});
+    assert.equal(result.stats.verified,want);
+    assert.equal(result.topics.length,0);
+    assert.equal(result.checks.filter(c => c.reason.includes("仅题材相似") && c.status === "miss").length,2);
+    assert.match(result.text,/2 个原页仅题材相似/);
+    assert.equal(result.sources.find(s => s.url === home).kind,"pending");
+    const scene = result.sources.find(s => s.url === weibo);
+    if (want) {
+      assert.equal(scene.relation,"评论互动同款");
+      assert.ok(scene.evidence.includes(comment));
+    } else {
+      assert.equal(scene.kind,"pending");
+      assert.match(result.text,/待复核 · 公开原页.*关联类型不一致/s);
+    }
+  }
+});
+
+test("接续 RAD-075 时保留原线索和目标，跳过旧检索式，明确新目标及跨平台优先", async () => {
+  const continuation = {urls:[foreign],clueIds:["RAD-075"],targetPlatforms:["小红书"],previousQueries:["贴图 求评价"]};
+  for (const [request,want,platform] of [["继续查",[home],"小红书"],["继续，只查微博",[weibo],"微博"],
+    ["跨平台找同款",[home,weibo],"跨平台"]]) {
+    const result = await run({input:{...discovery,text:request,continuation},plan:{needsSearch:true,targetPlatforms:["X"],
+      directions:[direction("same","贴图求评价"),direction("variant","打分模板")],queries:[]},
+      findings:[positive(foreign,{relation:"repost",isOriginal:false}),positive(home),positive(weibo)]});
+    assert.deepEqual(verified(result).map(s => s.url),want);
+    assert.deepEqual(result.targetPlatforms,[platform]);
+    assert.equal(result.sources.find(s => s.url === foreign).kind,"seed");
+    assert.ok(result.matches.some(m => m.id === "RAD-075"));
+    assert.deepEqual(result.trails.map(t => t.query),["打分模板"]);
+  }
+});
+
+test("反馈排除的链接即使重定向或附带分享参数，仍不新增、不跟进；明确不联网不重读种子", async () => {
+  const lessons = [{decision:"exclude",url:first+"?utm_source=tracking"},{decision:"keep",url:second}];
+  const methods = {assess:async () => ({findings:[positive(first),positive(second)],queries:[],
+    leads:[direction("variant","不应追查",{url:first,evidence:text})]})};
+  const result = await run({input:{...discovery,lessons},plan:{needsSearch:true},methods,
+    findings:[positive(home),positive(second)],pages:{[home]:{url:first}}});
+  assert.deepEqual(verified(result).map(s => s.url),[second]);
+  assert.ok(result.checks.some(c => c.query === first && c.status === "miss" && c.reason.includes("反馈")));
+  assert.equal(result.stats.rounds,1);
+  let visits = 0;
+  const offline = await run({input:{...discovery,web:false,continuation:{urls:[first]}},
+    plan:{needsSearch:false,summary:"直接回答",directions:[direction("same","禁止检索")]},
+    methods:{inspect:()=>{ visits++; },search:()=>{ visits++; }}});
+  assert.equal(visits,0);
+  assert.deepEqual(offline.trails,[]);
+  assert.equal(offline.text,"直接回答");
+});
+
+test("明确点选来源时本轮可复查先前排除的原页，只有新发现能计数，其他排除项不变",async () => {
+  const visits = [];
+  const lessons = [first,second].map(url => ({decision:"exclude",url}));
+  const result = await run({input:{...discovery,lessons,continuation:{urls:[first,second],sourceTitle:"这条原页"}},
+    plan:{needsSearch:true,queries:[]},
+    methods:{
+      search:async () => ({status:"ok",results:[{url:second},{url:home}]}),
+      inspect:async ({url}) => { visits.push(url); return {status:"ok",url,text}; },
+      assess:async ({round,pages}) => ({findings:pages.map(p => positive(p.url)),queries:[],
+        leads:round === 1 ? [direction("same","继续查找",{url:first,evidence:text})] : []})
+    }});
+  assert.deepEqual(visits,[first,home]);
+  assert.equal(result.sources.find(s => s.url === first).kind,"seed");
+  assert.deepEqual(verified(result).map(s => s.url),[home]);
+  assert.equal(result.trails[0].url,first);
+});

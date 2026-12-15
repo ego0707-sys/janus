@@ -247,3 +247,152 @@ test("discovery, cross-event questions and later assessment retain other relevan
   const data = JSON.parse(tools.calls[0].body.input[0].content[0].text);
   assert.deepEqual(data.catalog.map(c => c.id), catalog.map(c => c.id));
 });
+
+const discoveryInput = { ...input, discovery:true, autoSearch:true, text:"继续追查，排除仅讨论量表的帖子" };
+const branches = [
+  {kind:"same",hypothesis:"核对按量表公开邀请晒图求评，排除单纯展示量表。",query:"晒图 逐项打分"},
+  {kind:"variant",hypothesis:"查以分档投票替代数字评分的邀请，排除纯投票工具。",query:"发图 选档 投票"},
+  {kind:"scene",hypothesis:"查楼中楼跟帖求评，排除仅有旁观评论。",query:"楼中楼 也帮我评"}
+];
+const page = {url:"https://site.example/post",text:"欢迎晒图，按量表逐项打分。",comments:"楼中楼也帮我评，另有投票分档。"};
+const finding = {
+  url:page.url, relation:"same_method", isOriginal:true, originalUrl:"", eventKey:"独立事件",
+  evidence:"按量表逐项打分", commentEvidence:"楼中楼也帮我评", imageMatch:false,
+  reason:"正文邀请，评论跟进", catalogIds:[], title:"互动实例"
+};
+const requestData = tools => JSON.parse(tools.calls[0].body.input[0].content[0].text);
+
+test("discovery plans distinguish mechanisms, new manifestations and scenes with bounded feedback and continuation context", async () => {
+  const continuation = {focus:"识别公开求评", seedText:"原材料",targetPlatforms:["小红书"],clueIds:["RAD-075"],
+    urls:[page.url],criteria:["邀请跟帖"],exclusions:["只谈主题"],previousQueries:["打分量表"],
+    sourceTitle:"选中的原页",sourceEvidence:"正文邀请",private:"omit-me"};
+  const lessons = [
+    {decision:"keep",title:"求评",reason:"评论确有响应",url:page.url,uid:"omit-me"},
+    {decision:"exclude",title:"讨论",reason:"仅主题相似",url:"",images:[image]},
+    {decision:"unconfirmed",reason:"omit-me"}
+  ];
+  const result = {...plan,needsSearch:true,directions:[
+    {...branches[0],query:"打分 量表！"}, {...branches[0],hypothesis:" "}, {...branches[0],query:"token=private"},
+    ...branches, {...branches[0],query:"重复方向"}
+  ], queries:["晒图，逐项打分","打分量表","原话定位","13800138000"]};
+  for (const model of ["gpt","grok","deepseek"]) {
+    const tools = provider(completed(output(result)),{model,env:{...env,DEEPSEEK_API_KEY:"fixture"}});
+    const response = await tools.plan({input:{...discoveryInput,continuation,lessons},
+      history:[{role:"member",text:"必须看到回应"}],catalog:[{id:"RAD-075",signal:"关注评论动作"}]});
+    const {body} = tools.calls[0], data = requestData(tools), schema = body.text.format.schema;
+    assert.deepEqual(Object.keys(schema.properties).slice(0,2),["needsSearch","summary"]);
+    assert.deepEqual(schema.properties.directions.items.properties.kind.enum,["same","variant","scene"]);
+    assert.equal(body.tools,undefined);
+    assert.match(body.instructions,/尚未出现的表现/);
+    assert.match(body.instructions,/排除条件/);
+    assert.match(body.instructions,/最近纠正优先/);
+    assert.equal(data.continuation.sourceEvidence,"正文邀请");
+    assert.deepEqual(data.continuation.previousQueries,["打分量表"]);
+    assert.deepEqual(data.lessons.map(l => l.decision),["keep","exclude"]);
+    assert.equal(data.history[0].text,"必须看到回应");
+    assert.equal(data.catalog[0].signal,"关注评论动作");
+    assert.doesNotMatch(JSON.stringify(data),/omit-me|base64/);
+    assert.deepEqual(response.directions,branches);
+    assert.deepEqual(response.queries,["原话定位"]);
+  }
+});
+
+test("a conversation and a closed comparison do not trigger speculative branches or override streaming", async () => {
+  const direct = {...plan,needsSearch:false,summary:"直接回答",directions:branches};
+  const tools = provider(completed(output(direct)),{onPreview:() => {}});
+  const answer = await tools.plan({input:{...discoveryInput,text:"只改写这句话"}});
+  assert.equal(tools.calls[0].body.stream,true);
+  assert.equal(answer.summary,"直接回答");
+  assert.deepEqual(answer.queries,[]);
+  assert.deepEqual(answer.directions,[]);
+
+  const comparison = provider(completed(output({...plan,needsSearch:false,queries:[]})));
+  await comparison.plan({input:{...discoveryInput,text:"只比较 DOM-7 和 DOM-4",clueIds:[],
+    continuation:{seedText:"不能混入"},lessons:[{decision:"keep",title:"不能混入"}]}});
+  assert.equal(comparison.calls[0].body.text.format.schema.properties.directions,undefined);
+  assert.doesNotMatch(JSON.stringify(requestData(comparison)),/不能混入/);
+  assert.match(comparison.calls[0].body.instructions,/本轮只对照/);
+});
+
+test("next searches require a quote from the specified page and cannot repeat prior or attempted queries", async () => {
+  const lead = {...branches[1],url:page.url,evidence:"投票分档"};
+  const another = {...branches[0],url:page.url,evidence:"按量表逐项打分"};
+  const result = {findings:[{...finding,matchKind:"same"}],leads:[
+    {...lead,url:"https://invented.example/"}, {...lead,evidence:"来自搜索摘要"},
+    {...lead,evidence:""}, {...lead,query:"楼中楼 也帮我评"}, {...lead,query:"公开邀请"},
+    {...lead,query:"test@example.com"}, lead, {...lead,query:"发图 选档，投票"},another
+  ],queries:["量表原话","公开邀请","发图 选档 投票","替代入口"]};
+  const tools = provider(completed(output(result)));
+  const response = await tools.assess({
+    input:{...discoveryInput,continuation:{previousQueries:["量表 原话"]}},
+    directions:[{...branches[2],round:1,private:"omit-me"}],
+    pages:[page],checks:[{stage:"search",query:"公开 邀请",status:"restricted"}],
+    previousFindings:[{...finding,matchKind:"same",private:"omit-me"}]
+  });
+  assert.deepEqual(response.leads,[lead,another]);
+  assert.deepEqual(response.queries,["替代入口"]);
+  assert.deepEqual(response.findings,result.findings);
+  const data = requestData(tools);
+  assert.equal(data.directions[0].hypothesis,branches[2].hypothesis);
+  assert.equal(data.previousFindings[0].evidence,finding.evidence);
+  assert.doesNotMatch(JSON.stringify(data),/omit-me/);
+  const empty = await tools.assess({input:discoveryInput,pages:[]});
+  assert.deepEqual(empty.leads,[]);
+  assert.deepEqual(empty.findings,[]);
+});
+
+test("the five-search budget prioritizes evidenced leads and drops recycled or topic-only suggestions", async () => {
+  const planTools = provider(completed(output({...plan,needsSearch:true,directions:branches,
+    queries:["DOM-7","原话定位","核对时间","预算外"]})));
+  const initial = await planTools.plan({input:discoveryInput});
+  assert.deepEqual(initial.queries,["原话定位","核对时间"]);
+  const excluded = {...page,url:"https://site.example/other"};
+  const proposed = {
+    findings:[{...finding,url:excluded.url,matchKind:"topic_only"},{...finding,matchKind:"same"}],
+    leads:[{...branches[0],url:excluded.url,evidence:finding.evidence},
+      {...branches[1],url:page.url,evidence:"不存在的引文"},
+      {...branches[2],url:page.url,evidence:finding.commentEvidence}],
+    queries:[branches[0].query,branches[1].query,"另一核实入口"]
+  };
+  const tools = provider(completed(output(proposed)));
+  const checks = Array.from({length:3},(_, i) => ({stage:"search",query:"尝试" + i,status:"miss"}));
+  const args = {input:discoveryInput,checks,pages:[page,excluded]};
+  for (const remaining of [2,1,0]) {
+    const result = await tools.assess(args);
+    assert.deepEqual(result.leads,remaining ? [proposed.leads[2]] : []);
+    assert.deepEqual(result.queries,remaining === 2 ? ["另一核实入口"] : []);
+    checks.push({stage:"search",query:"尝试" + checks.length,status:"restricted"});
+  }
+});
+
+test("topic-only hits and inconsistent labels cannot become samples, scenes need the requested interaction and both quotes", async () => {
+  for (const [matchKind, relation, commentTask, source, expected] of [
+    ["topic_only","same_method",true,page,"unrelated"],
+    ["same","variant",true,page,"unknown"],
+    ["variant","same_method",true,page,"unknown"],
+    ["variant","variant",false,page,"variant"],
+    ["scene","same_method",false,page,"unknown"],
+    ["scene","same_method",true,{...page,comments:"只有正文"},"unknown"],
+    ["scene","same_method",true,{...page,text:"没有邀请"},"unknown"],
+    ["scene","same_method",true,page,"same_method"],
+    ["scene","topic",false,{...page,text:"缺少页面证据"},"unknown"],
+    ["scene","topic",false,page,"topic"]
+  ]) {
+    const tools = provider(completed(output({findings:[{...finding,matchKind,relation}],queries:[],leads:[]})));
+    const {findings:[hit]} = await tools.assess({input:discoveryInput,commentTask,pages:[source]});
+    assert.equal(hit.matchKind,matchKind);
+    assert.equal(hit.relation,expected);
+    if (["unknown","unrelated"].includes(expected)) assert.equal(hit.isOriginal,false);
+    else assert.equal(hit.isOriginal,true);
+  }
+});
+
+test("discovery accepts intact older schemas, but rejects malformed branch or classification fields", async () => {
+  const old = {...plan,needsSearch:true}, claims = {findings:[finding],queries:[]};
+  assert.deepEqual(await provider(completed(output(old))).plan({input:discoveryInput}),old);
+  assert.deepEqual(await provider(completed(output(claims))).assess({input:discoveryInput,pages:[page]}),claims);
+  const invalid = {...old,directions:[{...branches[0],kind:"anything"}]};
+  await assert.rejects(provider(completed(output(invalid))).plan({input:discoveryInput}),/格式无效/);
+  const invalidHit = {...claims,findings:[{...finding,matchKind:"anything"}],leads:[]};
+  await assert.rejects(provider(completed(output(invalidHit))).assess({input:discoveryInput,pages:[page]}),/格式无效/);
+});
