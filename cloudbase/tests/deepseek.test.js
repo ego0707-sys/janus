@@ -114,3 +114,12 @@ test("DeepSeek enforces the 128 Unicode character limit without silently changin
   assert.equal((await deepseek.search({ query, post })).status, "ok");
   assert.deepEqual(terms, [query]);
 });
+
+test("text assessments reserve the output budget for evidence and report provider truncation safely",async () => {
+  const request = {...assess,images:[],data:{pages:Array(5).fill({text:"原页"})},post:async (path, body) => {
+    assert.deepEqual(body.reasoning,{effort:"none"});
+    assert.equal(body.max_output_tokens,4800);
+    return { status:"incomplete",incomplete_details:{reason:"max_output_tokens"},output:[message("private")] };
+  }};
+  await assert.rejects(deepseek.structured(request),e => e.code === "MODEL_OUTPUT_LIMIT" && !e.message.includes("private"));
+});

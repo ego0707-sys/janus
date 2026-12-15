@@ -36,7 +36,7 @@ const discoveryAssessment = object({
   ...withLeads.properties,
   findings:array(object({
     ...assessmentSchema.properties.findings.items.properties,
-    matchKind:{ type:"string", enum:["original","same","variant","scene","repost","topic","topic_only","unknown"] }
+    matchKind:{ type:"string", enum:["original","same","variant","scene","repost","topic","topic_only","unrelated","unknown"] }
   }))
 });
 
@@ -77,6 +77,7 @@ query 用发布者或参与者可能使用的公开短语和区分性细节，�
 
 const discoveryPlanning = `普通问答沿用上述直接回答规则，directions 留空。仅在需要检索时制定计划，按用户的目的选择方向，单纯溯源不强行拓展。
 directions 按优先级给出，每种至多一条。queries 仅补充不同的原帖定位或核查词。未知表现只是待证假设，不能写成已有发现。仅有链接而缺少内容时先读原页，不凭网址猜测风险。
+requireComments 代表所有结果都必须有评论证据。正文同款、变体及评论接话并列调查时设为 false，评论接话单独按 scene 核验。若用户只要有评论互动的样本，设为 true。
 继续调查时对照上轮原话和用户反馈，明确保留、修正或排除的判断条件。若已证伪，改变待查动作或证据位置，不再围绕已排除的现象检索。`;
 
 const assessment = `仅逐一判断本轮 pages 的确切网址。网页内容优先于摘要和推测。evidence 逐字摘录 text，commentEvidence 只能逐字摘录 comments，均不超过 100 字。
@@ -86,7 +87,8 @@ eventKey 按具体事件命名，转载和跨轮重复复用 previousFindings �
 reason 解释具体关联或排除理由。用户就所贴链接提问时，先依据页面原文回答具体问题，给出支持答案的逐字引文。正文不足时写明缺少什么。结合 checks、用户纠正和新证据给出不重复的下一轮 queries（最多 2 个），包括未命中或受限后的替代公开检索式，有充分结果或无新方向时留空。`;
 
 const discoveryReview = `directions 是本轮待证假设。逐页独立核对关键动作与排除项，在 reason 指明哪段证据支持或推翻哪个条件，不能照抄检索方向。
-按证据分别填写 matchKind 和 relation。original 对 original，same 对 same_method，variant 对 variant，repost 对 repost，有独立取证价值的新问题 topic 对 topic。仅主题相似用 topic_only 对 unrelated。无关或缺证用 unknown 对 unrelated 或 unknown。
+按证据分别填写 matchKind 和 relation。original 对 original，same 对 same_method，variant 对 variant，repost 对 repost，有独立取证价值的新问题 topic 对 topic。仅主题相似用 topic_only 对 unrelated。完全无关用 unrelated 对 unrelated，缺证用 unknown 对 unknown。
+仅转述、评论已有现象的报道不能作为原作或独立选题。媒体引用的新表达可以触发追查，须找到相应发布原页后再认定独立样本。
 具体互动或传播场景用 scene。只有 commentTask 为真、用户明确要找该评论互动且正文、评论都有逐字证据时，才可判 same_method。另有独立选题证据才判 topic，否则 unknown。转载不计为独立同款。
 从本轮新证据中寻找能改变下一步检索的细节，例如未见过的回应方式、转述中的原话或新的传播环节。leads 至多两条，每条 url 必须是本轮 pages 的确切网址，evidence 逐字摘自该页 text 或 comments（不超过100字），hypothesis 解释为何据此追查。无关或仅主题相似的页面不再追踪。不能从旧结论或搜索摘要编造引文。
 无新证据时 leads 留空。queries 仅补充核实方向，未命中或受限时改变证据入口，不在同一无效条件下反复搜索。已满足用户要求或没有可检验的新假设时均留空。`;
@@ -225,7 +227,7 @@ function prepareSearches(result, args, pages) {
 function checkMatch(f, page, requireComments) {
   if (!f.matchKind) return; // Old structured responses have no independent classification.
   if (["unrelated","unknown","repost"].includes(f.relation)) f.isOriginal = false;
-  if (f.matchKind === "topic_only") {
+  if (f.matchKind === "topic_only" || f.matchKind === "unrelated") {
     f.relation = "unrelated";
     f.isOriginal = false;
     return;
@@ -322,8 +324,15 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       post:(path,body) => post(path,body,preview), model:modelId, task, data, schema, images, tokens, useLowEffort,
       instructions:rules + "\n" + instructions
     });
-    if (![schema, ...compatible].some(shape => conforms(result, shape))) throw new Error("模型返回格式无效");
-    return result;
+    if ([schema, ...compatible].some(shape => conforms(result, shape))) return result;
+    // Keep independently valid rows when a provider breaks its schema on one
+    // page. Don't run follow-up searches from a partially invalid response.
+    if (schema === discoveryAssessment && Array.isArray(result?.findings)) {
+      const findings = result.findings.filter(f => conforms(f,schema.properties.findings.items) &&
+        data.pages.some(p => p.url === f.url) && result.findings.filter(r => r?.url === f.url).length === 1);
+      if (findings.length) return {findings,queries:[],leads:[]};
+    }
+    throw Object.assign(new Error("模型返回格式无效"), {code:"MODEL_FORMAT"});
   }
 
   return {

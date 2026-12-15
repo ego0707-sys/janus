@@ -63,6 +63,9 @@ function selectExperience(input, catalog, published, entries, rootId) {
   }
   const skills = ranked(published, s => {
     const title = s.name || "";
+    if (/截图|识图|配图/.test(title) && !input.images?.length && !ids.length &&
+        !/截图|图片|画面|配图|识图/.test(focus)) return 0;
+    if (/评论区|跟帖/.test(title) && !/评论|互动|跟帖|接话|楼中楼|回复/.test(focus)) return 0;
     const score = 2*overlap(title) + overlap([s.description,s.markdown].join(" "));
     if (title.length >= 2 && focus.includes(title)) return score+10;
     return score >= 2 ? score : 0;

@@ -8,15 +8,17 @@ async function structured({ post, model, task, instructions, data, images = [], 
     throw new Error("DeepSeek 仅接收已读取的图片");
   }
   const response = await post("/responses", {
-    // The output limit includes reasoning. Keep the visual evidence and all
-    // structured fields within the budget even when comparing several pictures.
-    model, instructions, max_output_tokens: tokens, reasoning: { effort: images.length ? "none" : "low" },
+    // Reasoning shares the output cap. Multi-page assessments can otherwise
+    // spend all 4800 tokens before emitting the first structured finding.
+    model, instructions, max_output_tokens: tokens, reasoning: { effort: images.length || task === "assess" ? "none" : "low" },
     text: { format: { type: "json_schema", name: task, schema } },
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },
       ...images.map(image_url => ({ type: "input_image", image_url, detail: "high" }))
     ] }]
   });
+  if (response?.incomplete_details?.reason === "max_output_tokens")
+    throw Object.assign(new Error("DeepSeek 未完成本次请求"), {code:"MODEL_OUTPUT_LIMIT"});
   const messages = Array.isArray(response?.output) ? response.output.filter(item => item?.type === "message") : [];
   const message = messages[0];
   if (response?.status !== "completed" || response.error || response.incomplete_details ||

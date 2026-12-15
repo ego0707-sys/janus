@@ -101,7 +101,7 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 
 模型选择和新回复使用 `displayModel` 展示产品版本，真实请求仍使用 `model`。2026 年 12 月 15 日根据 [DeepSeek 型号表](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 核对了 Flash 和 Pro 的版本映射。服务商更新别名时同步维护 `providers.js` 的 `releases` 与对应测试。旧记录按保存时的型号展示，服务商返回其他具体型号时优先保留实际返回值。
 
-图片请求使用 `reasoning.effort=none`，避免思考过程占用结构化回复的输出额度。纯文本保留 `low`。两种模式都需要通过相同的格式、引文、来源和去重检查。详见 [DeepSeek Responses 参数](https://api-docs.deepseek.com/zh-cn/api/create-response/)。
+图片请求和原页评估使用 `reasoning.effort=none`，避免思考过程占用结构化回复的输出额度。纯文本规划和直接回答保留 `low`。两种模式都需要通过相同的格式、引文、来源和去重检查。详见 [DeepSeek Responses 参数](https://api-docs.deepseek.com/zh-cn/api/create-response/)。
 
 在函数环境中配置 `DEEPSEEK_API_KEY` 即可单独试用，不依赖 GPT 或 Grok 密钥。默认使用 `deepseek-flash`。使用其他型号时本适配器关闭识图。仅需分析本轮材料与本地目录时，设置 `DEEPSEEK_WEB=0`。未确认搜索权限和费用前建议先关闭，待试用账号验证后再打开。
 

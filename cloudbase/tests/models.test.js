@@ -368,6 +368,7 @@ test("the five-search budget prioritizes evidenced leads and drops recycled or t
 test("topic-only hits and inconsistent labels cannot become samples, scenes need the requested interaction and both quotes", async () => {
   for (const [matchKind, relation, commentTask, source, expected] of [
     ["topic_only","same_method",true,page,"unrelated"],
+    ["unrelated","unrelated",true,page,"unrelated"],
     ["same","variant",true,page,"unknown"],
     ["variant","same_method",true,page,"unknown"],
     ["variant","variant",false,page,"variant"],
@@ -395,4 +396,15 @@ test("discovery accepts intact older schemas, but rejects malformed branch or cl
   await assert.rejects(provider(completed(output(invalid))).plan({input:discoveryInput}),/格式无效/);
   const invalidHit = {...claims,findings:[{...finding,matchKind:"anything"}],leads:[]};
   await assert.rejects(provider(completed(output(invalidHit))).assess({input:discoveryInput,pages:[page]}),/格式无效/);
+});
+
+test("unrelated is a negative match and one malformed page cannot invalidate the others or drive more searches", async () => {
+  const negative = {...finding,matchKind:"unrelated",relation:"same_method"};
+  const good = {...finding,url:"https://post.example/ok",matchKind:"same"};
+  const bad = {...finding,url:"https://post.example/invalid",matchKind:"invalid"};
+  const tools = provider(completed(output({ findings:[negative, good, bad],queries:["换词"],leads:[] })));
+  const args = {input:discoveryInput,pages:[page,{...page,url:good.url},{...page,url:bad.url}]};
+  const {findings,queries} = await tools.assess(args);
+  assert.deepEqual(findings.map(f => [f.relation,f.isOriginal]),[["unrelated",false],["same_method",true]]);
+  assert.deepEqual(queries,[]);
 });
