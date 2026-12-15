@@ -1,6 +1,7 @@
 "use strict";
 
 const { createHash, randomUUID } = require("node:crypto");
+const {cleanReport} = require("./browser");
 const { wantsFollowup, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
@@ -60,7 +61,8 @@ function messages(runs) {
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
     return r.reply ? [question, { modelLabel, requestedVersion,
       ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply,
-      ...(r.reply.discovery ? { runId:r.id, feedback:r.feedback || [] } : {}) }] : [question];
+      ...(r.reply.discovery ? { runId:r.id, feedback:r.feedback || [] } : {}),
+      ...(r.browserReport ? {browserReport:r.browserReport} : {}) }] : [question];
   });
 }
 
@@ -202,6 +204,26 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     });
   }
 
+  // User-supplied local readings are separate from the cloud's verified findings.
+  // Keep the original reply immutable and make retries safe without a second charge.
+  async function saveBrowserReport(uid,{threadId,runId,report}) {
+    if (!isId(threadId) || !isId(runId)) return invalid;
+    return db.runTransaction(async tx=>{
+      const ref=doc(tx,"runs",runId), run=await read(ref);
+      if (run?.uid!==uid || run.threadId!==threadId) return denied;
+      const task=run.reply?.browserTask;
+      if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
+      const clean=cleanReport(report,task.bodyOnly);
+      if (!clean || Buffer.byteLength(JSON.stringify(clean))>42000) return invalid;
+      if (run.browserReport) {
+        return run.browserDigest===hash(clean) ? {ok:true,report:run.browserReport} : {ok:false,error:"conflict"};
+      }
+      const saved={...clean,savedAt:new Date(now()).toISOString()};
+      await ref.update({browserReport:saved,browserDigest:hash(clean)});
+      return {ok:true,report:saved};
+    });
+  }
+
   // Writers race only inside short transactions. No model or network call runs inside one.
   async function claim(uid, id) {
     if (!isId(id)) return null;
@@ -284,6 +306,6 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     }
     return null;
   }
-  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons };
+  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport };
 }
 module.exports = { createStore };

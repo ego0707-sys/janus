@@ -23,3 +23,7 @@ cloudbase/functions/*/node_modules/
 *.secret.json
 serviceAccount*.json
 .env.secret
+
+# Local site reader and isolated Harness comparison
+cloudbase/browser/node_modules/
+cloudbase/experiments/*/node_modules/

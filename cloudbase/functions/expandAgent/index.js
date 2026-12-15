@@ -127,6 +127,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       case "get": return store.get(uid, threadId, before);
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
       case "feedback": return store.feedback(uid, event);
+      case "saveBrowserReport": return store.saveBrowserReport(uid,event);
       case "submit": {
         const input = readInput(event);
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||

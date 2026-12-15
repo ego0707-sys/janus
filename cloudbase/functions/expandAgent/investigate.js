@@ -1,4 +1,5 @@
 "use strict";
+const {browserTask} = require("./browser");
 
 const rows = v => Array.isArray(v) ? v.filter(Boolean) : [];
 const cut = (v, n = 300) => typeof v === 'string' ? v.trim().slice(0, n) : '';
@@ -236,6 +237,39 @@ function wordingNotes(reference, terms) {
   return notes;
 }
 
+// A secondary report can preserve a useful search phrase even when it cannot
+// prove the original post. Never feed these quotations into the findings tally.
+function articleWording(pages, reference, catalog, history) {
+  const {scene,words} = reference.original;
+  if (!scene || scene.length < 5) return [];
+  const known = catalog.map(c=>phraseKey([c.title,c.quote,c.summary].join(' '))).join('\n');
+  const seen = new Set(history.flatMap(m=>rows(m.wordingLeads)).flatMap(l=>rows(l.phrases)).map(phraseKey));
+  const leads = [];
+  const place = scene.slice(0,5);
+  const sameAction = /起舞|跳舞|舞蹈|群舞/.test(scene) ? /起舞|跳舞|舞蹈|群舞|载歌载舞|跳起.{0,6}舞/ : null;
+  for (const p of pages) {
+    const text = cut(p.text,12000);
+    if (!text.includes(place) || !(words.some(w=>phraseKey(text).includes(phraseKey(w))) ||
+        text.includes(scene) || sameAction?.test(text))) continue;
+    const phrases = [];
+    for (const match of text.matchAll(/[“「]([^“”「」\n]{6,55})[”」]/gu)) {
+      const phrase = match[1].trim(), k = phraseKey(phrase);
+      if (k.length<6 || seen.has(k) || unsafePhrase.test(phrase) || known.includes(k) ||
+          words.some(w=>phraseKey(w).includes(k) || k.includes(phraseKey(w))) ||
+          !/^[\p{Script=Han}\p{P}\s0-9]+$/u.test(phrase)) continue;
+      const prefix = text.slice(Math.max(0,match.index-45),match.index);
+      if (!/(?:网友[^。？！“”「」]{0,10}(?:说|问|写|感叹|表示|留言|评论)|留言|评论区|评论中|那条评论|点赞最高|热评|跟帖|有人说)[^。？！“”「」]{0,24}$/.test(prefix) ||
+          /配文|媒体写|报道称|标题|假如|举例|比如/.test(prefix)) continue;
+      seen.add(k);
+      phrases.push(phrase);
+      if (phrases.length===2) break;
+    }
+    if (phrases.length) leads.push({url:p.url,title:cut(p.title,150),checkedAt:cut(p.checkedAt,60),phrases});
+    if (leads.length===3) break;
+  }
+  return leads;
+}
+
 function relevant(catalog, ids, text) {
   const phrase = norm(text);
   const grams = new Set(Array.from(phrase.matchAll(/(?=(.{3}))/gu), m => m[1]));
@@ -373,6 +407,20 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   let hasTargetResult = false;
   for (const m of rows(plan.matches)) match(m.id,m.relation,m.reason);
   let queries = tasks(plan.queries, discovery && plan.directions);
+  // Keep a broad scene + original quote search in the first round, even if
+  // OCR changed a character. This uses one of the existing five search slots.
+  const exploreWords = investigateWeb && discovery && !fallback && !input.continuation &&
+    reference?.original.scene && directLookup.test(norm(input.text).replace(/[。？?！!，,:：]/g,'')) &&
+    !skipComments && reference.original.platform==='抖音' && site==='douyin.com';
+  const reports = [];
+  if (exploreWords && queries.length>=2) {
+    const {scene,words}=reference.original;
+    const anchor=scene.slice(0,5)+' '+words[0]+' 评论';
+    if (!queries.slice(0,2).some(t=>!t.query.includes('site:') && phraseKey(t.query).includes(phraseKey(words[0])) &&
+        t.query.includes(scene.slice(0,5))) && !unsafePhrase.test(anchor) && !priorQueries.has(norm(anchor))) {
+      queries.splice(1,0,{kind:'variant',query:anchor,hypothesis:'核对同一场景下公开文章转述的其他说法'});
+    }
+  }
   const plannedTerms = wording ? queries.map(t => t.query) : [];
   const results = [];
   let split = false, topicOnly = 0;
@@ -436,6 +484,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const queue = [];
     for (let i=0; i<10; i++) for (const g of groups) if (g[i]) queue.push(g[i]);
     if (site) queue.sort((a,b) => Number(targetPost(b.url)) - Number(targetPost(a.url)));
+    if (exploreWords && round===1) {
+      // Reserve a single spot for an article whose title contains the actual
+      // quote. An unrelated pile of platform links cannot crowd it out.
+      const quote=phraseKey(reference.original.words[0]);
+      const pos=queue.findIndex(c=>!targetPost(c.url) && phraseKey(c.title).includes(quote));
+      if (pos>1) queue.splice(1,0,queue.splice(pos,1)[0]);
+    }
     if (round === 1) {
       queue.unshift(...seeds.values());
       if (revisit && seeds.has(key(revisit))) queue.unshift(seeds.get(key(revisit)));
@@ -477,6 +532,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       const f = rows(decision?.findings).find(item => item.url === p.url) || {};
       const excludedByUser = !userSeeds.has(key(p.requestedUrl)) &&
         (rejected.has(key(p.requestedUrl)) || rejected.has(key(p.url)));
+      if (exploreWords && !excludedByUser && !targetPost(p.url) && !foreignHost.test(new URL(p.url).hostname) &&
+          !seeds.has(key(p.requestedUrl)) && !byUrl.has(key(p.url)) && !pastUrls.has(key(p.url))) reports.push(p);
       const skip = excludedByUser ? '按已确认的反馈排除该链接' :
         f.matchKind === 'topic_only' ? '仅题材相似，缺少对应手法或互动证据' :
         f.relation === 'unrelated' ? cut(f.reason) || '原页与关注点不符' : '';
@@ -669,7 +726,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     lines.push(...notes);
   }
   if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
+  const task = investigateWeb && browserTask({input,site,checks,skipComments,
+    seed:ids.size === 1 ? catalogWording(byId.get([...ids][0])) : null,
+    rejected:link=>rejected.has(key(link))});
+  const wordingLeads=reports.length && !snapshotOnly ? articleWording(reports,reference,catalog,history) : [];
   return {role:'reply', kind:failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary)) ? 'error' : 'reply',
+    ...(wordingLeads.length ? {wordingLeads} : {}),
+    ...(task ? {browserTask:task} : {}),
     text:lines.join('\n\n'), needsSearch, searchUsed:searched.size > 0, focus:cut(focus), criteria, exclusions,
     discovery, targetPlatforms, trails, sources, checks, topics, matches:[...matches.values()], stats};
 }

@@ -2052,6 +2052,29 @@
     .ex-trail p { font-size: 14px; margin-top: 2px; }
     .ex-trail b { font-size: 14px; font-weight: 550; }
     .ex-feedback-note { white-space: pre-wrap; font-size: 14px; color: #5b5248; }
+    .ex-wording { margin-top: 15px; font-size: 14px; line-height: 1.65; }
+    .ex-wording section { margin-top: 7px; }
+    .ex-wording blockquote { margin-top: 4px; padding-left: 12px; border-left: 2px solid #bfb6a8; white-space: pre-wrap; }
+    .ex-wording time { margin-left: 7px; font-size: 13px; color: var(--muted); }
+    .ex-browser {
+      margin-top: 16px; padding: 14px 16px; border: 1px solid #dcd5c9; border-radius: 16px;
+      background: #fffefa; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere;
+    }
+    .ex-browser header, .ex-browser footer { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+    .ex-browser header strong { font-size: 15px; font-weight: 600; }
+    .ex-browser header small { margin-left: auto; }
+    .ex-browser p { color: #575149; margin-top: 6px; white-space: pre-wrap; }
+    .ex-browser .ex-error { color: var(--accent); }
+    .ex-browser footer { margin-top: 12px; }
+    .ex-browser button { padding: 7px 13px; min-height: 38px; border-radius: 21px; background: #f0ede7; }
+    .ex-browser .ex-browser-primary { background: #292827; color: #fff; }
+    .ex-browser .ex-browser-primary:enabled:hover { background: #0c0b0a; }
+    .ex-browser-list { max-height: min(355px, 42vh); overflow-y: auto; padding-right: 4px; }
+    .ex-browser-list:focus-visible { outline: 2px solid #935637; outline-offset: 2px; }
+    .ex-browser-list section { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); }
+    .ex-browser-list ul { margin-top: 7px; padding-left: 1.25em; color: #60594e; white-space: pre-wrap; }
+    .ex-browser-list li + li { margin-top: 5px; }
+    .ex-browser-list time { color: var(--muted); font-size: 13px; margin-left: 7px; }
     .ex-turn .ex-actions { display: flex; align-items: center; flex-wrap: wrap; margin: 5px 0 0 -7px; gap: 2px; }
     .ex-turn .ex-actions button { padding: 6px 8px; min-height: 34px; font-size: 14px; color: #604b39; gap: 5px; }
     .ex-actions svg { width: 15px; height: 15px; }
@@ -2132,6 +2155,8 @@
     .ex-dialog .ex-review-status { color: var(--accent); font-size: 14px; }
     .ex-dialog .ex-review-status:not(:empty) { margin-top: 8px; }
     @container (max-width: 540px) {
+      .ex-browser { padding: 13px; }
+      .ex-browser button { min-height: 43px; }
       .ex-controls { gap: 3px; }
       .ex-controls .ex-label { display: none; }
       .ex-composer { padding: 13px 10px 10px; }
@@ -4861,7 +4886,7 @@
         uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", autoSearch:false, threads:[],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
-        pending: false, fold: false, preview: null, review: null,
+        pending: false, fold: false, preview: null, review: null, browser:null,
         listBefore: 0, messagesBefore: 0, listing: false, paging: false
       });
       let s = personal("");
@@ -4903,6 +4928,7 @@
       }
       function leave() {
         clearTimeout(timer);
+        releaseBrowser();
         epoch++;
         closeReview();
         s.reading = s.loading = s.sending = s.listing = s.paging = false;
@@ -5115,14 +5141,16 @@
         $("ex-title").textContent = s.active?.title || "新对话";
       }
 
-      function link(url, label) {
+      function externalUrl(url) {
         try {
           const u = new URL(url);
-          if (/^https?:$/.test(u.protocol) && !u.username && !u.password) {
-            return `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
-          }
+          if (/^https?:$/.test(u.protocol) && !u.username && !u.password) return u.href;
         } catch (_) {}
-        return esc(label);
+        return "";
+      }
+      function link(url, label) {
+        const href = externalUrl(url);
+        return href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>` : esc(label);
       }
       const thumb = (k, index) => IMAGES[k] ? `<button type="button" class="ex-thumb" data-full="${esc(k)}" aria-label="查看截图 ${index+1}"><img loading="lazy" src="${esc(IMAGES[k])}" alt="截图 ${index+1}" /></button>` : "";
       function ref(id) {
@@ -5203,6 +5231,241 @@
           button("keep", "采纳", "采纳这条来源，值得继续关注") + button("exclude", "排除", "排除这条来源");
         return `<div class="ex-actions">${review}${button("continue", icon("follow") + "接着查", whole ? "沿本轮发现接着查" : "沿这条来源接着查")}</div>`;
       }
+      function wordingHtml(m) {
+        // A quotation in a report is a lead. It never authorizes citations in the answer.
+        const articles = rows(m.wordingLeads).map(article => {
+          const phrases = words(article.phrases);
+          if (!phrases.length || !externalUrl(article.url)) return "";
+          const checked = (typeof formatBeijing === "function" && formatBeijing(article.checkedAt)) || article.checkedAt;
+          return `<section>${link(article.url,article.title || "查看报道")}${checked ? `<time>查阅于 ${esc(checked)}</time>` : ""}
+            ${phrases.map(text => `<blockquote>${esc(text)}</blockquote>`).join("")}</section>`;
+        }).join("");
+        return articles ? `<div class="ex-wording"><small>公开文章转述 · 尚未核对原帖，不计新增</small>${articles}</div>` : "";
+      }
+      // Only a member's explicit request can start the local assistant. Page text stays in
+      // this tab until the member saves the displayed fields on this particular turn.
+      const browserId = value => typeof value === "string" && /^[a-f0-9]{32}$/.test(value);
+      const postUrl = value => typeof value === "string" && /^https:\/\/www\.douyin\.com\/(video|note)\/\d{10,22}$/.test(value);
+      const browserStatus = { running:"核查中", login:"等你接管", done:"核查完成", restricted:"访问受限", failed:"核查失败", cancelled:"已取消" };
+      const browserText = (value, limit) => typeof value === "string" ? value.trim().slice(0,limit) : "";
+      function browserTask(m) {
+        const task = m?.browserTask;
+        if (!task || !Array.isArray(task.urls) || task.urls.length > 3 || !task.urls.every(postUrl) ||
+            typeof task.query !== "string" || task.query.length > 64 || !(task.query.trim() || task.urls.length)) return null;
+        return { query:task.query.trim(), urls:task.urls, bodyOnly:task.bodyOnly === true };
+      }
+      function browserReport(raw, bodyOnly) {
+        if (!raw || typeof raw.status !== "string" || !Object.hasOwn(browserStatus,raw.status)) return null;
+        const post = p => ({url:p.url, title:browserText(p.title,100)});
+        const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,3).map(p => ({
+          ...post(p), text:browserText(p.text,480), time:browserText(p.time,40),
+          comments:bodyOnly ? [] : rows(p.comments).slice(0,10).map(c => ({
+            text:browserText(c.text,220), time:browserText(c.time,40)
+          })).filter(c => c.text)
+        })).filter(p => p.text);
+        const candidates = rows(raw.candidates).filter(p => postUrl(p.url) && !results.some(r => r.url === p.url)).slice(0,5).map(post);
+        return {status:raw.status, reason:browserText(raw.reason,160), results, candidates};
+      }
+      const hasBrowserData = report => !!(report?.results?.length || report?.candidates?.length);
+      const canSaveBrowser = report => report?.status === "done" ||
+        (["restricted","failed"].includes(report?.status) && hasBrowserData(report));
+      function browserPages(report) {
+        if (!hasBrowserData(report)) return "";
+        const time = value => value ? `<time>${esc(value)}</time>` : "";
+        const pages = report.results.map(p => `<section>${link(p.url,p.title || "查看作品")}${time(p.time)}
+          ${p.text ? `<p>${esc(p.text)}</p>` : ""}
+          ${p.comments.length ? `<small>可见评论 · ${p.comments.length}</small><ul>${p.comments.map(c =>
+            `<li>${esc(c.text)}${time(c.time)}</li>`).join("")}</ul>` : ""}</section>`);
+        const links = report.candidates.map(c => `<section>${link(c.url,c.title || "查看候选作品")}<small>仅有链接，内容待核</small></section>`);
+        return `<div class="ex-browser-list" tabindex="0" role="region" aria-label="抖音候选作品">${pages.join("")}${links.join("")}</div>`;
+      }
+      function browserHtml(m) {
+        if (legacy() || !browserId(m.runId) || !browserId(s.active?.id)) return "";
+        const task = browserTask(m), saved = browserReport(m.browserReport,task?.bodyOnly);
+        if (!saved && !task) return "";
+        const job = !saved && s.browser?.runId === m.runId ? s.browser : null;
+        const report = saved || job?.report;
+        const action = (name,label,primary=false) =>
+          `<button type="button" class="${primary ? "ex-browser-primary" : ""}" data-ex="browser-${name}" data-value="${m.runId}">${label}</button>`;
+        let status = "", hint = "", actions = "";
+        if (saved) {
+          status = browserStatus[saved.status] + " · 已保存";
+        } else if (job?.cancelling) {
+          status = "正在取消…";
+        } else if (job?.offline) {
+          status = "未连接";
+          hint = "请在这台电脑启动核查助手，并允许浏览器访问本地网络。手机无法连接电脑上的助手。";
+          actions = action("retry","重试",true) + action("cancel","取消");
+        } else if (report?.status === "login") {
+          status = browserStatus.login;
+          hint = "请在独立 Chrome 窗口的抖音官方页面按需登录、确认搜索结果或选择公开作品。不要把密码或验证码发到聊天里。";
+          actions = action("resume","继续核查",true) + action("skip","跳过");
+        } else if (report?.status === "running") {
+          status = "核查中";
+          hint = "正在本机核对公开作品，结果暂不写入对话。";
+          actions = action("cancel","取消核查");
+        } else if (canSaveBrowser(report)) {
+          status = browserStatus[report.status] + " · 仅本机";
+          hint = "保存后会写入本轮对话，切换对话会清除未保存的结果。";
+          actions = job.saving ? "<small>正在保存…</small>" : action("save","保存到本轮",true) + action("cancel","放弃");
+        } else {
+          status = report ? browserStatus[report.status] : "仅本次";
+          hint = "将打开本机独立 Chrome 窗口，仅读取公开作品" + (task.bodyOnly ? "正文，不读取评论。" : "及可见评论。") +
+            "完成后可自行选择是否存入本次对话。";
+          actions = action("start",report ? "重新核查" : "站内核查",true);
+        }
+        const detail = hasBrowserData(report) ? "候选内容待复核，不计入新增。" :
+          report?.status === "done" ? "未返回候选作品。" : "";
+        return `<section class="ex-browser" aria-label="抖音站内核查">
+          <header><strong>抖音站内核查</strong><small role="status">${status}</small></header>
+          ${task?.query ? `<small>检索词 · ${esc(task.query)}</small>` : ""}
+          ${hint ? `<p>${esc(hint)}</p>` : ""}
+          ${report?.reason ? `<p>${esc(report.reason)}</p>` : ""}
+          ${detail ? `<small>${detail}</small>` : ""}${browserPages(report)}
+          ${job?.error ? `<p role="status" class="ex-error">${esc(job.error)}</p>` : ""}
+          ${actions ? `<footer>${actions}</footer>` : ""}</section>`;
+      }
+
+      // Store only the outstanding request identifiers, never a query, post or comment.
+      const browserKey = () => "janus.expand.browser.v1." + encodeURIComponent(s.uid);
+      function storedBrowser() {
+        try {
+          const ids = JSON.parse(sessionStorage.getItem(browserKey()));
+          if (browserId(ids?.runId) && browserId(ids.threadId) && browserId(ids.clientId)) return ids;
+        } catch {}
+        return null;
+      }
+      const browserIds = ({runId,threadId,clientId}) => ({runId,threadId,clientId});
+      const browserTurn = runId => s.messages.find(m => !member(m) && m.runId === runId);
+      const currentBrowser = job => job === s.browser && job.threadId === s.active?.id && valid(epoch);
+      async function localBrowser(job, action, task) {
+        const response = await fetch("http://127.0.0.1:17659/janus/" + action, {
+          method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit", referrerPolicy:"no-referrer",
+          redirect:"error", cache:"no-store", signal:typeof AbortSignal !== "undefined" ? AbortSignal.timeout?.(12000) : undefined,
+          body:JSON.stringify({ ...browserIds(job), ...task })
+        });
+        const data = await response.json();
+        if (!data || (response.ok === false && data.ok)) throw new Error();
+        return data;
+      }
+      function forgetBrowser(job, close = false) {
+        clearTimeout(job.timer);
+        if (close && !job.released && !job.cancelling) void localBrowser(job,"cancel").catch(()=>{});
+        job.released = true;
+        try {
+          if (storedBrowser()?.clientId === job.clientId) sessionStorage.removeItem(browserKey());
+        } catch {}
+      }
+      function releaseBrowser() {
+        const job = s.browser;
+        s.browser = null;
+        if (job) forgetBrowser(job,true);
+      }
+      async function runBrowser(job, action, task) {
+        if (job.busy || job.cancelling || job.released || !currentBrowser(job)) return;
+        const initial = job.report?.status !== "running" || job.offline;
+        job.busy = true;
+        job.offline = false;
+        job.error = "";
+        if (initial) {
+          job.report = browserReport({...job.report, status:"running", reason:""},task.bodyOnly);
+          transcript();
+        }
+        let data;
+        try { data = await localBrowser(job,action,action === "start" ? task : undefined); } catch {}
+        job.busy = false;
+        if (!currentBrowser(job) || job.cancelling || job.released) {
+          // A slow start may arrive after an earlier cancellation.
+          if (action === "start" && data?.ok && job.released) void localBrowser(job,"cancel").catch(()=>{});
+          return;
+        }
+        const report = data?.ok === true && browserReport(data,task.bodyOnly);
+        if (!data) {
+          job.offline = true;
+          job.retry = action === "start" ? "start" : "status";
+        } else if (!report) {
+          job.report = browserReport({status:"failed",reason:data.error === "busy" ? "助手正在进行另一项核查，请稍后重试。" :
+            data.error === "not_found" ? "本机核查已过期，请重新核查。" : "助手未能处理这次核查，请稍后重试。"});
+          forgetBrowser(job,data.ok === true);
+        } else {
+          const changed = report.status !== "running" || JSON.stringify(report) !== JSON.stringify(job.report);
+          job.report = report;
+          if (report.status === "running") {
+            job.timer = setTimeout(()=>runBrowser(job,"status",task),2000);
+            if (!changed && !initial) return;
+          } else if (report.status !== "login" && !canSaveBrowser(report)) {
+            forgetBrowser(job,true);
+          }
+        }
+        transcript();
+      }
+      function restoreBrowser() {
+        if (legacy() || !s.active) return;
+        if (s.browser) {
+          if (browserTurn(s.browser.runId)?.browserReport) releaseBrowser();
+          return;
+        }
+        const token = storedBrowser();
+        if (!token || token.threadId !== s.active.id) return;
+        const m = browserTurn(token.runId), task = browserTask(m);
+        if (!m) return;
+        if (!task || m.browserReport) return forgetBrowser(token,true);
+        s.browser = browserIds(token);
+        void runBrowser(s.browser,"status",task);
+      }
+      async function browserAction(name,runId) {
+        if (!s.ready || legacy() || openingHistory() || !valid(epoch) || !browserId(runId) || !browserId(s.active?.id)) return;
+        const m = browserTurn(runId), task = browserTask(m);
+        if (!task || m.browserReport) return;
+        const job = s.browser, threadId = s.active.id;
+        if (name === "start") {
+          if (job && (!job.released || canSaveBrowser(job.report))) {
+            if (job.runId !== runId) notice("请先完成或取消当前的抖音站内核查。");
+            return;
+          }
+          s.browser = {threadId,runId,clientId:crypto.randomUUID().replace(/-/g,"")};
+          try { sessionStorage.setItem(browserKey(),JSON.stringify(browserIds(s.browser))); } catch {}
+          return runBrowser(s.browser,"start",task);
+        }
+        if (!job || !currentBrowser(job) || job.runId !== runId || job.saving || job.cancelling) return;
+        if (name === "resume" && job.report?.status === "login") return runBrowser(job,"resume",task);
+        if (name === "retry" && job.offline) return runBrowser(job,job.retry,task);
+        if (name === "cancel" || (name === "skip" && job.report?.status === "login")) {
+          job.cancelling = true;
+          clearTimeout(job.timer);
+          const partial = name === "skip" && hasBrowserData(job.report);
+          if (!partial) job.report = null;
+          transcript();
+          if (!job.released) {
+            let data;
+            try { data = await localBrowser(job,"cancel"); } catch {}
+            if (!currentBrowser(job)) return;
+            forgetBrowser(job);
+            if (!data?.ok) job.error = "未能确认助手已关闭，请检查本机独立窗口。";
+          }
+          job.cancelling = job.offline = false;
+          job.report = partial ? {...job.report,status:"restricted",reason:"已跳过接管，仅保留已读内容。"} :
+            browserReport({status:"cancelled",reason:name === "skip" ? "已跳过接管。" : ""});
+          transcript();
+        } else if (name === "save" && !job.offline && canSaveBrowser(job.report)) {
+          job.saving = true;
+          job.error = "";
+          transcript();
+          const data = await call("saveBrowserReport",{threadId,runId,report:job.report});
+          if (!currentBrowser(job)) return;
+          job.saving = false;
+          const saved = data.ok && browserReport(data.report,task.bodyOnly);
+          if (canSaveBrowser(saved) && browserTurn(runId)) {
+            browserTurn(runId).browserReport = saved;
+            releaseBrowser();
+          } else {
+            job.error = data.error === "auth" ? submitErrors.auth : data.error === "conflict" ?
+              "本轮已有核查记录，请重新打开对话查看。" : "未能确认保存，内容仍在本机，请重试。";
+          }
+          transcript();
+        }
+      }
+
       function details(m) {
         const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
         // Keep the original array index even when an incomplete history row is skipped.
@@ -5265,6 +5528,7 @@
           ${focusHtml(m)}
           <div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}
+          ${wordingHtml(m)}${browserHtml(m)}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
@@ -5492,6 +5756,7 @@
           s.messagesBefore = cursor(data.before, before);
         }
         transcript(false, true);
+        restoreBrowser();
       }
       function oldThread(data) {
         const thread = data.thread || rows(data.threads)[0] || {};
@@ -5554,6 +5819,7 @@
         s.loading = s.restoring = false;
         historyHtml();
         transcript(reset);
+        restoreBrowser();
       }
       function poll(n, round = 0) {
         if (!valid(n) || !s.pending) return;
@@ -5577,6 +5843,7 @@
       }
       async function select(t) {
         if (s.sending || s.reading) return;
+        if (!t || t.legacy || t.id !== s.active?.id) releaseBrowser();
         closeReview();
         const previous = draft();
         if (!legacy() && !openingHistory() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
@@ -5641,7 +5908,9 @@
         s.listBefore = cursor(list?.before);
         groupHistory(old.ok ? old : {});
         s.ready = true;
-        const target = s.threads.find(t => keyOf(t) === s.key) || (modern && !s.active?.legacy ? s.active : null);
+        const resumeId = modern && !s.key && storedBrowser()?.threadId;
+        const target = s.threads.find(t => keyOf(t) === s.key || (resumeId && !t.legacy && t.id === resumeId)) ||
+          (modern && !s.active?.legacy ? s.active : null);
         if (target && !target.legacy) return select(target);
         if (target?.legacy && old.ok) {
           apply(old, true, true);
@@ -5759,6 +6028,8 @@
           else send();
         } else if (a === "send") {
           send();
+        } else if (a.startsWith("browser-")) {
+          void browserAction(a.slice(8),v);
         } else if (["review","keep","exclude","continue"].includes(a)) {
           useFinding(a, v);
         } else if (a === "decision" && s.review && !s.review.saving && Object.hasOwn(feedbackLabels, v)) {

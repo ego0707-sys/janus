@@ -641,3 +641,28 @@ test("其他话术使用正常计划的候选词，不转述模型未核实的�
     assert.ok(!limited.matches.some(m => m.id==="RAD-517"));
   }
 });
+
+test("RAD-519 报道中的转述分开展示，排除目录引文、标题、其他事件和未读取的搜索摘要",async()=>{
+  const a="https://news.example/1",b="https://news.example/2",c="https://news.example/3";
+  const article="人民大会堂前起舞，网友留言：“好像从没见过这支舞。” 评论区有人说：“他们已经代表我们过上了好日子。”";
+  const result=await run({input:wordingInput,plan:{needsSearch:true,queries:["一种场景","另一种场景"]},
+    methods:{search:async()=>({status:"ok",results:[{url:a},{url:b},{url:c,description:article}]}),
+      inspect:async({url})=>url===a||url===b?{status:"ok",title:"文章",url,text:url===a?article:
+        "另一地点的聚会，网友留言：“这段不能当作例子。”"}:{status:"restricted",reason:"仅有摘要"},
+      assess:async()=>({findings:[],queries:[]})}});
+  assert.equal(result.browserTask.query,"人民大会堂前起舞");
+  assert.equal(result.wordingLeads.length,1);
+  assert.equal(result.wordingLeads[0].url,a);
+  assert.deepEqual(result.wordingLeads[0].phrases,["好像从没见过这支舞。"]);
+  assert.equal(result.stats.verified+result.stats.topics+result.stats.traced,0);
+  assert.equal(result.sources.some(s=>s.url===a),false);
+});
+
+test("RAD-519 首轮检索保留场景和原引文，即使模型把这一项排在首轮预算之外",async()=>{
+  const searches=[];
+  await run({input:wordingInput,plan:{needsSearch:true,queries:["跳舞","评论区","大会堂","人民大会堂 遍身罗绮者 不是养蚕人"]},
+    methods:{search:async({query})=>{searches.push(query);return {status:"ok",results:[]};}}});
+  assert.ok(searches.slice(0,2).some(q=>q.includes("人民大会堂") && q.includes("遍身罗绮者")));
+  assert.ok(searches.some(q=>q.startsWith("site:douyin.com ")));
+  assert.ok(searches.length<=5);
+});
