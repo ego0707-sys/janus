@@ -134,6 +134,12 @@ async function readBody(res) {
   const decoded = new TextDecoder(charset).decode(bytes);
   const contentHash = crypto.createHash("sha256").update(bytes).digest("hex");
   const page = plain ? { text: clean(decoded, 12000), title: "", comments: "", publishedAt: "" } : parsePage(decoded);
+  // Some sites return an HTTP 200 shell at many distinct post URLs. Its
+  // identical body is neither article evidence nor proof of a shared original.
+  const stub = page.text.normalize("NFKC").replace(/[\s\u200B-\u200D\uFEFF.。!，,·]+/gu, "");
+  if (stub.length <= 100 && /^(?:pleasewait|loading|justamoment|正在加载中?|加载中|请稍候|请稍等|请耐心等待)+$/i.test(stub)) {
+    throw new PageError("原页只显示等待或加载提示，未取得正文", "restricted");
+  }
   const gate = /请先登录|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|访问过于频繁|出于安全原因|verify you are human|enable javascript|sign in to (?:view|continue)/i;
   if (!page.text || /安全验证|访问受限|登录验证|access denied|just a moment|captcha/i.test(page.title) ||
       gate.test(page.text.slice(0, 640)) || (page.text.length < 160 && /扫码登录|登录后查看|打开.{0,10}查看全文|登录 \/ 注册|^log ?in\b/i.test(page.text))) {

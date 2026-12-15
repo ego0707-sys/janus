@@ -145,6 +145,20 @@ test("登录、反爬与动态空壳均明确受限，绝不回填标题或摘�
   }
 });
 
+test("相同等待页不能作为多条作品的重复证据，正文中提到提示词仍可核查", async () => {
+  for (const html of ["<title>抖音</title><div>Please wait...</div>", "Please wait…", "Loading... Please wait!",
+    "<p>正在加载，请稍候……</p>", "请稍等", "<span>加载中</span>"]) {
+    const result = await inspectResponse(html);
+    assert.equal(result.status, "restricted");
+    assert.match(result.reason, /等待或加载/);
+    assert.equal(result.contentHash, undefined);
+    assert.equal(result.text, undefined);
+  }
+  const article = await inspectResponse("<article>作品使用了 Please wait... 作为开场字幕</article>");
+  assert.equal(article.status,"ok");
+  assert.match(article.text,/开场字幕/);
+});
+
 test("网络错误、无效压缩、超限响应及膨胀超限为执行失败", async () => {
   const big = Buffer.alloc(2 * 1024 * 1024 + 1, 120);
   for (const args of [
