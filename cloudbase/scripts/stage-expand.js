@@ -17,6 +17,7 @@ function stage(dir, media) {
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);
+  fs.copyFileSync(path.join(root,"update.json"), path.join(target,"update.json"));
   const keys = new Set();
   const rows = clues.map(({id,title,summary,quote,lookupPlatform,foundPlatform,postUrl,links,signal,images}) => {
     const selected = (images || []).slice(0, 3);

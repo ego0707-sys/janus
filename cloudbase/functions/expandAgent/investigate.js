@@ -191,6 +191,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       needsSearch:true, searchUsed:false, checks:[], sources:[], topics:[], matches:[]};
   }
   const investigateWeb = input.web === true && needsSearch;
+  const snapshotOnly = input.catalogSnapshotOnly === true;
   const {focus,requireImages} = plan;
   const requireComments = plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text);
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions), targetPlatforms = strings(plan.targetPlatforms);
@@ -349,7 +350,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     else if (f.isOriginal !== true || (origin && key(origin) !== identity)) missing = '原发身份尚未核实';
     if (seed) {
       s.kind = 'seed';
-      s.originalSeed = !missing && f.relation !== 'repost';
+      s.originalSeed = !snapshotOnly && !missing && f.relation !== 'repost';
       if (userSeeds.has(key(p.requestedUrl)) || userSeeds.has(identity)) {
         // A supplied page can answer a factual question even when it is a repost.
         // Never use a fallback excerpt to prove original authorship or a new find.
@@ -367,17 +368,21 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       s.reason = '已提供、已收录或同一事件重复出现，不计新增。' + s.reason;
     } else if (missing) {
       s.reason = missing;
-    } else if (f.relation === 'topic') {
-      s.kind = 'topic';
-      topics.push({url:s.url,title:s.title,reason:s.reason,evidence:s.evidence,eventKey});
-    } else if (['original','same_method','variant'].includes(f.relation)) {
-      s.kind = f.relation === 'original' ? 'trace' : 'original';
-      s.verified = true;
-    }
-    if (s.verified || s.kind === 'topic') {
+    } else {
+      // Deduplicate within this run, even when the current catalog cannot be confirmed.
       seenEvents.add(event);
       if (p.contentHash) duplicate.add(p.contentHash);
+      if (snapshotOnly) {
+        s.reason = '待对照最新目录复核。' + s.reason;
+      } else if (f.relation === 'topic') {
+        s.kind = 'topic';
+        topics.push({url:s.url,title:s.title,reason:s.reason,evidence:s.evidence,eventKey});
+      } else if (['original','same_method','variant'].includes(f.relation)) {
+        s.kind = f.relation === 'original' ? 'trace' : 'original';
+        s.verified = true;
+      }
     }
+    if (snapshotOnly && ['original','topic'].includes(f.relation)) s.relation = '待复核';
     let status = 'hit';
     if (!f.relation) status = 'failed';
     else if (s.kind === 'pending' || (seed && missing && f.relation !== 'repost')) {
@@ -434,6 +439,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     if (limited && !attempted.every(c => c.status === 'restricted')) lines.push('部分来源访问受限，未能核完。');
     if (incomplete) lines.push('部分检索或核查执行失败，详情见检索记录。');
   }
+  if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
   return {role:'reply', kind:failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary)) ? 'error' : 'reply',
     text:lines.join('\n\n'), needsSearch, searchUsed:searched.size > 0, focus:cut(focus), criteria, exclusions, sources, checks, topics, matches:[...matches.values()], stats};
 }

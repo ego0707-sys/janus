@@ -29,19 +29,40 @@ test("staged deployment serves matching clues and images after only a small mani
   assert.deepEqual(requests,["https://ego0707-sys.github.io/janus/update.json"]);
   assert.deepEqual(result.imageRefs,["RAD-075","RAD-075","RAD-075"]);
   assert.equal(result.catalog.length,manifest.clueCount);
+  assert.equal(result.catalogSnapshotOnly,false);
   assert.deepEqual(result.warnings,[]);
   for (const [i,image] of result.images.entries()) {
     assert.deepEqual(Buffer.from(image.split(",")[1],"base64"),
       fs.readFileSync(path.join(site, "media", "rad-075-0" + (i+1) + ".jpg")));
   }
+  const offline = await loadCatalog(input,AbortSignal.timeout(3000),async () => {
+    throw new Error("offline");
+  }, name => fs.promises.readFile(path.join(output,"snapshot",name)));
+  assert.equal(offline.catalogSnapshotOnly,true);
+  assert.deepEqual(offline.images,result.images);
+  assert.match(offline.warnings[0].reason,/不计新增/);
+  const mismatch = async url => new URL(url).pathname.endsWith("update.json")
+    ? json({...manifest,revision:"new-release"}) : new Response(null,{status:503});
+  await assert.rejects(loadCatalog(input,AbortSignal.timeout(3000),mismatch,
+    name => fs.promises.readFile(path.join(output,"snapshot",name))), /catalog unavailable/);
 });
 
 test("a stale package is bypassed for both text and pictures, with a single retry for transient failures", async () => {
   const seen = new Map(), bundled = [];
-  const result = await loadCatalog(input,AbortSignal.timeout(3000),async url => {
-    const file = new URL(url).pathname.slice("/janus/".length);
+  const result = await loadCatalog(input,AbortSignal.timeout(3000),async (url,options) => {
+    const parsed = new URL(url);
+    const backup = parsed.hostname === "api.github.com";
+    const prefix = backup ? "/repos/ego0707-sys/janus/contents/" : "/janus/";
+    assert.ok(parsed.pathname.startsWith(prefix));
+    if (backup) {
+      assert.equal(parsed.search,"?ref=main");
+      assert.equal(options.headers.Accept,"application/vnd.github.raw+json");
+      assert.equal(options.headers.Authorization,undefined);
+      assert.equal(options.redirect,"error");
+    } else assert.equal(parsed.origin,"https://ego0707-sys.github.io");
+    const file = parsed.pathname.slice(prefix.length);
     seen.set(file,(seen.get(file) || 0)+1);
-    if (seen.get(file) === 1) return new Response(null,{status:503});
+    if (!backup) return new Response(null,{status:503});
     return new Response(fs.readFileSync(path.join(site,file)));
   }, async file => {
     bundled.push(file);
@@ -51,10 +72,11 @@ test("a stale package is bypassed for both text and pictures, with a single retr
   assert.ok([...seen.values()].every(count => count === 2));
   assert.deepEqual(bundled,["clues.json"]);
   assert.equal(result.revision,manifest.revision);
+  assert.equal(result.catalogSnapshotOnly,false);
   assert.equal(result.images.length,3);
 });
 
-test("never trusts the packaged copy without the live manifest or after cancellation", async () => {
+test("never trusts a corrupt package or keeps reading after cancellation", async () => {
   const stop = new AbortController();
   let requests = 0, reads = 0;
   const get = () => loadCatalog(input,stop.signal,async () => {
@@ -62,8 +84,9 @@ test("never trusts the packaged copy without the live manifest or after cancella
     throw new Error("offline");
   },async () => { reads++; return JSON.stringify(published); });
   await assert.rejects(get(),/offline/);
+  assert.equal(reads,2);
   stop.abort();
   await assert.rejects(get(),{name:"AbortError"});
   assert.equal(requests,2);
-  assert.equal(reads,0);
+  assert.equal(reads,2);
 });

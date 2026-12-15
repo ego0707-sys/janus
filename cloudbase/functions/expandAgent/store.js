@@ -52,7 +52,8 @@ function messages(runs) {
     const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion, hasImage:r.parts > 0,
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
-    return r.reply ? [question, { modelLabel, requestedVersion, ...r.reply }] : [question];
+    return r.reply ? [question, { modelLabel, requestedVersion,
+      ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply }] : [question];
   });
 }
 

@@ -6,6 +6,7 @@ const { join } = require("node:path");
 // Only our fixed published catalog and its JPEGs are fetched here. User and search URLs
 // must go through inspect.js, which has a different trust boundary.
 const root = "https://ego0707-sys.github.io/janus/";
+const repository = "https://api.github.com/repos/ego0707-sys/janus/contents/";
 const maxImages = 2 * 1024 * 1024;
 const clueId = /^[A-Z]{2,8}-\d{1,8}$/;
 
@@ -46,11 +47,17 @@ function readInput(event) {
     web: !!searchWeb && !offlineOnly(text), ...(autoSearch ? {autoSearch:true} : {}) };
 }
 
-async function resource(path, maxBytes, signal, fetcher, timeout = 12000) {
-  const res = await fetcher(root + path, {
+async function resource(path, maxBytes, signal, fetcher, timeout, backup) {
+  // Both roots are fixed public copies of the site. No authentication or user
+  // content is sent to the repository endpoint.
+  const res = await fetcher(backup ? repository + path + "?ref=main" : root + path, {
+    ...(backup ? {headers:{Accept:"application/vnd.github.raw+json","User-Agent":"janus-expand"}} : {}),
     redirect: "error", cache:"no-store", signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)])
   });
-  if (!res.ok) throw new Error("catalog unavailable");
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error("catalog unavailable");
+  }
   const chunks = [];
   let length = 0;
   for await (const chunk of res.body) {
@@ -72,10 +79,10 @@ function validateCatalog({meta, clues}, current) {
 // Only static files are retried. Never repeat a model call or bill a member twice.
 async function retryRead(signal, read) {
   signal.throwIfAborted();
-  try { return await read(); }
+  try { return await read(false); }
   catch {
     signal.throwIfAborted();
-    return read();
+    return read(true);
   }
 }
 
@@ -83,27 +90,44 @@ const bundledFile = name => readFile(join(__dirname, "snapshot", name));
 async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) {
   // Always check the published revision. A code release must never pin the ledger
   // to an older version after a subsequent, independent Pages data update.
-  const current = await retryRead(signal, async () => {
-    const manifest = JSON.parse(await resource("update.json", 64 * 1024, signal, fetcher, 5500));
-    if (!manifest?.revision || !manifest.topId || !manifest.clueCount) throw Error("missing manifest");
-    return manifest;
-  });
-  let snapshot;
-  try { snapshot = validateCatalog(JSON.parse(await local("clues.json")), current); }
-  catch { /* No matching snapshot. Read the current public catalog instead. */ }
-  const {meta, clues} = snapshot || await retryRead(signal, async () => validateCatalog(
-    JSON.parse(await resource("src/clues.json", 10 * 1024 * 1024, signal, fetcher, 18000)), current));
+  let current, snapshot, catalogSnapshotOnly = false;
+  const warnings = [];
+  try {
+    current = await retryRead(signal, async backup => {
+      const manifest = JSON.parse(await resource("update.json", 64 * 1024, signal, fetcher, 5500, backup));
+      if (!manifest?.revision || !manifest.topId || !manifest.clueCount) throw Error("missing manifest");
+      return manifest;
+    });
+  } catch (error) {
+    signal.throwIfAborted();
+    // Both trusted channels are unreachable. A deployment snapshot can still
+    // identify the original seed, but cannot establish novelty.
+    try {
+      snapshot = validateCatalog(JSON.parse(await local("clues.json")), JSON.parse(await local("update.json")));
+    } catch { throw error; }
+    catalogSnapshotOnly = true;
+    warnings.push({status:"failed",query:"目录版本",reason:
+      "无法确认最新版本，使用发布时的目录（" + snapshot.meta.updatedAt + "），本轮不计新增。"});
+  }
+  if (!catalogSnapshotOnly) {
+    try { snapshot = validateCatalog(JSON.parse(await local("clues.json")), current); }
+    catch { /* A known mismatch requires the current catalog, never the older release. */ }
+  }
+  const {meta, clues} = snapshot || await retryRead(signal, async backup => validateCatalog(
+    JSON.parse(await resource("src/clues.json", 10 * 1024 * 1024, signal, fetcher, 18000, backup)), current));
+  signal.throwIfAborted();
   const catalog = clues.map(({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }) =>
     ({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }));
   const selected = input.clueIds.map(id => clues.find(c => c.id === id));
   if (selected.some(c => !c)) throw new Error("missing clue");
   let bytes = input.images.reduce((n, image) => n + imageSize(image), 0);
-  const images = input.images.slice(), warnings = [], imageRefs = images.map(() => "用户上传");
+  const images = input.images.slice(), imageRefs = images.map(() => "用户上传");
+  const info = {catalog,revision:meta.revision,warnings,catalogSnapshotOnly};
   if (input.vision === false) {
     if (selected.some(c => c.images?.length)) warnings.push({
       status:"restricted", query:"目录配图", reason:"所选模型只支持文字，本轮仅使用目录文字，未核实画面。"
     });
-    return { catalog, images:[], imageRefs:[], revision:meta.revision, warnings };
+    return { ...info, images:[], imageRefs:[] };
   }
   // When comparing seeds, first use one picture from each, then fill the remaining slots.
   const keys = [0,1,2].flatMap(i => selected.filter(c => c.images?.[i])
@@ -114,7 +138,8 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
     if (snapshot) {
       try { return await local(file); } catch { /* Text-only packages omit media. */ }
     }
-    return retryRead(signal, () => resource(file, maxImages, signal, fetcher, 8000)).catch(() => null);
+    if (catalogSnapshotOnly) return null;
+    return retryRead(signal, backup => resource(file, maxImages, signal, fetcher, 8000, backup)).catch(() => null);
   }));
   signal.throwIfAborted();
   // Completion order must not affect image labels or the user's upload priority.
@@ -134,7 +159,7 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
   const omitted = selected.filter(c => c.images?.length && !imageRefs.includes(c.id));
   if (omitted.length) warnings.push({ status:"restricted", query:"目录配图 " + omitted.map(c => c.id).join("、"),
     reason:"受图片数量、容量或可用性限制，仅引用这些条目的文字。" });
-  return { catalog, images, imageRefs, revision:meta.revision, warnings };
+  return { ...info, images, imageRefs };
 }
 
 async function publishedSkills(db) {

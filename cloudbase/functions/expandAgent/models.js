@@ -215,7 +215,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         schema:auto ? autoPlanSchema : planSchema,
         instructions:(scoped ? compareEntries + (auto ? "\n先给 needsSearch=false，再给 summary。" : "")
           : planning + (auto ? "\n" + autoPlanning : "")) +
-          (args.input.catalogUnavailable ? "\n本轮无法读取目录。只回答可以根据已提供材料独立解答的问题，不推测目录的内容、收录状况或新增数量。" : ""),
+          (args.input.catalogUnavailable ? "\n本轮无法读取目录。只回答可以根据已提供材料独立解答的问题，不推测目录的内容、收录状况或新增数量。" :
+            args.input.catalogSnapshotOnly ? "\n目录为发布时的历史快照，不能断言当前的收录状况、最新情况或新增数量。" : ""),
         images:rows(args.input.images).slice(0,3), tokens:auto ? 5000 : 3000
       });
       if (scoped) result.matches = result.matches.filter(m => data.catalog.some(c => c.id === m.id));

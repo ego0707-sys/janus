@@ -370,6 +370,39 @@ test("评论原文不能同时充当正文和评论两份核验依据", async ()
   }
 });
 
+test("仅有发布快照时保留原页证据和去重，溯源、同款与选题均待复核，目录恢复后可重新核实", async () => {
+  const findings = [positive(home,{relation:"original"}),positive(first),positive(second,{relation:"topic"}),
+    positive("https://post.example/copy",{eventKey:first}),positive("https://post.example/repost",{relation:"repost",isOriginal:false})];
+  const result = await run({input:{catalogSnapshotOnly:true,autoSearch:true},plan:{needsSearch:true},findings});
+  assert.equal(result.searchUsed,true);
+  assert.match(result.text,/无法确认目录当前版本.*目录快照.*不计新增/);
+  assert.deepEqual(result.topics,[]);
+  assert.deepEqual(verified(result),[]);
+  assert.deepEqual([result.stats.traced,result.stats.verified,result.stats.topics],[0,0,0]);
+  assert.deepEqual([result.stats.pending,result.stats.duplicates,result.stats.reposts],[3,1,1]);
+  for (const url of [home,first,second]) {
+    const source = result.sources.find(s => s.url === url);
+    assert.equal(source.kind,"pending");
+    assert.equal(source.evidence,text);
+    assert.match(source.reason,/目录.*复核/);
+    assert.doesNotMatch(source.relation,/溯源原帖|独立选题/);
+  }
+  const retry = await run({findings,history:[result]});
+  assert.deepEqual([retry.stats.traced,retry.stats.verified,retry.stats.topics],[1,1,1]);
+});
+
+test("目录快照下用户提供的原页不标已核实，目录直答保留说明和所选条目", async () => {
+  const seed = await run({input:{text:first,catalogSnapshotOnly:true},findings:[positive(first,{relation:"original"})]});
+  assert.equal(seed.sources[0].kind,"seed");
+  assert.equal(seed.sources[0].originalSeed,false);
+  assert.equal(seed.sources[0].evidence,text);
+  const result = await run({input:{text:"只比较 DOM-7 和 DOM-4",catalogSnapshotOnly:true,autoSearch:true},
+    plan:{needsSearch:false,summary:"评论区手法相似，分别属于两个事件。"}});
+  assert.equal(result.searchUsed,false);
+  assert.match(result.text,/目录快照[\s\S]*两个事件/);
+  assert.deepEqual(new Set(result.matches.map(m => m.id)),new Set(["DOM-7","DOM-4"]));
+});
+
 test("自动判定需要检索但目录不可用时不访问原页，普通问答仍可使用", async () => {
   let visits = 0;
   for (const needsSearch of [false,true]) {

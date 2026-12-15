@@ -223,6 +223,24 @@ test("catalog outage permits a direct rewrite but no investigation, catalog answ
   }
 });
 
+test("the worker keeps snapshot status and the requested model on reopening, and ignores client flags", async () => {
+  const {ask} = fixture({
+    env:{DEEPSEEK_API_KEY:"fixture"},
+    load:async input => ({...await tools.load(input),catalogSnapshotOnly:true}),
+    investigate:require("../functions/expandAgent/investigate").investigate,
+    modelTools:() => ({modelId:"deepseek-flash",plan:async () => ({needsSearch:false,queries:[],summary:"可根据现有描述回答。"})})
+  });
+  const submitted = await ask({...event,model:"deepseek",text:"对比两条线索",searchWeb:"auto",
+    displayModel:"forged",catalogSnapshotOnly:false});
+  const threadId = submitted.thread.id;
+  await ask({action:"execute",threadId});
+  const result = await ask({action:"get",threadId});
+  assert.equal(result.thread.status,"done");
+  assert.match(result.messages[1].text,/快照.*不计新增/);
+  assert.equal(result.messages[1].displayModel,"DeepSeek V4.1 Flash · 1214");
+  assert.doesNotMatch(JSON.stringify(result),/forged/);
+});
+
 test("real local catalog and RAD-075 pictures are loaded with upload precedence and fixed paths", async () => {
   const requests = [];
   async function local(url) {
@@ -248,7 +266,8 @@ test("real local catalog and RAD-075 pictures are loaded with upload precedence 
   assert.equal(textOnly.catalog.length, data.catalog.length);
   await assert.rejects(loadCatalog({ ...input, clueIds:["RAD-000000"] },AbortSignal.timeout(2000),local));
   await assert.rejects(loadCatalog(input,AbortSignal.timeout(2000),async url => url.endsWith("update.json")
-    ? new Response(JSON.stringify({...require("../../update.json"),revision:"stale"})) : local(url)), /invalid catalog/);
+    ? new Response(JSON.stringify({...require("../../update.json"),revision:"stale"}))
+    : new Response(JSON.stringify(require("../../src/clues.json")))), /invalid catalog/);
 });
 
 test("timer runs only on a trusted CloudBase timer invocation", async () => {

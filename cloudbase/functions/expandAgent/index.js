@@ -79,6 +79,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const inspect = inspector({ signal });
       const reply = await investigate({
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
+          catalogSnapshotOnly:!!materials.catalogSnapshotOnly,
           images:provider.vision ? materials.images : [], imageRefs:provider.vision ? materials.imageRefs : [] },
         history, catalog:materials.catalog, skills:confirmed,
         tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && args.requireImages }) }, deadlineMs,
