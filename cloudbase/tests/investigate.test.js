@@ -578,3 +578,66 @@ test("明确只核对正文时不向模型传递评论，也不展示评论或�
   assert.equal(visited.length,1);
   assert.ok(!result.sources[0].evidence.includes(comment));
 });
+
+const wordingInput = {...discovery,clueIds:["RAD-519"],text:"找找还有没有其他话术"};
+const brokenPlan = (code = "MODEL_FORMAT",noFallback = false) => async () => {
+  throw Object.assign(Error("PRIVATE"),{code,noFallback});
+};
+
+test("RAD-519 计划损坏时只用公开目录检索一次，不把相近标题下的评论或候选词算作发现",async () => {
+  let plans = 0, assessments = 0;
+  const queries = [];
+  const result = await run({input:{...wordingInput,images:["目录图"],imageRefs:["RAD-519"]},methods:{
+    plan:async () => { plans++; return brokenPlan()(); },
+    search:async ({query}) => { queries.push(query); return {status:"ok",results:[]}; },
+    inspect:async () => ({status:"restricted",reason:"请登录"}),
+    assess:async () => { assessments++; }
+  }});
+  assert.equal(plans,1);
+  assert.equal(assessments,0);
+  assert.equal(result.stats.rounds,1);
+  assert.deepEqual(queries,["人民大会堂前起舞 遍身罗绮者，不是养蚕人","人民大会堂前起舞 文案",
+    "site:douyin.com 人民大会堂前 他们已经代表我们过上了好日子。"]);
+  assert.ok(result.checks.some(c=>c.stage==="plan" && c.status==="failed" && c.reason.includes("格式")));
+  assert.match(result.text,/目录已有记录，不计新增.*RAD-519 · 作品文案「遍身罗绮者，不是养蚕人」.*RAD-517 · 评论「他们已经代表我们过上了好日子。」.*无法确认是同一作品/s);
+  assert.match(result.text,/检索候选词，尚未核实为原话.*人民大会堂前起舞 文案/s);
+  assert.ok(result.matches.some(m=>m.id==="RAD-517"));
+  assert.equal(result.stats.verified + result.stats.traced + result.stats.topics,0);
+  assert.ok(result.sources.every(s=>s.kind==="seed"));
+  assert.doesNotMatch(JSON.stringify(result),/PRIVATE/);
+});
+
+test("计划异常不会将普通问答、引用、隐私限制或模糊请求变成联网授权",async () => {
+  let external = 0;
+  const forbidden = async () => { external++; };
+  for (const [patch,plan] of [
+    [{text:"不要联网，找找还有没有其他话术"}],[{text:"解释‘找找还有没有其他话术’"}],
+    [{text:"帮我改写成其他话术"}],[{text:"找找还有没有其他话术 "+first}],[{text:"找找还有没有其他话术，只看原文"}],
+    [{clueIds:[]}],[{clueIds:["RAD-519","RAD-517"]}],[{web:false}],[{images:["用户的图"],imageRefs:["用户上传"]}],
+    [{},brokenPlan("MODEL_BUSY")],[{},brokenPlan("MODEL_OUTPUT_LIMIT")],[{},brokenPlan("MODEL_FORMAT",true)],[{},async()=>({queries:["随意外传"],needsSearch:"true"})]
+  ]) {
+    const r = await run({input:{...wordingInput,...patch},methods:{
+      plan:plan || brokenPlan(),search:forbidden,inspect:forbidden,assess:forbidden
+    }});
+    assert.equal(r.kind,"error");
+    assert.equal(r.sources.length,0);
+    assert.doesNotMatch(r.text,/检索候选词|PRIVATE/);
+    if (patch.text) assert.doesNotMatch(r.text,/RAD-517/);
+    if (patch.web===false) assert.match(r.text,/目录已有记录.*RAD-517/s);
+  }
+  assert.equal(external,0);
+});
+
+test("其他话术使用正常计划的候选词，不转述模型未核实的断言，并遵从原文与目录限制",async () => {
+  const plan = {needsSearch:true,summary:"模型声称找到了新说法",queries:["起舞 诗句","site:douyin.com 起舞 诗句"],
+    directions:[direction("variant","起舞 旧诗") ]};
+  const result = await run({input:wordingInput,plan});
+  assert.match(result.text,/检索候选词，尚未核实为原话.*起舞 旧诗.*起舞 诗句/s);
+  assert.equal(result.text.split("起舞 诗句").length,2);
+  assert.doesNotMatch(result.text,/模型声称|site:douyin.com/);
+  for (const limit of ["只看原文","不要评论","不要使用目录","不用目录参考","仅核对正文"]) {
+    const limited = await run({input:{...wordingInput,text:wordingInput.text+"，"+limit},plan});
+    assert.doesNotMatch(limited.text,/RAD-517|他们已经代表我们/);
+    assert.ok(!limited.matches.some(m => m.id==="RAD-517"));
+  }
+});

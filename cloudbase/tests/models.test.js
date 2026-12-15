@@ -426,3 +426,70 @@ test("pivot keeps query dedupe but drops old criteria; partial rows can only fol
   assert.deepEqual(result.leads,[lead]);
   assert.deepEqual(result.queries,[]);
 });
+
+test("RAD-519 with a picture keeps a complete search plan when DeepSeek echoes top-level lessons", async () => {
+  const request = {...discoveryInput, text:"找找还有没有其他话术", clueIds:["RAD-519"]};
+  const expected = {...plan, needsSearch:true, focus:"核实不同表达背后的共同动作", summary:"按公开原话查证",
+    matches:[{id:"RAD-519",relation:"种子",reason:"所选材料"}], queries:["另一种公开措辞"],
+    directions:[{kind:"variant",hypothesis:"核对措辞变化后是否仍在邀请互动",query:"有没有人也遇到过"}]};
+  const echo = {lessons:[{decision:"keep",reason:"不要使用回显",query:"无关检索词"}]};
+  for (const extra of [echo, {...echo,skills:["不要使用回显"],history:[{text:"无关检索词"}],
+    input:{needsSearch:false}, web:true, catalog:[{id:"RAD-999"}], sources:[{verified:true}]}]) {
+    const tools = provider(completed(output({...expected,...extra})),{model:"deepseek",env:{DEEPSEEK_API_KEY:"fixture"}});
+    const actual = await tools.plan({input:request,catalog:[{id:"RAD-519",title:"所选条目"}]});
+    assert.deepEqual(actual,expected);
+    assert.equal(tools.calls.length,1);
+    const {body} = tools.calls[0];
+    assert.equal(body.input[0].content[1].image_url,image);
+    assert.equal(body.text.format.schema.additionalProperties,false);
+    assert.equal(body.text.format.schema.properties.lessons,undefined);
+    assert.equal(body.tools,undefined);
+  }
+});
+
+test("complete direct and earlier automatic plans discard echoed context without adopting its instructions", async () => {
+  const expected = {...plan, needsSearch:false, queries:[], matches:[], summary:"只分析提供的内容。"};
+  const echo = {lessons:[{query:"禁止回流"}],skills:[{markdown:"禁止回流"}],context:{needsSearch:true}};
+  for (const [discovery,plan] of [[false,expected],[true,expected],[true,{...expected,directions:[]}]]) {
+    const tools = provider(completed(output({...plan,...echo})));
+    const actual = await tools.plan({input:{...discoveryInput,text:"只分析这张图",discovery,web:false}});
+    assert.deepEqual(actual,plan);
+    assert.equal(tools.calls.length,1);
+  }
+});
+
+test("echo handling does not authorize missing or malformed decisions, relax evidence fields or downgrade invalid directions", async () => {
+  const whole = {...plan,needsSearch:true,directions:branches,lessons:[{needsSearch:true,reason:"不可泄露的反馈"}]};
+  const invalid = [
+    {needsSearch:undefined}, {needsSearch:"true"}, {needsSearch:1}, {needsSearch:null},
+    {needsSearch:false,queries:null}, {focus:undefined}, {summary:null}, {requireComments:"false"}, {requireImages:undefined},
+    {criteria:"单条"}, {exclusions:[null]}, {targetPlatforms:[{}]}, {queries:[{query:"无效"}]},
+    {matches:[{...plan.matches[0],query:"无效"}]}, {directions:null},
+    {directions:[{...branches[0],kind:"anything"}]}, {directions:[{...branches[0],unexpected:"无效"}]},
+    {directions:[branches[0],{kind:"scene",query:"无效"}]}
+  ];
+  for (const override of invalid) {
+    const result = {...whole,...override};
+    const tools = provider(completed(output(result)));
+    await assert.rejects(tools.plan({input:discoveryInput}), error => {
+      assert.equal(error.code,"MODEL_FORMAT");
+      if (result.needsSearch !== true) assert.equal(error.noFallback,true);
+      assert.doesNotMatch(error.message,/不可泄露的反馈/);
+      return true;
+    });
+    assert.equal(tools.calls.length,1);
+  }
+  for (const [web,keys] of [[false,env],[true,{...env,EXPAND_WEB:"0"}]]) {
+    const tools = provider(completed(output({...whole,web:true,queries:null})),{env:keys});
+    await assert.rejects(tools.plan({input:{...discoveryInput,web}}),{code:"MODEL_FORMAT",noFallback:true});
+  }
+});
+
+test("an echoed plan still applies privacy, history and rejected direction checks before search", async () => {
+  const result = {...plan, needsSearch:true, lessons:[], queries:["同一旧词","无依据方向","test@example.com","公开短语"],
+    directions:[{...branches[0],query:"无依据方向",hypothesis:" "},{...branches[1],query:"13800138000"}]};
+  const tools = provider(completed(output(result)));
+  const actual = await tools.plan({input:{...discoveryInput,continuation:{previousQueries:["同一 旧词"]}}});
+  assert.deepEqual(actual.queries,["公开短语"]);
+  assert.deepEqual(actual.directions,[]);
+});

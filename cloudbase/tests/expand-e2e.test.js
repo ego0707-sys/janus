@@ -240,3 +240,47 @@ test("SSE direct answer → owner preview → validated completion and historic 
   assert.doesNotMatch(p.transcript(),/private-data|data-ex-preview|正在回答|未联网/);
   assert.deepEqual(await api.dispatch(user,{action:"get",threadId}),result);
 });
+
+test("RAD-519 with a catalog photo and echoed lessons still searches, distinguishes earlier comments, and reopens", async () => {
+  const calls = [], db = database();
+  const question = "找找还有没有其他话术", query = "人民大会堂前起舞 抖音 文案";
+  const picture = "data:image/jpeg;base64," + read("media/rad-519-01.jpg").toString("base64");
+  const fetcher = async (_url, req) => {
+    const body = JSON.parse(req.body);
+    const kind = body.text?.format?.name || "search";
+    calls.push({kind,body});
+    if (kind === "search") return Response.json({results:[]});
+    const result = kind === "plan" ? {
+      needsSearch:true,summary:"核查作品文案",focus:"同一场景如何换用其他表达",criteria:["同一场景，不同话术"],
+      exclusions:["同一句的转发"],queries:[],requireComments:false,requireImages:false,targetPlatforms:["抖音"],
+      matches:[],directions:[{kind:"variant",query,hypothesis:"寻找其他文案"}],
+      // A real provider sometimes echoed this additional input field at the top level.
+      lessons:[{decision:"exclude",reason:"unexpected provider value"}]
+    } : {findings:[],queries:[],leads:[]};
+    return Response.json({status:"completed",output:[completion(result)]});
+  };
+  const api = service({
+    db, env:{DEEPSEEK_API_KEY:"fixture"},
+    load:(input,signal) => loadCatalog(input,signal,async url => new Response(read(new URL(url).pathname.slice(7)))),
+    modelTools:args => createModelTools({...args,fetch:fetcher}),
+    inspector:()=>async()=>({status:"restricted",reason:"原页需登录"})
+  });
+  const queued = await api.dispatch(user,{action:"submit",requestId:"seed-519",model:"deepseek",text:question,
+    searchWeb:"auto",clueIds:["RAD-519"]});
+  const threadId = queued.thread.id;
+  const done = await api.dispatch(user,{action:"execute",threadId});
+  assert.equal(calls.filter(c=>c.kind==="plan").length,1);
+  assert.equal(calls[0].body.input[0].content[1].image_url===picture,true);
+  assert.deepEqual(calls.filter(c=>c.kind==="search").map(c=>c.body.query),[query]);
+  assert.equal(done.thread.status,"done");
+  const m = done.messages.at(-1);
+  assert.equal(m.searchUsed,true);
+  assert.deepEqual(m.experience.lessons,[]);
+  assert.doesNotMatch(JSON.stringify(done),/unexpected provider value|模型未返回可核对的完整格式/);
+  assert.equal(m.stats.verified,0);
+  assert.equal(m.stats.topics,0);
+  assert.ok(m.checks.some(c=>c.status==="restricted"));
+  assert.ok(m.matches.some(c=>c.id==="RAD-517"));
+  assert.match(m.text,/他们已经代表我们过上了好日子/);
+  assert.deepEqual(await api.dispatch(user,{action:"get",threadId}),done);
+});

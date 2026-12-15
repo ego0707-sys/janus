@@ -2,6 +2,7 @@
 
 const rows = v => Array.isArray(v) ? v.filter(Boolean) : [];
 const cut = (v, n = 300) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+const plain = value => cut(value,420).replace(/\s+/gu,' ').replace(/([\\`*_\[\]<>|~])/g,'\\$1');
 const norm = v => cut(v, 12000).normalize('NFKC').replace(/\s+/gu, '').toLowerCase();
 const strings = v => rows(v).slice(0, 10).map(x => cut(x, 200)).filter(Boolean);
 function quoted(text, quote) {
@@ -141,6 +142,100 @@ function consistent(f, commentTask) {
     (f.relation === 'same_method' && commentTask);
   return f.matchKind === (f.relation === 'same_method' ? 'same' : f.relation);
 }
+
+// Only an explicit request for alternatives can replace a damaged plan. Never
+// turn an example, a rewrite, an embedded instruction or a question into consent.
+const phraseRequest = /(?:其他|其它|别的|更多|类似|同类|相似|同款)(?:的)?(?:话术|文案|表达|说法|措辞)/;
+const directLookup = /^(?:请|麻烦)?(?:帮我|帮忙)?(?:再)?(?:查查?|查一下|找找?|找一下|搜搜?|搜一下|搜索)(?:看)?(?:还有没有|还有哪些|还有什么|有没有)?(?:其他|其它|别的|更多|类似|同类|相似|同款)的?(?:话术|文案|表达|说法|措辞)(?:吗|呢)?$/;
+const unsafePhrase = /(?:https?:|@|[0-9０-９]{5}|电话|身份证|住址|账号|网名|微信号|联系方式|开盒|隐私|不公开|未成年|密码|凭证|token|secret|cookie|bearer)/i;
+const phraseKey = value => norm(value).replace(/\p{P}/gu,'');
+
+function catalogWording(c) {
+  if (!c || unsafePhrase.test(c.title + ' ' + c.quote)) return;
+  const quote = cut(c.quote,400);
+  const words = [...quote.matchAll(/[「“]([^「」“”\n]{3,60})[」”]/gu)].map(m => m[1].trim());
+  if (!words.length) return;
+  const platform = cut(c.lookupPlatform,30);
+  const title = cut(c.title,120);
+  const scene = platform && title.startsWith(platform) ? title.slice(platform.length)
+    .replace(/^(?:作品页|评论区|笔记|视频页|帖子|视频)/,'').match(/^\p{Script=Han}{4,28}/u)?.[0] : '';
+  const label = /^作品文案/.test(quote) ? '作品文案' : /^评论[「“]/.test(quote) ? '评论' : '引文';
+  return {id:c.id,platform,scene,words,label};
+}
+
+function wordingReference(seed, catalog, rejected) {
+  const original = catalogWording(seed);
+  if (!original) return;
+  let related;
+  // An exact shared title fragment is a pointer for comparison only. Neither
+  // similar wording nor the shared platform establishes a common post or event.
+  if (original.scene) for (const c of catalog) {
+    if (c.id === seed.id || c.lookupPlatform !== original.platform ||
+        key(c.postUrl) === key(seed.postUrl) || rejected.has(key(c.postUrl))) continue;
+    const alt = catalogWording(c);
+    if (!alt?.scene) continue;
+    let length = 0;
+    while (length < alt.scene.length && alt.scene[length] === original.scene[length]) length++;
+    if (length < 5 || length <= (related?.shared.length || 0)) continue;
+    const known = new Set(original.words.map(phraseKey));
+    const words = alt.words.filter(w => {
+      const phrase = phraseKey(w);
+      if (!phrase || known.has(phrase)) return false;
+      known.add(phrase);
+      return true;
+    }).slice(0,2);
+    if (words.length) related = {...alt, words, shared:alt.scene.slice(0,length)};
+  }
+  return {original,related};
+}
+
+function catalogPlan(input, reference) {
+  if (!reference || !input.autoSearch || !input.discovery || input.web !== true ||
+      input.catalogUnavailable || input.continuation) return;
+  const {original,related} = reference;
+  const {id,scene,words,platform} = original;
+  if (!domains(platform).length || !scene ||
+      !/^[\p{Script=Han}，。？！、…]{5,60}$/u.test(words[0]) ||
+      rows(input.images).some((_,i) => input.imageRefs?.[i] !== id)) return;
+  const directions = [
+    {kind:'same',hypothesis:'定位目录引文在原作品中的使用场景',query:scene + ' ' + words[0]},
+    {kind:'variant',hypothesis:'保留画面场景，查找使用其他措辞的作品',query:scene + ' 文案'}
+  ];
+  if (related && /^[\p{Script=Han}，。？！、…]{5,60}$/u.test(related.words[0])) {
+    directions.push({kind:'scene',hypothesis:'核对另一条目录引文的具体出处',query:related.shared + ' ' + related.words[0]});
+  }
+  return {needsSearch:true,focus:'查找“' + scene + '”场景下不同于“' + words[0] + '”的表达',
+    criteria:['逐字核对原页中的表达并区分作品文案和评论'],exclusions:['相同引文与转载不作新的话术'],
+    targetPlatforms:[platform],queries:[],directions,requireComments:false,requireImages:false};
+}
+
+function wordingNotes(reference, terms) {
+  const {original,related} = reference || {};
+  const notes = [];
+  if (original) {
+    const example = (entry,word) => '- ' + plain(entry.id) + ' · ' + entry.label + '「' + plain(word) + '」';
+    const examples = [example(original,original.words[0])];
+    if (related) examples.push(...related.words.map(w => example(related,w)));
+    const lead = related ? '目录里有 ' + related.words.length + ' 句不同的' + related.label + '可供对照。\n\n' : '';
+    notes.push(lead + '**目录已有记录，不计新增**\n\n' + examples.join('\n') + (related ?
+      '\n\n两条标题都提到“' + plain(related.shared) + '”，仅凭这一点无法确认是同一作品。' : ''));
+  }
+  const known = [...(original?.words || []), ...(related?.words || [])].map(phraseKey);
+  const candidates = new Map();
+  for (const term of terms) {
+    const phrase = term.replace(/\bsite:[\w.-]+/ig,'').trim();
+    const key = phraseKey(phrase);
+    if (key.length < 3 || phrase.length > 72 || unsafePhrase.test(phrase) ||
+        !/^[\p{Script=Han}A-Za-z0-9\s，、。？“”「」‘’"…]+$/u.test(phrase) ||
+        known.some(k => k.includes(key) || key.includes(k)) || candidates.has(key)) continue;
+    candidates.set(key,'「' + plain(phrase) + '」');
+    if (candidates.size === 3) break;
+  }
+  if (candidates.size) notes.push('**检索候选词，尚未核实为原话**\n\n' + [...candidates.values()].join('、') +
+    '。核对时要分清作品文案和评论，找到对应原页再判断。');
+  return notes;
+}
+
 function relevant(catalog, ids, text) {
   const phrase = norm(text);
   const grams = new Set(Array.from(phrase.matchAll(/(?=(.{3}))/gu), m => m[1]));
@@ -194,7 +289,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       seeds.set(key(link), {url:url(link), kind:'seed', title:'已提供的链接', verified:false});
     }
   }
-  let round = 0;
+  const wording = phraseRequest.test(input.text) &&
+    !/(?:不要|不用|别|不看|不查|不准|排除|忽略|无需|不使用|不引用|不参考|不需要)[^，。！？；\n]{0,8}(?:目录|其他话术|评论|原文)|(?:仅|只)(?:看|核实|查|参考|核对|分析)(?:原文|正文|文案|原帖)/.test(input.text);
+  let round = 0, allowCatalogPlan = false;
   const check = (stage, query, status, reason) => checks.push({stage, round, query:cut(query,2000), status, reason:cut(reason)});
   const progress = (stage,message) => onProgress({stage,round,message});
   async function call(name, args) {
@@ -205,6 +302,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       return await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
     } catch (error) {
       // Only local, fixed messages may enter history. Never expose a raw API error.
+      if (name === 'plan' && error?.code === 'MODEL_FORMAT' && !error.noFallback && Date.now() < deadlineMs)
+        allowCatalogPlan = true;
       const failure = error?.code === 'MODEL_TIMEOUT' ? '模型响应超时' :
         error?.code === 'MODEL_BUSY' ? '模型调用频率受限' :
         error?.code === 'MODEL_OUTPUT_LIMIT' ? '模型输出达到上限，未返回完整结果' :
@@ -234,14 +333,24 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const context = {input, history, skills, seedPages};
   const hint = [input.text,prior.focus,prior.seedText,...history.slice(-3).map(m => m.text || m.body), ...[...ids].map(id => byId.get(id)?.title),
     ...seedPages.map(p => p.title + ' ' + cut(p.text, 300))].join(' ');
-  const plan = await call('plan',{...context, catalog:relevant(catalog,ids,hint)});
+  const reference = wording && !skipComments && ids.size === 1 && !input.catalogUnavailable ?
+    wordingReference(byId.get([...ids][0]),catalog,rejected) : null;
+  let plan = await call('plan',{...context, catalog:relevant(catalog,ids,hint)});
+  let fallback = false;
   if (!Array.isArray(plan?.queries) || (auto ? typeof plan.needsSearch !== 'boolean' : !plan.focus)) {
     const reason = ['模型响应超时','模型调用频率受限','模型服务未接受请求','已达到调查时限',
       '模型输出达到上限，未返回完整结果','模型未返回可核对的完整格式'].includes(plan?.reason)
       ? plan.reason : '这次没能取得完整的模型回复';
-    return {role:'reply', kind:'error', text:reason + '，请稍后重试。',
+    const request = norm(input.text).replace(/\b(?:rad|dom)-\d+\b/g,'').replace(/[。？?！!，,:：]/g,'');
+    const explicit = reference && directLookup.test(request) && !input.continuation;
+    const recovery = explicit && allowCatalogPlan && catalogPlan(input,reference);
+    if (!recovery) return {role:'reply', kind:'error',
+      text:[reason + '，请稍后重试。',...(explicit ? wordingNotes(reference,[]) : [])].join('\n\n'),
       checks:[{status:'failed',stage:'plan',query:'理解请求',reason}],
       sources:[], topics, matches:[...matches.values()]};
+    plan = recovery;
+    fallback = true;
+    check('plan','制定检索计划','failed',reason + '，改用目录中的场景和引文检索');
   }
   const needsSearch = auto ? plan.needsSearch : input.web === true;
   if (input.catalogUnavailable === true && needsSearch) {
@@ -264,6 +373,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   let hasTargetResult = false;
   for (const m of rows(plan.matches)) match(m.id,m.relation,m.reason);
   let queries = tasks(plan.queries, discovery && plan.directions);
+  const plannedTerms = wording ? queries.map(t => t.query) : [];
   const results = [];
   let split = false, topicOnly = 0;
   while (investigateWeb && round < (split ? 3 : 2)) {
@@ -356,7 +466,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       return {...page,url:final,requestedUrl:candidate.url,...(skipComments ? {comments:''} : {})};
     });
     const pages = inspected.filter(Boolean);
-    if (!pages.length && (round === (split ? 3 : 2) || Date.now() >= deadlineMs)) break;
+    if (!pages.length && (fallback || round === (split ? 3 : 2) || Date.now() >= deadlineMs)) break;
     await progress('assess',pages.length ? '正在比对原文和来源…' : '正在检查还有哪些查找方向…');
     const clues = [hint,focus,...criteria,...pages.map(p => p.title + ' ' + cut(p.text,160))].join(' ');
     const decision = await call('assess',{...context,focus,criteria,exclusions,targetPlatforms,requireImages,requireComments,commentTask,directions,
@@ -381,7 +491,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const next = tasks(decision?.queries, discovery && decision?.leads, leadPages);
     // An earlier independent lead can use the spare slot if a branch ends.
     queries = split && round === 2 ? [...next.filter(t => t.url), ...queries.filter(t => t.url), ...next.filter(t => !t.url)] : next;
-    if (Date.now() >= deadlineMs) break;
+    if (fallback || Date.now() >= deadlineMs) break;
   }
   // Treat the catalog, submitted material and verified history as exclusions before
   // looking at newly discovered pages. A later catalog match can describe an earlier hit.
@@ -495,6 +605,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     sources.push(s);
   }
   if (!auto || investigateWeb) sources.push(...seeds.values());
+  if (investigateWeb && reference?.related && !matches.has(reference.related.id)) {
+    match(reference.related.id,'目录话术对照','标题同含“' + reference.related.shared + '”，仅作表达对照');
+  }
   const count = kind => sources.filter(s => s.kind === kind).length;
   const stats = {rounds:round, searches:searched.size, traced:count('trace'), verified:count('original'), reposts:count('repost'), duplicates:count('duplicate'),
     pending:count('pending'), topics:topics.length, matches:matches.size};
@@ -504,7 +617,6 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const searchFailed = searches.length > 0 && searches.every(c => c.status === 'failed');
   const failed = investigateWeb && (searchFailed || (attempted.length > 0 && attempted.every(c => c.status === 'failed')));
   const lines = [];
-  const plain = value => cut(value,420).replace(/\s+/gu,' ').replace(/([\\`*_\[\]<>|~])/g,'\\$1');
   for (const s of supplied) {
     lines.push((s.revisited ? '**重新核对原页 · ' : '**你提供的页面 · ') +
       plain(s.title) + '**\n\n' + plain(s.reason) + '\n\n> ' + plain(s.evidence));
@@ -521,7 +633,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const counts = [[stats.traced,'条溯源原帖'],[stats.verified,'条新增独立样本'],[stats.topics,'个可单独跟进的选题']]
       .filter(([n]) => n).map(([n,name]) => n + ' ' + name);
     const limited = checks.some(c => c.status === 'restricted');
-    const incomplete = checks.some(c => c.status === 'failed');
+    const incomplete = checks.some(c => c.status === 'failed' && c.stage !== 'plan');
     if (counts.length) lines.push('这次找到 **' + counts.join('、') + '**。');
     else if (site && !hasTargetResult && !inspected.some(c => targetPost(c.query)) &&
         searches.some(c => c.status === 'hit' || c.status === 'miss')) {
@@ -548,6 +660,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     if (details.length) lines.push('另有 ' + details.join('、') + '，均未计入新增。');
     if (limited && !attempted.every(c => c.status === 'restricted')) lines.push('部分来源访问受限，未能核完。');
     if (incomplete) lines.push('部分检索或核查执行失败，详情见检索记录。');
+  }
+  if (investigateWeb && wording) {
+    if (fallback) lines.push('模型未能给出完整检索计划，本轮使用目录中的场景和引文作为检索依据。');
+    const terms = stats.verified ? [] : [...plannedTerms,...searches.filter(c => c.status !== 'restricted').map(c => c.query)];
+    const notes = wordingNotes(reference,terms);
+    if (reference?.related && !stats.verified) lines.unshift(notes.shift());
+    lines.push(...notes);
   }
   if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
   return {role:'reply', kind:failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary)) ? 'error' : 'reply',

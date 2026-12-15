@@ -2087,11 +2087,10 @@
       border-radius: 16px; border: 1px solid #2e231919; background: #fff;
       box-shadow: 0 12px 32px #2e231912, 0 2px 6px #2e23190d;
     }
-    .ex-menu .ex-choice { display: flex; width: 100%; justify-content: space-between; padding: 10px 12px; font-size: 14px; }
+    .ex-menu .ex-choice { display: flex; width: 100%; min-height: 44px; justify-content: space-between; padding: 9px 12px; font-size: 14px; }
     .ex-menu .ex-choice span { overflow-wrap: anywhere; font-weight: 550; }
     .ex-menu .ex-choice svg { width: 17px; color: var(--accent); }
     .ex-menu .ex-hint { padding: 9px 12px; }
-    .ex-menu .ex-choice small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
     .ex-shell .ex-send { border-radius: 50%; width: 42px; height: 42px; background: #292827; color: white; font-size: 20px; margin-left: 6px; }
     .ex-shell .ex-send:enabled:hover { background: #0c0b0a; }
     .ex-shell .ex-attachments { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 2px 12px; }
@@ -5070,9 +5069,8 @@
           if (rejectedModel(id)) return "";
           const selected = id === s.model && !needsChoice();
           const title = formatModel(id, option.model, option.label, option.displayModel);
-          const features = [option.vision ? "文字与图片" : "文字", option.web && "网页检索"].filter(Boolean).join(" · ");
           return `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" title="${esc(option.model || title)}">
-            <span>${esc(title)}<small>${features}</small></span>${selected ? icon("tick") : ""}</button>`;
+            <span>${esc(title)}</span>${selected ? icon("tick") : ""}</button>`;
         }).join("") || '<small class="ex-hint">暂无可用模型</small>';
       }
       function updateControls() {
