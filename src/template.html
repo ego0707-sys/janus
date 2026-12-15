@@ -4571,7 +4571,8 @@
     const expandUI = (() => {
       const $ = id => document.getElementById(id);
       const rows = r => Array.isArray(r) ? r.filter(Boolean) : [];
-      const names = { gpt: "GPT", grok: "Grok" };
+      const modelId = id => typeof id === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(id) && !Object.hasOwn(Object.prototype, id);
+      const modelLabel = label => typeof label === "string" ? label.trim().slice(0,80) : "";
       const labels = { hit: "命中", miss: "已查未命中", restricted: "访问受限", failed: "执行失败" };
       const sourceKinds = {
         trace: "已核实溯源", duplicate: "已收录或重复", topic: "独立选题",
@@ -4584,6 +4585,9 @@
         busy: "这段对话还有调查正在进行，请先读取最新进度。",
         conflict: "这次提交与先前记录不一致，请先核对历史，再编辑后发送。",
         invalid: "请检查线索编号、提问和图片格式，图片合计不能超过 2 MB。",
+        vision_unavailable: "当前模型不支持截图，请选择支持图片的模型或移除截图。",
+        web_unavailable: "当前模型不支持搜索，请关闭联网或切换模型。",
+        model_changed: "模型配置已变更，草稿已保留。请在模型菜单中刷新列表，再重新选择。",
         unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
       };
       const path = {
@@ -4604,7 +4608,7 @@
       const legacyActions = { list:"expand_list", get:"expand_get", submit:"expand_submit" };
       const keyOf = t => t.legacy ? legacyKey + "-" + t.start : "v1-" + t.id;
       const personal = uid => ({
-        uid, ready: false, models: [], web: false, model: "", online: false, threads: [],
+        uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", online:true, threads:[],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
         pending: false, fold: false, preview: null,
@@ -4617,9 +4621,14 @@
         return s.drafts.get(s.key);
       };
       const valid = n => epoch === n && currentUser && currentUser.uid === s.uid && !!$("ex-shell") && !!expandPath();
-      const legacy = () => !!s.active?.legacy || (!s.active && s.ready && !s.model);
+      const legacy = () => !!s.active?.legacy || (!s.active && s.ready && !s.modern && s.legacyReady);
+      const selectedModel = () => !legacy() && s.models.includes(s.model) ? s.options.get(s.model) : null;
+      const needsChoice = () => !!draft().rejected || (draft().revision !== undefined && draft().revision !== selectedModel()?.revision);
+      const canAttach = () => legacy() || !!selectedModel()?.vision;
+      const canSearch = () => !!selectedModel()?.web;
       const locked = () => s.sending || s.reading || s.loading;
-      const canSend = () => s.ready && !locked() && !s.pending && !s.restoring && (legacy() || !!s.model);
+      const canSend = () => s.ready && !locked() && !s.pending && !s.restoring &&
+        (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach());
       const clue = id => {
         try { return typeof id === "string" && findClue(id) || null; } catch (_) { return null; }
       };
@@ -4676,9 +4685,9 @@
                     <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp" multiple hidden />
                     ${btn("pick", "folder", "选取线索", "ex-picker")}
                     ${btn("web", "web", "联网搜索", "ex-web")}
-                    <div class="ex-model">
-                      <button type="button" class="ex-model-btn" id="ex-model" data-ex="model" aria-expanded="false" aria-controls="ex-menu" disabled>连接中</button>
-                      <div class="ex-menu" id="ex-menu" aria-label="选择模型" hidden></div>
+                    <div class="ex-model" style="min-width:0">
+                      <button type="button" class="ex-model-btn" id="ex-model" data-ex="model" aria-expanded="false" aria-controls="ex-menu" style="max-width:100%" disabled>连接中</button>
+                      <div class="ex-menu" id="ex-menu" aria-label="选择模型" style="max-height:48vh;overflow-y:auto" hidden></div>
                     </div>
                     <button type="button" class="ex-icon ex-send" data-ex="send" data-expand-send title="发送" aria-label="发送" disabled>${icon("send")}</button>
                   </div>
@@ -4706,7 +4715,7 @@
         const filtered = s.threads.filter(t => (t.title || "未命名对话").toLowerCase().includes(q));
         let html = "", last = "";
         for (const t of filtered) {
-          const label = t.legacy && s.models.length ? "旧版对话" : timeGroup(t.updatedAtMs);
+          const label = t.legacy && s.modern ? "旧版对话" : timeGroup(t.updatedAtMs);
           if (label !== last) html += `<h3>${label}</h3>`;
           last = label;
           const name = esc((["pending","queued","running"].includes(t.status) ? "等待回复 · " : "") + (t.title || "未命名对话"));
@@ -4720,39 +4729,89 @@
         s.retry = retry;
         $("ex-status").innerHTML = esc(message) + (retry ? ` <button type="button" data-ex="retry">${retry === "load" ? "重新读取" : "重试"}</button>` : "");
       }
-      const showModel = (m, fallback = "") => {
-        if (m === "gpt" || m === "grok") return names[m];
-        if (/^gpt-[\w.-]+$/i.test(m || "")) return names.gpt;
-        if (/^grok-[\w.-]+$/i.test(m || "")) return names.grok;
-        return fallback;
-      };
+      function showModel(id, fallback = "") {
+        const label = s.options.get(id)?.label;
+        if (label) return label;
+        // Historical replies may predate provider labels and contain a raw model name.
+        if (typeof id !== "string") return fallback;
+        if (/^gpt(?:-[\w.-]+)?$/i.test(id)) return "GPT";
+        if (/^grok(?:-[\w.-]+)?$/i.test(id)) return "Grok";
+        return modelId(id) ? id : fallback;
+      }
+      function configureModels(cap) {
+        // Only the enabled ID list authorizes a submission. Extra options are display-only.
+        s.models = [...new Set(rows(cap.models).filter(modelId))];
+        const options = new Map();
+        for (const option of rows(cap.modelOptions)) {
+          if (modelId(option.id) && !options.has(option.id)) options.set(option.id, option);
+        }
+        s.options.clear();
+        for (const id of new Set([...s.models,...options.keys()])) {
+          const option = options.get(id);
+          const originalApi = !Array.isArray(cap.modelOptions);
+          s.options.set(id, {
+            label:modelLabel(option?.label) || showModel(id),
+            revision:typeof option?.revision === "string" && /^[a-f0-9]{64}$/i.test(option.revision) ? option.revision : "",
+            vision:originalApi || option?.vision === true,
+            web:cap.web === true && (originalApi || option?.web === true)
+          });
+        }
+        // A missing former choice must not turn a draft into a request to another provider.
+        if (!s.model && !s.active) s.model = s.models[0] || "";
+      }
+      function modelMenu(old) {
+        const hint = old ? "旧版对话沿用原服务" : s.models.length ? "从下一条消息生效" : "暂无可用模型";
+        let html = '<small class="ex-hint">选择模型</small>';
+        if (!old) for (const [id, option] of s.options) {
+          const enabled = s.models.includes(id) && option !== draft().rejected;
+          const selected = enabled && id === s.model && !needsChoice();
+          const features = enabled ? [option.vision ? "识图" : "纯文字", option.web && "联网"].filter(Boolean).join(" · ") : "未启用";
+          html += `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" ${enabled ? "" : "disabled"}>
+            <span class="ex-clip" title="${esc(option.label)}">${esc(option.label)}<small class="ex-hint" style="padding:0;border:0;margin:0">${features}</small></span>${selected ? icon("tick") : ""}</button>`;
+        }
+        if (!old && s.modern) html += '<button type="button" class="ex-choice" data-ex="refresh">刷新模型列表</button>';
+        return html + `<small class="ex-hint">${hint}</small>`;
+      }
       function updateControls() {
         const shell = $("ex-shell"), input = $("expand-input"), old = legacy();
-        const selected = old ? "选择模型" : showModel(s.model, s.ready ? "未连接" : "连接中");
+        const current = selectedModel(), d = draft();
+        // Pin the destination as soon as the draft has content, before any reconnect or history switch.
+        if (s.ready && !s.loading && current && d.revision === undefined && (d.text || d.images.length || d.ids.length)) {
+          d.model = s.model;
+          d.revision = current.revision;
+        }
+        const selected = !s.ready ? "连接中" : current && !needsChoice() ? current.label : "选择模型";
         const web = shell.querySelector('[data-ex="web"]');
-        const allowWeb = !old && s.web && !!s.model;
+        const allowWeb = s.ready && canSearch();
         web.disabled = !allowWeb || locked();
         web.setAttribute("aria-pressed", String(allowWeb && s.online));
-        web.title = !allowWeb ? "当前服务不支持联网开关" : s.online ? "关闭联网搜索" : "开启联网搜索";
-        $("ex-model").innerHTML = esc(selected) + icon("down");
+        web.title = !allowWeb ? "当前模型不支持联网搜索" : s.online ? "关闭联网搜索" : "开启联网搜索";
+        $("ex-model").innerHTML = `<span class="ex-clip">${esc(selected)}</span>` + icon("down");
+        $("ex-model").title = selected;
         $("ex-model").disabled = !s.ready || locked();
-        $("ex-menu").innerHTML = `<small class="ex-hint">选择模型</small>` +
-          Object.keys(names).map(k => `<button type="button" data-ex="choose" data-value="${k}" class="ex-choice" aria-pressed="${k === s.model}" ${!old && s.models.includes(k) ? "" : "disabled"}>${names[k]}${!old && k === s.model ? icon("tick") : old || !s.models.includes(k) ? "<small>未启用</small>" : ""}</button>`).join("") +
-          `<small class="ex-hint">${old ? "当前使用原服务，暂不支持切换模型" : "从下一条消息生效"}</small>`;
+        $("ex-menu").innerHTML = modelMenu(old);
         const newOK = s.ready;
         shell.querySelectorAll('[data-ex="new"]').forEach(b => {
           b.disabled = !newOK || s.sending || s.reading;
           b.title = !newOK && s.ready ? "新对话暂不可用" : "新对话";
         });
-        shell.querySelectorAll('[data-ex="attach"],[data-ex="pick"],[data-ex="remove"],[data-ex="unpick"]').forEach(b => {
-          b.disabled = !s.ready || locked() || !(old || !!s.model);
-        });
+        shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"]').forEach(b => { b.disabled = !s.ready || locked(); });
+        shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current);
+        const attach = shell.querySelector('[data-ex="attach"]');
+        attach.disabled = !s.ready || locked() || !canAttach();
+        attach.title = canAttach() ? "上传截图" : "请选择支持截图的模型";
+        $("expand-file").disabled = attach.disabled;
         $("expand-file").multiple = !old;
         $("expand-file").accept = "image/jpeg,image/png,image/webp" + (old ? ",image/gif" : "");
-        input.disabled = s.sending;
+        input.disabled = s.sending || (s.ready && !old && !s.models.length);
+        input.placeholder = canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
         shell.querySelector("[data-expand-send]").disabled = !canSend() || !(draft().text.trim() || draft().images.length || draft().ids.length);
         $("ex-mode").textContent = old ? (s.memoryOnly ? "对话仅在本次访问分组，原服务仍沿用连续上下文。" : "对话在本机分组，原服务仍沿用连续上下文。") :
-          s.ready && !s.model ? "新服务暂未连接，可查看已有对话。" : "";
+          !s.ready ? "" : !s.models.length ? "暂无可用模型，仅可查看已有对话。" :
+          !current ? "原模型不可用，请选择模型后继续。" :
+          needsChoice() ? "请重新选择模型，确认草稿的接收方。" :
+          !current.vision && draft().images.length ? submitErrors.vision_unavailable :
+          !current.vision ? "当前模型仅处理文字，目录线索不会附带配图。" : "";
         $("ex-mode").hidden = !$("ex-mode").textContent;
         $("ex-title").textContent = s.active?.title || "新对话";
       }
@@ -4841,7 +4900,7 @@
             ${!legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
           </article>`;
         }
-        const title = showModel(m.requestedModel, showModel(m.model, "红孩子"));
+        const title = modelLabel(m.modelLabel) || showModel(m.requestedModel, showModel(m.model, "红孩子"));
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         return `<article class="ex-turn">
@@ -4862,7 +4921,7 @@
         $("ex-main").classList.toggle("is-empty", !(s.messages.length || waiting || s.loading));
         const earlier = s.messagesBefore ? `<button type="button" data-ex="more-messages" ${s.paging ? "disabled" : ""}>${s.paging ? "正在读取…" : "加载更早消息"}</button>` : "";
         log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<div class="ex-reply-head" role="status">
-          <span class="ex-art" aria-hidden="true"></span><div><strong>${esc(showModel(s.active?.model || s.model, "红孩子"))}</strong>
+          <span class="ex-art" aria-hidden="true"></span><div><strong>${esc(showModel(s.sending ? s.model : s.active?.model, "红孩子"))}</strong>
           <span class="ex-progress">${esc(s.sending ? "正在提交…" : s.loading ? "正在读取对话…" : s.active?.progress || "已提交，等待回复…")}</span></div></div>` : "");
         if (!scroll) {
           const details = log.querySelectorAll("details");
@@ -4899,6 +4958,7 @@
       }
       async function addFiles(files) {
         if (!s.ready || locked() || !files.length) return;
+        if (!canAttach()) return notice(submitErrors.vision_unavailable);
         const d = draft(), n = epoch, old = legacy(), limit = old ? 1 : 3;
         if (files.length + d.images.length > limit) return notice("每轮最多可附 " + limit + " 张截图。");
         if (files.some(f => !/^image\/(jpeg|png|webp)$/i.test(f.type) && !(old && f.type === "image/gif"))) return notice(old ? "请使用 JPEG、PNG、WebP 或 GIF 图片。" : "请使用 JPEG、PNG 或 WebP 图片。");
@@ -5062,6 +5122,8 @@
       }
       async function select(t) {
         if (s.sending || s.reading) return;
+        const previous = draft();
+        if (!legacy() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
         const n = ++epoch;
         clearTimeout(timer);
         clearPreview();
@@ -5069,6 +5131,7 @@
         s.messagesBefore = 0;
         s.key = t ? keyOf(t) : "";
         s.active = t;
+        if (draft().model) s.model = draft().model;
         s.messages = [];
         s.pending = s.restoring = false;
         s.loading = !!t;
@@ -5081,10 +5144,14 @@
         transcript(true);
         syncDraft();
         if (!t) { $("expand-input").focus(); return; }
-        if (s.models.includes(t.model)) s.model = t.model;
         const data = await call(t.id ? "get" : "list", t.id ? {threadId:t.id} : {}, t.legacy);
         if (!valid(n)) return;
         if (data.ok && (t.legacy || data.thread?.id === t.id)) {
+          if (!t.legacy) {
+            const last = received(data).reverse().find(m => m.requestedModel || (member(m) && m.model));
+            const chosen = draft().model || data.thread.model || t.model || last?.requestedModel || last?.model;
+            s.model = modelId(chosen) ? chosen : "";
+          }
           apply(data, t.legacy, true);
           poll(n);
         } else {
@@ -5107,16 +5174,15 @@
         const modern = cap.ok && cap.version === "expand-v1";
         const list = modern ? await call("list") : null;
         if (!valid(n)) return;
-        s.models = modern ? rows(cap.models).filter(k => ["gpt","grok"].includes(k)) : [];
-        s.web = modern && cap.web === true;
-        s.online = s.web;
-        s.model = s.models.includes(s.model) ? s.model : s.models[0] || "";
+        s.modern ||= modern;
+        s.legacyReady = !!old.ok;
+        configureModels(modern ? cap : {});
         s.historyError = modern && !list?.ok ? "对话列表读取失败。" : !old.ok && !modern ? "旧版历史暂时不可用。" : "";
         s.threads = rows(list?.threads).filter(t => t.id && !t.legacy);
         s.listBefore = cursor(list?.before);
         groupHistory(old.ok ? old : {});
         s.ready = true;
-        const target = s.threads.find(t => keyOf(t) === s.key);
+        const target = s.threads.find(t => keyOf(t) === s.key) || (modern && !s.active?.legacy ? s.active : null);
         if (target && !target.legacy) return select(target);
         if (target?.legacy && old.ok) {
           apply(old, true, true);
@@ -5146,7 +5212,8 @@
           payload.displayName = displayNameOf(currentUser);
         } else {
           if (!d.requestId) d.requestId = crypto.randomUUID();
-          Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb:s.online, model:s.model });
+          Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb:canSearch() && s.online, model:s.model });
+          if (d.revision) payload.modelRevision = d.revision;
         }
         notice();
         s.sending = true;
@@ -5158,6 +5225,7 @@
         const t = old ? oldThread(data) : data.thread;
         if (!data.ok || !t?.id || (!old && s.active?.id && t.id !== s.active.id)) {
           s.messages.pop();
+          if (!old && data.error === "model_changed") d.rejected = selectedModel();
           transcript(true);
           const known = Object.hasOwn(submitErrors, data.error) && (!old || data.error === "auth");
           const message = known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
@@ -5204,6 +5272,8 @@
           const t = s.threads.find(item => keyOf(item) === v);
           if (t) select(t);
         } else if (a === "refresh" && !locked()) {
+          closeMenu();
+          notice();
           connect();
         } else if (a === "more-list") {
           earlierThreads();
@@ -5214,7 +5284,7 @@
           else send();
         } else if (a === "send") {
           send();
-        } else if (a === "attach") {
+        } else if (a === "attach" && canAttach() && !locked()) {
           $("expand-file").click();
         } else if (a === "zoom") {
           showPhoto(d.images[Number(v)]?.data);
@@ -5222,10 +5292,11 @@
           loadPhotos(v);
         } else if (a === "photo") {
           showPhoto(s.preview?.images[Number(v)]);
-        } else if (a === "pick") {
+        } else if (a === "pick" && (legacy() || selectedModel()) && !locked()) {
           picker = new Set(d.ids);
           $("ex-filter").value = "";
           $("ex-pick-note").textContent = legacy() ? "旧版发送所选线索的编号和标题。需要核对画面时，请另外上传截图。" :
+            !canAttach() ? "当前模型仅引用目录文字，不会读取配图。如需核对画面，请选择支持截图的模型。" :
             "将引用所选线索及配图。每轮最多 3 张图，优先使用手动上传的截图。";
           options();
           $("ex-picker").showModal();
@@ -5247,17 +5318,21 @@
           notice();
           chips();
           input.focus();
-        } else if (a === "web" && s.web && !legacy()) {
+        } else if (a === "web" && canSearch() && !locked()) {
           s.online = !s.online;
           d.requestId = "";
+          notice();
           updateControls();
         } else if (a === "model") {
           const menu = $("ex-menu");
           menu.hidden = !menu.hidden;
           b.setAttribute("aria-expanded", String(!menu.hidden));
-        } else if (a === "choose" && !legacy() && s.models.includes(v)) {
-          s.model = v;
+        } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && d.rejected !== s.options.get(v)) {
+          s.model = d.model = v;
+          d.revision = s.options.get(v).revision;
+          d.rejected = null;
           d.requestId = "";
+          notice();
           closeMenu();
           updateControls();
           input.focus();
@@ -5314,7 +5389,7 @@
         if (!currentUser) {
           $("ex-history").innerHTML = '<button type="button" class="ex-wide" data-open-login>登录查看历史对话</button>';
           $("ex-model").innerHTML = "选择模型" + icon("down");
-          $("ex-menu").innerHTML = '<small class="ex-hint">选择模型</small><button type="button" class="ex-choice" disabled>GPT<small>未启用</small></button><button type="button" class="ex-choice" disabled>Grok<small>未启用</small></button><small class="ex-hint">登录后查看可用服务</small>';
+          $("ex-menu").innerHTML = '<small class="ex-hint">登录后查看可用模型</small>';
           $("ex-shell").querySelector('[data-ex="web"]').disabled = true;
           $("ex-model").disabled = false;
           $("ex-shell").querySelector("[data-expand-send]").disabled = false;

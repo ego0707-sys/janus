@@ -18,7 +18,7 @@ function page(reply, uid = "member-a", store = new Map()) {
   let logins = 0, clock = 0;
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
-      id, value:"", style:{}, dataset:{}, innerHTML:"", textContent:"", hidden:true, events:{},
+      id, value:"", style:{}, dataset:{}, innerHTML:"", textContent:"", hidden:true, events:{}, children:[],
       scrollHeight:60, scrollTop:0, clientHeight:120,
       classList:{
         values:new Set(),
