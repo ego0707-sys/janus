@@ -544,9 +544,9 @@ test("明确点选来源时本轮可复查先前排除的原页，只有新发�
 });
 
 test("另查曾排除的豆瓣影评时先重读原文，不计新增，排除验证页和非目标站",async () => {
-  const review = "https://movie.douban.com/review/5242101/";
+  const review = "https://www.douban.com/group/topic/5242101/";
   const visits = [];
-  const result = await run({input:{...discovery,text:"把刚才的豆瓣影评单独成题，只看正文，不要求评论区",continuation:{revisit:review}},
+  const result = await run({input:{...discovery,text:"把刚才的豆瓣影评单独成题，只看正文，不要求评论区",continuation:{revisit:[first,"https://www.douban.com/group/topic/",review]}},
     plan:{needsSearch:true,requireComments:true},
     findings:[positive(first),positive(review)],
     methods:{inspect:async ({url})=>{visits.push(url);return {status:"ok",url,title:"电影长评",text};}}});
@@ -556,7 +556,7 @@ test("另查曾排除的豆瓣影评时先重读原文，不计新增，排除�
   assert.equal(result.sources.length,1);
   assert.equal(result.sources[0].originalSeed,true);
   assert.match(result.text,/重新核对原页 · 电影长评/);
-  const suppressed = await run({input:{...discovery,text:"另查豆瓣影评",continuation:{revisit:review},
+  const suppressed = await run({input:{...discovery,text:"另查豆瓣影评",continuation:{revisit:[first,"https://www.douban.com/group/topic/",review]},
     lessons:[{decision:"exclude",url:review}]},plan:{needsSearch:true},findings:[positive(review)]});
   assert.equal(suppressed.sources.length,0);
 });

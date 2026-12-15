@@ -17,17 +17,17 @@ function wantsFollowup(input) {
 // question. Revisit only on an explicit pivot, never use an old rationale as evidence.
 function revisit(text, chain) {
   if (!/刚才|上轮|上一轮|前面|之前|上次/.test(text) ||
-      !/另查|改查|另作|重新核|单独|另立|独立选题|新选题/.test(text)) return "";
+      !/另查|改查|另作|重新核|单独|另立|独立选题|新选题/.test(text)) return [];
   const requested = terms(text);
-  let best = "", highest = 2;
+  const candidates = [];
   for (const r of [...chain].reverse()) {
     for (const c of r.reply?.checks || []) {
       if (c.stage !== "inspect" || c.status !== "miss" || !/^https?:\/\//i.test(c.query)) continue;
       const score = [...terms(c.reason || "")].filter(t => requested.has(t)).length;
-      if (score > highest) { highest = score; best = c.query; }
+      if (score >= 3) candidates.push({url:c.query,score});
     }
   }
-  return best;
+  return unique(candidates.sort((a,b) => b.score - a.score).map(p => p.url)).slice(0,8);
 }
 
 function continuation(parent, root, source, chain, text) {
@@ -37,7 +37,7 @@ function continuation(parent, root, source, chain, text) {
     focus:prior.focus || root.reply?.focus || "", seedText:root.input.text.slice(0,1200),
     clueIds:seedIds(root.input), urls:unique([source?.url, ...links(root.input.text)]).slice(0, 3),
     criteria:prior.criteria || [], exclusions:prior.exclusions || [], targetPlatforms:prior.targetPlatforms || [],
-    previousQueries:unique(queries).slice(-20), revisit:source ? "" : revisit(text,chain),
+    previousQueries:unique(queries).slice(-20), revisit:source ? [] : revisit(text,chain),
     ...(source ? {sourceTitle:source.title || source.url, sourceEvidence:source.evidence || source.reason || ""} : {})
   };
 }

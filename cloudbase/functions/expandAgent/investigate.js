@@ -59,12 +59,13 @@ function postPage(link) {
   const {hostname:host, pathname:path} = new URL(link);
   if (/^(?:search|passport|login|accounts|space)\./i.test(host)) return false;
   if (belongs(host,'x.com') || belongs(host,'twitter.com')) return /^\/(?:[\w-]+|i\/web)\/status\/\d+(?:\/|$)/.test(path);
+  // Douban's /group/topic/<id> is a post, unlike generic topic indexes.
+  if (belongs(host,'douban.com')) return /^\/(?:review|annotation|note|group\/topic|people\/[^/]+\/status|subject\/\d+\/discussion)\/\d+\/?$/.test(path);
   if (/\/(?:search(?:_result|s)?|login|signin|passport|topics?|hashtag|tags?|profile|users?|popular|hotlist)(?:\/|$)/i.test(path)) return false;
   if (belongs(host,'xiaohongshu.com')) return /^\/(?:explore|discovery\/item|note)\/[\w-]+\/?$/.test(path);
   if (belongs(host,'weibo.com') || belongs(host,'weibo.cn')) return /^\/(?:\d+|status|detail)\/[\w-]+\/?$/.test(path);
   if (belongs(host,'douyin.com') || belongs(host,'iesdouyin.com')) return /^\/(?:share\/)?(?:video|note)\/[\w-]+\/?$/.test(path);
   if (belongs(host,'tieba.baidu.com')) return /^\/p\/\d+\/?$/.test(path);
-  if (belongs(host,'douban.com')) return /^\/(?:review|note|group\/topic|people\/[^/]+\/status|subject\/\d+\/discussion)\/\d+\/?$/.test(path);
   return true;
 }
 
@@ -255,8 +256,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions);
   const {target, site, targetPlatforms} = targetCheck(input.text, directory, strings(plan.targetPlatforms), strings(prior.targetPlatforms));
   const targetPost = link => target(link, 'original');
-  const revisit = url(prior.revisit);
-  if (investigateWeb && revisit && targetPost(revisit) && !rejected.has(key(revisit))) {
+  const revisit = rows(prior.revisit).map(url).find(link => link && targetPost(link) && !rejected.has(key(link)));
+  if (investigateWeb && revisit) {
     seeds.set(key(revisit), {url:revisit, kind:'seed', title:'上轮核查过的原页', verified:false});
   }
   const scopedQuery = q => site && q.split(/\s+/).some(t => /^site:/i.test(t) && belongs(t.slice(5).toLowerCase(), site));
