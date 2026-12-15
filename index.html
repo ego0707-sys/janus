@@ -2075,6 +2075,8 @@
     .ex-browser-list ul { margin-top: 7px; padding-left: 1.25em; color: #60594e; white-space: pre-wrap; }
     .ex-browser-list li + li { margin-top: 5px; }
     .ex-browser-list time { color: var(--muted); font-size: 13px; margin-left: 7px; }
+    .ex-browser-list .ex-visuals { padding-left: 10px; border-left: 2px solid #c9b9a2; list-style: none; margin-block: 8px; }
+    .ex-visuals small { font-weight: 550; color: #604b39; }
     .ex-turn .ex-actions { display: flex; align-items: center; flex-wrap: wrap; margin: 5px 0 0 -7px; gap: 2px; }
     .ex-turn .ex-actions button { padding: 6px 8px; min-height: 34px; font-size: 14px; color: #604b39; gap: 5px; }
     .ex-actions svg { width: 15px; height: 15px; }
@@ -4863,6 +4865,7 @@
         vision_unavailable: "当前模型不支持截图，请选择支持图片的模型或移除截图。",
         web_unavailable: "当前模型不支持搜索，请选择支持网页检索的模型。",
         model_changed: "模型配置已变更，草稿已保留。请重新选择模型。",
+        browser_unavailable: "请切回本轮原模型再追查。如原配置已变更，请取消站内材料引用。",
         unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
       };
       const path = {
@@ -4886,7 +4889,7 @@
         uid, ready:false, modern:false, legacyReady:false, models:[], options:new Map(), model:"", autoSearch:false, threads:[],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
-        pending: false, fold: false, preview: null, review: null, browser:null,
+        pending: false, fold: false, preview: null, review: null, browser:null, browserFollowup:false,
         listBefore: 0, messagesBefore: 0, listing: false, paging: false
       });
       let s = personal("");
@@ -4913,7 +4916,8 @@
       const openingHistory = () => s.loading || s.restoring;
       const locked = () => s.sending || s.reading || openingHistory();
       const canSend = () => s.ready && !locked() && !s.pending &&
-        (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach());
+        (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach()) &&
+        (!draft().continuation?.useBrowserReport || !browserFollowIssue(draft().continuation));
       const clue = id => {
         try { return typeof id === "string" && findClue(id) || null; } catch (_) { return null; }
       };
@@ -5060,6 +5064,7 @@
       function configureModels(cap, initial = true) {
         // Only the enabled ID list authorizes a submission. Extra options are display-only.
         s.autoSearch = cap.searchMode === "auto";
+        s.browserFollowup = s.autoSearch && cap.browserFollowup === true;
         s.models = [...new Set(rows(cap.models).filter(modelId))];
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
@@ -5085,7 +5090,9 @@
         const n = epoch, request = ++modelRequest;
         const cap = await call("capabilities");
         if (!valid(n) || request !== modelRequest || s.sending || !cap.ok || cap.version !== "expand-v1") return;
+        const followup = s.browserFollowup;
         configureModels(cap, false);
+        if (followup !== s.browserFollowup) return transcript();
         updateControls();
       }
       function modelMenu(old) {
@@ -5120,24 +5127,32 @@
           b.title = !newOK && s.ready ? "新对话暂不可用" : "新对话";
         });
         shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"],[data-ex="detach-source"]').forEach(b => { b.disabled = !s.ready || locked(); });
-        shell.querySelectorAll(".ex-actions button").forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
-        shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current);
+        shell.querySelectorAll('.ex-actions button,[data-ex="browser-follow"]').forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
+        const usingReport = !!d.continuation?.useBrowserReport;
+        shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current) || usingReport;
         const attach = shell.querySelector('[data-ex="attach"]');
-        attach.disabled = !s.ready || locked() || !canAttach();
+        attach.disabled = !s.ready || locked() || !canAttach() || usingReport;
         attach.title = canAttach() ? "上传截图" : "请选择支持截图的模型";
         $("expand-file").disabled = attach.disabled;
         $("expand-file").multiple = !old;
         $("expand-file").accept = "image/jpeg,image/png,image/webp" + (old ? ",image/gif" : "");
         input.disabled = s.sending || openingHistory() || (s.ready && !old && !s.models.length);
         input.placeholder = canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
-        shell.querySelector("[data-expand-send]").disabled = !canSend() || !(draft().text.trim() || draft().images.length || draft().ids.length);
+        const sendButton = shell.querySelector("[data-expand-send]");
+        sendButton.disabled = !canSend() || !(d.text.trim() || d.images.length || d.ids.length);
         $("ex-mode").textContent = old ? (s.memoryOnly ? "对话仅在本次访问分组，原服务仍沿用连续上下文。" : "对话在本机分组，原服务仍沿用连续上下文。") :
           !s.ready || openingHistory() ? "" : !s.models.length ? "暂无可用模型，仅可查看已有对话。" :
           !current ? "原模型不可用，请选择模型后继续。" :
           needsChoice() ? "请重新选择模型，确认草稿的接收方。" :
           !current.vision && draft().images.length ? submitErrors.vision_unavailable :
+          usingReport ? browserFollowIssue(d.continuation) ||
+            "发送即授权云端模型 " + selected + " 读取本轮已保存的站内材料，用于联网追查。" :
           !current.vision ? "当前模型仅处理文字，目录线索不会附带配图。" : "";
         $("ex-mode").hidden = !$("ex-mode").textContent;
+        for (const control of [input,sendButton]) {
+          if (usingReport) control.setAttribute("aria-describedby","ex-mode");
+          else control.removeAttribute("aria-describedby");
+        }
         $("ex-title").textContent = s.active?.title || "新对话";
       }
 
@@ -5248,23 +5263,38 @@
       const postUrl = value => typeof value === "string" && /^https:\/\/www\.douyin\.com\/(video|note)\/\d{10,22}$/.test(value);
       const browserStatus = { running:"核查中", login:"等你接管", done:"核查完成", restricted:"访问受限", failed:"核查失败", cancelled:"已取消" };
       const browserText = (value, limit) => typeof value === "string" ? value.trim().slice(0,limit) : "";
+      const browserQueries = list => [...new Set(words(list).filter(q => q.length <= 64).map(q => q.trim()))].slice(0,3);
+      const visualLabels = { image:"作品配图", frame:"视频画面", commentImage:"评论配图" };
       function browserTask(m) {
         const task = m?.browserTask;
-        if (!task || !Array.isArray(task.urls) || task.urls.length > 3 || !task.urls.every(postUrl) ||
-            typeof task.query !== "string" || task.query.length > 64 || !(task.query.trim() || task.urls.length)) return null;
-        return { query:task.query.trim(), urls:task.urls, bodyOnly:task.bodyOnly === true };
+        if (!task || !Array.isArray(task.urls) || task.urls.length > 6 || !task.urls.every(postUrl)) return null;
+        const queries = browserQueries(task.queries);
+        const query = queries[0] || (typeof task.query === "string" && task.query.length <= 64 ? task.query.trim() : null);
+        if (query === null || (!query && !task.urls.length)) return null;
+        return { query, ...(queries.length ? {queries} : {}), urls:task.urls, bodyOnly:task.bodyOnly === true,
+          ...(task.textOnly === true ? {textOnly:true} : {}) };
       }
-      function browserReport(raw, bodyOnly) {
+      function browserVisuals(visuals,bodyOnly) {
+        return rows(visuals).filter(v => typeof v.kind === "string" && Object.hasOwn(visualLabels,v.kind) &&
+          !(bodyOnly && v.kind === "commentImage")).map(v => ({
+            kind:v.kind, text:browserText(v.text,260), position:browserText(v.position,40)
+          })).filter(v => v.text).slice(0,5);
+      }
+      function browserReport(raw, task) {
         if (!raw || typeof raw.status !== "string" || !Object.hasOwn(browserStatus,raw.status)) return null;
+        const bodyOnly = task?.bodyOnly === true;
         const post = p => ({url:p.url, title:browserText(p.title,100)});
-        const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,3).map(p => ({
+        const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,6).map(p => ({
           ...post(p), text:browserText(p.text,480), time:browserText(p.time,40),
+          ...(task?.textOnly !== true && Array.isArray(p.visuals) ? {visuals:browserVisuals(p.visuals,bodyOnly)} : {}),
           comments:bodyOnly ? [] : rows(p.comments).slice(0,10).map(c => ({
             text:browserText(c.text,220), time:browserText(c.time,40)
           })).filter(c => c.text)
-        })).filter(p => p.text);
-        const candidates = rows(raw.candidates).filter(p => postUrl(p.url) && !results.some(r => r.url === p.url)).slice(0,5).map(post);
-        return {status:raw.status, reason:browserText(raw.reason,160), results, candidates};
+        })).filter(p => p.text || p.visuals?.length || p.comments.length);
+        const candidates = rows(raw.candidates).filter(p => postUrl(p.url) && !results.some(r => r.url === p.url)).slice(0,12).map(post);
+        const queries = browserQueries(raw.queries);
+        return {status:raw.status, reason:browserText(raw.reason,160), results, candidates,
+          ...(queries.length ? {queries} : {})};
       }
       const hasBrowserData = report => !!(report?.results?.length || report?.candidates?.length);
       const canSaveBrowser = report => report?.status === "done" ||
@@ -5274,6 +5304,8 @@
         const time = value => value ? `<time>${esc(value)}</time>` : "";
         const pages = report.results.map(p => `<section>${link(p.url,p.title || "查看作品")}${time(p.time)}
           ${p.text ? `<p>${esc(p.text)}</p>` : ""}
+          ${p.visuals?.length ? `<ul class="ex-visuals" aria-label="本机识别的图中文字，待人工核对">${p.visuals.map(v =>
+            `<li><small>${visualLabels[v.kind]}文字${v.position ? " · " + esc(v.position) : ""}</small>${esc(v.text)}</li>`).join("")}</ul>` : ""}
           ${p.comments.length ? `<small>可见评论 · ${p.comments.length}</small><ul>${p.comments.map(c =>
             `<li>${esc(c.text)}${time(c.time)}</li>`).join("")}</ul>` : ""}</section>`);
         const links = report.candidates.map(c => `<section>${link(c.url,c.title || "查看候选作品")}<small>仅有链接，内容待核</small></section>`);
@@ -5281,15 +5313,20 @@
       }
       function browserHtml(m) {
         if (legacy() || !browserId(m.runId) || !browserId(s.active?.id)) return "";
-        const task = browserTask(m), saved = browserReport(m.browserReport,task?.bodyOnly);
+        const task = browserTask(m), saved = browserReport(m.browserReport,m.browserTask);
         if (!saved && !task) return "";
         const job = !saved && s.browser?.runId === m.runId ? s.browser : null;
         const report = saved || job?.report;
+        const scope = task?.textOnly ? "本次只看文字，不识别图片或视频画面，点保存后写入对话。" :
+          "只在本机识别图中文字，不上传原图，点保存后写入对话。";
         const action = (name,label,primary=false) =>
           `<button type="button" class="${primary ? "ex-browser-primary" : ""}" data-ex="browser-${name}" data-value="${m.runId}">${label}</button>`;
         let status = "", hint = "", actions = "";
         if (saved) {
           status = browserStatus[saved.status] + " · 已保存";
+          if (s.browserFollowup && canSaveBrowser(saved) && saved.results.length) {
+            actions = action("follow","据此追查",true) + "<small>确认发送后，才会授权云端模型读取材料。</small>";
+          }
         } else if (job?.cancelling) {
           status = "正在取消…";
         } else if (job?.offline) {
@@ -5306,19 +5343,20 @@
           actions = action("cancel","取消核查");
         } else if (canSaveBrowser(report)) {
           status = browserStatus[report.status] + " · 仅本机";
-          hint = "保存后会写入本轮对话，切换对话会清除未保存的结果。";
+          hint = scope + "切换对话会清除未保存的结果。";
           actions = job.saving ? "<small>正在保存…</small>" : action("save","保存到本轮",true) + action("cancel","放弃");
         } else {
           status = report ? browserStatus[report.status] : "仅本次";
-          hint = "将打开本机独立 Chrome 窗口，仅读取公开作品" + (task.bodyOnly ? "正文，不读取评论。" : "及可见评论。") +
-            "完成后可自行选择是否存入本次对话。";
+          hint = "将打开本机独立 Chrome 窗口，仅读取公开作品" +
+            (task.bodyOnly ? (task.textOnly ? "正文，不读取评论。" : "正文和画面，不读取评论。") : "及可见评论。") + scope;
           actions = action("start",report ? "重新核查" : "站内核查",true);
         }
         const detail = hasBrowserData(report) ? "候选内容待复核，不计入新增。" :
           report?.status === "done" ? "未返回候选作品。" : "";
+        const terms = report?.queries || task?.queries || (task?.query ? [task.query] : []);
         return `<section class="ex-browser" aria-label="抖音站内核查">
           <header><strong>抖音站内核查</strong><small role="status">${status}</small></header>
-          ${task?.query ? `<small>检索词 · ${esc(task.query)}</small>` : ""}
+          ${terms.length ? `<small>${report?.queries ? "实际检索词" : "检索词"} · ${esc(terms.join("、"))}</small>` : ""}
           ${hint ? `<p>${esc(hint)}</p>` : ""}
           ${report?.reason ? `<p>${esc(report.reason)}</p>` : ""}
           ${detail ? `<small>${detail}</small>` : ""}${browserPages(report)}
@@ -5337,6 +5375,34 @@
       }
       const browserIds = ({runId,threadId,clientId}) => ({runId,threadId,clientId});
       const browserTurn = runId => s.messages.find(m => !member(m) && m.runId === runId);
+      const browserPrompt = "根据已保存的站内核查材料继续扩线，沿新发现的表达查找并核实其他公开样本";
+      function browserFollowIssue(ref) {
+        const m = browserTurn(ref.runId), option = selectedModel();
+        if (!s.browserFollowup || !s.modern || currentUser?.uid !== s.uid || ref.threadId !== s.active?.id ||
+            !m?.browserReport?.results?.length) return "无法读取这轮站内材料，请重新打开对话。";
+        const question = s.messages.find(item => member(item) && item.runId === ref.runId);
+        const original = m.requestedModel || question?.model, version = m.requestedVersion || question?.requestedVersion;
+        if (!option?.web || needsChoice() || original !== s.model || ref.revision !== option.revision ||
+            (version && option.model && version !== option.model)) return submitErrors.browser_unavailable;
+        return "";
+      }
+      function followBrowser(m) {
+        if (!s.browserFollowup || s.review || locked() || s.pending) return;
+        const report = browserReport(m?.browserReport,m?.browserTask);
+        if (!canSaveBrowser(report) || !report.results.length) return;
+        const d = draft();
+        if (d.text || d.ids.length || d.images.length || d.continuation) return notice("请先处理输入框中的草稿。");
+        const ref = { threadId:s.active.id, runId:m.runId, index:-1, useBrowserReport:true,
+          revision:selectedModel()?.revision, title:"抖音站内核查材料", prompt:browserPrompt };
+        const issue = browserFollowIssue(ref);
+        if (issue) return notice(issue);
+        d.continuation = ref;
+        d.text = ref.prompt;
+        d.requestId = "";
+        notice();
+        syncDraft();
+        $("expand-input").focus();
+      }
       const currentBrowser = job => job === s.browser && job.threadId === s.active?.id && valid(epoch);
       async function localBrowser(job, action, task) {
         const response = await fetch("http://127.0.0.1:17659/janus/" + action, {
@@ -5368,7 +5434,7 @@
         job.offline = false;
         job.error = "";
         if (initial) {
-          job.report = browserReport({...job.report, status:"running", reason:""},task.bodyOnly);
+          job.report = browserReport({...job.report, status:"running", reason:""},task);
           transcript();
         }
         let data;
@@ -5379,7 +5445,7 @@
           if (action === "start" && data?.ok && job.released) void localBrowser(job,"cancel").catch(()=>{});
           return;
         }
-        const report = data?.ok === true && browserReport(data,task.bodyOnly);
+        const report = data?.ok === true && browserReport(data,task);
         if (!data) {
           job.offline = true;
           job.retry = action === "start" ? "start" : "status";
@@ -5416,6 +5482,7 @@
       async function browserAction(name,runId) {
         if (!s.ready || legacy() || openingHistory() || !valid(epoch) || !browserId(runId) || !browserId(s.active?.id)) return;
         const m = browserTurn(runId), task = browserTask(m);
+        if (name === "follow") return followBrowser(m);
         if (!task || m.browserReport) return;
         const job = s.browser, threadId = s.active.id;
         if (name === "start") {
@@ -5454,7 +5521,7 @@
           const data = await call("saveBrowserReport",{threadId,runId,report:job.report});
           if (!currentBrowser(job)) return;
           job.saving = false;
-          const saved = data.ok && browserReport(data.report,task.bodyOnly);
+          const saved = data.ok && browserReport(data.report,task);
           if (canSaveBrowser(saved) && browserTurn(runId)) {
             browserTurn(runId).browserReport = saved;
             releaseBrowser();
@@ -5677,6 +5744,7 @@
       }
       async function addFiles(files) {
         if (!s.ready || locked() || !files.length) return;
+        if (draft().continuation?.useBrowserReport) return notice("请取消站内材料引用后再添加截图。");
         if (!canAttach()) return notice(submitErrors.vision_unavailable);
         const d = draft(), n = epoch, old = legacy(), limit = old ? 1 : 3;
         if (files.length + d.images.length > limit) return notice("每轮最多可附 " + limit + " 张截图。");
@@ -5939,6 +6007,11 @@
           if (old || !currentId || currentId !== d.continuation.threadId) return notice("请先取消与其他对话关联的调查。");
           payload.continueRunId = d.continuation.runId;
           payload.sourceIndex = d.continuation.index;
+          if (d.continuation.useBrowserReport) {
+            if (text !== browserPrompt || payload.sourceIndex !== -1 || d.images.length || d.ids.length)
+              return notice("请取消站内材料引用后再提交其他内容。");
+            payload.useBrowserReport = true;
+          }
         }
         if (old) {
           payload.text = [d.ids.map(id => id + " " + (clue(id)?.title || "")).join("\n"), text].filter(Boolean).join("\n");
@@ -6054,7 +6127,7 @@
           loadPhotos(v);
         } else if (a === "photo") {
           showPhoto(s.preview?.images[Number(v)]);
-        } else if (a === "pick" && (legacy() || selectedModel()) && !locked()) {
+        } else if (a === "pick" && (legacy() || selectedModel()) && !locked() && !d.continuation?.useBrowserReport) {
           picker = new Set(d.ids);
           $("ex-filter").value = "";
           $("ex-pick-note").textContent = legacy() ? "旧版发送所选线索的编号和标题。需要核对画面时，请另外上传截图。" :
@@ -6122,6 +6195,11 @@
           draft().requestId = "";
           resize();
           if (!currentUser) return;
+          if (draft().continuation?.useBrowserReport && input.value !== browserPrompt) {
+            delete draft().continuation;
+            notice("已取消站内材料引用，当前内容将作为普通提问发送。");
+            return chips();
+          }
           updateControls();
         });
         input.addEventListener("keydown", e => {
