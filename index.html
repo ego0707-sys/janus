@@ -4573,6 +4573,19 @@
       const rows = r => Array.isArray(r) ? r.filter(Boolean) : [];
       const names = { gpt: "GPT", grok: "Grok" };
       const labels = { hit: "命中", miss: "已查未命中", restricted: "访问受限", failed: "执行失败" };
+      const sourceKinds = {
+        trace: "已核实溯源", duplicate: "已收录或重复", topic: "独立选题",
+        repost: "转载", seed: "已提供", pending: "待复核"
+      };
+      const stages = { seed: "读取线索", plan: "制定计划", search: "检索", inspect: "原页核查", assess: "判断" };
+      const submitErrors = {
+        auth: "登录已失效，请重新登录。",
+        quota: "今日扩线次数已用完，草稿已保留，请明天再试。",
+        busy: "这段对话还有调查正在进行，请先读取最新进度。",
+        conflict: "这次提交与先前记录不一致，请先核对历史，再编辑后发送。",
+        invalid: "请检查线索编号、提问和图片格式，图片合计不能超过 2 MB。",
+        unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
+      };
       const path = {
         fold: "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM8 3v18m8-12-3 3 3 3",
         plus: "M12 3v18M3 12h18",
@@ -4594,7 +4607,8 @@
         uid, ready: false, models: [], web: false, model: "", online: false, threads: [],
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
-        pending: false, fold: false
+        pending: false, fold: false, preview: null,
+        listBefore: 0, messagesBefore: 0, listing: false, paging: false
       });
       let s = personal("");
       let epoch = 0, timer = null, picker = new Set();
@@ -4609,17 +4623,21 @@
       const clue = id => {
         try { return typeof id === "string" && findClue(id) || null; } catch (_) { return null; }
       };
-      function leave() {
-        clearTimeout(timer);
-        epoch++;
-        s.reading = s.loading = s.sending = false;
-        s.ready = false;
+      function clearPreview() {
+        s.preview = null;
         const lightbox = $("lightbox");
         if (lightbox?.hasAttribute("data-ex-local")) {
           lightbox.classList.remove("show");
           lightbox.querySelector("img").removeAttribute("src");
           lightbox.removeAttribute("data-ex-local");
         }
+      }
+      function leave() {
+        clearTimeout(timer);
+        epoch++;
+        s.reading = s.loading = s.sending = s.listing = s.paging = false;
+        s.ready = false;
+        clearPreview();
       }
       function setUser(uid) {
         if (s.uid === (uid || "")) return;
@@ -4638,7 +4656,7 @@
               ${btn("aside", "fold", "收起历史对话")}
               ${btn("new", "compose", "新对话", "ex-wide")}
               ${btn("search", "search", "搜索对话", "ex-wide")}
-              <input id="ex-search" type="search" class="ex-search" aria-label="按对话标题搜索" placeholder="搜索对话标题" hidden />
+              <input id="ex-search" type="search" class="ex-search" aria-label="按对话标题搜索" placeholder="搜索已加载的对话" hidden />
               <div id="ex-history" class="ex-history"><p class="ex-note">正在读取个人历史…</p></div>
             </aside>
             <div class="ex-rail">${open}${create}</div>
@@ -4695,6 +4713,7 @@
           html += `<button type="button" class="ex-item" data-ex="open" data-value="${esc(keyOf(t))}" aria-current="${s.key === keyOf(t)}" title="${name}"><span>${name}</span></button>`;
         }
         if (s.historyError) html += `<p class="ex-note">${esc(s.historyError)}</p><button type="button" data-ex="refresh">重新加载</button>`;
+        if (s.listBefore) html += `<button type="button" class="ex-item" data-ex="more-list" ${s.listing ? "disabled" : ""}>${s.listing ? "正在读取…" : "加载更早对话"}</button>`;
         $("ex-history").innerHTML = html || `<p class="ex-note">${q ? "没有匹配的对话" : "还没有历史对话"}</p>`;
       }
       function notice(message = "", retry = "") {
@@ -4752,20 +4771,62 @@
         const c = clue(id);
         return c ? `<a href="#${esc(encodeURIComponent(c.id))}">${esc(c.id)} · ${esc(c.title)}</a>` : esc(id);
       }
+      function showPhoto(src) {
+        if (!src) return;
+        const box = $("lightbox");
+        box.querySelector("img").src = src;
+        box.setAttribute("data-ex-local","");
+        box.classList.add("show");
+      }
+      function attachment(runId, index = -1) {
+        const key = runId + ":" + index, preview = s.preview?.key === key ? s.preview : null;
+        const label = index < 0 ? "查看所附截图" : "查看证据原图";
+        const trigger = `<button type="button" data-ex="photos" data-value="${esc(key)}" ${preview?.loading ? "disabled" : ""}>${preview?.loading ? "正在读取…" : label}</button>`;
+        if (!preview || preview.loading) return trigger;
+        if (!preview.images.length) return trigger + '<small class="ex-error" role="status">图片暂时无法读取，请重试。</small>';
+        return preview.images.map((src,i) => `<button type="button" class="ex-thumb" data-ex="photo" data-value="${i}" aria-label="${label} ${i+1}"><img src="${esc(src)}" alt="${label} ${i+1}"/></button>`).join("");
+      }
+      async function loadPhotos(key) {
+        if (s.preview?.loading && s.preview.key === key) return;
+        const [runId, raw] = key.split(":"), index = Number(raw), n = epoch;
+        if (!runId || !Number.isSafeInteger(index) || index < -1) return;
+        const preview = { key, loading:true, images:[] };
+        s.preview = preview;
+        transcript();
+        const data = await call("attachments", { runId, evidence:index >= 0 });
+        if (!valid(n) || s.preview !== preview) return;
+        preview.loading = false;
+        if (data.ok && Array.isArray(data.images)) {
+          // Resolve the original index first, even if an earlier image is missing.
+          const images = index < 0 ? data.images.slice(0,3) : [data.images[index]];
+          preview.images = images.filter(src => typeof src === "string" && src.length <= 2800000 &&
+            /^data:image\/(jpe?g|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(src));
+        }
+        transcript();
+        if (preview.images.length === 1) showPhoto(preview.images[0]);
+      }
       function details(m) {
         const matches = rows(m.matches), sources = rows(m.sources), checks = rows(m.checks), topics = rows(m.topics);
         const block = (title, items, renderRow) => items.length ? `<details><summary>${title} · ${items.length}</summary>${items.map(renderRow).join("")}</details>` : "";
         return block("来源与原页", sources, item => {
-          const kind = item.verified === true ? "已核实原帖" : item.kind === "repost" ? "转载" : item.kind === "seed" ? "已提供" : "待复核";
+          const kind = Object.hasOwn(sourceKinds, item.kind) ? sourceKinds[item.kind] : item.verified === true ? "已核实原帖" : "待复核";
           return `<div class="ex-source"><strong>${esc(kind)} · ${link(item.url, item.title || item.platform || "查看原页")}</strong>
             <small>${esc([item.platform, item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
-            <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}</div>`;
+            <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
+            ${!legacy() && item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0 ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}</div>`;
         }) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
           block("目录比对，不计入新增", matches, item => {
             const id = item.id || item.clueId, c = clue(id);
             return `<div class="ex-source">${c ? ref(c.id) : esc([id,item.title].filter(Boolean).join(" · "))}
               <p>${esc([item.relation, item.reason || item.why].filter(Boolean).join(" · "))}</p></div>`;
-          }) + block("检索记录", checks, c => `<p class="ex-check" data-status="${esc(c.status)}"><strong>${esc(labels[c.status] || "未分类")}</strong>${esc([c.query, c.reason].filter(Boolean).join(" · "))}</p>`);
+          }) + block("检索记录", checks, c => {
+            const status = Object.hasOwn(labels, c.status) ? labels[c.status] : "未分类";
+            const round = Number.isSafeInteger(c.round) && c.round > 0 ? "第 " + c.round + " 轮" : "";
+            const stage = Object.hasOwn(stages, c.stage) ? stages[c.stage] : "";
+            const query = c.stage === "inspect" && /^https?:\/\//i.test(c.query) ? link(c.query, c.query) : esc(c.query);
+            const record = [round, stage, query, esc(c.reason)].filter(Boolean).join(" · ");
+            return `<p class="ex-check" data-status="${esc(c.status)}"><strong>${esc(status)}</strong>${record}</p>`;
+          });
       }
       const member = m => m.role === "member" || m.role === "user";
       const textOf = m => String(m?.body || m?.text || "").trim();
@@ -4777,7 +4838,7 @@
             ${keys.map(c => `<div class="ex-ref">${icon("folder")}${ref(c.id)}</div>`).join("")}
             <div class="ex-preserve">${esc(textOf(m))}</div>
             ${thumbs.length ? `<details><summary>查看目录截图</summary>${thumbs.map(thumb).join("")}</details>` : ""}
-            ${m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
+            ${!legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
           </article>`;
         }
         const title = showModel(m.requestedModel, showModel(m.model, "红孩子"));
@@ -4791,18 +4852,25 @@
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}<span role="status"></span></div>
         </article>`;
       }
-      function transcript(scroll = false) {
+      function transcript(scroll = false, prepend = false) {
         const box = $("expand-thread");
+        const oldHeight = box.scrollHeight, oldTop = box.scrollTop;
         const follow = scroll || box.scrollTop + box.clientHeight >= box.scrollHeight - 60;
         const log = $("ex-transcript");
         const open = Array.from(log.querySelectorAll("details"), item => item.open);
         const waiting = s.pending || s.sending;
         $("ex-main").classList.toggle("is-empty", !(s.messages.length || waiting || s.loading));
-        log.innerHTML = s.messages.map(turn).join("") + (waiting || s.loading ? `<div class="ex-reply-head" role="status">
+        const earlier = s.messagesBefore ? `<button type="button" data-ex="more-messages" ${s.paging ? "disabled" : ""}>${s.paging ? "正在读取…" : "加载更早消息"}</button>` : "";
+        log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<div class="ex-reply-head" role="status">
           <span class="ex-art" aria-hidden="true"></span><div><strong>${esc(showModel(s.active?.model || s.model, "红孩子"))}</strong>
           <span class="ex-progress">${esc(s.sending ? "正在提交…" : s.loading ? "正在读取对话…" : s.active?.progress || "已提交，等待回复…")}</span></div></div>` : "");
-        if (!scroll) log.querySelectorAll("details").forEach((el,i) => { el.open = !!open[i]; });
-        if (follow) box.scrollTop = box.scrollHeight;
+        if (!scroll) {
+          const details = log.querySelectorAll("details");
+          const offset = prepend ? details.length - open.length : 0;
+          details.forEach((el,i) => { el.open = !!open[i-offset]; });
+        }
+        if (prepend) box.scrollTop = oldTop + box.scrollHeight - oldHeight;
+        else if (follow) box.scrollTop = box.scrollHeight;
         updateControls();
       }
       function chips() {
@@ -4873,6 +4941,43 @@
       function received(data) {
         return rows(data?.messages || data?.turns).filter(m => member(m) || ["reply","alan","assistant"].includes(m.role) || ["reply","error"].includes(m.kind));
       }
+      const cursor = (value, previous = Infinity) => Number.isSafeInteger(value) && value > 0 && value < previous ? value : 0;
+      async function earlierThreads() {
+        const n = epoch, before = s.listBefore;
+        if (!before || s.listing || !s.ready) return;
+        s.listing = true;
+        historyHtml();
+        const data = await call("list", { before });
+        if (!valid(n)) return;
+        s.listing = false;
+        s.historyError = data.ok ? "" : "未能读取更早对话，请重试。";
+        if (data.ok) {
+          const known = new Set(s.threads.map(keyOf));
+          const older = rows(data.threads).filter(t => t.id && !t.legacy && !known.has(keyOf(t)));
+          s.threads = [...s.threads.filter(t => !t.legacy), ...older, ...s.threads.filter(t => t.legacy)];
+          s.listBefore = cursor(data.before, before);
+        }
+        historyHtml();
+      }
+      async function earlierMessages() {
+        const n = epoch, before = s.messagesBefore, threadId = s.active?.id;
+        if (!before || !threadId || legacy() || s.paging || locked()) return;
+        s.paging = true;
+        transcript();
+        const data = await call("get", { threadId, before });
+        if (!valid(n)) return;
+        s.paging = false;
+        if (!data.ok || data.thread?.id !== threadId) {
+          transcript();
+          notice("未能读取更早消息，请重试。");
+          return;
+        }
+        if (before === s.messagesBefore) {
+          s.messages = [...received(data), ...s.messages];
+          s.messagesBefore = cursor(data.before, before);
+        }
+        transcript(false, true);
+      }
       function oldThread(data) {
         const thread = data.thread || rows(data.threads)[0] || {};
         const first = received(data).find(member);
@@ -4918,9 +5023,16 @@
           s.pending = t?.status === "pending";
         } else {
           const t = data.thread;
+          // A poll only returns the latest page. Keep earlier turns the member has opened.
+          const latest = received(data), first = latest[0]?.runId;
+          const overlap = first && s.active?.id === t.id ? s.messages.findIndex(m => member(m) && m.runId === first) : -1;
+          if (overlap > 0) s.messages = [...s.messages.slice(0,overlap), ...latest];
+          else {
+            s.messages = latest;
+            s.messagesBefore = cursor(data.before);
+          }
           s.active = t;
           s.key = keyOf(t);
-          s.messages = received(data);
           s.threads = [t, ...s.threads.filter(item => keyOf(item) !== s.key)].sort((a,b) => b.updatedAtMs - a.updatedAtMs);
           s.pending = ["queued","running"].includes(t.status);
         }
@@ -4952,6 +5064,9 @@
         if (s.sending || s.reading) return;
         const n = ++epoch;
         clearTimeout(timer);
+        clearPreview();
+        s.listing = s.paging = false;
+        s.messagesBefore = 0;
         s.key = t ? keyOf(t) : "";
         s.active = t;
         s.messages = [];
@@ -4982,6 +5097,9 @@
       async function connect() {
         const n = ++epoch;
         clearTimeout(timer);
+        clearPreview();
+        s.listing = s.paging = false;
+        s.listBefore = s.messagesBefore = 0;
         s.ready = false;
         updateControls();
         const [cap, old] = await Promise.all([call("capabilities"), call("list", {}, true)]);
@@ -4995,6 +5113,7 @@
         s.model = s.models.includes(s.model) ? s.model : s.models[0] || "";
         s.historyError = modern && !list?.ok ? "对话列表读取失败。" : !old.ok && !modern ? "旧版历史暂时不可用。" : "";
         s.threads = rows(list?.threads).filter(t => t.id && !t.legacy);
+        s.listBefore = cursor(list?.before);
         groupHistory(old.ok ? old : {});
         s.ready = true;
         const target = s.threads.find(t => keyOf(t) === s.key);
@@ -5040,7 +5159,10 @@
         if (!data.ok || !t?.id || (!old && s.active?.id && t.id !== s.active.id)) {
           s.messages.pop();
           transcript(true);
-          notice(data.error === "auth" ? "登录已失效，请重新登录。" : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。", old ? "load" : "submit");
+          const known = Object.hasOwn(submitErrors, data.error) && (!old || data.error === "auth");
+          const message = known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
+          const retry = old || ["busy","conflict"].includes(data.error) ? "load" : !known || data.error === "unavailable" ? "submit" : "";
+          notice(message, retry);
           return;
         }
         s.drafts.delete(s.key);
@@ -5083,6 +5205,10 @@
           if (t) select(t);
         } else if (a === "refresh" && !locked()) {
           connect();
+        } else if (a === "more-list") {
+          earlierThreads();
+        } else if (a === "more-messages") {
+          earlierMessages();
         } else if (a === "retry") {
           if (s.retry === "load") s.active ? select(s.active) : connect();
           else send();
@@ -5091,10 +5217,11 @@
         } else if (a === "attach") {
           $("expand-file").click();
         } else if (a === "zoom") {
-          const box = $("lightbox");
-          box.querySelector("img").src = d.images[Number(v)].data;
-          box.setAttribute("data-ex-local","");
-          box.classList.add("show");
+          showPhoto(d.images[Number(v)]?.data);
+        } else if (a === "photos") {
+          loadPhotos(v);
+        } else if (a === "photo") {
+          showPhoto(s.preview?.images[Number(v)]);
         } else if (a === "pick") {
           picker = new Set(d.ids);
           $("ex-filter").value = "";
