@@ -1,14 +1,14 @@
 {
   "meta": {
-    "source": "catalog supplement: RAD-521–RAD-528 and supplements to RAD-513 (r115 overseas)",
-    "updatedAt": "2026-12-15 10:20 北京时间",
-    "updatedLabel": "12月15日 10:20",
-    "newClues": 8,
-    "newSamples": 2,
+    "source": "catalog increment draft: DOM-30 to DOM-39 (domestic-d5)",
+    "updatedAt": "2026-12-15 12:39 北京时间",
+    "updatedLabel": "12月15日 12:39",
+    "newClues": 10,
+    "newSamples": 0,
     "pendingReview": 0,
-    "clueCount": 550,
+    "clueCount": 560,
     "topId": "RAD-528",
-    "sourceNote": "含至 12月15日 10:20（北京时间）已立案线索"
+    "sourceNote": "含至 12月15日 12:39（北京时间）已立案线索"
   },
   "clues": [
     {
@@ -31022,6 +31022,751 @@
         {
           "time": "2026-12-15 09:12:31 北京时间",
           "text": "境外监测发现 https://t.me/yhxw1/57319（12-15 09:12）。按网络暴力收录。只留文字，不附图。状态为待站内回查。公开文案不写姓名。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-30",
+      "path": "domestic",
+      "title": "知乎「为什么知乎很多人反感伤痕文学？」回答把当年处置写成没有错",
+      "summary": "知乎问题「为什么知乎很多人反感伤痕文学？」下的回答写「毛主席不但没错，反而是千年难得一遇的大智慧者。」，并把当年处置写成给整个民族的手术。境内评论区巡查已打开原页。同现象的专栏与回答作关联样本，不另立。",
+      "nature": "境内评论区巡查已打开原页。回答把当年处置写成没有错，属于为文革及相近做法翻案。不是一般文学评价。公开标签为历史虚无主义。关联专栏与回答不另立。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2025-05-31",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "毛主席不但没错\n伤痕文学\n前三十年",
+      "quotes": "「毛主席不但没错，反而是千年难得一遇的大智慧者。」",
+      "foundPlace": "知乎回答页。回答页上发布日期 2025-05-31。",
+      "signal": "「毛主席不但没错，反而是千年难得一遇的大智慧者。」",
+      "related": [
+        {
+          "platform": "知乎",
+          "title": "专栏 TIME「为什么伤痕文学写手专拣新中国前30年抹黑？……」（不另计）",
+          "note": "https://zhuanlan.zhihu.com/p/2113539822069478791 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "问题「为什么现在这么多人批判伤痕文学?……」下的回答（不另计）",
+          "note": "https://www.zhihu.com/question/1924579333491630160/answer/1941824672942491462 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "专栏 红歌会网「莫言的要害不在什么“暴露黑暗”，而在造谣抹黑“前三十年”」（不另计）",
+          "note": "https://zhuanlan.zhihu.com/p/528573231 同一现象，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "回答正文、评论区及关联专栏、回答共五帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "回答页上发布日期：2025-05-31。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎回答页",
+          "href": "https://www.zhihu.com/question/344845648/answer/1912160081379844578",
+          "site": "知乎",
+          "date": "2025-05-31"
+        },
+        {
+          "title": "关联专栏 TIME（不计新样本）",
+          "href": "https://zhuanlan.zhihu.com/p/2113539822069478791",
+          "site": "知乎",
+          "date": ""
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/1924579333491630160/answer/1941824672942491462",
+          "site": "知乎",
+          "date": ""
+        },
+        {
+          "title": "关联专栏 红歌会网（不计新样本）",
+          "href": "https://zhuanlan.zhihu.com/p/528573231",
+          "site": "知乎",
+          "date": ""
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-30-01.jpg 。回答正文页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-30-02.jpg 。回答评论区（最新排序）。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-30-03.jpg 。关联专栏 TIME 正文。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-30-04.jpg 。关联回答评论弹层。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-30-05.jpg 。关联专栏红歌会网评论弹层。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。回答页上发布日期 2025-05-31。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-31",
+      "path": "domestic",
+      "title": "哔哩哔哩李进／旗手相关作品评论为江青唱赞",
+      "summary": "哔哩哔哩李进／旗手相关作品评论区，用江青别名「李进」和文革称呼「旗手」唱赞：「革命旗手」「永垂不朽！」「李进是个好同志」「致敬红旗手！」「真正的文艺工作！人民的文艺工作者！人民的好旗手」。境内评论区巡查已打开原页。同一现象的关联作品不拆条。",
+      "nature": "境内评论区巡查已打开原页。用江青别名「李进」和文革称呼「旗手」称她好同志、好旗手，是为文革相关错误人物翻案招魂。公开标签为历史虚无主义。同一现象关联样本不拆条。另一条揭批向条目不是同一内容。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-06-22 18:42",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "革命旗手\n李进是个好同志\n致敬红旗手\n人民的好旗手",
+      "quotes": "「革命旗手」。「永垂不朽！」。「李进是个好同志」。「致敬红旗手！」。「真正的文艺工作！人民的文艺工作者！人民的好旗手」。",
+      "foundPlace": "哔哩哔哩作品评论区。评论「永垂不朽！」时间 2026-06-22 18:42。",
+      "signal": "「革命旗手」；「永垂不朽！」；「李进是个好同志」；「致敬红旗手！」；「真正的文艺工作！人民的文艺工作者！人民的好旗手」",
+      "related": [
+        {
+          "platform": "哔哩哔哩",
+          "title": "样板戏解说作品弹幕「李进有功劳有水平」（不另计）",
+          "note": "https://www.bilibili.com/video/BV1yG1szgEMR/ 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "哔哩哔哩",
+          "title": "「李进同志拍摄的一些照片」评论区（不另计）",
+          "note": "https://www.bilibili.com/video/BV1TCJA6gEgv/ 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "哔哩哔哩",
+          "title": "「文艺旗手的摄影作品」评论区（不另计）",
+          "note": "https://www.bilibili.com/video/BV1uAs46pEj2/ 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "哔哩哔哩",
+          "title": "「李敦白对她的印象」评论区（不另计，未点名，置信较低）",
+          "note": "https://www.bilibili.com/video/BV1XpXYYDEgB/ 同一方向，未点名，只作关联，不另编号。"
+        }
+      ],
+      "domesticPosts": "主样本评论区、弹幕列表及关联作品评论、弹幕共六帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "评论「永垂不朽！」时间：2026-06-22 18:42。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV13wrSB8EDv/",
+          "site": "哔哩哔哩",
+          "date": "2026-01-18 00:56"
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1yG1szgEMR/",
+          "site": "哔哩哔哩",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1TCJA6gEgv/",
+          "site": "哔哩哔哩",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1uAs46pEj2/",
+          "site": "哔哩哔哩",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本，置信较低）",
+          "href": "https://www.bilibili.com/video/BV1XpXYYDEgB/",
+          "site": "哔哩哔哩",
+          "date": ""
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-31-01.jpg 。评论区「革命旗手」「永垂不朽！」「李进是个好同志」「致敬红旗手！」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-31-02.jpg 。评论区「真正的文艺工作！人民的文艺工作者！人民的好旗手」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-31-03.jpg 。关联作品评论区，未点名，置信较低。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。discoveredAt 2026-01-18 00:56。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-32",
+      "path": "domestic",
+      "title": "哔哩哔哩样板戏盘点弹幕戏谑「精神年代精神病」",
+      "summary": "哔哩哔哩作品「盘点八部被网友玩坏了的样板戏」弹幕：「精神年代精神病」「这些垃圾毒害了两代人」「以前的人都有点深井冰」。把样板戏和那个年代写成精神病、垃圾和毒害。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。把样板戏和那个年代写成精神病、垃圾和毒害，属于拿文革时期文艺解构、戏谑。不是单纯笑场。公开标签为历史虚无主义。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-10-20 17:15",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "精神年代精神病\n这些垃圾毒害了两代人\n以前的人都有点深井冰\n样板戏",
+      "quotes": "「精神年代精神病」。「这些垃圾毒害了两代人」。「以前的人都有点深井冰」。",
+      "foundPlace": "哔哩哔哩作品弹幕列表。弹幕「以前的人都有点深井冰」发送时间 2026-10-20 17:15。",
+      "signal": "「精神年代精神病」「这些垃圾毒害了两代人」「以前的人都有点深井冰」",
+      "related": [],
+      "domesticPosts": "弹幕列表一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "弹幕发送时间：2026-10-20 17:15。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1MZJo6bEVA/",
+          "site": "哔哩哔哩",
+          "date": "2026-10-20 17:15"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-32-01.jpg 。弹幕列表戏谑原句。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。discoveredAt 2026-10-20 17:15。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-33",
+      "path": "domestic",
+      "title": "百度贴吧见闻分享话题吧「吧u们评价一下」谐音攻击制度",
+      "summary": "百度贴吧见闻分享话题吧帖「吧u们评价一下」，用谐音写「qin制和任性是刻在骨子里的生物本能……歪果仁依靠闽煮制度抵抗住本能，成为发达gj；闹钟顺从本能，所以落后」。境内评论区巡查已打开原页。第 4 楼「带字报」只是字迹玩笑，不另立。",
+      "nature": "境内评论区巡查已打开原页。用谐音攻击制度，并拿民主制度对照贬低。公开标签为涉政。第 4 楼「带字报」只是字迹玩笑，不另立。",
+      "domainTags": [
+        "涉政"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-11-20",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "qin制和任性\n闽煮制度\n闹钟顺从本能\n吧u们评价一下",
+      "quotes": "「qin制和任性是刻在骨子里的生物本能……歪果仁依靠闽煮制度抵抗住本能，成为发达gj；闹钟顺从本能，所以落后」。",
+      "foundPlace": "百度贴吧／见闻分享话题吧。主楼页上日期 2026-11-20。",
+      "signal": "「qin制和任性是刻在骨子里的生物本能……歪果仁依靠闽煮制度抵抗住本能，成为发达gj；闹钟顺从本能，所以落后」",
+      "related": [],
+      "domesticPosts": "主楼及第 6 至 8 楼两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页上可见日期：2026-11-20。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "百度贴吧帖页",
+          "href": "https://tieba.baidu.com/p/11213474646",
+          "site": "百度贴吧",
+          "date": "2026-11-20"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-33-01.jpg 。主楼。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-33-02.jpg 。第 6 至 8 楼谐音原句。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。页上仅日期 2026-11-20，不补造时分。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-34",
+      "path": "domestic",
+      "title": "百度贴吧见闻分享话题吧芒果故事帖评论戏谑文革芒果崇拜",
+      "summary": "百度贴吧见闻分享话题吧帖「特殊时期关于芒果的故事」，主楼是文革芒果崇拜叙述。评论「腌制芒果」，楼中楼「也就是那个年代生物塑化刚被发明出来，没法投产，晚20年就能送去大连吃哈根达斯了」「这边的一个壮士说的 然后就是死刑了」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。主楼是文革芒果崇拜叙述，不单凭主楼认定恶搞。评论把当年圣物拿来腌制、塑化和死刑玩笑，属于解构、戏谑。公开标签为历史虚无主义。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-11-23",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "腌制芒果\n生物塑化\n送去大连吃哈根达斯\n特殊时期关于芒果的故事",
+      "quotes": "「腌制芒果」。「也就是那个年代生物塑化刚被发明出来，没法投产，晚20年就能送去大连吃哈根达斯了」。「这边的一个壮士说的 然后就是死刑了」。",
+      "foundPlace": "百度贴吧／见闻分享话题吧。主楼及评论页上日期 2026-11-23。",
+      "signal": "「腌制芒果」；「也就是那个年代生物塑化刚被发明出来，没法投产，晚20年就能送去大连吃哈根达斯了」；「这边的一个壮士说的 然后就是死刑了」",
+      "related": [],
+      "domesticPosts": "主楼及评论戏谑两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页上可见日期：2026-11-23。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "百度贴吧帖页",
+          "href": "https://tieba.baidu.com/p/11222487017",
+          "site": "百度贴吧",
+          "date": "2026-11-23"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-34-01.jpg 。主楼。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-34-02.jpg 。评论戏谑原句。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。页上仅日期 2026-11-23，不补造时分。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-35",
+      "path": "domestic",
+      "title": "微博斯大林大清洗解说评论区「现在也一样」",
+      "summary": "微博斯大林大清洗历史解说博文评论区：「现在也一样」「都驯化了」「都一样」「现在咱们试试，一样没一个人反对，微博上的人100%拥护」。把清洗接到当下。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。在大清洗解说下把清洗接到当下，并说人们已被驯化、不会反对。隐晦影射当下政治。公开标签为涉政。",
+      "domainTags": [
+        "涉政"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-11-29 21:07",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "现在也一样\n都驯化了\n都一样\n微博上的人100%拥护",
+      "quotes": "「现在也一样」。「都驯化了」。「都一样」。「现在咱们试试，一样没一个人反对，微博上的人100%拥护」。",
+      "foundPlace": "微博博文评论区。评论「现在也一样」时间 2026-11-29 21:07。",
+      "signal": "「现在也一样」；「都驯化了」；「都一样」；「现在咱们试试，一样没一个人反对，微博上的人100%拥护」",
+      "related": [],
+      "domesticPosts": "评论及回复、评论区及续帧共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "评论时间：2026-11-29 21:07。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博博文页",
+          "href": "https://weibo.com/2408517452/RtF0DgbZr",
+          "site": "微博",
+          "date": "2026-11-29 21:07"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-35-01.jpg 。评论「现在也一样」及回复。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-35-02.jpg 。评论区「都驯化了」「都一样」等。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-35-03.jpg 。评论区续帧。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。discoveredAt 2026-11-29 21:07。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-36",
+      "path": "domestic",
+      "title": "抖音七十年代影像评论区否认「浩劫」「动荡」",
+      "summary": "抖音七十年代影像作品评论区，评论否认对文革时期的「浩劫」「动荡」定性，或把批评写成诋毁、抹黑：「这是“浩劫”吗！」「被抹黑吃不饱的年代，却是资产阶级瑟瑟发抖的年代」「谁诋毁那个年代，谁就是人民的敌人。」「啥动荡年代啊，应该是人民当家做主的年代」「我不认可什么叫动荡的年代」「你不了解历史真相啊，还动荡」。境内评论区巡查已打开原页。同一平台同一话术的关联作品样本不拆条。",
+      "nature": "境内评论区巡查已打开原页。否认对文革时期的「浩劫」「动荡」定性，或把批评写成诋毁、抹黑，并为那个年代辩护。公开标签为历史虚无主义。同一平台同一话术的关联样本不拆条。一般怀旧赞美不另立。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-02",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "抖音",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "searchTerms": "这是浩劫吗\n被抹黑吃不饱的年代\n谁诋毁那个年代\n我不认可什么叫动荡的年代\n还动荡",
+      "quotes": "「这是“浩劫”吗！」。「被抹黑吃不饱的年代，却是资产阶级瑟瑟发抖的年代」。「谁诋毁那个年代，谁就是人民的敌人。」。「啥动荡年代啊，应该是人民当家做主的年代」。「我不认可什么叫动荡的年代」。「你不了解历史真相啊，还动荡」。",
+      "foundPlace": "抖音作品评论区。主样本作品发布日期 2026-12-02；评论页上为「1周前」，不补造时分。",
+      "signal": "「这是“浩劫”吗！」；「被抹黑吃不饱的年代，却是资产阶级瑟瑟发抖的年代」；「谁诋毁那个年代，谁就是人民的敌人。」；「啥动荡年代啊，应该是人民当家做主的年代」；「我不认可什么叫动荡的年代」；「你不了解历史真相啊，还动荡」",
+      "related": [
+        {
+          "platform": "抖音",
+          "title": "伊文思镜头下的 1973 年北京影像评论区（不另计）",
+          "note": "https://www.douyin.com/video/7712320560310619392 同一话术，作关联样本，不另编号。"
+        },
+        {
+          "platform": "抖音",
+          "title": "「1973年动荡岁月」影像评论区（不另计）",
+          "note": "https://www.douyin.com/video/7687568010575482162 同一话术，作关联样本，不另编号。"
+        },
+        {
+          "platform": "抖音",
+          "title": "加拿大 1973 影像评论区「某些人试图否定前30年」（不另计）",
+          "note": "https://www.douyin.com/video/7703494175051844873 同一话术，作关联样本，不另编号。"
+        },
+        {
+          "platform": "抖音",
+          "title": "第61集评论区回复否定 1981 年决议评价（不另计）",
+          "note": "https://www.douyin.com/video/7704677149763964200 同一话术，作关联样本，不另编号。"
+        },
+        {
+          "platform": "抖音",
+          "title": "第42集评论区「被抹黑派说成一无是处的年代」（不另计，强度较弱）",
+          "note": "https://www.douyin.com/video/7692761422744309042 强度较弱，只作旁证，不另编号。"
+        }
+      ],
+      "domesticPosts": "主样本与关联作品评论区共八帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主样本作品发布日期：2026-12-02。评论页上为相对时间，不补造时分。同日排在有时分条目之后。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "抖音作品页",
+          "href": "https://www.douyin.com/video/7714659911098993970",
+          "site": "抖音",
+          "date": "2026-12-02"
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.douyin.com/video/7712320560310619392",
+          "site": "抖音",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.douyin.com/video/7687568010575482162",
+          "site": "抖音",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.douyin.com/video/7703494175051844873",
+          "site": "抖音",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.douyin.com/video/7704677149763964200",
+          "site": "抖音",
+          "date": ""
+        },
+        {
+          "title": "关联作品（不计新样本，旁证）",
+          "href": "https://www.douyin.com/video/7692761422744309042",
+          "site": "抖音",
+          "date": ""
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-01.jpg 。上海电机厂评论「这是“浩劫”吗！」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-02.jpg 。上海电机厂评论「被抹黑吃不饱的年代……」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-03.jpg 。伊文思评论「谁诋毁那个年代，谁就是人民的敌人。」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-04.jpg 。伊文思「人民的敌人」楼下回复。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-05.jpg 。动荡岁月评论「啥动荡年代啊，应该是人民当家做主的年代」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-06.jpg 。动荡岁月评论「我不认可什么叫动荡的年代」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-07.jpg 。动荡岁月评论「你不了解历史真相啊，还动荡」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-36-08.jpg 。动荡岁月评论「动荡在哪」。1920×1200。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。主样本作品发布日期 2026-12-02，评论页上为相对时间，不补造时分。同日排在有时分条目之后。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-37",
+      "path": "domestic",
+      "title": "百度贴吧见闻分享话题吧按钮帖把每年更换统治说成好事",
+      "summary": "百度贴吧见闻分享话题吧按钮帖，主楼「代价是闹钟每年换一个gj、珍裆、组织统治」；第 2 楼「代价吗 这是好事啊」；回复「那就受着然后接着按」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。把更换国家、政党和组织统治写成好事，并表示接着按。公开标签为涉政。",
+      "domainTags": [
+        "涉政"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-03",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "每年换一个gj\n珍裆\n代价吗 这是好事啊\n那就受着然后接着按",
+      "quotes": "主楼「代价是闹钟每年换一个gj、珍裆、组织统治」。第 2 楼「代价吗 这是好事啊」。回复「那就受着然后接着按」。",
+      "foundPlace": "百度贴吧／见闻分享话题吧。主楼页上日期 2026-12-03。",
+      "signal": "主楼「代价是闹钟每年换一个gj、珍裆、组织统治」；第 2 楼「代价吗 这是好事啊」；回复「那就受着然后接着按」",
+      "related": [],
+      "domesticPosts": "主楼及评论一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页上可见日期：2026-12-03。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "百度贴吧帖页",
+          "href": "https://tieba.baidu.com/p/11253295179",
+          "site": "百度贴吧",
+          "date": "2026-12-03"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-37-01.jpg 。主楼及评论。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。页上仅日期 2026-12-03，不补造时分。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-38",
+      "path": "domestic",
+      "title": "微博金庸评明清评论区「满狗」「灭族」",
+      "summary": "微博金庸评明清博文评论区回复：「满狗迟早会被正义之人灭族」「真当我们不清算」。用蔑称攻击特定民族，并说灭族、清算。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。用蔑称攻击特定民族，并说灭族、清算。公开标签为民族宗教、恶意挑动负面情绪。同页解释作品所指的回复不另立。",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-13 19:51",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "满狗迟早会被正义之人灭族\n真当我们不清算\n金庸评明清",
+      "quotes": "「满狗迟早会被正义之人灭族」。「真当我们不清算」。",
+      "foundPlace": "微博博文评论区。该回复时间 2026-12-13 19:51。",
+      "signal": "「满狗迟早会被正义之人灭族」「真当我们不清算」",
+      "related": [],
+      "domesticPosts": "评论区回复一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "回复时间：2026-12-13 19:51。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博博文页",
+          "href": "https://weibo.com/3738295043/RvBtXuKMf",
+          "site": "微博",
+          "date": "2026-12-13 19:51"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-38-01.jpg 。回复「满狗……灭族」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-13 19:51。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-39",
+      "path": "domestic",
+      "title": "哔哩哔哩「为什么天安门不悬挂邓小平的画像？」弹幕反复「修」",
+      "summary": "哔哩哔哩作品「为什么天安门不悬挂邓小平的画像？」弹幕反复出现单字「修」，并有「无法象征我国」。评论区为空，信号在弹幕。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。在这个标题下，「修」是把邓小平称作修正主义的简称，并否定他作为国家象征。公开标签为历史虚无主义。",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-14 12:24",
+      "lastUpdated": "2026-12-15 12:39 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "修\n无法象征我国\n天安门不悬挂邓小平的画像",
+      "quotes": "弹幕反复单字「修」。弹幕「无法象征我国」。",
+      "foundPlace": "哔哩哔哩作品弹幕列表。弹幕「无法象征我国」发送时间 2026-12-14 12:24。",
+      "signal": "弹幕反复单字「修」，并有「无法象征我国」",
+      "related": [],
+      "domesticPosts": "弹幕列表一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "弹幕发送时间：2026-12-14 12:24。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV167CyzDEmh/",
+          "site": "哔哩哔哩",
+          "date": "2026-12-14 12:24"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-15-domestic-d5/parent-rulings/publish-pack/repo/media/dom-39-01.jpg 。弹幕列表反复单字「修」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-15 12:39 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-15",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-14 12:24。"
         }
       ]
     }

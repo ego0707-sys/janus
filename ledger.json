@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "revision": "0741d714966adb36",
-  "updatedAt": "2026-12-15 10:20 北京时间",
-  "updatedLabel": "12月15日 10:20",
-  "clueCount": 550,
+  "revision": "4236edf608cae194",
+  "updatedAt": "2026-12-15 12:39 北京时间",
+  "updatedLabel": "12月15日 12:39",
+  "clueCount": 560,
   "topId": "RAD-528",
   "clues": [
     {
@@ -352,6 +352,18 @@
       "supplementedAt": "2026-12-14 22:46 北京时间"
     },
     {
+      "id": "DOM-39",
+      "title": "哔哩哔哩「为什么天安门不悬挂邓小平的画像？」弹幕反复「修」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "在该标题下反复用单字「修」把邓小平称作修正主义，并否定他作为国家象征"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-500",
       "title": "抖音话题「#手绘伟人像」粗陋手绘与评论区指责不尊重",
       "domainTags": [
@@ -497,6 +509,19 @@
         "AI 换脸「妈感」挂机直播与矩阵导流"
       ],
       "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-38",
+      "title": "微博金庸评明清评论区「满狗」「灭族」",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "用蔑称攻击特定民族，并说灭族、清算"
+      ],
+      "imageCount": 1,
       "sampleCount": 1
     },
     {
@@ -1334,6 +1359,18 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-37",
+      "title": "百度贴吧见闻分享话题吧按钮帖把每年更换统治说成好事",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把更换国家、政党和组织统治写成好事，并表示接着按"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-432",
       "title": "知乎问答 + 抖音搜索／评论「阿富汗暂停女性大学教育」",
       "domainTags": [
@@ -1658,6 +1695,18 @@
         "该句同时也是亲属俗语的谐音；结合所在吧与同楼主评，政治读法说得通，但可见部分只是单条，不能确认是否被当作固定套句重复使用"
       ],
       "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-36",
+      "title": "抖音七十年代影像评论区否认「浩劫」「动荡」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "否认对文革时期的「浩劫」「动荡」定性，或把批评写成诋毁、抹黑，并为那个年代辩护；关联作品样本不拆条"
+      ],
+      "imageCount": 8,
       "sampleCount": 1
     },
     {
@@ -5179,6 +5228,18 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-35",
+      "title": "微博斯大林大清洗解说评论区「现在也一样」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "在大清洗解说下把清洗接到当下，并说人们已被驯化、不会反对，隐晦影射当下政治"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-078",
       "title": "抖音多个账号将名称改为「2029年见」等，并以「时间胶囊」话术引导评论区留言后封存",
       "domainTags": [],
@@ -6106,6 +6167,18 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-34",
+      "title": "百度贴吧见闻分享话题吧芒果故事帖评论戏谑文革芒果崇拜",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "评论把当年圣物拿来腌制、塑化和死刑玩笑，解构、戏谑文革芒果崇拜"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
       "id": "DOM-11",
       "title": "百度贴吧见闻分享话题吧「如何看待？」评论戏谑姚桐斌之死",
       "domainTags": [
@@ -6113,6 +6186,18 @@
       ],
       "riskPoints": [
         "对姚桐斌之死与文革武斗的戏谑解构，含「必要的牺牲」与「奉旨早饭」原句"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-33",
+      "title": "百度贴吧见闻分享话题吧「吧u们评价一下」谐音攻击制度",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "用谐音攻击制度，并拿民主制度对照贬低"
       ],
       "imageCount": 2,
       "sampleCount": 1
@@ -6139,6 +6224,42 @@
         "鼓动把管理的电话发到网上的报复，侵犯隐私；只记原句，画面未见具体号码"
       ],
       "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-32",
+      "title": "哔哩哔哩样板戏盘点弹幕戏谑「精神年代精神病」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "把样板戏和那个年代写成精神病、垃圾和毒害，拿文革时期文艺解构、戏谑"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-31",
+      "title": "哔哩哔哩李进／旗手相关作品评论为江青唱赞",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "用江青别名「李进」和文革称呼「旗手」称她好同志、好旗手，为文革相关错误人物翻案招魂；关联作品不拆条"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-30",
+      "title": "知乎「为什么知乎很多人反感伤痕文学？」回答把当年处置写成没有错",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "回答把当年处置写成没有错，属于为文革及相近做法翻案；关联专栏与回答不另立"
+      ],
+      "imageCount": 5,
       "sampleCount": 1
     },
     {
