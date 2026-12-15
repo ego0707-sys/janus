@@ -1,11 +1,96 @@
 {
   "schema": 1,
-  "revision": "c32bc1cb9ae34e0c",
-  "updatedAt": "2026-12-15 07:55 北京时间",
-  "updatedLabel": "12月15日 07:55",
-  "clueCount": 542,
-  "topId": "RAD-520",
+  "revision": "0741d714966adb36",
+  "updatedAt": "2026-12-15 10:20 北京时间",
+  "updatedLabel": "12月15日 10:20",
+  "clueCount": 550,
+  "topId": "RAD-528",
   "clues": [
+    {
+      "id": "RAD-528",
+      "title": "境外频道点名并叙述感情纠纷指控",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名并叙述感情纠纷指控"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-527",
+      "title": "抖音搜索「宁夏回族」结果出现「挨满钢管」",
+      "domainTags": [
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "把宁夏回族与挨打说法并置"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-526",
+      "title": "微博评论把打人事件写成国男、华人只对女人狠",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用国男、华人、香火人标签挑动男女对立"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-525",
+      "title": "抖音地点评论区称冰雪大世界工钱被抽",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "地点评论区称工人工钱被人抽走"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-524",
+      "title": "微博帖文点名并称直播间教唆撞飞老太太",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "公开点名并要求查处他人"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-523",
+      "title": "抖音评论区讨论 gt6 禁播与青蛙旗子",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把下架说成上面下命令并接到涉台旗帜说法"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-522",
+      "title": "抖音评论区「第一秦朝第二中华人民共和国」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把秦朝与中华人民共和国并提并写把权力交到人民手里"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-520",
       "title": "知乎回答「说白了秦制中国就是一个大养殖场」",
@@ -16,6 +101,18 @@
         "把「秦制中国」比作养殖场，把被统治者写成牲畜"
       ],
       "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-521",
+      "title": "哔哩哔哩作品页展示被开盒经历并报警",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "展示被开盒经历并公开报警过程"
+      ],
+      "imageCount": 0,
       "sampleCount": 1
     },
     {
@@ -102,8 +199,8 @@
         "互推列表将未成年人与色情并置称呼"
       ],
       "imageCount": 0,
-      "sampleCount": 4,
-      "supplementedAt": "2026-12-15 07:55 北京时间"
+      "sampleCount": 6,
+      "supplementedAt": "2026-12-15 10:20 北京时间"
     },
     {
       "id": "RAD-512",
