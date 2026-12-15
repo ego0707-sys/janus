@@ -52,7 +52,8 @@ function page(reply, uid = "member-a", store = new Map()) {
   const ui = vm.runInContext(code + "\nexpandUI", ctx);
   const act = (ex, value = "") => {
     const b = { dataset:{ex,value}, setAttribute(){} };
-    ui.action({preventDefault(){},target:{closest:sel => sel === "[data-ex]" ? b : null}});
+    ui.action({preventDefault(){},target:{closest:sel =>
+      sel === "[data-ex]" || (sel === ".ex-model" && ["model","choose"].includes(ex)) ? b : null}});
   };
   const draft = text => {
     const input = element("expand-input");

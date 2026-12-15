@@ -120,7 +120,7 @@ test("v1 runs one queued task, rejects duplicate submit, keeps model attribution
   assert.equal("modelRevision" in p.calls.find(r=>r.data.action === "submit").data,false);
   assert.equal(p.calls.filter(r=>r.data.action === "execute").length,1);
   assert.match(p.el("ex-model").innerHTML,/Grok/);
-  assert.match(p.transcript(),/>GPT</);
+  assert.match(p.transcript(),/>GPT-Xyz</);
   assert.match(p.transcript(),/命中.*已查未命中.*访问受限.*执行失败/s);
   assert.match(p.transcript(),/https:\/\/example.org\/post/);
   assert.doesNotMatch(p.transcript(),/javascript:alert/);
@@ -269,6 +269,70 @@ function configured(cap, threads = [], messages = []) {
 }
 const submissions = p => p.calls.filter(c=>["submit","expand_submit"].includes(c.data.action));
 
+test("model picker shows configured versions, selected marker and no manual search or refresh controls", async () => {
+  const options = [
+    {id:"gpt", label:"GPT", model:"gpt-6.3-astra", web:true, vision:true},
+    {id:"grok", label:"Grok", model:"grok-4.7", web:true, vision:true},
+    {...textOnly, model:"deepseek-flash"},
+    {id:"site", label:"定制模型", model:"vendor/v2.1"},
+    {id:"gone", label:"已停用", model:"old-999"}
+  ];
+  const p = configured({...capabilities(), models:["gpt","grok","deepseek","site"], modelOptions:options});
+  await p.mount();
+  for (const [id,label,model] of [["gpt","GPT-6.3 Astra","gpt-6.3-astra"], ["grok","Grok 4.7","grok-4.7"],
+    ["deepseek","DeepSeek Flash","deepseek-flash"], ["site","定制模型 · vendor/v2.1","vendor/v2.1"]]) {
+    p.act("model"); await tick();
+    p.act("choose",id);
+    const menu = p.el("ex-menu").innerHTML;
+    assert.ok(menu.includes(label));
+    assert.ok(p.el("ex-model").innerHTML.includes(label));
+    assert.equal(p.el("ex-model").title,model);
+    assert.ok(menu.includes('data-value="' + id + '" aria-pressed="true"'));
+    assert.equal(menu.split('aria-pressed="true"').length,2);
+    assert.doesNotMatch(menu,/已停用|old-999|刷新模型列表|从下一条消息生效/);
+  }
+  assert.doesNotMatch(p.el("app").innerHTML,/data-ex="web"|联网搜索/);
+  const old = configured({ok:true,version:"expand-v1",models:["gpt","grok"],web:true});
+  await old.mount();
+  assert.doesNotMatch(old.el("ex-model").innerHTML + old.el("ex-menu").innerHTML,/6\.3|4\.7|Astra/);
+});
+
+test("auto mode delegates to the server, old APIs honor explicit offline instructions", async () => {
+  for (const text of ["请勿联网","不能联网","不用再帮我搜索","严禁自行打开这些外部网页","仅依据已有材料","只看我提供的截图",
+    "禁止访问这个网址","不许抓取公开原帖","不要直接读取原页","no web search","do not  browse","Offline only"]) {
+    const p = configured(capabilities());
+    await p.mount(); p.draft(text); p.act("send"); await tick();
+    assert.equal(submissions(p)[0].data.searchWeb,false,text);
+  }
+  for (const text of ["你能不能联网查一下","能不能 搜索 一下","你能不能上网查找原帖","能不能检索"]) {
+    const p = configured(capabilities());
+    await p.mount(); p.draft(text); p.act("send"); await tick();
+    assert.equal(submissions(p)[0].data.searchWeb,true,text);
+  }
+  for (const text of ["请查同款","请勿联网","你好"]) {
+    const p = configured({...capabilities(),searchMode:"auto"});
+    await p.mount(); p.draft(text); p.act("send"); await tick();
+    assert.equal(submissions(p)[0].data.searchWeb,"auto");
+  }
+});
+
+test("opening the picker refreshes only capabilities, never silently accepts a replacement route while idle", async () => {
+  const cap = capabilities();
+  cap.modelOptions[0] = {...vision,revision:"1".repeat(64),model:"before"};
+  const p = configured(cap);
+  await p.mount();
+  const count = p.calls.length;
+  cap.modelOptions[0] = {...vision,revision:"2".repeat(64),model:"after"};
+  p.act("model"); await tick();
+  assert.deepEqual(p.calls.slice(count).map(c=>c.data.action),["capabilities"]);
+  assert.match(p.el("ex-menu").innerHTML,/after/);
+  assert.match(p.el("ex-mode").textContent,/重新选择/);
+  p.draft("带入草稿"); p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  assert.equal(submissions(p)[0].data.modelRevision,"2".repeat(64));
+});
+
 test("dynamic providers use only valid enabled IDs, escape labels and never fall back to legacy submit", async () => {
   const cap = capabilities();
   const id = "other-1";
@@ -281,7 +345,7 @@ test("dynamic providers use only valid enabled IDs, escape labels and never fall
   await p.mount();
   const menu = p.el("ex-menu").innerHTML;
   assert.equal(menu.split('data-value="other-1"').length,2);
-  assert.match(menu,/data-value="laboratory_1"[^>]*disabled/);
+  assert.doesNotMatch(menu,/data-value="laboratory_1"/);
   assert.doesNotMatch(menu,/原型|非法|<img |onmouseover|constructor|__proto__/);
   assert.match(p.el("ex-model").innerHTML,/&lt;img onerror=&quot;evil&quot;&gt;/);
   p.act("choose",vision.id);
@@ -289,7 +353,7 @@ test("dynamic providers use only valid enabled IDs, escape labels and never fall
   assert.deepEqual(submissions(p).map(c=>[c.name,c.data.model,c.data.searchWeb]),[["expandAgent",id,true]]);
 });
 
-test("switching to a text-only model keeps images, blocks paste and submission, and restores search preference", async () => {
+test("switching to a text-only model keeps images, blocks paste and submission, and restores search support", async () => {
   const p = configured(capabilities());
   await p.mount();
   const upload = {type:"image/jpeg",size:10};
@@ -298,8 +362,7 @@ test("switching to a text-only model keeps images, blocks paste and submission, 
   p.act("choose","deepseek");
   assert.match(p.el("ex-mode").textContent,/不支持截图/);
   assert.equal(p.el('[data-ex="attach"]').disabled,true);
-  assert.equal(p.el('[data-ex="web"]').disabled,true);
-  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"false");
+  assert.doesNotMatch(p.el("app").innerHTML,/data-ex="web"/);
   assert.equal(p.el("[data-expand-send]").disabled,true);
   p.el("expand-input").events.paste({clipboardData:{files:[upload]},preventDefault(){}});
   p.act("send");
@@ -307,17 +370,13 @@ test("switching to a text-only model keeps images, blocks paste and submission, 
   await tick();
   assert.equal(submissions(p).length,0);
   assert.equal(p.el("ex-attachments").innerHTML.split('data-ex="remove"').length,2);
-  p.act("web"); p.act("choose",vision.id);
-  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"true");
+  p.act("choose",vision.id);
   assert.equal(p.el("[data-expand-send]").disabled,false);
-  p.act("web");
-  p.act("choose","deepseek"); p.act("choose",vision.id);
-  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"false");
   p.act("send"); await tick();
   const [submitted] = submissions(p);
   assert.equal(submitted.data.images.length,1);
   assert.equal(submitted.data.model,vision.id);
-  assert.equal(submitted.data.searchWeb,false);
+  assert.equal(submitted.data.searchWeb,true);
 });
 
 test("text-only models can use the catalog without images and cannot enable web search", async () => {
@@ -328,7 +387,7 @@ test("text-only models can use the catalog without images and cannot enable web 
   assert.match(p.el("ex-status").innerHTML,/不支持截图/);
   p.act("pick");
   assert.match(p.el("ex-pick-note").textContent,/仅引用目录文字/);
-  p.act("option","RAD-075"); p.act("confirm"); p.act("web");
+  p.act("option","RAD-075"); p.act("confirm");
   p.act("send"); await tick();
   const [request] = submissions(p);
   assert.equal(request.data.model,"deepseek");
@@ -372,9 +431,9 @@ test("history restores dynamic providers, preserves archived model labels and re
   await p.mount();
   p.act("open","v1-active"); await tick();
   assert.match(p.el("ex-model").innerHTML,/DeepSeek/);
-  assert.equal(p.el('[data-ex="web"]').disabled,true);
+  assert.equal(p.el('[data-ex="attach"]').disabled,true);
   p.act("open","v1-former"); await tick();
-  assert.match(p.transcript(),/历史模型 &lt;版本一&gt;.*>Grok<.*>DeepSeek</s);
+  assert.match(p.transcript(),/>历史模型 &lt;版本一&gt; · native-2026<.*>Grok 4\.1<.*>DeepSeek · engine-x</s);
   assert.match(p.el("ex-mode").textContent,/原模型不可用/);
   p.draft("继续"); p.act("send"); await tick();
   assert.equal(submissions(p).length,0);
@@ -416,10 +475,11 @@ test("model_changed keeps an image draft and requires refreshing and choosing th
   assert.equal(submissions(p)[0].data.modelRevision,previous);
   assert.match(p.el("ex-status").innerHTML,/模型配置已变更/);
   assert.doesNotMatch(p.el("ex-status").innerHTML,/重试/);
-  assert.match(p.el("ex-menu").innerHTML,/刷新模型列表/);
+  assert.equal(p.calls.filter(c=>c.data.action === "capabilities").length,2);
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/刷新模型列表/);
   p.act("choose",vision.id); p.act("send"); await tick();
   cap.modelOptions[0] = {...vision,revision:next};
-  p.act("refresh"); await tick();
+  p.act("model"); await tick();
   p.act("send"); await tick();
   assert.equal(submissions(p).length,1);
   p.act("choose",vision.id); p.act("send"); await tick();
