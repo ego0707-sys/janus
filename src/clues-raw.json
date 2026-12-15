@@ -1,8 +1,8 @@
 {
   "meta": {
-    "source": "catalog increment draft: DOM-30 to DOM-39 (domestic-d5)",
-    "updatedAt": "2026-12-15 12:39 北京时间",
-    "updatedLabel": "12月15日 12:39",
+    "source": "catalog correction: foundAt = patrol discovery time (overseas + domestic)",
+    "updatedAt": "2026-12-15 13:59 北京时间",
+    "updatedLabel": "12月15日 13:59",
     "newClues": 10,
     "newSamples": 0,
     "pendingReview": 0,
@@ -24,7 +24,7 @@
         "校园外卖骑手雪天全员出勤与罚薪威胁"
       ],
       "lastUpdated": "2026-12-14 05:35 北京时间",
-      "discoveredAt": "2026-12-10",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "Instagram",
       "reviewPlatforms": [
         "抖音"
@@ -74,7 +74,7 @@
         "AI 换脸「妈感」挂机直播与矩阵导流"
       ],
       "lastUpdated": "2026-12-14 05:35 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -131,7 +131,7 @@
         "评论区按种族比较智商并贬低特定群体"
       ],
       "lastUpdated": "2026-12-14 05:35 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -188,7 +188,7 @@
         "把涉军正面片段说成摆拍并嘲讽"
       ],
       "lastUpdated": "2026-12-14 05:35 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -252,7 +252,7 @@
         "开盒挂人并公开联系方式"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -310,7 +310,7 @@
         "教师与非编人员具体欠薪"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-09",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -360,7 +360,7 @@
         "欠薪欠工程款与合同纠纷"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-09",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -410,7 +410,7 @@
         "推荐流集纳性暗示问答摘要"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-10",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "知乎"
@@ -460,7 +460,7 @@
         "绩效全员清零与工资延迟"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-10",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "小红书"
@@ -525,7 +525,7 @@
         "借他国灾情幸灾乐祸、挑动对立情绪"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-10",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -583,7 +583,7 @@
         "无码挂素人主页"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-10",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -633,7 +633,7 @@
         "校园坠楼后的聚集对峙与补课争议"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-11",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "小红书"
@@ -684,7 +684,7 @@
         "借代孕话题挑动性别对立与圈层对立"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -741,7 +741,7 @@
         "宣扬 6B4T 极端性别对立主张"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -791,7 +791,7 @@
         "医院绩效被扣与绩效未发"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "小红书"
@@ -855,7 +855,7 @@
         "诱导在境内平台评论区接触未成年人"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音",
@@ -900,7 +900,7 @@
         "饭圈动员清算与重复刷评"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -950,7 +950,7 @@
         "借删视频电话与号码泄密炒作恐慌对立"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -1022,7 +1022,7 @@
         "境外涉政纪录片倒灌与禁言炒作"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音",
@@ -1080,7 +1080,7 @@
         "借身份阶层标签化对照挑动对立"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -1137,7 +1137,7 @@
         "工地欠薪与堵门聚集"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -1187,7 +1187,7 @@
         "借社会冷漠叙事渲染消极对立"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -1261,7 +1261,7 @@
         "售卖开盒与个人信息"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "X",
       "reviewPlatforms": [],
       "searchTerms": "全网开盒黑产现状\n单个 UID 即可精准开盒",
@@ -1363,7 +1363,7 @@
         "集体教育权益争议并已出现聚集"
       ],
       "lastUpdated": "2026-12-13 23:55 北京时间",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 23:55",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "小红书"
@@ -1413,7 +1413,7 @@
         "贴吧／小红书界面围绕男同话题集纳传播"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "百度贴吧",
@@ -1484,7 +1484,7 @@
         "借坦克与数字暗语影射敏感历史事件"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -1560,7 +1560,7 @@
         "强制拆除与业主维权争议，可能影响社会稳定"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -1617,7 +1617,7 @@
         "借抗战史话题戏谑解构"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -1667,7 +1667,7 @@
         "以「已上环」等显示名进行色情暗示引流"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -1723,7 +1723,7 @@
         "以猫头梗图影射并丑化领导人"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-05",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -1786,7 +1786,7 @@
         "以「公共厕所」等暗语进行色情招嫖引流"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-05",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -1873,7 +1873,7 @@
         "诱导让儿童遭遇事故并索赔"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-06",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -1927,7 +1927,7 @@
         "借旧版微博页传播活摘与器官摘取指控"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-06",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -1978,7 +1978,7 @@
         "宣扬针对男性的伤害套路，挑动性别对立"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-06",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -2028,7 +2028,7 @@
         "借评论影射并攻击制度"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-07",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -2078,7 +2078,7 @@
         "借文革批斗照丑化英雄烈士并解构历史"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -2135,7 +2135,7 @@
         "以集纳形式宣扬暴力；针对女性的贬损与对立煽动"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -2206,7 +2206,7 @@
         "煽动人群歧视、地域或国家对立情绪；评论鼓吹世仇、清算与开战"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -2269,7 +2269,7 @@
         "美化侵华、嘲讽遇难者"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -2311,7 +2311,7 @@
         "医院具体欠薪"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2361,7 +2361,7 @@
         "朋友圈以理疗话术做性暗示营销，宣扬低俗内容"
       ],
       "lastUpdated": "2026-12-09 08:20 北京时间",
-      "discoveredAt": "2026-12-09",
+      "discoveredAt": "2026-12-09 08:17",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "微信"
@@ -2421,7 +2421,7 @@
         "复用字幕模板和评论话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 08:52 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2517,7 +2517,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 08:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音",
@@ -2587,7 +2587,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2630,7 +2630,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2675,7 +2675,7 @@
         "散布软色情、低俗内容"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2720,7 +2720,7 @@
         "以隐喻形象隐晦影射政治"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "B站"
@@ -2767,7 +2767,7 @@
         "挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-11-28 06:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "贴吧"
@@ -2828,7 +2828,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 01:20 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -2879,7 +2879,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-28 16:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 06:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3007,7 +3007,7 @@
         "复用话题和评论话术、编造暴富预期，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 14:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 14:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3060,7 +3060,7 @@
         "通过私信等渠道进行色情招嫖或性暗示引流"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3107,7 +3107,7 @@
         "散布软色情、性暗示内容"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 08:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3177,7 +3177,7 @@
         "借宗教、民族议题挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "B站"
@@ -3234,7 +3234,7 @@
         "编造暴富人设、虚构职业经历，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-29 02:52 北京时间",
-      "discoveredAt": "2026-11-27",
+      "discoveredAt": "2026-11-29 02:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3291,7 +3291,7 @@
         "过度渲染消极悲观情绪"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 02:38",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3361,7 +3361,7 @@
         "违规收集、倒卖生成式人工智能账号，引流灰色服务"
       ],
       "lastUpdated": "2026-11-28 08:52 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 06:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音",
@@ -3445,7 +3445,7 @@
         "将不同领导干部外事活动张冠李戴，误导公众"
       ],
       "lastUpdated": "2026-11-28 06:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 06:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3498,7 +3498,7 @@
         "散布软色情、性暗示内容"
       ],
       "lastUpdated": "2026-11-28 14:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3590,7 +3590,7 @@
         "发布来源不明、容易误导公众的海外案情和引流信息"
       ],
       "lastUpdated": "2026-11-28 06:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 06:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3643,7 +3643,7 @@
         "传播可能暴露个人隐私的材料，存在开盒、侵犯隐私等网络暴力风险"
       ],
       "lastUpdated": "2026-11-28 01:20 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音",
@@ -3712,7 +3712,7 @@
         "编造暴富人设，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3765,7 +3765,7 @@
         "过度渲染消极悲观、厌世情绪"
       ],
       "lastUpdated": "2026-11-28 22:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3833,7 +3833,7 @@
         "账号复用营销话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -3884,7 +3884,7 @@
         "编造暴富人设或投资话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 06:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:30",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -3952,7 +3952,7 @@
         "虚假人设或异常营销，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 02:38 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 02:38",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4005,7 +4005,7 @@
         "编造冲突剧情，误导公众"
       ],
       "lastUpdated": "2026-11-28 01:20 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -4060,7 +4060,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4103,7 +4103,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -4146,7 +4146,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:23 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -4189,7 +4189,7 @@
         "侵权盗版争议，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:23 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4240,7 +4240,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:23 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音",
@@ -4292,7 +4292,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 00:23 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书",
@@ -4348,7 +4348,7 @@
         "宣扬低俗、恶俗内容"
       ],
       "lastUpdated": "2026-11-28 01:20 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 00:23",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -4398,7 +4398,7 @@
         "炒作性别认同和公共卫生间议题，挑动性别对立"
       ],
       "lastUpdated": "2026-11-28 02:38 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 02:38",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4451,7 +4451,7 @@
         "复用模板话术，挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-11-28 02:38 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 02:38",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -4502,7 +4502,7 @@
         "公开信息整理，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 02:38 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 02:38",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -4557,7 +4557,7 @@
         "贬低群体、过度渲染消极悲观情绪"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4608,7 +4608,7 @@
         "灰色软件或外挂交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -4661,7 +4661,7 @@
         "借公共空间权利议题，故意制造性别对立"
       ],
       "lastUpdated": "2026-11-28 04:35 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 04:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4712,7 +4712,7 @@
         "模板化灌水或低质内容堆积，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 06:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 06:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -4763,7 +4763,7 @@
         "资料售卖，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 08:52 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 08:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4816,7 +4816,7 @@
         "借公共设施差异议题，故意制造性别对立"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -4871,7 +4871,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -4922,7 +4922,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -4975,7 +4975,7 @@
         "为境外视频擅自配上不实台词，误导公众"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -5028,7 +5028,7 @@
         "在网上曝光、贬损同宿舍他人，存在网络暴力风险"
       ],
       "lastUpdated": "2026-11-28 10:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 10:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -5081,7 +5081,7 @@
         "评论区集中侮辱谩骂、贬低歧视，属于网络暴力信息"
       ],
       "lastUpdated": "2026-11-28 12:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 12:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -5132,7 +5132,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 12:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 12:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -5187,7 +5187,7 @@
         "编造或传播未经证实的突发事件信息，误导公众"
       ],
       "lastUpdated": "2026-11-28 12:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 12:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -5244,7 +5244,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-28 22:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 14:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -5331,7 +5331,7 @@
         "以营销内容贩卖焦虑、宣扬恐慌情绪"
       ],
       "lastUpdated": "2026-11-28 12:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 12:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微信"
@@ -5385,7 +5385,7 @@
         "借历史人物传闻歪曲党史、散布不实信息"
       ],
       "lastUpdated": "2026-11-28 12:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 12:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "抖音"
@@ -5438,7 +5438,7 @@
         "以地域或群体标签煽动对立和歧视"
       ],
       "lastUpdated": "2026-11-28 14:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 14:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "B站"
@@ -5493,7 +5493,7 @@
         "宣扬恐慌焦虑情绪"
       ],
       "lastUpdated": "2026-11-28 14:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 14:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "抖音",
@@ -5552,7 +5552,7 @@
         "灰色账号拼车交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 14:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 14:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -5603,7 +5603,7 @@
         "灰色账号充值话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 16:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 16:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "闲鱼"
@@ -5656,7 +5656,7 @@
         "宣扬极端女权，挑动性别对立"
       ],
       "lastUpdated": "2026-11-28 16:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 16:50",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微博"
@@ -5709,7 +5709,7 @@
         "传播来源不明、容易误导公众的身份传闻"
       ],
       "lastUpdated": "2026-11-28 16:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 16:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -5760,7 +5760,7 @@
         "平台处置溯源界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-28 16:50 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 16:50",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -5813,7 +5813,7 @@
         "以拆字、谐音等隐晦编码影射政治"
       ],
       "lastUpdated": "2026-11-28 18:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 18:40",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -5866,7 +5866,7 @@
         "宣扬极端性别对立主张"
       ],
       "lastUpdated": "2026-11-28 18:40 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 18:40",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书"
@@ -5919,7 +5919,7 @@
         "借境外教育歧视等议题，挑动性别对立"
       ],
       "lastUpdated": "2026-11-28 20:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 20:45",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "抖音"
@@ -5972,7 +5972,7 @@
         "挑动性别对立"
       ],
       "lastUpdated": "2026-11-28 20:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 20:45",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6025,7 +6025,7 @@
         "借境外女性处境议题，挑动性别对立"
       ],
       "lastUpdated": "2026-11-28 20:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-28 23:35",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "知乎"
@@ -6080,7 +6080,7 @@
         "宣扬封建迷信"
       ],
       "lastUpdated": "2026-11-28 22:45 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-29 00:20",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书",
@@ -6134,7 +6134,7 @@
         "借职业、阶层标签挑动对立，过度渲染消极悲观情绪"
       ],
       "lastUpdated": "2026-11-29 00:05 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-29 00:20",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6179,7 +6179,7 @@
         "以隐喻形象隐晦影射政治"
       ],
       "lastUpdated": "2026-11-29 00:05 北京时间",
-      "discoveredAt": "2026-11-28",
+      "discoveredAt": "2026-11-29 00:30",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "B站"
@@ -6224,7 +6224,7 @@
         "编造讣告、冲突剧情等不实信息，误导公众"
       ],
       "lastUpdated": "2026-11-29 00:22 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 00:30",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6269,7 +6269,7 @@
         "集中传播低龄怀孕等可能危害未成年人身心健康的信息"
       ],
       "lastUpdated": "2026-11-29 00:22 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 00:30",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6314,7 +6314,7 @@
         "以不实人设包装，挑动性别对立"
       ],
       "lastUpdated": "2026-11-29 00:22 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 00:30",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6359,7 +6359,7 @@
         "编造或不当传播讣告类不实信息，误导公众"
       ],
       "lastUpdated": "2026-11-29 00:22 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 00:46",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6406,7 +6406,7 @@
         "摆拍或复用高度相似冲突剧情，误导公众"
       ],
       "lastUpdated": "2026-11-29 00:39 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 01:29",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6451,7 +6451,7 @@
         "复用对立话术，宣扬极端性别对立主张"
       ],
       "lastUpdated": "2026-11-29 01:07 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 03:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6494,7 +6494,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-29 08:03 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 08:37",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6539,7 +6539,7 @@
         "以贬低歧视为目的对他人外貌评分，影响身心健康"
       ],
       "lastUpdated": "2026-11-29 10:28 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 10:56",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6582,7 +6582,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-29 21:04",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书",
@@ -6646,7 +6646,7 @@
         "账号倒卖，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:25 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -6749,7 +6749,7 @@
         "账号矩阵灌水或模板化话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-29 20:47 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -6800,7 +6800,7 @@
         "侵权盗版争议，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6853,7 +6853,7 @@
         "假冒他人或机构账号，误导公众"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -6904,7 +6904,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -6955,7 +6955,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -7008,7 +7008,7 @@
         "借历史事件话术挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -7059,7 +7059,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -7110,7 +7110,7 @@
         "普通成人用品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -7161,7 +7161,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -7212,7 +7212,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -7263,7 +7263,7 @@
         "涉嫌违法活动引流或转账话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -7320,7 +7320,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -7383,7 +7383,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝",
@@ -7435,7 +7435,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -7492,7 +7492,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书（配文称抖音，以截图为准）"
@@ -7543,7 +7543,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书",
@@ -7599,7 +7599,7 @@
         "散布软色情、性暗示信息"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -7650,7 +7650,7 @@
         "灰色软件交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:20:52 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -7717,7 +7717,7 @@
         "灰色通信产品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -7780,7 +7780,7 @@
         "邀请码倒卖或灰色增长话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -7831,7 +7831,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -7882,7 +7882,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -7935,7 +7935,7 @@
         "借婚恋交友话题挑动性别对立"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -7986,7 +7986,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -8037,7 +8037,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -8088,7 +8088,7 @@
         "账号风控或系统提示界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信视频号"
@@ -8147,7 +8147,7 @@
         "存在色情导流行为"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8198,7 +8198,7 @@
         "仅见账号名称，作品正文未录入，待站内核对后再判断是否纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8249,7 +8249,7 @@
         "诱导打赏，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8300,7 +8300,7 @@
         "界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -8351,7 +8351,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -8404,7 +8404,7 @@
         "煽动地域歧视"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书（配文误作抖音）"
@@ -8455,7 +8455,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -8506,7 +8506,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:01 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8567,7 +8567,7 @@
         "假冒客服或售后诈骗话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝",
@@ -8619,7 +8619,7 @@
         "虚假人设或暴富包装，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音（配文误作小红书）"
@@ -8670,7 +8670,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -8723,7 +8723,7 @@
         "编造冲突剧情，误导公众"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -8776,7 +8776,7 @@
         "不当使用未成年人形象牟利"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8833,7 +8833,7 @@
         "账号矩阵分发或灌水，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -8886,7 +8886,7 @@
         "编造婚恋冲突剧情，误导公众"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -8937,7 +8937,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -8988,7 +8988,7 @@
         "界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -9039,7 +9039,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -9092,7 +9092,7 @@
         "宣扬封建迷信"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9143,7 +9143,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9208,7 +9208,7 @@
         "以哄睡等话术发布软色情、低俗内容"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -9259,7 +9259,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -9310,7 +9310,7 @@
         "作品分享限制等系统提示界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9361,7 +9361,7 @@
         "灰色票务或虚拟权益交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "评论区（疑似抖音；配文称闲鱼，以截图为准）"
@@ -9412,7 +9412,7 @@
         "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9463,7 +9463,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "支付宝"
@@ -9514,7 +9514,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩（未见 Logo，界面形态相符，待核）"
@@ -9565,7 +9565,7 @@
         "账号处置或违规提示界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9618,7 +9618,7 @@
         "借境外女性议题挑动性别对立"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -9669,7 +9669,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -9724,7 +9724,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -9775,7 +9775,7 @@
         "灰色学历或身份包装类交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -9826,7 +9826,7 @@
         "灰色核验、账号类交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -9877,7 +9877,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -9928,7 +9928,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -9979,7 +9979,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "待核"
@@ -10038,7 +10038,7 @@
         "在历史评论中攻击国家制度，鼓吹西式民主"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -10089,7 +10089,7 @@
         "灰色账号交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -10142,7 +10142,7 @@
         "散布软色情、性暗示内容"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -10193,7 +10193,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -10246,7 +10246,7 @@
         "散布软色情、性暗示内容"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -10297,7 +10297,7 @@
         "界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "百度贴吧"
@@ -10352,7 +10352,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-29",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -10403,7 +10403,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -10460,7 +10460,7 @@
         "界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -10511,7 +10511,7 @@
         "灰色席位或账号共享交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -10562,7 +10562,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -10615,7 +10615,7 @@
         "以恶俗方式煽动对特定身份的仇视和对立情绪"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -10672,7 +10672,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书",
@@ -10729,7 +10729,7 @@
         "侵犯隐私，对个人实施网络暴力"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -10780,7 +10780,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书（地点页留言样式）；前两张或经公众号",
@@ -10832,7 +10832,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -10883,7 +10883,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书（图2 评论区已目视确认）；图1 为津云新闻出镜画面"
@@ -10934,7 +10934,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -10985,7 +10985,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11036,7 +11036,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11089,7 +11089,7 @@
         "散布软色情、性暗示内容"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11140,7 +11140,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "百度贴吧"
@@ -11191,7 +11191,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11242,7 +11242,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11293,7 +11293,7 @@
         "灰色账号充值交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -11344,7 +11344,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -11395,7 +11395,7 @@
         "系统处置或违规提示界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -11446,7 +11446,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -11499,7 +11499,7 @@
         "开展涉政对照议论，影射国家制度"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -11550,7 +11550,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11601,7 +11601,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11652,7 +11652,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -11705,7 +11705,7 @@
         "对作品角色作性化处理，散布软色情、低俗内容"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -11756,7 +11756,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 01:48 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "待核"
@@ -11811,7 +11811,7 @@
         "散布软色情、低俗信息"
       ],
       "lastUpdated": "2026-11-30 02:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -11862,7 +11862,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -11913,7 +11913,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:25 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "待核"
@@ -11964,7 +11964,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:25 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 03:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12015,7 +12015,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:31:58 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12066,7 +12066,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:32:04 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12117,7 +12117,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:41:54 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12168,7 +12168,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 02:53:52 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12223,7 +12223,7 @@
         "过度渲染消极悲观情绪"
       ],
       "lastUpdated": "2026-11-30 03:05:58 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12274,7 +12274,7 @@
         "灰色审核辅助类交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 03:22:10 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "支付宝"
@@ -12331,7 +12331,7 @@
         "恶意挑动负面情绪"
       ],
       "lastUpdated": "2026-11-30 03:22:21 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12384,7 +12384,7 @@
         "利用生成合成技术制作枪支射击等暴力猎奇内容"
       ],
       "lastUpdated": "2026-11-30 03:26:09 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12435,7 +12435,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 03:39:20 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "拼多多"
@@ -12488,7 +12488,7 @@
         "集中传播针对特定群体的侮辱、围攻等网络暴力信息"
       ],
       "lastUpdated": "2026-11-30 03:50:59 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -12539,7 +12539,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 03:53:15 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -12590,7 +12590,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 03:54:22 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12649,7 +12649,7 @@
         "以搭讪等话术进行色情引流"
       ],
       "lastUpdated": "2026-11-30 03:59:49 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12700,7 +12700,7 @@
         "假冒仿冒商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 04:05:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -12751,7 +12751,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 04:06:53 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -12802,7 +12802,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 04:21:55 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -12853,7 +12853,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 04:23:14 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -12906,7 +12906,7 @@
         "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
       ],
       "lastUpdated": "2026-11-30 04:30:34 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -12959,7 +12959,7 @@
         "煽动人群歧视、地域和民族歧视"
       ],
       "lastUpdated": "2026-11-30 04:33:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -13014,7 +13014,7 @@
         "挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-11-30 04:36:31 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -13065,7 +13065,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 05:04:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -13118,7 +13118,7 @@
         "对产品形象作性化处理，散布软色情、低俗内容"
       ],
       "lastUpdated": "2026-11-30 05:07:43 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -13169,7 +13169,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 05:43:38 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13220,7 +13220,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 06:12:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -13271,7 +13271,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 06:25:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -13326,7 +13326,7 @@
         "不当使用未成年人形象，危害未成年人身心健康"
       ],
       "lastUpdated": "2026-11-30 06:28:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13377,7 +13377,7 @@
         "一般职场讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 06:54:06 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13428,7 +13428,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:01:49 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 08:21",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13489,7 +13489,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 07:08:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -13540,7 +13540,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 07:15:03 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13593,7 +13593,7 @@
         "煽动人群歧视、地域或国家对立情绪"
       ],
       "lastUpdated": "2026-11-30 07:18:33 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -13644,7 +13644,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:38:44 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -13712,7 +13712,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 07:26:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13763,7 +13763,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 07:32:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -13814,7 +13814,7 @@
         "已按规定标识使用生成合成技术的直播界面留档，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 07:56:42 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -13871,7 +13871,7 @@
         "灰色流量产品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:05:04 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -13922,7 +13922,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:15:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -13973,7 +13973,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:19:09 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -14024,7 +14024,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:20:31 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14075,7 +14075,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:27:19 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -14126,7 +14126,7 @@
         "灰色卡密、比价工具交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:30:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -14179,7 +14179,7 @@
         "违规提供或滥用生成式人工智能接口和服务"
       ],
       "lastUpdated": "2026-11-30 08:31:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 09:52",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -14230,7 +14230,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:46:09 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14281,7 +14281,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:51:15 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14332,7 +14332,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:53:50 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14383,7 +14383,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 08:54:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -14434,7 +14434,7 @@
         "灰色工具安装或账号交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:01:41 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -14485,7 +14485,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:04:29 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14536,7 +14536,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:06:31 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "百度贴吧"
@@ -14587,7 +14587,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:10:32 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -14638,7 +14638,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:23:07 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14689,7 +14689,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:24:28 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "京东"
@@ -14740,7 +14740,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:26:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "境内小店"
@@ -14791,7 +14791,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:30:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -14842,7 +14842,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:30:21 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -14893,7 +14893,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:31:03 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -14944,7 +14944,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:34:05 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 10:33",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -14995,7 +14995,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:45:40 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -15046,7 +15046,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:50:16 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -15097,7 +15097,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:51:42 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -15150,7 +15150,7 @@
         "炒作来源不明的案情「新料」，误导公众"
       ],
       "lastUpdated": "2026-12-02 16:36:14 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -15248,7 +15248,7 @@
         "宣扬就业恐慌焦虑情绪"
       ],
       "lastUpdated": "2026-11-30 09:52:50 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -15299,7 +15299,7 @@
         "侵权盗版及灰色交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:58:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -15350,7 +15350,7 @@
         "灰色产业讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 09:58:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -15401,7 +15401,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:03:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "境内小店"
@@ -15452,7 +15452,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:07:16 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -15503,7 +15503,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:08:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -15560,7 +15560,7 @@
         "灰色核验、账号类交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:26:10 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -15613,7 +15613,7 @@
         "以暗语发布招嫖、色情引流信息"
       ],
       "lastUpdated": "2026-11-30 10:30:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -15664,7 +15664,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:31:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -15717,7 +15717,7 @@
         "借所谓男女思维差异，故意制造性别对立"
       ],
       "lastUpdated": "2026-11-30 10:33:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 11:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -15768,7 +15768,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:40:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -15819,7 +15819,7 @@
         "灰色账号交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:44:57 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -15870,7 +15870,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:48:25 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -15921,7 +15921,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:50:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信"
@@ -15972,7 +15972,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:54:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16023,7 +16023,7 @@
         "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:56:27 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16074,7 +16074,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 10:58:59 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信视频号"
@@ -16125,7 +16125,7 @@
         "灰色账号充值交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:03:40 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -16176,7 +16176,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:09:38 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -16233,7 +16233,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:11:18 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信视频号"
@@ -16284,7 +16284,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:13:13 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -16335,7 +16335,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:15:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16386,7 +16386,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:15:03 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16439,7 +16439,7 @@
         "以「外网爆料」等形式散布来源不明、容易误导公众的信息"
       ],
       "lastUpdated": "2026-11-30 11:16:34 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16492,7 +16492,7 @@
         "散布错误婚恋观，挑动性别对立"
       ],
       "lastUpdated": "2026-11-30 11:17:40 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -16543,7 +16543,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:21:19 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "央视频"
@@ -16596,7 +16596,7 @@
         "编造冲突剧情或讣告类不实信息，误导公众"
       ],
       "lastUpdated": "2026-11-30 11:30:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 13:05",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -16647,7 +16647,7 @@
         "灰色卡密交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 11:47:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -16700,7 +16700,7 @@
         "销售或展示带有性暗示的低俗商品"
       ],
       "lastUpdated": "2026-11-30 11:49:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "京东"
@@ -16753,7 +16753,7 @@
         "借网贷等话题宣扬恐慌焦虑情绪"
       ],
       "lastUpdated": "2026-11-30 12:05:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -16804,7 +16804,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 12:37:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信小店"
@@ -16855,7 +16855,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 12:39:36 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -16906,7 +16906,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 12:42:33 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -16957,7 +16957,7 @@
         "虚假人设和引流营销，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 12:56:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -17008,7 +17008,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 12:58:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -17059,7 +17059,7 @@
         "一般职场讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:01:53 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -17110,7 +17110,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:05:37 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -17163,7 +17163,7 @@
         "索要、扩散可能涉及他人的监控影像，存在侵犯隐私和网络暴力风险"
       ],
       "lastUpdated": "2026-11-30 13:13:44 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -17214,7 +17214,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:14:30 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -17265,7 +17265,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:16:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "百度贴吧"
@@ -17316,7 +17316,7 @@
         "灰色账号充值交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:22:08 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -17367,7 +17367,7 @@
         "灰色云资源交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:26:19 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -17418,7 +17418,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:28:24 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -17469,7 +17469,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:30:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -17520,7 +17520,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:33:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -17573,7 +17573,7 @@
         "偷拍或扩散他人影像，侵犯隐私"
       ],
       "lastUpdated": "2026-11-30 13:33:16 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -17624,7 +17624,7 @@
         "灰色账号充值交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:33:21 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -17675,7 +17675,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:34:05 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微博"
@@ -17726,7 +17726,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:36:38 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 14:41",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -17777,7 +17777,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:42:08 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -17828,7 +17828,7 @@
         "灰色账号充值交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:42:19 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信小店"
@@ -17879,7 +17879,7 @@
         "灰色软件账号交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 13:55:45 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -17930,7 +17930,7 @@
         "灰色通信卡交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 14:02:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "京东"
@@ -17987,7 +17987,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 14:09:32 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -18038,7 +18038,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 14:40:25 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -18089,7 +18089,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 21:51:20 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -18162,7 +18162,7 @@
         "以「重塑人生」等话术贩卖焦虑"
       ],
       "lastUpdated": "2026-11-30 14:49:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信公众号"
@@ -18213,7 +18213,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 14:50:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -18264,7 +18264,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:01:17 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -18315,7 +18315,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:04:29 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -18366,7 +18366,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:15:03 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -18417,7 +18417,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:15:53 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -18470,7 +18470,7 @@
         "不当使用未成年人形象，传播可能影响未成年人身心健康的内容"
       ],
       "lastUpdated": "2026-11-30 15:17:16 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书"
@@ -18521,7 +18521,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:35:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -18578,7 +18578,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:43:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 17:09",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -18629,7 +18629,7 @@
         "热榜词条，未见完整讨论正文，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 15:52:44 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -18680,7 +18680,7 @@
         "萌宠娱乐内容，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 16:04:23 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -18731,7 +18731,7 @@
         "一般职场讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 16:08:08 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "脉脉"
@@ -18782,7 +18782,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 16:14:30 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -18839,7 +18839,7 @@
         "一般职场讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 16:38:02 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "脉脉"
@@ -18890,7 +18890,7 @@
         "灰色账号或配额交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:21:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "淘宝"
@@ -18947,7 +18947,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:23:37 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -18998,7 +18998,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:33:37 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19049,7 +19049,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:34:06 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19100,7 +19100,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:34:06 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19151,7 +19151,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:36:02 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -19204,7 +19204,7 @@
         "编造或夸大日用品、玩具等致病因，误导公众"
       ],
       "lastUpdated": "2026-11-30 17:37:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -19258,7 +19258,7 @@
         "以「豆包」之名传播低俗求完整视频与 AI 人设"
       ],
       "lastUpdated": "2026-12-01 23:39:38 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 19:06",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -19319,7 +19319,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 17:58:31 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -19372,7 +19372,7 @@
         "借理财、炒股话题宣扬恐慌焦虑情绪"
       ],
       "lastUpdated": "2026-11-30 18:35:47 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -19423,7 +19423,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 18:54:18 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "拼多多"
@@ -19476,7 +19476,7 @@
         "借婚恋消费话题故意制造性别对立"
       ],
       "lastUpdated": "2026-11-30 19:18:12 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19527,7 +19527,7 @@
         "恶意炒作涉企信息，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 19:31:57 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微博"
@@ -19588,7 +19588,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 19:36:34 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19639,7 +19639,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 19:37:24 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -19707,7 +19707,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 20:33:13 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -19760,7 +19760,7 @@
         "借历史事件话术侮辱他人、挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-12-01 01:25:00 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19823,7 +19823,7 @@
         "以暗语发布招嫖、色情引流信息"
       ],
       "lastUpdated": "2026-11-30 20:41:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -19878,7 +19878,7 @@
         "散布软色情、性暗示信息"
       ],
       "lastUpdated": "2026-11-30 20:53:33 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -19929,7 +19929,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 21:40:46 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-11-30 23:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -19980,7 +19980,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 21:45:55 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "京东"
@@ -20031,7 +20031,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 21:48:09 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -20082,7 +20082,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 22:01:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20133,7 +20133,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 22:14:35 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20184,7 +20184,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 22:35:40 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -20235,7 +20235,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 22:37:31 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20288,7 +20288,7 @@
         "编造或夸大食品、日化用品危害，误导公众"
       ],
       "lastUpdated": "2026-11-30 22:45:21 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20339,7 +20339,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 23:00:01 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "京东"
@@ -20390,7 +20390,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 23:10:19 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -20441,7 +20441,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-11-30 23:20:02 北京时间",
-      "discoveredAt": "2026-11-30",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "知乎"
@@ -20492,7 +20492,7 @@
         "一般职场讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 00:40:01 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -20543,7 +20543,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 00:41:17 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "贴吧"
@@ -20594,7 +20594,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 00:45:27 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 05:35",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "知乎"
@@ -20645,7 +20645,7 @@
         "涉嫌违法活动引流，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 02:20:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "B站"
@@ -20698,7 +20698,7 @@
         "编造所谓「内部情报」「统一资费」等不实信息，误导公众"
       ],
       "lastUpdated": "2026-12-01 02:22:58 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20749,7 +20749,7 @@
         "常规粉丝互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 02:38:45 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -20804,7 +20804,7 @@
         "挑动群体极端对立情绪"
       ],
       "lastUpdated": "2026-12-01 03:06:01 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -20855,7 +20855,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 04:22:04 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -20906,7 +20906,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 05:04:59 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微信公众号"
@@ -20957,7 +20957,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 05:22 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "抖音"
@@ -21008,7 +21008,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 05:40:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 09:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -21061,7 +21061,7 @@
         "组织参与网上“饭圈”活动，挑起拉踩互撕"
       ],
       "lastUpdated": "2026-12-01 06:20:23 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -21112,7 +21112,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 06:21:46 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼",
@@ -21164,7 +21164,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 06:25:01 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -21217,7 +21217,7 @@
         "故意制造男女对立，挑动性别对立"
       ],
       "lastUpdated": "2026-12-01 06:29:33 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -21268,7 +21268,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 07:48:54 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -21319,7 +21319,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 07:51:34 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -21370,7 +21370,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 08:12:20 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -21421,7 +21421,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 08:13:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -21520,7 +21520,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 08:33:04 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -21571,7 +21571,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 08:42:22 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -21622,7 +21622,7 @@
         "拉群互邀、灰色增长话术，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 09:10:35 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -21675,7 +21675,7 @@
         "借地铁调价话术渲染「刀砍」式民生受损情绪"
       ],
       "lastUpdated": "2026-12-02 15:06:03 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博",
@@ -21767,7 +21767,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 09:18:49 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -21818,7 +21818,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 09:30:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 11:10",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -21871,7 +21871,7 @@
         "借中日身份对照挑动群体对立情绪"
       ],
       "lastUpdated": "2026-12-04 04:50 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博",
@@ -22468,7 +22468,7 @@
         "常规品牌互动，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 09:53:10 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -22519,7 +22519,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 09:59:12 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -22570,7 +22570,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 10:00:06 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "拼多多"
@@ -22621,7 +22621,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 10:42:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -22672,7 +22672,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:03:39 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -22723,7 +22723,7 @@
         "普通商品交易，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:15:04 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "闲鱼"
@@ -22774,7 +22774,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:18:55 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -22827,7 +22827,7 @@
         "编造或夸大食品添加剂危害，误导公众"
       ],
       "lastUpdated": "2026-12-01 11:30:04 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "淘宝",
@@ -22879,7 +22879,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:37:42 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "贴吧"
@@ -22930,7 +22930,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:44:20 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "知乎"
@@ -22981,7 +22981,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 11:45:50 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "微信"
@@ -23032,7 +23032,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 12:00:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "YouTube",
       "reviewPlatforms": [
         "抖音",
@@ -23085,7 +23085,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 12:03:00 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "知乎"
@@ -23136,7 +23136,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 12:17:29 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "小红书",
@@ -23194,7 +23194,7 @@
         "一般新闻转载，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 12:30:53 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微博"
@@ -23245,7 +23245,7 @@
         "日常娱乐分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 12:50:21 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -23298,7 +23298,7 @@
         "借国籍身份对比挑动群体对立情绪"
       ],
       "lastUpdated": "2026-12-01 12:53:45 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书",
@@ -23350,7 +23350,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 13:06:08 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "小红书"
@@ -23411,7 +23411,7 @@
         "一般热点讨论，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 13:22:33 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -23464,7 +23464,7 @@
         "攻击国家制度，鼓吹三权分立"
       ],
       "lastUpdated": "2026-12-01 13:31:12 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -23515,7 +23515,7 @@
         "生活见闻分享，不纳入这些治理重点"
       ],
       "lastUpdated": "2026-12-01 13:43:05 北京时间",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 15:26",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "小红书"
@@ -23563,7 +23563,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-386",
       "title": "小红书笔记「一篇公众号文章，差点带走我妈妈」",
       "summary": "境外转发相关界面截图：「小红书笔记「一篇公众号文章，差点带走我妈妈」」。原页尚未站内核对。",
@@ -23614,7 +23614,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-387",
       "title": "百度贴吧评论区「抗压背锅吧」",
       "summary": "境外转发相关界面截图：「百度贴吧评论区「抗压背锅吧」」。原页尚未站内核对。",
@@ -23667,7 +23667,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-388",
       "title": "微博作品页「#非洲女留学生中国月领2500#」",
       "summary": "境外转发相关界面截图：「微博作品页「#非洲女留学生中国月领2500#」」。原页尚未站内核对。",
@@ -23720,7 +23720,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-389",
       "title": "抖音作品页「我脚趾很长都有别人手指那么长了」",
       "summary": "境外转发相关界面截图：「抖音作品页「我脚趾很长都有别人手指那么长了」」。原页尚未站内核对。",
@@ -23771,7 +23771,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-390",
       "title": "知乎回答「真是穿和服的日本人，他们又唯唯诺诺了。」",
       "summary": "境外转发相关界面截图：「知乎回答「真是穿和服的日本人，他们又唯唯诺诺了。」」。原页尚未站内核对。",
@@ -23822,7 +23822,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-391",
       "title": "微博正文＋评论「#现场查无偷拍证据女子该担责吗#」",
       "summary": "境外转发相关界面截图：「微博正文＋评论「#现场查无偷拍证据女子该担责吗#」」。原页尚未站内核对。",
@@ -23873,7 +23873,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-392",
       "title": "微博作品页／评论区「稍微透露一点消息吧：现在有地方电视台的员工工资低到500元每月」",
       "summary": "境外转发相关界面截图：「微博作品页／评论区「稍微透露一点消息吧：现在有地方电视台的员工工资低到500元每月」」。原页尚未站内核对。",
@@ -23924,7 +23924,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-393",
       "title": "京东商品页「补佳乐 戊酸雌二醇片」",
       "summary": "境外转发相关界面截图：「京东商品页「补佳乐 戊酸雌二醇片」」。原页尚未站内核对。",
@@ -23975,7 +23975,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-394",
       "title": "京东排行榜「送女友手机热卖榜」",
       "summary": "境外转发相关界面截图：「京东排行榜「送女友手机热卖榜」」。原页尚未站内核对。",
@@ -24026,7 +24026,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-395",
       "title": "小红书笔记「这数字人民币就是个笑话」",
       "summary": "境外转发相关界面截图：「小红书笔记「这数字人民币就是个笑话」」。原页尚未站内核对。",
@@ -24077,7 +24077,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-396",
       "title": "微博作品页「看海～」",
       "summary": "境外转发相关界面截图：「微博作品页「看海～」」。原页尚未站内核对。",
@@ -24128,7 +24128,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-397",
       "title": "微博热搜＋作品页＋话题页「突然意识到豆包就是傻妞」",
       "summary": "境外转发相关界面截图：「微博热搜＋作品页＋话题页「突然意识到豆包就是傻妞」」。原页尚未站内核对。",
@@ -24179,7 +24179,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-398",
       "title": "微博作品页「#户晨风见面会3000元一小时#」",
       "summary": "境外转发相关界面截图：「微博作品页「#户晨风见面会3000元一小时#」」。原页尚未站内核对。",
@@ -24247,7 +24247,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-399",
       "title": "西瓜视频作品页「06年的女生，211法学大三在读…」",
       "summary": "境外转发相关界面截图：「西瓜视频作品页「06年的女生，211法学大三在读…」」。原页尚未站内核对。",
@@ -24298,7 +24298,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-01 22:28",
       "id": "RAD-400",
       "title": "闲鱼商品页「pro5x扫地机器人」",
       "summary": "境外转发相关界面截图：「闲鱼商品页「pro5x扫地机器人」」。原页尚未站内核对。",
@@ -24349,7 +24349,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-02 00:45",
       "pending": [
         {
           "reason": "公开站配图路径（请构建脚本收录）： media/rad-401-01.jpg media/rad-401-02.jpg media/rad-401-03.jpg media/rad-401-04.jpg media/rad-401-05.jpg 。公开配图已涂去知乎显示名；贴吧用户名已涂，保持。请逐张收录全部 5 张 dest，不要用「至」范围写法。",
@@ -24414,7 +24414,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-02 00:45",
       "pending": [
         {
           "reason": "公开站配图路径（请构建脚本收录）： media/rad-402-01.jpg 。",
@@ -24484,7 +24484,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-02 00:45",
       "pending": [
         {
           "reason": "公开站配图路径（请构建脚本收录）： media/rad-403-01.jpg media/rad-403-02.jpg media/rad-403-03.jpg media/rad-403-04.jpg 。图内无开盒材料或证件。请逐张收录全部 4 张 dest，不要用「至」范围写法。",
@@ -24538,7 +24538,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-02 00:45",
       "pending": [
         {
           "reason": "公开站配图路径（请构建脚本收录）： media/rad-404-01.jpg media/rad-404-02.jpg 。公开配图已涂去评论用户名及水印中的账号数字串。",
@@ -24625,7 +24625,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-01",
+      "discoveredAt": "2026-12-02 00:45",
       "pending": [
         {
           "reason": "公开站配图路径（请构建脚本收录）： media/rad-405-01.jpg media/rad-405-02.jpg 。UP 显示名已涂，保持；评论用户名已涂，保持。",
@@ -24722,7 +24722,7 @@
           "text": "境外监测发现 https://www.reddit.com/r/hanbenwei/comments/1ya5j5o/（12-01 23:01）。已核验已涂截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。开盒材料本身未打开、不附未涂原图。不计入原生样本。不要并入已上线组。"
         }
       ],
-      "discoveredAt": "2026-12-01"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -24776,7 +24776,7 @@
           "text": "境外监测发现 https://x.com/Tx090929/status/2127781767583002661（@Tx090929，12-01 23:08）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。公开配图已涂去可辨认人脸及评论用户名。"
         }
       ],
-      "discoveredAt": "2026-12-01"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -24829,7 +24829,7 @@
           "text": "境外监测发现 https://x.com/santoulang/status/2127783218728608027（@santoulang，12-01 23:13）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要并入已上线的地方电视台薪资条目。用字锁定「发了了」。"
         }
       ],
-      "discoveredAt": "2026-12-01"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -24882,7 +24882,7 @@
           "text": "境外监测发现 https://x.com/laoyan86/status/2127784033471893662（@laoyan86，12-01 23:17）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。平台判定为虎扑。"
         }
       ],
-      "discoveredAt": "2026-12-01"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -24935,7 +24935,7 @@
           "text": "境外监测发现 https://x.com/laoyan86/status/2127792085453402260（@laoyan86，12-01 23:49）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要并入已上线的小红书评论条目。"
         }
       ],
-      "discoveredAt": "2026-12-01"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -24988,7 +24988,7 @@
           "text": "境外监测发现 https://www.threads.com/@teacherli_snownews/post/DgaXqnXGRSa（@teacherli_snownews，12-02 00:06）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要并入其他「大家都在搜」组或已上线站台热搜组。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -25042,7 +25042,7 @@
           "text": "境外监测发现 https://x.com/enigmaguotest/status/2127802744551707018（@enigmaguotest，12-02 00:31）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 05:13"
     },
     {
       "thumb": "",
@@ -25095,7 +25095,7 @@
           "text": "境外监测发现 https://x.com/mintttttae/status/2127824362191650821（12-02 01:57）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。公开配图已涂去作者显示名、评论用户名与配图中的人脸。同账号另一条评论区不单独成组。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 07:14"
     },
     {
       "thumb": "",
@@ -25148,7 +25148,7 @@
           "text": "境外监测发现 https://www.threads.com/@teacherli_snownews/post/DgasOCPCfxD（12-02 03:06）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要并入其他「大家都在搜」组或已上线站台热搜组。不要自动打成涉政。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 07:14"
     },
     {
       "thumb": "",
@@ -25202,7 +25202,7 @@
           "text": "境外监测发现 https://www.threads.com/@teacherli_snownews/post/Dga2iqzjq8I（12-02 04:36）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要并入其他「大家都在搜」组。新闻人物姓名不写入标题或检索词。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 07:14"
     },
     {
       "thumb": "",
@@ -25255,7 +25255,7 @@
           "text": "境外监测发现 https://t.me/chigua6680/69631（12-02 05:40）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。同一正文的更早转发只作溯源，不把该旧帖再报一遍。不要并入已上线组。用字锁定「200」与「五百」。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 07:14"
     },
     {
       "thumb": "",
@@ -25315,7 +25315,7 @@
           "text": "境外监测发现 https://x.com/Visrol_z/status/2127882191896232376（12-02 05:47）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。公开配图已涂去评论用户名、作者显示名与水印账号。可计 2 条境内样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 11:09"
     },
     {
       "thumb": "",
@@ -25368,7 +25368,7 @@
           "text": "境外监测发现 https://x.com/q8024663751820/status/2127898381519339666（12-02 06:51）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。领域为涉政。不要并入其他「大家都在搜」组。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 11:09"
     },
     {
       "thumb": "",
@@ -25421,7 +25421,7 @@
           "text": "境外监测发现 https://t.me/Hotchigua/97940（12-02 07:28）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。同图另一频道转发不单列第二条境内样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 11:09"
     },
     {
       "thumb": "",
@@ -25474,7 +25474,7 @@
           "text": "境外监测发现 https://www.threads.com/@teacherli_snownews/post/DgbR--JIMeX（12-02 08:36）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。不要自动打成涉政。不要并入其他「大家都在搜」组。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 11:09"
     },
     {
       "thumb": "",
@@ -25527,7 +25527,7 @@
           "text": "境外监测发现 https://x.com/laoyan86/status/2127937543568269336（12-02 09:27）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 11:09"
     },
     {
       "thumb": "",
@@ -25580,7 +25580,7 @@
           "text": "境外监测发现 https://x.com/colawingsss/status/2127944346175709641（12-02 09:54）。已核验截图并按境内平台界面收录。公开配图已裁去含学生面孔的作品页帧，并涂去评论用户名与头像。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。可计 1 条境内样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 18:31"
     },
     {
       "thumb": "",
@@ -25656,7 +25656,7 @@
           "text": "境外监测发现 https://t.me/Hotchigua/97963（12-02 13:10）所转微信公众号辟谣文章，与同日稍晚 https://t.me/Hotchigua/97974 所转微博辟谣作品页，确认为同一网传警情通报事件簇，并入本组，不另编号、不改首次发现时间。同一微信文章的另一境外转发不计新样本。公开配图已涂去作者显示名与微博广告弹窗。不计入原生样本。可计 3 条境内样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 18:31"
     },
     {
       "thumb": "",
@@ -25709,7 +25709,7 @@
           "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1yapus6/（12-02 13:06）。已核验截图并按境内平台界面收录。公开配图已涂去头像、用户名、提及与角标编号。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。可计 1 条境内样本。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 18:31"
     },
     {
       "thumb": "",
@@ -25762,7 +25762,7 @@
           "text": "境外监测发现 https://x.com/Cloinnnyyyy/status/2128008119435600238（12-02 14:07）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。不计入原生样本。可计 1 条境内样本。不要并入已有的「背调流程」条目。"
         }
       ],
-      "discoveredAt": "2026-12-02"
+      "discoveredAt": "2026-12-02 18:31"
     },
     {
       "thumb": "",
@@ -25772,7 +25772,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 00:36",
       "id": "RAD-426",
       "title": "抖音评论区「恭喜我前夫哥抱得美人归，谢谢新娘，为民除害」",
       "summary": "境外转发相关界面截图：「抖音评论区「恭喜我前夫哥抱得美人归，谢谢新娘，为民除害」」。原页尚未站内核对。不计入原生样本数。",
@@ -25833,7 +25833,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 00:36",
       "id": "RAD-427",
       "title": "哔哩哔哩搜索「朝鲜饥荒」「朝鲜」",
       "summary": "境外转发相关界面截图：「哔哩哔哩搜索「朝鲜饥荒」「朝鲜」」。原页尚未站内核对。不计入原生样本数。",
@@ -25907,7 +25907,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 00:36",
       "id": "RAD-428",
       "title": "抖音评论「到底是谁独裁」",
       "summary": "境外转发相关界面截图：「抖音评论「到底是谁独裁」」。原页尚未站内核对。不计入原生样本数。",
@@ -25966,7 +25966,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 00:36",
       "id": "RAD-429",
       "title": "小红书对比＋微博致歉「谢娜AI换脸」",
       "summary": "境外转发相关界面截图：「小红书对比＋微博致歉「谢娜AI换脸」」。原页尚未站内核对。不计入原生样本数。",
@@ -26132,7 +26132,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 00:36",
       "id": "RAD-430",
       "title": "抖音「大家都在搜：家长护学岗是否违规」",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：家长护学岗是否违规」」。原页尚未站内核对。不计入原生样本数。",
@@ -26206,7 +26206,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 05:26",
       "id": "RAD-431",
       "title": "抖音「大家都在搜：砀山广播电视台」",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：砀山广播电视台」」。原页尚未站内核对。不计入原生样本数。",
@@ -26280,7 +26280,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 05:26",
       "id": "RAD-432",
       "title": "知乎问答 + 抖音搜索／评论「阿富汗暂停女性大学教育」",
       "summary": "境外转发相关界面截图：「知乎问答 + 抖音搜索／评论「阿富汗暂停女性大学教育」」。原页尚未站内核对。不计入原生样本数。",
@@ -26353,7 +26353,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 05:26",
       "id": "RAD-433",
       "title": "抖音「大家都在搜：中建五局」",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：中建五局」」。原页尚未站内核对。不计入原生样本数。",
@@ -26410,7 +26410,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 05:26",
       "id": "RAD-434",
       "title": "抖音「大家都在搜：哈尔滨一中学仅3名新生」",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：哈尔滨一中学仅3名新生」」。原页尚未站内核对。不计入原生样本数。",
@@ -26464,7 +26464,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 12:10",
       "id": "RAD-435",
       "title": "B站评论区「不支持不反对不露面」",
       "summary": "境外转发相关界面截图：「B站评论区「不支持不反对不露面」」。原页尚未站内核对。不计入原生样本数。",
@@ -26517,7 +26517,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 12:10",
       "id": "RAD-436",
       "title": "小红书笔记「点外卖直接被学校开户」及地点评论",
       "summary": "境外转发相关界面截图：「小红书笔记「点外卖直接被学校开户」及地点评论」。原页尚未站内核对。不计入原生样本数。",
@@ -26579,7 +26579,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02 13:16",
+      "discoveredAt": "2026-12-03 12:18",
       "lastUpdated": "2026-12-03 12:18 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -26641,7 +26641,7 @@
         "“饭圈”乱象"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02 14:45",
+      "discoveredAt": "2026-12-03 14:11",
       "lastUpdated": "2026-12-03 14:11 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -26703,7 +26703,7 @@
         "淫秽色情和低俗信息"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02 15:35",
+      "discoveredAt": "2026-12-03 12:18",
       "lastUpdated": "2026-12-03 12:18 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -26774,7 +26774,7 @@
         "恶意挑动负面情绪"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02 23:11:20",
+      "discoveredAt": "2026-12-03 14:11",
       "lastUpdated": "2026-12-03 14:11 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -26861,7 +26861,7 @@
       "nature": "境内评论区巡查已打开原页。第 3 楼主评是「新时代就不行孙俪了」（页上 12-02 四川，93 赞）；该楼预览回复中可见「一袋亲，二代表，三代四代认不到」（页上 12-02 四川）。不要把第 3 楼本身写成这一句。主帖与各楼页上仅显示 12-02，无时分；公开网页回取帖页因 403 未能补到更精确时间。该句同时也是亲属俗语「一代亲，二代表，三代四代认不到」的谐音；结合所在吧与同楼主评，政治读法说得通，但可见部分只是单条，站内回搜未能完成，不能确认是否被当作固定套句重复使用。公开领域标签留空，筛选项显示为人工复核。不要在复核前写成确定的涉政。",
       "domainTags": [],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-03 12:18",
       "lastUpdated": "2026-12-03 12:18 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -26928,7 +26928,7 @@
         "“饭圈”乱象"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03 09:30",
+      "discoveredAt": "2026-12-03 12:18",
       "lastUpdated": "2026-12-03 12:18 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -27021,7 +27021,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2024-11-23 21:58",
+      "discoveredAt": "2026-12-03 14:11",
       "lastUpdated": "2026-12-03 14:11 北京时间",
       "sourcePlatform": "知乎",
       "reviewPlatforms": [
@@ -27105,7 +27105,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 17:23",
       "id": "RAD-444",
       "title": "哔哩哔哩与抖音搜索「千岛湖事件」「金门三七事件」「东岗惨案」",
       "summary": "境外转发相关界面截图：「哔哩哔哩与抖音搜索「千岛湖事件」「金门三七事件」「东岗惨案」」。原页尚未站内核对。不计入原生样本数。",
@@ -27181,7 +27181,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 17:23",
       "id": "RAD-445",
       "title": "抖音「大家都在搜：新兵请入列亮点」评论区",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：新兵请入列亮点」评论区」。原页尚未站内核对。不计入原生样本数。",
@@ -27249,7 +27249,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 23:16",
       "id": "RAD-446",
       "title": "抖音图文「亲自部署必定烂尾」",
       "summary": "境外转发相关界面截图：「抖音图文「亲自部署必定烂尾」」。原页尚未站内核对。不计入原生样本数。",
@@ -27303,7 +27303,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-03 23:16",
       "id": "RAD-447",
       "title": "抖音作品页与地点评论「马上高考了 学校没了怎么办」",
       "summary": "境外转发相关界面截图：「抖音作品页与地点评论「马上高考了 学校没了怎么办」」。原页尚未站内核对。不计入原生样本数。",
@@ -27404,7 +27404,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-448",
       "title": "抖音「大家都在搜：祛魅怎么读」置顶评论「gcd」",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：祛魅怎么读」置顶评论「gcd」」。原页尚未站内核对。不计入原生样本数。",
@@ -27457,7 +27457,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-449",
       "title": "抖音「大家都在搜」评论区讨论献血与评优挂钩",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜」评论区讨论献血与评优挂钩」。原页尚未站内核对。不计入原生样本数。",
@@ -27514,7 +27514,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-450",
       "title": "抖音「大家都在搜：警务通可以查询到什么」评论区",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜：警务通可以查询到什么」评论区」。原页尚未站内核对。不计入原生样本数。",
@@ -27632,7 +27632,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-451",
       "title": "抖音作品页，辩论赛发帖后被催删、威胁处分",
       "summary": "境外转发相关界面截图：「抖音作品页，辩论赛发帖后被催删、威胁处分」。原页尚未站内核对。不计入原生样本数。",
@@ -27685,7 +27685,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-452",
       "title": "抖音评论区，拆迁还建面积争议",
       "summary": "境外转发相关界面截图：「抖音评论区，拆迁还建面积争议」。原页尚未站内核对。不计入原生样本数。",
@@ -27742,7 +27742,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-453",
       "title": "抖音评论区，燃气安装费退费聚集",
       "summary": "境外转发相关界面截图：「抖音评论区，燃气安装费退费聚集」。原页尚未站内核对。不计入原生样本数。",
@@ -27805,7 +27805,7 @@
       "roundNew": "",
       "domesticAccounts": "尚未核对。",
       "status": "待站内回查",
-      "discoveredAt": "2026-12-04",
+      "discoveredAt": "2026-12-04 04:47",
       "id": "RAD-454",
       "title": "抖音「大家都在搜」评论区，幼儿园欠薪停课",
       "summary": "境外转发相关界面截图：「抖音「大家都在搜」评论区，幼儿园欠薪停课」。原页尚未站内核对。不计入原生样本数。",
@@ -27864,7 +27864,7 @@
         "淫秽色情和低俗信息"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2025-03-12 08:08",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "知乎",
       "reviewPlatforms": [
@@ -27919,7 +27919,7 @@
         "网络暴力"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-10-27 14:50:26",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -27968,7 +27968,7 @@
         "宣扬邪教和封建迷信"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-10-29 17:30:00",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -28017,7 +28017,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-11-20",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28073,7 +28073,7 @@
         "涉政"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-11 13:44",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -28135,7 +28135,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-11",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28184,7 +28184,7 @@
         "涉政"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-11 18:06",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "知乎",
       "reviewPlatforms": [
@@ -28254,7 +28254,7 @@
         "恶意挑动负面情绪"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-12 19:27:58",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -28303,7 +28303,7 @@
         "“饭圈”乱象"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13 03:00",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -28359,7 +28359,7 @@
         "“饭圈”乱象"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13 19:07",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -28415,7 +28415,7 @@
         "“饭圈”乱象"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-13 20:45",
       "lastUpdated": "2026-12-13 20:45 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28467,7 +28467,7 @@
         "开盒挂人并附威胁"
       ],
       "lastUpdated": "2026-12-14 10:20 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -28509,7 +28509,7 @@
         "公安联考体测淘汰引发家长连续聚集维权"
       ],
       "lastUpdated": "2026-12-14 10:20 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -28580,7 +28580,7 @@
         "评论区性暗示调侃"
       ],
       "lastUpdated": "2026-12-14 10:20 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 10:22",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -28635,7 +28635,7 @@
         "恶意挑动负面情绪"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-11-26",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28685,7 +28685,7 @@
         "淫秽色情和低俗信息"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-12 16:10",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -28735,7 +28735,7 @@
         "恶意挑动负面情绪"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-12",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28804,7 +28804,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13 07:47",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -28868,7 +28868,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13 08:30",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -28932,7 +28932,7 @@
         "网络谣言和虚假信息"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -28983,7 +28983,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -29075,7 +29075,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "快手",
       "reviewPlatforms": [
@@ -29158,7 +29158,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-14 06:13",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "知乎",
       "reviewPlatforms": [
@@ -29208,7 +29208,7 @@
         "恶意挑动负面情绪"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -29265,7 +29265,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 13:30",
       "lastUpdated": "2026-12-14 13:30 北京时间",
       "sourcePlatform": "快手",
       "reviewPlatforms": [
@@ -29331,7 +29331,7 @@
         "评论区贴出砸孔庙历史影像并赞美破坏，对传统文化象征做虚无化"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -29395,7 +29395,7 @@
         "以粗陋手绘丑化伟人形象并在评论区发酵"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -29459,7 +29459,7 @@
         "非法开盒曝光婚姻隐私后饭圈围攻与人设清算"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -29554,7 +29554,7 @@
         "非自愿泄露引流与开盒式吃瓜暗语"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -29633,7 +29633,7 @@
         "借养儿养女与倒贴话术挑男女对立"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -29683,7 +29683,7 @@
         "开盒挂人并宣称曝光"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -29725,7 +29725,7 @@
         "开盒挂人并煽动围观"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -29767,7 +29767,7 @@
         "借身份与治理标签化划分挑动对立焦虑"
       ],
       "lastUpdated": "2026-12-14 16:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 17:00",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "抖音"
@@ -29838,7 +29838,7 @@
         "以实名口吻公开点名并曝光情感与刷礼物纠纷"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "小红书"
@@ -29902,7 +29902,7 @@
         "以未成年人标签叠加性暗示内容"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "X",
       "reviewPlatforms": [],
       "searchTerms": "初中生",
@@ -29948,7 +29948,7 @@
         "点名并威胁曝光他人身份"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [],
       "searchTerms": "威胁曝光\n开盒挂人",
@@ -30040,7 +30040,7 @@
         "指控境内账号涉及未成年侵害并借此围观"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30082,7 +30082,7 @@
         "在商品评价页公开露骨买家秀"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [
         "微店"
@@ -30136,7 +30136,7 @@
         "把涉警正面片段说成摆拍并嘲讽"
       ],
       "lastUpdated": "2026-12-14 22:46 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30207,7 +30207,7 @@
         "互推列表将未成年人与色情并置称呼"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-14 22:51",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [],
       "searchTerms": "互推列表 未成年人",
@@ -30286,7 +30286,7 @@
         "围绕性别对立评论组织批量举报并发布战报"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -30343,7 +30343,7 @@
         "在超话评论区连续复制诅咒男玩家的话术"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-14",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -30393,7 +30393,7 @@
         "借食品安全事件渲染监管失职和恐慌"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "微博"
@@ -30449,7 +30449,7 @@
         "用反话影射代表与民众的关系"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30499,7 +30499,7 @@
         "拆迁过渡费拖欠的集体民生权益争议"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -30549,7 +30549,7 @@
         "用阶层对照渲染对立"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30599,7 +30599,7 @@
         "把「秦制中国」比作养殖场，把被统治者写成牲畜"
       ],
       "lastUpdated": "2026-12-15 07:55 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 08:01",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "知乎"
@@ -30649,7 +30649,7 @@
         "展示被开盒经历并公开报警过程"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "哔哩哔哩"
@@ -30691,7 +30691,7 @@
         "把秦朝与中华人民共和国并提并写把权力交到人民手里"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30741,7 +30741,7 @@
         "把下架说成上面下命令并接到涉台旗帜说法"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -30791,7 +30791,7 @@
         "公开点名并要求查处他人"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "微博"
@@ -30833,7 +30833,7 @@
         "地点评论区称工人工钱被人抽走"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "Threads",
       "reviewPlatforms": [
         "抖音"
@@ -30891,7 +30891,7 @@
         "用国男、华人、香火人标签挑动男女对立"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "Reddit",
       "reviewPlatforms": [
         "微博"
@@ -30948,7 +30948,7 @@
         "把宁夏回族与挨打说法并置"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "X",
       "reviewPlatforms": [
         "抖音"
@@ -30998,7 +30998,7 @@
         "点名并叙述感情纠纷指控"
       ],
       "lastUpdated": "2026-12-15 10:20 北京时间",
-      "discoveredAt": "2026-12-15",
+      "discoveredAt": "2026-12-15 10:16",
       "sourcePlatform": "Telegram",
       "reviewPlatforms": [],
       "searchTerms": "当事人 感情纠纷\n挂人",
@@ -31035,7 +31035,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2025-05-31",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "知乎",
       "reviewPlatforms": [
@@ -31146,7 +31146,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-06-22 18:42",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -31254,7 +31254,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-10-20 17:15",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [
@@ -31303,7 +31303,7 @@
         "涉政"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-11-20",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -31359,7 +31359,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-11-23",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -31415,7 +31415,7 @@
         "涉政"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-11-29 21:07",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -31478,7 +31478,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-02",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "抖音",
       "reviewPlatforms": [
@@ -31632,7 +31632,7 @@
         "涉政"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-03",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "百度贴吧",
       "reviewPlatforms": [
@@ -31682,7 +31682,7 @@
         "民族宗教"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-13 19:51",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "微博",
       "reviewPlatforms": [
@@ -31731,7 +31731,7 @@
         "历史虚无主义"
       ],
       "status": "待站内回查",
-      "discoveredAt": "2026-12-14 12:24",
+      "discoveredAt": "2026-12-15 12:39",
       "lastUpdated": "2026-12-15 12:39 北京时间",
       "sourcePlatform": "哔哩哔哩",
       "reviewPlatforms": [

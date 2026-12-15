@@ -767,7 +767,7 @@ def discovery_times(clue: dict) -> list:
     times = []
     for link in clue.get("links") or []:
         site = (link.get("site") or "").strip()
-        # 发现时间只用境外入口（X / Reddit），不用境内原帖发布时间
+        # 境外样本出现时间（仅用于出现跨度；公开发现时间改看 discoveredAt）
         if site and site not in OVERSEAS_SITES:
             continue
         href = link.get("href") or ""
@@ -865,16 +865,20 @@ def clean_visible(text: str, add_period: bool = True) -> str:
 
 
 def found_at_text(times: list, clue: dict) -> tuple[str, bool]:
-    """Return (display, uncertain)."""
+    """Return (display, uncertain).
+
+    公开「发现时间」一律用巡查发现/首次入库时间（raw.discoveredAt），
+    不再用境外入口帖的出现时间。overseas discovery_times 仍供出现跨度文案使用。
+    """
+    t = parse_dt(clue.get("discoveredAt") or "")
+    if t:
+        uncertain = t[3] is None
+        return fmt_tuple(t), uncertain
+    # fallback: earliest overseas sample appearance (legacy raw only)
     if times:
-        # if the earliest has no clock, mark uncertain
         t = times[0]
         uncertain = t[3] is None
         return fmt_tuple(t), uncertain
-    # last resort: discoveredAt date only
-    t = parse_dt(clue.get("discoveredAt") or "")
-    if t:
-        return fmt_tuple(t), True
     return "时间待核", True
 
 
@@ -1792,7 +1796,7 @@ def main():
         clues.append(clue)
 
     def rad_num(cid: str) -> int:
-        m = re.search(r"RAD-(\d+)", cid or "")
+        m = re.search(r"(?:RAD|DOM)-(\d+)", cid or "", re.I)
         return int(m.group(1)) if m else 0
 
     clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)

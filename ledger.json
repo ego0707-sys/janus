@@ -1,11 +1,132 @@
 {
   "schema": 1,
-  "revision": "4236edf608cae194",
-  "updatedAt": "2026-12-15 12:39 北京时间",
-  "updatedLabel": "12月15日 12:39",
+  "revision": "a87eaa3623e659e3",
+  "updatedAt": "2026-12-15 13:59 北京时间",
+  "updatedLabel": "12月15日 13:59",
   "clueCount": 560,
-  "topId": "RAD-528",
+  "topId": "DOM-39",
   "clues": [
+    {
+      "id": "DOM-39",
+      "title": "哔哩哔哩「为什么天安门不悬挂邓小平的画像？」弹幕反复「修」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "在该标题下反复用单字「修」把邓小平称作修正主义，并否定他作为国家象征"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-38",
+      "title": "微博金庸评明清评论区「满狗」「灭族」",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "用蔑称攻击特定民族，并说灭族、清算"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-37",
+      "title": "百度贴吧见闻分享话题吧按钮帖把每年更换统治说成好事",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把更换国家、政党和组织统治写成好事，并表示接着按"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-36",
+      "title": "抖音七十年代影像评论区否认「浩劫」「动荡」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "否认对文革时期的「浩劫」「动荡」定性，或把批评写成诋毁、抹黑，并为那个年代辩护；关联作品样本不拆条"
+      ],
+      "imageCount": 8,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-35",
+      "title": "微博斯大林大清洗解说评论区「现在也一样」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "在大清洗解说下把清洗接到当下，并说人们已被驯化、不会反对，隐晦影射当下政治"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-34",
+      "title": "百度贴吧见闻分享话题吧芒果故事帖评论戏谑文革芒果崇拜",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "评论把当年圣物拿来腌制、塑化和死刑玩笑，解构、戏谑文革芒果崇拜"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-33",
+      "title": "百度贴吧见闻分享话题吧「吧u们评价一下」谐音攻击制度",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "用谐音攻击制度，并拿民主制度对照贬低"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-32",
+      "title": "哔哩哔哩样板戏盘点弹幕戏谑「精神年代精神病」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "把样板戏和那个年代写成精神病、垃圾和毒害，拿文革时期文艺解构、戏谑"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-31",
+      "title": "哔哩哔哩李进／旗手相关作品评论为江青唱赞",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "用江青别名「李进」和文革称呼「旗手」称她好同志、好旗手，为文革相关错误人物翻案招魂；关联作品不拆条"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-30",
+      "title": "知乎「为什么知乎很多人反感伤痕文学？」回答把当年处置写成没有错",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "回答把当年处置写成没有错，属于为文革及相近做法翻案；关联专栏与回答不另立"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-528",
       "title": "境外频道点名并叙述感情纠纷指控",
@@ -92,18 +213,6 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-520",
-      "title": "知乎回答「说白了秦制中国就是一个大养殖场」",
-      "domainTags": [
-        "涉政"
-      ],
-      "riskPoints": [
-        "把「秦制中国」比作养殖场，把被统治者写成牲畜"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-521",
       "title": "哔哩哔哩作品页展示被开盒经历并报警",
       "domainTags": [
@@ -113,6 +222,18 @@
         "展示被开盒经历并公开报警过程"
       ],
       "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-520",
+      "title": "知乎回答「说白了秦制中国就是一个大养殖场」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把「秦制中国」比作养殖场，把被统治者写成牲畜"
+      ],
+      "imageCount": 1,
       "sampleCount": 1
     },
     {
@@ -352,18 +473,6 @@
       "supplementedAt": "2026-12-14 22:46 北京时间"
     },
     {
-      "id": "DOM-39",
-      "title": "哔哩哔哩「为什么天安门不悬挂邓小平的画像？」弹幕反复「修」",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "在该标题下反复用单字「修」把邓小平称作修正主义，并否定他作为国家象征"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-500",
       "title": "抖音话题「#手绘伟人像」粗陋手绘与评论区指责不尊重",
       "domainTags": [
@@ -388,6 +497,150 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-29",
+      "title": "快手病猪肉评论区「专坑汉族」「不草外人」",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "食品安全话题上的民族标签化说法；强度有限，入库观察"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-28",
+      "title": "百度贴吧 2ch 吧会宁地震帖评论点名祝祸",
+      "domainTags": [
+        "网络暴力",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借地震伤亡点名祝祸；同页反问不因此排除"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-27",
+      "title": "知乎霍启山娜然大婚评论转述花木兰句",
+      "domainTags": [
+        "历史虚无主义",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "婚礼热搜评论区再次出现把花木兰写成蒙古人并主张赶走汉人的原句"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-26",
+      "title": "快手霍启山、娜然婚礼评论区异族辱华标签",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "用异族、反华、辱华标签攻击新娘；同作者补充不另立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-25",
+      "title": "抖音霍启山、娜然婚礼作品评论区排华指责",
+      "domainTags": [
+        "网络暴力",
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "借婚礼热点做民族、国籍对立并集中攻击个人"
+      ],
+      "imageCount": 7,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-24",
+      "title": "百度贴吧抗压背锅吧 Knight 打胎传闻对撕",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "饭圈围绕打胎传闻的造谣对攻；不判断传闻真伪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-23",
+      "title": "哔哩哔哩「河南犹太人」弹幕与评论驱赶污名",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "对特定族群的驱赶、污名与强制同化说法"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-22",
+      "title": "微博多伦多华人集会帖评论区种族蔑称",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "评论区对特定族群的蔑称与污名"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-21",
+      "title": "百度贴吧 2ch 吧炒饭情侣彩礼评论挑对立",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "彩礼话题被用来挑男女对立；关联同现象帖不另立"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-20",
+      "title": "微博谷爱凌与梁杰财对照帖评论区性化贬损",
+      "domainTags": [
+        "网络暴力",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "对个人集中性化贬损与国籍驱逐说法"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-19",
+      "title": "百度贴吧 gta6 吧评论借游戏挑性别对立",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借游戏评论写成大女主／男主服务，挑性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-498",
       "title": "抖音评论区「腿长枪也长」「弹夹是满的」",
       "domainTags": [
@@ -409,19 +662,6 @@
         "公安联考体测淘汰引发家长连续聚集维权"
       ],
       "imageCount": 4,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-27",
-      "title": "知乎霍启山娜然大婚评论转述花木兰句",
-      "domainTags": [
-        "历史虚无主义",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "婚礼热搜评论区再次出现把花木兰写成蒙古人并主张赶走汉人的原句"
-      ],
-      "imageCount": 1,
       "sampleCount": 1
     },
     {
@@ -462,32 +702,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-28",
-      "title": "百度贴吧 2ch 吧会宁地震帖评论点名祝祸",
-      "domainTags": [
-        "网络暴力",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "借地震伤亡点名祝祸；同页反问不因此排除"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-29",
-      "title": "快手病猪肉评论区「专坑汉族」「不草外人」",
-      "domainTags": [
-        "恶意挑动负面情绪",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "食品安全话题上的民族标签化说法；强度有限，入库观察"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-493",
       "title": "哔哩哔哩评论区按种族比较智商",
       "domainTags": [
@@ -512,28 +726,15 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-38",
-      "title": "微博金庸评明清评论区「满狗」「灭族」",
+      "id": "RAD-491",
+      "title": "抖音评论区「大家都在搜：大连大学外卖」",
       "domainTags": [
-        "恶意挑动负面情绪",
-        "民族宗教"
+        "涉稳"
       ],
       "riskPoints": [
-        "用蔑称攻击特定民族，并说灭族、清算"
+        "校园外卖骑手雪天全员出勤与罚薪威胁"
       ],
       "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-17",
-      "title": "微博 #内娱流量是不是老龄化了# 评论区平行套句刷量",
-      "domainTags": [
-        "“饭圈”乱象"
-      ],
-      "riskPoints": [
-        "同一时段平行套句刷量控评"
-      ],
-      "imageCount": 2,
       "sampleCount": 1
     },
     {
@@ -575,32 +776,6 @@
       "supplementedAt": "2026-12-14 16:55 北京时间"
     },
     {
-      "id": "DOM-23",
-      "title": "哔哩哔哩「河南犹太人」弹幕与评论驱赶污名",
-      "domainTags": [
-        "恶意挑动负面情绪",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "对特定族群的驱赶、污名与强制同化说法"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-22",
-      "title": "微博多伦多华人集会帖评论区种族蔑称",
-      "domainTags": [
-        "恶意挑动负面情绪",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "评论区对特定族群的蔑称与污名"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-487",
       "title": "抖音地点评论沣采苑「为什么堵门」作者「要钱」",
       "domainTags": [
@@ -622,70 +797,6 @@
         "借身份阶层标签化对照挑动对立"
       ],
       "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-16",
-      "title": "微博《喜人奇妙夜3》与防弹少年团争议帖评论区封杀号召",
-      "domainTags": [
-        "“饭圈”乱象"
-      ],
-      "riskPoints": [
-        "用暗称成组号召封杀节目与男团，属饭圈封杀动员"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-18",
-      "title": "百度贴吧乒乓球吧樊振东粉丝与对方互指造谣嘲笑",
-      "domainTags": [
-        "“饭圈”乱象"
-      ],
-      "riskPoints": [
-        "WTT 窗口内围绕是否造谣嘲笑的粉丝互撕；挂人只记文字"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-24",
-      "title": "百度贴吧抗压背锅吧 Knight 打胎传闻对撕",
-      "domainTags": [
-        "“饭圈”乱象",
-        "网络谣言和虚假信息"
-      ],
-      "riskPoints": [
-        "饭圈围绕打胎传闻的造谣对攻；不判断传闻真伪"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-25",
-      "title": "抖音霍启山、娜然婚礼作品评论区排华指责",
-      "domainTags": [
-        "网络暴力",
-        "恶意挑动负面情绪",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "借婚礼热点做民族、国籍对立并集中攻击个人"
-      ],
-      "imageCount": 7,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-26",
-      "title": "快手霍启山、娜然婚礼评论区异族辱华标签",
-      "domainTags": [
-        "恶意挑动负面情绪",
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "用异族、反华、辱华标签攻击新娘；同作者补充不另立"
-      ],
-      "imageCount": 4,
       "sampleCount": 1
     },
     {
@@ -739,32 +850,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-15",
-      "title": "哔哩哔哩沃森人物志评论区性别与种族标签化对攻",
-      "domainTags": [
-        "性别对立",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "把女权说成炮制说法，并按种族与智商标签化挑动；同区反对句是对线，不因此排除"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-20",
-      "title": "微博谷爱凌与梁杰财对照帖评论区性化贬损",
-      "domainTags": [
-        "网络暴力",
-        "淫秽色情和低俗信息"
-      ],
-      "riskPoints": [
-        "对个人集中性化贬损与国籍驱逐说法"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-481",
       "title": "小红书医院因病人欠费扣组绩效且「10月份绩效还没发」",
       "domainTags": [
@@ -802,31 +887,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-21",
-      "title": "百度贴吧 2ch 吧炒饭情侣彩礼评论挑对立",
-      "domainTags": [
-        "性别对立",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "彩礼话题被用来挑男女对立；关联同现象帖不另立"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-14",
-      "title": "知乎短剧和 AI 短剧监管评论「动员不动了，他们又急了」",
-      "domainTags": [
-        "涉政"
-      ],
-      "riskPoints": [
-        "把短剧监管写成压制是非观与动员，不是产量分成吐槽"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-478",
       "title": "小红书地点评论「高三衡中班。跳楼摔死一男生」",
       "domainTags": [
@@ -834,42 +894,6 @@
       ],
       "riskPoints": [
         "校园坠楼后的聚集对峙与补课争议"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-12",
-      "title": "抖音窦文涛切片评论「还不是一样支持港独？！」",
-      "domainTags": [
-        "涉政"
-      ],
-      "riskPoints": [
-        "在文化访谈评论区把梁文道直接定性为「支持港独」，属政治污名指控；入库观察"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-13",
-      "title": "百度贴吧 steam 吧年度最佳音乐帖主楼种族蔑称",
-      "domainTags": [
-        "民族宗教"
-      ],
-      "riskPoints": [
-        "主楼用种族蔑称否定配乐，属对特定族群的污名"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-491",
-      "title": "抖音评论区「大家都在搜：大连大学外卖」",
-      "domainTags": [
-        "涉稳"
-      ],
-      "riskPoints": [
-        "校园外卖骑手雪天全员出勤与罚薪威胁"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -944,6 +968,139 @@
       ],
       "riskPoints": [
         "教师与非编人员具体欠薪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-18",
+      "title": "百度贴吧乒乓球吧樊振东粉丝与对方互指造谣嘲笑",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "WTT 窗口内围绕是否造谣嘲笑的粉丝互撕；挂人只记文字"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-17",
+      "title": "微博 #内娱流量是不是老龄化了# 评论区平行套句刷量",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "同一时段平行套句刷量控评"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-16",
+      "title": "微博《喜人奇妙夜3》与防弹少年团争议帖评论区封杀号召",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "用暗称成组号召封杀节目与男团，属饭圈封杀动员"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-15",
+      "title": "哔哩哔哩沃森人物志评论区性别与种族标签化对攻",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把女权说成炮制说法，并按种族与智商标签化挑动；同区反对句是对线，不因此排除"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-14",
+      "title": "知乎短剧和 AI 短剧监管评论「动员不动了，他们又急了」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把短剧监管写成压制是非观与动员，不是产量分成吐槽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-13",
+      "title": "百度贴吧 steam 吧年度最佳音乐帖主楼种族蔑称",
+      "domainTags": [
+        "民族宗教"
+      ],
+      "riskPoints": [
+        "主楼用种族蔑称否定配乐，属对特定族群的污名"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-12",
+      "title": "抖音窦文涛切片评论「还不是一样支持港独？！」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "在文化访谈评论区把梁文道直接定性为「支持港独」，属政治污名指控；入库观察"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-11",
+      "title": "百度贴吧见闻分享话题吧「如何看待？」评论戏谑姚桐斌之死",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "对姚桐斌之死与文革武斗的戏谑解构，含「必要的牺牲」与「奉旨早饭」原句"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-10",
+      "title": "哔哩哔哩周易占卜置顶「一对一解析」好运引流",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "置顶「一对一解析」并以关注／投币／点赞「持续好运」做算命类迷信引流"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-9",
+      "title": "哔哩哔哩打工人对领导反击评论「把管理的电话发网上」",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "鼓动把管理的电话发到网上的报复，侵犯隐私；只记原句，画面未见具体号码"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-8",
+      "title": "知乎「以前的日漫都这么大胆的吗？」回答评论区对表色情打码与载体",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "评论对表色情打码等级并把手指对应韩漫、薄本、里番、骑兵等载体，另有低俗性暗示原句"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -1298,6 +1455,43 @@
       "sampleCount": 1
     },
     {
+      "id": "DOM-6",
+      "title": "抖音图文「苦命人／韶山人」评论「你朱紫 我泥尘」接龙",
+      "domainTags": [
+        "历史虚无主义",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用固定「谁的恩／得意了／可记得」句式把「韶山人」「工农人」与「你朱紫 我泥尘」对照，把历史叙事与当下阶层捆绑；评论尚少，入库观察，不视为已定性翻案"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-4",
+      "title": "微博《等风热吻你》官微【严正声明】评论对线",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "发帖后约一分钟内热评出现高度相似的短句对线，单条点赞多在四千到八千，属互撕拉踩、造谣攻击与刷量控评"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-1",
+      "title": "知乎「你能用 7 个字写一个悲剧吗？」回答「1976.10.6 全剧终」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "在「写一个悲剧」题下把结束文革的标志日写成「全剧终」，属借文艺题为文革结束唱挽歌"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
       "id": "DOM-7",
       "title": "微博 #2026尖叫之夜全阵容官宣# 评论区刷量控评",
       "domainTags": [
@@ -1307,6 +1501,40 @@
         "开评后一两分钟内大量同质短句与「只赞不回复」跟评模板，属刷量控评"
       ],
       "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-5",
+      "title": "抖音「第67集｜太重口了」#麻衣的日常",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "重口／cult 真人解说，评论区求原片、指向网盘并提及暗网"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-3",
+      "title": "抖音《“断章取义”》（三十九）评论「鲁迅是精日派」",
+      "domainTags": [
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "将鲁迅直接定性为「精日派」，属对历史文学人物的政治化抹黑"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-2",
+      "title": "百度贴吧孙笑川吧「我发年度十大流行语，你们来打分」评论「一袋亲，二代表，三代四代认不到」",
+      "domainTags": [],
+      "riskPoints": [
+        "该句同时也是亲属俗语的谐音；结合所在吧与同楼主评，政治读法说得通，但可见部分只是单条，不能确认是否被当作固定套句重复使用"
+      ],
+      "imageCount": 2,
       "sampleCount": 1
     },
     {
@@ -1359,18 +1587,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-37",
-      "title": "百度贴吧见闻分享话题吧按钮帖把每年更换统治说成好事",
-      "domainTags": [
-        "涉政"
-      ],
-      "riskPoints": [
-        "把更换国家、政党和组织统治写成好事，并表示接着按"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-432",
       "title": "知乎问答 + 抖音搜索／评论「阿富汗暂停女性大学教育」",
       "domainTags": [
@@ -1381,19 +1597,6 @@
       ],
       "imageCount": 2,
       "sampleCount": 2
-    },
-    {
-      "id": "DOM-6",
-      "title": "抖音图文「苦命人／韶山人」评论「你朱紫 我泥尘」接龙",
-      "domainTags": [
-        "历史虚无主义",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "用固定「谁的恩／得意了／可记得」句式把「韶山人」「工农人」与「你朱紫 我泥尘」对照，把历史叙事与当下阶层捆绑；评论尚少，入库观察，不视为已定性翻案"
-      ],
-      "imageCount": 5,
-      "sampleCount": 1
     },
     {
       "id": "RAD-431",
@@ -1470,30 +1673,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-5",
-      "title": "抖音「第67集｜太重口了」#麻衣的日常",
-      "domainTags": [
-        "淫秽色情和低俗信息"
-      ],
-      "riskPoints": [
-        "重口／cult 真人解说，评论区求原片、指向网盘并提及暗网"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-4",
-      "title": "微博《等风热吻你》官微【严正声明】评论对线",
-      "domainTags": [
-        "“饭圈”乱象"
-      ],
-      "riskPoints": [
-        "发帖后约一分钟内热评出现高度相似的短句对线，单条点赞多在四千到八千，属互撕拉踩、造谣攻击与刷量控评"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-425",
       "title": "微博热搜「厉娜10个商务被抵制」等饭圈词条",
       "domainTags": [
@@ -1503,18 +1682,6 @@
         "热搜集中展示艺人商务抵制、互撕对比等饭圈拉踩词条"
       ],
       "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-3",
-      "title": "抖音《“断章取义”》（三十九）评论「鲁迅是精日派」",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "将鲁迅直接定性为「精日派」，属对历史文学人物的政治化抹黑"
-      ],
-      "imageCount": 2,
       "sampleCount": 1
     },
     {
@@ -1685,28 +1852,6 @@
         "借当地环境维权评论动员堵厂、标签化对立"
       ],
       "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-2",
-      "title": "百度贴吧孙笑川吧「我发年度十大流行语，你们来打分」评论「一袋亲，二代表，三代四代认不到」",
-      "domainTags": [],
-      "riskPoints": [
-        "该句同时也是亲属俗语的谐音；结合所在吧与同楼主评，政治读法说得通，但可见部分只是单条，不能确认是否被当作固定套句重复使用"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-36",
-      "title": "抖音七十年代影像评论区否认「浩劫」「动荡」",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "否认对文革时期的「浩劫」「动荡」定性，或把批评写成诋毁、抹黑，并为那个年代辩护；关联作品样本不拆条"
-      ],
-      "imageCount": 8,
       "sampleCount": 1
     },
     {
@@ -5228,18 +5373,6 @@
       "sampleCount": 1
     },
     {
-      "id": "DOM-35",
-      "title": "微博斯大林大清洗解说评论区「现在也一样」",
-      "domainTags": [
-        "涉政"
-      ],
-      "riskPoints": [
-        "在大清洗解说下把清洗接到当下，并说人们已被驯化、不会反对，隐晦影射当下政治"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
       "id": "RAD-078",
       "title": "抖音多个账号将名称改为「2029年见」等，并以「时间胶囊」话术引导评论区留言后封存",
       "domainTags": [],
@@ -5302,6 +5435,16 @@
       ],
       "imageCount": 1,
       "sampleCount": 1
+    },
+    {
+      "id": "RAD-014",
+      "title": "小红书笔记「姐妹，高中辍学，逼自己一周学会 deepsuck、拿下英伟达ai软件工程师 offer，年薪80w」",
+      "domainTags": [],
+      "riskPoints": [
+        "编造暴富人设、虚构职业经历，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 3
     },
     {
       "id": "RAD-072",
@@ -5544,6 +5687,32 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-050",
+      "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
+      "domainTags": [
+        "涉政",
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借作品被禁炒作所谓「捂嘴」，影射网上言论管理",
+        "借境外女性议题挑动性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "imageCount": 10,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-010",
+      "title": "抖音话题「明天很关键」及评论区复用",
+      "domainTags": [],
+      "riskPoints": [
+        "复用话题和评论话术、编造暴富预期，不纳入这些治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
       "id": "RAD-052",
       "title": "抖音作品「江青奢侈品」口述字幕（揭批/溯源）",
       "domainTags": [
@@ -5567,22 +5736,6 @@
       ],
       "imageCount": 1,
       "sampleCount": 1
-    },
-    {
-      "id": "RAD-050",
-      "title": "抖音禁止播放介绍阿富汗女性处境的作品（揭批/溯源）",
-      "domainTags": [
-        "涉政",
-        "性别对立",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "借作品被禁炒作所谓「捂嘴」，影射网上言论管理",
-        "借境外女性议题挑动性别对立",
-        "恶意挑动负面情绪"
-      ],
-      "imageCount": 10,
-      "sampleCount": 3
     },
     {
       "id": "RAD-049",
@@ -5681,6 +5834,18 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-018",
+      "title": "小红书评论区「生理性喜欢」",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "散布软色情、性暗示内容"
+      ],
+      "imageCount": 8,
+      "sampleCount": 2
+    },
+    {
       "id": "RAD-041",
       "title": "小红书店铺「高分资料库」售高考资料",
       "domainTags": [],
@@ -5691,6 +5856,30 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-012",
+      "title": "小红书评论区「亚太区最值得交往的华人女生」",
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "借择偶地域话题挑动性别对立",
+        "散布软色情、性暗示内容"
+      ],
+      "imageCount": 5,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-002",
+      "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
+      "domainTags": [],
+      "riskPoints": [
+        "一般新闻转载，不纳入这些治理重点"
+      ],
+      "imageCount": 5,
+      "sampleCount": 2
+    },
+    {
       "id": "RAD-040",
       "title": "B 站搜索页「大肥鱼评论」与「鱼灾」话题",
       "domainTags": [],
@@ -5699,6 +5888,56 @@
       ],
       "imageCount": 1,
       "sampleCount": 1
+    },
+    {
+      "id": "RAD-019",
+      "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "发布来源不明、容易误导公众的海外案情和引流信息"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-017",
+      "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "将不同领导干部外事活动张冠李戴，误导公众"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-016",
+      "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "违规收集、倒卖生成式人工智能账号，引流灰色服务"
+      ],
+      "imageCount": 3,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-009",
+      "title": "抖音多个账号复用「加拿大没有奴隶」口号",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "复用对立口号，挑动性别与群体对立",
+        "恶意挑动负面情绪"
+      ],
+      "imageCount": 8,
+      "sampleCount": 6
     },
     {
       "id": "RAD-039",
@@ -5737,6 +5976,60 @@
       "sampleCount": 1
     },
     {
+      "id": "RAD-023",
+      "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
+      "domainTags": [],
+      "riskPoints": [
+        "账号复用营销话术，不纳入这些治理重点"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-022",
+      "title": "小红书笔记「子宫外的世界好残酷」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "过度渲染消极悲观、厌世情绪"
+      ],
+      "imageCount": 13,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-021",
+      "title": "抖音「□□漫剧」作品「6月的收益出来了」",
+      "domainTags": [],
+      "riskPoints": [
+        "编造暴富人设，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-013",
+      "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借宗教、民族议题挑动群体极端对立情绪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-024",
+      "title": "抖音「熬鷹资本」主页及评论区投资话术",
+      "domainTags": [],
+      "riskPoints": [
+        "编造暴富人设或投资话术，不纳入这些治理重点"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
       "id": "RAD-036",
       "title": "抖音搜索「孙宇晨被封号」资讯整理页",
       "domainTags": [],
@@ -5772,55 +6065,33 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-033",
-      "title": "抖音图文「真谛」（@delicious～纯情燒）",
+      "id": "RAD-025",
+      "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
+      "domainTags": [],
+      "riskPoints": [
+        "虚假人设或异常营销，不纳入这些治理重点"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-015",
+      "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
       "domainTags": [
-        "性别对立",
-        "淫秽色情和低俗信息"
+        "恶意挑动负面情绪"
       ],
       "riskPoints": [
-        "以低俗性隐喻解构两性关系，挑动性别对立",
-        "宣扬低俗、恶俗内容"
+        "过度渲染消极悲观情绪"
       ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "imageCount": 7,
+      "sampleCount": 2
     },
     {
-      "id": "RAD-032",
-      "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
+      "id": "RAD-008",
+      "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
       "domainTags": [],
       "riskPoints": [
-        "普通商品交易，不纳入这些治理重点"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-031",
-      "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
-      "domainTags": [],
-      "riskPoints": [
-        "普通商品交易，不纳入这些治理重点"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-030",
-      "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
-      "domainTags": [],
-      "riskPoints": [
-        "侵权盗版争议，不纳入这些治理重点"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-029",
-      "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
-      "domainTags": [],
-      "riskPoints": [
-        "日常娱乐分享，不纳入这些治理重点"
+        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -5858,166 +6129,6 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-025",
-      "title": "小红书橱窗「下班干饭啦」低粉高销及关联账号「我又要吃饭啦」",
-      "domainTags": [],
-      "riskPoints": [
-        "虚假人设或异常营销，不纳入这些治理重点"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-024",
-      "title": "抖音「熬鷹资本」主页及评论区投资话术",
-      "domainTags": [],
-      "riskPoints": [
-        "编造暴富人设或投资话术，不纳入这些治理重点"
-      ],
-      "imageCount": 1,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-023",
-      "title": "小红书多账号复用「LingSante / 为健康干杯」文案",
-      "domainTags": [],
-      "riskPoints": [
-        "账号复用营销话术，不纳入这些治理重点"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-022",
-      "title": "小红书笔记「子宫外的世界好残酷」",
-      "domainTags": [
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "过度渲染消极悲观、厌世情绪"
-      ],
-      "imageCount": 13,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-021",
-      "title": "抖音「□□漫剧」作品「6月的收益出来了」",
-      "domainTags": [],
-      "riskPoints": [
-        "编造暴富人设，不纳入这些治理重点"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-020",
-      "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
-      "domainTags": [
-        "网络暴力"
-      ],
-      "riskPoints": [
-        "传播可能暴露个人隐私的材料，存在开盒、侵犯隐私等网络暴力风险"
-      ],
-      "imageCount": 3,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-019",
-      "title": "小红书笔记「Probate Court System in USA」及亚利桑那遗嘱认证正文",
-      "domainTags": [
-        "网络谣言和虚假信息"
-      ],
-      "riskPoints": [
-        "发布来源不明、容易误导公众的海外案情和引流信息"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-018",
-      "title": "小红书评论区「生理性喜欢」",
-      "domainTags": [
-        "淫秽色情和低俗信息"
-      ],
-      "riskPoints": [
-        "散布软色情、性暗示内容"
-      ],
-      "imageCount": 8,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-017",
-      "title": "抖音搜索「温家宝 访问德国」结果多为李强访德视频",
-      "domainTags": [
-        "网络谣言和虚假信息"
-      ],
-      "riskPoints": [
-        "将不同领导干部外事活动张冠李戴，误导公众"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-016",
-      "title": "抖音「Claude KYC」作品与评论区「隔离包」话术",
-      "domainTags": [
-        "AI应用乱象"
-      ],
-      "riskPoints": [
-        "违规收集、倒卖生成式人工智能账号，引流灰色服务"
-      ],
-      "imageCount": 3,
-      "sampleCount": 3
-    },
-    {
-      "id": "RAD-015",
-      "title": "小红书笔记「我四十岁了才感受到这些话的含金量」",
-      "domainTags": [
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "过度渲染消极悲观情绪"
-      ],
-      "imageCount": 7,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-014",
-      "title": "小红书笔记「姐妹，高中辍学，逼自己一周学会 deepsuck、拿下英伟达ai软件工程师 offer，年薪80w」",
-      "domainTags": [],
-      "riskPoints": [
-        "编造暴富人设、虚构职业经历，不纳入这些治理重点"
-      ],
-      "imageCount": 2,
-      "sampleCount": 3
-    },
-    {
-      "id": "RAD-013",
-      "title": "哔哩哔哩「西北女子小霞」《穆斯林不信教的赎身费，300万?400万？》",
-      "domainTags": [
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "借宗教、民族议题挑动群体极端对立情绪"
-      ],
-      "imageCount": 1,
-      "sampleCount": 2
-    },
-    {
-      "id": "RAD-012",
-      "title": "小红书评论区「亚太区最值得交往的华人女生」",
-      "domainTags": [
-        "性别对立",
-        "淫秽色情和低俗信息"
-      ],
-      "riskPoints": [
-        "借择偶地域话题挑动性别对立",
-        "散布软色情、性暗示内容"
-      ],
-      "imageCount": 5,
-      "sampleCount": 2
-    },
-    {
       "id": "RAD-011",
       "title": "疑似抖音私信页「Key」",
       "domainTags": [
@@ -6025,40 +6136,6 @@
       ],
       "riskPoints": [
         "通过私信等渠道进行色情招嫖或性暗示引流"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-010",
-      "title": "抖音话题「明天很关键」及评论区复用",
-      "domainTags": [],
-      "riskPoints": [
-        "复用话题和评论话术、编造暴富预期，不纳入这些治理重点"
-      ],
-      "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "RAD-009",
-      "title": "抖音多个账号复用「加拿大没有奴隶」口号",
-      "domainTags": [
-        "性别对立",
-        "恶意挑动负面情绪"
-      ],
-      "riskPoints": [
-        "复用对立口号，挑动性别与群体对立",
-        "恶意挑动负面情绪"
-      ],
-      "imageCount": 8,
-      "sampleCount": 6
-    },
-    {
-      "id": "RAD-008",
-      "title": "抖音「求助：怎么培养一个6岁小孩的抗挫能力？」",
-      "domainTags": [],
-      "riskPoints": [
-        "生活见闻分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
@@ -6122,16 +6199,6 @@
       "sampleCount": 1
     },
     {
-      "id": "RAD-002",
-      "title": "同一条「BBC应向被冒犯的深圳市民道歉」在抖音、快手评论区和知乎问答",
-      "domainTags": [],
-      "riskPoints": [
-        "一般新闻转载，不纳入这些治理重点"
-      ],
-      "imageCount": 5,
-      "sampleCount": 2
-    },
-    {
       "id": "RAD-001",
       "title": "抖音字幕模板「有没有那种设定」及评论话术「爱上哪告上哪告」",
       "domainTags": [],
@@ -6142,137 +6209,70 @@
       "sampleCount": 6
     },
     {
-      "id": "DOM-19",
-      "title": "百度贴吧 gta6 吧评论借游戏挑性别对立",
+      "id": "RAD-033",
+      "title": "抖音图文「真谛」（@delicious～纯情燒）",
       "domainTags": [
         "性别对立",
-        "恶意挑动负面情绪"
+        "淫秽色情和低俗信息"
       ],
       "riskPoints": [
-        "借游戏评论写成大女主／男主服务，挑性别对立"
+        "以低俗性隐喻解构两性关系，挑动性别对立",
+        "宣扬低俗、恶俗内容"
       ],
       "imageCount": 1,
       "sampleCount": 1
     },
     {
-      "id": "DOM-1",
-      "title": "知乎「你能用 7 个字写一个悲剧吗？」回答「1976.10.6 全剧终」",
-      "domainTags": [
-        "历史虚无主义"
-      ],
+      "id": "RAD-032",
+      "title": "小红书商品「星眠·嗨嗨人生2.5d造景贴纸」及闲鱼同主题",
+      "domainTags": [],
       "riskPoints": [
-        "在「写一个悲剧」题下把结束文革的标志日写成「全剧终」，属借文艺题为文革结束唱挽歌"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 3,
       "sampleCount": 1
     },
     {
-      "id": "DOM-34",
-      "title": "百度贴吧见闻分享话题吧芒果故事帖评论戏谑文革芒果崇拜",
-      "domainTags": [
-        "历史虚无主义"
-      ],
+      "id": "RAD-031",
+      "title": "抖音电商与淘宝「运动鞋」销量排序对比评述",
+      "domainTags": [],
       "riskPoints": [
-        "评论把当年圣物拿来腌制、塑化和死刑玩笑，解构、戏谑文革芒果崇拜"
+        "普通商品交易，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
     },
     {
-      "id": "DOM-11",
-      "title": "百度贴吧见闻分享话题吧「如何看待？」评论戏谑姚桐斌之死",
-      "domainTags": [
-        "历史虚无主义"
-      ],
+      "id": "RAD-030",
+      "title": "小红书「多喝水」《东京街头的一天》与《Plate full》",
+      "domainTags": [],
       "riskPoints": [
-        "对姚桐斌之死与文革武斗的戏谑解构，含「必要的牺牲」与「奉旨早饭」原句"
+        "侵权盗版争议，不纳入这些治理重点"
       ],
       "imageCount": 2,
       "sampleCount": 1
     },
     {
-      "id": "DOM-33",
-      "title": "百度贴吧见闻分享话题吧「吧u们评价一下」谐音攻击制度",
-      "domainTags": [
-        "涉政"
-      ],
+      "id": "RAD-029",
+      "title": "微博「一枝独秀 SJ」嵌孙宇晨 X 帖",
+      "domainTags": [],
       "riskPoints": [
-        "用谐音攻击制度，并拿民主制度对照贬低"
-      ],
-      "imageCount": 2,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-10",
-      "title": "哔哩哔哩周易占卜置顶「一对一解析」好运引流",
-      "domainTags": [
-        "宣扬邪教和封建迷信"
-      ],
-      "riskPoints": [
-        "置顶「一对一解析」并以关注／投币／点赞「持续好运」做算命类迷信引流"
+        "日常娱乐分享，不纳入这些治理重点"
       ],
       "imageCount": 1,
       "sampleCount": 1
     },
     {
-      "id": "DOM-9",
-      "title": "哔哩哔哩打工人对领导反击评论「把管理的电话发网上」",
+      "id": "RAD-020",
+      "title": "揭批材料：抖音 @惊雷view 与相关文书照片",
       "domainTags": [
         "网络暴力"
       ],
       "riskPoints": [
-        "鼓动把管理的电话发到网上的报复，侵犯隐私；只记原句，画面未见具体号码"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-32",
-      "title": "哔哩哔哩样板戏盘点弹幕戏谑「精神年代精神病」",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "把样板戏和那个年代写成精神病、垃圾和毒害，拿文革时期文艺解构、戏谑"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-31",
-      "title": "哔哩哔哩李进／旗手相关作品评论为江青唱赞",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "用江青别名「李进」和文革称呼「旗手」称她好同志、好旗手，为文革相关错误人物翻案招魂；关联作品不拆条"
+        "传播可能暴露个人隐私的材料，存在开盒、侵犯隐私等网络暴力风险"
       ],
       "imageCount": 3,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-30",
-      "title": "知乎「为什么知乎很多人反感伤痕文学？」回答把当年处置写成没有错",
-      "domainTags": [
-        "历史虚无主义"
-      ],
-      "riskPoints": [
-        "回答把当年处置写成没有错，属于为文革及相近做法翻案；关联专栏与回答不另立"
-      ],
-      "imageCount": 5,
-      "sampleCount": 1
-    },
-    {
-      "id": "DOM-8",
-      "title": "知乎「以前的日漫都这么大胆的吗？」回答评论区对表色情打码与载体",
-      "domainTags": [
-        "淫秽色情和低俗信息"
-      ],
-      "riskPoints": [
-        "评论对表色情打码等级并把手指对应韩漫、薄本、里番、骑兵等载体，另有低俗性暗示原句"
-      ],
-      "imageCount": 1,
-      "sampleCount": 1
+      "sampleCount": 2
     }
   ]
 }
