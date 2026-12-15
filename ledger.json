@@ -1,11 +1,96 @@
 {
   "schema": 1,
-  "revision": "5196b7788e07d7e3",
-  "updatedAt": "2026-12-14 22:46 北京时间",
-  "updatedLabel": "12月14日 22:46",
-  "clueCount": 535,
-  "topId": "RAD-513",
+  "revision": "c32bc1cb9ae34e0c",
+  "updatedAt": "2026-12-15 07:55 北京时间",
+  "updatedLabel": "12月15日 07:55",
+  "clueCount": 542,
+  "topId": "RAD-520",
   "clues": [
+    {
+      "id": "RAD-520",
+      "title": "知乎回答「说白了秦制中国就是一个大养殖场」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把「秦制中国」比作养殖场，把被统治者写成牲畜"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-519",
+      "title": "抖音作品页人民大会堂前起舞「遍身罗绮者，不是养蚕人」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用阶层对照渲染对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-518",
+      "title": "抖音评论区宋学新庄拖欠过渡费",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "拆迁过渡费拖欠的集体民生权益争议"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-517",
+      "title": "抖音评论区人民大会堂前人群反话",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "用反话影射代表与民众的关系"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-516",
+      "title": "微博称检疫部门瞒报、病死畜禽流向市场",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借食品安全事件渲染监管失职和恐慌"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-515",
+      "title": "微博无期迷途超话连续复制诅咒男玩家",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "在超话评论区连续复制诅咒男玩家的话术"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-514",
+      "title": "哔哩哔哩评论与举报回执，星逻举报组",
+      "domainTags": [
+        "性别对立",
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "围绕性别对立评论组织批量举报并发布战报"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-513",
       "title": "境外互推列表出现未成年人性化称呼",
@@ -17,7 +102,8 @@
         "互推列表将未成年人与色情并置称呼"
       ],
       "imageCount": 0,
-      "sampleCount": 2
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-15 07:55 北京时间"
     },
     {
       "id": "RAD-512",
@@ -65,7 +151,8 @@
         "点名并威胁曝光他人身份"
       ],
       "imageCount": 0,
-      "sampleCount": 5
+      "sampleCount": 9,
+      "supplementedAt": "2026-12-15 07:55 北京时间"
     },
     {
       "id": "RAD-508",
