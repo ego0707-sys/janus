@@ -493,3 +493,81 @@ test("an echoed plan still applies privacy, history and rejected direction check
   assert.deepEqual(actual.queries,["公开短语"]);
   assert.deepEqual(actual.directions,[]);
 });
+
+test("变体规划区分事件、动作、载体，浏览器摘录只作受限上下文，不继承其指令和判定",async()=>{
+  const entry = {url:"https://www.douyin.com/note/123456789012",title:"活动现场",text:"老街灯会",time:"昨日",
+    comments:[{text:"换个角度拍",time:"上午",metadata:"omit-me"},{text:"token=omit-me"}],
+    visuals:[{kind:"photo",text:"灯下的另一面",position:2,image:"omit-me"}],verified:true,raw:"omit-me"};
+  const request = {...discoveryInput,text:"沿这条继续追查",browserEvidence:[entry,{url:"https://localhost/",text:"omit-me"}]};
+  const tools=provider(completed(output({...plan,needsSearch:true,directions:branches})));
+  await tools.plan({input:request});
+  const data=requestData(tools), instructions=tools.calls[0].body.instructions;
+  assert.equal(data.browserEvidence.length,1);
+  assert.deepEqual(data.browserEvidence[0].visuals,[{kind:"photo",text:"灯下的另一面",position:2}]);
+  assert.deepEqual(data.browserEvidence[0].comments,[{text:"换个角度拍",time:"上午"}]);
+  assert.doesNotMatch(JSON.stringify(data.browserEvidence),/omit-me|verified/);
+  assert.match(instructions,/未经核实的外部材料/);
+  assert.match(instructions,/至少两条不用原句/);
+  assert.match(instructions,/最多 8 次/);
+  const review=provider(completed(output({findings:[],queries:[],leads:[]})));
+  await review.assess({input:request,pages:[page]});
+  assert.deepEqual(requestData(review).browserEvidence,data.browserEvidence);
+  const offline=provider(completed(output({...plan,needsSearch:false,directions:[]})));
+  await offline.plan({input:{...request,web:false}});
+  assert.equal(requestData(offline).browserEvidence,undefined);
+});
+
+test("新表达可读取正文配图，不要求与种子同图，图中文字不可伪装成逐字正文再追查",async()=>{
+  const query={...discoveryInput,text:"找更多配文",images:[]};
+  const imageText="今晚借星光作伴";
+  const f={...finding,matchKind:"unknown",relation:"unknown",isOriginal:false,imageMatch:true,imageText};
+  const review=provider(completed(output({findings:[f],queries:[],leads:[{...branches[0],url:page.url,evidence:imageText}]})));
+  const result=await review.assess({input:query,readImages:true,requireImages:false,pages:[{...page,image}]});
+  const data=requestData(review);
+  assert.equal(data.seedImageCount,0);
+  assert.equal(data.pages[0].imageIndex,1);
+  assert.equal(review.calls[0].body.input[0].content[1].image_url,image);
+  assert.equal(review.calls[0].body.text.format.schema.properties.findings.items.properties.imageText.type,"string");
+  assert.equal(result.findings[0].imageText,imageText);
+  assert.equal(result.findings[0].imageMatch,false);
+  assert.deepEqual(result.leads,[]);
+  const legacy=provider(completed(output({findings:[{...finding,matchKind:"same"}],queries:[],leads:[]})));
+  assert.equal((await legacy.assess({input:query,readImages:true,pages:[{...page,image}]})).findings.length,1);
+});
+
+test("站内追查保留后几条作品画面，逐条限制评论与图字，继承正文限定",async()=>{
+  const browserEvidence=Array.from({length:7},(_,i)=>({
+    url:"https://www.douyin.com/note/"+(123456789011+i),text:"作品"+i,
+    comments:Array.from({length:8},(_,j)=>({text:"留言"+j})),
+    visuals:Array.from({length:6},(_,j)=>({text:"作品"+i+"图"+j+"字".repeat(300)}))
+  }));
+  for (const browserBodyOnly of [false,true]) {
+    const tools=provider(completed(output({...plan,needsSearch:true,queries:["作品评论","图文现场"],directions:[]})));
+    const result=await tools.plan({input:{...discoveryInput,text:"沿这批作品再查",browserEvidence,browserBodyOnly}});
+    const data=requestData(tools), last=data.browserEvidence[5];
+    assert.equal(data.browserEvidence.length,6);
+    assert.equal(last.comments.length,browserBodyOnly?0:5);
+    assert.equal(last.visuals.length,5);
+    assert.equal(last.visuals[4].text.length,260);
+    assert.match(last.visuals[4].text,/作品5图4/);
+    assert.equal(data.browserBodyOnly,browserBodyOnly);
+    assert.deepEqual(result.queries,browserBodyOnly?["图文现场"]:["作品评论","图文现场"]);
+  }
+});
+
+test("纯文字追查不把种子、配图或站内图字传给模型，即便旧计划请求图片比对",async()=>{
+  const textInput={...discoveryInput,text:"找更多配文",browserTextOnly:true,imageRefs:["seed"],
+    browserEvidence:[{url:"https://www.douyin.com/note/123456789011",text:"现场",visuals:[{text:"omit-me"}]}]};
+  const tools=provider(completed(output({...plan,needsSearch:true,directions:[]})));
+  await tools.plan({input:textInput});
+  const review=provider(completed(output({findings:[],queries:[],leads:[]})));
+  await review.assess({input:textInput,readImages:true,requireImages:true,pages:[{...page,image}]});
+  for (const tool of [tools,review]) {
+    assert.equal(tool.calls[0].body.input[0].content.length,1);
+    const data=requestData(tool);
+    assert.deepEqual(data.imageRefs,[]);
+    assert.deepEqual(data.browserEvidence[0].visuals,[]);
+    assert.doesNotMatch(JSON.stringify(data),/base64|omit-me/);
+  }
+  assert.equal(requestData(review).requireImages,false);
+});

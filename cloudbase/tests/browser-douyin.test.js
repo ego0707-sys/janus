@@ -16,6 +16,7 @@ function node(tag, attrs = {}, ...items) {
     nodeType:1, tagName:tag.toUpperCase(), parentElement:null, childNodes:[],
     getAttribute:name => attrs[name] ?? null,
     getClientRects:() => [1],
+    getBoundingClientRect:() => ({left:0,top:0,right:0,bottom:0,width:0,height:0}),
     checkVisibility:() => !attrs.invisible,
     scrollIntoView() {},
     matches(selectors) {
@@ -66,7 +67,7 @@ function browser(routes) {
     async evaluate(fn,arg) {
       this.reads++;
       const output = vm.runInNewContext("(" + fn.toString() + ")(arg)",{
-        arg, document:route.dom, location:new URL(current), URL
+        arg, document:route.dom, location:new URL(current), URL, innerWidth:1000, innerHeight:720
       });
       return JSON.parse(JSON.stringify(output));
     },
@@ -297,4 +298,186 @@ test("the Douyin inline search login heading pauses before reading any fallback 
   assert.equal(r.status,"login");
   assert.deepEqual(p.urls,[search]);
   assert.equal(p.waits,0);
+});
+
+test("work H1, public timestamp and comment text are isolated from related headings, nicknames and hidden replies", async () => {
+  const dom = documentWith(
+    e("related-video",node("h1",{},"推荐文案")),
+    node("header",{},node("h1",{},"站点名称")),
+    node("div",{"data-video-id":third.split("/").pop()},node("h1",{},"另一个作品")),
+    node("article",{},node("h1",{},node("span",{},"作品中的原话"),node("a",{href:"/user/private"},"姓名")),
+      node("time",{},"2026-03-22 12:45")),
+    node("div",{class:"comment-list"},
+      node("div",{class:"comment-item"},node("a",{href:"/user/private"},"匿名用户"),
+        node("p",{class:"comment-text"},"公开评论原文"),node("time",{},"3小时前 · 北京")),
+      node("div",{class:"comment-item",hidden:true},e("comment-content","不可见"))));
+  const p = browser({[video]:{dom}});
+  const reply = await scan(p,{urls:[video]});
+  assert.deepEqual(reply.results,[{url:video,title:"作品中的原话",text:"作品中的原话",time:"2026-03-22 12:45",
+    comments:[{text:"公开评论原文",time:"3小时前"}]}]);
+  dom.add(node("h1",{},"无法区分的第二个标题"));
+  assert.equal((await scan(p,{urls:[video]})).status,"restricted");
+});
+
+test("search can read another visible result page while excluding earlier URLs and respecting the requested limit", async () => {
+  const area = e("search-result",card(video),card(note));
+  const p = browser({[search]:{dom:documentWith(area)},[note]:{dom:content()},[third]:{dom:content()}});
+  p.waitForTimeout = () => { area.add(card(third)); area.add(card(other)); };
+  const result = await scan(p,{query,bodyOnly:true,limit:2,excludeUrls:[video]});
+  assert.deepEqual(p.urls,[search,note,third]);
+  assert.deepEqual(result.candidates.map(c => c.url),[note,third]);
+  assert.deepEqual(result.results.map(r => r.url),[note,third]);
+});
+
+function media(tag,left,top,width,height) {
+  const el = node(tag);
+  el.getBoundingClientRect = () => ({left,top,width,height,right:left+width,bottom:top+height});
+  Object.defineProperty(el,"currentSrc",{get(){throw Error("must not read source URLs");}});
+  return Object.assign(el,tag === "video" ?
+    {videoWidth:1000,videoHeight:600,readyState:4,currentTime:1.5,paused:false} :
+    {naturalWidth:800,naturalHeight:500,complete:true});
+}
+function surface(...items) {
+  const dom = documentWith(...items);
+  dom.elementFromPoint = (x,y) => dom.querySelectorAll("img,video").find(el => {
+    const r = el.getBoundingClientRect();
+    return x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+  });
+  return dom;
+}
+
+test("only visible work and comment images reach local OCR; gallery movement stays inside the same work and five-clip cap", async () => {
+  const next = node("button",{"aria-label":"下一张"});
+  const dom = surface(node("h1",{},"图集正文"),e("note-images",media("img",32,50,420,280),next),
+    e("comment-list",e("comment-item",e("comment-image",media("img",650,80,120,110)),e("comment-text","带图评论"),
+      e("comment-avatar",media("img",600,400,80,80)))),
+    e("related",e("note-images",media("img",800,80,160,100))));
+  const p = browser({[note]:{dom}});
+  let moved = 0;
+  next.click = () => { moved++; };
+  const observed = [], validation = [];
+  const result = await scan(p,{urls:[note],readVisuals:async (_, {targets,validateTarget})=>{
+    for (const t of targets) { observed.push(t); validation.push(await validateTarget(t)); }
+    return [...targets.map(t => ({...t,text:"识别的" + t.position})),{kind:"commentImage",position:"伪造位置",text:"不可收录"}];
+  }});
+  assert.equal(moved,3);
+  assert.equal(observed.length,5);
+  assert.deepEqual(observed[0].clip,{x:32,y:50,width:420,height:280});
+  assert.deepEqual(observed[1].clip,{x:650,y:80,width:120,height:110});
+  assert.deepEqual(validation,[true,true,true,true,true]);
+  assert.deepEqual(result.results[0].visuals.map(v=>v.kind),["image","commentImage","image","image","image"]);
+  assert.doesNotMatch(JSON.stringify(result),/伪造位置|不可收录|"clip"/);
+});
+
+test("paused or playing video is sampled without seeking, playing, downloading or changing volume", async () => {
+  for (const paused of [true,false]) {
+    const frame = media("video",10,10,480,280);
+    frame.paused = paused;
+    let seconds = 1.5;
+    Object.defineProperty(frame,"currentTime",{get:()=>seconds,set:() => assert.fail("seek")});
+    const dom = surface(e("video-player",frame),e("comment-list",e("comment-item",e("comment-image",media("img",600,200,120,100)))));
+    const p = browser({[video]:{dom}});
+    p.waitForTimeout = () => { if (!paused) seconds++; };
+    const seen = [];
+    const result = await scan(p,{urls:[video],bodyOnly:true,readVisuals:async (_, {targets})=>{
+      seen.push(...targets);
+      return targets.map(t => ({...t,text:"字幕" + t.position}));
+    }});
+    assert.equal(result.status,"done");
+    assert.equal(result.results[0].text,"");
+    assert.equal(result.candidates[0].url,video);
+    assert.equal(seen.length,paused ? 1 : 5);
+    assert.ok(seen.every(t => t.kind === "frame"));
+    assert.equal(result.results[0].visuals[0].position,"视频 1.5 秒");
+    assert.deepEqual(result.results[0].comments,[]);
+  }
+});
+
+test("overlay, off-screen, hidden and wrong-work images cannot be captured, and login mid-capture stops reading", async () => {
+  const a = media("img",60,80,240,240), other = media("img",400,80,240,240);
+  const dom = surface(e("video-desc","原页正文"),e("work-image",a),e("work-image",media("img",20,740,240,240)),
+    node("div",{hidden:true},e("work-image",media("img",400,400,240,240))),
+    node("div",{"data-video-id":third.split("/").pop()},e("work-image",other)));
+  const p = browser({[video]:{dom}});
+  const point = dom.elementFromPoint;
+  dom.elementFromPoint = (x,y) => x === 180 && y === 200 ? node("span") : point(x,y);
+  let called = 0;
+  await scan(p,{urls:[video],bodyOnly:true,readVisuals:async () => {called++;}});
+  assert.equal(called,0);
+  dom.elementFromPoint = point;
+  let valid;
+  const result = await scan(p,{urls:[video,third],bodyOnly:true,readVisuals:async (_, {targets,validateTarget})=>{
+    dom.add(e("login-panel"));
+    valid = await validateTarget(targets[0]);
+    return [{...targets[0],text:"不可收录"}];
+  }});
+  assert.equal(valid,false);
+  assert.equal(result.status,"login");
+  assert.deepEqual(result.results,[]);
+  assert.equal(p.url(),video);
+});
+
+test("the public detail layout waits for a lazy player before scrolling to load comments and their images", async () => {
+  const list = e("comment-list"), player = e("player-container");
+  const dom = surface(e("video-detail",player,e("detail-video-info",node("h1",{},"公开正文"),
+    e("detail-video-publish-time","发布时间 2026年12月12日 19:25")),list));
+  const frame = media("video",72,72,796,459);
+  const observed = [];
+  list.scrollIntoView = () => {
+    observed.push("scroll");
+    list.add(e("comment-item",e("comment-content","公开留言"),e("comment-image",media("img",32,570,120,110))));
+  };
+  const p = browser({[video]:{dom}});
+  p.waitForTimeout = () => {
+    if (++p.waits === 3) player.add(frame);
+    if (p.waits > 3) frame.currentTime++;
+  };
+  const reply = await scan(p,{urls:[video],readVisuals:async (_, {targets,validateTarget})=>{
+    for (const t of targets) observed.push(await validateTarget(t) ? t.kind : "invalid");
+    return targets.map(t => ({...t,text:t.position}));
+  }});
+  assert.equal(reply.status,"done");
+  assert.deepEqual(observed,["frame","frame","frame","frame","scroll","commentImage"]);
+  assert.equal(reply.results[0].visuals.length,5);
+  assert.equal(reply.results[0].time,"2026年12月12日 19:25");
+  assert.deepEqual(reply.results[0].comments,[{text:"公开留言",time:""}]);
+});
+
+test("a login article blocks media until an explicit resume, including when OCR throws", async () => {
+  const gate = node("article",{id:"douyin_login_panel"},node("input"));
+  const dom = surface(e("video-desc","作品正文"),e("player-container",media("video",60,80,240,240)),comments());
+  const p = browser({[video]:{dom}});
+  const reply = await scan(p,{urls:[video,third],readVisuals:async () => {
+    dom.add(gate);
+    throw Error("local OCR failure");
+  }});
+  assert.equal(reply.status,"login");
+  assert.deepEqual(reply.results,[]);
+  assert.deepEqual(p.urls,[video]);
+  const checks = p.reads;
+  assert.equal((await scan(p,{resume:true})).status,"login");
+  assert.equal(p.reads,checks+1);
+  dom.childNodes.pop();
+  const resumed = await scan(p,{resume:true});
+  assert.equal(resumed.status,"done");
+  assert.equal(resumed.results[0].comments.length,2);
+  assert.deepEqual(p.urls,[video]);
+});
+
+test("comment-only evidence needs a visible, explicitly matching owner and is always a candidate", async () => {
+  const own = {"data-aweme-id":video.split("/").pop()};
+  const p = browser({[video]:{dom:documentWith(node("article",own,comments()))}});
+  const reply = await scan(p,{urls:[video]});
+  assert.equal(reply.status,"done");
+  assert.deepEqual(reply.candidates,[{url:video,title:""}]);
+  assert.equal(reply.results[0].comments.length,2);
+  assert.equal(reply.results[0].text,"");
+  assert.equal(reply.results[0].title,"");
+  assert.deepEqual((await scan(p,{urls:[video],bodyOnly:true})).results,[]);
+  for (const dom of [documentWith(comments()),documentWith(node("article",{...own,hidden:true},comments())),
+    documentWith(e("recommend",node("article",own,comments()))),
+    documentWith(node("article",{"data-video-id":third.split("/").pop()},comments()))]) {
+    const b = browser({[video]:{dom}});
+    assert.deepEqual((await scan(b,{urls:[video],readVisuals:async () => []})).results,[]);
+  }
 });

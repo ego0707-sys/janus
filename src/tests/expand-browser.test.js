@@ -16,16 +16,17 @@ const report = {status:"done",reason:"已读公开正文",results:[
   candidates:[{url:second,title:"候选二"}]};
 const cloudSaves = p => p.calls.filter(c=>c.data.action === "saveBrowserReport");
 const transport = result => ({ok:true,json:async()=>result});
-async function open({message=answer,uid="one",session=new Map(),restored=false,request,save}={}) {
+async function open({message=answer,uid="one",session=new Map(),restored=false,request,save,cap={},submit}={}) {
   const local = [];
   const p = page(data=>{
-    if (data.action==="capabilities") return {ok:true,version:"expand-v1",models:["gpt"],web:true,searchMode:"auto"};
+    if (data.action==="capabilities") return {ok:true,version:"expand-v1",models:["gpt"],web:true,searchMode:"auto",...cap};
     if (data.action==="expand_list") return {ok:true,messages:[]};
     if (data.action==="list") return {ok:true,threads:[thread,other]};
     if (data.action==="get") return data.threadId===thread.id ?
       {ok:true,thread,messages:[{role:"member",text:"找找还有没有其他话术",runId},message]} :
       {ok:true,thread:other,messages:[{role:"reply",text:"其他对话的回答"}]};
     if (data.action==="saveBrowserReport") return save ? save(data) : {ok:true,report:data.report};
+    if (data.action==="submit" && submit) return submit(data);
     return {ok:false};
   },uid);
   p.ctx.sessionStorage={getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)};
@@ -221,4 +222,198 @@ test("cancel, navigation and sign-out clear polling and cannot leak a late local
     assert.equal(cloudSaves(p).length,0);
     assert.doesNotMatch(p.transcript(),/一条可见评论|画面中的另一句文案/);
   }
+});
+
+const followPrompt = "根据已保存的站内核查材料继续扩线，沿新发现的表达查找并核实其他公开样本";
+const cap = {browserFollowup:true,models:["gpt","grok"]};
+const saved = {...answer,requestedModel:"gpt",browserReport:report};
+const submits = p => p.calls.filter(c=>c.data.action === "submit").map(c=>c.data);
+
+test("multi-query tasks show actual searches and bounded, attributed visual excerpts before opt-in saving",async()=>{
+  const urls=Array.from({length:20},(_,i)=>url.slice(0,-2)+(i+10));
+  const queries=["检索词甲","检索词乙","检索词丙"];
+  const message={...answer,requestedModel:"gpt",browserTask:{...task,queries,urls:urls.slice(0,6)}};
+  const visuals=[
+    {kind:"__proto__",text:"未知来源"},
+    {kind:"frame",text:"<img src=x>",position:"00:06",image:"raw pixels"},
+    {kind:"image",text:"封面文字",position:"第 1 张"},
+    {kind:"commentImage",text:"评论图文字",position:"<svg>"},
+    {kind:"image",text:"图".repeat(262),position:"位".repeat(41)},
+    {kind:"frame",text:"第五条"},
+    {kind:"image",text:"越界文字"}
+  ];
+  const p=await open({message,cap,request:()=>({status:"restricted",queries:queries.slice(0,2),
+    results:urls.slice(0,7).map((u,i)=>i===0?{url:u,visuals}:i===1?{url:u,comments:[{text:"只有评论"}]}:{url:u,text:"公开正文"}),
+    candidates:urls.slice(7).map((u,i)=>({url:u,title:"候选作品"+i}))})});
+  assert.match(p.transcript(),/检索词 · 检索词甲、检索词乙、检索词丙.*只在本机识别图中文字，不上传原图，点保存后写入对话/s);
+  await p.run("start");
+  assert.deepEqual(p.local[0].body.queries,queries);
+  assert.equal(p.local[0].body.query,queries[0]);
+  assert.deepEqual(p.local[0].body.urls,urls.slice(0,6));
+  assert.match(p.transcript(),/实际检索词 · 检索词甲、检索词乙.*视频画面文字 · 00:06.*&lt;img src=x&gt;.*作品配图文字.*封面文字.*评论配图文字 · &lt;svg&gt;.*评论图文字.*第五条.*只有评论.*候选作品11/s);
+  assert.doesNotMatch(p.transcript(),/检索词丙|<img src=x>|<svg>|未知来源|raw pixels|越界文字|候选作品12|据此追查/);
+  await p.run("follow");
+  assert.equal(p.el("expand-input").value,"");
+  assert.doesNotMatch(JSON.stringify([...p.session,...p.store,...p.calls]),/封面文字|评论图文字|第五条|只有评论/);
+  await p.run("save");
+  const payload=cloudSaves(p)[0].data.report;
+  assert.deepEqual(payload.queries,queries.slice(0,2));
+  assert.equal(payload.results.length,6);
+  assert.equal(payload.results[0].visuals.length,5);
+  assert.deepEqual(payload.results[0].visuals[0],{kind:"frame",text:"<img src=x>",position:"00:06"});
+  assert.equal(payload.results[0].visuals[3].text.length,260);
+  assert.equal(payload.results[0].visuals[3].position.length,40);
+  assert.equal(payload.results[1].comments[0].text,"只有评论");
+  assert.equal(payload.candidates.length,12);
+  assert.match(p.transcript(),/已保存.*据此追查/s);
+  assert.equal(submits(p).length,0);
+});
+
+test("body-only inspection excludes both comment text and comment images from previews, history and saves",async()=>{
+  const message={...answer,browserTask:{...task,bodyOnly:true}};
+  const mixed={...report,queries:[],results:[{...report.results[0],text:"",visuals:[
+    {kind:"commentImage",text:"评论图片"},{kind:"frame",text:"视频字幕"}]},
+    {url:second,comments:[{text:"评论正文"}],visuals:[{kind:"commentImage",text:"另一条评论图片"}]}]};
+  const p=await open({message,request:()=>mixed});
+  await p.run("start");
+  assert.equal(p.local[0].body.bodyOnly,true);
+  await p.run("save");
+  const payload=cloudSaves(p)[0].data.report;
+  assert.equal(payload.queries,undefined);
+  assert.equal(payload.results.length,1);
+  assert.deepEqual(payload.results[0].visuals,[{kind:"frame",text:"视频字幕",position:""}]);
+  assert.doesNotMatch(JSON.stringify(payload),/评论图片|一条可见评论|评论正文/);
+  const history=await open({message:{...message,browserReport:mixed}});
+  for (const view of [p,history]) {
+    assert.match(view.transcript(),/视频字幕/);
+    assert.doesNotMatch(view.transcript(),/评论图片|一条可见评论|评论正文|评论配图文字/);
+  }
+});
+
+test("following a saved report requires separate consent on send, uses only the originating run reference",async()=>{
+  const p=await open({message:saved,cap,submit:()=>({ok:false,error:"browser_unavailable"})});
+  assert.match(p.transcript(),/据此追查.*确认发送后.*云端模型/s);
+  await p.run("follow");
+  assert.equal(p.local.length,0);
+  assert.equal(submits(p).length,0);
+  assert.equal(p.el("expand-input").value,followPrompt);
+  assert.match(p.el("ex-attachments").innerHTML,/抖音站内核查材料.*取消接续调查/);
+  assert.match(p.el("ex-mode").textContent,/发送即授权云端模型.*GPT.*读取本轮已保存的站内材料/);
+  for (const id of ["expand-input","[data-expand-send]"]) assert.equal(p.el(id)["aria-describedby"],"ex-mode");
+  assert.equal(p.el('[data-ex="pick"]').disabled,true);
+  assert.equal(p.el('[data-ex="attach"]').disabled,true);
+  p.act("send");await tick();
+  const [submitted]=submits(p);
+  assert.deepEqual(submitted,{action:"submit",text:followPrompt,threadId:thread.id,continueRunId:runId,
+    sourceIndex:-1,useBrowserReport:true,images:[],clueIds:[],requestId:submitted.requestId,searchWeb:"auto",model:"gpt"});
+  assert.match(p.el("ex-status").innerHTML,/切回本轮原模型/);
+  assert.equal(p.el("expand-input").value,followPrompt);
+});
+
+test("an edited or detached prompt cannot silently authorize saved materials; unrelated drafts stay intact",async()=>{
+  const p=await open({message:saved,cap});
+  p.draft("独立问题");
+  await p.run("follow");
+  assert.equal(p.el("expand-input").value,"独立问题");
+  p.draft("");
+  await p.run("follow");
+  p.act("detach-source");
+  assert.equal(p.el("expand-input").value,"");
+  assert.equal(p.el("expand-input")["aria-describedby"],undefined);
+  await p.run("follow");
+  p.draft("我修改了问题");
+  assert.doesNotMatch(p.el("ex-attachments").innerHTML,/抖音站内核查材料/);
+  assert.match(p.el("ex-status").innerHTML,/已取消/);
+  p.draft(followPrompt);
+  p.act("send");await tick();
+  assert.equal(submits(p).length,1);
+  assert.equal(submits(p)[0].useBrowserReport,undefined);
+  assert.equal(submits(p)[0].continueRunId,undefined);
+});
+
+test("browser follow-up is capability gated, never uses links alone, another account, thread or model",async()=>{
+  for (const config of [{message:saved},{message:saved,cap:{...cap,searchMode:"manual"}},
+    {cap,message:{...saved,browserReport:{...report,results:[]}}}]) {
+    const p=await open(config);
+    assert.doesNotMatch(p.transcript(),/据此追查/);
+    await p.run("follow");p.act("send");await tick();
+    assert.equal(submits(p).length,0);
+  }
+  for (const config of [{message:saved,cap:{...cap,web:false}},{message:{...saved,requestedModel:"grok"},cap}]) {
+    const p=await open(config);
+    await p.run("follow");
+    assert.equal(p.el("expand-input").value,"");
+    assert.match(p.el("ex-status").innerHTML,/切回本轮原模型/);
+  }
+  const p=await open({message:saved,cap});
+  await p.run("follow");
+  p.act("choose","grok");p.act("send");await tick();
+  assert.equal(p.el("[data-expand-send]").disabled,true);
+  assert.match(p.el("ex-mode").textContent,/切回本轮原模型/);
+  p.act("choose","gpt");
+  assert.equal(p.el("[data-expand-send]").disabled,false);
+  p.act("open","v1-"+other.id);await tick();
+  assert.equal(p.el("expand-input").value,"");
+  await p.run("follow");p.act("send");await tick();
+  p.act("open","v1-"+thread.id);await tick();
+  assert.equal(p.el("expand-input").value,followPrompt);
+  p.ctx.currentUser={uid:"someone-else"};
+  p.act("send");await tick();
+  assert.equal(submits(p).length,0);
+});
+
+test("a refreshed route cannot inherit report consent even when its model name is unchanged",async()=>{
+  const option={id:"gpt",model:"gpt-test",web:true,revision:"a".repeat(64)};
+  const config={...cap,models:["gpt"],modelOptions:[option]};
+  const p=await open({message:{...saved,requestedVersion:"gpt-test"},cap:config});
+  await p.run("follow");
+  option.revision="b".repeat(64);
+  p.act("model");await tick();p.act("choose","gpt");
+  p.act("send");await tick();
+  assert.equal(submits(p).length,0);
+  assert.equal(p.el("[data-expand-send]").disabled,true);
+  assert.match(p.el("ex-mode").textContent,/原配置已变更/);
+  config.browserFollowup=false;
+  p.act("model");await tick();
+  assert.doesNotMatch(p.transcript(),/据此追查/);
+  assert.equal(p.el("[data-expand-send]").disabled,true);
+});
+
+test("public page image text remains a single pending excerpt with a reviewable source, outside verified citations",async()=>{
+  const imageText="配图中的待核原句";
+  const message={...answer,browserTask:undefined,sources:[{url,title:"公开来源",verified:false,kind:"pending",
+    imageText,evidence:"原页配图文字（待人工复查）"+imageText,evidenceRunId:runId,evidenceIndex:0}]};
+  const p=await open({message});
+  assert.equal(p.transcript().split(imageText).length,2);
+  assert.match(p.transcript(),/待复核.*公开来源.*原页配图文字（待人工复查）.*data-ex="photos"/s);
+  assert.doesNotMatch(p.transcript(),/核实来源|已核实原帖|抖音站内核查/);
+});
+
+test("text-only tasks never preview, save or restore visual text, independently of comment access",async()=>{
+  const visuals=["image","frame","commentImage"].map(kind=>({kind,text:"不应读取"+kind}));
+  const mixed={...report,candidates:[],results:[{...report.results[0],text:"纯文字正文",visuals},
+    {url:second,title:"仅有视觉内容",visuals}]};
+  for (const bodyOnly of [false,true]) {
+    const message={...answer,browserTask:{...task,textOnly:true,bodyOnly}};
+    const p=await open({message,request:()=>mixed});
+    assert.match(p.transcript(),/本次只看文字，不识别图片或视频画面/);
+    assert.doesNotMatch(p.transcript(),/只在本机识别图中文字|正文和画面/);
+    await p.run("start");
+    assert.equal(p.local[0].body.textOnly,true);
+    assert.equal(p.local[0].body.bodyOnly,bodyOnly);
+    assert.match(p.transcript(),/本次只看文字.*纯文字正文/s);
+    assert.doesNotMatch(p.transcript(),/仅有视觉内容|不应读取|ex-visuals/);
+    await p.run("save");
+    const payload=cloudSaves(p)[0].data.report;
+    assert.equal(payload.results.length,1);
+    assert.equal(payload.results[0].comments.length,bodyOnly ? 0 : 1);
+    assert.doesNotMatch(JSON.stringify(payload),/visuals|不应读取|仅有视觉内容/);
+    const history=await open({message:{...message,browserReport:mixed}});
+    assert.doesNotMatch(history.transcript(),/仅有视觉内容|不应读取|ex-visuals/);
+    assert.equal(history.transcript().includes("一条可见评论"),!bodyOnly);
+  }
+  const ordinary=await open({message:{...answer,browserTask:{...task,textOnly:false}},request:()=>mixed});
+  await ordinary.run("start");
+  assert.equal(Object.hasOwn(ordinary.local[0].body,"textOnly"),false);
+  assert.match(ordinary.transcript(),/视频画面文字/);
 });

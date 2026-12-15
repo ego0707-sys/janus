@@ -6,6 +6,7 @@ const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
 const { createInspector } = require("./inspect");
 const { selectExperience } = require("./learning");
+const { followupText, textOnly } = require("./browser");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -61,7 +62,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
       let materials;
       try {
-        materials = await load({ ...input, vision:provider.vision }, signal);
+        materials = await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
       } catch (error) {
         // A direct answer can use the submitted material in isolation. Catalog
         // questions and any attempt to report new findings still require a valid snapshot.
@@ -93,9 +94,9 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const reply = await investigate({
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
           catalogSnapshotOnly:!!materials.catalogSnapshotOnly,
-          images:provider.vision ? materials.images : [], imageRefs:provider.vision ? materials.imageRefs : [] },
+          images:provider.vision && !textOnly(input) ? materials.images : [], imageRefs:provider.vision && !textOnly(input) ? materials.imageRefs : [] },
         history, catalog:materials.catalog, skills:selected?.skills || confirmed.slice(0,5),
-        tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && args.requireImages }) }, deadlineMs,
+        tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && !textOnly(input) && args.requireImages }) }, deadlineMs,
         onProgress:({ message }) => message ? store.progress(job, message).catch(() => {}) : undefined
       });
       if (!reply || !reply.text) throw new Error();
@@ -122,7 +123,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     if (before != null && (!Number.isSafeInteger(before) || before < 0)) return invalid;
     switch (action) {
       case "capabilities":
-        return { ok:true, version:"expand-v1", ...capabilities(env) };
+        return { ok:true, version:"expand-v1", browserFollowup:true, ...capabilities(env) };
       case "list": return store.list(uid, before);
       case "get": return store.get(uid, threadId, before);
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
@@ -142,6 +143,12 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         if (event.continueRunId !== undefined || event.sourceIndex !== undefined) {
           input.continueRunId = event.continueRunId;
           input.sourceIndex = event.sourceIndex;
+        }
+        if (event.useBrowserReport !== undefined && typeof event.useBrowserReport !== "boolean") return invalid;
+        if (event.useBrowserReport) {
+          if (!input.web || !input.autoSearch || !input.continueRunId || input.sourceIndex !== -1 ||
+              input.images.length || input.clueIds.length || input.text !== followupText) return invalid;
+          input.useBrowserReport = true;
         }
         return store.submit(uid, requestId, threadId, {
           ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,

@@ -13,7 +13,8 @@ test('RAD-519 uses the repository material, official dispatch and identical evid
   assert.equal(report.sameOutput,true);
   const [direct,native] = report.runs;
   assert.equal(direct.nativeDispatch,null);
-  assert.deepEqual(native.nativeDispatch,{plan:1,search:2,inspect:2,assess:2});
+  assert.deepEqual(report.budget,{plan:1,search:8,inspect:12,assess:3});
+  assert.deepEqual(native.nativeDispatch,{plan:1,search:4,inspect:2,assess:2});
   assert.deepEqual(direct.calls,native.nativeDispatch);
   assert.deepEqual(direct.review,native.review);
   assert.deepEqual(native.pages,{readable:1,comments:1,restricted:1,failed:0});
@@ -41,7 +42,7 @@ test('both paths accept in-memory HTTP and inspector adapters and do not emit se
   });
   assert.equal(report.runs[0].path,'harness');
   assert.equal(report.sameOutput,true);
-  assert.equal(seen.length,10);
+  assert.equal(seen.length,14);
   assert.ok(seen.every(Boolean));
   assert.deepEqual(report.runs[0].reportedTokens,{input:30,output:15,reported:3});
   assert.equal(report.runs[0].review[0].evidence,'遍身罗绮者，不是养蚕人');

@@ -16,6 +16,12 @@ const notebook = (db, uid) => doc(db, "quota", hash("feedback",uid));
 const validIndex = index => Number.isSafeInteger(index) && index >= -1;
 const reviewable = (r, index) => r?.reply?.discovery && r.reply.needsSearch &&
   (index === -1 || !!r.reply.sources?.[index]);
+const canUseReport = (input,parent) => input.useBrowserReport && input.continueRunId === parent.id &&
+  input.sourceIndex === -1 && input.web && parent.input.web && !staysOffline(input,parent) &&
+  parent.reply.browserTask && parent.browserReport?.results?.length &&
+  parent.input.route === input.route && parent.input.model === input.model;
+// Browser reports are shown in the owner's history but are not model history.
+const modelHistory = runs => messages(runs).map(({browserReport,...message})=>message);
 
 function missingDocument(err) {
   if (!err || typeof err !== "object") return false;
@@ -150,6 +156,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
         const parent = await read(doc(tx, "runs", input.continueRunId || t.runId));
         if (parent?.uid !== uid || parent.threadId !== tid || !parent.reply) return denied;
         if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
+        if (input.useBrowserReport && !canUseReport(input,parent)) return {ok:false,error:"browser_unavailable"};
         if (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId) {
           link.parentId = parent.id;
           link.rootId = parent.rootId || parent.id;
@@ -213,8 +220,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
       if (run?.uid!==uid || run.threadId!==threadId) return denied;
       const task=run.reply?.browserTask;
       if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
-      const clean=cleanReport(report,task.bodyOnly);
-      if (!clean || Buffer.byteLength(JSON.stringify(clean))>42000) return invalid;
+      const clean=cleanReport(report,task.bodyOnly,false,task.textOnly);
+      if (!clean || Buffer.byteLength(JSON.stringify(clean))>96000 ||
+          clean.queries?.some((q,i) => q !== (task.queries || [task.query])[i])) return invalid;
       if (run.browserReport) {
         return run.browserDigest===hash(clean) ? {ok:true,report:run.browserReport} : {ok:false,error:"conflict"};
       }
@@ -269,7 +277,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     const current = rows.pop();
     if (current?.id !== job.runId) throw new Error("missing run");
     const input = { ...current.input, images:await images(job.uid, current) };
-    const result = { input, history:messages(rows) };
+    const result = { input, history:modelHistory(rows) };
     if (!current.parentId) return result;
     const saved = new Map(rows.map(r => [r.id, r]));
     async function earlier(id) {
@@ -285,10 +293,18 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     while (saved.has(chain[0].parentId) && chain.length < pageSize) chain.unshift(saved.get(chain[0].parentId));
     // Branching from an older answer must not inherit unrelated later turns.
     if (chain[0].id !== root.id) chain.unshift(root);
-    result.history = messages(chain);
+    result.history = modelHistory(chain);
     result.rootId = root.id;
     input.continuation = continuation(parent, root, source, chain, input.text);
     if (current.offline) input.web = false;
+    if (input.useBrowserReport) {
+      if (!canUseReport(input,parent)) throw Error("unavailable report");
+      const report = cleanReport(parent.browserReport,parent.reply.browserTask.bodyOnly,false,parent.reply.browserTask.textOnly);
+      if (!report?.results.length) throw Error("missing report");
+      input.browserEvidence = report.results;
+      if (parent.reply.browserTask.bodyOnly) input.browserBodyOnly = true;
+      if (parent.reply.browserTask.textOnly) input.browserTextOnly = true;
+    }
     input.clueIds = [...new Set([...input.clueIds,...root.input.clueIds])].slice(0,3);
     if (!input.images.length && root.parts) {
       if (root.input.route === input.route && root.input.model === input.model) input.images = await images(job.uid,root);

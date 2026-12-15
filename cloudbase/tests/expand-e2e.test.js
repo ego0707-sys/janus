@@ -271,7 +271,16 @@ test("RAD-519 with a catalog photo and echoed lessons still searches, distinguis
   const done = await api.dispatch(user,{action:"execute",threadId});
   assert.equal(calls.filter(c=>c.kind==="plan").length,1);
   assert.equal(calls[0].body.input[0].content[1].image_url===picture,true);
-  assert.deepEqual(calls.filter(c=>c.kind==="search").map(c=>c.body.query),[query]);
+  // A single plan branch still needs complementary searches for an open
+  // request. Keep the provider's original query and the site constraint.
+  const searches = calls.filter(c=>c.kind==="search").map(c=>c.body.query);
+  assert.ok(searches.some(q=>q.replace(/^site:\S+\s+/,"")===query));
+  assert.match(searches[0],/图片|改图|二创/);
+  assert.doesNotMatch(searches[0],/site:|遍身罗绮者/);
+  assert.equal(searches.length,3);
+  assert.equal(new Set(searches).size,3);
+  assert.ok(searches.some(q=>q.startsWith("site:douyin.com ")));
+  assert.equal(searches.filter(q=>!q.includes("遍身罗绮者")).length,2);
   assert.equal(done.thread.status,"done");
   const m = done.messages.at(-1);
   assert.equal(m.searchUsed,true);

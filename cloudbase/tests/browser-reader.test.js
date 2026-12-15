@@ -124,3 +124,116 @@ test("only owner can explicitly save one report; restoration keeps original veri
   assert.equal(message.sources.length,0);
   assert.doesNotMatch(JSON.stringify(message),/private|cookie/);
 });
+
+test("site searches reserve space for each term, pause without losing earlier works and deduplicate work IDs",async t=>{
+  const second=url.replace("1234","2234"),third=url.replace("1234","3234");
+  const queries=["场景","另一个表达","现场图片"], calls=[];
+  const reader=createReader({open:async()=>({page:Object.assign(new EventEmitter(),{url:()=>url}),close:async()=>{}}),
+    read:async(p,args)=>{
+      calls.push([args.query,args.resume,args.limit,args.excludeUrls.length]);
+      if (args.query===queries[1] && !args.resume) return {status:"login",reason:"请登录",results:[],candidates:[]};
+      const current=args.query===queries[0]?second:args.query===queries[1]?third:url;
+      return {...report,results:[{...report.results[0],url:current}],candidates:[{url:url.replace("video","note")}]};
+    }});
+  t.after(()=>reader.close());
+  const taskBody={...identity,...task,queries,query:queries[0]};
+  assert.equal((await reader.request("start",{...taskBody,queries:[...queries,"第四条"]})).error,"invalid");
+  assert.equal((await reader.request("start",{...taskBody,queries:["不同的首词"]})).error,"invalid");
+  await reader.request("start",taskBody);await pause();
+  const waiting=await reader.request("status",identity);
+  assert.equal(waiting.status,"login");
+  assert.deepEqual(waiting.queries,queries.slice(0,2));
+  assert.deepEqual(waiting.results.map(r=>r.url),[url,second]);
+  assert.equal(calls.length,3);
+  await reader.request("resume",identity);await pause();
+  const result=await reader.request("status",identity);
+  assert.equal(result.status,"done");
+  assert.deepEqual(result.results.map(r=>r.url),[url,second,third]);
+  assert.deepEqual(result.candidates,[]);
+  assert.deepEqual(result.queries,queries);
+  assert.deepEqual(calls.map(c=>c[1]),[false,false,false,true,false]);
+  assert.equal(calls.at(-1)[3],3);
+});
+test("visual and comment excerpts survive bodyless works, do not become verified, respect scope and query limits",()=>{
+  const visual={kind:"frame",position:"视频 3 秒",text:"画面上的一句话"};
+  const note={url,comments:[],visuals:[{...visual,verified:true,image:"not sent"}]};
+  const data={...report,queries:["现场","另一种表达"],results:[note]};
+  const saved=cleanReport(data);
+  assert.equal(saved.results[0].text,"");
+  assert.deepEqual(saved.results[0].visuals,[visual]);
+  assert.equal(cleanReport({...data,results:[{...note,visuals:[{...visual,kind:"commentImage"}]}]},true),undefined);
+  assert.equal(cleanReport({...data,results:[{...note,visuals:[{...visual,text:"验证码发送成功"}]}]}),undefined);
+  assert.equal(cleanReport({...data,results:[{...note,visuals:[{...visual,text:"字".repeat(261)}]}]}),undefined);
+  assert.equal(cleanReport({...data,results:[{...note,visuals:[{...visual,kind:"profile"}]}]}),undefined);
+  assert.equal(cleanReport({...data,queries:["重复","重复"]}),undefined);
+  assert.equal(cleanReport({...report,results:[{url,comments:[{text:"只有可核对的评论"}]}]}).results[0].comments.length,1);
+});
+test("only an explicit same-owner follow-up on the same route can present a saved report to the planner",async()=>{
+  const {followupText}=require("../functions/expandAgent/browser");
+  const received=[],env={DEEPSEEK_API_KEY:"fixture",OPENAI_API_KEY:"fixture"};
+  const api=service({db:database(),env,load:async()=>({images:[],catalog:[],warnings:[]}),skills:async()=>[],
+    investigate:async({input,history})=>{
+      received.push({input,history});
+      return {needsSearch:true,discovery:true,web:true,text:"待核对",sources:[],stats:{verified:0},browserTask:task};
+    }});
+  const ask=(event,uid="a")=>api.dispatch(uid,event);
+  const queued=await ask({action:"submit",model:"deepseek",text:"查抖音",searchWeb:"auto",requestId:"initial-test"});
+  const threadId=queued.thread.id,runId=queued.messages[0].runId;
+  const submit={action:"submit",threadId,model:"deepseek",searchWeb:"auto",requestId:"follow-test",
+    text:followupText,continueRunId:runId,sourceIndex:-1,useBrowserReport:true};
+  const execute={action:"execute",threadId};
+  await ask(execute);
+  assert.equal((await ask(submit)).error,"browser_unavailable");
+  const save={action:"saveBrowserReport",threadId,runId,report};
+  assert.equal((await ask({...save,report:{...report,queries:["擅自添加"]}})).error,"invalid");
+  assert.equal((await ask(save)).ok,true);
+  assert.equal((await ask(submit,"b")).error,"not_found");
+  for(const patch of [{text:"换一个问题"},{useBrowserReport:"true"},{continueRunId:undefined},{sourceIndex:0},{searchWeb:false},{clueIds:["RAD-075"]}])
+    assert.equal((await ask({...submit,...patch})).error,"invalid");
+  assert.equal((await ask({...submit,model:"gpt"})).error,"browser_unavailable");
+  const ordinary={...submit,requestId:"ordinary-test",useBrowserReport:false,browserEvidence:report.results};
+  assert.equal((await ask(ordinary)).ok,true);
+  await ask(execute);
+  assert.equal(received[1].input.browserEvidence,undefined);
+  assert.doesNotMatch(JSON.stringify(received[1].history),/一条可见回复|browserReport/);
+  assert.equal((await ask(submit)).ok,true);
+  assert.equal((await ask({...submit,useBrowserReport:false})).error,"conflict");
+  await ask(execute);
+  assert.deepEqual(received[2].input.browserEvidence,report.results);
+  assert.doesNotMatch(JSON.stringify(received[2].history),/一条可见回复|browserReport/);
+  assert.deepEqual((await ask({action:"get",threadId})).messages[1].browserReport.results,report.results);
+});
+test("local recognition only reads validated media clips and discards a crop if ownership changes",async()=>{
+  const {createVisualReader}=require("../browser/vision");
+  const clip={x:2,y:4,width:30,height:30},target={kind:"frame",position:"视频 1 秒",clip};
+  let calls=0,bytes;
+  const read=createVisualReader(async b=>{calls++;assert.ok(b[0]);return "可见配文";});
+  const page={url:()=>url,screenshot:async opts=>{assert.deepEqual(opts.clip,clip);return bytes=Buffer.from("sample");}};
+  const args={url,targets:[target],validateTarget:async t=>t===target};
+  assert.equal((await read(page,args))[0].text,"可见配文");
+  assert.ok(bytes.every(b=>b===0));
+  let n=0;
+  assert.deepEqual(await read(page,{...args,validateTarget:async()=>++n===1}),[]);
+  assert.ok(bytes.every(b=>b===0));
+  assert.deepEqual(await read(page,{...args,targets:[{...target,kind:"commentImage"}],bodyOnly:true}),[]);
+  assert.deepEqual(await read({...page,url:()=>url+"?modal_id=123"},args),[]);
+  assert.equal(calls,1);
+});
+test("an open variant task covers the scene, a visual carrier and a newly attributed phrase",()=>{
+  const checks=["原文 重复","原文 重复引用","现场 改图","现场 其他回应"].map((query,i)=>({stage:"search",query,round:i>2?2:1}));
+  const result=browserTask({input:{text:"还有哪些说法",web:true,autoSearch:true,discovery:true},
+    seed:{scene:"春日公园",platform:"抖音"},site:"douyin.com",checks,rejected:()=>false});
+  assert.deepEqual(result.queries,["春日公园","现场 改图","现场 其他回应"]);
+});
+test("an explicit text-only scope prevents invoking the visual reader and accepting a visual report",async t=>{
+  const data={site:"douyin.com",checks:[{stage:"search",query:"公园小雨"}],rejected:()=>false};
+  const textTask=browserTask({...data,input:{text:"看看其他文案，不要看图",autoSearch:true,discovery:true,web:true}});
+  assert.equal(textTask.textOnly,true);
+  let visual;
+  const reader=createReader({open:async()=>({page:Object.assign(new EventEmitter(),{url:()=>url}),close:async()=>{}}),
+    read:async(p,args)=>{visual=typeof args.readVisuals;return report;}});
+  t.after(()=>reader.close());
+  await reader.request("start",{...identity,...textTask});await pause();
+  assert.equal(visual,"undefined");
+  assert.equal(cleanReport({...report,results:[{...report.results[0],visuals:[{kind:"frame",text:"不应上传"}]}]},false,false,true),undefined);
+});

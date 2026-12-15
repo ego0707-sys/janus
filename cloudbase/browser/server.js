@@ -1,8 +1,9 @@
 "use strict";
 
 const http = require("node:http");
-const {validWork,validQuery,cleanReport} = require("../functions/expandAgent/browser");
+const {validWork,validQuery,validQueries,cleanReport} = require("../functions/expandAgent/browser");
 const {scan} = require("./douyin");
+const {readVisuals} = require("./vision");
 const PORT=17659;
 const ORIGIN="https://ego0707-sys.github.io";
 const HOST="127.0.0.1";
@@ -18,7 +19,7 @@ const safePage = value => {
 };
 
 // Each launch uses Chrome's disposable context. Never attach to a personal
-// profile. No screenshots, storage export, tracing, HAR, or login observation.
+// profile. Only validated media crops go to local OCR. No login capture or profile export.
 async function launch() {
   const { chromium } = require("playwright-core");
   const browser = await chromium.launch({channel:"chrome",headless:false,chromiumSandbox:true,
@@ -65,6 +66,14 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     j.view = cancelled;
     await dropSession(j);
   }
+  function aggregate(j,status,reason) {
+    const results=[...j.results.values()].slice(0,6);
+    const candidates=[...j.cards].filter(([key])=>!j.results.has(key)).slice(0,12).map(([,v])=>v);
+    if (status==="done" && results.length && j.steps.length>1)
+      reason="已读取 "+results.length+" 条作品，画面文字和评论需对照原页核实。";
+    if (j.visionFailed && status!=="login") reason=reason.slice(0,118)+" 部分画面文字识别失败，请检查本机识别环境。";
+    return {status,reason,results,candidates,...(j.task.queries && j.queries.length ? {queries:[...j.queries]} : {})};
+  }
   async function run(j) {
     try {
       if (!j.session) {
@@ -73,30 +82,47 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         j.session=session;
         session.page.once("close",()=>{ if (j === job && j.session) void stop(j); });
       }
-      const current=j.resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
-      const reply = await read(current,{ ...j.task, signal:j.controller.signal,resume:!!j.resumed,
-        onProgress:message=>{if (job === j) j.view.reason=message;} });
-      if (j !== job) return;
-      const clean = cleanReport(reply,j.task.bodyOnly,true);
-      if (!clean) throw Error();
-      if (reply.handoff && !j.resumed && clean.status==="restricted" && safePage(j.session.page.url())) {
-        clean.status="login";
-        clean.reason="页面尚未显示可核实的内容。请在独立窗口查看搜索结果，或打开一条相关作品，再继续核查。";
-      } else if (reply.handoff && clean.status==="restricted") {
-        clean.reason="未取得能核对的作品内容，独立窗口已关闭。本次访问受限，未计为已查未命中。";
-      }
-      if (clean.status==="login") {
-        if (j.resumed || !safePage(j.session.page.url())) {
+      while (j.index < j.steps.length && j.results.size < 6) {
+        const {query,urls}=j.steps[j.index];
+        const resumed=!!j.resumed;
+        const current=resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
+        const limit=Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        if (query && !j.queries.includes(query)) j.queries.push(query);
+        const reply=await read(current,{
+          query,urls,bodyOnly:j.task.bodyOnly,signal:j.controller.signal,resume:resumed,
+          limit:query ? limit : Math.min(6-j.results.size,urls.length), excludeUrls:[...j.results.values()].map(item=>item.url),
+          readVisuals:j.task.textOnly ? undefined : async (page,options)=>{
+            try { return await readVisuals(page,options); }
+            catch (err) { j.visionFailed=true; throw err; }
+          },
+          onProgress:message=>{if (job===j) j.view.reason=(j.steps.length>1 ? (j.index+1)+"/"+j.steps.length+" " : "")+message;}
+        });
+        if (j !== job) return;
+        const clean=cleanReport(reply,j.task.bodyOnly,true,j.task.textOnly);
+        if (!clean) throw Error();
+        if (reply.handoff && !resumed && clean.status==="restricted" && safePage(current.url())) {
+          clean.status="login";
+          clean.reason="页面尚未显示可核实的内容。请在独立窗口查看搜索结果，或打开一条相关作品，再继续核查。";
+        } else if (reply.handoff && clean.status==="restricted") {
+          clean.reason="未取得能核对的作品内容，独立窗口已关闭。本次访问受限，未计为已查未命中。";
+        }
+        if (clean.status==="login" && (resumed || !safePage(current.url()))) {
           clean.status="restricted";
           clean.reason="站点仍要求登录或已离开目标页，本次已停止读取。";
         }
+        if (clean.status==="done" && reply.results.length && !clean.results.length) {
+          clean.status="restricted";clean.reason="原页未取得可安全展示的内容。";
+        }
+        for (const card of clean.candidates) j.cards.set(card.url.split("/").pop(),card);
+        for (const work of clean.results) j.results.set(work.url.split("/").pop(),work);
+        j.view=aggregate(j,clean.status,clean.reason);
+        if (clean.status!=="done") return; // Do not continue across a gate or failure.
+        j.index++;
+        j.resumed=false;
+        if (j.index<j.steps.length && j.results.size<6) j.view=aggregate(j,"running","正在换词核查…");
       }
-      if (clean.status === "done" && reply.results.length && !clean.results.length) {
-        clean.status="restricted";clean.reason="原页未取得可安全展示的正文。";
-      }
-      j.view=clean;
     } catch {
-      if (job===j) j.view=view("failed","未能启动或读取独立 Chrome 窗口，请确认已安装 Chrome 并重试。");
+      if (job===j) j.view=aggregate(j,"failed","未能启动或读取独立 Chrome 窗口，请确认已安装 Chrome 并重试。");
     } finally {
       if (j.view.status!=="login") await dropSession(j);
     }
@@ -106,13 +132,20 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     const owner=body.threadId+body.runId+body.clientId;
     if (job && job.owner!==owner) return error(action==="start"?"busy":"not_found");
     if (action==="start") {
-      const {query,urls,bodyOnly=false}=body;
-      if (!validQuery(query) || !Array.isArray(urls) || urls.length>3 || !urls.every(validWork) ||
-          typeof bodyOnly!=="boolean") return error("invalid");
-      const task={query,urls,bodyOnly};
+      const {query,queries,urls,bodyOnly=false,textOnly=false}=body;
+      if (!Array.isArray(urls) || urls.length>6 || !urls.every(validWork) ||
+          !(validQuery(query) || (query==="" && urls.length)) ||
+          (queries!==undefined && (!validQueries(queries) || queries[0]!==query)) ||
+          typeof bodyOnly!=="boolean" || typeof textOnly!=="boolean") return error("invalid");
+      const task={query,urls,bodyOnly,textOnly,...(queries ? {queries} : {})};
       if (job && JSON.stringify(job.task)!==JSON.stringify(task)) return error("conflict");
       if (!job) {
-        const j=job={owner,task,controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
+        // Inspect known public works first so a search login cannot erase them.
+        const terms=queries || (query ? [query] : []);
+        const steps=terms.map(query=>({query,urls:[]}));
+        if (!queries && query && urls.length<=3) steps[0].urls=urls; // legacy single search
+        else if (urls.length) steps.unshift({query:"",urls:urls.slice(0,6-terms.length)});
+        const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
         j.timer=setTimeout(()=>void stop(j),ttl);
         j.timer.unref();
         void run(j);

@@ -1,3 +1,4 @@
+import { openVariants } from '../../functions/expandAgent/discovery.js';
 import { Context } from '@deepseek-ai/cordis';
 import SessionData from '@deepseek-ai/dsh-session-data-persisted';
 import SessionProjections from '@deepseek-ai/dsh-session-projection';
@@ -6,7 +7,9 @@ import Tools from '@deepseek-ai/dsh-tools';
 import * as NativeRegistry from '@deepseek-ai/dsh-tool-registry-native';
 import { ToolCallId } from '@deepseek-ai/dsh-llm';
 
-export const budget = Object.freeze({plan:1,search:5,inspect:8,assess:3});
+const ordinary = Object.freeze({plan:1,search:5,inspect:8,assess:3});
+const expanded = Object.freeze({...ordinary,search:8,inspect:12});
+export const budgetFor = input => input && openVariants(input) ? expanded : ordinary;
 const params = {
   plan:{},
   search:{query:{type:'string'},round:{type:'integer'}},
@@ -17,7 +20,8 @@ const params = {
 // One Cordis root per job, no persistent session backend, shell or file plugins.
 // The engine owns materials, evidence and credentials. Only the public action
 // and its per-call ID enter the native registry. A model cannot mint a call.
-export async function createHarness(handlers, {signal,web}) {
+export async function createHarness(handlers, {signal,web,input}) {
+  const budget = budgetFor(input);
   const ctx = new Context(), pending = new Map(), stats = {};
   let sequence = 0;
   try {

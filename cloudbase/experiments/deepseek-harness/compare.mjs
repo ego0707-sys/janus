@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
-import { createHarness, budget } from './harness.mjs';
+import { createHarness, budgetFor } from './harness.mjs';
 import { replay } from './replay.mjs';
 import { investigate } from '../../functions/expandAgent/investigate.js';
 import { createModelTools } from '../../functions/expandAgent/models.js';
@@ -63,6 +63,7 @@ async function run(path, task, mode, env, injected) {
   const transport = mode === 'replay' ? replay() : null;
   const clean = redactor(env.DEEPSEEK_API_KEY.trim());
   const inspections = [];
+  const budget = budgetFor(task.input);
   const tally = {plan:0,search:0,inspect:0,assess:0};
   const pages = {readable:0,comments:0,restricted:0,failed:0};
   const tokens = {input:0,output:0,reported:0};
@@ -99,7 +100,7 @@ async function run(path, task, mode, env, injected) {
       else pages.failed++;
       return page;
     };
-    if (path === 'harness') runtime = await createHarness(handlers,{signal,web:task.input.web});
+    if (path === 'harness') runtime = await createHarness(handlers,{signal,web:task.input.web,input:task.input});
     const tools = runtime?.tools || handlers;
     let reply;
     if (mode === 'probe') {
@@ -149,7 +150,7 @@ export async function compare({mode='replay',id='RAD-519',env={},harnessFirst=fa
     runs.push(await run(path,task,mode,config,{fetch,inspect}));
   }
   return {mode,id,version,revision:task.revision,inputFingerprint:digest(task.input),images:task.input.images.length,
-    budget,runs,sameOutput:runs[0].resultFingerprint === runs[1].resultFingerprint};
+    budget:budgetFor(task.input),runs,sameOutput:runs[0].resultFingerprint === runs[1].resultFingerprint};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -19,7 +19,11 @@ function structure() {
     cards:count('[data-e2e="search-card"],[data-e2e="search-video-card"],[data-e2e="search-result-item"]'),
     searchMarkers:count('[data-e2e*="search"]'), lists:count("ul"), items:count("li"),
     dialogs:count('[role="dialog"]'), busy:count('[aria-busy="true"],[role="progressbar"]'),
+    headings:count("h1"), videos:count("video"), galleries:count('[data-e2e*="gallery"],[data-e2e*="carousel"],[data-e2e*="note-image"],.swiper-wrapper'),
+    commentImages:count('[data-e2e*="comment-image"],[data-e2e*="comment-pic"]'),
     descriptions:count('[data-e2e="video-desc"],[data-e2e="note-desc"],[data-e2e="video-description"]'),
+    playerContainers:count('[data-e2e="player-container"],.xgplayer'),
+    workTimes:count('[data-e2e="detail-video-publish-time"],[data-e2e="video-publish-time"]'),
     commentLists:count('[data-e2e="comment-list"],[data-e2e="comment-container"],#comment-list'),
     commentRows:count('[data-e2e="comment-item"],[data-e2e="comment-reply-item"]')
   };
@@ -27,14 +31,15 @@ function structure() {
 
 // Runs in the isolated page. Read rendered nodes only. Never inspect app state,
 // request payloads, cookies, account widgets, hidden data or the whole body.
-function readPage({ url, search, bodyOnly, reveal, modalId }) {
+function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeIds = [], scrollSearch,
+  visual, nextImage, imageOffset = 0, commentsOnly = false }) {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const shown = el => !el.closest('[hidden],[aria-hidden="true"]') &&
     (!el.checkVisibility || el.checkVisibility({ visibilityProperty:true, opacityProperty:true })) &&
     el.getClientRects().length > 0;
   const visible = (el, selector) => all(el, selector).filter(shown);
-  const excluded = '[data-e2e*="recommend"],[data-e2e*="related"],[data-e2e*="suggest"],[data-e2e*="sidebar"],aside,nav';
-  const identity = 'a[href*="/user/"],[data-e2e*="user"],[data-e2e*="author"],[data-e2e*="nickname"],[data-e2e*="mention"],.nickname,.user-name';
+  const excluded = '[data-e2e*="recommend"],[data-e2e*="related"],[data-e2e*="suggest"],[data-e2e*="sidebar"],[data-e2e*="advert"],#related-video,.recommend,.related,aside,nav';
+  const identity = 'a[href*="/user/"],[data-e2e*="user"],[data-e2e*="author"],[data-e2e*="nickname"],[data-e2e*="mention"],[data-e2e*="avatar"],[class*="avatar"],.nickname,.user-name';
   const skip = identity + ',[hidden],[aria-hidden="true"],button,script,style,svg';
   const nested = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],[data-e2e="comment-time"],[data-e2e="comment-list"]';
   const text = (element, size) => {
@@ -65,9 +70,11 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
       challenge.test(gate)) return { state:"challenge" };
   // The current search wall is an inline article, not a dialog. Only
   // inspect its visible heading, never the QR code or account controls.
-  if (search && visible(document,"#douyin_login_comp_flat_panel_title")
+  if (visible(document,"#douyin_login_comp_flat_panel_title")
     .some(el=>el.closest("#douyin_login_comp_flat_panel") && login.test(text(el,80)))) return {state:"login"};
-  if (visible(document,'#login-pannel,#login-panel,[data-e2e="login-modal"],[data-e2e="login-panel"],iframe[src*="login"]').length ||
+  // The official video page mounts a login article without role="dialog".
+  // Check its presence only, never inspect the login form or its contents.
+  if (visible(document,'#login-pannel,#login-panel,article[id*="login"],[data-e2e="login-modal"],[data-e2e="login-panel"],iframe[src*="login"]').length ||
       login.test(gate)) return { state:"login" };
   if (search) {
     const roots = '#search-content-area,#search-result-container,[data-e2e="search-result"],[data-e2e="search-list"],[data-e2e="search-video-list"]';
@@ -78,7 +85,8 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
       return {state:"modal",note};
     }
     if (empty.test(gate)) return {state:"empty"};
-    const cards = [];
+    const cards = [], seen = new Set(excludeIds);
+    let tail;
     for (const anchor of visible(document,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]')) {
       if (anchor.closest(excluded)) continue;
       const card = anchor.closest(cardSelector);
@@ -98,12 +106,15 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
       if (["modal_id","item_id","aweme_id"].some(key =>
         target.searchParams.getAll(key).some(id => id !== path.split("/").pop()))) continue;
       const link = location.origin + path;
-      if (cards.some(c => c.url === link)) continue;
+      tail = anchor;
+      const workId = path.split("/").pop();
+      if (seen.has(workId)) continue;
+      seen.add(workId);
       const owner = card && all(card,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]').length === 1 ? card : anchor;
       const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
         .find(el => !el.closest(excluded));
       cards.push({ url:link, title:text(title, 100) });
-      if (cards.length === 3) break;
+      if (cards.length === limit) break;
     }
     // Some official search cards open a JS overlay instead of rendering a
     // permalink. Never infer a work ID from list order, text, thumbnails or
@@ -111,7 +122,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
     const markers = '[id*="waterflow_item_"],[id*="waterfall_item_"],[data-aweme-id],[data-video-id],[data-note-id]';
     const areas = roots + "," + cardSelector + ',#area-list,.area-list,[data-e2e="area-list"]';
     for (const el of visible(document,markers)) {
-      if (cards.length === 3) break;
+      if (cards.length === limit) break;
       if (!el.closest(areas) || el.closest(excluded+","+identity+",a")) continue;
       const owner = el.closest(cardSelector) || el.closest("li") || el;
       if (visible(owner,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]').length) continue;
@@ -129,12 +140,17 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
       }
       const [id] = ids;
       if (ids.size !== 1 || !/^[0-9]{10,22}$/.test(id) || (note && video)) continue;
-      if (cards.some(c => c.url.endsWith("/"+id))) continue;
+      tail = owner;
+      if (seen.has(id)) continue;
+      seen.add(id);
       const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
         .find(node => !node.closest(excluded));
       cards.push({url:location.origin + (note ? "/note/" : "/video/") + id, title:text(title,100)});
     }
-    if (cards.length) return {state:"cards",cards};
+    if (tail) {
+      if (scrollSearch && cards.length < limit) tail.scrollIntoView({block:"center"});
+      return {state:"cards",cards};
+    }
     // Login and empty states may be inline rather than modal. Never use text
     // from cards, profiles, headers, recommendations or unrelated widgets.
     for (const area of visible(document,roots)) {
@@ -157,7 +173,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
     if (target && new URL(target, location.origin).href.split(/[?#]/)[0] !== url) return { state:"mismatch" };
   }
   const belongs = el => {
-    if (el.closest(excluded)) return false;
+    if (el.closest(excluded+","+identity+',[role="dialog"],form')) return false;
     for (const attr of ["data-aweme-id","data-video-id","data-note-id","data-item-id"]) {
       const owner = el.closest("[" + attr + "]");
       if (owner && owner.getAttribute(attr) !== id) return false;
@@ -165,37 +181,177 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
     const link = el.closest('a[href*="/video/"],a[href*="/note/"]');
     return !link || new URL(link.getAttribute("href"),location.origin).href.split(/[?#]/)[0] === url;
   };
-  const item = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"]';
-  const list = '[data-e2e="comment-list"],[data-e2e="comment-container"],#comment-list';
-  const desc = visible(document,'[data-e2e="video-desc"],[data-e2e="note-desc"],[data-e2e="video-description"]')
-    .filter(el => belongs(el) && !el.closest(item + "," + list));
-  if (desc.length !== 1) return { state:desc.length ? "mismatch" : "waiting" };
+  const item = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],.comment-item,.comment-reply-item';
+  const list = '[data-e2e="comment-list"],[data-e2e="comment-container"],#comment-list,.comment-list';
+  const primary = el => belongs(el) && !el.closest(item + "," + list + ",header,footer,button");
+  let desc = visible(document,'[data-e2e="video-desc"],[data-e2e="note-desc"],[data-e2e="video-description"]').filter(primary);
+  if (!desc.length) desc = visible(document,"h1").filter(el => primary(el) && !el.closest("a,li") &&
+    !/^(?:抖音|相关推荐|相关视频|登录|页面不存在|视频已删除|作品已删除|该内容暂时无法查看)$/.test(text(el,100)));
+  if (desc.length > 1) return {state:"mismatch"};
   const body = text(desc[0], 480);
-  if (!body) return { state:"waiting" };
   const stamp = element => text(element, 70).match(/(?:(?:\d{4}[-./年])?\d{1,2}[-./月]\d{1,2}日?|今天|昨天|前天)(?:\s+\d{1,2}:\d{2})?|刚刚|\d+\s*(?:秒|分钟|小时|天|周|个月|年)前/)?.[0] || "";
-  const time = stamp(visible(document,'[data-e2e="video-publish-time"],[data-e2e="note-publish-time"],[data-e2e="publish-time"]')
-    .find(el => belongs(el) && !el.closest(item + "," + list)));
+  const time = stamp(visible(document,'[data-e2e="detail-video-publish-time"],[data-e2e="video-publish-time"],[data-e2e="note-publish-time"],[data-e2e="publish-time"],.publish-time,time')
+    .find(primary));
   const result = {url,title:body.slice(0,100),text:body,comments:[],time};
-  if (bodyOnly) return {state:"work",result};
-  const lists = visible(document,list).filter(el => belongs(el) && !el.parentElement?.closest(list));
+  const lists = bodyOnly ? [] : visible(document,list).filter(el => belongs(el) && !el.parentElement?.closest(list));
+  // Without a caption or a visible main image the comments must explicitly
+  // belong to this work. A generic standalone list on the same page is unsafe.
+  const ownedList = lists.length === 1 && ["data-aweme-id","data-video-id","data-note-id","data-item-id"]
+    .some(attr => lists[0].closest("[" + attr + "]")?.getAttribute(attr) === id);
+  if (!body && !visual && !ownedList) return {state:"waiting"};
+  const rows = lists.length === 1 && (body || ownedList) ? visible(lists[0],item).filter(belongs).slice(0,10) : [];
+  const targets = [];
+  let playing = false, gallery = null;
+  if (visual) {
+    // Clip only media visible in the current viewport. Reject account controls,
+    // overlays, partly covered pictures, tiny icons and background slides.
+    const blockers = visible(document,identity + ',[role="dialog"],iframe,input,textarea,[contenteditable="true"],[data-e2e*="login"],[data-e2e*="captcha"]');
+    const clip = el => {
+      if (!el.getBoundingClientRect || !document.elementFromPoint ||
+          el.closest('[data-e2e*="emoji"],[data-e2e*="avatar"],[class*="emoji"],[class*="badge"],[data-e2e*="logo"]')) return;
+      const box = el.getBoundingClientRect();
+      const x = Math.max(0,Math.ceil(box.left)), y = Math.max(0,Math.ceil(box.top));
+      const right = Math.min(innerWidth,Math.floor(box.right)), bottom = Math.min(innerHeight,Math.floor(box.bottom));
+      const width = right - x, height = bottom - y;
+      if (width < 64 || height < 48 || width * height < .75 * box.width * box.height) return;
+      if (blockers.some(node => {
+        const r = node.getBoundingClientRect();
+        return r.left < right && r.right > x && r.bottom > y && r.top < bottom;
+      })) return;
+      for (const i of [.05,.25,.5,.75,.95]) for (const j of [.05,.25,.5,.75,.95]) {
+        if (document.elementFromPoint(x+i*width,y+j*height) !== el) return;
+      }
+      return {x,y,width,height};
+    };
+    const isPhoto = el => el.complete && el.naturalWidth >= 64 && el.naturalHeight >= 48;
+    const pictures = '[data-e2e="note-images"],[data-e2e="image-list"],[data-e2e="image-carousel"],[data-e2e="gallery"],[data-e2e="photo-slider"],.image-carousel,.note-images';
+    const player = '[data-e2e="player-container"],[data-e2e="video-player"],[data-e2e="feed-active-video"],#video-player,#detail-video,.xgplayer,xg-video-container';
+    const frames = commentsOnly ? [] : visible(document,"video").filter(el => primary(el) && el.closest(player) &&
+      !el.seeking && el.readyState >= 2 && el.videoWidth >= 64 && el.videoHeight >= 48 && Number.isFinite(el.currentTime));
+    if (frames.length === 1) {
+      const el = frames[0], area = clip(el);
+      if (area) {
+        targets.push({kind:"frame",position:"视频 " + el.currentTime.toFixed(1) + " 秒",clip:area});
+        playing = !el.paused && !el.ended;
+      }
+    }
+    let imageCount = 0;
+    for (const el of commentsOnly ? [] : visible(document,"img")) {
+      if (!primary(el) || !isPhoto(el)) continue;
+      const group = el.closest(pictures);
+      if (!group && !el.closest('[data-e2e="note-image"],[data-e2e="video-image"],[data-e2e="work-image"]')) continue;
+      const area = clip(el);
+      if (!area) continue;
+      imageCount++;
+      targets.push({kind:"image",position:"配图 " + (imageOffset + imageCount),clip:area});
+      gallery = imageCount === 1 ? group : null;
+    }
+    if (nextImage) {
+      const controls = gallery ? visible(gallery,'[aria-label="下一张"],[data-e2e="image-next"],[data-e2e="note-next"],[data-e2e="gallery-next"],.swiper-button-next')
+        .filter(el => belongs(el) && !el.closest("a,form") && !el.disabled && el.getAttribute("aria-disabled") !== "true") : [];
+      if (controls.length !== 1) return {state:"finished"};
+      controls[0].click();
+      return {state:"advanced"};
+    }
+    rows.forEach((row,index) => {
+      let n = 0;
+      for (const el of visible(row,"img")) {
+        if (el.closest(item) !== row || !belongs(el) || !isPhoto(el) ||
+            !el.closest('[data-e2e="comment-image"],[data-e2e="comment-pic"],[data-e2e="comment-content"],.comment-image,.comment-picture')) continue;
+        const area = clip(el);
+        if (area) targets.push({kind:"commentImage",position:"评论 " + (index+1) + " 配图 " + (++n),clip:area});
+      }
+    });
+  }
+  if (!body && !ownedList && !targets.some(t => t.kind !== "commentImage")) return {state:"waiting"};
+  const media = {targets,playing,album:!!gallery};
+  if (bodyOnly || (!body && !ownedList)) return {state:"work",result,...media};
   if (lists.length === 1) {
-    for (const row of visible(lists[0],item).filter(belongs)) {
-      const own = selector => visible(row,selector).find(el => el.closest(item) === row);
-      const message = text(own('[data-e2e="comment-content"],[data-e2e="comment-text"],[data-e2e="comment-level-1"],[data-e2e="comment-level-2"]'),220);
-      if (message) result.comments.push({text:message,time:stamp(own('[data-e2e="comment-time"],time'))});
+    for (const row of rows) {
+      const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
+      const known = own('[data-e2e="comment-content"],[data-e2e="comment-text"],[data-e2e="comment-item-content"],.comment-content,.comment-text');
+      const parts = known.length ? known : own('[data-e2e="comment-level-1"],[data-e2e="comment-level-2"]');
+      const message = parts.length === 1 ? text(parts[0],220) : "";
+      const published = own('[data-e2e="comment-time"],[data-e2e="comment-publish-time"],.comment-time,time')[0];
+      if (message) result.comments.push({text:message,time:stamp(published)});
       if (result.comments.length === 10) break;
     }
-    if (!result.comments.length && reveal) lists[0].scrollIntoView({block:"start"});
+    if (!result.comments.length && reveal && !targets.length) lists[0].scrollIntoView({block:"start"});
   } else if (!lists.length && reveal) {
     const controls = visible(document,'[data-e2e="video-comment"],[data-e2e="comment-tab"]')
       .filter(el => belongs(el) && !el.closest("a,form") && el.getAttribute("aria-expanded") !== "true");
     if (controls.length === 1) controls[0].click();
   }
-  return {state:result.comments.length ? "work" : "waiting",result};
+  return {state:result.comments.length || targets.some(t => t.kind === "commentImage") ? "work" : "waiting",result,...media};
 }
 
-async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgress, onDiagnostic, resume = false} = {}) {
+// Only the local OCR callback sees the viewport clips. Check the URL, ownership
+// and occlusion again before and after each capture. Do not fetch media URLs,
+// seek, start playback or change audio settings.
+async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,samePage,commentsOnly = false,max = 5}) {
+  const visuals = [], seen = new Set();
+  let spent = 0, imageOffset = 0, blocked;
+  const inspect = async (nextImage = false) => {
+    signal?.throwIfAborted();
+    if (blocked || !samePage()) return blocked ||= {state:"mismatch"};
+    const snapshot = await page.evaluate(readPage,{url,bodyOnly,visual:true,imageOffset,nextImage,commentsOnly});
+    signal?.throwIfAborted();
+    if (["login","challenge","mismatch"].includes(snapshot.state)) return blocked = snapshot;
+    if (!samePage() || (snapshot.result && snapshot.result.text !== initial.result.text)) return blocked = {state:"mismatch"};
+    return snapshot;
+  };
+  while (spent < max) {
+    const current = await inspect();
+    if (blocked) return blocked;
+    const remaining = max - spent;
+    const available = (current.targets || []).filter(t => !seen.has(t.position));
+    const comments = available.filter(t => t.kind === "commentImage" && !bodyOnly);
+    const main = available.filter(t => t.kind !== "commentImage");
+    const targets = main.slice(0,remaining - Number(comments.length > 0));
+    targets.push(...comments.slice(0,current.album || current.playing ? 1 : remaining - targets.length));
+    if (!targets.length) break;
+    const validateTarget = async target => {
+      if (!targets.includes(target) || blocked) return false;
+      const live = await inspect();
+      return !!live.targets?.some(t => t.kind === target.kind && (t.kind === "frame" || t.position === target.position) &&
+        ["x","y","width","height"].every(key => t.clip[key] === target.clip[key]));
+    };
+    for (const t of targets) seen.add(t.position);
+    spent += targets.length;
+    let rows;
+    try { rows = await readVisuals(page,{url,bodyOnly,signal,targets,validateTarget}); }
+    catch { signal?.throwIfAborted(); await inspect(); break; }
+    const after = await inspect();
+    if (blocked) return blocked;
+    for (const target of targets) {
+      const row = Array.isArray(rows) && rows.find(r => r?.kind === target.kind && r.position === target.position);
+      const text = typeof row?.text === "string" ? row.text.trim().slice(0,260) : "";
+      if (!text || /[@＠]|https?:|[0-9０-９]{7}|抖音号|微信号|手机号|验证码|账号|密码/.test(text)) continue;
+      if (!visuals.some(v => v.kind === target.kind && v.text === text))
+        visuals.push({kind:target.kind,position:target.position,text});
+    }
+    if (spent >= max) break;
+    if (current.album && after.album) {
+      const next = await inspect(true);
+      if (blocked) return blocked;
+      if (next.state !== "advanced") break;
+      imageOffset++;
+      await page.waitForTimeout(650);
+    } else if (current.playing && after.playing) {
+      await page.waitForTimeout(1200);
+    } else break;
+  }
+  if (blocked) return blocked;
+  initial.spent = spent;
+  if (visuals.length) initial.result.visuals = visuals;
+  return initial;
+}
+
+async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgress, onDiagnostic,
+  resume = false, readVisuals, limit = 3, excludeUrls = []} = {}) {
   const results = [], candidates = [];
+  limit = Number.isSafeInteger(limit) ? Math.min(6, Math.max(1,limit)) : 3;
+  const excluded = new Set(Array.from(excludeUrls || []).filter(validWork).map(link => link.split("/").pop()));
   const finish = (status,reason) => ({status,reason,results,candidates});
   const pending = new Set();
   const check = () => signal?.throwIfAborted();
@@ -223,12 +379,19 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
         !["modal_id","aweme_id","item_id"].some(key =>
           current.searchParams.getAll(key).some(id => search || id !== url.split("/").pop()));
     };
-    let revealed = false;
+    let revealed = false, scrolls = 0, collected;
+    const visual = !search && typeof readVisuals === "function";
+    const cards = new Map();
     const waits = search ? 30 : 15;
     for (let attempt = 0; attempt <= waits; attempt++) {
       check();
       if (!samePage()) { await report("mismatch"); return {state:"mismatch"}; }
-      const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal:!revealed && attempt >= 2});
+      // The detail heading is often ready before the player. Keep it in view
+      // until the main media pass ends, then reveal public comments once.
+      const reveal = !revealed && attempt >= (visual && !collected ? 5 : 2);
+      const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal,
+        limit,excludeIds:search ? [...excluded,...cards.keys()] : [],scrollSearch:search && scrolls < 2,
+        visual,commentsOnly:!!collected});
       check();
       if (data.state === "login" || data.state === "challenge") { await report(data.state); return data; }
       if (response?.status() >= 400) {
@@ -237,12 +400,48 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
         return {state};
       }
       if (!samePage()) { await report("mismatch"); return {state:"mismatch"}; }
+      if (search && data.state === "cards") {
+        for (const card of data.cards) {
+          if (validWork(card.url) && cards.size < limit) cards.set(card.url.split("/").pop(),card);
+        }
+        if (cards.size < limit && scrolls < 2 && attempt < waits) {
+          scrolls++;
+          await page.waitForTimeout(600);
+          continue;
+        }
+        data.cards = [...cards.values()];
+      } else if (search && cards.size && data.state === "waiting") {
+        data.state = "cards";
+        data.cards = [...cards.values()];
+      }
+      if (visual && data.result) {
+        const main = data.targets?.some(t => t.kind !== "commentImage");
+        if (!collected && !main && attempt < 5) {
+          await page.waitForTimeout(300);
+          continue;
+        }
+        if (!collected && main && data.state === "waiting" && attempt < waits) {
+          await progress("正在本机识别作品中的可见文字…");
+          collected = await collectVisuals(page,data,{url,bodyOnly,signal,readVisuals,samePage,max:4});
+          if (!collected.result || !collected.result.text) return collected;
+          continue;
+        }
+        if (collected && data.result.text !== collected.result.text) return {state:"mismatch"};
+      }
       if (data.state !== "waiting" || attempt === waits) {
         await report(data.state,true);
         check();
+        if (visual && data.result && data.targets?.length) {
+          await progress("正在本机识别作品中的可见文字…");
+          const current = await collectVisuals(page,data,{url,bodyOnly,signal,readVisuals,samePage,
+            commentsOnly:!!collected,max:5-(collected?.spent || 0)});
+          if (!current.result) return current;
+        }
+        if (data.result && collected?.result.visuals)
+          data.result.visuals = [...collected.result.visuals,...(data.result.visuals || [])];
         return data;
       }
-      if (data.result && attempt >= 2) revealed = true;
+      if (data.result && reveal) revealed = true;
       await page.waitForTimeout(search ? 400 : 300);
     }
   };
@@ -289,28 +488,38 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
         candidates.push({url:card.url,title:card.title});
       }
     }
-    if (currentWork) pending.add(currentWork);
-    else for (const url of Array.isArray(urls) ? urls : []) if (validWork(url)) pending.add(url);
+    if (currentWork) {
+      if (!excluded.has(currentWork.split("/").pop())) pending.add(currentWork);
+    } else for (const url of Array.isArray(urls) ? urls : []) {
+      if (!validWork(url)) continue;
+      const id = url.split("/").pop();
+      if (!excluded.has(id) && ![...pending].some(link => link.endsWith("/"+id))) pending.add(url);
+    }
     if (!pending.size) {
       if (searchState === "empty") return finish("done","抖音站内搜索未找到相关作品。");
+      if (searchState === "cards" || currentWork) return finish("done","本页可核对的作品均已查过。");
       if (searchState === "failed") return finish("failed","未能打开抖音站内搜索。");
       if (searchState === "waiting") return {...finish("restricted","搜索页尚无可核对的作品链接。请等待页面加载，或在当前窗口打开一条抖音作品后继续。"),handoff:true};
       return term ? finish("restricted","未能读取可核对的抖音作品链接。") :
         finish("failed","请提供公开检索短语或抖音作品原页。");
     }
     let failed = false, last;
-    for (const url of [...pending].slice(0,3)) {
+    for (const url of [...pending].slice(0,limit)) {
       await progress(bodyOnly ? "正在核对抖音作品正文…" : "正在核对抖音作品正文和公开评论…");
       const data = await visit(url,false,!!currentWork && !modal);
       last = data.state;
       const blocked = stop(data);
       if (blocked) return blocked;
       if (data.state === "failed") failed = true;
-      if (data.result?.url === url && data.result.text) results.push(data.result);
+      if (data.result?.url === url && (data.result.text || data.result.visuals?.length || data.result.comments.length)) {
+        results.push(data.result);
+        if (!data.result.text && !candidates.some(c => c.url === url)) candidates.push({url,title:""});
+      }
     }
     if (!results.length && failed) return finish("failed","抖音作品页面暂时无法读取。");
     if (!results.length && last === "waiting") return {...finish("restricted","尚未看到可核对的正文。请在当前窗口确认作品原页已加载后继续。"),handoff:true};
     if (!results.length) return finish("restricted","未能确认抖音原页与作品正文的对应关系。");
+    if (results.some(r => !r.text)) return finish("done","部分作品仅取得公开评论或画面文字，作为候选留待核对。");
     return finish("done",!bodyOnly && results.some(r => !r.comments.length) ?
       "已读取作品正文，部分原页未见可核对的评论。" : "已核对可见的抖音作品内容。");
   } catch {
