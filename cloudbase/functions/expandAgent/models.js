@@ -67,6 +67,7 @@ const autoPlanning = `请按结构化输出字段顺序先给 needsSearch，再�
 summary 使用自然的中文，先回答要点，按需用 Markdown 分段、列表、引用或表格。不写固定前言或调查模板。不能臆造网址、已执行动作、检索记录或来源。`;
 
 const discoveryRules = `以本轮用户要求为准，最近纠正优先于旧推测。continuation 是用户接续调查的线索，继承仍有效的目标、证据要求和排除项，聚焦点选的来源。用户改题则不沿用旧目标。
+newTopic 为真时，用户要求将先前未命中的一项材料单独成题。按本轮目标重新理解原文，不继承前一题的排除理由。先回答本轮具体问题，再从原话中选择值得验证的新细节列入 leads。
 lessons 是过往逐条反馈。理解 keep 保留和 exclude 排除的具体理由，仅迁移适用条件，不把历史判断当成新证据。已确认的经验只用于相关情形。
 先区分可见事实和推测。说明谁以什么表达或画面触发了什么行为、互动或传播，风险具体体现在哪个环节。criteria 写可观察的关键动作及其联系，exclusions 写足以推翻判断的反例。不能凭同题材、同平台、相同人群或推测动机认定关联。
 每条 hypothesis 用一句话写保留的风险特征、待验证的具体表现和排除条件。kind 仅选有依据的方向。
@@ -154,7 +155,8 @@ function context({ input, history, catalog, skills, seedPages }, ids = []) {
   const scoped = ids.length > 0;
   const discover = !scoped && discoveryMode(input);
   let entries = rows(catalog);
-  let turns = rows(history).slice(-8);
+  const pivot = discover && rows(input.continuation?.revisit).length > 0;
+  let turns = pivot ? [] : rows(history).slice(-8);
   if (scoped) {
     const byId = new Map(entries.map(c => [c.id, c]));
     entries = ids.map(id => byId.get(id)).filter(Boolean);
@@ -164,7 +166,8 @@ function context({ input, history, catalog, skills, seedPages }, ids = []) {
   }
   return {
     text: cut(input.text, 6000), clueIds: scoped ? ids : rows(input.clueIds), web: input.web === true,
-    ...(discover ? discoveryContext(input) : {}),
+    ...(pivot ? { ...discoveryContext({...input,continuation:{previousQueries:input.continuation.previousQueries}}),
+      newTopic:true } : discover ? discoveryContext(input) : {}),
     imageRefs: rows(input.imageRefs).slice(0, 3),
     seedPages: rows(seedPages).slice(0, 3),
     history: turns.map(m => ({
@@ -326,11 +329,14 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     });
     if ([schema, ...compatible].some(shape => conforms(result, shape))) return result;
     // Keep independently valid rows when a provider breaks its schema on one
-    // page. Don't run follow-up searches from a partially invalid response.
+    // page. Only structurally complete leads from these pages can proceed to
+    // the separate quote, relevance and search safety checks.
     if (schema === discoveryAssessment && Array.isArray(result?.findings)) {
       const findings = result.findings.filter(f => conforms(f,schema.properties.findings.items) &&
         data.pages.some(p => p.url === f.url) && result.findings.filter(r => r?.url === f.url).length === 1);
-      if (findings.length) return {findings,queries:[],leads:[]};
+      const leads = rows(result.leads).filter(l => conforms(l,schema.properties.leads.items) &&
+        findings.some(f => f.url === l.url));
+      if (findings.length) return {findings,queries:[],leads};
     }
     throw Object.assign(new Error("模型返回格式无效"), {code:"MODEL_FORMAT"});
   }

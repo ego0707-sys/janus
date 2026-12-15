@@ -408,3 +408,21 @@ test("unrelated is a negative match and one malformed page cannot invalidate the
   assert.deepEqual(findings.map(f => [f.relation,f.isOriginal]),[["unrelated",false],["same_method",true]]);
   assert.deepEqual(queries,[]);
 });
+
+test("pivot keeps query dedupe but drops old criteria; partial rows can only follow exact quotes from valid findings", async () => {
+  const valid = {...finding,matchKind:"same"};
+  const invalid = {...valid,url:"https://post.example/bad",matchKind:"broken"};
+  const lead = {...branches[0],url:valid.url,evidence:valid.evidence};
+  const tools = provider(completed(output({ findings:[valid,invalid],queries:["自由补查"],leads:[
+    {...lead,url:invalid.url,query:"错页"}, {...lead,evidence:"伪引文",query:"伪线索"}, lead
+  ]})));
+  const input = {...discoveryInput,continuation:{revisit:[page.url],seedText:"旧题",criteria:["旧的条件"],previousQueries:["曾用短语"]}};
+  const result = await tools.assess({input,history:[{role:"member",text:"旧题"}],pages:[page,{...page,url:invalid.url}]});
+  const data = requestData(tools);
+  assert.equal(data.newTopic,true);
+  assert.deepEqual(data.history,[]);
+  assert.deepEqual(data.continuation.criteria,[]);
+  assert.deepEqual(data.continuation.previousQueries,["曾用短语"]);
+  assert.deepEqual(result.leads,[lead]);
+  assert.deepEqual(result.queries,[]);
+});

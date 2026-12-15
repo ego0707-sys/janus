@@ -560,3 +560,21 @@ test("另查曾排除的豆瓣影评时先重读原文，不计新增，排除�
     lessons:[{decision:"exclude",url:review}]},plan:{needsSearch:true},findings:[positive(review)]});
   assert.equal(suppressed.sources.length,0);
 });
+
+test("明确只核对正文时不向模型传递评论，也不展示评论或据此追查",async () => {
+  const visited = [];
+  const result = await run({input:{...discovery,text:"只核对正文。"},plan:{needsSearch:true,requireComments:true},
+    methods:{
+      search:async({query})=>{visited.push(query);return {status:"ok",results:[{url:first}]};},
+      inspect:async()=>({status:"ok",url:first,title:"独立作品",text,comments:comment}),
+      assess:async({pages,requireComments})=>{
+        assert.equal(pages[0].comments,"");
+        assert.equal(requireComments,false);
+        return {findings:[positive(first,{commentEvidence:comment,matchKind:"same"})],queries:[],
+          leads:[direction("scene","跟进评论",{url:first,evidence:comment})]};
+      }
+    }});
+  assert.equal(result.stats.verified,1);
+  assert.equal(visited.length,1);
+  assert.ok(!result.sources[0].evidence.includes(comment));
+});

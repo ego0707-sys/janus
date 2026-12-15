@@ -217,6 +217,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   // A URL in a draft or a quotation is not permission to load it. Only explicit
   // legacy searches prefetch seeds. Auto mode asks the planner before any visit.
   const auto = input.autoSearch === true;
+  const skipComments = /(?:不要|不看|不查|排除|忽略|不关注|不需要|不要求|无需|不用|别)(?:关注|核对|核实|查|看)?评论|(?:只|仅)(?:看|查|核对|核实|关注|分析)(?:[^，。！？；\n]{0,8}的?)?正文(?:[。，；！？，\s]|$)/.test(input.text);
   const prefetched = new Map(), seedPages = [];
   if (!auto && input.web && seeds.size) {
     await progress('seed', '正在读取提供的原页和公开评论…');
@@ -226,7 +227,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       return page;
     });
     for (const p of pages) if (p?.status === 'ok' && p.text) seedPages.push({
-      url:p.url, title:cut(p.title), text:cut(p.text,2500), comments:cut(p.comments,1200)
+      url:p.url, title:cut(p.title), text:cut(p.text,2500), comments:skipComments ? '' : cut(p.comments,1200)
     });
   }
   await progress('plan', auto ? '正在阅读你的问题…' : '正在理解线索、核对目录和制定检索计划…');
@@ -250,7 +251,6 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const investigateWeb = input.web === true && needsSearch;
   const snapshotOnly = input.catalogSnapshotOnly === true;
   const {focus,requireImages} = plan;
-  const skipComments = /(?:不要|不看|不查|排除|忽略|不关注|不需要|不要求|无需|不用|别)(?:关注|核对|核实|查|看)?评论|(?:只看|只查|仅核实|只关注)正文/.test(input.text);
   const requireComments = !skipComments && (plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text));
   const commentTask = !skipComments && (requireComments || /评论区|评论互动|跟帖互动|楼中楼/.test(input.text));
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions);
@@ -353,7 +353,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         return null;
       }
       pagesSeen.add(key(final));
-      return {...page,url:final,requestedUrl:candidate.url};
+      return {...page,url:final,requestedUrl:candidate.url,...(skipComments ? {comments:''} : {})};
     });
     const pages = inspected.filter(Boolean);
     if (!pages.length && (round === (split ? 3 : 2) || Date.now() >= deadlineMs)) break;
