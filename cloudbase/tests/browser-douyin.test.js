@@ -289,3 +289,12 @@ test("anchorless search cards nominate only unambiguous work IDs and never subst
   assert.deepEqual(result.results.map(r => r.text),["作品正文","图文原页"]);
   assert.doesNotMatch(JSON.stringify(result.results),/卡片文案|别的作品/);
 });
+
+test("the Douyin inline search login heading pauses before reading any fallback work", async()=>{
+  const header=node("div",{id:"douyin_login_comp_flat_panel_title"},"登录后即可搜索更多精彩视频");
+  const p=browser({[search]:{dom:documentWith(node("article",{id:"douyin_login_comp_flat_panel"},header))}});
+  const r=await scan(p,{query,urls:[video]});
+  assert.equal(r.status,"login");
+  assert.deepEqual(p.urls,[search]);
+  assert.equal(p.waits,0);
+});

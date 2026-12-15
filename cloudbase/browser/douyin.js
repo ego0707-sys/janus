@@ -63,6 +63,10 @@ function readPage({ url, search, bodyOnly, reveal, modalId }) {
   const challenge = /安全验证|拖动滑块|完成验证|访问过于频繁|操作过于频繁|请完成下列验证|请(?:输入|填写)验证码/;
   if (visible(document,'#captcha_container,#verifycenter,[id*="captcha"],[class*="captcha_verify"],iframe[src*="captcha"],[data-e2e="verify"]').length ||
       challenge.test(gate)) return { state:"challenge" };
+  // The current search wall is an inline article, not a dialog. Only
+  // inspect its visible heading, never the QR code or account controls.
+  if (search && visible(document,"#douyin_login_comp_flat_panel_title")
+    .some(el=>el.closest("#douyin_login_comp_flat_panel") && login.test(text(el,80)))) return {state:"login"};
   if (visible(document,'#login-pannel,#login-panel,[data-e2e="login-modal"],[data-e2e="login-panel"],iframe[src*="login"]').length ||
       login.test(gate)) return { state:"login" };
   if (search) {
