@@ -4972,6 +4972,10 @@
       }
       function formatModel(id, model, label, displayModel) {
         const display = modelLabel(displayModel);
+        // Keep the recorded release and API alias intact. Only hide DeepSeek's MMDD suffix.
+        if ((!id || id === "deepseek") && /^DeepSeek\s/i.test(display)) {
+          return display.replace(/\s*·\s*(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])$/, "");
+        }
         if (display) return display;
         const name = modelLabel(label) || showModel(id);
         const raw = rawModel(model);
