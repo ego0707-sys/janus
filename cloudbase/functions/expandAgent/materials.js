@@ -1,5 +1,7 @@
 "use strict";
 const { imageSize:dimensions } = require("image-size");
+const { readFile } = require("node:fs/promises");
+const { join } = require("node:path");
 
 // Only our fixed published catalog and its JPEGs are fetched here. User and search URLs
 // must go through inspect.js, which has a different trust boundary.
@@ -44,9 +46,9 @@ function readInput(event) {
     web: !!searchWeb && !offlineOnly(text), ...(autoSearch ? {autoSearch:true} : {}) };
 }
 
-async function resource(path, maxBytes, signal, fetcher) {
+async function resource(path, maxBytes, signal, fetcher, timeout = 12000) {
   const res = await fetcher(root + path, {
-    redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(12000)])
+    redirect: "error", cache:"no-store", signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)])
   });
   if (!res.ok) throw new Error("catalog unavailable");
   const chunks = [];
@@ -59,17 +61,38 @@ async function resource(path, maxBytes, signal, fetcher) {
   return Buffer.concat(chunks);
 }
 
-async function loadCatalog(input, signal, fetcher = fetch) {
-  const [raw, manifest] = await Promise.all([
-    resource("src/clues.json", 10 * 1024 * 1024, signal, fetcher),
-    resource("update.json", 64 * 1024, signal, fetcher)
-  ]);
-  const current = JSON.parse(manifest.toString("utf8"));
-  const { meta, clues } = JSON.parse(raw.toString("utf8"));
+function validateCatalog({meta, clues}, current) {
   if (!meta?.revision || !Array.isArray(clues) || !clues.length || clues.length !== meta.clueCount ||
       current.revision !== meta.revision || current.clueCount !== clues.length || current.topId !== clues[0].id ||
       clues.some(c => !clueId.test(c?.id) || !c.title) || new Set(clues.map(c => c.id)).size !== clues.length)
     throw new Error("invalid catalog");
+  return {meta, clues};
+}
+
+// Only static files are retried. Never repeat a model call or bill a member twice.
+async function retryRead(signal, read) {
+  signal.throwIfAborted();
+  try { return await read(); }
+  catch {
+    signal.throwIfAborted();
+    return read();
+  }
+}
+
+const bundledFile = name => readFile(join(__dirname, "snapshot", name));
+async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) {
+  // Always check the published revision. A code release must never pin the ledger
+  // to an older version after a subsequent, independent Pages data update.
+  const current = await retryRead(signal, async () => {
+    const manifest = JSON.parse(await resource("update.json", 64 * 1024, signal, fetcher, 5500));
+    if (!manifest?.revision || !manifest.topId || !manifest.clueCount) throw Error("missing manifest");
+    return manifest;
+  });
+  let snapshot;
+  try { snapshot = validateCatalog(JSON.parse(await local("clues.json")), current); }
+  catch { /* No matching snapshot. Read the current public catalog instead. */ }
+  const {meta, clues} = snapshot || await retryRead(signal, async () => validateCatalog(
+    JSON.parse(await resource("src/clues.json", 10 * 1024 * 1024, signal, fetcher, 18000)), current));
   const catalog = clues.map(({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }) =>
     ({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }));
   const selected = input.clueIds.map(id => clues.find(c => c.id === id));
@@ -85,10 +108,20 @@ async function loadCatalog(input, signal, fetcher = fetch) {
   // When comparing seeds, first use one picture from each, then fill the remaining slots.
   const keys = [0,1,2].flatMap(i => selected.filter(c => c.images?.[i])
     .map(c => ({ key:c.images[i], id:c.id }))).slice(0, 3 - images.length);
-  for (const { key, id } of keys) {
+  const pictures = await Promise.all(keys.map(async ({key}) => {
+    if (!/^[\w-]+$/.test(key)) return null;
+    const file = "media/" + key + ".jpg";
+    if (snapshot) {
+      try { return await local(file); } catch { /* Text-only packages omit media. */ }
+    }
+    return retryRead(signal, () => resource(file, maxImages, signal, fetcher, 8000)).catch(() => null);
+  }));
+  signal.throwIfAborted();
+  // Completion order must not affect image labels or the user's upload priority.
+  for (const [i, {key, id}] of keys.entries()) {
     try {
-      if (!/^[\w-]+$/.test(key)) throw new Error();
-      const buf = await resource("media/" + key + ".jpg", maxImages - bytes, signal, fetcher);
+      const buf = pictures[i];
+      if (!buf || buf.length + bytes > maxImages) throw new Error();
       const data = "data:image/jpeg;base64," + buf.toString("base64");
       if (!imageSize(data)) throw new Error();
       images.push(data);
@@ -112,4 +145,4 @@ async function publishedSkills(db) {
     markdown: String(s.markdown || "").slice(0, 1200)
   }));
 }
-module.exports = { readInput, loadCatalog, publishedSkills };
+module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog };

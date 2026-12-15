@@ -234,14 +234,14 @@ test("real local catalog and RAD-075 pictures are loaded with upload precedence 
   }
   const input = { clueIds:["RAD-075"], images:[jpeg] };
   const data = await loadCatalog(input,AbortSignal.timeout(2000),local);
-  assert.deepEqual(requests,["src/clues.json","update.json","media/rad-075-01.jpg","media/rad-075-02.jpg"]);
+  assert.deepEqual(requests,["update.json","src/clues.json","media/rad-075-01.jpg","media/rad-075-02.jpg"]);
   assert.equal(data.images[0], jpeg);
   assert.equal(data.catalog.length, require("../../update.json").clueCount);
   assert.equal(data.revision, require("../../update.json").revision);
   for (const id of ["DOM-4", "DOM-7", "RAD-075"]) assert.ok(data.catalog.some(c => c.id === id));
   requests.length = 0;
   const textOnly = await loadCatalog({ ...input, images:[], vision:false },AbortSignal.timeout(2000),local);
-  assert.deepEqual(requests,["src/clues.json","update.json"]);
+  assert.deepEqual(requests,["update.json","src/clues.json"]);
   assert.deepEqual(textOnly.images, []);
   assert.deepEqual(textOnly.imageRefs, []);
   assert.equal(textOnly.warnings[0].status, "restricted");

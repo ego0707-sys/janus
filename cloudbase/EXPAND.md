@@ -63,8 +63,13 @@ node --test src/tests/*.test.js cloudbase/functions/*/*.test.js cloudbase/tests/
 ```sh
 backup="$(mktemp -d)"
 tcb fn code download expandAgent "$backup/before" -e janus-d7gifeeqt48ea7361
-tcb fn code update expandAgent --dir "$PWD/cloudbase/functions/expandAgent" -e janus-d7gifeeqt48ea7361
+node cloudbase/scripts/stage-expand.js "$backup/release" --media
+tcb fn code update expandAgent --dir "$backup/release" -e janus-d7gifeeqt48ea7361
 ```
+
+生成部署目录前，按本地测试步骤安装函数依赖，核对工作区的 `src/clues.json`、`media/`、`update.json` 与正式站一致。上述步骤适用于已开启云端安装依赖的环境。如需沿用现有依赖，先比对锁文件及运行时，确保一致，再把备份中的 `node_modules` 复制到部署目录。备份和部署产物不提交到 Git。
+
+部署目录只提取核验所需字段。`--media` 同时打包每条记录最多前三张配图，省去核验时逐一访问静态站。可省略此参数，改为按需读取线上配图。每轮首先核对正式站 `update.json` 中的版本、数量和首条编号。目录更新后会自动读取新版公开目录及配图，旧快照不会继续参与比对。静态文件请求失败时最多重试一次，无法确认目录版本时禁止上报新增。
 
 仅在首次创建函数时执行完整部署。
 

@@ -180,3 +180,66 @@ test("auto mode requests an explicit search decision before any provider can use
     }
   }
 });
+
+test("direct comparisons isolate typed and selected IDs, distinguish source posts and keep corrections", async () => {
+  const { clues } = require("../../src/clues.json");
+  const ids = ["DOM-7", "DOM-4"];
+  const catalog = ["DOM-4", "RAD-075", "DOM-7"].map(id => clues.find(c => c.id === id));
+  const history = [
+    { role:"user", text:"之前单独看 RAD-075" },
+    { role:"reply", text:"错误答案：发生在同一作品页", sources:[{url:"https://noise.example/"}] },
+    { role:"member", text:"请区分互动方式和事件本身。" }
+  ];
+  for (const [text, clueIds] of [
+    ["【扩线验收】不要联网。只根据目录，DOM-7 和 DOM-4 的评论区互动有什么相似之处？为什么应算两个独立事件？请简短分两点回答。", []],
+    ["dom-7 和 DOM-4 算同一事件吗？请用一句话回答。", []],
+    ["不要扩线，简短比较所选线索的异同。", ids],
+    ["对照 DOM-7 和选中的条目，有什么区别？", ["DOM-4"]]
+  ]) {
+    const tools = provider(completed(output({ ...plan, needsSearch:false, queries:[] })));
+    const reply = await tools.plan({ input:{text,clueIds,autoSearch:true,web:true}, catalog, history,
+      skills:[{name:"无关经验",markdown:"另一例 RAD-075"}] });
+    const body = tools.calls[0].body;
+    const data = JSON.parse(body.input[0].content[0].text);
+    assert.deepEqual(data.clueIds, ids);
+    assert.deepEqual(data.catalog.map(c => c.id), ids);
+    assert.deepEqual(data.catalog.map(c => c.postId), ["RucjUpCYB", "Ru4XtbwPN"]);
+    assert.match(data.catalog[0].signal, /只赞不回复/);
+    assert.match(data.catalog[1].summary, /不是同一事件/);
+    assert.equal(data.text, text);
+    assert.deepEqual(data.history.map(m => m.text), [history.at(-1).text]);
+    assert.doesNotMatch(JSON.stringify(data), /RAD-075|noise\.example|错误答案|无关经验/);
+    assert.match(body.instructions, /不同作品页/);
+    assert.match(body.instructions, /字数、句数/);
+    assert.match(body.instructions, /指定点数，每点一句/);
+    assert.match(body.instructions, /needsSearch=false/);
+    assert.deepEqual(reply.matches, []); // The mock model tried to add RAD-075.
+  }
+});
+
+test("missing requested IDs stay missing, with no substitution by nearby catalog entries", async () => {
+  const tools = provider(completed(output({ ...plan, needsSearch:false })));
+  const clueIds = ["RAD-123","RAD-456"];
+  await tools.plan({ input:{text:"对比两条线索",clueIds,autoSearch:true,web:false},
+    catalog:[{id:"RAD-124",title:"不应参与"}, {id:"RAD-123",title:"已提供",url:"https://x.com/author/status/12345"}] });
+  const data = JSON.parse(tools.calls[0].body.input[0].content[0].text);
+  assert.deepEqual(data.clueIds, clueIds);
+  assert.deepEqual(data.catalog.map(c => c.id), ["RAD-123"]);
+  assert.equal(data.catalog[0].postId,"12345");
+});
+
+test("discovery, cross-event questions and later assessment retain other relevant candidates", async () => {
+  const catalog = ["DOM-7","DOM-4","DOM-8"].map(id => ({id,title:"条目 " + id}));
+  const clueIds = ["DOM-7","DOM-4"];
+  for (const text of ["", "不要联网找同款", "不要联网找同款，对比相似之处", "比较后继续扩线", "跨事件比较手法", "目录还有没有其他相似事件？", "找更多相似线索"]) {
+    const tools = provider(completed(output({ ...plan, needsSearch:true })));
+    await tools.plan({ input:{text,clueIds,autoSearch:true,web:true},catalog });
+    const data = JSON.parse(tools.calls[0].body.input[0].content[0].text);
+    assert.deepEqual(data.catalog.map(c => c.id), catalog.map(c => c.id));
+    assert.doesNotMatch(tools.calls[0].body.instructions,/本轮只对照/);
+  }
+  const tools = provider(completed(output({findings:[],queries:[]})));
+  await tools.assess({input:{text:"对比两条",clueIds,autoSearch:true,web:true},catalog,pages:[]});
+  const data = JSON.parse(tools.calls[0].body.input[0].content[0].text);
+  assert.deepEqual(data.catalog.map(c => c.id), catalog.map(c => c.id));
+});
