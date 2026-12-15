@@ -1,0 +1,163 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const { capabilities, createModelTools } = require("../functions/expandAgent/models");
+
+const env = { OPENAI_API_KEY: "test-gpt", XAI_API_KEY: "test-grok" };
+const image = "data:image/jpeg;base64,/9j/2Q==";
+const plan = {
+  focus: "同款互动", criteria: ["出现打分"], exclusions: ["仅题材相同"], queries: ["量表"],
+  summary: "按量表打分", requireComments: true, requireImages: false, targetPlatforms: ["小红书"],
+  matches: [{ id: "RAD-075", relation: "种子", reason: "用户选取" }]
+};
+const input = { text: "查同款", images: [image], clueIds: ["RAD-075"], web: true };
+const output = (text, annotations = []) => ({
+  type: "message", content: [{ type: "output_text", text: JSON.stringify(text), annotations }]
+});
+const completed = (...items) => ({ status: "completed", output: items });
+
+function provider(response, options = {}) {
+  const calls = [];
+  const tools = createModelTools({
+    model: "gpt", env, fetch: async (url, opts) => {
+      calls.push({ url, ...opts, body: JSON.parse(opts.body) });
+      return { ok: true, json: async () => response };
+    }, ...options
+  });
+  return Object.assign(tools, { calls });
+}
+
+test("models come only from configured server keys and web access can be disabled", async () => {
+  const expected = models => ({ models, web:models.length > 0,
+    modelOptions:["GPT","Grok","DeepSeek"].map(label => ({
+      id:label.toLowerCase(), label, enabled:models.includes(label.toLowerCase()), vision:true, web:true
+    })) });
+  function check(keys, models) {
+    const cap = capabilities(keys);
+    for (const option of cap.modelOptions) if (option.enabled) {
+      assert.match(option.revision,/^[0-9a-f]{64}$/);
+      delete option.revision;
+    }
+    assert.deepEqual(cap, expected(models));
+  }
+  check({}, []);
+  check({ OPENAI_API_KEY: " ", XAI_API_KEY: "key" }, ["grok"]);
+  check(env, ["gpt","grok"]);
+  check({ DEEPSEEK_API_KEY:"fixture" }, ["deepseek"]);
+  assert.throws(() => createModelTools({ model: "grok", env: {} }), /未配置/);
+  assert.throws(() => createModelTools({ model: "__proto__", env }), /未配置/);
+  const tools = provider(null, { env: { ...env, EXPAND_WEB: "0" } });
+  assert.equal((await tools.search({ query: "test" })).status, "restricted");
+  assert.equal(tools.calls.length, 0);
+});
+
+for (const [model, host, defaultId] of [["gpt", "api.openai.com", "gpt-6.3-astra"], ["grok", "api.x.ai", "grok-4.7"]]) {
+  test(model + " /v1/responses submits only this turn's images and bounded context", async () => {
+    const tools = provider({ ...completed(output(plan)), model:model + "-snapshot" }, { model });
+    const response = await tools.plan({
+      input, history: [{ role: "member", text: "不要仅题材相同", owner: "private", images: ["private"] }],
+      catalog: [{ id: "RAD-075", title: "打分", private: "private" }],
+      skills: [{ name: "核实", markdown: "查评论", owner: "private" }]
+    });
+    assert.deepEqual(response, plan);
+    const c = tools.calls[0];
+    assert.equal(c.url, "https://" + host + "/v1/responses");
+    assert.equal(c.headers.Authorization, "Bearer test-" + model);
+    assert.equal(c.redirect, "error");
+    assert.equal(c.body.store, false);
+    assert.equal(c.body.model, defaultId);
+    assert.equal(tools.modelId, model + "-snapshot");
+    assert.equal(c.body.text.format.type, "json_schema");
+    assert.equal(c.body.tools, undefined);
+    assert.equal(c.body.input[0].content[1].image_url, image);
+    const text = c.body.input[0].content[0].text;
+    assert.match(text, /查评论/);
+    assert.match(text, /不要仅题材相同/);
+    assert.doesNotMatch(text, /private|base64/);
+  });
+}
+
+test("GPT searches use annotated URLs and tool sources, ignoring text links and duplicate anchors", async () => {
+  const tools = provider(completed(
+    { type: "web_search_call", status: "completed", action: { sources: [
+      { url: "https://a.com/post#comment" }, { url: "https://b.com/first" },
+      { url: "javascript:alert(1)" }, { url: "https://admin:x@c.com/" }
+    ] } },
+    output("https://invented.example/", [{ type: "url_citation", url: "https://a.com/post", title: "原页" }])
+  ), { env: { ...env, OPENAI_MODEL: "test-gpt-id" } });
+  const result = await tools.search({ query: "量表", focus: "private" });
+  assert.equal(tools.modelId, "test-gpt-id");
+  assert.equal(result.status, "ok");
+  assert.deepEqual(result.results.map(r => r.url), ["https://a.com/post", "https://b.com/first"]);
+  const body = tools.calls[0].body;
+  assert.deepEqual(body.tools, [{ type: "web_search" }]);
+  assert.deepEqual(body.include, ["web_search_call.action.sources"]);
+  assert.equal(body.tool_choice, "required");
+  assert.doesNotMatch(JSON.stringify(body.input), /private/);
+});
+
+test("Grok uses its native tool budget and citation metadata", async () => {
+  const tools = provider({ ...completed(output("未核实")), citations: ["https://example.org/a"] }, { model: "grok" });
+  assert.equal((await tools.search({ query: "量表" })).results[0].url, "https://example.org/a");
+  const body = tools.calls[0].body;
+  assert.equal(body.max_turns, 2);
+  assert.equal(body.include, undefined);
+  assert.deepEqual(body.tools, [{ type: "web_search" }]);
+});
+
+test("sensitive contact details, credentials and links with query strings stay outside search", async () => {
+  const tools = provider(null);
+  for (const query of ["example@example.com","token=private","https://example.test/x?sig=value","13800138000"]) {
+    assert.equal((await tools.search({ query })).status, "restricted");
+  }
+  assert.equal((await tools.search({ query: "" })).status, "failed");
+  assert.equal(tools.calls.length, 0);
+});
+
+test("failed, skipped and incomplete searches cannot be reported as misses", async () => {
+  for (const response of [
+    completed(output("https://invented.example")),
+    completed({ type: "web_search_call", status: "failed" }),
+    { status: "incomplete", output: [{ type: "web_search_call", status: "completed" }] }
+  ]) assert.equal((await provider(response).search({ query: "test" })).status, "failed");
+  const zero = provider(completed({ type: "web_search_call", status: "completed" }));
+  assert.deepEqual(await zero.search({ query: "test" }), { status: "ok", results: [] });
+});
+
+test("assessment filters invented pages, forwards comments and cannot infer a visual match without captured bytes", async () => {
+  const finding = {
+    url: "https://example.org/post", relation: "variant", isOriginal: false, originalUrl: "",
+    eventKey: "event1", evidence: "打分评论", commentEvidence: "晒图求评",
+    imageMatch: true, reason: "画面待核", catalogIds: [], title: "测试"
+  };
+  const tools = provider(completed(output({ findings: [finding, { ...finding, url: "https://invented.example/" }], queries: ["下轮"] })));
+  const args = { input, requireImages: true, pages: [{ url: finding.url, text: "打分评论", comments: "晒图求评", screenshot: "https://unverified.example" }] };
+  const result = await tools.assess(args);
+  assert.deepEqual(result.findings, [{ ...finding, imageMatch: false }]);
+  const content = tools.calls[0].body.input[0].content;
+  assert.equal(content.length, 2);
+  assert.match(content[0].text, /晒图求评/);
+  assert.doesNotMatch(content[0].text, /unverified/);
+  args.pages[0].screenshot = image;
+  assert.equal((await tools.assess(args)).findings[0].imageMatch, true);
+  assert.equal(tools.calls[1].body.input[0].content.length, 3);
+  args.pages[0].image = image;
+  assert.equal((await tools.assess(args)).findings[0].imageMatch, true);
+  assert.match(tools.calls[2].body.input[0].content[0].text, /原页配图/);
+});
+
+test("invalid models, refusals, provider failures and cancellations produce safe errors", async () => {
+  await assert.rejects(provider(completed(output({ ...plan, requireImages: "false" }))).plan({ input }), /格式无效/);
+  await assert.rejects(provider(completed({ type: "message", content: [{ type: "refusal" }] })).plan({ input }), /未完成/);
+  const secret = "sensitive";
+  const tools = provider(null, { fetch: async () => { throw Error(secret); } });
+  assert.doesNotMatch((await tools.search({ query: "test" })).reason, /sensitive/);
+  const ctrl = new AbortController();
+  const pending = provider(null, {
+    signal: ctrl.signal,
+    fetch: async (_, { signal }) => new Promise((resolve, reject) => signal.addEventListener("abort", reject))
+  }).plan({ input });
+  ctrl.abort();
+  await assert.rejects(pending, /取消/);
+});

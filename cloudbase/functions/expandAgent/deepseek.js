@@ -1,0 +1,48 @@
+"use strict";
+
+// https://api-docs.deepseek.com/zh-cn/api/create-response/
+// Planning and assessment are stateless. Only the separate search request can go online.
+async function structured({ post, model, task, instructions, data, images = [], schema, tokens }) {
+  if (images.length && model !== "deepseek-flash") throw new Error("当前 DeepSeek 模型不支持图片核查");
+  if (images.some(src => typeof src !== "string" || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src))) {
+    throw new Error("DeepSeek 仅接收已读取的图片");
+  }
+  const response = await post("/responses", {
+    model, instructions, max_output_tokens: tokens, reasoning: { effort: "low" },
+    text: { format: { type: "json_schema", name: task, schema } },
+    input: [{ role: "user", content: [
+      { type: "input_text", text: JSON.stringify(data) },
+      ...images.map(image_url => ({ type: "input_image", image_url, detail: "high" }))
+    ] }]
+  });
+  const messages = Array.isArray(response?.output) ? response.output.filter(item => item?.type === "message") : [];
+  const message = messages[0];
+  if (response?.status !== "completed" || response.error || response.incomplete_details ||
+      messages.length !== 1 || (message.status && message.status !== "completed") ||
+      (message.role && message.role !== "assistant") || !Array.isArray(message.content) ||
+      !message.content.length || message.content.some(p => p?.type !== "output_text" || typeof p.text !== "string")) {
+    throw new Error("DeepSeek 未完成本次请求");
+  }
+  let result;
+  try { result = JSON.parse(message.content.map(p => p.text).join("")); } catch { /* No raw provider text in errors. */ }
+  if (!result || typeof result !== "object" || Array.isArray(result)) throw new Error("DeepSeek 返回格式无效");
+  return result;
+}
+
+const failed = reason => ({ status: "failed", results: [], reason });
+
+// https://api-docs.deepseek.com/zh-cn/api/search/
+// Never send the seed, ori_question, images, user location or model prompt to the search endpoint.
+async function search({ post, query }) {
+  const term = typeof query === "string" ? query.trim() : "";
+  if (!term || Array.from(term).length > 128) return failed("DeepSeek 检索词须为 1 至 128 个字符，未发送");
+  let response;
+  try { response = await post("/v1/tools/search", { query: term, count: 8, need_content: false }); }
+  catch { return failed("DeepSeek 网页检索请求未完成"); }
+  if (response?.error || !Array.isArray(response?.results)) return failed("未获得有效的 DeepSeek 检索记录");
+  // The shared adapter layer normalizes candidates before inspect.js verifies original pages.
+  return { status: "ok", results: response.results };
+}
+
+const deepseek = { structured, search };
+module.exports = { deepseek };

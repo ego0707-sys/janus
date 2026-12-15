@@ -10,7 +10,8 @@ test("guest sees the real empty composer; no history query or send before login"
   await p.mount();
   assert.match(p.el("app").innerHTML,/这次想查什么/);
   assert.match(p.el("app").innerHTML,/ex-art/);
-  assert.match(p.el("ex-menu").innerHTML,/GPT.*未启用.*Grok.*未启用/);
+  assert.match(p.el("ex-menu").innerHTML,/登录后查看可用模型/);
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/GPT|Grok|data-ex="choose"/);
   p.draft("查原帖");
   p.act("send");
   assert.equal(p.logins(),1);
@@ -116,6 +117,7 @@ test("v1 runs one queued task, rejects duplicate submit, keeps model attribution
   p.act("choose","grok");
   await p.poll();
   assert.equal(p.calls.filter(r=>r.data.action === "submit").length,1);
+  assert.equal("modelRevision" in p.calls.find(r=>r.data.action === "submit").data,false);
   assert.equal(p.calls.filter(r=>r.data.action === "execute").length,1);
   assert.match(p.el("ex-model").innerHTML,/Grok/);
   assert.match(p.transcript(),/>GPT</);
@@ -239,7 +241,8 @@ test("v1 drops stale images and older messages when the user changes", async () 
 
 test("v1 submission failures display specific messages and retain the draft", async () => {
   for (const [error,hint] of Object.entries({
-    quota:/次数已用完/, busy:/调查正在进行/, conflict:/先前记录不一致/, invalid:/检查线索编号/, unavailable:/暂不可用/
+    quota:/次数已用完/, busy:/调查正在进行/, conflict:/先前记录不一致/, invalid:/检查线索编号/, unavailable:/暂不可用/,
+    vision_unavailable:/不支持截图/, web_unavailable:/不支持搜索/
   })) {
     const p = modern(() => ({ok:false,error}));
     await p.mount();
@@ -248,4 +251,180 @@ test("v1 submission failures display specific messages and retain the draft", as
     assert.equal(p.el("expand-input").value,"先保留材料");
     assert.equal(p.transcript(),"");
   }
+});
+
+const vision = {id:"laboratory_1",label:"长图 & 识别",vision:true,web:true,enabled:true};
+const textOnly = {id:"deepseek",label:"DeepSeek",vision:false,web:false,enabled:true};
+const capabilities = () => ({
+  ok:true, version:"expand-v1", web:true, models:[vision.id,textOnly.id], modelOptions:[vision,textOnly]
+});
+function configured(cap, threads = [], messages = []) {
+  return page(data => {
+    if (data.action === "capabilities") return cap;
+    if (data.action === "expand_list") return {ok:true, messages:[{role:"member",text:"旧记录"},{role:"reply",text:"原回复"}]};
+    if (data.action === "list") return {ok:true,threads};
+    if (data.action === "get") return {ok:true,thread:threads.find(t => t.id === data.threadId),messages};
+    return {ok:false,error:"unavailable"};
+  });
+}
+const submissions = p => p.calls.filter(c=>["submit","expand_submit"].includes(c.data.action));
+
+test("dynamic providers use only valid enabled IDs, escape labels and never fall back to legacy submit", async () => {
+  const cap = capabilities();
+  const id = "other-1";
+  cap.models = [id,id,"constructor","__proto__",'bad" onmouseover="evil',42,"x".repeat(41)];
+  cap.modelOptions = [
+    {id,label:'<img onerror="evil">',web:true,vision:true}, {...vision,enabled:true},
+    {id:"constructor",label:"原型"}, {id:'bad" onmouseover="evil',label:"非法"}
+  ];
+  const p = configured(cap);
+  await p.mount();
+  const menu = p.el("ex-menu").innerHTML;
+  assert.equal(menu.split('data-value="other-1"').length,2);
+  assert.match(menu,/data-value="laboratory_1"[^>]*disabled/);
+  assert.doesNotMatch(menu,/原型|非法|<img |onmouseover|constructor|__proto__/);
+  assert.match(p.el("ex-model").innerHTML,/&lt;img onerror=&quot;evil&quot;&gt;/);
+  p.act("choose",vision.id);
+  p.draft("核对目录"); p.act("send"); await tick();
+  assert.deepEqual(submissions(p).map(c=>[c.name,c.data.model,c.data.searchWeb]),[["expandAgent",id,true]]);
+});
+
+test("switching to a text-only model keeps images, blocks paste and submission, and restores search preference", async () => {
+  const p = configured(capabilities());
+  await p.mount();
+  const upload = {type:"image/jpeg",size:10};
+  p.ui.attach({files:[upload]}); await tick();
+  p.draft("截图补充说明");
+  p.act("choose","deepseek");
+  assert.match(p.el("ex-mode").textContent,/不支持截图/);
+  assert.equal(p.el('[data-ex="attach"]').disabled,true);
+  assert.equal(p.el('[data-ex="web"]').disabled,true);
+  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"false");
+  assert.equal(p.el("[data-expand-send]").disabled,true);
+  p.el("expand-input").events.paste({clipboardData:{files:[upload]},preventDefault(){}});
+  p.act("send");
+  p.el("expand-input").events.keydown({key:"Enter",preventDefault(){}});
+  await tick();
+  assert.equal(submissions(p).length,0);
+  assert.equal(p.el("ex-attachments").innerHTML.split('data-ex="remove"').length,2);
+  p.act("web"); p.act("choose",vision.id);
+  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"true");
+  assert.equal(p.el("[data-expand-send]").disabled,false);
+  p.act("web");
+  p.act("choose","deepseek"); p.act("choose",vision.id);
+  assert.equal(p.el('[data-ex="web"]')["aria-pressed"],"false");
+  p.act("send"); await tick();
+  const [submitted] = submissions(p);
+  assert.equal(submitted.data.images.length,1);
+  assert.equal(submitted.data.model,vision.id);
+  assert.equal(submitted.data.searchWeb,false);
+});
+
+test("text-only models can use the catalog without images and cannot enable web search", async () => {
+  const p = configured(capabilities());
+  await p.mount();
+  p.act("choose","deepseek");
+  p.ui.attach({files:[{type:"image/jpeg",size:100}]}); await tick();
+  assert.match(p.el("ex-status").innerHTML,/不支持截图/);
+  p.act("pick");
+  assert.match(p.el("ex-pick-note").textContent,/仅引用目录文字/);
+  p.act("option","RAD-075"); p.act("confirm"); p.act("web");
+  p.act("send"); await tick();
+  const [request] = submissions(p);
+  assert.equal(request.data.model,"deepseek");
+  assert.equal(request.data.searchWeb,false);
+  assert.deepEqual(request.data.images,[]);
+  assert.deepEqual(request.data.clueIds,["RAD-075"]);
+});
+
+test("empty or retired modern providers cannot silently send a draft to another service", async () => {
+  const cap = capabilities(), p = configured(cap);
+  await p.mount();
+  p.draft("保留给原模型");
+  cap.models = ["deepseek"];
+  p.act("refresh"); await tick();
+  assert.match(p.el("ex-mode").textContent,/原模型不可用/);
+  p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  cap.models = [];
+  p.act("refresh"); await tick();
+  assert.match(p.el("ex-mode").textContent,/暂无可用模型/);
+  assert.equal(p.el("expand-input").disabled,true);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  cap.ok = false;
+  p.act("refresh"); await tick();
+  p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  assert.equal(p.el("expand-input").value,"保留给原模型");
+  p.act("open","legacy-0"); await tick();
+  assert.match(p.transcript(),/旧记录/);
+});
+
+test("history restores dynamic providers, preserves archived model labels and requires explicit replacement", async () => {
+  const cap = capabilities();
+  const threads = [{...thread,model:"deepseek"},{...thread,id:"former",model:"former-provider"}];
+  const p = configured(cap,threads,[
+    {role:"reply",modelLabel:"历史模型 <版本一>",model:"native-2026",requestedModel:"former-provider",text:"原文"},
+    {role:"reply",model:"grok-4.1",text:"旧版"},
+    {role:"reply",model:"engine-x",requestedModel:"deepseek",text:"当前"}
+  ]);
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/DeepSeek/);
+  assert.equal(p.el('[data-ex="web"]').disabled,true);
+  p.act("open","v1-former"); await tick();
+  assert.match(p.transcript(),/历史模型 &lt;版本一&gt;.*>Grok<.*>DeepSeek</s);
+  assert.match(p.el("ex-mode").textContent,/原模型不可用/);
+  p.draft("继续"); p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  assert.equal(submissions(p)[0].data.model,vision.id);
+  assert.equal(submissions(p)[0].data.threadId,"former");
+});
+
+test("same ID with changed provider cannot receive a draft after refresh or history navigation until explicitly picked", async () => {
+  const cap = capabilities(), previous = "a".repeat(64), next = "b".repeat(64);
+  cap.modelOptions[0] = {...vision,label:"原服务",revision:previous};
+  const p = configured(cap,[{...thread,model:"deepseek"}]);
+  await p.mount();
+  p.draft("仅供原服务的草稿");
+  cap.modelOptions[0] = {...vision,label:"新服务",revision:next};
+  p.act("refresh"); await tick();
+  assert.match(p.el("ex-mode").textContent,/重新选择/);
+  p.act("send");
+  p.act("open","v1-active"); await tick();
+  p.act("new"); await tick();
+  assert.equal(p.el("expand-input").value,"仅供原服务的草稿");
+  p.act("send"); await tick();
+  assert.equal(submissions(p).length,0);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  assert.equal(submissions(p)[0].data.modelRevision,next);
+});
+
+test("model_changed keeps an image draft and requires refreshing and choosing the new destination", async () => {
+  const cap = capabilities(), previous = "1".repeat(64), next = "2".repeat(64);
+  cap.modelOptions[0] = {...vision,revision:previous};
+  const p = page(data => {
+    if (data.action === "capabilities") return cap;
+    if (data.action === "submit") return {ok:false,error:"model_changed"};
+    return {ok:true,threads:[],messages:[]};
+  });
+  await p.mount();
+  p.ui.attach({files:[{type:"image/jpeg",size:10}]}); await tick();
+  p.act("send"); await tick();
+  assert.equal(submissions(p)[0].data.modelRevision,previous);
+  assert.match(p.el("ex-status").innerHTML,/模型配置已变更/);
+  assert.doesNotMatch(p.el("ex-status").innerHTML,/重试/);
+  assert.match(p.el("ex-menu").innerHTML,/刷新模型列表/);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  cap.modelOptions[0] = {...vision,revision:next};
+  p.act("refresh"); await tick();
+  p.act("send"); await tick();
+  assert.equal(submissions(p).length,1);
+  p.act("choose",vision.id); p.act("send"); await tick();
+  const [a,b] = submissions(p);
+  assert.equal(b.data.modelRevision,next);
+  assert.notEqual(a.data.requestId,b.data.requestId);
+  assert.deepEqual(b.data.images,a.data.images);
 });

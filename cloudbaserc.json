@@ -48,6 +48,21 @@
       "runtime": "Nodejs18.15",
       "handler": "index.main",
       "installDependency": true
+    },
+    {
+      "name": "expandAgent",
+      "timeout": 240,
+      "memorySize": 512,
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "installDependency": true,
+      "triggers": [
+        {
+          "name": "resumeExpand",
+          "type": "timer",
+          "config": "0 */1 * * * * *"
+        }
+      ]
     }
   ]
 }
