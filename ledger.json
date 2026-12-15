@@ -1,11 +1,131 @@
 {
   "schema": 1,
-  "revision": "a87eaa3623e659e3",
-  "updatedAt": "2026-12-15 13:59 北京时间",
-  "updatedLabel": "12月15日 13:59",
-  "clueCount": 560,
-  "topId": "DOM-39",
+  "revision": "cf75dfc1e27ef068",
+  "updatedAt": "2026-12-15 16:28 北京时间",
+  "updatedLabel": "12月15日 16:28",
+  "clueCount": 570,
+  "topId": "RAD-538",
   "clues": [
+    {
+      "id": "RAD-538",
+      "title": "微博长文再次传播对前国务院副总理的指控",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "再次传播对前国务院副总理的长文指控"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-537",
+      "title": "境外频道点名并称附上户籍与钱包信息",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名并称附上户籍与钱包信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-536",
+      "title": "境外频道点名并号召避雷",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名并号召避雷"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-535",
+      "title": "境外频道点名并威胁曝光",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名并威胁把材料交给警察、把对方搞臭"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-534",
+      "title": "境外频道点名曝光原同事",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名曝光原同事"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-533",
+      "title": "抖音评论区嘲讽丧宠并威胁亲属",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "嘲讽丧宠并威胁评论者亲属"
+      ],
+      "imageCount": 5,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-532",
+      "title": "抖音评论区「干部几亿几亿的贪」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借「干部食堂」把「干部」和「几亿几亿的贪」绑在一起做泛化指责"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-531",
+      "title": "小红书评论区助研金被阶梯扣除",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "助研金被阶梯扣除并有人写一个月没拿到"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-530",
+      "title": "贴吧「否定态度吧」售卖《反同典籍》",
+      "domainTags": [
+        "LGBT"
+      ],
+      "riskPoints": [
+        "反同贴吧公开售卖否定性取向的印刷品"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-529",
+      "title": "小红书评论称差评后被找到公司，并写「人肉开盒」",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "差评后被找到公司，评论写成「人肉开盒」"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "DOM-39",
       "title": "哔哩哔哩「为什么天安门不悬挂邓小平的画像？」弹幕反复「修」",
@@ -320,8 +440,8 @@
         "互推列表将未成年人与色情并置称呼"
       ],
       "imageCount": 0,
-      "sampleCount": 6,
-      "supplementedAt": "2026-12-15 10:20 北京时间"
+      "sampleCount": 9,
+      "supplementedAt": "2026-12-15 16:28 北京时间"
     },
     {
       "id": "RAD-512",
@@ -418,7 +538,8 @@
         "开盒挂人并煽动围观"
       ],
       "imageCount": 0,
-      "sampleCount": 1
+      "sampleCount": 2,
+      "supplementedAt": "2026-12-15 16:28 北京时间"
     },
     {
       "id": "RAD-504",
@@ -454,9 +575,9 @@
       "riskPoints": [
         "非自愿泄露引流与开盒式吃瓜暗语"
       ],
-      "imageCount": 2,
-      "sampleCount": 3,
-      "supplementedAt": "2026-12-14 22:46 北京时间"
+      "imageCount": 5,
+      "sampleCount": 6,
+      "supplementedAt": "2026-12-15 16:28 北京时间"
     },
     {
       "id": "RAD-501",
