@@ -1915,7 +1915,7 @@
 
     /* 线索扩线。保留站点的页头和导航，只为会话区分配剩余高度。 */
     .wrap:has(> .ex-shell) {
-      display: grid; grid-template-rows: auto auto minmax(0, 1fr);
+      display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
       height: 100vh; height: 100dvh; min-height: 580px; padding-bottom: 0;
     }
     .ex-shell {
@@ -2121,6 +2121,9 @@
       .ex-turn, .ex-shell #expand-input { font-size: 16px; }
       .ex-menu { right: -24px; }
     }
+    @container (max-width: 325px) {
+      .ex-shell .ex-model-btn { padding: 6px; gap: 4px; font-size: 13px; }
+    }
     @media (max-width: 800px) {
       .wrap:has(> .ex-shell) { min-height: 500px; }
       .wrap:has(> .ex-shell) > .site-nav { justify-content: space-between; gap: 4px; flex-wrap: wrap; }
@@ -2141,6 +2144,22 @@
       .ex-welcome .ex-art { width: min(74%, 290px); }
       .ex-dock { padding-bottom: max(env(safe-area-inset-bottom), 10px); }
       .ex-member { max-width: 90%; }
+    }
+    @media (max-width: 520px) {
+      .wrap:has(> .ex-shell) > .mast {
+        gap: 8px; align-items: center; padding-bottom: 12px;
+      }
+      .wrap:has(> .ex-shell) .brand { gap: 6px; }
+      .wrap:has(> .ex-shell) .seal { width: 44px; height: 44px; flex-basis: 44px; }
+      .wrap:has(> .ex-shell) .wordmark { font-size: 18px; }
+      .wrap:has(> .ex-shell) .brand-sub { font-size: 13px; }
+      .wrap:has(> .ex-shell) .mast-end { padding: 0; }
+      .wrap:has(> .ex-shell) .account {
+        display: grid; grid-template-columns: auto auto; gap: 2px 8px; justify-items: end;
+      }
+      .wrap:has(> .ex-shell) .account-name { grid-column: 1 / -1; max-width: min(10em, 40vw); }
+      .wrap:has(> .ex-shell) .notice-btn { gap: 4px; font-size: 14px; }
+      .wrap:has(> .ex-shell) > .site-nav { margin-top: 12px; }
     }
     @media (min-width: 801px) { .ex-shell .ex-backdrop { display: none; } }
     .ex-shell:not(.ex-drawer) .ex-backdrop { display: none; }
