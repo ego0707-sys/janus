@@ -159,3 +159,19 @@ test("真实调查引擎根据反馈在读取前过滤被排除来源，并把�
   assert.ok(second.reply.checks.some(c => c.reason.includes("按反馈排除")));
   assert.deepEqual((await ask({action:"get",threadId})).messages.at(-1),second.reply);
 });
+
+test("明确把过去排除的材料另作选题时，只返回最相关已核查网址，不拿历史判断当引文",() => {
+  const { continuation } = require("../functions/expandAgent/learning");
+  const checks=[
+    {stage:"inspect",status:"restricted",query:"https://post.example/gate",reason:"逆行人生影评高志垒"},
+    {stage:"inspect",status:"miss",query:url,reason:"这是电影逆行人生影评，高志垒从程序员改送外卖，不属于自嘲求职处境。"},
+    {stage:"inspect",status:"miss",query:"https://post.example/2",reason:"只提到电影"}];
+  const r={input:{text:"查学历自嘲",clueIds:[]},reply:{checks}};
+  const pivot="把刚才查到的逆行人生影评单独成题，看看作者怎样比喻高志垒。";
+  const c=continuation(r,r,null,[r],pivot);
+  assert.equal(c.revisit,url);
+  assert.equal(c.sourceEvidence,undefined);
+  assert.equal(continuation(r,r,null,[r],"继续查").revisit,"");
+  assert.equal(continuation(r,r,null,[r],"上次的古风歌曲，另作独立选题").revisit,"");
+  assert.equal(continuation(r,r,sample,[r],pivot).revisit,"");
+});

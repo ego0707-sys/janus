@@ -134,6 +134,7 @@ test("登录、反爬与动态空壳均明确受限，绝不回填标题或摘�
   const cases = [
     ["<title>有标题，无正文</title><script>window.__INITIAL_STATE__={}</script>"],
     ["<p>请先登录后继续查看</p>"], ["<title>安全验证</title>请拖动滑块"],
+    ["<h2>环境异常</h2><p>当前环境异常，完成验证后即可继续访问。</p>"],
     ["<div>not authorized</div>", 401], ["", 403], ["", 429], ["图片", 200, { "content-type": "image/png" }]
   ];
   for (const args of cases) {

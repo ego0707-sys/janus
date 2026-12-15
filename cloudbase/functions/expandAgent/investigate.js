@@ -36,7 +36,8 @@ const domestic = [
   [/微博|weibo/i, 'weibo.com', 'weibo.cn'],
   [/抖音|douyin/i, 'douyin.com', 'iesdouyin.com'],
   [/快手|kuaishou/i, 'kuaishou.com'], [/哔哩哔哩|B站|bilibili/i, 'bilibili.com'],
-  [/微信|wechat/i, 'weixin.qq.com'], [/贴吧/, 'tieba.baidu.com'], [/知乎|zhihu/i, 'zhihu.com'],
+  [/微信|公众号|wechat/i, 'weixin.qq.com'], [/贴吧/, 'tieba.baidu.com'], [/知乎|zhihu/i, 'zhihu.com'],
+  [/豆瓣|douban/i, 'douban.com'],
   [/虎扑/, 'hupu.com'], [/微店/, 'weidian.com'], [/v2ex/i, 'v2ex.com'],
   [/闲鱼/, 'goofish.com','2.taobao.com'], [/淘宝/, 'taobao.com'], [/天猫/, 'tmall.com'],
   [/京东/, 'jd.com'], [/拼多多/, 'pinduoduo.com','yangkeduo.com'], [/脉脉/, 'maimai.cn'],
@@ -63,6 +64,7 @@ function postPage(link) {
   if (belongs(host,'weibo.com') || belongs(host,'weibo.cn')) return /^\/(?:\d+|status|detail)\/[\w-]+\/?$/.test(path);
   if (belongs(host,'douyin.com') || belongs(host,'iesdouyin.com')) return /^\/(?:share\/)?(?:video|note)\/[\w-]+\/?$/.test(path);
   if (belongs(host,'tieba.baidu.com')) return /^\/p\/\d+\/?$/.test(path);
+  if (belongs(host,'douban.com')) return /^\/(?:review|note|group\/topic|people\/[^/]+\/status|subject\/\d+\/discussion)\/\d+\/?$/.test(path);
   return true;
 }
 
@@ -247,12 +249,16 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const investigateWeb = input.web === true && needsSearch;
   const snapshotOnly = input.catalogSnapshotOnly === true;
   const {focus,requireImages} = plan;
-  const requireComments = plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text);
-  const skipComments = /(?:不要|不看|不查|排除|忽略|不关注|不需要|无需|不用|别)(?:关注|核对|核实|查|看)?评论|(?:只看|只查|仅核实|只关注)正文/.test(input.text);
+  const skipComments = /(?:不要|不看|不查|排除|忽略|不关注|不需要|不要求|无需|不用|别)(?:关注|核对|核实|查|看)?评论|(?:只看|只查|仅核实|只关注)正文/.test(input.text);
+  const requireComments = !skipComments && (plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text));
   const commentTask = !skipComments && (requireComments || /评论区|评论互动|跟帖互动|楼中楼/.test(input.text));
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions);
   const {target, site, targetPlatforms} = targetCheck(input.text, directory, strings(plan.targetPlatforms), strings(prior.targetPlatforms));
   const targetPost = link => target(link, 'original');
+  const revisit = url(prior.revisit);
+  if (investigateWeb && revisit && targetPost(revisit) && !rejected.has(key(revisit))) {
+    seeds.set(key(revisit), {url:revisit, kind:'seed', title:'上轮核查过的原页', verified:false});
+  }
   const scopedQuery = q => site && q.split(/\s+/).some(t => /^site:/i.test(t) && belongs(t.slice(5).toLowerCase(), site));
   let hasTargetResult = false;
   for (const m of rows(plan.matches)) match(m.id,m.relation,m.reason);
@@ -319,7 +325,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const queue = [];
     for (let i=0; i<10; i++) for (const g of groups) if (g[i]) queue.push(g[i]);
     if (site) queue.sort((a,b) => Number(targetPost(b.url)) - Number(targetPost(a.url)));
-    if (round === 1) queue.unshift(...seeds.values());
+    if (round === 1) {
+      queue.unshift(...seeds.values());
+      if (revisit && seeds.has(key(revisit))) queue.unshift(seeds.get(key(revisit)));
+    }
     const selected = [], pageLimit = round === 1 ? 5 : !split ? 3 : round === 2 ? 2 : 1;
     for (const c of queue) {
       if (pagesSeen.has(key(c.url))) continue;
@@ -442,16 +451,17 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     if (seed) {
       s.kind = 'seed';
       s.originalSeed = !snapshotOnly && !missing && f.relation !== 'repost';
-      if (userSeeds.has(key(p.requestedUrl)) || userSeeds.has(identity)) {
+      const revisited = revisit && key(revisit) === key(p.requestedUrl);
+      if (revisited || userSeeds.has(key(p.requestedUrl)) || userSeeds.has(identity)) {
         // A supplied page can answer a factual question even when it is a repost.
         // Never use a fallback excerpt to prove original authorship or a new find.
         if (!evidence) s.evidence = ['原页开头：' + cut(p.text,180),s.evidence].filter(Boolean).join('\n');
-        supplied.push({title:s.title, evidence:s.evidence,
+        supplied.push({title:s.title, evidence:s.evidence,revisited,
           reason:!skip && evidence && (!needsComment || comment) && (!requireImages || visual) && s.reason || missing});
       }
       seeds.delete(key(p.requestedUrl));
       seeds.delete(identity);
-      s.reason = [missing || s.reason,'已提供，不计新增'].join('。');
+      s.reason = [missing || s.reason,revisited ? '此前核查过的页面，不计新增' : '已提供，不计新增'].join('。');
     } else if (f.relation === 'repost' && evidence && consistent(f,commentTask)) {
       s.kind = 'repost';
     } else if (known || excluded.has(event) || seenEvents.has(event) || (p.contentHash && duplicate.has(p.contentHash))) {
@@ -495,7 +505,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const lines = [];
   const plain = value => cut(value,420).replace(/\s+/gu,' ').replace(/([\\`*_\[\]<>|~])/g,'\\$1');
   for (const s of supplied) {
-    lines.push('**你提供的页面 · ' + plain(s.title) + '**\n\n' + plain(s.reason) + '\n\n> ' + plain(s.evidence));
+    lines.push((s.revisited ? '**重新核对原页 · ' : '**你提供的页面 · ') +
+      plain(s.title) + '**\n\n' + plain(s.reason) + '\n\n> ' + plain(s.evidence));
   }
   if (!investigateWeb) {
     const answer = cut(plan.summary,12000);

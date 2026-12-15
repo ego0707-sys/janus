@@ -265,7 +265,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     if (chain[0].id !== root.id) chain.unshift(root);
     result.history = messages(chain);
     result.rootId = root.id;
-    input.continuation = continuation(parent, root, source, chain);
+    input.continuation = continuation(parent, root, source, chain, input.text);
     if (current.offline) input.web = false;
     input.clueIds = [...new Set([...input.clueIds,...root.input.clueIds])].slice(0,3);
     if (!input.images.length && root.parts) {

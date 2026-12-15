@@ -10,17 +10,34 @@ function wantsFollowup(input) {
   if (!input.autoSearch || input.images.length || seedIds(input).length || links(input.text).length) return false;
   const text = input.text.replace(/\s/g,"");
   if (/换个?话题|另一个|换一条|新线索|不(?:用|要|再|必)继续|别继续|忽略(?:前|上)|不要沿用/.test(text)) return false;
-  return /(?:继续|接着|接续|沿着|上(?:一)?(?:条|轮|次|面)|这种(?:情况|玩法|手法)|刚才|前面那|再(?:查|搜|找|追|核|看|试)|换(?:个|一批|一下|一组)?(?:词|关键词|平台)|^(?:这次|那就|只)(?:只)?(?:查|看|搜|找))/.test(text);
+  return /(?:继续|接着|接续|沿着|上(?:一)?(?:条|轮|次|面)|这种(?:情况|玩法|手法)|刚才|前面那|之前(?:查到|排除)|再(?:查|搜|找|追|核|看|试)|换(?:个|一批|一下|一组)?(?:词|关键词|平台)|^(?:这次|那就|只)(?:只)?(?:查|看|搜|找))/.test(text);
 }
 
-function continuation(parent, root, source, chain) {
+// A miss under the old criteria can become a starting point for a different
+// question. Revisit only on an explicit pivot, never use an old rationale as evidence.
+function revisit(text, chain) {
+  if (!/刚才|上轮|上一轮|前面|之前|上次/.test(text) ||
+      !/另查|改查|另作|重新核|单独|另立|独立选题|新选题/.test(text)) return "";
+  const requested = terms(text);
+  let best = "", highest = 2;
+  for (const r of [...chain].reverse()) {
+    for (const c of r.reply?.checks || []) {
+      if (c.stage !== "inspect" || c.status !== "miss" || !/^https?:\/\//i.test(c.query)) continue;
+      const score = [...terms(c.reason || "")].filter(t => requested.has(t)).length;
+      if (score > highest) { highest = score; best = c.query; }
+    }
+  }
+  return best;
+}
+
+function continuation(parent, root, source, chain, text) {
   const prior = parent.reply;
   const queries = chain.flatMap(r => (r.reply?.checks || []).filter(c => c.stage === "search").map(c => c.query));
   return {
     focus:prior.focus || root.reply?.focus || "", seedText:root.input.text.slice(0,1200),
     clueIds:seedIds(root.input), urls:unique([source?.url, ...links(root.input.text)]).slice(0, 3),
     criteria:prior.criteria || [], exclusions:prior.exclusions || [], targetPlatforms:prior.targetPlatforms || [],
-    previousQueries:unique(queries).slice(-20),
+    previousQueries:unique(queries).slice(-20), revisit:source ? "" : revisit(text,chain),
     ...(source ? {sourceTitle:source.title || source.url, sourceEvidence:source.evidence || source.reason || ""} : {})
   };
 }
