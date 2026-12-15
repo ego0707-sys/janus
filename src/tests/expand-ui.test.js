@@ -3,73 +3,7 @@
 // Run with node --test src/tests/expand-ui.test.js. No SDK, real member, network or browser session required.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const vm = require("node:vm");
-const { randomUUID } = require("node:crypto");
-const html = fs.readFileSync(path.join(__dirname, "../template.html"), "utf8");
-const section = (start,end) => html.slice(html.indexOf(start), html.indexOf(end,html.indexOf(start)));
-const code = section("    const esc = ", "    const currentId =") +
-  section("    function unwrapFnPayload(", "    async function callFn(") +
-  section("    function expandPath()", "    let shareCache =");
-const tick = () => new Promise(resolve => setImmediate(resolve));
-
-function page(reply, uid = "member-a", store = new Map()) {
-  const calls = [], timers = new Map(), elements = new Map();
-  let logins = 0, clock = 0;
-  function element(id) {
-    if (!elements.has(id)) elements.set(id, {
-      id, value:"", style:{}, dataset:{}, innerHTML:"", textContent:"", hidden:true, events:{},
-      scrollHeight:60, scrollTop:0, clientHeight:120,
-      classList:{
-        values:new Set(),
-        toggle(k,on){ if (on ?? !this.values.has(k)) this.values.add(k); else this.values.delete(k); return this.values.has(k); },
-        remove(k){ this.values.delete(k); },
-        add(k){ this.values.add(k); }
-      },
-      querySelector: element, querySelectorAll: () => [], focus(){},
-      setAttribute(k,v) { this[k] = v; }, hasAttribute(k) { return this[k] !== undefined; },
-      addEventListener(name,fn){ this.events[name] = fn; },
-      showModal() { this.open = true; }, close() { this.open = false; }
-    });
-    return elements.get(id);
-  }
-  const clues = [{id:"RAD-075",title:"小红书颜值打分",images:["rad-075-01"]},{id:"DOM-4",title:"评论互动"},{id:"DOM-7",title:"另一事件"}];
-  const ctx = vm.createContext({
-    currentUser: uid ? {uid} : null, location:{hash:"#expand"}, window:{scrollTo(){}},
-    document:{getElementById:id => id === "ex-shell" && !element("app").innerHTML.includes('id="ex-shell"') ? null : element(id)},
-    CLUES:clues, IMAGES:{"rad-075-01":"media/rad-075-01.jpg"}, findClue:id=>clues.find(c=>c.id === id),
-    brandHtml:()=>"brand", accountHtml:()=>"account", siteNavHtml:()=>"nav", syncOverlays(){},
-    displayNameOf:()=>"test", openLogin(){ logins++; }, crypto:{randomUUID}, URL,
-    localStorage:{ getItem:k=>store.get(k), setItem:(k,v)=>store.set(k,v) },
-    setTimeout(fn) { timers.set(++clock,fn); return clock; }, clearTimeout(id){ timers.delete(id); },
-    FileReader:class { readAsDataURL(f){ this.result = "data:" + f.type + ";base64,eA=="; this.onload(); } },
-    cbApp:{ async callFunction(req){
-      calls.push(JSON.parse(JSON.stringify(req)));
-      return { data: {result:JSON.stringify(await reply(req.data,req.name))} };
-    }}
-  });
-  const ui = vm.runInContext(code + "\nexpandUI", ctx);
-  const act = (ex, value = "") => {
-    const b = { dataset:{ex,value}, setAttribute(){} };
-    ui.action({preventDefault(){},target:{closest:sel => sel === "[data-ex]" ? b : null}});
-  };
-  const draft = text => {
-    const input = element("expand-input");
-    input.value = text;
-    input.events.input();
-  };
-  const poll = async () => {
-    const [id,fn] = [...timers][0] || [];
-    assert.ok(fn, "poll timer expected");
-    timers.delete(id);
-    await fn();
-    await tick();
-  };
-  const mount = async () => { ui.mount(); await tick(); };
-  return { el:element, act, draft, calls, ctx, store, timers, poll, mount, ui, logins:()=>logins,
-    transcript:()=>element("ex-transcript").innerHTML, history:()=>element("ex-history").innerHTML };
-}
+const { page, tick, html } = require("./expand-page");
 
 test("guest sees the real empty composer; no history query or send before login", async () => {
   const p = page(()=>({ok:false}), "");
@@ -189,4 +123,129 @@ test("v1 runs one queued task, rejects duplicate submit, keeps model attribution
   assert.match(p.transcript(),/https:\/\/example.org\/post/);
   assert.doesNotMatch(p.transcript(),/javascript:alert/);
   assert.equal(p.timers.size,0);
+});
+
+const thread = { id:"active", status:"done", model:"gpt", title:"当前调查" };
+function modern(reply) {
+  return page(data => {
+    if (data.action === "capabilities") return { ok:true, version:"expand-v1", models:["gpt"], web:true };
+    if (data.action === "expand_list") return { ok:true, messages:[{role:"member", text:"旧版记录"}] };
+    if (data.action === "list" && !data.before) return { ok:true, threads:[thread], before:200 };
+    return reply(data);
+  });
+}
+
+test("v1 distinguishes trace, duplicate and topic from new samples and safely shows checks by stage", async () => {
+  const p = modern(() => ({
+    ok:true, thread, messages:[{
+      role:"reply", text:"核查结果",
+      sources:[
+        {kind:"trace", verified:true}, {kind:"duplicate"}, {kind:"topic"}, {kind:"pending"},
+        {kind:"repost"}, {kind:"seed"}, {kind:"original", verified:true}
+      ],
+      checks:[
+        {round:1, stage:"search", status:"hit", query:"量表 <b>检索</b>"},
+        {round:2, stage:"inspect", status:"restricted", query:"https://example.org/a?x=1&y=2", reason:"请登录"},
+        {round:2, stage:"assess", status:"failed", query:"评估候选", reason:"<img onerror=alert()>"},
+        {round:0, stage:"inspect", status:"failed", query:"javascript:alert(1)"},
+        {round:"<svg>", stage:"__proto__", status:"constructor", query:"兼容旧记录"}
+      ]
+    }]
+  }));
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  const log = p.transcript();
+  assert.match(log,/已核实溯源.*已收录或重复.*独立选题.*待复核.*转载.*已提供.*已核实原帖/s);
+  assert.match(log,/第 1 轮 · 检索 · 量表 &lt;b&gt;/);
+  assert.match(log,/第 2 轮 · 原页核查 · <a href="https:\/\/example.org\/a\?x=1&amp;y=2".*rel="noopener noreferrer"/);
+  assert.match(log,/第 2 轮 · 判断 · 评估候选 · &lt;img/);
+  assert.match(log,/未分类<\/strong>兼容旧记录/);
+  assert.doesNotMatch(log,/第 0 轮|<img onerror|<svg>|href="javascript:|\[object Object\]/);
+});
+
+test("v1 loads earlier threads once, keeps both services, and preserves earlier turns while polling", async () => {
+  const first = { role:"member", text:"第一轮", runId:"first" };
+  const last = { role:"member", text:"最新追问", runId:"latest" };
+  let running = true;
+  const p = modern(data => {
+    if (data.action === "list") return { ok:true, threads:[thread,{id:"earlier",title:"早期任务"}], before:0 };
+    if (data.action === "get" && data.before) return { ok:true, thread, messages:[first], before:0 };
+    if (data.action === "get") {
+      if (running) return { ok:true, thread:{...thread,status:"running"}, messages:[last], before:2 };
+      return { ok:true, thread, messages:[last,{role:"reply",text:"最新结果"}], before:2 };
+    }
+  });
+  await p.mount();
+  assert.match(p.history(), /加载更早对话/);
+  p.act("more-list"); p.act("more-list"); await tick();
+  assert.match(p.history(), /当前调查.*早期任务.*旧版记录/s);
+  assert.equal(p.history().split('data-value="v1-active"').length,2);
+  assert.doesNotMatch(p.history(), /加载更早对话/);
+  assert.deepEqual(p.calls.filter(c => c.data.before).map(c => c.data.before),[200]);
+  p.act("open","v1-active"); await tick();
+  assert.match(p.transcript(),/加载更早消息/);
+  p.act("more-messages"); p.act("more-messages"); await tick();
+  running = false;
+  await p.poll();
+  assert.match(p.transcript(),/第一轮.*最新追问.*最新结果/s);
+  assert.doesNotMatch(p.transcript(),/加载更早消息/);
+  assert.equal(p.transcript().split("最新追问").length,2);
+  assert.deepEqual(p.calls.find(c => c.data.before === 2).data, {action:"get",threadId:"active",before:2});
+});
+
+test("v1 loads only the requested member images and exact evidence index, rejecting external URLs and unsafe data", async () => {
+  const good = "data:image/webp;base64,QUJD", first = "data:image/png;base64,REVG";
+  const p = modern(data => data.action === "get" ? {
+    ok:true, thread, messages:[{role:"member",text:"查图",runId:"question",hasImage:true},
+      {role:"reply",text:"找到原页",sources:[{url:"https://example.org/",evidenceRunId:"question",evidenceIndex:1}]}]
+  } : {ok:true, images:data.evidence ? [first,good] : ["data:image/svg+xml;base64,YQ==","https://bad.example","data:image/jpg;base64,YQ=="]});
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  assert.match(p.transcript(),/查看所附截图.*查看证据原图/s);
+  assert.equal(p.calls.filter(c=>c.data.action === "attachments").length,0);
+  p.act("photos","question:-1"); await tick();
+  assert.match(p.transcript(),/data:image\/jpg/);
+  assert.doesNotMatch(p.transcript(),/image\/svg|bad\.example/);
+  assert.equal(p.calls.at(-1).data.evidence,false);
+  p.act("photos","question:1"); await tick();
+  assert.deepEqual(p.calls.at(-1).data,{action:"attachments",runId:"question",evidence:true});
+  assert.ok(p.transcript().includes(good));
+  assert.ok(!p.transcript().includes(first));
+  assert.equal(p.el("img").src,good);
+  assert.equal(p.store.size,0);
+  p.act("new");
+  assert.equal(p.el("img").src,undefined);
+  assert.equal(p.transcript(),"");
+});
+
+test("v1 drops stale images and older messages when the user changes", async () => {
+  let photos, older;
+  const p = modern(data => {
+    if (data.action === "attachments") return new Promise(resolve => { photos = resolve; });
+    if (data.before) return new Promise(resolve => { older = resolve; });
+    return {ok:true,thread,before:4,messages:[{role:"member",text:"查询",runId:"x",hasImage:true}]};
+  });
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  p.act("photos","x:-1"); p.act("more-messages");
+  p.ui.setUser("member-b"); p.ctx.currentUser = {uid:"member-b"};
+  await p.mount();
+  photos({ok:true,images:["data:image/jpeg;base64,QUJD"]});
+  older({ok:true,thread,messages:[{role:"member",text:"私密记录"}]});
+  await tick();
+  assert.equal(p.transcript(),"");
+  assert.equal(p.el("img").src,undefined);
+});
+
+test("v1 submission failures display specific messages and retain the draft", async () => {
+  for (const [error,hint] of Object.entries({
+    quota:/次数已用完/, busy:/调查正在进行/, conflict:/先前记录不一致/, invalid:/检查线索编号/, unavailable:/暂不可用/
+  })) {
+    const p = modern(() => ({ok:false,error}));
+    await p.mount();
+    p.draft("先保留材料"); p.act("send"); await tick();
+    assert.match(p.el("ex-status").innerHTML,hint);
+    assert.equal(p.el("expand-input").value,"先保留材料");
+    assert.equal(p.transcript(),"");
+  }
 });
