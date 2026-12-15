@@ -313,23 +313,43 @@ test("product versions follow each turn while the picker updates independently a
     return {ok:true,threads:[],messages:[]};
   });
   await p.mount();
-  assert.ok(p.el("ex-model").innerHTML.includes(displayModel));
+  assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4\.1 Flash</);
   assert.equal(p.el("ex-model").title,raw);
-  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash · 1214/);
+  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash<small>/);
   p.draft("请分析"); p.act("send");
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*正在提交/s);
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*正在提交/s);
   await tick();
   const {data} = submissions(p)[0];
   assert.equal(data.model,option.id);
   assert.equal(data.modelRevision,revision);
   assert.equal("displayModel" in data,false);
+  assert.equal(option.displayModel,displayModel);
   option.displayModel = "新产品版本";
   p.act("model"); await tick();
   assert.match(p.el("ex-model").innerHTML,/新产品版本/);
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*等待回复/s);
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*等待回复/s);
   await p.poll();
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek Flash<.*旧版回答.*title="deepseek-flash">DeepSeek V4\.1 Flash · 1214<.*本轮回答/s);
-  assert.doesNotMatch(p.transcript(),/新产品版本/);
+  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek Flash<.*旧版回答.*title="deepseek-flash">DeepSeek V4\.1 Flash<.*本轮回答/s);
+  assert.doesNotMatch(p.transcript(),/新产品版本|1214/);
+  assert.equal(question.displayModel,displayModel);
+});
+
+test("reopened DeepSeek history hides release dates, keeps other labels and never upgrades aliases", async () => {
+  const option = {...textOnly,model:"deepseek-v4-pro",displayModel:"DeepSeek V4 Pro · 0813"};
+  const cap = {...capabilities(),models:[option.id],modelOptions:[option]};
+  const p = configured(cap,[{...thread,status:"running",model:option.id}],[
+    {role:"reply",model:option.model,requestedModel:option.id,displayModel:option.displayModel,text:"历史版本"},
+    {role:"reply",model:"deepseek-flash",displayModel:"DeepSeek V4.1 Flash · 1214",text:"早期记录"},
+    {role:"reply",model:"vendor/v2",requestedModel:"site",displayModel:"自选模型 · 0813",text:"其他供应商"},
+    {role:"reply",model:"deepseek-flash",requestedModel:option.id,displayModel:"DeepSeek Flash · 2026",text:"非日期"},
+    {role:"member",requestedVersion:"deepseek-flash",model:option.id,text:"旧提问"}
+  ]);
+  await p.mount();
+  p.act("open","v1-active"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4 Pro</);
+  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-v4-pro">\s*<span>DeepSeek V4 Pro<small>/);
+  assert.match(p.transcript(),/title="deepseek-v4-pro">DeepSeek V4 Pro<.*title="deepseek-flash">DeepSeek V4\.1 Flash</s);
+  assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*title="deepseek-flash">DeepSeek Flash</s);
 });
 
 test("display names are bounded and escaped, and historical turns do not borrow today's version", async () => {
