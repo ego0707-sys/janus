@@ -269,7 +269,7 @@ function configured(cap, threads = [], messages = []) {
 }
 const submissions = p => p.calls.filter(c=>["submit","expand_submit"].includes(c.data.action));
 
-test("model picker shows configured versions, selected marker and no manual search or refresh controls", async () => {
+test("model picker shows only model names and a single checkmark across enabled providers", async () => {
   const options = [
     {id:"gpt", label:"GPT", model:"gpt-6.3-astra", web:true, vision:true},
     {id:"grok", label:"Grok", model:"grok-4.7", web:true, vision:true},
@@ -284,17 +284,22 @@ test("model picker shows configured versions, selected marker and no manual sear
     p.act("model"); await tick();
     p.act("choose",id);
     const menu = p.el("ex-menu").innerHTML;
-    assert.ok(menu.includes(label));
+    assert.deepEqual([...menu.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),
+      ["GPT-6.3 Astra","Grok 4.7","DeepSeek Flash","定制模型 · vendor/v2.1"]);
+    assert.ok(menu.includes("<span>" + label + "</span><svg"));
+    assert.equal(menu.split("<svg").length,2);
+    assert.equal(p.el("ex-menu").hidden,true);
+    assert.equal(p.el("ex-model")["aria-expanded"],"false");
     assert.ok(p.el("ex-model").innerHTML.includes(label));
     assert.equal(p.el("ex-model").title,model);
     assert.ok(menu.includes('data-value="' + id + '" aria-pressed="true"'));
     assert.equal(menu.split('aria-pressed="true"').length,2);
-    assert.doesNotMatch(menu,/已停用|old-999|刷新模型列表|从下一条消息生效/);
+    assert.doesNotMatch(menu,/<small|文字|网页检索|已停用|old-999|刷新模型列表|从下一条消息生效/);
   }
   assert.doesNotMatch(p.el("app").innerHTML,/data-ex="web"|联网搜索/);
   const old = configured({ok:true,version:"expand-v1",models:["gpt","grok"],web:true});
   await old.mount();
-  assert.doesNotMatch(old.el("ex-model").innerHTML + old.el("ex-menu").innerHTML,/6\.3|4\.7|Astra/);
+  assert.doesNotMatch(old.el("ex-model").innerHTML + old.el("ex-menu").innerHTML,/6\.3|4\.7|Astra|<small|文字|网页检索/);
 });
 
 test("product versions follow each turn while the picker updates independently and submits the provider ID", async () => {
@@ -315,7 +320,7 @@ test("product versions follow each turn while the picker updates independently a
   await p.mount();
   assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4\.1 Flash</);
   assert.equal(p.el("ex-model").title,raw);
-  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash<small>/);
+  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash<\/span>/);
   p.draft("请分析"); p.act("send");
   assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*正在提交/s);
   await tick();
@@ -347,7 +352,7 @@ test("reopened DeepSeek history hides release dates, keeps other labels and neve
   await p.mount();
   p.act("open","v1-active"); await tick();
   assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4 Pro</);
-  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-v4-pro">\s*<span>DeepSeek V4 Pro<small>/);
+  assert.match(p.el("ex-menu").innerHTML,/title="deepseek-v4-pro">\s*<span>DeepSeek V4 Pro<\/span>/);
   assert.match(p.transcript(),/title="deepseek-v4-pro">DeepSeek V4 Pro<.*title="deepseek-flash">DeepSeek V4\.1 Flash</s);
   assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*title="deepseek-flash">DeepSeek Flash</s);
 });
@@ -481,6 +486,8 @@ test("empty or retired modern providers cannot silently send a draft to another 
   cap.models = [];
   p.act("refresh"); await tick();
   assert.match(p.el("ex-mode").textContent,/暂无可用模型/);
+  assert.match(p.el("ex-menu").innerHTML,/暂无可用模型/);
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/data-ex="choose"/);
   assert.equal(p.el("expand-input").disabled,true);
   p.act("choose",vision.id); p.act("send"); await tick();
   assert.equal(submissions(p).length,0);
@@ -520,6 +527,8 @@ test("legacy follow-ups never inherit a modern draft's model or images in the su
   await p.mount();
   p.ui.attach({files:[{type:"image/jpeg",size:10}]}); await tick();
   p.act("open","legacy-0"); await tick();
+  assert.match(p.el("ex-menu").innerHTML,/旧版对话沿用原服务/);
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/data-ex="choose"/);
   p.draft("继续旧调查"); p.act("send");
   assert.match(p.transcript(),/正在提交/);
   assert.doesNotMatch(p.transcript(),/长图|data:image/);
