@@ -60,6 +60,19 @@ test("cancel while Chrome is opening also destroys late sessions",async()=>{
   done({close:async()=>{closed++;}});await pause();
   assert.equal(closed,1);
 });
+test("a second loading page ends the handoff and never requests action in a closed window",async()=>{
+  let closed=0;
+  const reader=createReader({open:async()=>({page:Object.assign(new EventEmitter(),{url:()=>url}),close:async()=>{closed++;}}),
+    read:async()=>({status:"restricted",handoff:true,reason:"请等待页面加载",results:[],candidates:[]})});
+  await reader.request("start",{...identity,...task});await pause();
+  await reader.request("resume",identity);await pause();
+  const end=await reader.request("status",identity);
+  assert.equal(closed,1);
+  assert.equal(end.status,"restricted");
+  assert.match(end.reason,/窗口已关闭/);
+  assert.doesNotMatch(end.reason,/请等待/);
+  await reader.close();
+});
 test("loopback helper checks path, origin, host, MIME and task shape before any reading",async t=>{
   const reader=createReader({open:async()=>{throw Error("unexpected");}});
   const server=createServer(reader,0);

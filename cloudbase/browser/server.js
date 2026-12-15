@@ -82,6 +82,8 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
       if (reply.handoff && !j.resumed && clean.status==="restricted" && safePage(j.session.page.url())) {
         clean.status="login";
         clean.reason="页面尚未显示可核实的内容。请在独立窗口查看搜索结果，或打开一条相关作品，再继续核查。";
+      } else if (reply.handoff && clean.status==="restricted") {
+        clean.reason="未取得能核对的作品内容，独立窗口已关闭。本次访问受限，未计为已查未命中。";
       }
       if (clean.status==="login") {
         if (j.resumed || !safePage(j.session.page.url())) {
