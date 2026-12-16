@@ -16,14 +16,14 @@ const report = {status:"done",reason:"已读公开正文",results:[
   candidates:[{url:second,title:"候选二"}]};
 const cloudSaves = p => p.calls.filter(c=>c.data.action === "saveBrowserReport");
 const transport = result => ({ok:true,json:async()=>result});
-async function open({message=answer,uid="one",session=new Map(),restored=false,request,save,cap={},submit}={}) {
+async function open({message=answer,question={},uid="one",session=new Map(),restored=false,request,save,cap={},submit}={}) {
   const local = [];
   const p = page(data=>{
     if (data.action==="capabilities") return {ok:true,version:"expand-v1",models:["gpt"],web:true,searchMode:"auto",...cap};
     if (data.action==="expand_list") return {ok:true,messages:[]};
     if (data.action==="list") return {ok:true,threads:[thread,other]};
     if (data.action==="get") return data.threadId===thread.id ?
-      {ok:true,thread,messages:[{role:"member",text:"找找还有没有其他话术",runId},message]} :
+      {ok:true,thread,messages:[{role:"member",text:"找找还有没有其他话术",runId,...question},message]} :
       {ok:true,thread:other,messages:[{role:"reply",text:"其他对话的回答"}]};
     if (data.action==="saveBrowserReport") return save ? save(data) : {ok:true,report:data.report};
     if (data.action==="submit" && submit) return submit(data);
@@ -40,6 +40,84 @@ async function open({message=answer,uid="one",session=new Map(),restored=false,r
   if (!restored) { p.act("open","v1-"+thread.id); await tick(); }
   return Object.assign(p,{local,session,run:async name=>{ p.act("browser-"+name,runId); await tick(); }});
 }
+const searchUrl = q => "https://www.douyin.com/search/"+encodeURIComponent(q);
+function officialLinks(p) {
+  const section = p.transcript().match(/<div class="ex-douyin-row">[\s\S]*?<\/div>(?:\s*<details class="ex-douyin-options">[\s\S]*?<\/details>)?/)?.[0];
+  if (!section) return [];
+  assert.match(section,/class="ex-douyin-open"[^>]+>打开抖音<\/a>/);
+  assert.ok(section.includes('data-ex="browser-collect" data-value="'+runId+'">带回结果</button>'));
+  const anchors=[...section.matchAll(/<a ([^>]+)>/g)];
+  return anchors.map(([,attrs])=>{
+    assert.match(attrs,/target="_blank"/);
+    assert.match(attrs,/rel="noopener noreferrer"/);
+    assert.match(attrs,/referrerpolicy="no-referrer"/);
+    assert.doesNotMatch(attrs,/data-ex=|\bon\w+=|127\.0\.0\.1|localhost|\bping=/i);
+    return attrs.match(/href="([^"]+)"/)[1];
+  });
+}
+test("官网链接无需助手，首词与各备选词在独立原生链接中，登录和结果不会自动同步",async()=>{
+  const queries=["夜市 灯笼","当地集市 配图","夜市「演出」"];
+  const p=await open({message:{...answer,browserTask:{query:queries[0],queries,mode:"explore",urls:[url,second]}}});
+  assert.deepEqual(officialLinks(p),[...queries.map(searchUrl),url,second]);
+  assert.match(p.transcript(),/ex-douyin-options">.*检索词 · 当地集市 配图.*检索词 · 夜市「演出」/s);
+  assert.match(p.transcript(),/登录状态不会同步给助手.*仍待核实.*用本机助手核查/s);
+  const count=p.calls.length;
+  assert.equal(p.ui.action({target:{closest:()=>null},preventDefault:()=>assert.fail("不应拦截官网链接")}),false);
+  await tick();
+  assert.equal(p.local.length,0);
+  assert.equal(p.calls.length,count);
+  assert.equal(p.session.size,0);
+  assert.doesNotMatch(JSON.stringify([...p.store,...p.session]),/夜市|灯笼|演出/);
+  for (const urls of [[url],[second,url]]) {
+    const works=await open({message:{...answer,browserTask:{query:"",urls}}});
+    assert.deepEqual(officialLinks(works),urls);
+    assert.equal(works.local.length,0);
+  }
+});
+test("明确禁网、异常网址和敏感检索词不能生成官网入口或请求助手",async()=>{
+  const invalid=[
+    {cap:{web:false}},{question:{text:"请不要联网，只看这条文字"}},{question:{text:"请勿打开抖音"}},
+    {question:{searchWeb:false}},{question:{web:false}},{message:{...answer,needsSearch:false}},
+    ...["请输入验证码","用户 １３８ １２３４ ５６７８","账号名称","通过微信号","cookie 内容","秘密 tOkEn",
+      "https://example.test/","@某某","查找\n口令","联系商家","<img src=x>","疑似私信"].map(query=>({
+      message:{...answer,browserTask:{...task,query}}
+    })),
+    ...[url+"?id=1",url+"#token","https://www.douyin.com@evil.example/video/111111111111",
+      "https://www.douyin.com/login",url.replace("https:","http:")].map(bad=>({
+      message:{...answer,browserTask:{...task,urls:[url,bad]}}
+    })),
+    {message:{...answer,browserTask:{...task,queries:[task.query,"私信内容"]}}}
+  ];
+  for (const opts of invalid) {
+    const p=await open(opts);
+    assert.deepEqual(officialLinks(p),[]);
+    assert.doesNotMatch(p.transcript(),/browser-collect|browser-start|href="https:\/\/www\.douyin\.com/);
+    await p.run("start");
+    assert.equal(p.local.length,0);
+  }
+});
+test("助手运行不分流，未连接、取消、受限、失败、完成和保存后仍能直接打开官网",async()=>{
+  const targets=[searchUrl(task.query),url];
+  const busy=await open({request:()=>({status:"running"})});
+  await busy.run("start");
+  assert.deepEqual(officialLinks(busy),[]);
+  await busy.run("cancel");
+  assert.deepEqual(officialLinks(busy),targets);
+  const offline=await open({request:()=>{throw Error("offline");}});
+  await offline.run("start");
+  assert.deepEqual(officialLinks(offline),targets);
+  assert.match(offline.transcript(),/本机助手未连接.*可直接打开抖音.*重试连接助手/s);
+  for (const status of ["login","restricted","failed","done"]) {
+    const p=await open({request:()=>({...report,status,queries:["非本轮计划词"]})});
+    await p.run("start");
+    assert.deepEqual(officialLinks(p),targets);
+    assert.equal(cloudSaves(p).length,0);
+    if (status==="login") await p.run("skip");
+    await p.run("save");
+    assert.match(p.transcript(),/已保存/);
+    assert.deepEqual(officialLinks(p),targets);
+  }
+});
 test("a member starts one bounded local request, resumes after login and explicitly chooses to save the preview", async()=>{
   let poll=0;
   const p = await open({request:op=>{
@@ -58,7 +136,7 @@ test("a member starts one bounded local request, resumes after login and explici
   assert.deepEqual(JSON.parse([...p.session.values()][0]),ids);
   assert.equal(p.timers.size,1);
   await p.poll();
-  assert.match(p.transcript(),/等你接管.*官方页面.*按需登录.*确认搜索结果.*选择公开作品.*继续核查.*跳过/s);
+  assert.match(p.transcript(),/等你接管.*登录状态不会同步给助手.*助手的独立 Chrome 窗口中登录抖音并确认结果.*继续核查.*跳过/s);
   assert.equal(p.timers.size,0);
   await p.run("save");
   assert.equal(cloudSaves(p).length,0);
@@ -245,13 +323,14 @@ test("multi-query tasks show actual searches and bounded, attributed visual exce
   const p=await open({message,cap,request:()=>({status:"restricted",queries:queries.slice(0,2),
     results:urls.slice(0,7).map((u,i)=>i===0?{url:u,visuals}:i===1?{url:u,comments:[{text:"只有评论"}]}:{url:u,text:"公开正文"}),
     candidates:urls.slice(7).map((u,i)=>({url:u,title:"候选作品"+i}))})});
-  assert.match(p.transcript(),/检索词 · 检索词甲、检索词乙、检索词丙.*只在本机识别图中文字，不上传原图，点保存后写入对话/s);
+  assert.deepEqual(officialLinks(p),[...queries.map(searchUrl),...urls.slice(0,6)]);
+  assert.match(p.transcript(),/检索词 · 检索词甲.*检索词 · 检索词乙.*检索词 · 检索词丙.*只在本机识别图中文字，不上传原图，点保存后写入对话/s);
   await p.run("start");
   assert.deepEqual(p.local[0].body.queries,queries);
   assert.equal(p.local[0].body.query,queries[0]);
   assert.deepEqual(p.local[0].body.urls,urls.slice(0,6));
   assert.match(p.transcript(),/实际检索词 · 检索词甲、检索词乙.*视频画面文字 · 00:06.*&lt;img src=x&gt;.*作品配图文字.*封面文字.*评论配图文字 · &lt;svg&gt;.*评论图文字.*第五条.*只有评论.*候选作品11/s);
-  assert.doesNotMatch(p.transcript(),/检索词丙|<img src=x>|<svg>|未知来源|raw pixels|越界文字|候选作品12|据此追查/);
+  assert.doesNotMatch(p.transcript(),/实际检索词[^<]*检索词丙|<img src=x>|<svg>|未知来源|raw pixels|越界文字|候选作品12|据此追查/);
   await p.run("follow");
   assert.equal(p.el("expand-input").value,"");
   assert.doesNotMatch(JSON.stringify([...p.session,...p.store,...p.calls]),/封面文字|评论图文字|第五条|只有评论/);
@@ -458,4 +537,166 @@ test("the selected search mode, comment excerpts and decision history are scoped
   assert.doesNotMatch(p.transcript(),/无效说明|<script>评论摘录/);
   await p.run("start");
   assert.equal(p.local[0].body.mode,"explore");
+});
+
+const collectTurn = {...answer,discovery:true,needsSearch:true};
+const picture = {type:"image/png",size:16,data:"data:image/png;base64,ZmFrZQ=="};
+async function pasteImages(p,...files) {
+  let prevented=false;
+  p.el("ex-collect").events.paste({clipboardData:{files},preventDefault(){ prevented=true; }});
+  await tick();
+  assert.ok(prevented);
+}
+
+test("官网带回材料只生成当前原轮的草稿，确认发送才提交，不保存为已核查报告",async()=>{
+  const p=await open({message:collectTurn});
+  const before=p.calls.length;
+  await p.run("collect");
+  const dialog=p.el("ex-collect");
+  assert.ok(dialog.open);
+  p.act("collect-add");
+  assert.match(p.el("ex-collect-status").textContent,/请先添加/);
+  p.el("ex-collect-link").value="打开抖音，看看这条作品 "+second+"?from_tab=example&share_id=1234#detail";
+  p.el("ex-collect-text").value="春日市集开张了";
+  await pasteImages(p,picture);
+  assert.match(p.el("ex-collect-preview").innerHTML,/data:image/);
+  p.act("collect-add");
+  assert.ok(dialog.open);
+  assert.match(p.el("ex-collect-status").textContent,/检查截图/);
+  p.el("ex-collect-safe").checked=true;
+  p.act("collect-add");
+  assert.equal(dialog.open,false);
+  assert.equal(p.el("ex-collect-preview").innerHTML,"");
+  assert.equal(p.el("ex-collect-link").value,"");
+  assert.equal(p.calls.length,before);
+  assert.equal(p.local.length,0);
+  assert.match(p.el("ex-attachments").innerHTML,/抖音站内材料/);
+  assert.doesNotMatch(JSON.stringify([...p.session,...p.store]),/春日市集|image\/png/);
+  p.act("send");await tick();
+  const [submitted]=submits(p);
+  assert.equal(submitted.continueRunId,runId);
+  assert.equal(submitted.sourceIndex,-1);
+  assert.equal(submitted.threadId,thread.id);
+  assert.equal(submitted.searchWeb,"auto");
+  assert.equal(submitted.useBrowserReport,undefined);
+  assert.deepEqual(submitted.images,[picture.data]);
+  assert.match(submitted.text,/待核实.*春日市集/s);
+  assert.ok(submitted.text.includes(second));
+  assert.doesNotMatch(submitted.text,/from_tab|share_id|#detail|打开抖音/);
+  assert.equal(cloudSaves(p).length,0);
+});
+
+test("带回链接限单个官方作品或分享链接，拒绝登录页、相似域名和敏感摘录",async()=>{
+  const p=await open({message:collectTurn});
+  await p.run("collect");
+  const field=p.el("ex-collect-link");
+  for (const raw of ["https://www.douyin.com/login",url.replace("https:","http:"),url+" "+second,
+    url.replace(".com",".com.invalid"),url.replace("https://","https://name:pass@"),"https://v.douyin.com/name/x",
+    "https://www.douyin.com/search/test","https://www.douyin.com/user/1234567890123456789"]) {
+    field.value=raw;p.act("collect-add");
+    assert.ok(p.el("ex-collect").open,raw);
+  }
+  field.value="";
+  for (const raw of ["验证码 1234","Cookie: test","138 0000 0000","１３８－００００－００００","https://invalid.example/"]) {
+    p.el("ex-collect-text").value=raw;p.act("collect-add");
+    assert.ok(p.el("ex-collect").open,raw);
+  }
+  assert.equal(p.el("expand-input").value,"");
+  p.el("ex-collect-text").value="";
+  const slug="https://v.douyin.com/AbC_123-X/";
+  for (const [raw,expected] of [[slug+"?from=secret",slug],[url.replace("www.douyin.com","www.iesdouyin.com/share"),url],
+    ["https://www.douyin.com/search/foo?modal_id="+url.split("/").pop(),url]]) {
+    field.value=raw;p.act("collect-add");
+    assert.ok(p.el("expand-input").value.endsWith(expected));
+    p.act("detach-source");
+    assert.ok(p.el("expand-input").value.endsWith(expected));
+    p.draft("");await p.run("collect");
+  }
+  assert.equal(p.local.length+submits(p).length,0);
+});
+
+test("截图检查随附件变化重置，取消或离开清空预览且不覆盖草稿",async()=>{
+  const p=await open({message:collectTurn});
+  p.draft("正在写的内容");await p.run("collect");
+  assert.ok(!p.el("ex-collect").open);
+  assert.equal(p.el("expand-input").value,"正在写的内容");
+  p.draft("");await p.run("collect");
+  await pasteImages(p,{...picture,type:"image/svg+xml"});
+  assert.match(p.el("ex-collect-status").textContent,/JPEG/);
+  await pasteImages(p,{...picture,size:2100000});
+  assert.match(p.el("ex-collect-status").textContent,/2 MB/);
+  await pasteImages(p,picture,picture,picture,picture);
+  assert.match(p.el("ex-collect-status").textContent,/3 张/);
+  await pasteImages(p,picture);
+  p.el("ex-collect-safe").checked=true;
+  await pasteImages(p,picture);
+  assert.equal(p.el("ex-collect-safe").checked,false);
+  p.act("collect-remove","0");p.act("collect-remove","0");
+  assert.equal(p.el("ex-collect-ack").hidden,true);
+  await pasteImages(p,picture);
+  p.el("ex-collect-text").value="待确认摘录";
+  p.el("ex-collect").events.cancel({preventDefault(){}});
+  assert.equal(p.el("ex-collect-text").value,"");
+  assert.equal(p.el("ex-collect-preview").innerHTML,"");
+  assert.equal(p.el("expand-input").value,"");
+  assert.equal(p.local.length+submits(p).length,0);
+});
+
+test("取消、离开、账号变化后即使截取迟返也不进入下一次预览",async()=>{
+  for (const action of ["cancel","leave","logout"]) {
+    const p=await open({message:collectTurn});
+    let resolveCapture, signal;
+    p.ctx.AbortController=AbortController;
+    p.ctx.window.expandTabCapture={available:()=>true,capture:args=>{
+      signal=args.signal;
+      return new Promise(resolve=>{resolveCapture=resolve;});
+    }};
+    await p.run("collect");
+    assert.equal(p.el("ex-collect-capture").hidden,false);
+    p.act("collect-capture");
+    assert.equal(signal.aborted,false);
+    assert.ok(p.el("ex-collect-add").disabled);
+    if (action==="cancel") {p.act("collect-close");await p.run("collect");}
+    if (action==="leave") p.ui.leave();
+    if (action==="logout") p.ui.setUser("another");
+    assert.equal(signal.aborted,true);
+    resolveCapture(picture);await tick();
+    assert.equal(p.el("ex-collect-preview").innerHTML,"");
+    assert.equal(p.local.length+submits(p).length,0);
+  }
+});
+
+test("纯文字、正文约束带入后续扩线，引号内的摘录不会触发重复精确搜索",async()=>{
+  const {classify,skipComments}=require("../../cloudbase/functions/expandAgent/planning");
+  const {textOnly}=require("../../cloudbase/functions/expandAgent/browser");
+  for (const scope of [{},{textOnly:true},{bodyOnly:true},{textOnly:true,bodyOnly:true}]) {
+    const p=await open({message:{...collectTurn,browserTask:{...task,...scope}}});
+    await p.run("collect");
+    assert.equal(p.el("ex-collect-media").hidden,!!scope.textOnly);
+    if(scope.textOnly)await pasteImages(p,picture);
+    p.el("ex-collect-text").value="现场有人说『春日集市』";
+    p.act("collect-add");p.act("send");await tick();
+    const [payload]=submits(p);
+    assert.deepEqual(payload.images,[]);
+    assert.equal(classify(payload).intent,"explore");
+    assert.equal(skipComments(payload),!!scope.bodyOnly);
+    assert.equal(textOnly(payload),!!scope.textOnly);
+    assert.doesNotMatch(payload.text,/只看文字/);
+  }
+});
+
+test("本机启动未连接后切换为手工带回，不在历史恢复时重连，不伪造旧轮接续",async()=>{
+  const p=await open({request:()=>{throw Error("offline");}});
+  await p.run("start");
+  assert.equal(p.session.size,1);
+  await p.run("collect");
+  p.el("ex-collect-link").value=url;p.act("collect-add");
+  assert.equal(p.session.size,0);
+  assert.deepEqual(p.local.map(c=>c.op),["start"]);
+  p.act("send");await tick();
+  const [payload]=submits(p);
+  assert.equal(payload.continueRunId,undefined);
+  assert.equal(payload.threadId,thread.id);
+  const reopened=await open({session:p.session});
+  assert.equal(reopened.local.length,0);
 });
