@@ -1,0 +1,15 @@
+{
+  "name": "红孩子 · 线索扩线",
+  "short_name": "红孩子",
+  "lang": "zh-CN",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./#expand",
+  "display": "standalone",
+  "background_color": "#f4f1eb",
+  "theme_color": "#9e3327",
+  "icons": [
+    { "src": "./expand-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./expand-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

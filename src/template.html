@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>红孩子</title>
+  <link rel="manifest" href="./expand.webmanifest" />
   <link rel="icon" href="__SEAL_URI__" type="image/svg+xml" />
   <link rel="icon" href="media/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="media/favicon-64.png" type="image/png" sizes="64x64" />
@@ -990,6 +991,35 @@
       padding: 2px 0;
     }
     .inbox-close:hover { color: #12141A; }
+    #expand-alerts-link {
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      margin:12px 0 -7px; width:100%; min-height:40px; padding:6px 0;
+      border:0; background:none; color:#5c4331; font:inherit; font-size:15px; cursor:pointer;
+    }
+    #expand-alerts-link small { color:#74523c; font-size:13px; }
+    #expand-alerts {
+      margin:auto; padding:24px; width:min(392px, calc(100vw - 28px)); max-height:90dvh;
+      border:1px solid #dcd1bc; background:#fdfbf7; color:#28231e; border-radius:20px;
+      text-align:left; box-shadow:0 12px 44px #24160730; font:inherit; line-height:1.55; overflow:auto;
+    }
+    #expand-alerts::backdrop { background:#211b1761; }
+    #expand-alerts header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    #expand-alerts header small { color:#8c4026; font-size:13px; font-weight:600; }
+    #expand-alerts h2 { font-size:21px; line-height:1.4; letter-spacing:-.02em; margin:9px 0 10px; }
+    #expand-alerts p { font-size:15px; color:#554c42; margin:10px 0; overflow-wrap:anywhere; }
+    #expand-alerts p.sub { font-size:13px; color:#6d6255; }
+    #expand-alerts footer { display:grid; gap:9px; margin-top:20px; }
+    #expand-alerts :is(button,a) {
+      display:flex; align-items:center; justify-content:center; min-height:44px; margin:0;
+      padding:8px 12px; cursor:pointer; font:inherit; font-size:15px; border-radius:12px;
+      border:1px solid #ddd3c4; color:#47372a; background:transparent; text-decoration:none;
+    }
+    #expand-alerts :is(button,a).primary { border-color:#873924; background:#873924; color:white; }
+    #expand-alerts button.flat { border:0; color:#645547; }
+    #expand-alerts header button.flat { margin:-8px -12px -8px 0; font-size:14px; }
+    #expand-alerts button:disabled { opacity:.64; cursor:default; }
+    #expand-alerts :is(button,a):focus-visible { outline:2px solid #406a82; outline-offset:2px; }
+    @media (max-width:380px) { #expand-alerts { padding:18px; } }
     .inbox-list {
       flex: 1 1 auto;
       overflow: auto;
@@ -2263,9 +2293,16 @@
         <h2 class="inbox-title" id="inbox-title">消息通知</h2>
         <button type="button" class="inbox-close" data-close-inbox>关闭</button>
       </div>
+      <button id="expand-alerts-link" type="button" aria-haspopup="dialog">站内核查登录提醒<small id="expand-alerts-state">设置 ›</small></button>
     </div>
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
+  <dialog id="expand-alerts" aria-labelledby="expand-alerts-title">
+    <header><small>线索扩线</small><button type="button" class="flat" data-alert="close">关闭</button></header>
+    <h2 id="expand-alerts-title"></h2>
+    <div id="expand-alerts-body" aria-live="polite"></div>
+    <footer id="expand-alerts-actions"></footer>
+  </dialog>
   <div class="wrap" id="app"></div>
   <div class="lightbox" id="lightbox"><img alt="" /></div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
@@ -2279,6 +2316,7 @@
     </div>
   </div>
   <button type="button" class="notify-opt" id="notify-opt" hidden>页面在后台时也提醒</button>
+  <script src="./expand-notify.js"></script>
   <script>
     const IMAGES = __IMAGES__;
     const CLUES = __CLUES__;
@@ -4252,6 +4290,7 @@
     async function handleUser(user) {
       expandUI.setUser(user && !user.anonymous ? user.uid : "");
       if (!user || user.anonymous) {
+        window.expandAlerts?.setUser("");
         profileUid = "";
         currentUser = null;
         stopNotices();
@@ -4267,6 +4306,7 @@
       }
       profileUid = user.uid;
       currentUser = user;
+      window.expandAlerts?.setUser(user.uid);
       if (expandPath()) renderExpand();
       stopNotices();
       try {
@@ -4422,6 +4462,8 @@
     }
 
     async function logout() {
+      expandUI.setUser("");
+      await window.expandAlerts?.logout();
       inboxOpen = false;
       loginOpen = false;
       syncOverlays();
@@ -4672,6 +4714,7 @@
 
     function expandPath() {
       const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (/^expand\?(alerts|handoff=[a-f0-9]{32})$/.test(raw)) return ["expand"];
       if (raw === "expand" || raw.startsWith("expand/")) {
         return raw.split("/").filter(Boolean);
       }
@@ -5417,6 +5460,7 @@
           ${report?.reason ? `<p>${esc(report.reason)}</p>` : ""}
           ${stats ? `<p>查看主图 ${stats.seen} 张 · 读到文字 ${stats.read} 张 · 重复 ${stats.duplicates} 张</p>` : ""}
           ${detail ? `<small>${detail}</small>` : ""}${browserPages(report)}
+          ${report?.status === "login" && job?.alertText ? `<small role="status">${esc(job.alertText)}</small>` : ""}
           ${job?.error ? `<p role="status" class="ex-error">${esc(job.error)}</p>` : ""}
           ${actions ? `<footer>${actions}</footer>` : ""}</section>`;
       }
@@ -5472,6 +5516,7 @@
         return data;
       }
       function forgetBrowser(job, close = false) {
+        stopAlert(job);
         clearTimeout(job.timer);
         if (close && !job.released && !job.cancelling) void localBrowser(job,"cancel").catch(()=>{});
         job.released = true;
@@ -5484,8 +5529,25 @@
         s.browser = null;
         if (job) forgetBrowser(job,true);
       }
+      function stopAlert(job) {
+        job.stopAlert?.();
+        job.stopAlert = null;
+        job.alertText = "";
+      }
+      function offerAlert(job, data) {
+        if (job.stopAlert || !window.expandAlerts) return;
+        const waiting = () => currentBrowser(job) && !job.released && !job.cancelling &&
+          !job.busy && job.report?.status === "login";
+        job.stopAlert = window.expandAlerts.desktop({
+          threadId:job.threadId, runId:job.runId, remainingMs:data.remainingMs,
+          stepQuery:job.report.queries?.at(-1),
+          update(text) { if (waiting()) { job.alertText = text; transcript(); } },
+          decide(action) { if (waiting()) void browserAction(action,job.runId); }
+        });
+      }
       async function runBrowser(job, action, task) {
         if (job.busy || job.cancelling || job.released || !currentBrowser(job)) return;
+        if (action === "resume") stopAlert(job);
         const initial = job.report?.status !== "running" || job.offline;
         job.busy = true;
         job.offline = false;
@@ -5516,7 +5578,9 @@
           if (report.status === "running") {
             job.timer = setTimeout(()=>runBrowser(job,"status",task),2000);
             if (!changed && !initial) return;
-          } else if (report.status !== "login" && !canSaveBrowser(report)) {
+          } else if (report.status === "login") {
+            offerAlert(job,data);
+          } else if (!canSaveBrowser(report)) {
             forgetBrowser(job,true);
           }
         }
@@ -5556,6 +5620,7 @@
         if (name === "retry" && job.offline) return runBrowser(job,job.retry,task);
         if (name === "cancel" || (name === "skip" && job.report?.status === "login")) {
           job.cancelling = true;
+          stopAlert(job);
           clearTimeout(job.timer);
           const partial = name === "skip" && hasBrowserData(job.report);
           if (!partial) job.report = null;
@@ -5569,7 +5634,7 @@
           }
           job.cancelling = job.offline = false;
           job.report = partial ? {...job.report,status:"restricted",reason:"已跳过接管，仅保留已读内容。"} :
-            browserReport({status:"cancelled",reason:name === "skip" ? "已跳过接管。" : ""});
+            browserReport({status:name === "skip" ? "restricted" : "cancelled",reason:name === "skip" ? "已跳过接管，站内访问受限。" : ""});
           transcript();
         } else if (name === "save" && !job.offline && canSaveBrowser(job.report)) {
           job.saving = true;
@@ -7167,6 +7232,13 @@
       });
     })();
 
+    window.expandAlerts = window.createExpandNotify?.({
+      call:async data => {
+        if (!cbApp || !currentUser) return null;
+        return fnResult(await cbApp.callFunction({name:"expandAgent",data,parse:true}));
+      },
+      openLogin, closeInbox
+    });
     initAuth();
   </script>
 </body>
