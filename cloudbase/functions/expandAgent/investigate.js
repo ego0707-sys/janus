@@ -858,7 +858,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     }
     const details = [[stats.reposts,'条转载'],[stats.duplicates,'条已收录或重复'],[stats.pending,'条待复核']]
       .filter(([n]) => n).map(([n,name]) => n + ' ' + name);
-    if (details.length) lines.push('另有 ' + details.join('、') + '，均未计入新增。');
+    if (details.length) lines.push('本轮共记录 ' + details.join('、') + '，均未计入新增。');
     if (limited && !attempted.every(c => c.status === 'restricted')) lines.push('部分来源访问受限，未能核完。');
     if (incomplete) lines.push('部分检索或核查执行失败，详情见检索记录。');
   }

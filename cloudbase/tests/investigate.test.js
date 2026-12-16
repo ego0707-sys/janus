@@ -489,6 +489,9 @@ test("同题材不能算同款或选题，关系矛盾降级，评论区场景�
     } else {
       assert.equal(scene.kind,"pending");
       assert.match(result.text,/待复核 · 公开原页.*关联类型不一致/s);
+      assert.equal(result.stats.pending,result.sources.filter(s=>s.kind==="pending").length);
+      assert.ok(result.text.includes("本轮共记录 "+result.stats.pending+" 条待复核"));
+      assert.doesNotMatch(result.text,/另有 \d+ 条待复核/);
     }
   }
 });
