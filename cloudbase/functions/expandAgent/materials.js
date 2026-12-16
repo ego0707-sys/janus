@@ -9,6 +9,14 @@ const root = "https://ego0707-sys.github.io/janus/";
 const repository = "https://api.github.com/repos/ego0707-sys/janus/contents/";
 const maxImages = 2 * 1024 * 1024;
 const clueId = /^[A-Z]{2,8}-\d{1,8}$/;
+// Keep the submitted wording intact. Only resolve whole catalogue identifiers,
+// never a URL path, tracking parameter or a number embedded in an account name.
+function mentionedClues(text) {
+  const plain = String(text || "").normalize("NFKC").replace(/https?:\/\/[^\s，。！？]+/gi, " ");
+  if (/(?:不|别|禁止|不要|不用|忽略|排除|跳过|无需|不许)(?:再|要|用|读|看|查|参考|读取|使用|对照|关联|搜索|考虑|加载|附带)*(?:目录|已收录|(?:RAD|DOM)\s*[-‐‑–—−])/i.test(plain.replace(/\s+/g,""))) return [];
+  const hits = plain.toUpperCase().matchAll(/(?<![A-Z0-9_@/.-])(RAD|DOM)[ \t]*[-‐‑–—−][ \t]*(\d{1,8})(?![A-Z0-9_-])/g);
+  return [...new Set(Array.from(hits, m => m[1]+"-"+m[2]))];
+}
 
 function imageSize(data) {
   if (typeof data !== "string" || data.length > 2800000) return 0;
@@ -118,11 +126,18 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
   signal.throwIfAborted();
   const catalog = clues.map(({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }) =>
     ({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }));
-  const selected = input.clueIds.map(id => clues.find(c => c.id === id));
+  const byId = new Map(clues.map(c=>[c.id,c]));
+  const selected = input.clueIds.map(id => byId.get(id));
   if (selected.some(c => !c)) throw new Error("missing clue");
+  for (const id of mentionedClues(input.text)) {
+    if (selected.length >= 3) break;
+    if (byId.has(id) && !input.clueIds.includes(id)) selected.push(byId.get(id));
+  }
   let bytes = input.images.reduce((n, image) => n + imageSize(image), 0);
   const images = input.images.slice(), imageRefs = images.map(() => "用户上传");
-  const info = {catalog,revision:meta.revision,warnings,catalogSnapshotOnly};
+  const seedImages = [];
+  const info = {catalog,revision:meta.revision,warnings,catalogSnapshotOnly,seedImages,
+    resolvedClueIds:selected.map(c=>c.id)};
   if (input.vision === false) {
     if (selected.some(c => c.images?.length)) warnings.push({
       status:"restricted", query:"目录配图", reason:"所选模型只支持文字，本轮仅使用目录文字，未核实画面。"
@@ -130,8 +145,9 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
     return { ...info, images:[], imageRefs:[] };
   }
   // When comparing seeds, first use one picture from each, then fill the remaining slots.
-  const keys = [0,1,2].flatMap(i => selected.filter(c => c.images?.[i])
-    .map(c => ({ key:c.images[i], id:c.id }))).slice(0, 3 - images.length);
+  const candidates = [0,1,2].flatMap(i => selected.filter(c => c.images?.[i])
+    .map(c => ({ key:c.images[i], id:c.id })));
+  const keys = candidates.slice(0, 3 - images.length);
   const pictures = await Promise.all(keys.map(async ({key}) => {
     if (!/^[\w-]+$/.test(key)) return null;
     const file = "media/" + key + ".jpg";
@@ -151,14 +167,16 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
       if (!imageSize(data)) throw new Error();
       images.push(data);
       imageRefs.push(id);
+      seedImages.push({id,key,slot:images.length});
       bytes += buf.length;
     } catch {
       warnings.push({ status:"failed", query:"目录配图 " + key, reason:"配图未能读取或超出本轮容量，未用作图像证据。" });
     }
   }
-  const omitted = selected.filter(c => c.images?.length && !imageRefs.includes(c.id));
+  const omitted = selected.filter(c => (c.imageCount || c.images?.length || 0) > seedImages.filter(p=>p.id===c.id).length);
   if (omitted.length) warnings.push({ status:"restricted", query:"目录配图 " + omitted.map(c => c.id).join("、"),
-    reason:"受图片数量、容量或可用性限制，仅引用这些条目的文字。" });
+    reason:"本轮最多读取 3 张图片，上传图优先。受数量、容量或可用性限制，部分目录图未送入模型。" +
+      omitted.map(c=>c.id + " 已加载 " + seedImages.filter(p=>p.id===c.id).length + "/" + (c.imageCount || c.images.length) + " 张").join("、") });
   return { ...info, images, imageRefs };
 }
 
@@ -195,4 +213,4 @@ async function publishedSkills(db) {
     .orderBy("confirmedAtMs", "desc").limit(50).get();
   return data.filter(s => s.status === "published").map(methodSkill).filter(Boolean);
 }
-module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly, methodSkill };
+module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly, methodSkill, imageSize, mentionedClues };

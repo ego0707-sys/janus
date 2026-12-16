@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { capabilities, createModelTools } = require("../functions/expandAgent/models");
+const { resolveProvider } = require("../functions/expandAgent/providers");
 const { service } = require("../functions/expandAgent");
 const { database } = require("./memory-db");
 
@@ -16,6 +17,31 @@ const img = "data:image/jpeg;base64,/9j/2Q==";
 const plan = { focus:"打分互动", criteria:[], exclusions:[], queries:[], targetPlatforms:[], matches:[],
   summary:"核实量表", requireComments:false, requireImages:false };
 const chat = (data, finish_reason = "stop") => ({choices:[{finish_reason,message:{content:JSON.stringify(data)}}]});
+
+test("native search is restricted to the configured first-party adapter and active capabilities", () => {
+  const env = {...config({...entry,model:"deepseek-flash",protocol:"responses",web:true,vision:true}),
+    XAI_API_KEY:"test-only"};
+  assert.equal(option(env,"deepseek").imageSearch,true);
+  for (const id of ["lab","gpt","grok"]) assert.ok(!Object.hasOwn(option(env,id),"imageSearch"));
+  for (const id of ["lab","gpt"]) {
+    const adapter = resolveProvider(id,env).adapter;
+    assert.equal(typeof adapter.search,"function");
+    assert.equal(adapter.imageSearch,undefined);
+    assert.equal(adapter.xSearch,undefined);
+  }
+  assert.equal(typeof resolveProvider("grok",env).adapter.xSearch,"function");
+  assert.equal(resolveProvider("grok",env).adapter.imageSearch,undefined);
+  assert.equal(resolveProvider("deepseek",env).adapter.xSearch,undefined);
+  for (const change of [{DEEPSEEK_WEB:"0"},{EXPAND_WEB:"0"},{DEEPSEEK_VISION:"0"},
+    {DEEPSEEK_MODEL:"deepseek-v4-pro"},{DEEPSEEK_ENABLED:"0"},{DEEPSEEK_API_KEY:""}]) {
+    const updated = {...env,...change};
+    assert.ok(!Object.hasOwn(option(updated,"deepseek"),"imageSearch"));
+    assert.equal(resolveProvider("deepseek",updated)?.adapter.imageSearch,undefined);
+  }
+  for (const change of [{XAI_WEB:"0"},{EXPAND_WEB:"0"}])
+    assert.equal(resolveProvider("grok",{...env,...change}).adapter.xSearch,undefined);
+  assert.equal(typeof resolveProvider("deepseek",env).adapter.imageSearch,"function");
+});
 
 test("only explicit server entries become selectable and metadata is safe for the client", () => {
   const env = config(entry);

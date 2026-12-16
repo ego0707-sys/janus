@@ -131,7 +131,17 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 
 在函数环境中配置 `DEEPSEEK_API_KEY` 即可单独试用，不依赖 GPT 或 Grok 密钥。默认使用 `deepseek-flash`。使用其他型号时本适配器关闭识图。仅需分析本轮材料与本地目录时，设置 `DEEPSEEK_WEB=0`。未确认搜索权限和费用前建议先关闭，待试用账号验证后再打开。
 
-规划与核实走 [DeepSeek Responses API](https://api-docs.deepseek.com/zh-cn/api/create-response/)，[图片理解](https://api-docs.deepseek.com/zh-cn/guides/vision/)用于读图和比对。联网另调 [DeepSeek 网页搜索](https://api-docs.deepseek.com/zh-cn/api/search/)，只发送公开检索词、数量和正文选项。截图调查先提炼文字检索词，再核对原页和配图。没有以图搜图功能。搜索无权限、超时或缺少检索记录时标记失败，不能计为已查未命中。
+规划与核实走 [DeepSeek Responses API](https://api-docs.deepseek.com/zh-cn/api/create-response/)，[图片理解](https://api-docs.deepseek.com/zh-cn/guides/vision/)用于读图和比对。文字检索使用 [DeepSeek 网页搜索](https://api-docs.deepseek.com/zh-cn/api/search/)。开放式扩线还可使用 [DeepSeek 联网工具](https://api-docs.deepseek.com/zh-cn/guides/web_tools/)提交一张获准的参考图。只有服务商实际执行图片检索且返回完整调用记录才算查过。只进行了文字搜索、无权限、超时或缺少记录时，不能算以图搜索未命中。
+
+## 图片和 X 来源
+
+输入完整目录编号或选取条目均可读取目录配图。上传和目录合计最多三张，优先保留本轮上传。模型看图与联网搜图分开控制。允许联网时，公开目录图片可用于搜图。上传图默认只供本轮识图，只有本次明确勾选并提交 `searchUploadedImages: true` 才可联网搜图。换图、换模型、禁网或下一轮对话均需重新授权。客户端不能指定服务端图片索引。禁图、禁网、站内限定和个人授权优先于自动计划。
+
+配置 `XAI_API_KEY` 后，选择 Grok 可按需调用 [X Search](https://docs.grok.com/developers/tools/x-search)，检索帖子，并按本轮范围开启图片、视频理解和讨论串追查。仅在原生工具有可核对的执行记录时登记结果。没有密钥时不开放该模型。单次工具请求占用本轮检索预算，服务商在内部可并行调用多次，费用按服务商用量记录核算。
+
+检索返回的引用和预览图仅供定位。核查原页后再比对图片、引文和来源。参考图、原页配图和原帖分别标注。站外转述、同场景照片、重复转载与无法核实的候选均不计入核实新增。最近一轮优先显示图文和原页链接，详细记录折叠。恢复历史时以当前用户权限重新读取保存的原页图片，不自动加载站外预览图。
+
+官方接口与应用的同图对照步骤见[扩线盲测说明](experiments/expansion-benchmark/README.md)。
 
 ## 添加兼容模型
 

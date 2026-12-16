@@ -122,7 +122,7 @@ async function readImage(res) {
   };
 }
 
-async function readBody(res) {
+async function readBody(res, requireImages) {
   const type = res.headers["content-type"] || "";
   if (!/^(text\/(?:html|plain)|application\/xhtml\+xml)(?:\s*;|$)/i.test(type)) {
     throw new PageError("原页非可核查的文本网页", "restricted");
@@ -141,7 +141,8 @@ async function readBody(res) {
     throw new PageError("原页只显示等待或加载提示，未取得正文", "restricted");
   }
   const gate = /请先登录|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|访问过于频繁|出于安全原因|verify you are human|enable javascript|sign in to (?:view|continue)/i;
-  if (!page.text || /安全验证|访问受限|登录验证|access denied|just a moment|captcha/i.test(page.title) ||
+  if ((!page.text && (!requireImages || !page.imageSources?.length || /登录|验证|sign in|log ?in/i.test(page.title))) ||
+      /安全验证|访问受限|登录验证|access denied|just a moment|captcha/i.test(page.title) ||
       gate.test(page.text.slice(0, 640)) || (page.text.length < 160 && /扫码登录|登录后查看|打开.{0,10}查看全文|登录 \/ 注册|^log ?in\b/i.test(page.text))) {
     throw new PageError("未取得公开正文，可能需要登录、验证或动态加载", "restricted");
   }
@@ -156,7 +157,8 @@ const COMMENT = /(?:^|\s)(?:comments?|comment[-_](?:list|item|body|content|text)
 function parsePage(html) {
   const stack = [];
   let text = "", comments = "", title = "", ogTitle = "", publishedAt = "";
-  let imageSrc = "", articles = 0, hasBase = false;
+  const found = [];
+  let articles = 0, hasBase = false;
   function append(str) {
     const el = stack.at(-1);
     if (el?.hidden) return;
@@ -193,10 +195,11 @@ function parsePage(html) {
       if (name === "base" && attrs.href) hasBase = true;
       if (article && !parent?.article && !comment) articles++;
       // 只查明确标注的正文图片。分享封面、头像、评论配图及列表页均不作为正文证据。
-      if (!imageSrc && name === "img" && (article || attrs.itemprop === "image") &&
-          !parent?.head && !comment && !decoration && attrs.src && !/^(data:|blob:|#)/i.test(attrs.src) &&
+      const src = attrs.src && !/^(data:|blob:|#)/i.test(attrs.src) ? attrs.src : attrs["data-src"];
+      if (found.length < 12 && name === "img" && (article || attrs.itemprop === "image") &&
+          !parent?.head && !comment && !decoration && src && !/^(data:|blob:|#)/i.test(src) &&
           ![attrs.width, attrs.height].some(size => /^\d+$/.test(size) && +size < 100)) {
-        imageSrc = attrs.src;
+        found.push(src);
       }
       if (!publishedAt && !comment && (name === "meta" || name === "time") &&
           (/^(article:published_time|datepublished|pubdate|publishdate|publish_time)$/i.test(key) || attrs.pubdate !== undefined)) {
@@ -210,12 +213,12 @@ function parsePage(html) {
       stack.pop();
     }
   }).end(html);
-  if (articles > 1 || (hasBase && !/^https?:\/\//i.test(imageSrc))) imageSrc = "";
-  return { title: clean(title || ogTitle, 200), publishedAt, text: clean(text, 12000), comments: clean(comments, 4000), imageSrc };
+  const imageSources = articles > 1 ? [] : found.filter(src => !hasBase || /^https?:\/\//i.test(src));
+  return { title: clean(title || ogTitle, 200), publishedAt, text: clean(text, 12000), comments: clean(comments, 4000), imageSources };
 }
 
 function createInspector({ signal, lookup = dns.lookup, request = requestPage, timeoutMs = 9000 } = {}) {
-  return async function inspect({ url, requireImages = false }) {
+  return async function inspect({ url, requireImages = false, candidate }) {
     const ctrl = new AbortController();
     const stop = () => ctrl.abort();
     const timer = setTimeout(stop, timeoutMs);
@@ -232,7 +235,7 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
           }
           if (RESTRICTED.has(code)) throw new PageError("原页限制访问，HTTP " + code, "restricted");
           if (code !== 200) throw new PageError("原页读取失败，HTTP " + code);
-          return { target, data: image ? await readImage(res) : await readBody(res) };
+          return { target, data: image ? await readImage(res) : await readBody(res,requireImages) };
         } finally {
           res.destroy();
         }
@@ -241,12 +244,18 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
     }
     async function run() {
       current = pageURL(url);
-      const { target, data: { imageSrc, ...body } } = await fetchResource(current, false);
+      const { target, data: { imageSources = [], ...body } } = await fetchResource(current, false);
       current = target;
       page = { status: "ok", ...body };
       if (!requireImages) return page;
+      // Only a URL independently present in the article can be verified.
+      // A search thumbnail may choose among these, never supply a missing one.
+      const declared = imageSources.flatMap(src => {
+        try { return [pageURL(src,current)]; } catch { return []; }
+      });
+      const imageSrc = declared.find(u => u.href === candidate?.imageUrl) || declared[0];
       if (!imageSrc) return { ...page, imageReason: "未找到明确属于正文的可核查配图" };
-      const image = await fetchResource(pageURL(imageSrc, current), true);
+      const image = await fetchResource(imageSrc, true);
       return { ...page, imageUrl: image.target.href, ...image.data };
     }
     let result;
@@ -267,4 +276,4 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
   };
 }
 
-module.exports = { createInspector };
+module.exports = { createInspector, pageURL };

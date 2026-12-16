@@ -39,6 +39,8 @@ test("models come only from configured server keys and web access can be disable
       assert.match(option.revision,/^[0-9a-f]{64}$/);
       assert.equal(option.model, {gpt:"gpt-6.3-astra",grok:"grok-4.7",deepseek:"deepseek-flash"}[option.id]);
       if (option.id === "deepseek") {
+        assert.equal(option.imageSearch,true);
+        delete option.imageSearch;
         assert.equal(option.displayModel,"DeepSeek V4.1 Flash · 1214");
         delete option.displayModel;
       }
@@ -590,4 +592,53 @@ test("站内主图仅作候选，补充的十二张封面不会转发详情或�
   const hidden=provider(completed(output({...plan,needsSearch:true,directions:[]})));
   await hidden.plan({input:{...discoveryInput,text:"只看文字",browserEvidence:entries}});
   assert.doesNotMatch(JSON.stringify(requestData(hidden)),/coverText|主图|omit-me/);
+});
+
+test("官方工具仅按本家权限开放，图片检索只发选中图片，X 纯文字模式不发图片或视频开关",async()=>{
+  const keys={...env,DEEPSEEK_API_KEY:"fixture"};
+  const gpt=provider(null,{env:keys});
+  assert.equal(gpt.imageSearch,undefined);
+  assert.equal(gpt.xSearch,undefined);
+  for(const name of ["grok","deepseek"]) {
+    const denied=provider(null,{env:{...keys,EXPAND_WEB:"0"},model:name});
+    assert.equal(denied.xSearch,undefined);
+    assert.equal(denied.imageSearch,undefined);
+  }
+  const exact=provider(completed({type:"web_search_call",kind:"image_search",status:"completed",
+    action:{type:"search",sources:[{url:"https://post.example/story",image_url:"https://post.example/display.png"}]}}),
+    {env:keys,model:"deepseek"});
+  const bytes="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
+  const response=await exact.imageSearch({query:"私有调查内容",image:bytes});
+  assert.equal(response.status,"ok");
+  assert.equal(response.results[0].imageUrl,"https://post.example/display.png");
+  assert.equal(exact.xSearch,undefined);
+  assert.equal(exact.calls.length,1);
+  assert.equal(exact.calls[0].body.input[0].content[1].image_url,bytes);
+  assert.doesNotMatch(JSON.stringify(exact.calls[0].body),/私有调查内容/);
+  const x=provider({...completed({type:"custom_tool_call",name:"x_keyword_search",status:"completed"}),
+    citations:["https://x.com/museum/status/1234567"]},{env:keys,model:"grok"});
+  assert.equal(x.imageSearch,undefined);
+  assert.equal((await x.xSearch({query:"公开文案",media:false})).status,"ok");
+  assert.equal(x.calls[0].body.tools[0].type,"x_search");
+  assert.doesNotMatch(JSON.stringify(x.calls[0].body),/enable_image_understanding|enable_video_understanding|data:image/);
+  const error=createModelTools({env:keys,model:"grok",fetch:async()=>({ok:false,status:403})});
+  assert.equal((await error.xSearch({query:"公开文案"})).status,"restricted");
+});
+
+test("原页图的逐图对照受参考图编号与关系约束，缩略图链接不能替代核验图片",async()=>{
+  const q={...discoveryInput,text:"查找同款画面和其他配文",images:[image]};
+  for(const [seedIndex,relation,bytes,expected] of [[1,"same",image,true],[2,"same",image,false],[1,"variant",image,false],
+    [1,"same","https://cdn.example/web",false]]) {
+    const candidate={...finding,matchKind:"unknown",relation:"unknown",isOriginal:false,imageMatch:true,imageText:"",
+      imageComparison:{seedIndex,relation,reason:"画面比对依据"}};
+    const tools=provider(completed(output({findings:[candidate],queries:[],leads:[]})));
+    const result=await tools.assess({input:q,readImages:true,requireImages:true,pages:[
+      {...page,image:bytes},{...page,url:page.url+"/other",image}
+    ]});
+    assert.equal(result.findings[0].imageMatch,expected);
+    if (expected || relation==="variant") {
+      assert.deepEqual(result.findings[0].imageComparison,candidate.imageComparison);
+      assert.equal(requestData(tools).pages[0].imageIndex,2);
+    } else assert.equal(result.findings[0].imageComparison,undefined);
+  }
 });

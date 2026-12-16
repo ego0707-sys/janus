@@ -96,6 +96,7 @@ test('the offline DOM comparison uses two distinct catalog IDs and cannot inspec
     },inspect:async () => { visits++; }
   });
   assert.equal(visits,0);
+  assert.equal(report.images,3);
   assert.deepEqual(calls,Array(2).fill(['plan',false,['DOM-7','DOM-4']]));
   assert.ok(report.runs.every(r => r.kind==='reply' && r.stats.searches===0));
   assert.equal(report.sameOutput,true);

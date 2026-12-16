@@ -20,6 +20,66 @@ const message = text => ({
   type: "message", status: "completed", role: "assistant", content: [{ type: "output_text", text }]
 });
 const completed = (...output) => ({ status: "completed", output });
+const pixel = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl2QVAAAAAASUVORK5CYII=";
+const visual = (sources,kind="image_search") => ({type:"web_search_call",kind,status:"completed",action:{type:"search",sources}});
+
+test("native image search sends one local image only and keeps image URLs separate from source pages",async()=>{
+  const calls = [];
+  const url = "https://event.example/post/1", imageUrl = "https://images.example/example.jpg";
+  const result = await deepseek.imageSearch({model:plan.model,image:pixel,history:["untrusted"],images:[image],
+    post:async(path,body)=>{
+      calls.push({path,body});
+      return completed(visual([{url:"https://ignore.example/"}],"search"),
+        visual([{url,title:"  春季花展 ",snippet:"草木园",image_url:imageUrl,site_icon:"untrusted"},
+          {url:url+"#duplicate"}]),visual([{url:"https://event.example/post/2",image_url:"http://127.0.0.1/"}],
+          "deep_image_search"),message("https://ignore.example/untrusted"));
+    }});
+  assert.equal(calls.length,1);
+  const [{path,body}] = calls;
+  assert.equal(path,"/responses");
+  assert.equal(body.model,"deepseek-flash");
+  assert.deepEqual(body.tools,[{type:"deepseek_web_search"}]);
+  assert.equal(body.reasoning.effort,"none");
+  assert.ok(body.max_output_tokens<=1000);
+  assert.equal(body.tool_choice,undefined);
+  assert.equal(body.input.length,1);
+  assert.deepEqual(body.input[0].content.slice(1),[{type:"input_image",image_url:pixel,detail:"high"}]);
+  assert.ok(!JSON.stringify(body).includes("untrusted"));
+  assert.deepEqual(result,{status:"ok",results:[
+    {url,title:"春季花展",snippet:"草木园",imageUrl},
+    {url:"https://event.example/post/2",title:"event.example"}
+  ]});
+});
+
+test("ordinary search, model text, failed tools and malformed responses cannot masquerade as image search",async()=>{
+  const url = "https://event.example/post/1", imageCall = visual([{url}]);
+  for (const response of [
+    completed(visual([{url}],"search")),completed(message(url)),
+    completed({...imageCall,status:"failed",error:{message:"private"}}),
+    completed({...imageCall,action:{type:"open_page",sources:[{url}]}}),
+    completed(visual(null)),completed(visual([{image_url:url}])),
+    {...completed(imageCall),status:"incomplete",incomplete_details:{reason:"max_output_tokens"}},
+    {...completed(imageCall),error:{message:"private"}},null
+  ]) {
+    const result = await deepseek.imageSearch({model:plan.model,image:pixel,post:async()=>response});
+    assert.equal(result.status,"failed");
+    assert.deepEqual(result.results,[]);
+    assert.doesNotMatch(result.reason,/private/);
+  }
+  assert.deepEqual(await deepseek.imageSearch({model:plan.model,image:pixel,post:async()=>completed(visual([]))}),
+    {status:"ok",results:[]});
+});
+
+test("image search rejects external links and invalid or unsupported local images before sending",async()=>{
+  let sent = 0;
+  const post = async()=>{sent++;};
+  for (const image of ["https://example.test/a.jpg",pixel.replace("png","jpeg"),"data:image/png;base64,abc",
+    "data:image/png;base64,"+"a".repeat(2800000),undefined,[]]) {
+    assert.equal((await deepseek.imageSearch({model:plan.model,image,post})).status,"failed");
+  }
+  assert.equal((await deepseek.imageSearch({model:"deepseek-v4-pro",image:pixel,post})).status,"restricted");
+  assert.equal(sent,0);
+});
 
 for (const [args, answer] of [[plan, { focus: "贴图求评价" }], [assess, { findings: ["待核实"] }]]) {
   test("DeepSeek " + args.task + " uses its stateless Responses schema with ordered image inputs", async () => {

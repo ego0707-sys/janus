@@ -28,7 +28,12 @@ async function fixture(id,provider) {
   const data = await loadCatalog({...input,vision:provider.vision},AbortSignal.timeout(10000),
     async () => new Response(await fromRepository('update.json')),
     path => fromRepository(path === 'clues.json' ? 'src/clues.json' : path));
-  if (data.warnings.length || !data.images.length) throw Error('Incomplete comparison material');
+  // The multi-event fixture has more than three pictures. Require one from
+  // each event and all available slots, but allow the explicit capacity notice.
+  const capacityOnly = data.images.length===3 && data.warnings.every(w=>
+    w.status==='restricted' && w.query.startsWith('目录配图 '));
+  if ((data.warnings.length && !capacityOnly) || !input.clueIds.every(c=>data.imageRefs.includes(c)))
+    throw Error('Incomplete comparison material');
   return {
     revision:data.revision,catalog:data.catalog,
     input:{...input,web:input.web && provider.web,discovery:true,images:data.images,imageRefs:data.imageRefs}

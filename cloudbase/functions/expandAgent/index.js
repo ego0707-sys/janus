@@ -1,7 +1,7 @@
 "use strict";
 
 const { createStore } = require("./store");
-const { readInput, loadCatalog, publishedSkills } = require("./materials");
+const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./materials");
 const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
 const { createInspector } = require("./inspect");
@@ -24,7 +24,22 @@ function unsupported(input, provider) {
   if (!provider || (input.route && input.route !== provider.route)) return "unavailable";
   if (input.images.length && !provider.vision) return "vision_unavailable";
   if (input.web && !provider.web) return "web_unavailable";
+  if (input.searchUploadedImages && (!provider.vision || !provider.web || !provider.adapter.imageSearch)) return "unavailable";
   return "";
+}
+
+// Image understanding and a network search using the image are separate actions.
+// The request may grant permission for new uploads only. Never accept indexes or
+// asset keys from a client, a model response, a prior turn or a browser report.
+function searchIndexes(input, materials, provider) {
+  if (!input.web || !input.autoSearch || !provider.web || !provider.vision || !provider.adapter.imageSearch ||
+      textOnly(input) || materials.catalogSnapshotOnly || materials.catalogUnavailable ||
+      /(?:不要|不用|禁止|别|无需|不得|不允许|不)(?:再|用|把|将|拿|发|传|我的|这张|上传的)*(?:以图搜图|图片搜索|搜图|图搜|图片搜|配图搜|截图搜|上传图|外传)|(?:仅|只)(?:用|按|查|搜)?(?:关键词|文字|文本)(?:搜|查|检索)/.test(input.text.replace(/\s+/g,""))) return [];
+  const allowed = new Set((materials.seedImages || []).map(p=>p.slot-1));
+  if (input.searchUploadedImages) {
+    input.images.forEach((value,i)=>{ if (value===materials.images[i]) allowed.add(i); });
+  }
+  return [...allowed].filter(i=>Number.isSafeInteger(i) && i>=0 && i<materials.images.length).sort((a,b)=>a-b);
 }
 
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
@@ -73,12 +88,13 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         // A direct answer can use the submitted material in isolation. Catalog
         // questions and any attempt to report new findings still require a valid snapshot.
         if (signal.aborted || !input.autoSearch || input.clueIds.length ||
-            /(?:RAD|DOM)-\d+|目录|已收录/i.test(input.text)) throw error;
+            mentionedClues(input.text).length || /目录|已收录/i.test(input.text)) throw error;
         materials = { catalog:[], images:input.images, imageRefs:input.images.map(() => "用户上传"),
           revision:"", catalogUnavailable:true,
           warnings:[{status:"failed",query:"线索目录",reason:"未能读取完整目录，本轮没有进行目录比对。"}] };
       }
       const warnings = [...materials.warnings];
+      if (materials.resolvedClueIds) input.clueIds = materials.resolvedClueIds;
       if (imageWithheld) warnings.push({status:"restricted",query:"上轮上传图片",
         reason:"模型已更换，本轮未将上次上传的图片发送给新模型。如需核对，请再次上传。"});
       const confirmed = await skills(db).catch(() => {
@@ -100,6 +116,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const reply = await investigate({
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
           catalogSnapshotOnly:!!materials.catalogSnapshotOnly,
+          searchableImageIndexes:searchIndexes(input,materials,provider),
           images:provider.vision && !textOnly(input) ? materials.images : [], imageRefs:provider.vision && !textOnly(input) ? materials.imageRefs : [] },
         history, catalog:materials.catalog, skills:selected?.skills || confirmed.slice(0,5),
         tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && !textOnly(input) && args.requireImages }) }, deadlineMs,
@@ -108,6 +125,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (!reply || !reply.text) throw new Error();
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
+        ...(materials.seedImages?.length && provider.vision && !textOnly(input) ? {seedImages:materials.seedImages} : {}),
         ...(selected && reply.needsSearch ? {discovery:true,experience:selected.experience} : {}),
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
@@ -147,6 +165,11 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||
             (threadId !== undefined && (typeof threadId !== "string" || !threadId))) return invalid;
         const provider = resolveProvider(input.model, env);
+        if (event.searchUploadedImages !== undefined && typeof event.searchUploadedImages !== "boolean") return invalid;
+        if (event.searchUploadedImages) {
+          if (!input.images.length || !input.autoSearch || !input.web || textOnly(input)) return invalid;
+          input.searchUploadedImages = true;
+        }
         // V1 clients omit this hint. The server always determines the actual route.
         if (event.modelRevision !== undefined && event.modelRevision !== provider?.route)
           return { ok:false, error:"model_changed" };

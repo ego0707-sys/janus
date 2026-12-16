@@ -42,7 +42,7 @@ for (const [id,label,base,env] of [
   const calls = [], inspected = [], db = database();
   const fetcher = async (url, req) => {
     const body = JSON.parse(req.body);
-    const kind = body.text?.format?.name || "search";
+    const kind = body.text?.format?.name || (body.tools?.[0]?.type === "x_search" ? "x" : "search");
     calls.push({ kind, body, url });
     const output = [];
     if (kind === "plan") output.push(completion({
@@ -50,7 +50,10 @@ for (const [id,label,base,env] of [
       summary:"根据截图查量表、评论与原帖", queries:["十分制量表 贴图求评价"],
       targetPlatforms:["小红书"], matches:[], requireImages:true, requireComments:true
     }));
-    else if (kind === "search") {
+    else if (kind === "x") {
+      return Response.json({status:"completed",output:[{type:"custom_tool_call",name:"x_keyword_search",status:"completed"}],
+        usage:{server_side_tool_usage_details:{x_search_calls:1,x_posts_fetched:0}}});
+    } else if (kind === "search") {
       const first = calls.filter(r => r.kind === "search").length === 1;
       if (id === "deepseek") return { ok:true, json:async () => ({
         results:first ? [{url:original, title:"评分量表"}] : []
@@ -116,13 +119,18 @@ for (const [id,label,base,env] of [
   for (const call of calls) assert.equal(call.url, base +
     (id === "deepseek" && call.kind === "search" ? "/v1/tools/search" : "/responses"));
   assert.ok(calls[0].body.input[0].content[1].image_url === image);
+  assert.equal(calls.filter(item=>item.kind==="x").length,id==="grok" ? 1 : 0);
+  assert.equal(answer.checks.filter(c=>c.engine==="x" && c.stage==="search" && c.status==="miss").length,id==="grok" ? 1 : 0);
+  assert.doesNotMatch(JSON.stringify(calls.filter(item=>item.kind==="x")),/data:image/);
   assert.ok(calls.filter(item => item.kind === "search").length >= 2);
   assert.ok(inspected.includes(original));
   assert.equal(answer.sources.filter(s => s.verified).length, 1, JSON.stringify(answer));
   assert.equal(answer.sources.find(s => s.verified).evidenceRunId, submitted.runId);
   assert.doesNotMatch(JSON.stringify(done), /data:image/);
   assert.match(p.transcript(),/已核实原帖/);
-  assert.match(p.transcript(),/查看证据原图/);
+  assert.ok(p.transcript().includes('data-ex="evidence" data-value="'+submitted.runId+':0"'));
+  p.act("evidence",submitted.runId+":0");
+  assert.equal(p.el("img").src === image,true);
   assert.equal(p.timers.size, 0);
   const reopened = page(connect, user);
   await reopened.mount();
@@ -247,8 +255,10 @@ test("RAD-519 with a catalog photo and echoed lessons still searches, distinguis
   const picture = "data:image/jpeg;base64," + read("media/rad-519-01.jpg").toString("base64");
   const fetcher = async (_url, req) => {
     const body = JSON.parse(req.body);
-    const kind = body.text?.format?.name || "search";
+    const kind = body.text?.format?.name || (body.tools?.[0]?.type === "deepseek_web_search" ? "image" : "search");
     calls.push({kind,body});
+    if (kind === "image") return Response.json({status:"completed",
+      output:[{type:"web_search_call",kind:"image_search",status:"completed",action:{type:"search",sources:[]}}]});
     if (kind === "search") return Response.json({results:[]});
     const result = kind === "plan" ? {
       needsSearch:true,summary:"核查作品文案",focus:"同一场景如何换用其他表达",criteria:["同一场景，不同话术"],
@@ -271,6 +281,9 @@ test("RAD-519 with a catalog photo and echoed lessons still searches, distinguis
   const done = await api.dispatch(user,{action:"execute",threadId});
   assert.equal(calls.filter(c=>c.kind==="plan").length,1);
   assert.equal(calls[0].body.input[0].content[1].image_url===picture,true);
+  const imageSearches=calls.filter(c=>c.kind==="image");
+  assert.equal(imageSearches.length,1);
+  assert.equal(imageSearches[0].body.input[0].content[1].image_url===picture,true);
   // A single plan branch still needs complementary searches for an open
   // request. Keep the provider's original query and the site constraint.
   const searches = calls.filter(c=>c.kind==="search").map(c=>c.body.query);
@@ -284,6 +297,9 @@ test("RAD-519 with a catalog photo and echoed lessons still searches, distinguis
   assert.equal(done.thread.status,"done");
   const m = done.messages.at(-1);
   assert.equal(m.searchUsed,true);
+  assert.ok(m.checks.some(c=>c.stage==="search" && c.engine==="image" && c.status==="miss"));
+  assert.equal(m.stats.searches,searches.length+imageSearches.length);
+  assert.ok(m.stats.searches<=m.investigation.budget.searches);
   assert.deepEqual(m.experience.lessons,[]);
   assert.doesNotMatch(JSON.stringify(done),/unexpected provider value|模型未返回可核对的完整格式/);
   assert.equal(m.stats.verified,0);

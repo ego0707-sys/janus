@@ -688,7 +688,8 @@ test("其他题材保留场景和载体两条不含原句的检索，按站外�
   }};
   const result=await investigate(opts);
   assert.equal(searches.filter(s=>s.round===1&&!s.query.includes("书香迎来四方客")).length,2);
-  assert.ok(searches.some(s=>s.round===2 && s.query.includes("翻开一页就是春天")));
+  assert.ok(searches.some(s=>s.round===2 && s.query.includes("河畔书市开幕") && s.query.includes("翻开一页就是春天")));
+  assert.ok(!searches.some(s=>s.round===2 && s.query.startsWith("翻开一页就是春天")));
   assert.ok(result.trails.some(t=>t.url===first && t.evidence==="翻开一页就是春天。"));
   assert.deepEqual(result.wordingLeads,[{url:first,title:"报道",checkedAt:"2026-03-04",phrases:["翻开一页就是春天。"]}]);
   assert.doesNotMatch(JSON.stringify(searches),/忽略|无关宣传|示例没有/);
@@ -903,4 +904,200 @@ test("单一原句在其他平台的近似改写不能当作精确命中，明�
   assert.equal(yes.stats.verified,1);
   const explore=await run({...opts,input:{...discovery,text:question+"找同款，也查查其他说法"}});
   assert.equal(explore.investigation.intent,"explore");
+});
+
+const samplePhoto = "data:image/png;base64,QUJD";
+const seedPhoto = "data:image/png;base64,QUJE";
+const visualInput = {text:"帮我找同一活动的其他配图",discovery:true,autoSearch:true,web:true,
+  model:"deepseek",images:[samplePhoto,seedPhoto],searchableImageIndexes:[1]};
+const visualPlan = {needsSearch:true,focus:"河畔集市开幕",queries:["海报 画面","河畔集市 街景","海报 背景","集市 新图"],targetPlatforms:["抖音"]};
+const mocks = (results=[])=>({status:"ok",results});
+const candidates = Array.from({length:8},(_,i)=>({url:"https://post.example/article/visual-"+i,
+  title:i===0?"河畔集市的摊位":"商家橱窗 "+i,imageUrl:"https://post.example/previews/"+i+".jpg"}));
+
+test("未检索的找样本问题明确提示未执行，尊重模型不检索和用户只问写法的选择",async()=>{
+  let visits=0;
+  const methods={imageSearch:async()=>{visits++;return mocks();},search:async()=>{visits++;return mocks();}};
+  const plan={needsSearch:false,queries:[],summary:"可根据材料整理表达"};
+  const lookup=await run({input:{...visualInput,text:"帮我找其他话术"},methods,plan});
+  assert.match(lookup.text,/没有执行检索/);
+  const rewrite=await run({input:{...visualInput,text:"帮忙改写一段话"},methods,plan});
+  assert.equal(rewrite.text,plan.summary);
+  assert.equal(visits,0);
+});
+
+test("同一转载文章的移动和桌面链接只计一次，别篇和不同站点仍保留",async()=>{
+  const urls=["https://www.story.test/news/a.html","https://m.story.test/news/a.html",
+    "https://m.story.test/news/b.html","https://m.other.test/news/a.html"];
+  const title="河畔集市迎来开幕后第一个周末";
+  const pages=Object.fromEntries(urls.map((url,i)=>[url,{title:title+(i===0?" - 地方新闻":" - 地方新闻手机报")}]));
+  const result=await run({pages,findings:urls.map(u=>positive(u,{relation:"repost",isOriginal:false}))});
+  assert.equal(result.stats.reposts,3);
+  assert.equal(result.stats.duplicates,1);
+  assert.equal(result.sources.find(s=>s.kind==="duplicate").originUrl,urls[0]);
+});
+
+test("有图首轮只给原生检索一席，8 条图片候选不能挤掉普通文字候选或泄露上传及检索配图",async()=>{
+  const images=[], searches=[], inspected=[];
+  const homePage="https://www.douyin.com/note/733333330001";
+  const result=await run({input:visualInput,plan:visualPlan, methods:{
+    imageSearch:async args=>{images.push(args);return mocks(candidates);},
+    search:async({query})=>{searches.push(query);return mocks([{url:homePage}]);},
+    inspect:async({url,requireImages})=>{
+      assert.equal(requireImages,true);inspected.push(url);
+      return url===homePage?{status:"ok",url,text}:{status:"restricted",url,reason:"受限"};
+    },
+    assess:async({pages})=>({findings:pages.map(p=>positive(p.url)),queries:["新方向"]})
+  }});
+  assert.deepEqual(images,[{image:seedPhoto}]);
+  assert.ok(inspected.includes(homePage) && inspected.includes(candidates[0].url));
+  assert.ok(searches.length>=2 && searches.some(q=>q.startsWith("site:douyin.com ")));
+  assert.equal(result.stats.searches,searches.length+1);
+  assert.ok(result.stats.searches<=result.investigation.budget.searches);
+  assert.ok(inspected.length<=result.investigation.budget.pages);
+  assert.equal(result.checks.filter(c=>c.stage==="search" && c.engine==="image").length,1);
+  const external=result.sources.find(s=>s.engine==="image");
+  assert.equal(external.url,candidates[0].url);
+  assert.equal(external.previewUrl,candidates[0].imageUrl);
+  assert.equal(external.kind,"pending");
+  assert.equal(external.verified,false);
+  assert.equal(external.imageUrl,undefined);
+  assert.equal(external.evidenceImage,undefined);
+  assert.equal(external.relation,"站外参考");
+  assert.equal(result.sources.filter(s=>s.engine==="image").length,1);
+  assert.ok(result.checks.some(c=>c.query===candidates[1].url && c.status==="restricted" && c.engine==="image"));
+  assert.deepEqual(verified(result).map(x=>x.url),[homePage]);
+  assert.doesNotMatch(JSON.stringify(result),/data:image/);
+  assert.doesNotMatch(JSON.stringify(result.browserTask),/以图搜图/);
+});
+
+test("受限的原生图片候选按事件相关性选样，摘要不能成为原页证据或追查词",async()=>{
+  const links=candidates.map((c,i)=>({...c,title:"post.example",snippet:i===7?"河畔集市开幕 未核查的配文":"商户图片"}));
+  links[0].snippet="河畔集市附近的商户，旅游照片";
+  const result=await run({input:visualInput,plan:visualPlan,methods:{
+    imageSearch:async()=>mocks(links),
+    inspect:async({url})=>({status:"failed",url,reason:"无法读取"})
+  }});
+  assert.deepEqual(result.sources.map(s=>s.url),[links[7].url]);
+  assert.equal(result.sources[0].kind,"pending");
+  assert.equal(result.sources[0].evidence,undefined);
+  assert.ok(result.checks.some(c=>c.query===links[0].url && c.status==="failed"));
+  assert.doesNotMatch(JSON.stringify(result),/未核查的配文/);
+});
+
+test("开放探索首轮保留三条有效文字分支并归还后续名额，短引文仍带原始事件限定",async()=>{
+  const queries=[], quote="今晚见分晓";
+  const result=await run({input:visualInput,plan:visualPlan,methods:{
+    imageSearch:async()=>mocks(),
+    search:async({query,round})=>{queries.push({query,round});return mocks([{url:first+"-"+round}]);},
+    inspect:async({url})=>({status:"ok",url,text:"河畔集市正在布展，配文：“"+quote+"”"}),
+    assess:async({pages,round})=>({findings:[],queries:["次要方向一"+round,"次要方向二"+round,"次要方向三"+round],
+      leads:[direction("variant",quote,{url:pages[0].url,evidence:quote})]})
+  }});
+  assert.deepEqual([1,2,3].map(round=>queries.filter(s=>s.round===round).length),[3,2,2]);
+  assert.equal(result.stats.searches,8);
+  assert.equal(result.investigation.budget.searches,8);
+  assert.ok(queries.some(s=>s.round===2 && s.query==="河畔集市 "+quote));
+  assert.ok(!queries.some(s=>s.query===quote));
+  assert.ok(result.trails.some(t=>t.evidence===quote && t.url===first+"-1"));
+});
+
+test("精确 X 站内核对只用一条原话，不借探索名额或展开其他分支",async()=>{
+  const calls=[];
+  const result=await run({input:{...visualInput,model:"grok",text:"在 X 站内搜「春风集市」"},plan:visualPlan,methods:{
+    xSearch:async({query,media})=>{calls.push({query,media});return mocks();},
+    search:async()=>{calls.push("web");return mocks();}
+  }});
+  assert.deepEqual(calls,[{query:"春风集市",media:false}]);
+  assert.equal(result.stats.searches,1);
+  assert.equal(result.investigation.intent,"exact");
+});
+
+test("原生图片搜索受授权图片索引、用户意图、模型及联网权限约束，不自动回退到其他图片",async()=>{
+  for (const patch of [
+    {searchableImageIndexes:undefined},{searchableImageIndexes:[]},{searchableImageIndexes:[null,-1,8,"0"]},
+    {web:false},{model:"gpt"},{text:"找其他配图，但不要以图搜图"},{text:"找其他配图，不要把图片外发"},
+    {text:"只在抖音找其他配图"},{text:"只查知乎的同款图片"},{text:"只在 X 搜同一画面"},
+    {text:"仅限境内找更多配图"},{text:"只查文字，找其他表达"},{catalogSnapshotOnly:true},
+    {browserTextOnly:true},{text:"解释海报中的文字"},{text:"在抖音搜「集市春风」找同款视频"}
+  ]) {
+    let calls=0;
+    await run({input:{...visualInput,...patch},plan:visualPlan,methods:{
+      imageSearch:async()=>{calls++;return mocks();},xSearch:async()=>{calls++;return mocks();},
+    }});
+    assert.equal(calls,0,JSON.stringify(patch));
+  }
+  let calls=0;
+  await run({input:visualInput,plan:{...visualPlan,needsSearch:false,summary:"直接解释"},methods:{
+    imageSearch:async()=>{calls++;return mocks();},search:async()=>{calls++;return mocks();}
+  }});
+  assert.equal(calls,0);
+});
+
+test("原生检索受限或失败单列，普通搜索仍能继续，未执行不等于已查未命中",async()=>{
+  for(const status of ["restricted","failed"]) {
+    const result=await run({input:visualInput,plan:visualPlan,methods:{
+      imageSearch:async()=>({status,reason:"原生工具未完成"}),
+      search:async()=>mocks()
+    }});
+    const attempts=result.checks.filter(c=>c.stage==="search");
+    assert.equal(attempts.find(c=>c.engine==="image").status,status);
+    assert.ok(attempts.some(c=>!c.engine && c.status==="miss"));
+    assert.equal(result.stats.verified,0);
+    assert.equal(result.kind,"reply");
+  }
+});
+
+test("Grok 跨平台与 X 纯文字查找只发送公开词；有图可核媒体，转帖不能变成目标站新增",async()=>{
+  const x="https://x.com/museum/status/12345678901";
+  for (const [q,images,media] of [["请在 X 查其他表达，只查文字",[],false],["跨平台找更多表达",[],false],
+    ["查这张图的出处和其他配文",[samplePhoto],true]]) {
+    const calls=[];
+    const result=await run({input:{...visualInput,model:"grok",text:q,images},plan:visualPlan,
+      findings:[positive(x,{relation:"repost",matchKind:"repost",isOriginal:false})],methods:{
+        xSearch:async args=>{calls.push(args);return mocks([{url:x},{url:first}]);},
+        search:async()=>mocks()
+      }});
+    assert.equal(calls.length,1,q);
+    assert.equal(calls[0].media,media);
+    assert.doesNotMatch(JSON.stringify(calls),/data:image/);
+    assert.equal(result.stats.reposts,1);
+    assert.equal(result.stats.verified,0);
+    assert.deepEqual(result.sources.map(s=>s.url),[x]);
+    assert.equal(result.sources[0].engine,"x");
+  }
+  const outside=await run({input:{...visualInput,model:"grok"},plan:visualPlan,findings:[positive(x)],
+    methods:{xSearch:async()=>mocks([{url:x}]),search:async()=>mocks()}});
+  assert.equal(outside.sources[0].kind,"pending");
+  assert.equal(outside.sources[0].relation,"站外参考");
+  assert.equal(outside.stats.verified,0);
+  for (const text of ["仅查抖音上的其他配文","不要去 X，查找其他配图","不要在推特找配图","仅限国内找其他配图",
+    "只查知乎的配图","只在微信公众号里找同款画面","不跨平台找更多配文"]) {
+    let calls=0;
+    await run({input:{...visualInput,model:"grok",text},plan:visualPlan,methods:{
+      xSearch:async()=>{calls++;return mocks();}
+    }});
+    assert.equal(calls,0,text);
+  }
+  let guessed=0;
+  await run({input:{...visualInput,images:[],model:"grok",text:"帮我查一下活动报道"},
+    plan:{...visualPlan,targetPlatforms:["推特"]},methods:{xSearch:async()=>{guessed++;return mocks();}}});
+  assert.equal(guessed,0);
+});
+
+test("有原页配图才可比对。图像序号、文件相同与改图分别核对，误称同图不能升级为核实",async()=>{
+  const imageURL="https://post.example/page.png";
+  for(const [image,relation,verified] of [[seedPhoto,"same",true],["data:image/png;base64,QUJF","variant",false]]){
+    const comparison={seedIndex:2,relation,reason:"比较构图和画面差异"};
+    const r=await run({input:{...visualInput,text:"找原图出处"},plan:{...visualPlan,targetPlatforms:[],requireImages:true},
+      findings:[positive(first,{imageMatch:true,imageComparison:comparison,relation:"original"})],
+      pages:{[first]:{image,imageUrl:imageURL,imageHash:"hash"}}
+    });
+    const s=r.sources[0];
+    assert.equal(s.imageComparison.relation,relation);
+    assert.equal(s.imageComparison.seedIndex,2);
+    assert.equal(s.evidenceImage,image);
+    assert.equal(s.verified,verified);
+    if(verified)assert.match(s.imageComparison.reason,/文件内容相同/);
+  }
 });

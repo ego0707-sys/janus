@@ -1,10 +1,10 @@
 "use strict";
 
 const { links } = require("./investigate");
-const { offlineOnly } = require("./materials");
+const { offlineOnly, mentionedClues } = require("./materials");
 const { selectMethods, methodVote } = require("./strategies");
 const unique = items => [...new Set(items.filter(Boolean))];
-const idsIn = text => String(text).toUpperCase().match(/\b(?:RAD|DOM)-\d+\b/g) || [];
+const idsIn = mentionedClues;
 const seedIds = input => unique([...input.clueIds, ...idsIn(input.text)]).slice(0, 3);
 
 function wantsFollowup(input) {

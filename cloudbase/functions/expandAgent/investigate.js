@@ -1,7 +1,8 @@
 "use strict";
 const {browserTask, textOnly} = require("./browser");
 const {classify, skipComments:omitComments, createInvestigation} = require("./planning");
-const {openVariants, publicPhrase, imageQuote, variantQueries, expressions} = require("./discovery");
+const {openVariants, publicPhrase, imageQuote, variantQueries, expressions, nativeLookup, compareImage, eventContext} = require("./discovery");
+const {pageURL} = require("./inspect");
 
 const rows = v => Array.isArray(v) ? v.filter(Boolean) : [];
 const cut = (v, n = 300) => typeof v === 'string' ? v.trim().slice(0, n) : '';
@@ -25,13 +26,34 @@ function key(v) {
   const u = new URL(v);
   const host = u.hostname.replace(/^www\./, '');
   const path = u.pathname.replace(/\/+$/, '');
-  if (/^(x|twitter)\.com$/.test(host) && /\/status\/\d+/.test(path)) return 'x:' + path.match(/\/status\/(\d+)/)[1];
+  if (/^(?:mobile\.)?(x|twitter)\.com$/.test(host) && /\/status\/\d+/.test(path)) return 'x:' + path.match(/\/status\/(\d+)/)[1];
   if (host === 'xiaohongshu.com' && /^\/(explore|discovery\/item)\//.test(path)) return 'xhs:' + path.split('/').pop();
   if (/^(m\.)?weibo\.com$/.test(host) && /^\/(\d+|status)\/[a-zA-Z0-9]+$/.test(path)) return 'weibo:' + path.split('/').pop();
   for (const k of [...u.searchParams.keys()]) if (/^(utm_.+|spm|from|share_source|fbclid|gclid)$/i.test(k)) u.searchParams.delete(k);
   u.searchParams.sort();
   return host + path + u.search;
 }
+// Restrict mirror matching to cited secondary articles. Never merge two
+// original posts based on similar text or a shared event.
+function articleMirror(source, prior) {
+  const u=new URL(source.url);
+  const title=norm(source.title).split(/[-_|｜]/)[0];
+  if (title.length<10 || u.pathname.length<6) return;
+  const identity=key(source.url).replace(/^(?:m|mobile)\./,"");
+  return prior.find(s=>s.kind==="repost" && new URL(s.url).hostname!==u.hostname &&
+    key(s.url).replace(/^(?:m|mobile)\./,"")===identity && norm(s.title).split(/[-_|｜]/)[0]===title);
+}
+function publicCandidate(value) {
+  try {
+    const u = pageURL(value);
+    if (u.href.length > 2000 || [...u.searchParams.keys()].some(k =>
+      /(?:^sig$|^sign$|token|^key$|api[_-]?key|^auth$|authorization|passwd|password|secret|cookie|session|credential|signature)/i.test(k))) return "";
+    return u.href;
+  } catch { return ""; }
+}
+const nativeSource = candidate => candidate.engine ? {
+  engine:candidate.engine, ...(candidate.imageUrl ? {previewUrl:candidate.imageUrl} : {})
+} : {};
 function links(text) {
   return (cut(text, 4000).match(/https?:\/\/[^\s<>"「」【】、，。！？；（）]+/gi) || []).map(x => url(x.replace(/[),.]+$/, ''))).filter(Boolean);
 }
@@ -114,7 +136,7 @@ function targetCheck(text, directory, planned, inherited) {
   };
   const targetPlatforms = cross ? (inland ? ['境内','跨平台'] : ['跨平台']) : named.length ? named.map(([pattern]) => pattern.exec(scope)[0]) :
     carried.length ? carried : trace.length ? lookup : inland ? ['境内'] : planned;
-  return {target, site, targetPlatforms};
+  return {target, site, targetPlatforms,explicitX:explicit.includes('x.com')};
 }
 
 // Keep one query per direction ahead of additional wordings. Follow-up searches
@@ -352,7 +374,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const wording = phraseRequest.test(input.text) &&
     !/(?:不要|不用|别|不看|不查|不准|排除|忽略|无需|不使用|不引用|不参考|不需要)[^，。！？；\n]{0,8}(?:目录|其他话术|评论|原文)|(?:仅|只)(?:看|核实|查|参考|核对|分析)(?:原文|正文|文案|原帖)/.test(input.text);
   let round = 0, allowCatalogPlan = false;
-  const check = (stage, query, status, reason) => checks.push({stage, round, query:cut(query,2000), status, reason:cut(reason)});
+  const check = (stage, query, status, reason, engine) => checks.push({stage, round, query:cut(query,2000), status, reason:cut(reason),
+    ...(engine ? {engine} : {})});
   const progress = (stage,message) => onProgress({stage,round,message});
   async function call(name, args) {
     let timer;
@@ -420,12 +443,15 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const investigateWeb = input.web === true && needsSearch;
   const snapshotOnly = input.catalogSnapshotOnly === true;
   const {focus} = plan;
-  const requireImages = !noImages && plan.requireImages === true;
+  const requireImages = !noImages && (plan.requireImages === true || !!(auto && discovery && input.images?.length &&
+    /以图搜图|找同图|同一张图|原图出处|这张图.{0,8}(?:溯源|出处|来源)/.test(input.text)));
   const requireComments = !skipComments && (plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text));
   const commentTask = !skipComments && (requireComments || /评论区|评论互动|跟帖互动|楼中楼/.test(input.text));
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions);
-  const {target, site, targetPlatforms} = targetCheck(input.text, directory, strings(plan.targetPlatforms), strings(prior.targetPlatforms));
+  const {target, site, targetPlatforms,explicitX} = targetCheck(input.text, directory, strings(plan.targetPlatforms), strings(prior.targetPlatforms));
   const targetPost = link => target(link, 'original');
+  const externalLead = (candidate,href) => !!candidate.engine &&
+    (!targetPost(href) || (key(href).startsWith('x:') && site!=='x.com'));
   const revisit = rows(prior.revisit).map(url).find(link => link && targetPost(link) && !rejected.has(key(link)));
   if (investigateWeb && revisit) {
     seeds.set(key(revisit), {url:revisit, kind:'seed', title:'上轮核查过的原页', verified:false});
@@ -462,28 +488,38 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   }
   const allowCatalog = !/(?:不要|不看|不查|不准|排除|忽略|无需|不使用|不引用|不参考|不需要|不用)[^，。！？；\n]{0,8}目录/.test(input.text);
   const original = variants && allowCatalog && ids.size === 1 ? catalogWording(byId.get([...ids][0])) : null;
+  const eventInfo = eventContext(original,focus,queries);
   const tracker = variants && wordingTracker(catalog,history,original,skipComments,cut(focus)+' '+(original?.scene || ''));
-  const readImages = !noImages && (requireImages || variants);
+  const visualSearch = enabled && !fallback && !noImages && intent!=='exact' && input.images?.length &&
+    (requireImages || variants || intent==='trace' || /同图|同款|相似图|配图|图片|截图|插画|改图|图文|画面|以图搜图/.test(input.text));
+  const readImages = !noImages && !!(requireImages || variants || visualSearch);
   if (variants && !input.continuation && !rows(input.browserEvidence).length)
     queries = variantQueries(queries,original,skipComments,readImages);
   const plannedTerms = wording ? queries.map(t => t.query) : [];
+  const native = enabled && !fallback && nativeLookup(input,tools,queries,{explicitX,targets:targetPlatforms,
+    skipComments,visualSearch,noImages,exactQuery});
   const results = [];
   const wantComments = variants && !skipComments && (commentTask || route.has('comments') ||
     /评论|留言|跟帖|热评|回复|话术|说法|表达/.test(input.text));
   const wantMedia = variants && readImages && (route.has('visuals') || route.has('covers') ||
     /画面|封面|主图|图片|图上|插图|配图|改图|字幕|二创/.test(input.text));
   let topicOnly=0, stopReason='', sample=[];
+  // For open discovery, borrow one slot from round two only when the native
+  // lookup would push an independent route out of round one. A blocked seed
+  // page can end the investigation before a second round is possible.
+  const searchLimit = () => route.window(round)[0] + (!native || !variants ? 0 :
+    round===0 ? 1 : round===1 && searched.size>route.window(0)[0] ? -1 : 0);
   while (investigateWeb && round < route.rounds) {
-    const todo = [];
+    const todo = !round && native ? [native] : [];
     for (const item of queries) {
+      if (todo.length >= searchLimit()) break;
       if (skipComments && /评论|留言|跟帖|热评|楼中楼|回复/.test(item.query)) continue;
       const q = queryKey(item.query);
-      if (!q || searched.has(q) || priorQueries.has(q) || todo.some(t => queryKey(t.query) === q)) continue;
+      if (!q || searched.has(q) || priorQueries.has(q) || todo.some(t => !t.engine && queryKey(t.query) === q)) continue;
       // Reserve the last slot for one more evidence-led hop only if the
       // first assessment actually supplied a grounded new direction.
       if (round === 1 && item.url && !todo.length) route.continueFromEvidence();
       todo.push(item);
-      if (todo.length === route.window(round)[0]) break;
     }
     if (!todo.length && round && !sample.length) break;
     round++;
@@ -493,7 +529,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     }
     // Keep a broad query and spend one existing slot on the requested domain.
     // Never truncate a query to fit the shortest provider limit or stack site filters.
-    if (site && todo.length && searched.size + todo.length > 1 &&
+    if (site && todo.some(t=>!t.engine) && searched.size + todo.filter(t=>!t.engine).length > 1 &&
         !todo.some(t => scopedQuery(t.query)) && !checks.some(c => c.stage === 'search' && scopedQuery(c.query))) {
       const last = todo.at(-1);
       const scoped = 'site:' + site + ' ' + last.query;
@@ -502,31 +538,43 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const directions = todo.filter(t => t.kind).map(t => ({...t,round}));
     if (todo.length) await progress('search', round === 1 ? '正在搜索公开来源…' :
       directions.length ? '正在沿原页中新发现的线索追查…' : '正在换一组关键词继续查找…');
-    const groups = await batch(todo, async ({query}) => {
+    if (native && round===1) route.record('search',round,native.engine==='image' ?
+      '用已授权的参考图检索相似图片，搜索配图只作提示，需核对发布原页。' :
+      '用公开关键词核查 X 帖子及转述，不能据此认定其他平台的原帖。',{query:native.query,engine:native.engine});
+    const groups = await batch(todo, async ({query,engine,seedIndex,thread,media}) => {
+      const log = (status,reason) => check('search',query,status,reason,engine);
       if (Date.now() >= deadlineMs) {
-        check('search',query,'failed','已达到调查时限，未执行检索');
+        log('failed','已达到调查时限，未执行检索');
         return [];
       }
-      searched.add(queryKey(query));
-      const trail = directions.find(t => t.query === query);
+      searched.add(engine ? 'native:'+engine : queryKey(query));
+      const trail = !engine && directions.find(t => t.query === query);
       if (trail) trails.push(trail);
-      const res = await call('search',{query, round, focus});
+      const res = engine === 'image' ? await call('imageSearch',{image:input.images[seedIndex-1]}) :
+        engine === 'x' ? await call('xSearch',{query,media,thread}) : await call('search',{query, round, focus});
       if (res?.status !== 'ok' || !Array.isArray(res.results)) {
-        check('search',query,res?.status === 'restricted' ? 'restricted' : 'failed',res?.reason || '未完成检索');
+        log(res?.status === 'restricted' ? 'restricted' : 'failed',res?.reason || '未完成检索');
         return [];
       }
-      const urls = res.results.filter(r => url(r?.url));
+      const urls = res.results.slice(0,10).flatMap(r => {
+        const href = engine ? publicCandidate(r?.url) : url(r?.url);
+        if (!href || (engine === 'x' && (!key(href).startsWith('x:') || !postPage(href)))) return [];
+        const imageUrl = engine === 'image' && publicCandidate(r.imageUrl);
+        return [{url:href,title:cut(r.title,160),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
+          ...(engine==='image' ? {related:eventInfo.related(r)} : {})}];
+      });
+      if (engine==='image') urls.sort((a,b)=>Number(b.related)-Number(a.related));
       if (site && urls.some(c => targetPost(c.url))) hasTargetResult = true;
       const candidates = urls.filter(c => !rejected.has(key(c.url)) || userSeeds.has(key(c.url)));
       if (urls.length && !candidates.length) {
-        check('search',query,'miss','返回的候选链接已按反馈排除');
+        log('miss','返回的候选链接已按反馈排除');
         return [];
       }
-      if (scopedQuery(query) && candidates.length && !candidates.some(c => targetPost(c.url))) {
-        check('search',query,'miss','公开搜索返回的链接均非目标站作品页，只作补充核查');
+      if (!engine && scopedQuery(query) && candidates.length && !candidates.some(c => targetPost(c.url))) {
+        log('miss','公开搜索返回的链接均非目标站作品页，只作补充核查');
         return candidates;
       }
-      check('search',query,candidates.length ? 'hit' : res.results.length ? 'failed' : 'miss',
+      log(candidates.length ? 'hit' : res.results.length ? 'failed' : 'miss',
         candidates.length ? '返回 ' + candidates.length + ' 个候选链接，须另核原页' : res.results.length ? '没有有效链接' : '已检索，未找到候选');
       return candidates;
     });
@@ -568,7 +616,18 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       }
     }
     if (round === 1) {
-      queue.unshift(...seeds.values());
+      if (native) {
+        // A full page of visually similar results cannot displace the best
+        // independent text result. Keep both paths ahead of overflow seeds.
+        const lead = groups[0]?.find(c=>!seeds.has(key(c.url)));
+        const ordinary = queue.find(c=>!c.engine && !seeds.has(key(c.url)) && key(c.url)!==key(lead?.url));
+        queue.splice(0,0,...[lead,ordinary].filter(Boolean));
+        const supplied = [...seeds.values()];
+        queue.splice(2,0,...supplied.slice(3));
+        queue.unshift(...supplied.slice(0,3));
+      } else {
+        queue.unshift(...seeds.values());
+      }
       if (revisit && seeds.has(key(revisit))) queue.unshift(seeds.get(key(revisit)));
     }
     const selected = [], pageLimit = route.window(round-1)[1];
@@ -583,18 +642,24 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       const page = prefetched.get(key(candidate.url)) ||
         await call('inspect',{url:candidate.url, candidate, focus, requireImages:readImages});
       const final = url(page?.url || candidate.url);
-      if (page?.status !== 'ok' || !final || (!cut(page.text) && !(readImages && variants && page.image && page.imageHash && url(page.imageUrl)))) {
+      if (page?.status !== 'ok' || !final || (!cut(page.text) && !(readImages && page.image && page.imageHash && url(page.imageUrl)))) {
         const reason = cut(page?.reason) || '无法读取可核实的正文';
-        check('inspect',candidate.url,page?.status === 'restricted' ? 'restricted' : 'failed',reason);
+        check('inspect',candidate.url,page?.status === 'restricted' ? 'restricted' : 'failed',reason,candidate.engine);
         const s = seeds.get(key(candidate.url));
         if (s) s.reason = reason;
-        else if (!rejected.has(key(final)) && (!site || targetPost(final || candidate.url))) {
-          sources.push({kind:'pending', verified:false, url:candidate.url, title:cut(candidate.title) || '候选页面', reason});
+        else if (!(candidate.engine==='image' && !candidate.related) &&
+            !/^(?:读屏标签已(?:关闭|开启)|加载中[.…]*|请稍候[.…]*|安全验证|登录后查看)$/.test(cut(candidate.title)) &&
+            !rejected.has(key(final)) && (candidate.engine || !site || targetPost(final || candidate.url))) {
+          const outside = externalLead(candidate,final || candidate.url);
+          sources.push({kind:'pending', verified:false, url:candidate.url, title:cut(candidate.title) || '候选页面',
+            ...nativeSource(candidate),...(outside ? {relation:'站外参考'}:{}),
+            reason:(outside ? '站外线索，未核实目标平台原帖。' : '')+reason});
         }
         return null;
       }
       pagesSeen.add(key(final));
-      const inspectedPage = {...page,url:final,requestedUrl:candidate.url,...(skipComments ? {comments:''} : {})};
+      const inspectedPage = {...page,url:final,requestedUrl:candidate.url,...(skipComments ? {comments:''} : {}),
+        ...nativeSource(candidate),externalLead:externalLead(candidate,final)};
       if (noImages) for (const k of ['image','screenshot','imageHash','imageUrl','imageReason']) delete inspectedPage[k];
       return inspectedPage;
     });
@@ -628,7 +693,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     if (!Array.isArray(decision?.findings)) check('assess','评估候选','failed',decision?.reason || '评估结果不完整');
     const leadPages = [], grounded = [];
     for (const p of pages) {
-      const f = rows(decision?.findings).find(item => item.url === p.url) || {};
+      const f = {...rows(decision?.findings).find(item => item.url === p.url)};
+      const comparison = readImages && url(p.imageUrl) && compareImage(input,p,f);
+      if (f.imageComparison && comparison?.relation !== 'same') f.imageMatch = false;
       const excludedByUser = !userSeeds.has(key(p.requestedUrl)) &&
         (rejected.has(key(p.requestedUrl)) || rejected.has(key(p.url)));
       if (variants && !excludedByUser && f.matchKind !== 'topic_only' && f.relation !== 'unrelated') {
@@ -644,14 +711,14 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         continue;
       }
       if (!skip) leadPages.push(p);
-      results.push({p,f,round,skip});
+      results.push({p,f,round,skip,comparison});
     }
     const next = tasks(decision?.queries, discovery && decision?.leads, leadPages);
     if (intent==='exact') {
       stopReason='已按原话完成一轮查找，未自动改搜其他说法。';
       break;
     }
-    if (intent==='trace' && results.some(({p,f,skip})=>!skip && f.relation==='original' && f.isOriginal===true &&
+    if (intent==='trace' && results.some(({p,f,skip})=>!skip && !p.externalLead && f.relation==='original' && f.isOriginal===true &&
         consistent(f,commentTask) && targetPost(p.url) && quoted(p.text,f.evidence) && cut(f.reason) && cut(f.eventKey) &&
         (!requireComments || quoted(p.comments,f.commentEvidence) && norm(f.commentEvidence)!==norm(f.evidence)) &&
         (!requireImages || f.imageMatch===true && rows(input.images).length && p.image && p.imageHash && url(p.imageUrl)) &&
@@ -665,7 +732,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       // when the model responds with no further queries. Never repeat the
       // unscoped form of a query we just scoped to a specific site.
       const unused = queries.filter(t => !todo.includes(t));
-      queries = [...next.filter(t => t.url), ...grounded, ...unused.filter(t => t.url),
+      queries = [...next.filter(t => t.url).map(eventInfo.follow), ...grounded.map(eventInfo.follow), ...unused.filter(t => t.url),
         ...next.filter(t => !t.url), ...unused.filter(t => !t.url)];
       // If the first sample lacked the requested evidence, inspect other
       // already discovered works before paying for more generic searches.
@@ -700,22 +767,22 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         !foreignHost.test(new URL(p.url).hostname) && within(new URL(p.url).hostname,domains(c.lookupPlatform || '', domestic)));
     });
     item.known = item.seed || exact || previouslyPublished || pastUrls.has(key(p.url)) || pastUrls.has(key(p.requestedUrl));
-    if (item.known && f.isOriginal === true && f.relation !== 'repost' && target(p.url,f.relation) &&
+    if (item.known && !p.externalLead && f.isOriginal === true && f.relation !== 'repost' && target(p.url,f.relation) &&
         norm(f.eventKey)) excluded.add(norm(f.eventKey));
     for (const id of item.ids) match(id,'已收录',f.reason || '与目录链接相同');
   }
   const duplicate = new Set(), seenEvents = new Set(), emitted = new Set();
   const labels = {original:'溯源原帖', same_method:'同款手法', variant:'变体', repost:'转载', topic:'独立选题'};
   const supplied = [];
-  let savedImages = 0;
-  for (const {p,f,seed,known,round:step,skip} of results) {
+  const pictures = [];
+  for (const {p,f,seed,known,round:step,skip,comparison} of results) {
     const eventKey = cut(f.eventKey,150), event = norm(eventKey), identity = key(p.url);
     if (emitted.has(identity)) continue;
     emitted.add(identity);
     const evidence = quoted(p.text,f.evidence) ? cut(f.evidence,180) : '';
-    const imageText = variants && readImages && !skip && p.image && p.imageHash && url(p.imageUrl) &&
+    const imageText = readImages && !skip && p.image && p.imageHash && url(p.imageUrl) &&
       imageQuote(f.imageText) && phraseKey(f.imageText).length >= 3 && cut(f.reason) ? cut(f.imageText,100) : '';
-    if (site && !seed && !targetPost(p.url) && !imageText && !(f.relation === 'repost' && evidence)) {
+    if (site && !seed && !p.engine && !targetPost(p.url) && !imageText && !(f.relation === 'repost' && evidence)) {
       // Keep supporting material in the check log, not in the queue of potential originals.
       checks.push({stage:'inspect', round:step, query:p.url, status:f.relation ? 'miss' : 'failed',
         reason:'非目标站作品页，仅作参考。' + (evidence || cut(p.title)), checkedAt:cut(p.checkedAt), publishedAt:cut(p.publishedAt)});
@@ -730,6 +797,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       relation:labels[f.relation] || '待判定', reason:cut(f.reason), evidence:[evidence,comment && '评论原文：'+comment].filter(Boolean).join('\n'),
       verified:false,kind:'pending'};
     if (f.matchKind) s.matchKind = cut(f.matchKind,20);
+    if (p.engine) s.engine = p.engine;
+    if (p.previewUrl && !p.image) s.previewUrl = p.previewUrl;
     if (f.matchKind === 'scene' && f.relation === 'same_method') s.relation = '评论互动同款';
     if (f.matchKind === 'scene' && f.relation === 'topic') s.relation = '传播场景选题';
     if (f.matchKind === 'variant' && f.relation === 'variant') s.relation = '风险新表现';
@@ -742,12 +811,17 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         s.imageText = imageText;
         s.evidence = [s.evidence,'原页配图文字（待人工复查）'+imageText].filter(Boolean).join('\n');
       }
-      if ((!variants || imageText || visual) && savedImages++ < 3) s.evidenceImage = p.image;
+      if (comparison) s.imageComparison = comparison;
+      if (!variants || imageText || visual || comparison || p.engine) {
+        const score = (visual ? 4 : 0) + (imageText ? 3 : 0) + (comparison?.relation==='variant' ? 2 : 0);
+        pictures.push({source:s,bytes:p.image,score});
+      }
     }
     const needsComment = requireComments || (f.matchKind === 'scene' && f.relation === 'same_method' && commentTask);
     let missing = '';
     if (skip) missing = skip;
     else if (!f.relation) missing = '未能完成这条原页的评估';
+    else if (p.externalLead) missing = '站外线索，不能据此认定目标平台的原帖或新增样本。';
     else if (intent==='exact' && ![evidence,comment].some(q=>q && norm(q).includes(norm(exactQuery))))
       missing = '未在核对过的原文或评论中看到完整指定短语。';
     else if (!consistent(f,commentTask)) missing = '关联类型不一致，尚不能证明是同款、变体或独立选题';
@@ -774,7 +848,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
       seeds.delete(identity);
       s.reason = [missing || s.reason,revisited ? '此前核查过的页面，不计新增' : '已提供，不计新增'].join('。');
     } else if (f.relation === 'repost' && evidence && consistent(f,commentTask)) {
-      s.kind = 'repost';
+      const mirror=articleMirror(s,sources);
+      if (mirror) {
+        s.kind='duplicate';
+        s.relation='同一文章的不同页面';
+        s.reason='同站点移动版和桌面版文章路径与标题一致，仅计一次转载。';
+        s.originUrl=mirror.url;
+      } else s.kind = 'repost';
     } else if (known || excluded.has(event) || seenEvents.has(event) || (p.contentHash && duplicate.has(p.contentHash))) {
       s.kind = 'duplicate';
       s.reason = '已提供、已收录或同一事件重复出现，不计新增。' + s.reason;
@@ -801,9 +881,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     else if (s.kind === 'pending' || (seed && missing && f.relation !== 'repost')) {
       status = (needsComment && !cut(p.comments)) || (requireImages && !p.image) ? 'restricted' : 'miss';
     }
-    checks.push({stage:'inspect', round:step, query:p.url, status, reason:s.reason});
+    if (p.externalLead && s.kind==='pending') s.relation='站外参考';
+    checks.push({stage:'inspect', round:step, query:p.url, status, reason:s.reason,...(p.engine ? {engine:p.engine}:{})});
     sources.push(s);
   }
+  for (const {source,bytes} of pictures.sort((a,b)=>b.score-a.score).slice(0,3)) source.evidenceImage=bytes;
   if (!auto || investigateWeb) sources.push(...seeds.values());
   if (investigateWeb && reference?.related && !matches.has(reference.related.id)) {
     match(reference.related.id,'目录话术对照','标题同含“' + reference.related.shared + '”，仅作表达对照');
@@ -823,6 +905,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   }
   if (!investigateWeb) {
     const answer = cut(plan.summary,12000);
+    if (auto && !needsSearch && openVariants(input) && directLookup.test(norm(input.text).replace(/[。？?！!，,:：]/g,'')))
+      lines.push('**本轮没有执行检索，尚未核查其他样本。**');
     if (answer) lines.push(answer);
     if (!auto || needsSearch) lines.push('本次未联网，无法核对公开原页。');
     if (!lines.length) lines.push('未取得完整答复，请稍后重试。');
@@ -864,14 +948,14 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   }
   if (investigateWeb && wording) {
     if (fallback) lines.push('模型未能给出完整检索计划，本轮使用目录中的场景和引文作为检索依据。');
-    const terms = stats.verified ? [] : [...plannedTerms,...searches.filter(c => c.status !== 'restricted').map(c => c.query)];
+    const terms = stats.verified ? [] : [...plannedTerms,...searches.filter(c => !c.engine && c.status !== 'restricted').map(c => c.query)];
     const groundedTerms = new Set(trails.filter(t=>t.url && t.evidence).map(t=>phraseKey(t.evidence)));
     const notes = wordingNotes(reference,terms.filter(t=>!groundedTerms.has(phraseKey(t.replace(/\bsite:[\w.-]+/ig,'')))));
     if (reference?.related && !stats.verified) lines.unshift(notes.shift());
     lines.push(...notes);
   }
   if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
-  const task = investigateWeb && intent!=='exact' && browserTask({input,site,checks,skipComments,
+  const task = investigateWeb && intent!=='exact' && browserTask({input,site,checks:checks.filter(c=>!c.engine || c.stage!=='search'),skipComments,
     ...(variants?{mode:'explore'}:{}),
     seed:ids.size === 1 ? catalogWording(byId.get([...ids][0])) : null,
     rejected:link=>rejected.has(key(link))});

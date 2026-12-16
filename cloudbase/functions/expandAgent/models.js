@@ -2,6 +2,7 @@
 
 const { capabilities, resolveProvider, modelName } = require("./providers");
 const { readResponseStream } = require("./stream");
+const { sensitiveQuery } = require("./native-search");
 const { openVariants, imageQuote } = require("./discovery");
 const { validWork, textOnly } = require("./browser");
 const { classify, strategy, skipComments } = require("./planning");
@@ -45,6 +46,12 @@ const discoveryAssessment = object({
 const visualAssessment = object({
   ...discoveryAssessment.properties,
   findings:array(object({ ...discoveryAssessment.properties.findings.items.properties, imageText:str }))
+});
+const comparisonAssessment = object({
+  ...visualAssessment.properties,
+  findings:array(object({ ...visualAssessment.properties.findings.items.properties, imageComparison:object({
+    seedIndex:{type:"number"},relation:{type:"string",enum:["same","variant","different","uncertain"]},reason:str
+  }) }))
 });
 
 function conforms(value, schema) {
@@ -99,7 +106,8 @@ directions 按优先级给出，每种至多一条。queries 仅补充不同的�
 requireComments 代表所有结果都必须有评论证据。正文同款、变体及评论接话并列调查时设为 false，评论接话单独按 scene 核验。若用户只要有评论互动的样本，设为 true。
 继续调查时对照上轮原话和用户反馈，明确保留、修正或排除的判断条件。若已证伪，改变待查动作或证据位置，不再围绕已排除的现象检索。`;
 
-const variantPlanning = `用户要找其他表达或变体。先读所选条目和图片，分清发生了什么、什么动作或文字造成反差、发生在哪里、通过何种载体传播。保留能定位事件的主体、地点、动作及可见细节，尝试当事人、旁观者、报道者会使用的不同叫法。不要把种子中的现成原话、人名或账号当作每条检索的前提。
+const variantPlanning = `用户要找其他表达或变体。要求查找真实样本且 web=true 时，按公开来源核实任务制定检索计划，needsSearch=true。不要仅把建议检索词写在 summary 里。拟文案、讨论查法、禁止联网或不能协助的请求除外。
+先读所选条目和图片，分清发生了什么、什么动作或文字造成反差、发生在哪里、通过何种载体传播。保留能定位事件的主体、地点、动作及可见细节，尝试当事人、旁观者、报道者会使用的不同叫法。不要把种子中的现成原话、人名或账号当作每条检索的前提。
 如果用户没有限制载体，至少一条仅用可见的事件和动作，加上改图或图像传播形式。彻底放开原有文体、修辞和引文，不能所有分支都围绕原来的表达机制，更不能把猜出的例句当成现实作品。
 优先生成三条互补的 directions，按可查性排序。same 用具体事件和动作的自然说法，variant 以画面或表达机制推测另一种具体措辞或二次创作，scene 查同一事件的其他载体如配图、字幕、漫画、评论引用。至少两条不用原句，也不要每条都重复同一个动作词；不要只搜“事件名 其他话术”。queries 可补充报道中的别称、时间或其他线索。不要自行加 site 限制。保留用户指定的目标平台，站外转述也可用于找新原话。只要变体时无需同图，requireImages=false；仅当用户明确要求同图核实才置真。`;
 
@@ -175,7 +183,6 @@ function sourcePostId(link) {
 
 // Each search goes to a separate network tool. Keep private contact details, signed
 // links and apparent credentials out even if a model copies them from a hostile page.
-const sensitiveQuery = /(?:\b(?:sk-|xai-)[\w-]{10,}|\bbearer\s+|\b(?:password|token|key|secret|cookie|api[_-]?key)\s*[:=]|https?:\/\/[^\s]*[?@]|[\w.+-]+@[\w.-]+\.[a-z]+|\b1[3-9]\d{9}\b)/i;
 
 function browserContext(input) {
   const clean = (text, n) => typeof text === "string" && !sensitiveQuery.test(text) ? cut(text,n) : "";
@@ -364,7 +371,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         throw new Error("无法读取模型响应");
       }
       if (!res.ok) throw Object.assign(new Error("模型服务请求失败（" + res.status + "）"), {
-        code:res.status === 429 ? "MODEL_BUSY" : "MODEL_HTTP"
+        code:res.status === 429 ? "MODEL_BUSY" : "MODEL_HTTP", status:res.status
       });
       if (body.model && modelName(response?.model) && !response.model.includes(key)) {
         actualModel = response.model;
@@ -389,8 +396,9 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     // Keep independently valid rows when a provider breaks its schema on one
     // page. Only structurally complete leads from these pages can proceed to
     // the separate quote, relevance and search safety checks.
-    if ((schema === discoveryAssessment || schema === visualAssessment) && Array.isArray(result?.findings)) {
+    if ([discoveryAssessment,visualAssessment,comparisonAssessment].includes(schema) && Array.isArray(result?.findings)) {
       const findings = result.findings.filter(f => (conforms(f,schema.properties.findings.items) ||
+        (schema === comparisonAssessment && conforms(f,visualAssessment.properties.findings.items)) ||
         conforms(f,discoveryAssessment.properties.findings.items)) &&
         data.pages.some(p => p.url === f.url) && result.findings.filter(r => r?.url === f.url).length === 1);
       const leads = rows(result.leads).filter(l => conforms(l,schema.properties.leads.items) &&
@@ -402,7 +410,21 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     throw error;
   }
 
+  // Only trusted built-in adapters can expose a native search. Never route
+  // through a different model when the selected account lacks permission.
+  const native = {};
+  if (provider.id === "deepseek" && provider.web && provider.vision && typeof adapter.imageSearch === "function") {
+    native.imageSearch = ({image}) => adapter.imageSearch({post,model:modelId,image});
+  }
+  if (provider.id === "grok" && provider.web && typeof adapter.xSearch === "function") {
+    native.xSearch = ({query,media,thread}) => {
+      if (!cut(query).trim() || sensitiveQuery.test(query)) return {status:"restricted",results:[],reason:"检索词不适合公开查找"};
+      return adapter.xSearch({post,model:modelId,query,media:!!media,thread:!!thread,tokens:2000,useLowEffort,
+        instructions:rules + "\n只用 X 原生搜索查找公开帖子，保留真实原帖链接，转载仅作线索。"});
+    };
+  }
   return {
+    ...native,
     get modelId() { return actualModel; },
     async plan(args) {
       const auto = args.input.autoSearch === true;
@@ -451,7 +473,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       const discover = discoveryMode(args.input);
       const commentTask = requireComments === true || args.commentTask === true;
       const variant = discover && openVariants(args.input);
-      const inspectImages = provider.vision && variant && args.readImages && !textOnly(args.input);
+      const inspectImages = provider.vision && discover && args.readImages && !textOnly(args.input) &&
+        (variant || rows(args.input.images).length > 0);
       const images = requireImages || inspectImages ? rows(args.input.images).slice(0, 3) : [];
       const seedImageCount = images.length;
       const pages = rows(args.pages).slice(0, 5).map(page => {
@@ -463,7 +486,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           text: cut(page.text, 3000), comments: cut(page.comments, 2000), imageIndex,
           imageKind: imageIndex ? (page.image ? "原页配图" : "页面截图") : "", imageReason: cut(page.imageReason) };
       });
-      const visual = variant && pages.some(p => p.imageIndex);
+      const visual = discover && pages.some(p => p.imageIndex);
+      const compare = visual && seedImageCount > 0;
       const data = context(args);
       const result = await request("assess", {
         ...data, focus, criteria, exclusions, round, targetPlatforms, requireComments, requireImages, seedImageCount,
@@ -480,11 +504,12 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           ...(discover ? { matchKind:f.matchKind, evidence:cut(f.evidence, 100), commentEvidence:cut(f.commentEvidence, 100), reason:cut(f.reason) } : {})
         }))
       }, {
-        schema:visual ? visualAssessment : discover ? discoveryAssessment : assessmentSchema,
-        compatible:discover ? [assessmentSchema, withLeads, discoveryAssessment] : [],
+        schema:compare ? comparisonAssessment : visual ? visualAssessment : discover ? discoveryAssessment : assessmentSchema,
+        compatible:discover ? [assessmentSchema, withLeads, discoveryAssessment, ...(compare?[visualAssessment]:[])] : [],
         instructions:assessment + " 附图按 1 起编号，前 seedImageCount 张为种子，imageIndex 对应原页图。" +
           (discover ? "\n" + discoveryRules(args.input) + "\n" + discoveryReview : "") +
           (variant ? "\n" + variantReview : "") + (visual ? "\n" + visualReview : "") +
+          (compare ? "\n逐页只对照该页 imageIndex 对应的实际配图和种子。imageComparison.seedIndex 填最相关的种子编号 1 至 seedImageCount；缺图或无法对应时填 0，relation 为 uncertain。same 仅指同一画面，variant 须指出具体保留的构图和改动的细节，different 表示画面不同。reason 只写能从两图核对的相同点和差异。仅题材、地点、文字相似不判同图。仅 same 可填 imageMatch=true，图片本身不能证明原发身份。X 帖转述及搬运只作线索。" : "") +
           (data.browserEvidence ? "\n" + browserRules : ""),
         images, tokens:4800
       });
@@ -493,6 +518,14 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       for (const f of result.findings) {
         const page = byUrl.get(f.url);
         if (!page.imageIndex || !seedImageCount) f.imageMatch = false;
+        if (f.imageComparison) {
+          const c = f.imageComparison;
+          if (!page.imageIndex || !Number.isSafeInteger(c.seedIndex) || c.seedIndex<1 ||
+              c.seedIndex>seedImageCount || !cut(c.reason).trim()) {
+            delete f.imageComparison;
+            f.imageMatch = false;
+          } else if (c.relation !== "same") f.imageMatch = false;
+        }
         if (f.imageText && (!page.imageIndex || !imageQuote(f.imageText))) f.imageText = "";
         if (discover) checkMatch(f, page, commentTask);
       }

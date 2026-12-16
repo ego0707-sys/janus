@@ -262,3 +262,38 @@ test("拒绝类型不符、尺寸异常、超限或重定向到受限地址的�
     assert.ok(page.imageReason);
   }
 });
+
+test("多图中优先选与检索提示相符的原页正文图，不下载搜索缩略图或评论区素材",async()=>{
+  for (const [imageUrl,want] of [
+    ["https://post.example/match.png","/match.png"],
+    ["https://post.example/comment.png","/first.png"],
+    ["https://cdn.example/display.png","/first.png"]
+  ]) {
+    const calls=[];
+    const read=createInspector({lookup,request:async target=>{
+      calls.push(target.href);
+      if (target.href===url) return response('<article>公开正文<img src="/first.png"><img data-src="/match.png">'+
+        '<div class="comments"><img src="/comment.png"></div></article>');
+      return response(png,200,{"content-type":"image/png"});
+    }});
+    const p=await read({url,candidate:{engine:"image",imageUrl},requireImages:true});
+    assert.equal(p.imageUrl,"https://post.example"+want);
+    assert.deepEqual(calls,[url,p.imageUrl]);
+    assert.ok(p.imageHash);
+  }
+});
+
+test("纯图片原页只在准许核图时保留实际配图，不把登录或验证页面当成作品",async()=>{
+  for(const [requireImages,title,expected] of [[true,"作品","ok"],[false,"作品","restricted"],[true,"请先登录","restricted"]]) {
+    const calls=[];
+    const read=createInspector({lookup,request:async target=>{
+      calls.push(target.href);
+      if (target.href===url) return response('<title>'+title+'</title><article><img src="/visible.png"></article>');
+      return response(png,200,{"content-type":"image/png"});
+    }});
+    const p=await read({url,requireImages});
+    assert.equal(p.status,expected);
+    assert.equal(calls.length,expected==="ok"?2:1);
+    if(expected==="ok"){assert.ok(p.image);assert.equal(p.text,"");}
+  }
+});

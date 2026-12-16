@@ -1,5 +1,7 @@
 "use strict";
 
+const {imageSearch} = require("./native-search");
+
 // https://api-docs.deepseek.com/zh-cn/api/create-response/
 // Planning and assessment are stateless. Only the separate search request can go online.
 async function structured({ post, model, task, instructions, data, images = [], schema, tokens }) {
@@ -48,5 +50,5 @@ async function search({ post, query }) {
   return { status: "ok", results: response.results };
 }
 
-const deepseek = { structured, search };
+const deepseek = { structured, search, imageSearch };
 module.exports = { deepseek };

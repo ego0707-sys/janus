@@ -4,6 +4,7 @@ const { createHash } = require("node:crypto");
 const { isIP } = require("node:net");
 const { responses, chatCompletions } = require("./protocols");
 const { deepseek } = require("./deepseek");
+const { xSearch } = require("./native-search");
 
 // API aliases are stable across vendor releases. Verified 2026-12-15 at
 // https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ . Keep the alias for
@@ -19,7 +20,7 @@ const builtins = [
   { id:"gpt", label:"GPT", prefix:"OPENAI", model:"gpt-6.3-astra", base:"https://api.openai.com/v1",
     adapter:responses({ include:["web_search_call.action.sources"], max_tool_calls:2, tool_choice:"required" }) },
   { id:"grok", label:"Grok", prefix:"XAI", model:"grok-4.7", base:"https://api.x.ai/v1",
-    adapter:responses({ max_turns:2 }) },
+    adapter:{...responses({ max_turns:2 }),xSearch} },
   { id:"deepseek", label:"DeepSeek", prefix:"DEEPSEEK", model:"deepseek-flash", base:"https://api.deepseek.com",
     adapter:deepseek, supportsImages:model => model === "deepseek-flash" }
 ];
@@ -73,10 +74,14 @@ function providers(env) {
     const enabled = !!secret && modelName(model) && env[p.prefix + "_ENABLED"] !== "0";
     const vision = (p.vision ?? p.supportsImages?.(model) ?? true) && env[p.prefix + "_VISION"] !== "0";
     const web = !!p.adapter.search && p.web !== false && env.EXPAND_WEB !== "0" && env[p.prefix + "_WEB"] !== "0";
+    const adapter = {...p.adapter};
+    if (!web || !vision) delete adapter.imageSearch;
+    if (!web) delete adapter.xSearch;
+    else if (!vision && adapter.xSearch) adapter.xSearch = args => xSearch({...args,media:false});
     // A queued request must not be rerouted after a configuration change.
     const route = createHash("sha256").update(JSON.stringify([p.id, p.base, p.protocol, model, vision])).digest("hex");
     const displayModel = p.id === "deepseek" && enabled && releases.get(model);
-    return { ...p, model, ...(displayModel ? {displayModel} : {}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
+    return { ...p, adapter, model, ...(displayModel ? {displayModel} : {}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
   });
 }
 
@@ -85,8 +90,9 @@ function resolveProvider(id, env = process.env) {
 }
 
 function capabilities(env = process.env) {
-  const modelOptions = providers(env).map(({ id, label, model, displayModel, enabled, vision, web, route }) =>
-    ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}), ...(displayModel ? {displayModel} : {}) }));
+  const modelOptions = providers(env).map(({ id, label, model, displayModel, enabled, vision, web, route, adapter }) =>
+    ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}), ...(displayModel ? {displayModel} : {}),
+      ...(enabled && adapter.imageSearch ? {imageSearch:true} : {}) }));
   const active = modelOptions.filter(p => p.enabled);
   return { models:active.map(p => p.id), web:active.some(p => p.web), searchMode:"auto", modelOptions };
 }

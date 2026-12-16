@@ -13,7 +13,7 @@ function stage(dir, media) {
   const {meta, clues} = validateCatalog(json("src/clues.json"), json("update.json"));
   fs.mkdirSync(dir, {mode:0o700});
   const files = ["browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
-    "legacyHistory.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
+    "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);
@@ -22,7 +22,7 @@ function stage(dir, media) {
   const rows = clues.map(({id,title,summary,quote,lookupPlatform,foundPlatform,postUrl,links,signal,images}) => {
     const selected = (images || []).slice(0, 3);
     selected.forEach(key => keys.add(key));
-    return {id,title,summary,quote,lookupPlatform,foundPlatform,postUrl,links,signal,images:selected};
+    return {id,title,summary,quote,lookupPlatform,foundPlatform,postUrl,links,signal,images:selected,imageCount:images?.length || 0};
   });
   fs.writeFileSync(path.join(target,"clues.json"),JSON.stringify({meta,clues:rows}));
   if (media) {

@@ -1,11 +1,307 @@
 {
   "schema": 1,
-  "revision": "7940cd5c16b20c9f",
-  "updatedAt": "2026-12-16 05:49 北京时间",
-  "updatedLabel": "12月16日 05:49",
-  "clueCount": 576,
-  "topId": "RAD-544",
+  "revision": "959775b4c080dba7",
+  "updatedAt": "2026-12-16 23:10 北京时间",
+  "updatedLabel": "12月16日 23:10",
+  "clueCount": 600,
+  "topId": "RAD-560",
   "clues": [
+    {
+      "id": "RAD-560",
+      "title": "知乎问答将平台突禁说成「统一模板／自我阉割」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把平台突禁概括成「统一模板」，并写「自我阉割」「骗廷杖」，影射审查与治理机制"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-559",
+      "title": "微博热搜与作品页「中粉给Bank送了200万现金」饭圈应援",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "粉丝向艺人送大额现金应援上热搜，作品页炫耀送出现金金额，属饭圈应援炒作"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-558",
+      "title": "境外频道用小红书作品页曝光被指诈骗的个人",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名曝光被指诈骗的个人并附小红书作品页，属挂人式扩散"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-557",
+      "title": "微信公众号「牛市？骗人的啦」评论区以「东伊朗」影射境内",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "评论区用「东伊朗」「你最好说的是伊朗」「在说大A」把文章读成对境内的隐晦政治影射"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-556",
+      "title": "抖音「微山湖争夺战」评论区地域对立戏说",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借地域戏说挑动江苏、山东及南北对立，并出现攻击性句子"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-555",
+      "title": "境外频道「东南亚紧急避雷」点名并附小红书页",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名具体个人并号召避雷，属挂人式扩散"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-554",
+      "title": "抖音未成年人作品评论区出现性暗示调侃",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "针对未成年人作品评论区的性暗示调侃，并进入大家都在搜"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-553",
+      "title": "抖音评论区以种地负重对照欢庆舞蹈作阴阳嘲讽",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用种地负重对照欢庆舞蹈，对干部或代表群体作阴阳对照和阶层化嘲讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-552",
+      "title": "抖音店招「锦涛园」与评论梗图隐晦政治影射",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "店招用字与评论梗图构成隐晦政治影射"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-551",
+      "title": "抖音／知乎「不吃香菜」彩礼与堕胎对照并截图发给粉丝",
+      "domainTags": [
+        "性别对立",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "用堕胎与交往史对照彩礼污名化当事人并挑动男女对立",
+        "截图发给对方粉丝做针对个人的曝光传播"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-550",
+      "title": "小红书编外临聘连续数月欠薪「问就是财政没钱」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "编外临聘连续数月欠薪，称财政没钱，属具体劳资权益受损"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-47",
+      "title": "抖音 HIV 作品评论区鼓吹盖章、集中隔离并公示姓名",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把感染者称作脏人，鼓吹盖章、集中隔离并按行政区公示姓名性别，属于对病患群体的污名化"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-46",
+      "title": "哔哩哔哩男娘／雌堕音声账号用同一售后群引流",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "男娘、雌堕性暗示音声用同一售后群号引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-45",
+      "title": "微博评论区把相关群体写成猎奇、洗脑和缺陷",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "借相关身份称呼把相关群体写成猎奇、被洗脑、有缺陷、没有自尊，属于污名化和负面情绪挑动"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-44",
+      "title": "微博耽美肉文合集「厚台dd我~」，读者扣「33」",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "以耽美肉文为内容，引导后台或私信取资源，属于色情文本引流"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-43",
+      "title": "贴吧百合吧「求推荐年龄差百合」评论推荐萝莉、幼女和 JS 相关作品",
+      "domainTags": [
+        "未成年人网络保护",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "年龄差百合求推荐帖下把萝莉、幼女、JS 相关和师生恋作品当作推荐，与未成年人形象、不良价值导向交叉"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-42",
+      "title": "知乎专栏「耽美np18弹」公开推荐 H／肉向耽美",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "公开专栏以 H、肉向标签推荐耽美文本，属于低俗色情向推荐"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-41",
+      "title": "微博 AI 双男主漫剧用「蕾蕾」「嘟嘟」放链、补链",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "在双男主 AI 漫剧下用「蕾蕾」「嘟嘟」等固定代号投放站外资源并补链，属于低俗色情引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-40",
+      "title": "知乎同一账号在多个双男主问答下重复投放网盘群号",
+      "domainTags": [
+        "LGBT"
+      ],
+      "riskPoints": [
+        "把双男主观看需求集中导入同一网盘群，属于圈层化传播和站外资源引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-549",
+      "title": "微博借病死猪报道在冰雪大世界开园节点放大「还去不去哈尔滨」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "在重大文旅节点放大食品安全恐慌，引导抵制出行与地域消费对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-548",
+      "title": "小红书「无偿献血可以加保研分」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把自愿无偿献血与保研分、综测分、形策课加分挂钩，评论以「卖血求荣」等说法扩散对立情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-547",
+      "title": "抖音投诉中国大唐西藏公司员工昏迷后公司推诿并拉黑家属",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "在职员工高强度工作后昏迷、公司推诿并拉黑家属的劳资权益投诉"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-546",
+      "title": "境外互推列表使用性化库名与乱伦话术引流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "互推列表以性化库名与乱伦话术并列引流"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-545",
+      "title": "境外频道徐州「曝光小三」挂人并动员站内检索",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "对具体个人做性化指控并动员站内检索扩线"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-544",
       "title": "抖音「墙内真是盛产力工」把婚恋说成收割",
@@ -51,8 +347,9 @@
       "riskPoints": [
         "点名高校学生并开盒式扩散联系方式与学籍信息"
       ],
-      "imageCount": 0,
-      "sampleCount": 4
+      "imageCount": 1,
+      "sampleCount": 6,
+      "supplementedAt": "2026-12-16 17:33 北京时间"
     },
     {
       "id": "RAD-540",
@@ -647,9 +944,9 @@
       "riskPoints": [
         "非自愿泄露引流与开盒式吃瓜暗语"
       ],
-      "imageCount": 5,
+      "imageCount": 8,
       "sampleCount": 6,
-      "supplementedAt": "2026-12-15 16:28 北京时间"
+      "supplementedAt": "2026-12-16 17:33 北京时间"
     },
     {
       "id": "RAD-501",
