@@ -28,10 +28,16 @@ function unsupported(input, provider) {
 }
 
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
-  modelTools = createModelTools, inspector = createInspector,
+  modelTools = createModelTools, inspector = createInspector, notifyHandoff,
   investigate = args => require("./investigate").investigate(args) }) {
   const limit = Number(env.EXPAND_DAILY_LIMIT);
-  const store = createStore(db, { now, dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20 });
+  let push;
+  const pushService = () => {
+    const {createPush}=require("./push");
+    return push ||= createPush({db,env,now});
+  };
+  const store = createStore(db, { now, dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,
+    notifyHandoff:notifyHandoff || ((uid,ticket)=>pushService().notify(uid,ticket)) });
 
   async function execute(uid, id) {
     const job = await store.claim(uid, id);
@@ -129,6 +135,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
       case "feedback": return store.feedback(uid, event);
       case "saveBrowserReport": return store.saveBrowserReport(uid,event);
+      case "handoffOpen": case "handoffPeek": case "handoffDecide": case "handoffPoll": case "handoffCancel":
+        return store.handoff(uid,event);
+      case "pushInfo": case "pushSubscribe": case "pushUnsubscribe":
+        return pushService().dispatch(uid,event);
       case "submit": {
         const input = readInput(event);
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||

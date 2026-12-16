@@ -28,8 +28,10 @@ test("the helper uses one isolated session and the same page on takeover, with n
   const post=action=>reader.request(action,{...task,...identity});
   assert.equal((await post("start")).status,"running");
   await pause();
-  assert.equal((await post("start")).status,"login");
-  assert.equal((await post("status")).status,"login");
+  const firstWait=await post("start"), secondWait=await post("status");
+  assert.equal(firstWait.status,"login");
+  assert.equal(secondWait.status,"login");
+  assert.ok(firstWait.remainingMs<=300000 && firstWait.remainingMs>=secondWait.remainingMs && secondWait.remainingMs>0);
   assert.equal((await reader.request("resume",{...identity,clientId:"e".repeat(32)})).error,"not_found");
   assert.equal((await reader.request("start",{...task,...identity,runId:"f".repeat(32)})).error,"busy");
   assert.deepEqual([opened,reads,closed],[1,1,0]);

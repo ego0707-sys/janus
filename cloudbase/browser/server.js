@@ -166,6 +166,7 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],
           covers:new Map(),coverHashes:new Set(),priorCards:new Map(),seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},
           controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
+        j.expiresAt=Date.now()+ttl;
         j.timer=setTimeout(()=>void stop(j),ttl);
         j.timer.unref();
         void run(j);
@@ -178,7 +179,8 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
       job.view=view("running","正在复查原目标，确认可读取的内容…");
       void run(job);
     }
-    return {ok:true,...job.view};
+    return {ok:true,...job.view,...(job.view.status==="login" ?
+      {remainingMs:Math.max(0,job.expiresAt-Date.now())} : {})};
   }
   return {request,close:()=>stop(job)};
 }

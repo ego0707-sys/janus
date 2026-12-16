@@ -73,7 +73,7 @@ RAD-519 回归使用目录原图和“找找还有没有其他话术”。模型
 | `expand_threads` | 个人会话、最新进度与任务租约 | `uid ↑, updatedAtMs ↓`，`status ↑, updatedAtMs ↑`，`status ↑, leaseUntil ↑` |
 | `expand_runs` | 每轮输入、证据、检索记录和答复 | `uid ↑, threadId ↑, seq ↓` |
 | `expand_assets` | 成员上传、原页正文配图的私有分片 | 文档 ID |
-| `expand_quota` | 按成员分开存储提交计数与排序时间、个人反馈索引，使用不同文档 ID | 文档 ID |
+| `expand_quota` | 按不同文档 ID 保存提交计数、排序时间、个人反馈索引、短时核查请求，以及服务端专用的推送密钥和订阅 | 文档 ID |
 | 已有 `experience_skills` | 从最近 50 条已发布经验中选取最多 5 条相关经验 | `status ↑, confirmedAtMs ↓` |
 
 | 环境变量 | 行为 |
@@ -164,6 +164,8 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 - 停用时先停止提交和新触发，保留现有集合。移除新函数的模型配置后，可继续读取新历史，旧服务仍走原接口。重新开放前检查队列和定时器状态。
 
 ## 边界与数据
+
+启用[手机登录提醒](EXPAND-BROWSER.md#手机登录提醒)前，核对 `expand_quota` 为仅管理端可读写（`ADMINONLY`）。云函数按需在私有文档中生成 VAPID 密钥，也可成对配置 `EXPAND_VAPID_PUBLIC_KEY` 与 `EXPAND_VAPID_PRIVATE_KEY`。仅公钥可下发。发布包应包含 `handoff.js`、`push.js` 和已锁定的 `web-push` 依赖。站内提醒不占模型额度。服务端按当前成员检查轮次和归属，向系统推送通道仅发送固定类型、随机提醒与设备标识、过期时间。原桌面独立持有控制键，手机决定只可消费一次。
 
 向所选模型提供本轮输入、必要图片、相关目录片段、部分本会话历史及已发布经验。联网时，检索词会交给服务商搜索，原页核验使用公开网页。请按团队授权选择可交给相应服务商处理的材料。当前没有跨用户学习或自动写入经验库。云端历史、用户附件与证据默认持久保留，正式开放前应根据团队要求落实留存周期。
 

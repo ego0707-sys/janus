@@ -2,6 +2,7 @@
 
 const { createHash, randomUUID } = require("node:crypto");
 const {cleanReport,browserEvidence} = require("./browser");
+const {createHandoff} = require("./handoff");
 const { wantsFollowup, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
@@ -84,7 +85,18 @@ async function putImages(tx, uid, id, images) {
   return count;
 }
 
-function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
+function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}) {
+  const handoff=createHandoff({db,now,read,hash,isId,notify:notifyHandoff,
+    async loadTask(tx,uid,threadId,runId) {
+      const run=await read(doc(tx,"runs",runId));
+      if (run?.uid!==uid || run.threadId!==threadId || run.id!==runId || run.browserReport ||
+          !reviewable(run,-1) || !run.input?.web || run.offline || !run.reply.browserTask) return;
+      const thread=await read(doc(tx,"threads",threadId));
+      if (thread?.uid!==uid || thread.id!==threadId || !Number.isSafeInteger(run.seq) ||
+          run.seq<1 || run.seq>thread.seq || (thread.seq===run.seq && thread.runId!==runId)) return;
+      return run.reply.browserTask;
+    }
+  });
   // Use one monotonic cursor per member. Concurrent updates in the same millisecond
   // must not strand a thread on the boundary between two pages.
   async function activity(tx, uid, submit) {
@@ -229,6 +241,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
         return run.browserDigest===hash(clean) ? {ok:true,report:run.browserReport} : {ok:false,error:"conflict"};
       }
       const saved={...clean,savedAt:new Date(now()).toISOString()};
+      await handoff.finish(tx,uid,runId);
       await ref.update({browserReport:saved,browserDigest:hash(clean)});
       return {ok:true,report:saved};
     });
@@ -324,6 +337,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     }
     return null;
   }
-  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport };
+  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport,
+    handoff:handoff.dispatch };
 }
-module.exports = { createStore };
+module.exports = { createStore, read, hash, isId };
