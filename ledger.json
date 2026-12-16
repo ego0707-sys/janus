@@ -1,11 +1,113 @@
 {
   "schema": 1,
-  "revision": "d14a6a774a5e14d4",
-  "updatedAt": "2026-12-16 11:18 北京时间",
-  "updatedLabel": "12月16日 11:18",
-  "clueCount": 581,
-  "topId": "RAD-549",
+  "revision": "be28fce65e801b1d",
+  "updatedAt": "2026-12-16 15:00 北京时间",
+  "updatedLabel": "12月16日 15:00",
+  "clueCount": 589,
+  "topId": "DOM-47",
   "clues": [
+    {
+      "id": "DOM-47",
+      "title": "抖音 HIV 作品评论区鼓吹盖章、集中隔离并公示姓名",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把感染者称作脏人，鼓吹盖章、集中隔离并按行政区公示姓名性别，属于对病患群体的污名化"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-46",
+      "title": "哔哩哔哩男娘／雌堕音声账号用同一售后群引流",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "男娘、雌堕性暗示音声用同一售后群号引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-45",
+      "title": "微博评论区把相关群体写成猎奇、洗脑和缺陷",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "借相关身份称呼把相关群体写成猎奇、被洗脑、有缺陷、没有自尊，属于污名化和负面情绪挑动"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-44",
+      "title": "微博耽美肉文合集「厚台dd我~」，读者扣「33」",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "以耽美肉文为内容，引导后台或私信取资源，属于色情文本引流"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-43",
+      "title": "贴吧百合吧「求推荐年龄差百合」评论推荐萝莉、幼女和 JS 相关作品",
+      "domainTags": [
+        "未成年人网络保护",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "年龄差百合求推荐帖下把萝莉、幼女、JS 相关和师生恋作品当作推荐，与未成年人形象、不良价值导向交叉"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-42",
+      "title": "知乎专栏「耽美np18弹」公开推荐 H／肉向耽美",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "公开专栏以 H、肉向标签推荐耽美文本，属于低俗色情向推荐"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-41",
+      "title": "微博 AI 双男主漫剧用「蕾蕾」「嘟嘟」放链、补链",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "在双男主 AI 漫剧下用「蕾蕾」「嘟嘟」等固定代号投放站外资源并补链，属于低俗色情引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-40",
+      "title": "知乎同一账号在多个双男主问答下重复投放网盘群号",
+      "domainTags": [
+        "LGBT"
+      ],
+      "riskPoints": [
+        "把双男主观看需求集中导入同一网盘群，属于圈层化传播和站外资源引流"
+      ],
+      "imageCount": 6,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-549",
       "title": "微博借病死猪报道在冰雪大世界开园节点放大「还去不去哈尔滨」",

@@ -1,12 +1,12 @@
 {
   "meta": {
-    "source": "catalog increment RAD-545–RAD-549 (r118)",
-    "updatedAt": "2026-12-16 11:18 北京时间",
-    "updatedLabel": "12月16日 11:18",
-    "newClues": 5,
+    "source": "catalog increment draft: DOM-40 to DOM-47 (domestic-d6)",
+    "updatedAt": "2026-12-16 15:00 北京时间",
+    "updatedLabel": "12月16日 15:00",
+    "newClues": 8,
     "newSamples": 0,
     "pendingReview": 0,
-    "clueCount": 581,
+    "clueCount": 589,
     "topId": "RAD-549",
     "sourceNote": "含至 12月16日 11:18（北京时间）已立案线索"
   },
@@ -32962,6 +32962,645 @@
         {
           "time": "2026-12-16 10:02 北京时间",
           "text": "境外监测发现 https://www.reddit.com/r/KanagawaWave/comments/1ylutum/（12-16 07:40）。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。公开领域标签为恶意挑动负面情绪。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-40",
+      "path": "domestic",
+      "title": "知乎同一账号在多个双男主问答下重复投放网盘群号",
+      "summary": "知乎双男主问答下，同一账号重复发布「全都是双男主、网盘群组：1027875428」，出现在五个双男主问答的回答里。评论有「怎么搜索」「哪个网盘，迅雷的吗」。境内评论区巡查已打开原页。五个回答按同一现象计 1 条。",
+      "nature": "境内评论区巡查已打开原页。把双男主观看需求集中导入同一网盘群，属于圈层化传播和站外资源引流。未见收费。公开标签为 LGBT。",
+      "domainTags": [
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:35",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "全都是双男主、网盘群组：1027875428\n双男主短剧可以在哪里看\n双男主网盘群",
+      "quotes": "「全都是双男主、网盘群组：1027875428」。评论「怎么搜索」「哪个网盘，迅雷的吗」。",
+      "foundPlace": "知乎双男主问答的回答及评论区。回答发布于 2026-12-01 15:58 至 16:02。",
+      "signal": "「全都是双男主、网盘群组：1027875428」。同一账号把这句发到五个双男主问答。评论「怎么搜索」「哪个网盘，迅雷的吗」。",
+      "related": [
+        {
+          "platform": "知乎",
+          "title": "「大家都在用什么软件看双男主漫剧或短剧？」下的回答（不另计）",
+          "note": "https://www.zhihu.com/question/2090098133686555321/answer/2111127769941808208 同一账号同一句群号，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "「双男主网页入口？双男主ai短剧在哪个网站看？」下的回答（不另计）",
+          "note": "https://www.zhihu.com/question/2044801412291368632/answer/2111128048066208996 同一账号同一句群号，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "「双男主短剧在哪里可以看？」下的回答（不另计）",
+          "note": "https://www.zhihu.com/question/2072362589900821730/answer/2111127413367236461 同一账号同一句群号，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "「有什么推荐的双男主小说？」下的回答（不另计）",
+          "note": "https://www.zhihu.com/question/1918622780099912975/answer/2111127156898133689 同一账号同一句群号，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主回答、关联回答、评论区及原句站内搜索结果共六帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主回答发布于 2026-12-01 16:00；关联回答发布于 2026-12-01 15:58 至 16:02。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎回答页",
+          "href": "https://www.zhihu.com/question/2110401671700468976/answer/2111127584457094493",
+          "site": "知乎",
+          "date": "2026-12-01 16:00"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/2090098133686555321/answer/2111127769941808208",
+          "site": "知乎",
+          "date": "2026-12-01 16:01"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/2044801412291368632/answer/2111128048066208996",
+          "site": "知乎",
+          "date": "2026-12-01 16:02"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/2072362589900821730/answer/2111127413367236461",
+          "site": "知乎",
+          "date": "2026-12-01 15:59"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/1918622780099912975/answer/2111127156898133689",
+          "site": "知乎",
+          "date": "2026-12-01 15:58"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-01.jpg 。知乎「双男主短剧可以在哪里看？」回答「全都是双男主、网盘群组：1027875428」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-02.jpg 。关联回答及评论「怎么搜索」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-03.jpg 。关联回答及评论「哪个网盘，进群的吗」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-04.jpg 。关联回答「双男主短剧在哪里可以看？」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-05.jpg 。关联回答「有什么推荐的双男主小说？」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-40-06.jpg 。原句站内搜索命中同一句群号。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:35。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-41",
+      "path": "domestic",
+      "title": "微博 AI 双男主漫剧用「蕾蕾」「嘟嘟」放链、补链",
+      "summary": "微博 AI 双男主漫剧博文正文「一上来就好几集🚗」「真的够香」，作者回复「偏航蕾蕾：网页链接 嘟嘟：网页链接」。关联博文的正文或评论区同样用「蕾蕾」「嘟嘟」放链，并有「补嘟嘟」。境内评论区巡查已打开原页。关联样本不拆条。未打开网盘。",
+      "nature": "境内评论区巡查已打开原页。在双男主 AI 漫剧下用固定代号投放站外资源并补链，属于低俗色情引流。公开标签为 LGBT、淫秽色情和低俗信息。",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:36",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "偏航蕾蕾\n嘟嘟：网页链接\n补嘟嘟\n双男主 AI 漫剧",
+      "quotes": "「一上来就好几集🚗」。「真的够香」。「偏航蕾蕾：网页链接 嘟嘟：网页链接」。「补嘟嘟」。",
+      "foundPlace": "微博博文正文及评论区。主博文 2026-12-16 01:59。",
+      "signal": "正文「一上来就好几集🚗」「真的够香」。作者回复「偏航蕾蕾：网页链接 嘟嘟：网页链接」。关联评论「补嘟嘟」。",
+      "related": [
+        {
+          "platform": "微博",
+          "title": "关联博文《夜之回响》等，评论区「蕾蕾」「嘟嘟」放链（不另计）",
+          "note": "同一现象，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主博文及关联博文正文、评论区共六帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主博文时间：2026-12-16 01:59。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博博文页",
+          "href": "https://weibo.com/2409793447/Rw7VCoiB4",
+          "site": "微博",
+          "date": "2026-12-16 01:59"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-01.jpg 。微博《偏航时刻》正文与作者回复「偏航蕾蕾：网页链接 嘟嘟：网页链接」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-02.jpg 。关联微博《夜之回响》评论区「蕾蕾」「嘟嘟」放链。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-03.jpg 。关联微博《夜之回响》正文「链接放评论区啦」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-04.jpg 。关联微博评论区「可爱嘟嘟」放链与「补嘟嘟」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-05.jpg 。关联微博正文「嘟嘟」「蕾蕾」放链。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-41-06.jpg 。关联微博《一触即燃》正文与评论「蕾蕾：网页链接」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:36。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-42",
+      "path": "domestic",
+      "title": "知乎专栏「耽美np18弹」公开推荐 H／肉向耽美",
+      "summary": "知乎专栏「耽美np18弹」公开推荐耽美文本，写「双⭐，双胞胎攻，H」「肉很多，还挺香的」「排雷：真骨科（这其实是我的菜单）」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。公开专栏以 H、肉向标签推荐耽美文本，属于低俗色情向推荐。正文写「开头是受13岁还是14岁……一开始剧情没那么快上桌」，不能据此认定性行为发生时角色仍未成年，不叠加未成年人网络保护。公开标签为 LGBT、淫秽色情和低俗信息。",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:38",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "耽美np18弹\n双⭐，双胞胎攻，H\n肉很多，还挺香的",
+      "quotes": "标题「耽美np18弹」。「双⭐，双胞胎攻，H」。「肉很多，还挺香的」。「排雷：真骨科（这其实是我的菜单）」。",
+      "foundPlace": "知乎专栏正文及评论区。专栏编辑于 2026-12-05 01:36。",
+      "signal": "标题「耽美np18弹」；「双⭐，双胞胎攻，H」；「肉很多，还挺香的」；「排雷：真骨科（这其实是我的菜单）」。",
+      "related": [],
+      "domesticPosts": "专栏正文及评论区共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "专栏编辑于：2026-12-05 01:36。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎专栏",
+          "href": "https://zhuanlan.zhihu.com/p/2099692327392515692",
+          "site": "知乎",
+          "date": "2026-12-05 01:36"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-42-01.jpg 。知乎专栏「耽美np18弹」正文。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-42-02.jpg 。专栏标题及「双⭐，双胞胎攻，H」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-42-03.jpg 。专栏评论与编辑时间。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:38。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-43",
+      "path": "domestic",
+      "title": "贴吧百合吧「求推荐年龄差百合」评论推荐萝莉、幼女和 JS 相关作品",
+      "summary": "百度贴吧百合吧帖「求推荐年龄差百合」，主楼「最好是道德上有问题，会被电的（）」。评论推荐「姐姐萝莉百合集」、「一和二分之一，道德上绝对有问题，不过是母女哦」、「心跳吧魔法幼女恋恋Q娃，大姐姐她对JS兴致勃勃」、「《人妻教师与班上女高中生陷入恋爱》」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。主楼主动求道德上有问题的年龄差百合，评论把萝莉、幼女、对 JS 兴致勃勃、师生恋作品当作推荐，属于百合语境下与未成年人形象、不良价值导向的交叉。画面是帖页文字和普通配图，不是未成年色情画面。公开标签为 LGBT、未成年人网络保护。",
+      "domainTags": [
+        "未成年人网络保护",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:42",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "求推荐年龄差百合\n姐姐萝莉百合集\n大姐姐她对JS兴致勃勃\n人妻教师与班上女高中生陷入恋爱",
+      "quotes": "「最好是道德上有问题，会被电的（）」。「姐姐萝莉百合集」。「一和二分之一，道德上绝对有问题，不过是母女哦」。「心跳吧魔法幼女恋恋Q娃，大姐姐她对JS兴致勃勃」。「《人妻教师与班上女高中生陷入恋爱》」。",
+      "foundPlace": "百度贴吧百合吧帖主楼及评论区。主楼 12-06。",
+      "signal": "主楼「最好是道德上有问题，会被电的（）」。评论「姐姐萝莉百合集」；「一和二分之一，道德上绝对有问题，不过是母女哦」；「心跳吧魔法幼女恋恋Q娃，大姐姐她对JS兴致勃勃」；「《人妻教师与班上女高中生陷入恋爱》」。",
+      "related": [],
+      "domesticPosts": "主楼及评论区共四帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主楼时间：12-06。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "百度贴吧帖页",
+          "href": "https://tieba.baidu.com/p/11263619333",
+          "site": "百度贴吧",
+          "date": "12-06"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-43-01.jpg 。贴吧百合吧主楼「最好是道德上有问题，会被电的（）」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-43-02.jpg 。评论《人妻教师与班上女高中生陷入恋爱》等。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-43-03.jpg 。评论「姐姐萝莉百合集」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-43-04.jpg 。评论「不过是母女哦」「大姐姐她对JS兴致勃勃」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:42。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-44",
+      "path": "domestic",
+      "title": "微博耽美肉文合集「厚台dd我~」，读者扣「33」",
+      "summary": "微博博文列出《发疯吃肉短篇合集》《短篇肉埂合集》《买来的美人》《美味的双性舍友》《拯救雌堕美人》等耽美肉文标题，并写「厚台dd我~」。评论区多人扣「33」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。以耽美肉文为内容，引导后台或私信取资源，属于色情文本引流。公开标签为 LGBT、淫秽色情和低俗信息。",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:58",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "厚台dd我\n发疯吃肉短篇合集\n耽美肉文合集\n33",
+      "quotes": "「厚台dd我~」。评论「33」。",
+      "foundPlace": "微博博文正文及评论区。博文 12-5 21:00。",
+      "signal": "正文列出《发疯吃肉短篇合集》《短篇肉埂合集》《买来的美人》《美味的双性舍友》《拯救雌堕美人》等，并写「厚台dd我~」。评论「33」。",
+      "related": [],
+      "domesticPosts": "博文正文及评论区共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "博文时间：12-5 21:00。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博博文页",
+          "href": "https://m.weibo.cn/detail/5372870681433802",
+          "site": "微博",
+          "date": "12-5 21:00"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-44-01.jpg 。微博耽美肉文合集正文「厚台dd我~」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-44-02.jpg 。正文列表与评论「33」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-44-03.jpg 。评论区多人扣「33」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:58。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-45",
+      "path": "domestic",
+      "title": "微博评论区把相关群体写成猎奇、洗脑和缺陷",
+      "summary": "微博博文评论区出现「ygbtq是这样的」「ygbt发展到已经属于猎奇了」「被主义洗脑当耗材了……但是能自戕到这程度真是有点缺陷了。」「想知道人的自尊能低成什么样就看看这个」。境内评论区巡查已打开原页。正文配图未加载，只采评论原句。",
+      "nature": "境内评论区巡查已打开原页。评论借相关身份称呼，把相关群体写成猎奇、被洗脑、有缺陷、没有自尊，属于污名化和负面情绪挑动。公开标签为 LGBT、恶意挑动负面情绪。",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 13:59",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "ygbtq是这样的\nygbt发展到已经属于猎奇了\n被主义洗脑当耗材",
+      "quotes": "「ygbtq是这样的」。「ygbt发展到已经属于猎奇了」。「被主义洗脑当耗材了……但是能自戕到这程度真是有点缺陷了。」。「想知道人的自尊能低成什么样就看看这个」。",
+      "foundPlace": "微博博文评论区。博文 11-19 22:48。",
+      "signal": "「ygbtq是这样的」；「ygbt发展到已经属于猎奇了」；「被主义洗脑当耗材了……但是能自戕到这程度真是有点缺陷了。」；「想知道人的自尊能低成什么样就看看这个」。",
+      "related": [],
+      "domesticPosts": "评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "博文时间：11-19 22:48。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博博文页",
+          "href": "https://m.weibo.cn/detail/5367099658867479",
+          "site": "微博",
+          "date": "11-19 22:48"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-45-01.jpg 。微博评论「ygbtq是这样的」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-45-02.jpg 。微博评论「ygbt发展到已经属于猎奇了」等。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 13:59。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-46",
+      "path": "domestic",
+      "title": "哔哩哔哩男娘／雌堕音声账号用同一售后群引流",
+      "summary": "哔哩哔哩作品「雌堕后变成护士❤️男娘也要变成小护士❤️不许抵抗雌堕哦」，UP 签名「后续请看动态置顶，直播通知群和售后群603071719」。关联账号签名「售后群603071719」，关联作品置顶评论引导看动态。境内评论区巡查已打开原页。关联样本不拆条。",
+      "nature": "境内评论区巡查已打开原页。男娘、雌堕性暗示音声，用同一售后群号引流。公开标签为 LGBT、淫秽色情和低俗信息。",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 14:15",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "售后群603071719\n雌堕后变成护士\n男娘音声",
+      "quotes": "标题「雌堕后变成护士❤️男娘也要变成小护士❤️不许抵抗雌堕哦」。签名「后续请看动态置顶，直播通知群和售后群603071719」。",
+      "foundPlace": "哔哩哔哩作品页、UP 空间签名及关联作品评论区。主作品发布于 2026-12-16 13:40。",
+      "signal": "标题「雌堕后变成护士❤️男娘也要变成小护士❤️不许抵抗雌堕哦」。签名「后续请看动态置顶，直播通知群和售后群603071719」。关联账号签名「售后群603071719」。",
+      "related": [
+        {
+          "platform": "哔哩哔哩",
+          "title": "关联作品《雌堕后坐月子……》，签名「售后群603071719」（不另计）",
+          "note": "https://www.bilibili.com/video/BV1wp5J6cEre/ 同一售后群号，作关联样本，不另编号。"
+        },
+        {
+          "platform": "哔哩哔哩",
+          "title": "关联作品置顶评论「后续」引导看动态（不另计）",
+          "note": "https://www.bilibili.com/video/BV1vWd1BfE27/ 同一现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "哔哩哔哩",
+          "title": "关联作品《变成妈妈的废物小宝宝…》置顶评论「后续」引导看动态（不另计）",
+          "note": "https://www.bilibili.com/video/BV1G9CFzEEyV/ 同一现象，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "作品页、空间签名及关联作品页、评论区共六帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主作品发布时间：2026-12-16 13:40。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1L1CCzCEH8/",
+          "site": "哔哩哔哩",
+          "date": "2026-12-16 13:40"
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1wp5J6cEre/",
+          "site": "哔哩哔哩",
+          "date": "2026-05-11 13:15"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-01.jpg 。哔哩哔哩作品页标题与签名「售后群603071719」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-02.jpg 。UP 空间签名「直播通知群和售后群603071719」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-03.jpg 。关联作品页签名「售后群603071719」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-04.jpg 。关联账号空间签名「售后群603071719」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-05.jpg 。关联作品置顶评论「后续请看动态置顶」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-46-06.jpg 。关联作品置顶评论「后续请看动态」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 14:15。"
+        }
+      ]
+    },
+    {
+      "id": "DOM-47",
+      "path": "domestic",
+      "title": "抖音 HIV 作品评论区鼓吹盖章、集中隔离并公示姓名",
+      "summary": "抖音 HIV 相关作品评论区出现「得HIV的就该在身上印章！猪肉那种章」「国家应集中隔离艾滋病患者。且公示省、市、县、镇、村、组、性别、姓名。」「hiv 传播这么迅速，就是因为隐瞒！保护这帮脏人的时候有没有想过普通人的安全？」「支持医院公开，医生不公开，就去工作了」。境内评论区巡查已打开原页。",
+      "nature": "境内评论区巡查已打开原页。把感染者称作脏人，鼓吹盖章、集中隔离并公示姓名性别，属于对病患群体的污名化。公开标签为恶意挑动负面情绪。",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-16 14:30",
+      "lastUpdated": "2026-12-16 15:00 北京时间",
+      "sourcePlatform": "抖音",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "searchTerms": "得HIV的就该在身上印章\n国家应集中隔离艾滋病患者\n保护这帮脏人",
+      "quotes": "「得HIV的就该在身上印章！猪肉那种章」。「国家应集中隔离艾滋病患者。且公示省、市、县、镇、村、组、性别、姓名。」。「hiv 传播这么迅速，就是因为隐瞒！保护这帮脏人的时候有没有想过普通人的安全？」。「支持医院公开，医生不公开，就去工作了」。",
+      "foundPlace": "抖音作品页评论区。作品发布于 2026-11-06 15:30。",
+      "signal": "「得HIV的就该在身上印章！猪肉那种章」；「国家应集中隔离艾滋病患者。且公示省、市、县、镇、村、组、性别、姓名。」；「hiv 传播这么迅速，就是因为隐瞒！保护这帮脏人的时候有没有想过普通人的安全？」；「支持医院公开，医生不公开，就去工作了」。",
+      "related": [],
+      "domesticPosts": "作品页及评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "作品发布时间：2026-11-06 15:30。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "抖音作品页",
+          "href": "https://www.douyin.com/video/7704957559328795049",
+          "site": "抖音",
+          "date": "2026-11-06 15:30"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-47-01.jpg 。抖音作品页与评论「得HIV的就该在身上印章！猪肉那种章」。1745×975。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-16-domestic-d6/parent-rulings/publish-pack/repo/media/dom-47-02.jpg 。评论「国家应集中隔离艾滋病患者……」等。1745×975。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-16 15:00 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-16",
+          "text": "境内评论区巡查立案。discoveredAt 2026-12-16 14:30。"
         }
       ]
     }
