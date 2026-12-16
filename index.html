@@ -2124,6 +2124,12 @@
       font:20px/30px system-ui; width:30px; border-radius:100%; box-shadow:0 1px 5px #34291d1a;
     }
     .ex-shell .ex-turn .ex-shot:disabled::after { display:none; }
+    .ex-turn .ex-page-pictures { margin:10px 0; display:grid; gap:9px; }
+    .ex-turn .ex-page-picture { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+    .ex-shell .ex-turn .ex-page-picture .ex-shot { width:82px; height:88px; border-radius:8px; }
+    .ex-page-picture .ex-shot::after { font:15px/21px system-ui; width:21px; bottom:4px; right:4px; }
+    .ex-turn .ex-page-picture > div { flex:1 1 112px; min-width:0; font-size:14px; overflow-wrap:anywhere; }
+    .ex-page-picture small { line-height:1.55; }
     .ex-pair figcaption { margin-top:9px; }
     .ex-findings .ex-pair + .ex-comparison { padding-top:12px; margin-top:12px; border-top:1px solid var(--rule); }
     .ex-findings .ex-record { margin-top:13px; padding-top:11px; border-top:1px solid var(--rule); }
@@ -5785,9 +5791,8 @@
         box.setAttribute("data-ex-local","");
         box.classList.add("show");
       }
-      function attachment(runId, index = -1) {
+      function attachment(runId, index = -1, label = index < 0 ? "查看所附截图" : "查看证据原图") {
         const key = runId + ":" + index, preview = s.preview?.key === key ? s.preview : null;
-        const label = index < 0 ? "查看所附截图" : "查看证据原图";
         if (index>=0 && s.evidence?.runId===runId && s.evidence.images[index]) {
           return `<button type="button" data-ex="evidence" data-value="${esc(key)}">${label}</button>`;
         }
@@ -5799,17 +5804,18 @@
       async function loadPhotos(key) {
         if (s.preview?.loading && s.preview.key === key) return;
         const [runId, raw] = key.split(":"), index = Number(raw), n = epoch;
-        if (!runId || !Number.isSafeInteger(index) || index < -1) return;
+        if (!runId || !Number.isSafeInteger(index) || index < -1 || index > 2 || key!==runId+":"+index) return;
+        if (index >= 0 && !ownsEvidence(runId,index)) return;
         const preview = { key, loading:true, images:[] };
         s.preview = preview;
         transcript();
         const data = await call("attachments", { runId, evidence:index >= 0 });
         if (!valid(n) || s.preview !== preview) return;
         preview.loading = false;
-        if (data.ok && Array.isArray(data.images)) {
+        if (data.ok && Array.isArray(data.images) && (index < 0 || ownsEvidence(runId,index))) {
           // Resolve the original index first, even if an earlier image is missing.
           const images = index < 0 ? data.images.slice(0,3) : [data.images[index]];
-          preview.images = images.filter(validImage);
+          preview.images = images.filter(v=>validImage(v) && (index < 0 || v.length<=700000));
         }
         transcript();
         if (preview.images.length === 1) showPhoto(preview.images[0]);
@@ -6403,8 +6409,48 @@
       const sourceStatus = item => Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] :
         item.verified === true ? "已核实原帖" : "待复核";
       const imageMatch = {same:"画面相同",variant:"可能是变体",different:"画面不同",uncertain:"相似度待核"};
+      const pictureChanges = {redraw:"疑似重绘",caption:"疑似重新配字",layout:"疑似裁剪拼接"};
+      const changeLabel = cmp => cmp?.relation==="variant" && typeof cmp.change==="string" &&
+        Object.hasOwn(pictureChanges,cmp.change) ? pictureChanges[cmp.change] : "";
       const evidenceRef = (m,item) => browserId(m.runId) && item.evidenceRunId===m.runId &&
         Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex>=0 && item.evidenceIndex<3;
+      const pageChanges = {...pictureChanges,frame:"疑似其他帧",uncertain:"差异待核",none:""};
+      function pagePictures(m,item) {
+        if (!Array.isArray(item.extraPictures) || !discovery(m) || m.kind==="error" ||
+            !evidenceRef(m,item) || !externalUrl(item.url) || !browserId(s.active?.id)) return [];
+        const question=s.messages[s.messages.indexOf(m)-1];
+        if (!question || !member(question) || question.runId!==m.runId) return [];
+        // A slot already used by a primary image or another attachment cannot
+        // also be an extra image of this source. Never renumber missing slots.
+        const claims=[0,0,0], main=[];
+        for (const {item:source} of sourceRows(m)) {
+          if (evidenceRef(m,source)) main.push(source.evidenceIndex);
+          const extras=Array.isArray(source.extraPictures) ? source.extraPictures.slice(0,2) : [];
+          for (const ref of [source,...extras]) {
+            if (ref && evidenceRef(m,ref)) claims[ref.evidenceIndex]++;
+          }
+        }
+        if (main.filter(i=>i===item.evidenceIndex).length!==1) return [];
+        // All primary images are written first. With three slots total,
+        // at most one source can have additional pictures in a given run.
+        const start=Math.max(...main)+1;
+        return item.extraPictures.slice(0,2).map((pic,i)=>({pic,label:"页内附图 "+(i+2)})).filter(({pic},i)=>
+          pic && typeof pic==="object" && !Array.isArray(pic) && evidenceRef(m,pic) &&
+          pic.evidenceIndex===start+i && claims[pic.evidenceIndex]===1 &&
+          Object.keys(pic).every(k=>["evidenceRunId","evidenceIndex","imageText","change"].includes(k)) &&
+          typeof pic.imageText==="string" && pic.imageText.length<=100 &&
+          typeof pic.change==="string" && Object.hasOwn(pageChanges,pic.change));
+      }
+      function ownsEvidence(runId,index) {
+        if (!currentUser || currentUser.uid!==s.uid || legacy() || !s.active || s.loading) return false;
+        return s.messages.some((m,pos)=>{
+          const question=s.messages[pos-1];
+          if (!question || !member(question) || question.runId!==runId || member(m) || m.kind==="error" ||
+              (m.runId && m.runId!==runId)) return false;
+          return sourceRows(m).some(({item})=>externalUrl(item.url) && item.evidenceRunId===runId &&
+            (item.evidenceIndex===index || pagePictures(m,item).some(({pic})=>pic.evidenceIndex===index)));
+        });
+      }
       const engineName = e => e==="image" ? "以图搜图" : e==="x" ? "X 线索" : "";
       const validImage = src => typeof src==="string" && src.length<=2800000 &&
         /^data:image\/(jpe?g|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(src);
@@ -6422,18 +6468,34 @@
           entry.loading=false;
           if (data?.ok && Array.isArray(data.images)) {
             // Never filter away an invalid entry and shift another source into its place.
-            entry.images=data.images.slice(0,3).map(v=>validImage(v) && v.length<=700000 ? v : "");
+            entry.images=data.images.slice(0,3).map((v,i)=>validImage(v) && v.length<=700000 &&
+              ownsEvidence(m.runId,i) ? v : "");
           }
           if (s.messages.at(-1)?.runId===entry.runId && !s.sending) transcript();
         });
       }
-      function evidenceShot(m,item) {
+      function evidenceShot(m,item,label="原页证据图") {
         if (!evidenceRef(m,item)) return "";
         const cache=s.evidence, index=item.evidenceIndex;
-        if (!cache || cache.runId!==m.runId) return "";
+        if (!cache || cache.runId!==m.runId || cache.threadId!==s.active?.id) return "";
         if (cache.loading) return '<button type="button" class="ex-shot" disabled>正在读取证据图…</button>';
         const image=cache.images[index];
-        return image ? `<button type="button" class="ex-shot" data-ex="evidence" data-value="${m.runId}:${index}" aria-label="放大原页证据图"><img alt="原页证据图" src="${image}"></button>` : "";
+        return image ? `<button type="button" class="ex-shot" data-ex="evidence" data-value="${m.runId}:${index}" aria-label="放大${label}"><img alt="${label}" src="${image}"></button>` : "";
+      }
+      function pagePicturesHtml(m,item) {
+        const cached=s.evidence?.runId===m.runId;
+        const pictures=pagePictures(m,item).map(({pic,label})=>{
+          const key=m.runId+":"+pic.evidenceIndex;
+          if (cached && !s.evidence.images[pic.evidenceIndex]) return "";
+          const shot=cached ? evidenceShot(m,pic,label) : attachment(m.runId,pic.evidenceIndex,"查看"+label);
+          if (!cached && (s.preview?.key!==key || !s.preview.images.length)) return shot;
+          const text=pic.imageText?.trim(), change=pageChanges[pic.change];
+          return `<div class="ex-page-picture">${shot}<div>
+            <small>${label}${change?" · "+change:""}</small>
+            ${text ? `<small>单图识别 · 图中文字待复核</small>${esc(text)}` : ""}
+          </div></div>`;
+        }).join("");
+        return pictures ? `<div class="ex-page-pictures">${pictures}</div>` : "";
       }
       function catalogComparison(m,item) {
         const slot=item.imageComparison?.seedIndex;
@@ -6454,7 +6516,7 @@
       function sourceExtras(item) {
         const cmp=item.imageComparison;
         const comparison=cmp && Object.hasOwn(imageMatch,cmp.relation) ?
-          `<p class="ex-comparison">图像比对 · ${imageMatch[cmp.relation]}${Number.isInteger(cmp.seedIndex)&&cmp.seedIndex>0&&cmp.seedIndex<=3 ? "（参考图 "+cmp.seedIndex+"）" : ""}</p>` : "";
+          `<p class="ex-comparison">图像比对 · ${changeLabel(cmp)||imageMatch[cmp.relation]}${Number.isInteger(cmp.seedIndex)&&cmp.seedIndex>0&&cmp.seedIndex<=3 ? "（参考图 "+cmp.seedIndex+"）" : ""}</p>` : "";
         const preview=externalUrl(item.previewUrl);
         const photo=preview.startsWith("https://") && item.engine==="image" && !item.evidenceRunId &&
           `<a href="${esc(preview)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看检索配图（待核） ↗</a>`;
@@ -6481,6 +6543,7 @@
           ${excerpt ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
           ${!hasPicture && evidenceRef(m,item) ? attachment(item.evidenceRunId,item.evidenceIndex) : ""}
           ${more.length ? `<details><summary>${quote!==excerpt?"原文与关联依据":"关联依据"}</summary>${more.map(v=>`<p>${esc(v)}</p>`).join("")}</details>`:""}
+          ${pagePicturesHtml(m,item)}
           ${reviewActions(m,index)}${saved?`<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>`:""}`;
         return {caption,notes};
       }
@@ -6520,8 +6583,8 @@
         const rank=item=>kinds.includes(item.kind) ? kinds.indexOf(item.kind) : kinds.length;
         // A readable passage is more useful than an inaccessible image-search
         // result. Keep the unaltered source indexes for feedback and follow-up.
-        const proof=item=>item.kind!=="pending" ? 0 :
-          (evidenceRef(m,item)?2:0)+(item.evidence ? (/^原页配图文字/.test(item.evidence)?1:3) : 0);
+        const proof=item=>(evidenceRef(m,item) && changeLabel(item.imageComparison) ? 6 : 0)+
+          (item.kind!=="pending" ? 0 : (evidenceRef(m,item)?2:0)+(item.evidence ? (/^原页配图文字/.test(item.evidence)?1:3) : 0));
         candidates.sort((a,b)=>rank(a.item)-rank(b.item) || proof(b.item)-proof(a.item));
         const used=new Set();
         const pictures=candidates.filter(r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
@@ -6565,6 +6628,7 @@
             ${extra.comparison}${esc(extra.reason)}${extra.photo}
             <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
             ${!legacy() && (m.runId ? evidenceRef(m,item) : item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0) ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
+            ${pagePicturesHtml(m,item)}
             ${reviewActions(m, index)}${saved ? `<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>` : ""}</div>`;
         }, note) + trailsHtml(m) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
           block("目录比对，不计入新增", matches, item => {
@@ -7186,8 +7250,9 @@
         } else if (a === "photo") {
           showPhoto(s.preview?.images[Number(v)]);
         } else if (a === "evidence") {
-          const [id,index]=v.split(":");
-          if (s.evidence?.runId===id && /^[0-2]$/.test(index)) showPhoto(s.evidence.images[Number(index)]);
+          const key=/^([a-f0-9]{32}):([0-2])$/.exec(v);
+          if (key && s.evidence?.runId===key[1] && s.evidence.threadId===s.active?.id &&
+              ownsEvidence(key[1],Number(key[2]))) showPhoto(s.evidence.images[Number(key[2])]);
         } else if (a === "pick" && (legacy() || selectedModel()) && !locked() && !d.continuation?.useBrowserReport) {
           picker = new Set(d.ids);
           $("ex-filter").value = "";

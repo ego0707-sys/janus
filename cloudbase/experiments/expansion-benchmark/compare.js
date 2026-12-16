@@ -8,7 +8,8 @@ const {createHash,randomUUID} = require("node:crypto");
 const {database} = require("../../tests/memory-db");
 const {service} = require("../../functions/expandAgent");
 const {createModelTools} = require("../../functions/expandAgent/models");
-const {createInspector} = require("../../functions/expandAgent/inspect");
+const {createInspector,protectedMaterial} = require("../../functions/expandAgent/inspect");
+const {selectPageImage} = require("../../functions/expandAgent/visual-evidence");
 const {resolveProvider} = require("../../functions/expandAgent/providers");
 const {loadCatalog,validateCatalog} = require("../../functions/expandAgent/materials");
 const root=path.resolve(__dirname,"../../..");
@@ -66,7 +67,7 @@ function referenceResult(data){
 
 async function runAgent({seed,model,env,fetcher,inspector,mode}){
   const selected=mode==="catalog";
-  const profile=[],pages=[];
+  const profile=[],pages=[],withheld=new Set();
   let identicalInput=false;
   const user=randomUUID(),db=database();
   const api=service({db,env,skills:async()=>[],
@@ -83,7 +84,7 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
     },
     modelTools:args=>{
       const tools=createModelTools({...args,fetch:fetcher});
-      for (const name of ["plan","assess","search","xSearch","imageSearch"]){
+      for (const name of ["plan","assess","search","xSearch","imageSearch","readPicture"]){
         const run=tools[name];
         if(!run)continue;
         tools[name]=async data=>{
@@ -92,9 +93,27 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
           if(data.catalog)data={...data,catalog:data.catalog.filter(c=>selected && c.id===seed.info.id)};
           if(data.query)entry.query=data.query;
           if(name==="imageSearch" && data.image!==seed.image)throw Error("unexpected search image");
-          const result=await run(data);
+          let result;
+          try { result=await run(data); }
+          catch(error) {
+            entry.status="failed";
+            if(name==="readPicture")entry.imageHash=hash(Buffer.from(data.image.split(",")[1],"base64"));
+            throw error;
+          }
           entry.status=result.status;
-          if(Array.isArray(result.results))entry.candidates=result.results.map(r=>httpURL(r.url)).filter(Boolean);
+          if (name==="readPicture" && result.status==="ok"){
+            entry.imageHash=hash(Buffer.from(data.image.split(",")[1],"base64"));
+            entry.change=result.change;
+          }
+          if(Array.isArray(result.results))entry.candidates=result.results.filter(r=>!protectedMaterial(r))
+            .map(r=>httpURL(r.url)).filter(Boolean);
+          if(name==="assess")entry.comparisons=rows(result.findings).flatMap(f=>{
+            const page=rows(data.pages).find(p=>p.url===f.url);
+            if(!page)return [];
+            const chosen=selectPageImage(page,f);
+            return [{url:httpURL(page.url),surface:f.surface,relation:f.relation,matchKind:f.matchKind,
+              ...(chosen.imageHash?{imageHash:chosen.imageHash,comparison:f.imageComparison?.relation,edit:f.edit}:{})}];
+          });
           return result;
         };
       }
@@ -104,7 +123,11 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
       const read=inspector || createInspector({signal});
       return async args=>{
         const p=await read(args,signal);
-        pages.push({url:httpURL(args.url),status:p.status,title:p.title,hasImage:!!p.image,hasComments:!!p.comments});
+        if(p.privacy || protectedMaterial(p)){
+          withheld.add(httpURL(args.url));
+          pages.push({status:"restricted",privacy:true});
+        }else pages.push({url:httpURL(args.url),status:p.status,title:p.title,hasImage:!!p.image,hasComments:!!p.comments,
+          imageAudit:p.imageAudit,imageHashes:[p,...rows(p.additionalImages)].map(pic=>pic.imageHash).filter(Boolean)});
         return p;
       };
     }});
@@ -119,8 +142,11 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
     throw Error("history mismatch");
   if(!identicalInput)throw Error("seed material not verified");
   const reply=history.messages[1];
+  for(const entry of profile)if(entry.candidates)
+    entry.candidates=entry.candidates.filter(url=>!withheld.has(url));
   const evidence=await ask({action:"attachments",runId:queued.messages[0].runId,evidence:true});
-  if(!evidence.ok || rows(reply.sources).some(s=>s.evidenceRunId && !evidence.images[s.evidenceIndex]))
+  if(!evidence.ok || rows(reply.sources).flatMap(s=>[s,...rows(s.extraPictures)])
+      .some(s=>s.evidenceRunId && (s.evidenceRunId!==queued.messages[0].runId || !evidence.images[s.evidenceIndex])))
     throw Error("evidence mismatch");
   return {status:history.thread.status,historyRestored:true,reply,profile,pages,evidence:evidence.images};
 }

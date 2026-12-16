@@ -54,7 +54,7 @@ function eventContext(original,focus,planned) {
         query.includes(key(anchor.slice(0,4))) || item.query.length+anchor.length>=128) return item;
     return {...item,query:anchor+" "+item.query};
   }
-  return {related,follow};
+  return {related,follow,anchor};
 }
 
 // One native lookup can occupy a first-round search slot. It must not
@@ -97,18 +97,19 @@ function compareImage(input,page,finding) {
   const c = finding.imageComparison;
   if (c && Number.isInteger(c.seedIndex) && c.seedIndex>0 && c.seedIndex<=Math.min(input.images.length,3) &&
       ["same","different","variant","uncertain"].includes(c.relation) && typeof c.reason==="string" && c.reason.trim()) {
-    return {seedIndex:c.seedIndex,relation:c.relation,reason:c.reason.trim().slice(0,240)};
+    return {seedIndex:c.seedIndex,relation:c.relation,reason:c.reason.trim().slice(0,240),
+      ...(c.relation==="variant" && ["redraw","caption","layout"].includes(finding.edit) ? {change:finding.edit} : {})};
   }
 }
 
-function variantQueries(planned, original, skipComments, readImages) {
+function variantQueries(planned, original, skipComments, readImages, wording=false) {
   const {scene, words} = original || {};
   if (!scene || key(scene).length < 4 || !publicPhrase(scene)) return planned;
   const word = words.find(w => key(w).length >= 5 && publicPhrase(w));
   const literal = item => word && key(item.query).includes(key(word));
   const broad = planned.filter(item => !literal(item));
   const quoted = planned.find(item => literal(item) && !/\bsite:/i.test(item.query) &&
-    item.query.includes(scene.slice(0,5)));
+    item.query.includes(scene.slice(0,5)) && (!wording || /评论|留言|回复|热评|回应/.test(item.query)));
   // The model can produce several non-identical versions of the same
   // rhetorical device. Reserve an unscoped visual search up front, before
   // the site filter or any later quotation-driven leads consume the budget.

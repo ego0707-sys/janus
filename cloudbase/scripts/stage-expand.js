@@ -5,14 +5,19 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { validateCatalog } = require("../functions/expandAgent/materials");
+const {approvedIds} = require("../functions/expandAgent/approved-methods");
 const root = path.resolve(__dirname, "../..");
 const fn = path.resolve(__dirname, "../functions/expandAgent");
-const json = file => JSON.parse(fs.readFileSync(path.join(root, file)));
+const json = file => JSON.parse(fs.readFileSync(path.resolve(root, file)));
 
-function stage(dir, media) {
+function stage(dir, media, methods=json(path.join(fn,"approved-methods.json"))) {
   const {meta, clues} = validateCatalog(json("src/clues.json"), json("update.json"));
+  const ids=approvedIds(methods);
+  if (!Array.isArray(methods) || ids.length!==methods.length)
+    throw Error("Expected an array of distinct, approved procedure IDs");
   fs.mkdirSync(dir, {mode:0o700});
-  const files = ["browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
+  fs.writeFileSync(path.join(dir,"approved-methods.json"),JSON.stringify(ids)+"\n");
+  const files = ["adaptive.js","approved-methods.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
     "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
@@ -37,8 +42,11 @@ function stage(dir, media) {
 }
 
 if (require.main === module) {
-  const [dir, option] = process.argv.slice(2);
-  if (!dir || (option && option !== "--media")) throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media]");
-  console.log(stage(dir, option === "--media"));
+  const [dir,...options]=process.argv.slice(2);
+  const media=options[0]==="--media";
+  if (media) options.shift();
+  if (!dir || (options.length && (options[0]!=="--methods" || options.length!==2)))
+    throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media] [--methods APPROVED_IDS_FILE]");
+  console.log(stage(dir,media,options.length?json(options[1]):undefined));
 }
 module.exports = { stage };

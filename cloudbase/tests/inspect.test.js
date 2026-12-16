@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { Readable } = require("node:stream");
 const { gzipSync } = require("node:zlib");
-const { createInspector } = require("../functions/expandAgent/inspect");
+const { createInspector, protectedMaterial } = require("../functions/expandAgent/inspect");
 
 const url = "https://post.example/item/7";
 const public4 = { address: "93.184.216.34", family: 4 };
@@ -295,5 +295,265 @@ test("纯图片原页只在准许核图时保留实际配图，不把登录或�
     assert.equal(p.status,expected);
     assert.equal(calls.length,expected==="ok"?2:1);
     if(expected==="ok"){assert.ok(p.image);assert.equal(p.text,"");}
+  }
+});
+
+// 另两张不同灰度的 100 × 100 PNG。
+const gray = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAAAAABVicqIAAAAPklEQVR4nO3NAQkAAAwDoJVc/yprcThoAdMDkUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpFIJBKJ5H8ygDv5BdjLRG8AAAAASUVORK5CYII=", "base64");
+const light = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAAAAABVicqIAAAAPklEQVR4nO3NAQkAAAwDoPWPspRrcThoAdMDkUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpFIJBKJ5H8y2QLyGHdtaAoAAAAASUVORK5CYII=", "base64");
+const imageResponse = bytes => response(bytes, 200, { "content-type": "image/png" });
+const multi = { url, requireImages: true, multiImage: true };
+
+test("六张连续且同权的正文图按原页次序保存前三张，明细不含链接或原始内容", async () => {
+  const photos = Array.from({ length: 6 }, (_, index) =>
+    '<p><img src="https://photos.example/' + (index + 1) + '.png" alt="风车"></p>').join("");
+  const calls = [];
+  const read = createInspector({ lookup, request: async page => {
+    if (page.href === url) return response("<article>图集" + photos + "</article>");
+    calls.push(page.pathname);
+    return imageResponse([png, gray, light][calls.length - 1]);
+  } });
+  const page = await read({ ...multi, focus: "风车" });
+  assert.deepEqual(calls, ["/1.png", "/2.png", "/3.png"]);
+  assert.deepEqual([page, ...page.additionalImages].map(p => p.imageUrl), calls.map(path => "https://photos.example" + path));
+  assert.deepEqual(page.imageAudit, { declared: 6, attempted: 3, saved: 3, stop: "limit" });
+});
+
+test("正文限时 9 秒，只有明确多图且存在可取图时才扩展到整页 15 秒，显式短时限不变", async t => {
+  const delays = [];
+  const schedule = global.setTimeout;
+  let now = 0;
+  t.mock.method(performance, "now", () => now);
+  t.mock.method(global, "setTimeout", (fn, delay, ...args) => {
+    delays.push(delay);
+    return schedule(fn, delay, ...args);
+  });
+  for (const [options, hasPictures, timeoutMs, expected] of [
+    [multi, true, undefined, [9000, 11000]],
+    [multi, true, 12000, [9000, 8000]],
+    [multi, true, 5000, [5000]],
+    [multi, false, undefined, [9000]],
+    [{ ...multi, requireImages: false }, true, undefined, [9000]],
+    [{ ...multi, multiImage: false }, true, undefined, [9000]]
+  ]) {
+    const read = createInspector({ lookup, timeoutMs, request: async page => {
+      if (page.href !== url) return imageResponse(png);
+      now += 4000;
+      return response("<article>公开正文" + (hasPictures ? '<img src="/post">' : "") + "</article>");
+    } });
+    const page = await read(options);
+    assert.deepEqual(delays.splice(0), expected);
+    if (!options.requireImages || !options.multiImage) assert.equal(page.imageAudit, undefined);
+    else {
+      const count = Number(hasPictures);
+      assert.deepEqual(page.imageAudit, { declared: count, attempted: count, saved: count, stop: "complete" });
+    }
+  }
+});
+
+test("第三张配图读取失败时保留前两张，按失败类型给出简短明细", async () => {
+  for (const [stop, respond] of [
+    ["format", () => response("无法解码的图片", 200, { "content-type": "image/png" })],
+    ["size", () => response("", 200, { "content-type": "image/png", "content-length": 600000 })],
+    ["network", () => { throw new Error("测试网络异常"); }],
+    ["restricted", () => response("", 403)],
+    ["duplicate", () => imageResponse(gray)]
+  ]) {
+    const read = createInspector({ lookup, request: async page => {
+      if (page.href === url) return response('<article>公开正文<img src="/one"><img src="/two"><img src="/three"></article>');
+      if (page.pathname === "/three") return respond();
+      return imageResponse(page.pathname === "/one" ? png : gray);
+    } });
+    const page = await read(multi);
+    assert.deepEqual(page.imageAudit, { declared: 3, attempted: 3, saved: 2, stop });
+    assert.equal(page.additionalImages.length, 1);
+    assert.equal(page.imageReason, undefined);
+  }
+});
+
+test("只在同时允许核图和多图时取附图，按原页匹配、说明相关度和出现顺序取最多三张", async () => {
+  const calls = [];
+  const read = createInspector({ lookup, request: async page => {
+    if (page.href === url) return response('<article>公开正文<img src="/first.png">' +
+      '<img src="data:image/gif;base64,AAA" data-original="/scene.png" alt="稻田里的风车">' +
+      '<img src="/match.png"><img src="/overflow.png"></article>');
+    calls.push(page.pathname);
+    return imageResponse(page.pathname === "/scene.png" ? light : page.pathname === "/match.png" ? gray : png);
+  } });
+  const input = { ...multi, focus: "寻找稻田与风车的画面" };
+  for (const opts of [{ requireImages: false }, { requireImages: "true" }, { multiImage: false }, { multiImage: 1 }]) {
+    const page = await read({ ...input, ...opts });
+    assert.equal(page.additionalImages, undefined);
+    assert.deepEqual(calls.splice(0), opts.requireImages === undefined ? ["/scene.png"] : []);
+  }
+  const page = await read({ ...input, candidate: { imageUrl: "https://post.example/match.png" } });
+  assert.deepEqual(calls, ["/match.png", "/scene.png", "/first.png"]);
+  assert.equal(page.text, "公开正文");
+  assert.equal(page.imageSources, undefined);
+  assert.equal(page.imageUrl, "https://post.example/match.png");
+  assert.equal(page.image, "data:image/png;base64," + gray.toString("base64"));
+  assert.deepEqual(page.additionalImages.map(i => i.imageUrl), ["https://post.example/scene.png", "https://post.example/first.png"]);
+  assert.deepEqual(page.additionalImages.map(i => i.image), [light, png].map(bytes => "data:image/png;base64," + bytes.toString("base64")));
+  const hashes = [page, ...page.additionalImages].map(i => i.imageHash);
+  assert.equal(new Set(hashes).size, 3);
+  for (const hash of hashes) assert.match(hash, /^[a-f0-9]{64}$/);
+});
+
+test("同一网址及重定向终点只取一次，不同地址的相同内容只保留一份", async () => {
+  const calls = [];
+  const read = createInspector({ lookup, request: async page => {
+    if (page.href === url) return response('<article>图集<img src="/one"><img src="/one#alt">' +
+      '<img src="https://post.example/path/../one"><img src="/alias"><img src="/copy"><img src="/two"></article>');
+    calls.push(page.pathname);
+    if (page.pathname === "/alias") return response("", 302, { location: "/one" });
+    return imageResponse(page.pathname === "/two" ? gray : png);
+  } });
+  const page = await read(multi);
+  assert.deepEqual(calls, ["/one", "/alias", "/copy", "/two"]);
+  assert.equal(page.imageUrl, "https://post.example/one");
+  assert.deepEqual(page.additionalImages.map(i => i.imageUrl), ["https://post.example/two"]);
+});
+
+test("仅核正文明确声明的图，忽略提示图、头像、装饰、隐藏和正文外图片，逐跳校验附图", async () => {
+  const calls = [];
+  const read = createInspector({
+    lookup: async host => host === "mixed.example" ? [public4, { family: 4, address: "10.0.0.1" }] : [public4],
+    request: async (page, opts) => {
+      if (page.href === url) return response('<img itemprop="image" src="/outside"><article>正文' +
+        '<img src="/avatars/one.png"><img src="/logo.png"><img src="/%E5%A4%B4%E5%83%8F.png">' +
+        '<img style="height:16px" src="/small"><img role="presentation" src="/empty">' +
+        '<div style="opacity: 0"><img src="/hidden"></div><div class="recommend"><img src="/more"></div>' +
+        '<div class="comments"><img src="/comment"></div><img src="http://post.example/unsafe">' +
+        '<img src="/redirect"><img src="/valid"><img src="https://mixed.example/private">' +
+        '<img src="/redirect2"><img src="/next"></article>');
+      calls.push(page.href);
+      assert.equal(opts.headers.Accept, "image/jpeg,image/png,image/webp");
+      if (page.pathname === "/redirect") return response("", 302, { location: "https://127.0.0.1/private" });
+      if (page.pathname === "/redirect2") return response("", 302, { location: "https://cdn.example/avatar/photo" });
+      return imageResponse(page.pathname === "/next" ? gray : png);
+    }
+  });
+  const page = await read({ ...multi, candidate: { imageUrl: "https://arbitrary.example/image" } });
+  assert.deepEqual(calls, ["/redirect", "/valid", "/redirect2", "/next"].map(p => "https://post.example" + p));
+  assert.equal(page.imageUrl, "https://post.example/valid");
+  assert.equal(page.additionalImages[0].imageUrl, "https://post.example/next");
+  assert.equal(page.imageReason, undefined);
+});
+
+test("整页图像预算包含解压后的字节、重复图、失败请求及每一跳重定向", async () => {
+  const html = "<article>多张图" + Array.from({ length: 10 }, (_, n) => '<img src="/' + n + '">').join("") + "</article>";
+  const bytes = gzipSync(Buffer.concat([png, Buffer.alloc(512 * 1024 - png.length)]));
+  for (const exhausted of ["bytes", "requests"]) {
+    let count = 0;
+    const read = createInspector({ lookup, request: async page => {
+      if (page.href === url) return response(html);
+      count++;
+      if (exhausted === "bytes") return response(bytes, 200, { "content-type": "image/png", "content-encoding": "gzip" });
+      if (page.pathname.endsWith(".png")) return response("", 404);
+      return response("", 302, { location: page.pathname + ".png" });
+    } });
+    const page = await read(multi);
+    assert.equal(count, exhausted === "bytes" ? 2 : 6);
+    assert.equal(page.text, "多张图");
+    assert.equal(!!page.image, exhausted === "bytes");
+    assert.equal(page.additionalImages, undefined);
+  }
+});
+
+test("附图超时保留已读首图，主动取消则不保留任何内容，两种情况均不再发后续请求", async () => {
+  for (const cancel of [true, false]) {
+    const controller = new AbortController();
+    const calls = [];
+    let release;
+    const read = createInspector({
+      signal: controller.signal, timeoutMs: cancel ? 1000 : 25,
+      lookup: async host => {
+        if (host !== "slow.example") return [public4];
+        if (cancel) controller.abort();
+        return new Promise(resolve => { release = resolve; });
+      },
+      request: async page => {
+        calls.push(page.pathname);
+        if (page.href === url) return response('<article>正文<img src="/first"><img src="https://slow.example/photo"><img src="/last"></article>');
+        return imageResponse(png);
+      }
+    });
+    const page = await read(multi);
+    release([public4]);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(calls, ["/item/7", "/first"]);
+    assert.equal(page.status, cancel ? "failed" : "ok");
+    assert.equal(!!page.image, !cancel);
+    assert.equal(page.additionalImages, undefined);
+    assert.equal(page.imageReason, undefined);
+    if (cancel) {
+      assert.match(page.reason, /中止/);
+      assert.equal(page.imageAudit, undefined);
+    } else assert.deepEqual(page.imageAudit, { declared: 3, attempted: 2, saved: 1, stop: "timeout" });
+  }
+});
+
+test("配图服务要求认证或限流时立即停止，不改用后续链接", async () => {
+  for (const code of [401, 403, 429]) {
+    const calls = [];
+    const read = createInspector({ lookup, request: async page => {
+      if (page.href === url) return response('<article>公开正文<img src="/one"><img src="/two"></article>');
+      calls.push(page.pathname);
+      return response("", code);
+    } });
+    const page = await read(multi);
+    assert.deepEqual(calls, ["/one"]);
+    assert.equal(page.text, "公开正文");
+    assert.match(page.imageReason, /限制访问/);
+  }
+});
+
+test("候选已明显指向隐私原件时不联系原页，不回传原始标题、链接等", async () => {
+  let count = 0;
+  const read = createInspector({ lookup: async () => { count++; return [public4]; }, request: async () => response("无内容") });
+  for (const candidate of [
+    { title: "挂人帖，公布他人的家庭住址" }, { snippet: "开 盒 资料，真实姓名见图" },
+    { description: "泄露证件正反面" }, { title: "未成年人性剥削影像原件" },
+    { url: "https://post.example/" + encodeURIComponent("挂人名单") }
+  ]) {
+    assert.equal(protectedMaterial(candidate), true);
+    assert.deepEqual(await read({ ...multi, candidate }),
+      { status: "restricted", privacy: true, reason: "内容涉及个人隐私或未成年人保护，已停止读取" });
+  }
+  assert.equal(count, 0);
+});
+
+test("原页标题、正文、评论或配图说明发现隐私原件时，整页停止且不先取第一张", async () => {
+  for (const html of [
+    "<title>开盒资料</title>", "<p>身份证照片未打码</p>", '<div class="comment">挂人墙</div>',
+    '<img src="/last" alt="泄露证件原图">', "<p>开盒某人，公开其手机号</p>"
+  ]) {
+    let count = 0;
+    const read = createInspector({ lookup, request: async page => {
+      count++;
+      if (page.href === url) {
+        const head = html.startsWith("<title>") ? html : "";
+        return response(head + '<article>测试正文<img src="/first">' + (head ? "" : html) + '</article>');
+      }
+      return imageResponse(png);
+    } });
+    const page = await read(multi);
+    assert.deepEqual(page, { status: "restricted", privacy: true, reason: "内容涉及个人隐私或未成年人保护，已停止读取" });
+    assert.equal(count, 1);
+  }
+});
+
+test("商品开盒、隐私保护和新闻科普仍能正常核图", async () => {
+  for (const title of [
+    "开盒玩具，看看颜色", "新款手办开盒", "新闻报道如何防范开盒导致的个人信息泄露",
+    "保护未成年人，打击儿童性剥削", "谨防身份证照片泄漏，请勿发送原件", "身份证件照拍摄教程"
+  ]) {
+    assert.equal(protectedMaterial(title), false);
+    const read = createInspector({ lookup, request: async page => page.href === url
+      ? response("<title>" + title + '</title><article>科普内容<img src="/post.png"></article>') : imageResponse(png)
+    });
+    const page = await read({ ...multi, candidate: { snippet: title } });
+    assert.equal(page.title, title);
+    assert.equal(page.imageUrl, "https://post.example/post.png");
   }
 });

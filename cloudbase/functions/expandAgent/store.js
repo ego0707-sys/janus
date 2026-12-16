@@ -399,13 +399,29 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   }
   async function finish(job, reply) {
     const evidence = [];
-    const sources = (reply.sources || []).map(({ evidenceImage, ...item }) => {
-      if (typeof evidenceImage === "string" && evidenceImage.length <= 700000 && evidence.length < 3) {
+    const validPicture = data => typeof data==="string" && data.length<=700000 &&
+      /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data);
+    const sources = (reply.sources || []).map(({ evidenceImage, extraPictures, evidenceRunId, evidenceIndex, ...item }) => {
+      if (validPicture(evidenceImage) && evidence.length < 3) {
         item.evidenceRunId = job.runId;
         item.evidenceIndex = evidence.push(evidenceImage) - 1;
       }
       return item;
     });
+    // Keep one shared, private evidence budget. Allocate principal images
+    // before companions and never persist inline bytes inside history.
+    for (const [i,item] of sources.entries()) {
+      if (item.evidenceRunId!==job.runId || !Array.isArray(reply.sources[i].extraPictures)) continue;
+      for (const pic of reply.sources[i].extraPictures.slice(0,2)) {
+        if(evidence.length>=3) break;
+        if (!validPicture(pic?.image) || evidence.includes(pic.image)) continue;
+        (item.extraPictures ??= []).push({
+          evidenceRunId:job.runId,evidenceIndex:evidence.push(pic.image)-1,
+          change:["redraw","caption","layout","frame","none"].includes(pic.change)?pic.change:"uncertain",
+          imageText:typeof pic.imageText==="string" ? pic.imageText.slice(0,100) : ""
+        });
+      }
+    }
     const saved = JSON.parse(JSON.stringify({ ...reply, sources }));
     if (Buffer.byteLength(JSON.stringify(saved)) > 90000) throw new Error("reply limit");
     return db.runTransaction(async tx => {

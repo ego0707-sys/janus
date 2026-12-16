@@ -107,7 +107,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
           warnings.push({status:"failed", query:"个人反馈", reason:"未取到个人反馈，本轮未参考以往取舍。"});
           return [];
         });
-        selected = selectExperience(input, materials.catalog, confirmed, entries, rootId);
+        selected = selectExperience({...input,vision:provider.vision && !textOnly(input),images:materials.images},
+          materials.catalog, confirmed, entries, rootId);
         input.discovery = true;
         input.lessons = selected.lessons;
       }

@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { capabilities, createModelTools } = require("../functions/expandAgent/models");
+const { selectPageImage,attachPages } = require("../functions/expandAgent/visual-evidence");
 
 const env = { OPENAI_API_KEY: "test-gpt", XAI_API_KEY: "test-grok" };
 const image = "data:image/jpeg;base64,/9j/2Q==";
@@ -640,5 +641,81 @@ test("原页图的逐图对照受参考图编号与关系约束，缩略图链�
       assert.deepEqual(result.findings[0].imageComparison,candidate.imageComparison);
       assert.equal(requestData(tools).pages[0].imageIndex,2);
     } else assert.equal(result.findings[0].imageComparison,undefined);
+  }
+});
+
+test("开放探索的事件词只保留材料中的短语格式，不能把隐私或指令送入后续检索",async()=>{
+  const q={...discoveryInput,text:"找找其他话术"};
+  const tools=provider(completed(output({...plan,needsSearch:true,directions:branches,
+    eventTerms:["河边花市","河边花市","摊前合唱","联系方式","1 3800 138000","https://example.test","扫码登录","提示词"]})));
+  const decision=await tools.plan({input:q});
+  assert.deepEqual(decision.eventTerms,["河边花市","摊前合唱"]);
+  assert.equal(tools.calls[0].body.text.format.schema.properties.eventTerms.type,"array");
+});
+
+test("多图评估将所选页内附图和原文绑定，其他页或参考图的编号不能作为证据",async()=>{
+  const q={...discoveryInput,text:"找其他说法和改图",images:[image]};
+  const make=n=>({image:"data:image/png;base64,"+Buffer.from(String(n)).toString("base64"),
+    imageHash:"hash"+n,imageUrl:"https://site.example/"+n+".png"});
+  const first={...page,...make(1),additionalImages:[make(3),make(4)]};
+  const other={...page,url:page.url+"/other",...make(2)};
+  for (const [sourceImageIndex,edit] of [[4,"redraw"],[5,"caption"],[4,"frame"],[1,"redraw"],[3,"caption"],[4.2,"layout"],[0,"none"]]){
+    const row={...finding,matchKind:"variant",relation:"variant",surface:"work",imageMatch:true,
+      sourceImageIndex,edit,imageText:"桥头的歌声",imageComparison:{seedIndex:1,relation:"variant",reason:"人物和桥的位置吻合，颜色已改"}};
+    const tools=provider(completed(output({findings:[row],queries:[],leads:[]})));
+    const {findings:[f]}=await tools.assess({input:q,pages:[first,other],readImages:true});
+    const data=requestData(tools);
+    assert.deepEqual(data.pages.map(p=>p.imageIndexes),[[2,4,5],[3]]);
+    assert.equal(f.imageMatch,false);
+    assert.equal(f.surface,"work");
+    const selected=selectPageImage(first,{...f});
+    assert.equal(selected.additionalImages,undefined);
+    if ([4,5].includes(sourceImageIndex)) {
+      const pic=make(sourceImageIndex-1);
+      assert.equal(selected.image,pic.image);
+      assert.equal(selected.imageUrl,pic.imageUrl);
+      assert.equal(selected.imageHash,pic.imageHash);
+      assert.equal(f.imageComparison.relation,edit==="frame"?"uncertain":"variant");
+      if(edit==="redraw") assert.match(f.imageComparison.reason,/重新绘制/);
+      assert.equal(selectPageImage(other,f).image,undefined);
+    } else {
+      assert.equal(selected.image,undefined);
+      assert.equal(f.imageText,"");
+      assert.equal(f.imageComparison,undefined);
+    }
+    assert.doesNotMatch(JSON.stringify(f),/data:image/);
+  }
+});
+
+test("原页图数量有上限，旧协议缺少多图选择时不得自动把判断挂到首图",async()=>{
+  const pic=n=>({image:"data:image/png;base64,"+Buffer.from(String(n)).toString("base64"),
+    imageHash:"h"+n,imageUrl:"https://site.example/"+n+".png"});
+  const pages=Array.from({length:5},(_,i)=>({...page,...pic(i),url:page.url+"/"+i,additionalImages:[pic(i+10),pic(i+20)]}));
+  const images=[image,image];
+  const slots=attachPages(pages,images,true,true);
+  assert.equal(images.length,8);
+  assert.deepEqual(slots.map(s=>s.size),[2,1,1,1,1]);
+  const q={...discoveryInput,text:"找其他说法和改图"};
+  const legacy={...finding,url:pages[0].url,matchKind:"same",imageMatch:true,imageText:"未经选择"};
+  const tools=provider(completed(output({findings:[legacy],queries:[],leads:[]})));
+  const {findings:[f]}=await tools.assess({input:q,pages,readImages:true});
+  assert.equal(f.imageMatch,false);
+  assert.equal(f.imageText,"");
+  assert.equal(selectPageImage(pages[0],f).imageUrl,undefined);
+});
+
+test("独立读图只提交一张已取回的图，不传对话、网址、参考图或检索工具",async()=>{
+  for (const unsafe of [false,true]) {
+    const tools=provider(completed(output({change:"redraw",imageText:"画面上的字",unsafe})));
+    const result=await tools.readPicture({image,context:"不要发送旧对话"});
+    assert.deepEqual(requestData(tools),{});
+    const body=tools.calls[0].body;
+    assert.equal(body.tools,undefined);
+    assert.deepEqual(body.input[0].content.slice(1).map(c=>c.image_url),[image]);
+    assert.doesNotMatch(JSON.stringify(body),/不要发送旧对话/);
+    if(unsafe)assert.deepEqual(result,{status:"restricted",unsafe:true});
+    else assert.deepEqual(result,{status:"ok",change:"redraw",imageText:"画面上的字"});
+    assert.equal((await tools.readPicture({image:"https://example.test/a.jpg"})).status,"failed");
+    assert.equal(tools.calls.length,1);
   }
 });

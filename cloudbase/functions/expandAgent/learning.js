@@ -3,6 +3,7 @@
 const { links } = require("./investigate");
 const { offlineOnly, mentionedClues } = require("./materials");
 const { selectMethods, methodVote } = require("./strategies");
+const { supplementMethods } = require("./approved-methods");
 const unique = items => [...new Set(items.filter(Boolean))];
 const idsIn = mentionedClues;
 const seedIds = input => unique([...input.clueIds, ...idsIn(input.text)]).slice(0, 3);
@@ -80,7 +81,8 @@ function selectExperience(input, catalog, published, entries, rootId) {
     for (const word of terms(text)) if (tokens.has(word)) n++;
     return n;
   }
-  const {skills,methods} = selectMethods(input,selected,published,entries,focus,overlap);
+  const team = selectMethods(input,selected,published,entries,focus,overlap);
+  const {skills,methods} = supplementMethods(input,selected,team,entries,focus,overlap);
   const urls = new Set([...links(input.text), ...(c?.urls || [])]);
   // For a repeated evaluation of one page the latest relevant choice wins.
   const seen = new Set();

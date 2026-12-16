@@ -55,6 +55,91 @@ test("latest findings use exact authorized image index once, retain original fee
   assert.equal(p.store.size,0);
 });
 
+const third="data:image/png;base64,dHdv";
+const extra=(index,patch={})=>({evidenceRunId:runId,evidenceIndex:index,change:"none",imageText:"附图字"+index,...patch});
+const illustrated={...original,evidenceIndex:0,extraPictures:[
+  extra(1,{change:"caption",imageText:"<b>独立识别</b>"}),extra(2,{change:"redraw"})
+]};
+const pictures=()=>({ok:true,images:[valid,wrong,third]});
+
+test("同一来源的两张页内附图共享一次附件读取，放大各自的原图，计数和反馈仍只对应原来源",async()=>{
+  const p=await fixture({messages:[question,{...reply,sources:[illustrated]}],images:pictures});
+  const body=p.transcript();
+  assert.match(body,/核实了 1 条新增样本.*作品一.*放大页内附图 2.*疑似重新配字.*单图识别 · 图中文字待复核.*&lt;b&gt;独立识别&lt;\/b&gt;.*放大页内附图 3.*疑似重绘.*附图字2/s);
+  assert.doesNotMatch(body,/<b>独立识别|src="https?:|核实了 [23] 条新增样本/);
+  assert.equal((body.match(/data-ex="keep"/g)||[]).length,1);
+  assert.ok(body.includes('data-ex="keep" data-value="'+runId+':0"'));
+  for (const [i,image] of pictures().images.entries()) {
+    p.act("evidence",runId+":"+i);
+    assert.equal(p.el("img").src,image);
+  }
+  p.act("evidence",runId+":1:bad");
+  assert.equal(p.el("img").src,third);
+  assert.deepEqual(requests(p,"attachments"),[{action:"attachments",runId,evidence:true}]);
+  assert.equal(p.store.size,0);
+});
+
+test("附件缺图不移动槽位，第三张保留图文归属，第二张的文字及远端地址不显示",async()=>{
+  const p=await fixture({messages:[question,{...reply,sources:[illustrated]}],
+    images:()=>({ok:true,images:[valid,"https://pixel.test/untrusted",third]})});
+  const body=p.transcript();
+  assert.doesNotMatch(body,/独立识别|页内附图 2|pixel\.test/);
+  assert.match(body,/放大页内附图 3.*附图字2/s);
+  p.act("evidence",runId+":1");
+  assert.equal(p.el("img").src,undefined);
+  p.act("evidence",runId+":2");
+  assert.equal(p.el("img").src,third);
+});
+
+test("跨轮、重复、与其他来源主图重叠或字段不可信的附图不展示，伪造按键也无法读取未归属槽位",async()=>{
+  const bad=[
+    [extra(1,{evidenceRunId:other})],[extra(1,{evidenceIndex:"1"})],[extra(3)],
+    [extra(0)],[extra(1),extra(1)],[extra(2),extra(1)],[extra(1,{change:"__proto__"})],
+    [extra(1,{imageText:{text:"错位"}})],[extra(1,{imageUrl:"https://pixel.test/bad"})],
+    [null,null,extra(1)]
+  ];
+  for (const extraPictures of bad) {
+    const p=await fixture({messages:[question,{...reply,sources:[{...illustrated,extraPictures}]}],images:pictures});
+    assert.doesNotMatch(p.transcript(),/页内附图|附图字|错位|pixel\.test/);
+    p.act("evidence",runId+":1");
+    p.act("photos",runId+":1");
+    await tick();
+    assert.equal(p.el("img").src,undefined);
+    assert.equal(requests(p,"attachments").length,1);
+  }
+  const p=await fixture({messages:[question,{...reply,sources:[{...illustrated,extraPictures:[extra(1)]},
+    {...pending,evidenceRunId:runId,evidenceIndex:1}]}],images:pictures});
+  assert.doesNotMatch(p.transcript(),/页内附图|附图字/);
+  p.act("evidence",runId+":1");
+  assert.equal(p.el("img").src,wrong);
+});
+
+test("旧轮次按需读取附图，切换对话后不保留图片，错位的问答不能请求下载",async()=>{
+  const later=[{...question,runId:other},{...reply,runId:other,sources:[]}];
+  const message={...reply,sources:[illustrated]};
+  const p=await fixture({messages:[question,message,...later],images:pictures});
+  assert.equal(requests(p,"attachments").length,0);
+  assert.match(p.transcript(),/查看页内附图 2.*查看页内附图 3/s);
+  assert.doesNotMatch(p.transcript(),/附图字2/);
+  for (const i of [1,2]) {
+    p.act("photos",runId+":"+i);
+    await tick();
+    assert.equal(p.el("img").src,pictures().images[i]);
+  }
+  assert.match(p.transcript(),/单图识别 · 图中文字待复核.*附图字2/s);
+  p.act("new");
+  p.act("photos",runId+":1");
+  await tick();
+  assert.equal(p.el("img").src,undefined);
+  assert.equal(requests(p,"attachments").length,2);
+  const mismatch=await fixture({messages:[{...question,runId:other},message],images:pictures});
+  assert.doesNotMatch(mismatch.transcript(),/页内附图/);
+  mismatch.act("photos",runId+":2");
+  await tick();
+  assert.equal(requests(mismatch,"attachments").length,0);
+  assert.equal(mismatch.el("img").src,undefined);
+});
+
 test("pending entries highlight a readable quote before OCR and inaccessible previews",async()=>{
   const content="活动临时改到西门。";
   const clear={...original,kind:"pending",relation:"待复核",verified:false,title:"阅读页",
@@ -76,6 +161,17 @@ test("a second readable quotation precedes the supplied seed without inflating n
   assert.ok(body.indexOf("另一段报道")>=0 && body.indexOf("另一段报道")<body.indexOf("已提供的链接"));
   assert.match(body,/暂无核实的新增样本/);
   assert.doesNotMatch(body,/待判定/);
+});
+
+test("visual changes appear only for a valid variant, without promoting the source to verified",async()=>{
+  for (const [change,label] of [["redraw","疑似重绘"],["caption","疑似重新配字"],["layout","疑似裁剪拼接"],["<img src=x>","可能是变体"]]){
+    const item={...original,kind:"pending",verified:false,imageComparison:{...original.imageComparison,change}};
+    const p=await fixture({messages:[question,{...reply,sources:[item]}]});
+    const body=p.transcript();
+    assert.ok(body.includes("图像比对 · "+label));
+    assert.match(body,/新增 0/);
+    assert.doesNotMatch(body,/<img src=x>|已核实原帖/);
+  }
 });
 
 test("wrong run, bad slot, external image and incomplete history never initiate remote image loads",async()=>{

@@ -120,6 +120,95 @@ test("queued submit, progress, duplicate execution, images, restored evidence an
   }
 });
 
+// Four distinct one-pixel PNGs make an index swap visible without any
+// external image files or real platform requests.
+const photos = [
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGPgAgAADAALZzornAAAAABJRU5ErkJggg==",
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGMQAQAAFgAVbm54LgAAAABJRU5ErkJggg==",
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGOQAwAAIAAfa4ND6wAAAABJRU5ErkJggg==",
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGPQAAAAKgApazFUcwAAAABJRU5ErkJggg=="
+].map(bytes=>"data:image/png;base64,"+bytes);
+
+test("同一来源的两张附图可按本轮索引取回，历史仅存引用，上传、跨账号及后续轮次彼此隔离",async()=>{
+  const [main,a,b,upload]=photos;
+  const one={url:"https://post.example/reading",evidenceImage:main,imageText:"主图字样",
+    extraPictures:[{image:a,imageText:"改图字样",change:"redraw",imageUrl:"https://cdn.example/extra",imageHash:"omit-hash"},
+      {image:b,imageText:"另一张配字",change:"caption",private:"omit-field"}]};
+  const {ask,db}=fixture({investigate:async({input})=>({text:"一条公开作品",sources:input.images.length?[one]:[]})});
+  const queued=await ask({...event,images:[upload]});
+  const threadId=queued.thread.id,runId=queued.messages[0].runId;
+  const done=await ask({action:"execute",threadId});
+  assert.equal(done.thread.status,"done");
+  const [source]=done.messages[1].sources;
+  assert.deepEqual(source,{url:one.url,evidenceRunId:runId,evidenceIndex:0,imageText:one.imageText,extraPictures:[
+    {evidenceRunId:runId,evidenceIndex:1,imageText:"改图字样",change:"redraw"},
+    {evidenceRunId:runId,evidenceIndex:2,imageText:"另一张配字",change:"caption"}]});
+  const restored=service({db,env});
+  const request={action:"attachments",runId,evidence:true};
+  assert.deepEqual(await restored.dispatch(ana,{action:"get",threadId}),done);
+  assert.deepEqual((await restored.dispatch(ana,request)).images,[main,a,b]);
+  assert.deepEqual((await restored.dispatch(ana,{...request,evidence:false})).images,[upload]);
+  for (const other of [request,{action:"get",threadId},{...request,evidence:false}])
+    assert.equal((await restored.dispatch(bob,{...other,uid:ana})).error,"not_found");
+  const records=await db.collection("expand_runs").doc(runId).get();
+  assert.deepEqual(records.data[0].reply.sources,[source]);
+  assert.doesNotMatch(JSON.stringify([done,records,await ask({action:"list"})]),
+    /data:image|evidenceImage|cdn\.example|omit-hash|omit-field/);
+  const next=await ask({...event,threadId,requestId:"another-run-02",text:"核对另一件作品"});
+  const nextId=next.messages.at(-1).runId;
+  assert.notEqual(nextId,runId);
+  const updated=await ask({action:"execute",threadId});
+  assert.deepEqual(updated.messages[1].sources,[source]);
+  assert.deepEqual((await ask({...request,runId:nextId})).images,[]);
+  assert.deepEqual((await ask(request)).images,[main,a,b]);
+  assert.deepEqual(await restored.dispatch(ana,{action:"get",threadId}),updated);
+});
+
+test("附图与所有主图共享三张限额，先给各来源主图分配槽位，跳过无主图、重复、超长和外部路径",async()=>{
+  const [a,b,c,d]=photos;
+  const extra=image=>({image,change:"layout",imageText:"附图"});
+  const source=(i,image,...extras)=>({url:"https://post.example/"+i,
+    ...(image?{evidenceImage:image}:{}),extraPictures:extras.map(extra)});
+  const cases=[
+    [[source(1,a,c,d),source(2,b,d)],[a,b,c],[[0,2],[1]]],
+    [[source(1,a,d),source(2,b),source(3,c),source(4,d)],[a,b,c],[[0],[1],[2],[]]],
+    [[source(1,null,a),source(2,b,b,c)],[b,c],[[],[0,1]]],
+    [[source(1,a,"https://outside.example/image","data:image/png;base64,"+"A".repeat(700000))],[a],[[0]]]
+  ];
+  for (const [sources,expected,slots] of cases) {
+    const {ask}=fixture({investigate:async()=>({text:"多来源核查",sources})});
+    const queued=await ask(event),runId=queued.messages[0].runId;
+    const done=await ask({action:"execute",threadId:queued.thread.id});
+    assert.equal(done.thread.status,"done");
+    const actual=done.messages[1].sources.map(item=>[item,...(item.extraPictures || [])]
+      .filter(pic=>pic.evidenceRunId===runId).map(pic=>pic.evidenceIndex));
+    assert.deepEqual(actual,slots);
+    assert.deepEqual((await ask({action:"attachments",runId,evidence:true})).images,expected);
+    assert.doesNotMatch(JSON.stringify(done),/data:image|outside\.example|evidenceImage/);
+  }
+});
+
+test("存储重新签发证据索引，旧轮次、伪造索引和无效主图不能给附图分配位置",async()=>{
+  const [a,b,c]=photos, sources=[];
+  const {ask}=fixture({investigate:async()=>({text:"只保留本轮原页证据",sources})});
+  const queued=await ask(event),runId=queued.messages[0].runId;
+  const forged={evidenceRunId:runId,evidenceIndex:1};
+  const stale={evidenceRunId:"f".repeat(32),evidenceIndex:94};
+  const rejected=[undefined,"https://outside.example/image","data:image/svg+xml;base64,YQ==","data:image/jpeg;base64,not base64"];
+  for (const [i,evidenceImage] of rejected.entries()) sources.push({
+    ...(i ? forged : stale),url:"https://post.example/invalid/"+i,evidenceImage,extraPictures:[{image:c}]
+  });
+  sources.push({...stale,url:"https://post.example/ok",evidenceImage:a,
+    extraPictures:[{...stale,image:b,imageText:"短".repeat(110),change:"incorrect"}]});
+  const done=await ask({action:"execute",threadId:queued.thread.id});
+  assert.equal(done.thread.status,"done");
+  assert.deepEqual(done.messages[1].sources.slice(0,-1),rejected.map((_,i)=>({url:"https://post.example/invalid/"+i})));
+  assert.deepEqual(done.messages[1].sources.at(-1),{url:"https://post.example/ok",evidenceRunId:runId,evidenceIndex:0,
+    extraPictures:[{evidenceRunId:runId,evidenceIndex:1,imageText:"短".repeat(100),change:"uncertain"}]});
+  assert.deepEqual((await ask({action:"attachments",runId,evidence:true})).images,[a,b]);
+  assert.doesNotMatch(JSON.stringify(done),/data:image|outside\.example|evidenceImage/);
+});
+
 test("timer runs abandoned queue once, keeps context across models and honors daily quota", async () => {
   const seen = [];
   const { api, ask } = fixture({ env:{ ...env, EXPAND_DAILY_LIMIT:"2" },

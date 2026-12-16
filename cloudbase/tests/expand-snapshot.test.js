@@ -13,6 +13,19 @@ const site = path.resolve(__dirname, "../..");
 const input = {clueIds:["RAD-075"], images:[]};
 const json = value => new Response(JSON.stringify(value));
 
+test("release procedure list accepts only reviewed identifiers and never packages external instructions", t=>{
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"janus-release-"));
+  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+  const output=path.join(tmp,"release");
+  for (const input of [["cross-source-v1","unknown"],["cross-source-v1","cross-source-v1"],[{instructions:"unreviewed"}]])
+    assert.throws(()=>stage(output,false,input),/approved procedure IDs/);
+  const ids=["cross-source-v1","cross-visual-v1","sample-comments-v1","exact-covers-v1"];
+  stage(output,false,ids);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(output,"approved-methods.json"))),ids);
+  for (const file of ["adaptive.js","visual-evidence.js","approved-methods.js"])
+    assert.ok(fs.existsSync(path.join(output,file)));
+});
+
 test("staged deployment serves matching clues and images after only a small manifest check", async t => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "janus-stage-"));
   t.after(() => fs.rmSync(tmp, {recursive:true, force:true}));

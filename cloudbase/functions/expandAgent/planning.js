@@ -10,9 +10,28 @@ const restricted = /(?:只|仅)(?:要|看|找|搜|查|核对|核实|追查)?(?:�
 const alternatives = /(?:其它|其他|更多|别的|不同|类似|同类|相似|同款|新的?|另[一外]种)(?:的)?(?:话术|文案|表达|说法|措辞|表述|评论|留言|回复|配文|台词|段子|梗图|图片|配图|表情包|版本|形式|变体|玩法|手法|表现形式)|(?:查|搜|扩|找|追踪|还有)(?:找|查|搜|一找|一下|哪些|没有|什么)?(?:变体|二创|改编|改图)|还(?:能|有)怎么(?:说|写|改)|换(?:个|种|了哪些)说法|还有(?:哪些|什么|没有|谁)(?:不同|别的|在用|在说|怎么|其他)?(?:话术|文案|表达|说法|梗|配文|评论|版本|讲法|变体)|(?:同一|同个|这[件个]).{0,14}(?:怎么说|怎么写|怎么评论|不同表述|不同说法|抽样)|(?:抽样|抽查).{0,12}(?:评论|回复|画面|配图|作品)|(?:网友|大家|评论区).{0,4}怎么(?:说|写|看|评)/;
 const trace = /溯源|出处|追溯|来源|原帖|原贴|原图|原视频|原作品|原文链接|原始发布|首发|最早发布/;
 
+// Scope belongs to the member. A method, model proposal or article cannot
+// grant permission to add an outside platform, including during follow-up.
+function scopeOf(input,targets=[]) {
+  const clean = text => unquote(text).normalize("NFKC").replace(/\s+/gu,"");
+  const request = clean(input.text);
+  const across = /跨平台|其他平台|其它平台|不限平台|各个平台|全网/.test(request) &&
+    !/(?:不|别|禁止|请勿|无需|排除|跳过|勿).{0,6}(?:跨平台|其他平台|其它平台|全网)/.test(request);
+  const text = across ? request : [request,clean(input.continuation?.seedText)].join("，");
+  const deny = /(?:不|别|禁止|请勿|无需|排除|跳过|勿|不准|不要).{0,7}(?:站外|外站|跨平台|其他平台|其它平台|海外|境外|外网|外部)/.test(text);
+  const inland = /境内|国内/.test(text) || targets.some(t=>/境内|国内/.test(t));
+  const single = /不出站|只限本站|站内|(?:只|仅|限)(?:能|允许|使用|通过|在|查|搜|搜索|检索|看|核实|限|去|用|找|核对|上|于|到|从)*(?:抖音|快手|微博|小红书|知乎|豆瓣|B站|哔哩哔哩|微信|公众号|贴吧|原平台|这个平台|目标平台|一个平台|单一平台|单个平台|本平台|推特|twitter|x\b)/i.test(text) ||
+    targets.some(t=>t && !/跨平台|境内/.test(t) && text.split(t)[0]!==text &&
+      /(?:只|仅|限)(?:能|允许|使用|通过|在|查|搜|搜索|检索|看|核实|限|去|用|找|核对|上|于|到|从)*$/.test(text.split(t)[0]));
+  const reports = !/(?:不要|不用|无需|禁止|不看|不查|不搜|别|排除|跳过|忽略).{0,6}(?:报道|新闻|媒体|资讯)/.test(text);
+  const reposts = !/(?:不要|不用|无需|禁止|不看|不查|不搜|别|排除|跳过|忽略).{0,6}(?:转述|转载|转发|转帖|搬运)/.test(text);
+  return {across:across && !deny && !single, single, inland, deny, reports, reposts,
+    allowCross:!single && !inland && !deny};
+}
+
 function skipComments(input) {
   return input.browserBodyOnly === true ||
-    /(?:不要|不看|不查|排除|忽略|不关注|不需要|不要求|无需|不用|别)(?:关注|核对|核实|查|看)?评论|(?:只|仅)(?:看|查|核对|核实|关注|分析)(?:[^，。！？；\n]{0,8}的?)?正文(?:[。，；！？，\s]|$)/.test(unquote(input.text));
+    /(?:不要|不看|不查|不读|排除|忽略|不关注|不需要|不要求|无需|不用|别)(?:关注|核对|核实|查|看|读)?(?:评论|留言|跟帖|回复|回帖|楼中楼|热评)|(?:只|仅)(?:看|查|核对|核实|关注|分析)(?:[^，。！？；\n]{0,8}的?)?正文(?:[。，；！？，\s]|$)/.test(unquote(input.text));
 }
 
 const extractQuotes = text => Array.from(text.matchAll(quotes), m=>m[1].trim());
@@ -42,7 +61,8 @@ function requestedPhrase(text) {
 function classify(input,selected) {
   const text = String(input.text || "").trim();
   const request = unquote(text).replace(/\s+/gu,"");
-  const expanding = !restricted.test(request) && alternatives.test(request);
+  const broad = /(?:跨平台|多个平台|其他平台|其它平台|全网).{0,14}(?:扩线|追查|查找|找找|变体|转述|转发|转载|怎么传)|(?:扩线|追查|查找).{0,8}(?:跨平台|其他平台|其它平台)/.test(request);
+  const expanding = !restricted.test(request) && (alternatives.test(request) || broad);
   // "搜给定原话找同款" is still a lookup. "找同一事件的其他说法"
   // remains open-ended even when an example was supplied.
   if ((expanding && alternatives.test(request.replace(/同款/g,""))) || input.browserEvidence?.length) return {intent:"explore"};
@@ -113,4 +133,4 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, skipComments, strategy, createInvestigation};
+module.exports = {classify, skipComments, scopeOf, strategy, createInvestigation};

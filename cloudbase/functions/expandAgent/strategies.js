@@ -2,7 +2,7 @@
 
 const {createHash} = require("node:crypto");
 const {methodSkill,offlineOnly} = require("./materials");
-const {classify,skipComments} = require("./planning");
+const {classify,skipComments,scopeOf} = require("./planning");
 const {textOnly} = require("./browser");
 
 // A team's confirmed procedure can prioritize known actions. It cannot
@@ -25,7 +25,7 @@ const methods = {
     step:"核对可见画面中的文字与所属作品",stop:"无法确认图片归属时仅保留为候选"
   },
   cross: {
-    cue:/境外|海外|外网|站外|跨平台|外站|其他平台|其它平台|推特|Twitter|X平台/i,
+    cue:/境外|海外|外网|站外|跨平台|外站|其他平台|其它平台|推特|Twitter|X平台|公开报道|媒体转述|多平台/i,
     step:"对照其他平台的公开转述，寻找能回到原帖的线索",stop:"同源转述不重复追查"
   },
   source: {
@@ -89,7 +89,8 @@ function constraints(input,intent) {
   if (skipComments(input) || /(?:只|仅)(?:看|查|核对|核实|关注|分析)(?:原文|正文|文案|原帖)/.test(request))
     allowed.delete("comments");
   if (textOnly(input)) { allowed.delete("visuals"); allowed.delete("covers"); }
-  if (/(?:不|无需|禁止|排除|别)(?:去|要|查|搜|看|到|再)*(?:跨平台|站外|外网|海外|境外|其他平台)|(?:只|仅|限)(?:在|去|查|搜|看|找|核对|核实|要)*(?:国内|境内|站内|抖音|快手|微博|小红书|知乎|豆瓣|B站)/.test(request))
+  const scope=scopeOf(input);
+  if (!scope.allowCross || !scope.reposts)
     allowed.delete("cross");
   return allowed;
 }
