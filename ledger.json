@@ -1,11 +1,35 @@
 {
   "schema": 1,
-  "revision": "959775b4c080dba7",
-  "updatedAt": "2026-12-16 23:10 北京时间",
-  "updatedLabel": "12月16日 23:10",
-  "clueCount": 600,
-  "topId": "RAD-560",
+  "revision": "ea03a35db9c136f1",
+  "updatedAt": "2026-12-17 04:36 北京时间",
+  "updatedLabel": "12月17日 04:36",
+  "clueCount": 602,
+  "topId": "RAD-562",
   "clues": [
+    {
+      "id": "RAD-562",
+      "title": "境外帖疑似对哔哩哔哩 UP 主信息库开盒挂人",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "开盒展示公民个人信息并挂人"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-561",
+      "title": "闲鱼「跑刀 / 补差价专用」马甲成交承接开盒查档支付",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "境外开盒查档卖家借助闲鱼「跑刀」「补差价专用」等马甲商品链接作为担保成交通道，售卖公民个人信息"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-560",
       "title": "知乎问答将平台突禁说成「统一模板／自我阉割」",
@@ -25,10 +49,12 @@
         "“饭圈”乱象"
       ],
       "riskPoints": [
-        "粉丝向艺人送大额现金应援上热搜，作品页炫耀送出现金金额，属饭圈应援炒作"
+        "粉丝向艺人送大额现金应援上热搜，作品页炫耀送出现金金额，属饭圈应援炒作",
+        "继大额现金应援热搜后，超话主持人下场动员粉丝批量铺红稿、刷赞控评操纵广场舆论"
       ],
-      "imageCount": 4,
-      "sampleCount": 1
+      "imageCount": 6,
+      "sampleCount": 3,
+      "supplementedAt": "2026-12-17 04:36 北京时间"
     },
     {
       "id": "RAD-558",
