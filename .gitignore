@@ -20,6 +20,7 @@ qa/
 # CloudBase local state and private credentials.
 .tcb/
 cloudbase/functions/*/node_modules/
+cloudbase/functions/expandAgent/approved-domains.json
 *.secret.json
 serviceAccount*.json
 .env.secret

@@ -7,6 +7,8 @@ const { resolveProvider } = require("./providers");
 const { createInspector } = require("./inspect");
 const { selectExperience } = require("./learning");
 const { followupText, textOnly } = require("./browser");
+const {protectedDecision}=require("./conclusion");
+const {classify}=require("./planning");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -74,6 +76,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         throw new Error();
       }
       // Capture the validated route before yielding to asynchronous material loading.
+      const withheld=protectedDecision(input,classify(input));
+      if (withheld) return await store.finish(job,{...withheld,requestedModel:input.model,modelLabel:provider.label});
       let nextUpdate = 0;
       const model = modelTools({ model:input.model, env, signal, onPreview:async text => {
         if (!input.autoSearch || signal.aborted || now() < nextUpdate) return;
@@ -127,7 +131,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
         ...(materials.seedImages?.length && provider.vision && !textOnly(input) ? {seedImages:materials.seedImages} : {}),
-        ...(selected && reply.needsSearch ? {discovery:true,experience:selected.experience} : {}),
+        ...(selected && (reply.needsSearch || reply.decision) ? {discovery:true,experience:selected.experience} : {}),
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };

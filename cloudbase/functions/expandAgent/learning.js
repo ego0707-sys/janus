@@ -14,6 +14,14 @@ function wantsFollowup(input) {
   if (/换个?话题|另一个|换一条|新线索|不(?:用|要|再|必)继续|别继续|忽略(?:前|上)|不要沿用/.test(text)) return false;
   return /(?:继续|接着|接续|沿着|上(?:一)?(?:条|轮|次|面)|这种(?:情况|玩法|手法)|刚才|前面那|之前(?:查到|排除)|再(?:查|搜|找|追|核|看|试)|换(?:个|一批|一下|一组)?(?:词|关键词|平台)|^(?:这次|那就|只)(?:只)?(?:查|看|搜|找))/.test(text);
 }
+// Evidence added to a decision may be a new URL or attachment. Never attach a
+// new seed to an arbitrary investigation just because it has an image.
+function addsEvidence(input) {
+  if (!input.autoSearch || seedIds(input).length) return false;
+  const text=input.text.replace(/\s/g,"");
+  return !/换个?话题|另一个|换一条|新线索|不(?:用|要|再|必)继续|别继续|忽略(?:前|上)|不要沿用/.test(text) &&
+    /^(?:我|已|这里|现在|再|给你|这是|我来)*(?:补充|补发|补上|补图|补证|追加|核图|已核实|看过原图|查看原图|经核实|经核对)|(?:上轮|上一条|刚才|前面)(?:的|那条|那张)*(?:原图|截图|证据|配图|原帖|链接)/.test(text);
+}
 
 // A miss under the old criteria can become a starting point for a different
 // question. Revisit only on an explicit pivot, never use an old rationale as evidence.
@@ -37,6 +45,8 @@ function continuation(parent, root, source, chain, text) {
   const queries = chain.flatMap(r => (r.reply?.checks || []).filter(c => c.stage === "search").map(c => c.query));
   return {
     focus:prior.focus || root.reply?.focus || "", seedText:root.input.text.slice(0,1200),
+    ...(prior.decision ? {decision:true, sourcePlatform:prior.decision.sourcePlatform || "",
+      decisionQuestion:parent.input.text.slice(0,1200)} : {}),
     clueIds:seedIds(root.input), urls:unique([source?.url, ...links(root.input.text)]).slice(0, 3),
     criteria:prior.criteria || [], exclusions:prior.exclusions || [], targetPlatforms:prior.targetPlatforms || [],
     previousQueries:unique(queries).slice(-20), revisit:source ? [] : revisit(text,chain),
@@ -108,4 +118,4 @@ function staysOffline(input, parent) {
   return offlineOnly(input.text) || (!!(parent.offline || offlineOnly(parent.input.text)) &&
       !/(?:可以|允许|现在|请|重新|改为)(?:再)?(?:联网|上网|搜索公开|检索公开)/.test(input.text));
 }
-module.exports = { wantsFollowup, continuation, lesson, selectExperience, staysOffline, seedIds };
+module.exports = { wantsFollowup, addsEvidence, continuation, lesson, selectExperience, staysOffline, seedIds };

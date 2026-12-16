@@ -63,6 +63,96 @@ const illustrated={...original,evidenceIndex:0,extraPictures:[
 ]};
 const pictures=()=>({ok:true,images:[valid,wrong,third]});
 
+const decision=status=>({status,policyVersion:"test-policy",ruleIds:["test-rule"]});
+const finalText="**结论**　先核对时间。\n\n**依据**　海报未写年份。\n\n还缺主办方公告，能补充吗？";
+test("三种判断和联网综合回答都直接展示一次，保留图证、来源和追查入口，检索过程默认折叠",async()=>{
+  for (const fields of [...["hold","exclude","accept"].map(status=>({decision:decision(status)})),{synthesized:true}]) {
+    const empty={...pending,title:"没有原文的空页面",reason:"只有页面标题"};
+    const quoted={...pending,url:"https://site.test/t",title:"活动转述",evidence:"此处为摘录"};
+    const message={...reply,...fields,text:finalText,body:"旧版正文",sources:[empty,null,illustrated,quoted],
+      focus:"核对海报",investigation:{intent:"decision",goal:"阅读原件",steps:[]},
+      browserTask:{mode:"exact",query:"周末活动",urls:[]}};
+    const p=await fixture({messages:[question,message],images:pictures});
+    const body=p.transcript();
+    assert.match(body,/data-ex-final><p><strong>结论<\/strong>.*<strong>依据<\/strong>.*还缺主办方公告.*放大原页证据图.*页内附图 3.*带回结果.*活动转述.*查看调查依据.*阅读原件.*检索记录/s);
+    assert.equal(body.split("先核对时间").length,2);
+    assert.equal(body.split("作品一").length,2);
+    assert.equal(body.includes("为本轮判断补充证据"),!!fields.decision);
+    assert.doesNotMatch(body,/旧版正文|查看完整答复|核实了 1 条|条线索待复核|没有原文的空页面|test-rule|test-policy/);
+    assert.doesNotMatch(body.split('class="ex-summary"')[1],/ex-markdown|先核对时间/);
+    assert.ok(body.includes('data-ex="keep" data-value="'+runId+':2"'));
+    assert.deepEqual(requests(p,"attachments"),[{action:"attachments",runId,evidence:true}]);
+    p.act("evidence",runId+":2");
+    assert.equal(p.el("img").src,third);
+    p.act("continue",runId+":0");
+    assert.equal(p.el("ex-attachments").innerHTML.includes("空页面"),false);
+  }
+});
+
+test("无来源时不生成候选或空折叠，补证可用纯文字，草稿可撤回且不会自动发送",async()=>{
+  const message={role:"reply",kind:"reply",runId,text:finalText,decision:decision("hold"),needsSearch:false,
+    sources:[pending],stats:{pending:1}};
+  const p=await fixture({messages:[question,message]});
+  const body=p.transcript();
+  assert.match(body,/data-ex-final.*还缺主办方公告.*补充证据/s);
+  assert.doesNotMatch(body,/待复核|待核页面|查看调查依据|查看完整答复|ex-findings|ex-summary|反馈本轮|browser-start/);
+  p.act("continue",runId+":0");
+  p.act("continue",other+":-1");
+  p.act("review",runId+":-1");
+  assert.ok(!p.el("ex-review").open);
+  assert.equal(p.el("ex-attachments").innerHTML,"");
+  p.draft("场地已经确认");
+  p.act("continue",runId+":-1");
+  assert.match(p.el("ex-attachments").innerHTML,/补证 · 本轮判断/);
+  assert.match(p.el("expand-input").placeholder,/补充说明/);
+  p.act("detach-source");
+  assert.equal(p.el("expand-input").value,"场地已经确认");
+  assert.doesNotMatch(p.el("expand-input").placeholder,/补充说明/);
+  assert.deepEqual(requests(p,"submit"),[]);
+  p.act("continue",runId+":-1");p.act("send");await tick();
+  const [submitted]=requests(p,"submit");
+  assert.equal(submitted.sourceIndex,-1);
+  assert.equal(submitted.continueRunId,runId);
+  assert.equal(submitted.threadId,thread.id);
+  assert.equal(submitted.text,"场地已经确认");
+  assert.doesNotMatch(JSON.stringify(submitted),/test-policy|test-rule|useBrowserReport/);
+});
+
+test("历史离线判断可以仅补一张图，保持原轮次，检索图片需另行授权",async()=>{
+  const earlier={role:"reply",kind:"reply",runId,text:finalText,decision:decision("exclude"),needsSearch:false};
+  const later=[{...question,runId:other},{...reply,runId:other,sources:[],synthesized:true}];
+  const p=await fixture({messages:[question,earlier,...later]});
+  p.act("new");p.act("open","v1-"+thread.id);await tick();
+  p.act("continue",runId+":-1");
+  assert.equal(p.el("expand-input").value,"");
+  p.act("send");await tick();
+  assert.deepEqual(requests(p,"submit"),[]);
+  await add(p);
+  assert.deepEqual(requests(p,"submit"),[]);
+  p.act("send");await tick();
+  const [submitted]=requests(p,"submit");
+  assert.equal(submitted.sourceIndex,-1);
+  assert.equal(submitted.continueRunId,runId);
+  assert.deepEqual(submitted.images,[valid]);
+  assert.equal(submitted.text,"");
+  assert.equal(submitted.searchUploadedImages,undefined);
+});
+
+test("非扩线的联网答复仍检查引用权限，不重复正文和来源标签",async()=>{
+  const text="[原文](https://site.test/a) [转述](https://news.test/b) <svg onload=bad>";
+  const p=await fixture({messages:[question,{...reply,synthesized:true,discovery:false,text,sources:[
+    {...original,evidenceRunId:undefined,evidenceIndex:undefined},{...pending,evidence:"转述原句"}]}]});
+  const [main,details]=p.transcript().split('<div class="ex-information">');
+  assert.match(main,/data-ex-final.*href="https:\/\/site\.test\/a".*&lt;svg onload=bad&gt;/s);
+  assert.doesNotMatch(main,/href="https:\/\/news|<svg onload|ex-source-links|反馈本轮|补充证据|检索记录/);
+  assert.match(details,/转述原句.*查看调查依据.*检索记录/s);
+  for (const extra of [{synthesized:"true"},{decision:decision("invalid")},{decision:decision("hold"),text:" "}]){
+    const q=await fixture({messages:[question,{...reply,...extra}]});
+    assert.doesNotMatch(q.transcript(),/data-ex-final|补充证据/);
+    assert.match(q.transcript(),/查看完整答复与调查依据/);
+  }
+});
+
 test("主图逐张复核只展示已核对的文字，正文和图片仍可独立查看",async()=>{
   const statuses=[
     ["agreement","单图复核一致 · 图中文字待人工确认",true],

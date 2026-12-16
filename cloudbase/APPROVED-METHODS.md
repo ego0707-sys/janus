@@ -32,3 +32,22 @@ node --test cloudbase/tests/expand-approved-methods.test.js cloudbase/tests/expa
 ```
 
 调查返回的 `experience.methods` 记录选中的方法、理由、适用意图和停止条件。`investigation.appliedMethods` 记录调查中实际采用的方法。核对发现时仍须检查原页和可复核证据。只有整轮反馈明确指向一个实际采用的方法时，才会按当前成员、方法版本和任务意图影响后续排序。
+
+## 正式收录口径
+
+收录判断使用 `intake-policy.js` 中经过审阅的规则。它独立于成员技能、目录、会话和反馈。署名来源及版本随 `reply.decision.references`、`policyVersion` 和 `ruleIds` 保存。历史对话沿用当时的判断。规则变更时更新版本，复验正式口径、同类反例、无材料及禁止联网的场景。个案处理记录只限定于相应事件，反馈只调整调查方法的排序。
+
+正式环境使用 `intake-1.team`，发布前将上个正式包的 `approved-domains.json` 和 `approved-methods.json` 一起保留。首次启用时由发布人员从确认过的领域表提取有序的标签数组，放在站点外。打包及运行时均要求领域表与受审版本的 SHA-256 匹配。不要提交这份部署数据、内部文档、案例或账号信息。
+
+```sh
+node cloudbase/scripts/stage-expand.js "$release" --media \
+  --methods "$backup/approved-methods.json" --domains "$backup/approved-domains.json"
+```
+
+开发环境省略领域文件时使用 `intake-1.public`，仅加载公开目录已出现的标签。该版本遇到未覆盖的领域会保留待核，不能据此把作品判为领域外。缺少文件不会触发联网下载。出现未批准或损坏的文件时停止打包。
+
+## 回归
+
+先运行 `node --test cloudbase/tests/expand-objective.test.js cloudbase/tests/expand-conclusion.test.js`。收录问题分为建议交回、明确排除、暂缓补证。只有建议交回才可附领域与已核原句。文字核图记录应注明证据来自成员。图片判断还需要另一次独立的界面与引文检查。仅有搜索摘要或无法读取的页面时不增加待核样本。默认首屏展示结论，可展开核查过程。
+
+真实回归先从干净会话提交原题，核对服务执行与重新打开后的回答一致。随后在同一对话补充核图记录，核对依据是否更新。再用完整作品与拒收反例检验能否区分页面类型。既有回归样本不能计入新盲测的成绩。

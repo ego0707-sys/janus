@@ -2114,6 +2114,8 @@
     .ex-findings .ex-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:14px; }
     .ex-findings figure { margin:0; min-width:0; }
     .ex-findings .ex-single { margin-top:14px; display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:18px; }
+    .ex-findings.ex-evidence { margin-top:15px; }
+    .ex-findings.ex-evidence :is(.ex-pair,.ex-single) { margin-top:0; }
     .ex-shell .ex-turn .ex-shot {
       width:100%; height:clamp(160px,min(62cqw,25dvh),275px); display:flex; align-items:center; justify-content:center;
       position:relative; overflow:hidden; background:#eeeae3; padding:0; border-radius:11px; cursor:zoom-in;
@@ -5753,7 +5755,8 @@
         $("expand-file").multiple = !old;
         $("expand-file").accept = "image/jpeg,image/png,image/webp" + (old ? ",image/gif" : "");
         input.disabled = s.sending || openingHistory() || (s.ready && !old && !s.models.length);
-        input.placeholder = canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
+        input.placeholder = d.continuation?.supplement ? (canAttach() ? "补充说明、链接或截图" : "补充说明或链接") :
+          canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
         const sendButton = shell.querySelector("[data-expand-send]");
         sendButton.disabled = !canSend() || !(d.text.trim() || d.images.length || d.ids.length);
         $("ex-mode").textContent = old ? (s.memoryOnly ? "对话仅在本次访问分组，原服务仍沿用连续上下文。" : "对话在本机分组，原服务仍沿用连续上下文。") :
@@ -5825,9 +5828,15 @@
         if (preview.images.length === 1) showPhoto(preview.images[0]);
       }
       const discovery = m => !legacy() && m?.discovery === true && m.needsSearch === true && !member(m);
+      // Only a completed server reply can replace the legacy findings summary.
+      // A decision may be based entirely on the member's materials.
+      const completed = m => !legacy() && m && !member(m) && m.kind!=="error" && typeof m.text==="string" && !!m.text.trim();
+      const decisionReply = m => ["hold","exclude","accept"].includes(m?.decision?.status) && completed(m);
+      const finalReply = m => decisionReply(m) || (m?.synthesized===true && completed(m));
+      const evidenceReply = m => discovery(m) || finalReply(m);
       const words = a => rows(a).filter(v => typeof v === "string" && v.trim());
       const judgment = (m, index) => rows(m.feedback).find(f => f.index === index && Object.hasOwn(feedbackLabels, f.decision));
-      const intents = {exact:"原话精查", explore:"探索变体", trace:"追溯原帖", other:"调查计划"};
+      const intents = {exact:"原话精查", explore:"探索变体", trace:"追溯原帖", decision:"收录判断", other:"调查计划"};
       function planHtml(m) {
         const plan = m.investigation;
         if (!plan || !Object.hasOwn(intents,plan.intent)) return "";
@@ -5852,11 +5861,15 @@
           ${plan.stopReason ? `<p><strong>本轮进度</strong>${esc(plan.stopReason)}</p>` : ""}</div>`;
       }
       function focusHtml(m) {
-        if (!discovery(m)) return "";
+        if (!evidenceReply(m)) return "";
         const exp = m.experience || {}, skills = words(exp.skills);
         const lessons = rows(exp.lessons).filter(f => Object.hasOwn(feedbackLabels, f.decision) && f.reason);
         const group = (name, list) => list.length ? `<dt>${name}</dt>${list.map(v => `<dd>${esc(v)}</dd>`).join("")}` : "";
-        const basis = group("判断依据", words(m.criteria)) + group("排除条件", words(m.exclusions)) +
+        const cited = decisionReply(m) ? words(m.decision.references) : [];
+        const edition = cited.length && /^intake-(\d+)\.(team|public)$/.exec(m.decision.policyVersion || "");
+        const official = group("收录口径",cited) + (edition ?
+          group("口径版本",[(edition[2]==="team"?"团队版":"公开版")+" · 第 "+edition[1]+" 版"]) : "");
+        const basis = official + group(decisionReply(m)?"核查条件":"判断依据", words(m.criteria)) + group("排除条件", words(m.exclusions)) +
           group("团队经验", skills) + group("参考过的个人反馈", lessons.map(f =>
             [feedbackLabels[f.decision], f.title, f.reason].filter(Boolean).join(" · ")));
         const references = [skills.length && skills.length + " 条团队经验", lessons.length && lessons.length + " 条个人反馈"].filter(Boolean);
@@ -5869,7 +5882,7 @@
         return m.focus || context.length ? `<div class="ex-focus"><p>${title}</p></div>` : "";
       }
       function trailsHtml(m) {
-        if (!discovery(m)) return "";
+        if (!evidenceReply(m)) return "";
         const trails = rows(m.trails).filter(t => Object.hasOwn(trailKinds, t.kind) && t.query);
         if (!trails.length) return "";
         const directions = [...new Set(trails.map(t => trailKinds[t.kind]))].join("、");
@@ -5881,14 +5894,18 @@
         }).join("")}</details>`;
       }
       function reviewActions(m, index) {
-        if (!discovery(m) || typeof m.runId !== "string" || !/^[a-f0-9]{32}$/.test(m.runId)) return "";
+        const supplement = index===-1 && decisionReply(m);
+        if (supplement && words(m.decision.ruleIds).includes("protected")) return "";
+        if ((!discovery(m) && !supplement) || !browserId(m.runId)) return "";
         const key = m.runId + ":" + index, whole = index === -1, saved = judgment(m, index);
         const button = (action, label, title) =>
           `<button type="button" data-ex="${action}" data-value="${key}" title="${title}" aria-label="${title}">${label}</button>`;
         const review = saved ? button("review", "已" + feedbackLabels[saved.decision] + " · 修改", "修改或撤回反馈") :
           whole ? button("review", "反馈本轮", "反馈整轮调查结果") :
           button("keep", "采纳", "采纳这条来源，值得继续关注") + button("exclude", "排除", "排除这条来源");
-        return `<div class="ex-actions">${review}${button("continue", icon("follow") + "接着查", whole ? "沿本轮发现接着查" : "沿这条来源接着查")}</div>`;
+        const follow = supplement ? button("continue",icon("follow")+"补充证据","为本轮判断补充证据") :
+          button("continue",icon("follow")+"接着查",whole ? "沿本轮发现接着查" : "沿这条来源接着查");
+        return `<div class="ex-actions">${discovery(m)?review:""}${follow}</div>`;
       }
       function wordingHtml(m, comments=false) {
         // A quotation in a report is a lead. It never authorizes citations in the answer.
@@ -6413,11 +6430,13 @@
       // Older replies could include failed assessments and inaccessible search
       // results as sources. Keep their checks, never promote them to findings.
       function resultRows(m) {
-        const all=sourceRows(m);
-        if (!discovery(m)) return all;
+        const all=sourceRows(m), direct=finalReply(m);
+        if (!direct && !discovery(m)) return all;
         const checks=rows(m.checks).filter(c=>c.stage==="inspect");
         return all.filter(({item})=>{
           if (["unrelated","topic_only"].includes(item.matchKind)) return false;
+          if (direct && (!externalUrl(item.url) || !(item.verified===true || item.originalSeed===true ||
+              sourceExcerpt(item) || evidenceRef(m,item) || pictureReview(item)?.text))) return false;
           if (item.kind!=="pending") return true;
           const status=checks.find(c=>c.query===item.url)?.status;
           return status!=="failed" && (status!=="restricted" || !!sourceExcerpt(item) || !!pictureReview(item));
@@ -6455,7 +6474,7 @@
         Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex>=0 && item.evidenceIndex<3;
       const pageChanges = {...pictureChanges,frame:"疑似其他帧",uncertain:"差异待核",none:""};
       function pagePictures(m,item) {
-        if (!Array.isArray(item.extraPictures) || !discovery(m) || m.kind==="error" ||
+        if (!Array.isArray(item.extraPictures) || !evidenceReply(m) || m.kind==="error" ||
             !evidenceRef(m,item) || !externalUrl(item.url) || !browserId(s.active?.id)) return [];
         const question=s.messages[s.messages.indexOf(m)-1];
         if (!question || !member(question) || question.runId!==m.runId) return [];
@@ -6499,7 +6518,7 @@
       // Only prefetch the most recent complete member/reply pair, never a remote URL.
       function prepareEvidence() {
         const m=s.messages.at(-1), question=s.messages.at(-2);
-        if (!s.ready || s.loading || s.pending || s.sending || !m || !discovery(m) || m.kind==="error" ||
+        if (!s.ready || s.loading || s.pending || s.sending || !m || !evidenceReply(m) || m.kind==="error" ||
             !question || !member(question) || question.runId!==m.runId || !browserId(s.active?.id) ||
             !resultRows(m).some(({item})=>evidenceRef(m,item) && externalUrl(item.url))) return;
         if (s.evidence?.runId===m.runId) return;
@@ -6581,7 +6600,7 @@
           <div class="ex-links">${link(item.url,where+" · "+(verified?"查看原帖":"查看原页"))}
             ${item.originUrl ? link(item.originUrl,"查看来源") : ""}${photo}</div>`;
         const notes=`${comparison}
-          ${excerpt ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
+          ${excerpt && !(finalReply(m) && m.text.includes(excerpt)) ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
           ${reviewHtml(item)}
           ${!hasPicture && evidenceRef(m,item) ? attachment(item.evidenceRunId,item.evidenceIndex) : ""}
           ${more.length ? `<details><summary>${quote!==excerpt?"原文与关联依据":"关联依据"}</summary>${more.map(v=>`<p>${esc(v)}</p>`).join("")}</details>`:""}
@@ -6605,9 +6624,13 @@
         }
         return {counts,incomplete:counts.length>0 && !misses && !pages.some(c=>c.status==="hit")};
       }
-      function findings(m) {
-        if (!discovery(m) || m.kind==="error") return;
-        const candidates=resultRows(m).filter(({item})=>externalUrl(item.url));
+      function findings(m,sources) {
+        if (!evidenceReply(m) || m.kind==="error") return;
+        const direct=finalReply(m);
+        const available=r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
+          (s.evidence.loading || s.evidence.images[r.item.evidenceIndex]);
+        if (direct && !sources.some(available)) return;
+        const candidates=sources.filter(({item})=>externalUrl(item.url));
         const count=kind=>{
           const matching=candidates.filter(({item})=>item.kind===kind);
           if (!["original","trace"].includes(kind)) return matching.length;
@@ -6648,9 +6671,7 @@
         const priority=item=>rank(item)<3 ? rank(item) : proof(item) ? 3 : 4;
         candidates.sort((a,b)=>priority(a.item)-priority(b.item) || proof(b.item)-proof(a.item) || rank(a.item)-rank(b.item));
         const used=new Set();
-        const available=r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
-          (s.evidence.loading || s.evidence.images[r.item.evidenceIndex]);
-        const pictures=candidates[0] && available(candidates[0]) ?
+        const pictures=direct ? candidates.filter(available).slice(0,2) : candidates[0] && available(candidates[0]) ?
           candidates.filter(r=>priority(r.item)===priority(candidates[0].item) && available(r)).slice(0,2) : [];
         let gallery="";
         if (pictures.length) {
@@ -6665,6 +6686,7 @@
             return `<figure${pair?"":' class="ex-single"'}>${evidenceShot(m,r.item)}<figcaption>${caption}${seed?"":notes}</figcaption></figure>`;
           }).join("")}</div>${sharedNotes}`;
         }
+        if (direct) return gallery ? {used,html:`<section class="ex-findings ex-evidence" aria-label="原页图证">${gallery}</section>`} : undefined;
         const text=candidates.filter(r=>!used.has(r.index) && (!(originals || traced) || r.item.verified===true ||
           r.item.kind==="topic")).slice(0,pictures.length ? 1 : 2).map(r=>{
           used.add(r.index);
@@ -6675,10 +6697,10 @@
           ${counts.length ? `<p class="ex-counts">${counts.join(" · ")}</p>` : ""}
           ${gallery}${text}</section>`};
       }
-      function details(m, shown) {
+      function details(m, all, shown) {
         const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
         // Keep the original array index even when an incomplete history row is skipped.
-        const sources = resultRows(m).filter(({index})=>!shown?.has(index));
+        const sources = all.filter(({index})=>!shown?.has(index));
         const block = (title, items, renderRow, note = "") => items.length ? `<details><summary>${title} · ${items.length}${note}</summary>${items.map(renderRow).join("")}</details>` : "";
         const reviewed = sources.filter(({index}) => judgment(m, index)).length;
         const note = discovery(m) ? " 条 · " + (reviewed ? "已反馈 " + reviewed + " 条" : "逐条反馈或追查") : "";
@@ -6710,7 +6732,7 @@
         return {remaining,record};
       }
       const member = m => m.role === "member" || m.role === "user";
-      const textOf = m => String(m?.body || m?.text || "").trim();
+      const textOf = m => finalReply(m) ? m.text.trim() : String(m?.body || m?.text || "").trim();
       function turn(m, i) {
         if (member(m)) {
           const keys = rows(m.clueIds).map(clue).filter(Boolean);
@@ -6725,30 +6747,35 @@
         // Past replies keep their own returned model, even after an alias changes.
         const version = rawModel(m.model) || rawModel(m.requestedVersion);
         const title = formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
-        const verified = resultRows(m).map(r=>r.item).filter(item => item.verified === true || item.originalSeed === true || item.kind === "topic");
-        const urls = verified.map(item => item.url);
-        const citations = verified.slice(0,5).map((item, index) => {
+        const direct=finalReply(m), sources=resultRows(m), found=findings(m,sources);
+        const verified = sources.filter(({item}) => item.verified === true || item.originalSeed === true || item.kind === "topic");
+        const urls = verified.map(({item}) => item.url);
+        const citations = verified.slice(0,5).map(({item,index}, i) => {
+          if (direct && (found?.used.has(index) || m.text.includes(item.url))) return "";
           try {
             const host = new URL(item.url).hostname.replace(/^www\./, "");
-            return link(item.url, (index + 1) + " · " + (item.platform || host));
+            return link(item.url, (i + 1) + " · " + (item.platform || host));
           } catch { return ""; }
         }).join("");
-        const found = findings(m);
-        const {remaining,record}=details(m,found?.used);
+        const {remaining,record}=details(m,sources,found?.used);
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
-        const answer = `<div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
+        const answer = `<div class="ex-markdown${error ? " ex-error" : ""}"${direct?" data-ex-final":""}>${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
         const counts=error && discovery(m) ? checkSummary(m).counts : [];
         const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
-        const fold=found || (error && discovery(m) && record);
-        const evidence=remaining+(fold ? "" : record);
-        const summary=fold ? `<details class="ex-summary"><summary>${found?"查看完整答复与调查依据":"查看调查依据"}</summary>${found?answer:""}${focusHtml(m)}${record}</details>` : "";
+        const foldAnswer=found && !direct, focus=focusHtml(m);
+        const fold=foldAnswer || direct || (error && discovery(m) && record);
+        const wording=wordingHtml(m)+wordingHtml(m,true);
+        const evidence=remaining+(fold ? "" : record)+(direct && wording ? `<details><summary>查看摘录</summary>${wording}</details>` : "");
+        const summary=fold && (foldAnswer || focus || record) ?
+          `<details class="ex-summary"><summary>${foldAnswer?"查看完整答复与调查依据":"查看调查依据"}</summary>${foldAnswer?answer:""}${focus}${record}</details>` : "";
+        const main=direct ? answer+(found?.html || "") : found ? found.html : status+(fold?"":focus)+answer;
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
-          ${found ? found.html : status+(fold?"":focusHtml(m))+answer}
-          ${wordingHtml(m)}${wordingHtml(m,true)}${browserHtml(m)}
+          ${main}
+          ${direct?"":wording}${browserHtml(m)}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
           ${summary}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
@@ -6791,7 +6818,7 @@
           // A long completed answer should start in view. Never move a reader who scrolled up.
           const reply = log.lastElementChild;
           if (!waiting && reply && reply.offsetHeight > box.clientHeight * .8 &&
-              ((!scroll && wasWaiting && !wasStreaming) || ((scroll || wasWaiting) && reply.querySelector(".ex-findings")))) {
+              ((!scroll && wasWaiting && !wasStreaming) || ((scroll || wasWaiting) && reply.querySelector(".ex-findings,[data-ex-final]")))) {
             box.scrollTop += reply.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
           } else box.scrollTop = box.scrollHeight;
         }
@@ -6802,7 +6829,7 @@
         $("ex-attachments").innerHTML = d.images.map((img, i) =>
           `<div class="ex-chip"><button type="button" data-ex="zoom" data-value="${i}" class="ex-thumb"><img src="${esc(img.data)}" alt="截图 ${i+1}"/></button>${btn("remove","close","移除图片","ex-icon",i)}</div>`).join("") +
           d.ids.map(id => `<div class="ex-chip"><span class="ex-clip">${esc(id)} · ${esc(clue(id)?.title || "")}</span>${btn("unpick","close","移除线索","ex-icon",id)}</div>`).join("") +
-          (d.continuation ? `<div class="ex-chip"><span class="ex-clip">接着查 · ${esc(d.continuation.title)}</span>${btn("detach-source","close","取消接续调查")}</div>` : "");
+          (d.continuation ? `<div class="ex-chip"><span class="ex-clip">${d.continuation.supplement?"补证":"接着查"} · ${esc(d.continuation.title)}</span>${btn("detach-source","close","取消接续调查")}</div>` : "");
         updateControls();
       }
       function resize() {
@@ -6836,15 +6863,18 @@
         const match = /^([a-f0-9]{32}):(-1|0|[1-9]\d*)$/.exec(key);
         if (!match) return;
         const runId = match[1], index = Number(match[2]), whole = index === -1;
-        const m = s.messages.find(row => discovery(row) && row.runId === runId);
-        if (!m || (!whole && (!Array.isArray(m.sources) || !m.sources[index]))) return;
+        const m = s.messages.find(row => row.runId===runId && (discovery(row) ||
+          (action==="continue" && whole && decisionReply(row))));
+        if (!m || (!whole && !resultRows(m).some(r=>r.index===index))) return;
+        const supplement=whole && decisionReply(m);
         const item = m.sources?.[index];
-        const title = whole ? m.focus || "整轮调查" : item.title || item.platform || item.url || "来源 " + (index + 1);
+        const title = whole ? m.focus || (supplement?"本轮判断":"整轮调查") : item.title || item.platform || item.url || "来源 " + (index + 1);
         const threadId = s.active.id;
         if (action === "continue") {
-          const d = draft(), prompt = whole ? "沿这轮发现继续查。" : "沿这条来源继续查。";
+          const d = draft(), prompt = supplement ? "" : whole ? "沿这轮发现继续查。" : "沿这条来源继续查。";
+          if (d.continuation?.useBrowserReport) return notice("请先取消站内材料引用。");
           if (!d.text.trim() || d.text === d.continuation?.prompt) d.text = prompt;
-          d.continuation = { threadId, runId, index, title, prompt };
+          d.continuation = { threadId, runId, index, title, prompt, supplement };
           d.requestId = "";
           notice();
           syncDraft();

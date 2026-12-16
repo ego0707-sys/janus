@@ -37,6 +37,8 @@ const intents = {
   exact:["exact","covers","source"],
   explore:["comments","cross","visuals","covers","source"],
   trace:["source","exact","visuals","cross"],
+  decision:["source","visuals"],
+  analysis:[],
   other:[]
 };
 const nameMatches = (text,actions) => actions.some(a => methods[a]?.cue.test(text));
@@ -104,7 +106,7 @@ function transferable(skill,actions,intent) {
     const browse=/^(?:去|先|再|看看|翻看|翻|浏览|挑选|选取|检查|查看|几个|不同|的|视频|作品|热评|评论区|评论|留言|站外|转帖|境外|平台|搜索|结果页|封面|主图)+$/;
     return generic.test(title) || browse.test(title) || (title.length<16 && generic.test(skill.description+" "+skill.markdown));
   }
-  if (intent==="trace") return actions.includes("source");
+  if (intent==="trace" || intent==="decision") return actions.includes("source");
   return intent==="exact" && (actions.includes("exact") || actions.includes("covers"));
 }
 
@@ -155,7 +157,7 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
     const revision=createHash("sha256").update(JSON.stringify(skill)).digest("hex").slice(0,20);
     const {kept,excluded}=reviewCounts(entries,revision,intent);
     const reason=named ? "本轮材料提到了该方法" : transfer ?
-      {explore:"可用于发现与原表达不同的说法",trace:"可用于从现有材料回查原帖",exact:"已提供原话，适合直接查找同款"}[intent] :
+      {explore:"可用于发现与原表达不同的说法",trace:"可用于从现有材料回查原帖",decision:"只核对影响收录判断的原始证据",exact:"已提供原话，适合直接查找同款"}[intent] :
       "方法与这次线索中的具体特征相符";
     const stop=methods[actions[0]].stop;
     const strategy={actions,reason,stop};

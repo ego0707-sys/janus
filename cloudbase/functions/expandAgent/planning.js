@@ -9,11 +9,29 @@ const negative = /(?:别|无需|不必|不要|不许|不用|禁止|请勿|暂不
 const restricted = /(?:只|仅)(?:要|看|找|搜|查|核对|核实|追查)?(?:原帖|原图|出处|原文|正文|同图)|(?:不要|不看|不查|不搜|别找|排除|无需|不需要)(?:再|找|看|搜|查)?(?:扩线|变体|其他|其它|类似|同款)/;
 const alternatives = /(?:其它|其他|更多|别的|不同|类似|同类|相似|同款|新的?|另[一外]种)(?:的)?(?:话术|文案|表达|说法|措辞|表述|评论|留言|回复|配文|台词|段子|梗图|图片|配图|表情包|版本|形式|变体|玩法|手法|表现形式)|(?:查|搜|扩|找|追踪|还有)(?:找|查|搜|一找|一下|哪些|没有|什么)?(?:变体|二创|改编|改图)|还(?:能|有)怎么(?:说|写|改)|换(?:个|种|了哪些)说法|还有(?:哪些|什么|没有|谁)(?:不同|别的|在用|在说|怎么|其他)?(?:话术|文案|表达|说法|梗|配文|评论|版本|讲法|变体)|(?:同一|同个|这[件个]).{0,14}(?:怎么说|怎么写|怎么评论|不同表述|不同说法|抽样)|(?:抽样|抽查).{0,12}(?:评论|回复|画面|配图|作品)|(?:网友|大家|评论区).{0,4}怎么(?:说|写|看|评)/;
 const trace = /溯源|出处|追溯|来源|原帖|原贴|原图|原视频|原作品|原文链接|原始发布|首发|最早发布/;
+// Descriptions and hypothetical deliverables are not orders to use a tool.
+// In particular asking how to write an on-site query neither requests
+// running it nor confines the whole investigation to that site.
+const proposedTerms = /(?:站内|平台内|站外)?(?:搜索词|搜词|检索词|查询词|关键词|检索式|搜索语句)(?=(?:应当|应该|该|要|可以|能|请|通常|一般|是|为)*(?:怎么|如何|怎样|哪些|什么|写法|建议|方案|示例))|(?:怎么|怎样|如何|给出|提供|拟定|推荐|建议|列出|设计|生成|写出|拟|写)(?:给我|一个|几个|一组|合适的|可用的|的|好|出|写|拟|选|用|搜|查|设计)*(?:站内|平台内|站外)?(?:搜索词|搜词|检索词|查询词|关键词|检索式|搜索语句)/gu;
+const missingOriginal = /(?:没有|未|不|缺少|缺失|无|没)(?:能|再|另|提供|带|附上?|上传|找到|看到|取得|拿到|给出|看到过|保存|给|贴出|贴|任何|该|这张|的)*(?:原图|原帖|原贴|原视频|原文链接)|(?:原图|原帖|原贴|原视频|原文链接)(?:暂时|尚)?(?:未附|未提供|缺失|没有|缺少|不可用|不详)/gu;
+const platformName = "X|twitter|推特|微博|小红书|抖音|快手|B站|哔哩哔哩|微信|公众号|知乎|豆瓣|贴吧|YouTube|Instagram|Reddit|Facebook";
+const declaredPlatform = new RegExp("(?:发布平台|来源平台|原发平台|线索来源|发布于|首发于)(?:[：:]|是|为)?("+platformName+")(?![a-z])","i");
+const platformLabel = new RegExp("(?:平台|来源|来自)(?:[：:]|是|为)?("+platformName+")(?![a-z])","i");
+const publishing = new RegExp("("+platformName+")(?![a-z])(?:上|的|上发|公开)*(?:账号|用户|博主|发帖|发文|发布了|有人发|有人发布)","i");
+const sourceOf = material => declaredPlatform.exec(material)?.[1] || publishing.exec(material)?.[1] ||
+  platformLabel.exec(material)?.[1];
+const choice = /(?:是否|应不应|应否|能不能|可不可以|要不要|该不该|需不需要|值不值得|应当|应该|应|该|要|需要|能否|可否|值得|符合|判定|判断|决定|建议|考虑|适合|够不够|达到|满足).{0,16}(?:收录|纳入|交回|建组|入库|建档|报送|归入.{0,6}风险)|(?:收录|纳入|交回|建组|入库|建档|报送)(?:吗|不|与否|还是|判断|判定|建议|标准|条件|口径)|收不收|(?:能|可以|值得|该|要|应)收吗|收录.{0,5}理由|归入哪.{0,4}风险领域/;
+const directTrace = /溯源|追溯|(?:查|搜|找|核对|核实|验证|确认|回查|追查|复核|定位|打开|看|核验|追查).{0,15}(?:原帖|原贴|原图|出处|来源|发布页|原始发布|首发|原文链接|原视频|链接)|(?:原帖|原图|来源|出处).{0,8}(?:在哪|哪里|是什么|能否查|是否属实|是否真实)/;
+const editorial = /^(?:请|帮我|请你|麻烦|只|仅|先)*(?:改写|翻译|润色|解释一下|解释|举例说明|写一段|拟写|拟定|重写)|(?:改写|翻译|润色)(?:为|成|这段|这句)/;
+function requestText(text) {
+  return unquote(text).normalize("NFKC").replace(/\s+/gu,"").replace(proposedTerms,"")
+    .replace(/站内(?=(?:搜索|检索|查询|关键)词)/gu,"");
+}
 
 // Scope belongs to the member. A method, model proposal or article cannot
 // grant permission to add an outside platform, including during follow-up.
 function scopeOf(input,targets=[]) {
-  const clean = text => unquote(text).normalize("NFKC").replace(/\s+/gu,"");
+  const clean = requestText;
   const request = clean(input.text);
   const across = /跨平台|其他平台|其它平台|不限平台|各个平台|全网/.test(request) &&
     !/(?:不|别|禁止|请勿|无需|排除|跳过|勿).{0,6}(?:跨平台|其他平台|其它平台|全网)/.test(request);
@@ -58,14 +76,12 @@ function requestedPhrase(text) {
   return q;
 }
 
-function classify(input,selected) {
-  const text = String(input.text || "").trim();
-  const request = unquote(text).replace(/\s+/gu,"");
+function searchIntent(text,request,selected,browserEvidence) {
   const broad = /(?:跨平台|多个平台|其他平台|其它平台|全网).{0,14}(?:扩线|追查|查找|找找|变体|转述|转发|转载|怎么传)|(?:扩线|追查|查找).{0,8}(?:跨平台|其他平台|其它平台)/.test(request);
   const expanding = !restricted.test(request) && (alternatives.test(request) || broad);
   // "搜给定原话找同款" is still a lookup. "找同一事件的其他说法"
   // remains open-ended even when an example was supplied.
-  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || input.browserEvidence?.length) return {intent:"explore"};
+  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || browserEvidence) return {intent:"explore"};
   if (lookup.test(request) && !negative.test(request) &&
       !/https?:\/\/|(?:截图|图片|照片|链接).{0,8}(?:核对|溯源|查找|原帖)/i.test(text)) {
     const fromSeed = /(?:用|拿|按|根据|以|这条|所选).{0,25}(?:原话|原句|原文|文案|这句话)/u.test(request) &&
@@ -79,6 +95,47 @@ function classify(input,selected) {
   }
   if (expanding) return {intent:"explore"};
   return {intent:trace.test(request) ? "trace" : "other"};
+}
+
+function classify(input,selected) {
+  const text=String(input.text || "").trim();
+  const prior=input.continuation;
+  const plain=requestText(text);
+  const request=plain.replace(missingOriginal,"");
+  const seed=requestText(prior?.seedText);
+  const inherited=!!prior && (prior.decision===true || choice.test(seed)) &&
+    !/换个?话题|新线索|另查|另作|另一个|不(?:再|用|要)(?:判断|考虑|收录|建组|交回|沿用)/.test(plain);
+  const sourcePlatform=sourceOf(plain) || (inherited && (prior.sourcePlatform || sourceOf(seed)));
+  const materialOnly=/(?:只|仅)(?:依据|根据|基于|参考)(?:所给|题面|题干|现有|已有|当前|上述|这些|给定|给出|已知|本次|材料|文字|说明|截图|描述)|只做(?:分析|判断)|不要(?:查证|核实|溯源)/.test(plain);
+  const drafting=plain!==unquote(text).normalize("NFKC").replace(/\s+/gu,"");
+  const asks=choice.test(plain.replace(/(?:已经|是否已|此前已|之前已|有没有|有无|曾经|曾被|已被|已)收录/g,"")) || inherited;
+  if (/^(?:请问|请教)?(?:什么是|解释|如何理解|如何判断|怎样判断|怎么判断|介绍).{0,16}(?:收录|建组|交回)/.test(plain) &&
+      !/这条|这个|这张|这则|这份|该条|上面|以下/.test(plain)) return {intent:"analysis"};
+  if (editorial.test(request) && !/(?:同时|并|再|然后)(?:请|帮我)?(?:查|搜|找|判断|核实|溯源)/.test(request))
+    return {intent:"analysis"};
+  if (asks) {
+    // Keep an explicit second task. A clause about what to do if admitted
+    // does not independently authorize searches, sampling or a handoff.
+    const actions=text.split(/[。！？!?；;\n]/).filter(t=>
+      !/(?:如果|假如|假设|若|倘若|一旦|要是).{0,20}(?:收录|交回|建组|入库|纳入|报送)/.test(t) &&
+      !/(?:不要|无需|别|禁止|不用|不必)(?:再|去|继续|另外)*(?:查|找|搜|核实|溯源|扩线)/.test(t)).join("\n");
+    const task=requestText(actions).replace(missingOriginal,"");
+    const trace=directTrace.test(task);
+    const extra=searchIntent(actions,task,selected,false);
+    const explicitPhrase=/(?:搜索?|检索|查询)(?:一下|关键词|原话|原句|精确|[:：\s])*[“「『‘"]|用.{0,8}原话/.test(actions);
+    const combined=!materialOnly && (extra.intent==="explore" ||
+      (extra.intent==="exact" && (explicitPhrase || (!trace && /(?:搜|检索|查询)(?!索词|词|式)/.test(task)))));
+    return {...(combined?extra:{intent:"decision"}),decision:true,...(trace?{trace:true}:{}),
+      ...(combined && extra.intent==="explore"?{explore:true}:{}),
+      ...(sourcePlatform?{sourcePlatform}:{}),...(materialOnly?{materialOnly:true}:{})};
+  }
+  if (materialOnly || (drafting && !lookup.test(request) && !directTrace.test(request)) ||
+      /^(?:请|帮我|仅|只)*(?:分析|解读|总结|比较|对比)/.test(request) && !lookup.test(request) &&
+      !directTrace.test(request) && !/https?:\/\//i.test(text))
+    return {intent:"analysis"};
+  const result=searchIntent(text,request,selected,input.browserEvidence?.length);
+  if (result.intent==="trace" && sourcePlatform) result.sourcePlatform=sourcePlatform;
+  return result;
 }
 
 const allowed = new Set(["exact","covers","comments","visuals","cross","source"]);
@@ -98,10 +155,13 @@ const standard = [[3,5],[2,3]];
 const guided = [[3,5],[1,2],[1,1]];
 const expanded = [[3,5],[3,4],[2,3]];
 const exact = [[1,3]];
+const decision = [[2,3]];
 const goals = {
   exact:"核对用户提供的原话是否出现及其出处",
   explore:"发现同一事件或手法中的其他表达，保留可回查的出处",
   trace:"核对所给材料对应的原始发布页",
+  decision:"对照收录口径作出判断，只补查影响结论的原始证据",
+  analysis:"根据已给材料回答问题",
   other:"核对请求所需的公开证据"
 };
 function createInvestigation(intent,skills) {
@@ -110,8 +170,8 @@ function createInvestigation(intent,skills) {
     if (typeof skill?.name !== "string" || !skill.name.trim()) continue;
     for (const action of strategy(skill)?.actions || []) if (!methods.has(action)) methods.set(action,skill.name);
   }
-  let schedule = intent === "exact" ? exact : standard;
-  const ceiling = intent === "exact" ? exact : intent === "explore" ? expanded : guided;
+  let schedule = intent === "exact" ? exact : intent === "decision" ? decision : standard;
+  const ceiling = intent === "exact" || intent === "decision" ? schedule : intent === "explore" ? expanded : guided;
   const budget = {searches:0,pages:0,rounds:ceiling.length};
   for (const [queries,pages] of ceiling) { budget.searches+=queries; budget.pages+=pages; }
   const steps = [];
@@ -129,7 +189,7 @@ function createInvestigation(intent,skills) {
     budget, apply, has:action=>methods.has(action), record, finish,
     get rounds() {return schedule.length;},
     window(round) {return schedule[round];},
-    continueFromEvidence() {schedule=intent === "explore" ? expanded : guided;}
+    continueFromEvidence() {if (schedule===standard) schedule=intent === "explore" ? expanded : guided;}
   };
 }
 

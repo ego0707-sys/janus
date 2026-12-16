@@ -107,7 +107,7 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
     },
     modelTools:args=>{
       const tools=createModelTools({...args,fetch:fetcher});
-      for (const name of ["plan","assess","search","xSearch","imageSearch","readPicture"]){
+      for (const name of ["plan","assess","search","xSearch","imageSearch","readPicture","finalize","checkSurface"]){
         const run=tools[name];
         if(!run)continue;
         tools[name]=async data=>{

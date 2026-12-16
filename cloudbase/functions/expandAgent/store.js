@@ -3,7 +3,7 @@
 const { createHash, randomUUID } = require("node:crypto");
 const {cleanReport,browserEvidence} = require("./browser");
 const {createHandoff} = require("./handoff");
-const { wantsFollowup, continuation, lesson, staysOffline, seedIds } = require("./learning");
+const { wantsFollowup, addsEvidence, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
 const running = t => t.status === "queued" || t.status === "running";
@@ -23,7 +23,7 @@ async function removeOne(ref) {
   if (Number(result?.deleted) !== 1) throw Error("history record changed");
 }
 const validIndex = index => Number.isSafeInteger(index) && index >= -1;
-const reviewable = (r, index) => r?.reply?.discovery && r.reply.needsSearch &&
+const reviewable = (r, index) => r?.reply?.discovery && (r.reply.needsSearch || (index === -1 && r.reply.decision)) &&
   (index === -1 || !!r.reply.sources?.[index]);
 const canUseReport = (input,parent) => input.useBrowserReport && input.continueRunId === parent.id &&
   input.sourceIndex === -1 && input.web && parent.input.web && !staysOffline(input,parent) &&
@@ -32,6 +32,8 @@ const canUseReport = (input,parent) => input.useBrowserReport && input.continueR
 // Only a continuation on the same route can reuse saved search leads.
 // The owner's original history remains intact when switching topics/models.
 function modelHistory(runs, next) {
+  // Do not reintroduce a withheld prompt through history on a later topic.
+  runs=runs.filter(r=>!r.reply?.decision?.ruleIds?.includes("protected"));
   const allowed = new Set();
   for (const run of runs.slice().reverse()) {
     if (!next?.route || run.input.route !== next.route || run.input.model !== next.model) break;
@@ -207,12 +209,14 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (threadId ? !visible(t,uid) : t || await read(removed(tx,uid,tid))) return denied;
       if (t && running(t)) return { ok:false, error:"busy" };
       const link = {};
-      if (explicit || (t && wantsFollowup(input))) {
+      const follow=t && wantsFollowup(input);
+      if (explicit || follow || (t && addsEvidence(input))) {
         const parent = await read(doc(tx, "runs", input.continueRunId || t.runId));
         if (parent?.uid !== uid || parent.threadId !== tid || !parent.reply) return denied;
         if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
         if (input.useBrowserReport && !canUseReport(input,parent)) return {ok:false,error:"browser_unavailable"};
-        if (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId) {
+        if (parent.reply.decision || ((explicit || follow) &&
+            (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId))) {
           link.parentId = parent.id;
           link.rootId = parent.rootId || parent.id;
           link.seedIds = parent.seedIds || seedIds(parent.input);
@@ -514,8 +518,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (parent.reply.browserTask.textOnly) input.browserTextOnly = true;
     }
     input.clueIds = [...new Set([...input.clueIds,...root.input.clueIds])].slice(0,3);
-    if (!input.images.length && root.parts) {
-      if (root.input.route === input.route && root.input.model === input.model) input.images = await images(job.uid,root);
+    const material = parent.reply.decision ? [...chain].reverse().find(r=>r.parts) : root;
+    if (!input.images.length && material?.parts) {
+      if (material.input.route === input.route && material.input.model === input.model) input.images = await images(job.uid,material);
       else result.imageWithheld = true;
     }
     return result;
