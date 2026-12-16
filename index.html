@@ -2130,6 +2130,8 @@
     .ex-page-picture .ex-shot::after { font:15px/21px system-ui; width:21px; bottom:4px; right:4px; }
     .ex-turn .ex-page-picture > div { flex:1 1 112px; min-width:0; font-size:14px; overflow-wrap:anywhere; }
     .ex-page-picture small { line-height:1.55; }
+    .ex-turn .ex-image-review { margin:5px 0; white-space:pre-line; overflow-wrap:anywhere; }
+    .ex-turn .ex-image-review small { color:#785530; }
     .ex-pair figcaption { margin-top:9px; }
     .ex-findings .ex-pair + .ex-comparison { padding-top:12px; margin-top:12px; border-top:1px solid var(--rule); }
     .ex-findings .ex-record { margin-top:13px; padding-top:11px; border-top:1px solid var(--rule); }
@@ -5582,7 +5584,9 @@
             const kind=marked(sourceKinds,a.kind,a.verified===true?"已核实原帖":"待复核");
             record(kind,join(a.title,a.platform,a.publishedAt,a.relation,a.reason,externalUrl(a.url)));
             record("查阅时间",a.checkedAt);
-            record("原文摘录",a.evidence);
+            record("原文摘录",sourceExcerpt(a));
+            const review=pictureReview(a);
+            if (review) record("图文复核",join(review.label,review.text));
           }
           for (const a of rows(m.topics)) record("独立选题",join(a.title,a.reason,externalUrl(a.url)));
           for (const a of rows(m.wordingLeads)) record("站外转述，待复核",join(...words(a.phrases),externalUrl(a.url)));
@@ -5871,7 +5875,7 @@
         const directions = [...new Set(trails.map(t => trailKinds[t.kind]))].join("、");
         return `<details><summary>已查方向 · ${directions}</summary>${trails.map(t => {
           const round = Number.isSafeInteger(t.round) && t.round > 0 ? "第 " + t.round + " 轮 · " : "";
-          const origin = t.url && t.evidence ? `<p>${link(t.url, "追查依据")} 「${esc(t.evidence)}」</p>` : "";
+          const origin = t.url && t.evidence ? `<p>${link(t.url, t.fromHistory===true ? "此前对话的追查依据" : "追查依据")} 「${esc(t.evidence)}」</p>` : "";
           return `<div class="ex-trail"><b>${round}${trailKinds[t.kind]}</b>
             ${t.hypothesis ? `<p>${esc(t.hypothesis)}</p>` : ""}${origin}<small>检索词 · ${esc(t.query)}</small></div>`;
         }).join("")}</details>`;
@@ -6406,6 +6410,41 @@
 
       const sourceRows = m => Array.isArray(m.sources) ?
         m.sources.map((item,index)=>({item,index})).filter(row=>row.item && typeof row.item==="object") : [];
+      // Older replies could include failed assessments and inaccessible search
+      // results as sources. Keep their checks, never promote them to findings.
+      function resultRows(m) {
+        const all=sourceRows(m);
+        if (!discovery(m)) return all;
+        const checks=rows(m.checks).filter(c=>c.stage==="inspect");
+        return all.filter(({item})=>{
+          if (["unrelated","topic_only"].includes(item.matchKind)) return false;
+          if (item.kind!=="pending") return true;
+          const status=checks.find(c=>c.query===item.url)?.status;
+          return status!=="failed" && (status!=="restricted" || !!sourceExcerpt(item) || !!pictureReview(item));
+        });
+      }
+      const reviewLabels={
+        agreement:"单图复核一致 · 图中文字待人工确认", partial:"单图复核部分一致 · 仅保留一致文字",
+        conflict:"单图复核不一致 · 未采用图中文字", unverified:"单图复核未完成 · 未采用图中文字"
+      };
+      const reviewCode=code=>typeof code==="string" && Object.hasOwn(reviewLabels,code);
+      function pictureReview(item) {
+        if (!Object.hasOwn(item,"reviewStatus")) return;
+        const code=reviewCode(item.reviewStatus) ? item.reviewStatus : "unverified";
+        const text=["agreement","partial"].includes(code) && typeof item.imageText==="string" ? item.imageText.trim() : "";
+        return {label:reviewLabels[code],text};
+      }
+      function reviewHtml(item) {
+        const review=pictureReview(item);
+        return review ? `<div class="ex-image-review"><small>${review.label}</small>${esc(review.text)}</div>` : "";
+      }
+      function sourceExcerpt(item) {
+        const quote=typeof item.evidence==="string" ? item.evidence.trim() : "";
+        // New replies keep a legacy copy of OCR at the end of "evidence".
+        // Render reviewed lines only from imageText, once, apart from the page.
+        return Object.hasOwn(item,"reviewStatus") ?
+          quote.split(/(?:^|\n)原页配图文字（待人工复查）/)[0].trim() : quote;
+      }
       const sourceStatus = item => Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] :
         item.verified === true ? "已核实原帖" : "待复核";
       const imageMatch = {same:"画面相同",variant:"可能是变体",different:"画面不同",uncertain:"相似度待核"};
@@ -6437,7 +6476,9 @@
         return item.extraPictures.slice(0,2).map((pic,i)=>({pic,label:"页内附图 "+(i+2)})).filter(({pic},i)=>
           pic && typeof pic==="object" && !Array.isArray(pic) && evidenceRef(m,pic) &&
           pic.evidenceIndex===start+i && claims[pic.evidenceIndex]===1 &&
-          Object.keys(pic).every(k=>["evidenceRunId","evidenceIndex","imageText","change"].includes(k)) &&
+          Object.keys(pic).every(k=>["evidenceRunId","evidenceIndex","imageText","change","reviewStatus","imageHash"].includes(k)) &&
+          (!Object.hasOwn(pic,"imageHash") || (typeof pic.imageHash==="string" && /^[a-f0-9]{64}$/.test(pic.imageHash))) &&
+          (!Object.hasOwn(pic,"reviewStatus") || reviewCode(pic.reviewStatus)) &&
           typeof pic.imageText==="string" && pic.imageText.length<=100 &&
           typeof pic.change==="string" && Object.hasOwn(pageChanges,pic.change));
       }
@@ -6447,7 +6488,7 @@
           const question=s.messages[pos-1];
           if (!question || !member(question) || question.runId!==runId || member(m) || m.kind==="error" ||
               (m.runId && m.runId!==runId)) return false;
-          return sourceRows(m).some(({item})=>externalUrl(item.url) && item.evidenceRunId===runId &&
+          return resultRows(m).some(({item})=>externalUrl(item.url) && item.evidenceRunId===runId &&
             (item.evidenceIndex===index || pagePictures(m,item).some(({pic})=>pic.evidenceIndex===index)));
         });
       }
@@ -6460,7 +6501,7 @@
         const m=s.messages.at(-1), question=s.messages.at(-2);
         if (!s.ready || s.loading || s.pending || s.sending || !m || !discovery(m) || m.kind==="error" ||
             !question || !member(question) || question.runId!==m.runId || !browserId(s.active?.id) ||
-            !sourceRows(m).some(({item})=>evidenceRef(m,item) && externalUrl(item.url))) return;
+            !resultRows(m).some(({item})=>evidenceRef(m,item) && externalUrl(item.url))) return;
         if (s.evidence?.runId===m.runId) return;
         const entry=s.evidence={runId:m.runId,threadId:s.active.id,loading:true,images:[]}, n=epoch;
         void call("attachments",{runId:m.runId,evidence:true}).then(data=>{
@@ -6492,7 +6533,7 @@
           const text=pic.imageText?.trim(), change=pageChanges[pic.change];
           return `<div class="ex-page-picture">${shot}<div>
             <small>${label}${change?" · "+change:""}</small>
-            ${text ? `<small>单图识别 · 图中文字待复核</small>${esc(text)}` : ""}
+            ${reviewHtml(pic) || (text ? `<small>单图识别 · 图中文字待复核</small>${esc(text)}` : "")}
           </div></div>`;
         }).join("");
         return pictures ? `<div class="ex-page-pictures">${pictures}</div>` : "";
@@ -6530,7 +6571,7 @@
         const where=item.platform || new URL(item.url).hostname.replace(/^www\./,"");
         const meta=[engineName(item.engine),item.relation!=="待判定" && item.relation!==sourceStatus(item) && item.relation].filter(Boolean).join(" · ");
         const heading=item.title || where;
-        const quote=typeof item.evidence==="string" ? item.evidence.trim() : "";
+        const quote=sourceExcerpt(item);
         const first=quote.split(/\n原页配图文字/)[0].trim();
         const excerpt=first.length<=96 ? first : [...first].slice(0,95).join("")+"…";
         const more=[quote!==excerpt && quote,item.reason,reason].filter(Boolean);
@@ -6541,15 +6582,32 @@
             ${item.originUrl ? link(item.originUrl,"查看来源") : ""}${photo}</div>`;
         const notes=`${comparison}
           ${excerpt ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
+          ${reviewHtml(item)}
           ${!hasPicture && evidenceRef(m,item) ? attachment(item.evidenceRunId,item.evidenceIndex) : ""}
           ${more.length ? `<details><summary>${quote!==excerpt?"原文与关联依据":"关联依据"}</summary>${more.map(v=>`<p>${esc(v)}</p>`).join("")}</details>`:""}
           ${pagePicturesHtml(m,item)}
           ${reviewActions(m,index)}${saved?`<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>`:""}`;
         return {caption,notes};
       }
+      function checkSummary(m) {
+        const checks=rows(m.checks);
+        const pages=checks.filter(c=>c.stage==="inspect");
+        const attempts=pages.length ? pages : checks.filter(c=>c.stage==="search");
+        const counts=[];
+        const misses=attempts.filter(c=>c.status==="miss").length;
+        if (misses) counts.push("已查未命中 "+misses);
+        for (const status of ["restricted","failed"]) {
+          const events=checks.filter(c=>c.status===status);
+          if (!events.length) continue;
+          const stagesSeen=[...new Set(events.map(c=>Object.hasOwn(stages,c.stage)?stages[c.stage]:""))].filter(Boolean);
+          const stage=stagesSeen.length===1 && !attempts.includes(events[0]) ? stagesSeen[0]+" · " : "";
+          counts.push(stage+labels[status]+" "+events.length);
+        }
+        return {counts,incomplete:counts.length>0 && !misses && !pages.some(c=>c.status==="hit")};
+      }
       function findings(m) {
         if (!discovery(m) || m.kind==="error") return;
-        const candidates=sourceRows(m).filter(({item})=>externalUrl(item.url));
+        const candidates=resultRows(m).filter(({item})=>externalUrl(item.url));
         const count=kind=>{
           const matching=candidates.filter(({item})=>item.kind===kind);
           if (!["original","trace"].includes(kind)) return matching.length;
@@ -6558,16 +6616,14 @@
           return Number.isSafeInteger(reported) && reported>=0 ? Math.min(unique.size,reported) : unique.size;
         };
         const leads=[...rows(m.wordingLeads),...rows(m.commentLeads)].some(v=>externalUrl(v.url)&&words(v.phrases).length);
-        if (!candidates.length && !leads && !m.stats) return;
+        const summary=checkSummary(m);
+        // A prepared task or an old reply with no attempts is not a negative result.
+        if (!candidates.length && !leads && !summary.counts.length && !m.searchUsed && !m.stats?.searches) return;
         const originals=count("original"), traced=count("trace"), topics=count("topic"), pending=count("pending");
         const headline=originals ? `核实了 ${originals} 条新增样本` : traced ? `追溯到 ${traced} 条原帖` :
           topics ? `发现 ${topics} 条独立选题` : leads ? "找到相关表达，原帖待核" :
-          pending ? `${pending} 条线索待复核` : "暂无核实的新增样本";
+          pending ? `${pending} 条线索待复核` : !candidates.length && summary.incomplete ? "核查未完成，暂时无法判断是否有新增" : "暂无核实的新增样本";
         const reviewed=candidates.filter(r=>judgment(m,r.index)).length;
-        const inspected=rows(m.checks).filter(v=>v.stage==="inspect");
-        const attempts=inspected.length ? inspected : rows(m.checks).filter(v=>v.stage==="search");
-        const restricted=attempts.filter(v=>v.status==="restricted").length;
-        const failed=attempts.filter(v=>v.status==="failed").length;
         const counts=[
           !originals && (traced || topics || leads || pending) && "新增 0",
           originals && traced && `溯源 ${traced}`,
@@ -6575,20 +6631,27 @@
           (originals || traced || topics || leads) && pending && `待复核 ${pending}`,
           count("repost") && `转载 ${count("repost")}`,
           count("duplicate") && `已收录或重复 ${count("duplicate")}`,
-          restricted && `访问受限 ${restricted}`, failed && `执行失败 ${failed}`,
+          ...summary.counts,
           reviewed && `已反馈 ${reviewed} 条`
         ].filter(Boolean);
         // Keep feedback/continuation keys tied to their original source indices.
         const kinds=["original","trace","topic","pending","repost","duplicate","seed"];
         const rank=item=>kinds.includes(item.kind) ? kinds.indexOf(item.kind) : kinds.length;
-        // A readable passage is more useful than an inaccessible image-search
-        // result. Keep the unaltered source indexes for feedback and follow-up.
-        const proof=item=>(evidenceRef(m,item) && changeLabel(item.imageComparison) ? 6 : 0)+
-          (item.kind!=="pending" ? 0 : (evidenceRef(m,item)?2:0)+(item.evidence ? (/^原页配图文字/.test(item.evidence)?1:3) : 0));
-        candidates.sort((a,b)=>rank(a.item)-rank(b.item) || proof(b.item)-proof(a.item));
+        // Keep verified works ahead of supporting photos, even if the primary
+        // source only has text. Prefer quoted passages over bare search links.
+        const proof=item=>{
+          const quote=sourceExcerpt(item);
+          const visual=evidenceRef(m,item) && changeLabel(item.imageComparison);
+          return (visual?6:0)+(quote && !/^原页配图文字/.test(quote)?3:0)+
+            (quote || pictureReview(item)?.text ? 1:0)+(evidenceRef(m,item)?1:0);
+        };
+        const priority=item=>rank(item)<3 ? rank(item) : proof(item) ? 3 : 4;
+        candidates.sort((a,b)=>priority(a.item)-priority(b.item) || proof(b.item)-proof(a.item) || rank(a.item)-rank(b.item));
         const used=new Set();
-        const pictures=candidates.filter(r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
-          (s.evidence.loading || s.evidence.images[r.item.evidenceIndex])).slice(0,2);
+        const available=r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
+          (s.evidence.loading || s.evidence.images[r.item.evidenceIndex]);
+        const pictures=candidates[0] && available(candidates[0]) ?
+          candidates.filter(r=>priority(r.item)===priority(candidates[0].item) && available(r)).slice(0,2) : [];
         let gallery="";
         if (pictures.length) {
           const seed=catalogComparison(m,pictures[0].item);
@@ -6615,22 +6678,23 @@
       function details(m, shown) {
         const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
         // Keep the original array index even when an incomplete history row is skipped.
-        const sources = sourceRows(m).filter(({index})=>!shown?.has(index));
+        const sources = resultRows(m).filter(({index})=>!shown?.has(index));
         const block = (title, items, renderRow, note = "") => items.length ? `<details><summary>${title} · ${items.length}${note}</summary>${items.map(renderRow).join("")}</details>` : "";
         const reviewed = sources.filter(({index}) => judgment(m, index)).length;
         const note = discovery(m) ? " 条 · " + (reviewed ? "已反馈 " + reviewed + " 条" : "逐条反馈或追查") : "";
-        return block(shown?.size ? "其他来源与原页" : "来源与原页", sources, ({item,index}) => {
+        const remaining=block(shown?.size ? "其他来源与原页" : "来源与原页", sources, ({item,index}) => {
           const kind = sourceStatus(item);
           const extra = sourceExtras(item);
           const saved = discovery(m) && judgment(m, index);
           return `<div class="ex-source"><strong>${esc(kind)} · ${link(item.url, item.title || item.platform || "查看原页")}</strong>
             <small>${esc([item.platform, engineName(item.engine), item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
             ${extra.comparison}${esc(extra.reason)}${extra.photo}
-            <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
+            <p>${esc(sourceExcerpt(item))}</p>${reviewHtml(item)}<p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
             ${!legacy() && (m.runId ? evidenceRef(m,item) : item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0) ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
             ${pagePicturesHtml(m,item)}
             ${reviewActions(m, index)}${saved ? `<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>` : ""}</div>`;
-        }, note) + trailsHtml(m) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
+        }, note);
+        const record=trailsHtml(m) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
           block("目录比对，不计入新增", matches, item => {
             const id = item.id || item.clueId, c = clue(id);
             return `<div class="ex-source">${c ? ref(c.id) : esc([id,item.title].filter(Boolean).join(" · "))}
@@ -6643,6 +6707,7 @@
             const record = [round, stage, engineName(c.engine), query, esc(c.reason)].filter(Boolean).join(" · ");
             return `<p class="ex-check" data-status="${esc(c.status)}"><strong>${esc(status)}</strong>${record}</p>`;
           });
+        return {remaining,record};
       }
       const member = m => m.role === "member" || m.role === "user";
       const textOf = m => String(m?.body || m?.text || "").trim();
@@ -6660,7 +6725,7 @@
         // Past replies keep their own returned model, even after an alias changes.
         const version = rawModel(m.model) || rawModel(m.requestedVersion);
         const title = formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
-        const verified = rows(m.sources).filter(item => item.verified === true || item.originalSeed === true || item.kind === "topic");
+        const verified = resultRows(m).map(r=>r.item).filter(item => item.verified === true || item.originalSeed === true || item.kind === "topic");
         const urls = verified.map(item => item.url);
         const citations = verified.slice(0,5).map((item, index) => {
           try {
@@ -6669,18 +6734,23 @@
           } catch { return ""; }
         }).join("");
         const found = findings(m);
-        const evidence = details(m,found?.used);
+        const {remaining,record}=details(m,found?.used);
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         const answer = `<div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
-        const record = found ? `<details class="ex-summary"><summary>查看完整答复与调查依据</summary>${answer}${focusHtml(m)}</details>` : "";
+        const counts=error && discovery(m) ? checkSummary(m).counts : [];
+        const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
+        const fold=found || (error && discovery(m) && record);
+        const evidence=remaining+(fold ? "" : record);
+        const summary=fold ? `<details class="ex-summary"><summary>${found?"查看完整答复与调查依据":"查看调查依据"}</summary>${found?answer:""}${focusHtml(m)}${record}</details>` : "";
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
-          ${found ? found.html : focusHtml(m)+answer}
-          ${wordingHtml(m)}${wordingHtml(m,true)}${browserHtml(m)}${record}
+          ${found ? found.html : status+(fold?"":focusHtml(m))+answer}
+          ${wordingHtml(m)}${wordingHtml(m,true)}${browserHtml(m)}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
+          ${summary}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
