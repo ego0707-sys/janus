@@ -6466,7 +6466,7 @@
         const time=item.publishedAt ? "发布于 "+item.publishedAt : item.checkedAt ?
           "查阅于 "+((typeof formatBeijing==="function" && formatBeijing(item.checkedAt)) || item.checkedAt) : "";
         const where=item.platform || new URL(item.url).hostname.replace(/^www\./,"");
-        const meta=[engineName(item.engine),item.relation!==sourceStatus(item) && item.relation].filter(Boolean).join(" · ");
+        const meta=[engineName(item.engine),item.relation!=="待判定" && item.relation!==sourceStatus(item) && item.relation].filter(Boolean).join(" · ");
         const heading=item.title || where;
         const quote=typeof item.evidence==="string" ? item.evidence.trim() : "";
         const first=quote.split(/\n原页配图文字/)[0].trim();
@@ -6516,7 +6516,7 @@
           reviewed && `已反馈 ${reviewed} 条`
         ].filter(Boolean);
         // Keep feedback/continuation keys tied to their original source indices.
-        const kinds=["original","trace","topic","pending","repost","seed","duplicate"];
+        const kinds=["original","trace","topic","pending","repost","duplicate","seed"];
         const rank=item=>kinds.includes(item.kind) ? kinds.indexOf(item.kind) : kinds.length;
         // A readable passage is more useful than an inaccessible image-search
         // result. Keep the unaltered source indexes for feedback and follow-up.
