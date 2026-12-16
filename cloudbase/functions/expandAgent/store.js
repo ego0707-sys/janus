@@ -1,7 +1,7 @@
 "use strict";
 
 const { createHash, randomUUID } = require("node:crypto");
-const {cleanReport} = require("./browser");
+const {cleanReport,browserEvidence} = require("./browser");
 const { wantsFollowup, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
@@ -18,7 +18,7 @@ const reviewable = (r, index) => r?.reply?.discovery && r.reply.needsSearch &&
   (index === -1 || !!r.reply.sources?.[index]);
 const canUseReport = (input,parent) => input.useBrowserReport && input.continueRunId === parent.id &&
   input.sourceIndex === -1 && input.web && parent.input.web && !staysOffline(input,parent) &&
-  parent.reply.browserTask && parent.browserReport?.results?.length &&
+  parent.reply.browserTask && (parent.browserReport?.results?.length || parent.browserReport?.covers?.length) &&
   parent.input.route === input.route && parent.input.model === input.model;
 // Browser reports are shown in the owner's history but are not model history.
 const modelHistory = runs => messages(runs).map(({browserReport,...message})=>message);
@@ -221,7 +221,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
       const task=run.reply?.browserTask;
       if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
       const clean=cleanReport(report,task.bodyOnly,false,task.textOnly);
-      if (!clean || Buffer.byteLength(JSON.stringify(clean))>96000 ||
+      if (!clean || Buffer.byteLength(JSON.stringify(clean))>118000 ||
+          (task.mode==="exact" && (clean.results.length>3 || clean.coverStats?.seen>12)) ||
+          (clean.covers?.length && (!task.mode || !clean.queries?.length)) ||
           clean.queries?.some((q,i) => q !== (task.queries || [task.query])[i])) return invalid;
       if (run.browserReport) {
         return run.browserDigest===hash(clean) ? {ok:true,report:run.browserReport} : {ok:false,error:"conflict"};
@@ -300,8 +302,8 @@ function createStore(db, { now = Date.now, dailyLimit = 20 } = {}) {
     if (input.useBrowserReport) {
       if (!canUseReport(input,parent)) throw Error("unavailable report");
       const report = cleanReport(parent.browserReport,parent.reply.browserTask.bodyOnly,false,parent.reply.browserTask.textOnly);
-      if (!report?.results.length) throw Error("missing report");
-      input.browserEvidence = report.results;
+      if (!report || !(report.results.length || report.covers?.length)) throw Error("missing report");
+      input.browserEvidence = browserEvidence(report);
       if (parent.reply.browserTask.bodyOnly) input.browserBodyOnly = true;
       if (parent.reply.browserTask.textOnly) input.browserTextOnly = true;
     }

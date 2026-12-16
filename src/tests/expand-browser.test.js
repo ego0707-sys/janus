@@ -417,3 +417,45 @@ test("text-only tasks never preview, save or restore visual text, independently 
   assert.equal(Object.hasOwn(ordinary.local[0].body,"textOnly"),false);
   assert.match(ordinary.transcript(),/视频画面文字/);
 });
+
+test("one exact lookup persists cover-only excerpts, without claiming verified works or sending raw images",async()=>{
+  const browserTask={mode:"exact",query:"春风把云吹开",bodyOnly:false,urls:[]};
+  const cards={status:"restricted",results:[],queries:[browserTask.query],candidates:[{url,title:"重复链接"}],
+    covers:[{url,title:"晴天",text:"春风把云吹开 <b>待核</b>",verified:true,bytes:"private image"}],
+    coverStats:{seen:4,read:1,duplicates:1}};
+  const p=await open({message:{...saved,browserReport:undefined,browserTask},cap,request:()=>cards});
+  assert.match(p.transcript(),/只搜一次原话/);
+  await p.run("start");
+  assert.equal(p.local[0].body.mode,"exact");
+  assert.match(p.transcript(),/查看主图 4 张 · 读到文字 1 张 · 重复 1 张/);
+  assert.match(p.transcript(),/搜索主图文字 · 待核实.*&lt;b&gt;待核&lt;\/b&gt;/);
+  assert.doesNotMatch(p.transcript(),/私人|private image|重复链接|已核实原帖/);
+  await p.run("save");
+  const payload=cloudSaves(p)[0].data.report;
+  assert.equal(payload.covers.length,1);
+  assert.equal(payload.results.length,0);
+  assert.equal(payload.covers[0].verified,undefined);
+  assert.equal(payload.covers[0].bytes,undefined);
+  const reopened=await open({message:{...saved,browserTask,browserReport:payload},cap});
+  assert.match(reopened.transcript(),/据此追查/);
+  await reopened.run("follow");
+  assert.equal(reopened.el("expand-input").value,followPrompt);
+  const restricted=await open({message:{...saved,browserTask:{...browserTask,textOnly:true},browserReport:payload},cap});
+  assert.doesNotMatch(restricted.transcript(),/据此追查|搜索主图文字|查看主图 4 张/);
+});
+
+test("the selected search mode, comment excerpts and decision history are scoped and escaped",async()=>{
+  const message={...answer,needsSearch:true,discovery:true,browserTask:{...task,mode:"explore"},
+    investigation:{intent:"explore",goal:"不同表达",steps:[{action:"sample",reason:"不同来源的评论"},
+      {action:"pivot",reason:"发现新表达",query:"<svg>",url,evidence:"评论摘录"}],
+      appliedMethods:["先看回复"],stopReason:"未发现新信息"},
+    experience:{skills:["先看回复"],methods:[{name:"先看回复",actions:["comments"],reason:"方法适用",kept:1},
+      {name:"未采用的做法",actions:["cross"],reason:"无效说明"}]},
+    commentLeads:[{url,phrases:["<script>评论摘录"]}]};
+  const p=await open({message});
+  assert.match(p.transcript(),/探索变体.*采用的方法.*先看回复.*抽查评论.*采纳了 1 次.*不同来源的评论.*转向.*&lt;svg&gt;.*未发现新信息/s);
+  assert.match(p.transcript(),/原页评论摘录 · 关联待复核，不计新增.*&lt;script&gt;评论摘录/s);
+  assert.doesNotMatch(p.transcript(),/无效说明|<script>评论摘录/);
+  await p.run("start");
+  assert.equal(p.local[0].body.mode,"explore");
+});

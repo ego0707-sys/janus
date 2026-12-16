@@ -5,7 +5,8 @@ const path = require("node:path");
 const os = require("node:os");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
-const { validWork } = require("../functions/expandAgent/browser");
+const { createHash } = require("node:crypto");
+const { validWork, validQuery } = require("../functions/expandAgent/browser");
 
 // Build from the bundled source once per process. No image, URL or account
 // data is passed on the command line, written to disk or sent to an OCR service.
@@ -35,16 +36,19 @@ async function recognize(bytes,signal) {
 }
 
 function createVisualReader(ocr=recognize) {
-  return async function readVisuals(page,{url,bodyOnly,targets,signal,validateTarget}) {
+  return async function readVisuals(page,{url,query,bodyOnly,targets,signal,validateTarget,coverHashes}) {
     const results=[];
-    if (!validWork(url) || typeof validateTarget!=="function") return results;
+    const search=validQuery(query) && url==="https://www.douyin.com/search/"+encodeURIComponent(query);
+    if ((!validWork(url) && !search) || typeof validateTarget!=="function") return results;
     const matches=()=>{
       const u = new URL(page.url());
-      return !u.username && !u.password && u.origin+u.pathname===url && !u.searchParams.has("modal_id");
+      return !u.username && !u.password && u.origin+u.pathname===url && !u.searchParams.has("modal_id") &&
+        !["aweme_id","item_id"].some(k=>u.searchParams.getAll(k).some(id=>search || id!==url.split("/").pop()));
     };
     for (const target of targets.slice(0,5)) {
       const {kind,clip,position}=target;
-      if (!(kind==="image" || kind==="frame" || (kind==="commentImage" && !bodyOnly))) continue;
+      if (search ? kind!=="cover" || !validWork(target.url) :
+          !(kind==="image" || kind==="frame" || (kind==="commentImage" && !bodyOnly))) continue;
       if (!clip || ![clip.x,clip.y,clip.width,clip.height].every(Number.isFinite) ||
           clip.x<0 || clip.y<0 || clip.width<1 || clip.height<1 || clip.width*clip.height>8000000) continue;
       signal?.throwIfAborted();
@@ -53,10 +57,21 @@ function createVisualReader(ocr=recognize) {
       try {
         signal?.throwIfAborted();
         if (!matches() || !await validateTarget(target)) break;
+        // Deduplicate only identical rendered crops. Two distinct covers
+        // with the same slogan are still useful as separate candidates.
+        const digest=search && createHash("sha256").update(bytes).digest("hex");
+        if (search && coverHashes?.has(digest)) {
+          results.push({kind,position,duplicate:true});
+          continue;
+        }
         const text=await ocr(bytes,signal);
         signal?.throwIfAborted();
         if (!matches()) break;
-        if (text && !results.some(v=>v.kind===kind && v.text===text)) results.push({kind,position,text});
+        if (search) {
+          if (!await validateTarget(target)) break;
+          coverHashes?.add(digest);
+          results.push({kind,position,text});
+        } else if (text && !results.some(v=>v.kind===kind && v.text===text)) results.push({kind,position,text});
       } finally { bytes.fill(0); }
     }
     return results;

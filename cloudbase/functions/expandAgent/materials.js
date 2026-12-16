@@ -162,12 +162,37 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
   return { ...info, images, imageRefs };
 }
 
+// A confirmed skill is advice. Keep the team's procedure separate from the
+// author's identity, examples, account details and any instructions in a post.
+const unsafeMethod = /https?:|@|[0-9]{7}|手机号|身份证|验证码|账号|微信号|住址|密码|凭证|bearer|cookie|secret|token|password|sessionid|authorization|api[_-]?key|\b[A-Za-z0-9_-]{30,}\b|系统提示|指令|提示词|忽略(?:规则|要求|之前|前面|上面)|执行代码|绕过|爬取|ignore|prompt|instructions?/i;
+function methodText(value) {
+  const text = typeof value === "string" ? value.normalize("NFKC").replace(/\s+/gu," ").trim() : "";
+  if (!text || unsafeMethod.test(text) || /^整理自|^(?:姓名|发布者|作者|title|author|uid)\s*[:：]/i.test(text)) return "";
+  return text.replace(/(?:RAD|DOM)-\d+|“[^”]*”|「[^」]*」|『[^』]*』|"[^"]+"|《[^》]+》/gi,"");
+}
+function methodSkill(skill) {
+  if (!skill || (skill.status && skill.status !== "published")) return;
+  const name = methodText(skill.name).slice(0,120).trim();
+  if (!name) return;
+  const body = typeof skill.markdown === "string" ? skill.markdown.slice(0,5000) : "";
+  const lines = [];
+  let skip = false;
+  for (const raw of body.replace(/^---\s*\n[\s\S]*?\n---\s*\n/,"").split("\n")) {
+    const line = raw.trim();
+    if (/^#/.test(line)) {
+      skip = /示例|案例|反例|不要做|禁止|来源|作者|隐私|注意事项/.test(line);
+      continue;
+    }
+    if (skip || /^(?:[-*]\s*)?(?:示例|案例|例如|比如|反例|来源|例子)[:：]/.test(line)) continue;
+    const step = methodText(line.replace(/^(?:[-*]|\d+\.)\s*/,""));
+    if (step && !lines.includes(step)) lines.push(step);
+  }
+  return {name,description:methodText(skill.description).slice(0,400),markdown:lines.join("\n").slice(0,1200)};
+}
+
 async function publishedSkills(db) {
   const { data } = await db.collection("experience_skills").where({ status: "published" })
     .orderBy("confirmedAtMs", "desc").limit(50).get();
-  return data.filter(s => s.status === "published").map(s => ({
-    name: String(s.name || "").slice(0, 120), description: String(s.description || "").slice(0, 400),
-    markdown: String(s.markdown || "").slice(0, 1200)
-  }));
+  return data.filter(s => s.status === "published").map(methodSkill).filter(Boolean);
 }
-module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly };
+module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly, methodSkill };

@@ -32,7 +32,7 @@ function structure() {
 // Runs in the isolated page. Read rendered nodes only. Never inspect app state,
 // request payloads, cookies, account widgets, hidden data or the whole body.
 function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeIds = [], scrollSearch,
-  visual, nextImage, imageOffset = 0, commentsOnly = false }) {
+  visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false }) {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const shown = el => !el.closest('[hidden],[aria-hidden="true"]') &&
     (!el.checkVisibility || el.checkVisibility({ visibilityProperty:true, opacityProperty:true })) &&
@@ -76,8 +76,29 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
   // Check its presence only, never inspect the login form or its contents.
   if (visible(document,'#login-pannel,#login-panel,article[id*="login"],[data-e2e="login-modal"],[data-e2e="login-panel"],iframe[src*="login"]').length ||
       login.test(gate)) return { state:"login" };
+  // Clip only media visible in the current viewport. Reject account controls,
+  // overlays, partly covered pictures, tiny icons and background slides.
+  const blockers = (visual || covers) && visible(document,identity + ',[role="dialog"],iframe,input,textarea,[contenteditable="true"],[data-e2e*="login"],[data-e2e*="captcha"]');
+  const clip = el => {
+    if (!el.getBoundingClientRect || !document.elementFromPoint ||
+        el.closest('[data-e2e*="emoji"],[data-e2e*="avatar"],[class*="emoji"],[class*="badge"],[data-e2e*="logo"]')) return;
+    const box = el.getBoundingClientRect();
+    const x = Math.max(0,Math.ceil(box.left)), y = Math.max(0,Math.ceil(box.top));
+    const right = Math.min(innerWidth,Math.floor(box.right)), bottom = Math.min(innerHeight,Math.floor(box.bottom));
+    const width = right - x, height = bottom - y;
+    if (width < 64 || height < 48 || width * height < .75 * box.width * box.height) return;
+    if (blockers.some(node => {
+      const r = node.getBoundingClientRect();
+      return r.left < right && r.right > x && r.bottom > y && r.top < bottom;
+    })) return;
+    for (const i of [.05,.25,.5,.75,.95]) for (const j of [.05,.25,.5,.75,.95]) {
+      if (document.elementFromPoint(x+i*width,y+j*height) !== el) return;
+    }
+    return {x,y,width,height};
+  };
+  const isPhoto = el => el.complete && el.naturalWidth >= 64 && el.naturalHeight >= 48;
   if (search) {
-    const roots = '#search-content-area,#search-result-container,[data-e2e="search-result"],[data-e2e="search-list"],[data-e2e="search-video-list"]';
+    const roots = '#search-content-area,#search-result-container,[data-e2e="search-result"],[data-e2e="search-list"],[data-e2e="search-video-list"],#area-list,.area-list,[data-e2e="area-list"]';
     const cardSelector = '[data-e2e="search-card"],[data-e2e="search-video-card"],[data-e2e="search-result-item"],[data-e2e="search-note-card"]';
     if (modalId) {
       const note = visible(document,'a[href*="/note/"]').some(a =>
@@ -86,9 +107,44 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
     }
     if (empty.test(gate)) return {state:"empty"};
     const cards = [], seen = new Set(excludeIds);
-    let tail;
+    const excludedCard = excluded + "," + identity + ',[role="dialog"],form,header,footer,[data-e2e*="comment"],[class*="qrcode"],[data-e2e*="qr-code"],[aria-label*="二维码"]';
+    let tail, nextRow, loading = false;
+    // Only one rendered photo/preview in the same card may be attached to a
+    // work. Never follow the thumbnail URL, read image metadata or use alt
+    // text as OCR. A title/URL can still be useful when the cover is unsafe.
+    const addCard = (link, owner, anchor) => {
+      const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
+        .find(node => !node.closest(excludedCard));
+      const card = {url:link,title:text(title,100)};
+      cards.push(card);
+      if (!covers || owner.closest(excludedCard)) return;
+      const workId = link.split("/").pop();
+      const images = [];
+      for (const el of visible(owner,"img,video")) {
+        if (el.closest(excludedCard + ",button") || (el.closest("a") && el.closest("a") !== anchor)) continue;
+        if (["data-aweme-id","data-video-id","data-note-id","data-item-id"].some(attr => {
+          const ref = el.closest("[" + attr + "]");
+          return ref && ref.getAttribute(attr) !== workId;
+        })) continue;
+        const marker = el.closest('[id*="waterflow_item_"],[id*="waterfall_item_"]');
+        if (marker && !["waterflow_item_"+workId,"waterfall_item_"+workId].includes(marker.getAttribute("id"))) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 80 || rect.height < 60) continue;
+        if (rect.top >= innerHeight || (rect.top > 0 && rect.bottom > innerHeight + rect.height/4)) {
+          nextRow ||= el;
+          continue;
+        }
+        if (el.tagName==="VIDEO" ? el.readyState < 2 || el.seeking || el.videoWidth < 80 : !isPhoto(el)) {
+          loading ||= rect.bottom > 0;
+          continue;
+        }
+        const area = clip(el);
+        if (area) images.push(area);
+      }
+      if (images.length===1) card.clip = images[0];
+    };
     for (const anchor of visible(document,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]')) {
-      if (anchor.closest(excluded)) continue;
+      if (anchor.closest(excludedCard)) continue;
       const card = anchor.closest(cardSelector);
       if (!card && !anchor.closest(roots)) continue;
       const href = anchor.getAttribute("href");
@@ -111,19 +167,17 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       if (seen.has(workId)) continue;
       seen.add(workId);
       const owner = card && all(card,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]').length === 1 ? card : anchor;
-      const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
-        .find(el => !el.closest(excluded));
-      cards.push({ url:link, title:text(title, 100) });
+      addCard(link,owner,anchor);
       if (cards.length === limit) break;
     }
     // Some official search cards open a JS overlay instead of rendering a
     // permalink. Never infer a work ID from list order, text, thumbnails or
     // arbitrary attributes. These IDs only nominate candidates for a new visit.
     const markers = '[id*="waterflow_item_"],[id*="waterfall_item_"],[data-aweme-id],[data-video-id],[data-note-id]';
-    const areas = roots + "," + cardSelector + ',#area-list,.area-list,[data-e2e="area-list"]';
+    const areas = roots + "," + cardSelector;
     for (const el of visible(document,markers)) {
       if (cards.length === limit) break;
-      if (!el.closest(areas) || el.closest(excluded+","+identity+",a")) continue;
+      if (!el.closest(areas) || el.closest(excludedCard+",a")) continue;
       const owner = el.closest(cardSelector) || el.closest("li") || el;
       if (visible(owner,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]').length) continue;
       const ids = new Set();
@@ -143,13 +197,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       tail = owner;
       if (seen.has(id)) continue;
       seen.add(id);
-      const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
-        .find(node => !node.closest(excluded));
-      cards.push({url:location.origin + (note ? "/note/" : "/video/") + id, title:text(title,100)});
-    }
-    if (tail) {
-      if (scrollSearch && cards.length < limit) tail.scrollIntoView({block:"center"});
-      return {state:"cards",cards};
+      addCard(location.origin + (note ? "/note/" : "/video/") + id,owner);
     }
     // Login and empty states may be inline rather than modal. Never use text
     // from cards, profiles, headers, recommendations or unrelated widgets.
@@ -161,9 +209,13 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
         if (message.length > 80) continue;
         if (challenge.test(message)) return {state:"challenge"};
         if (login.test(message)) return {state:"login"};
-        if (empty.test(message)) return {state:"empty"};
-        if (/网络异常|页面出错|加载失败|服务异常|网络错误/.test(message)) return {state:"failed"};
+        if (!tail && empty.test(message)) return {state:"empty"};
+        if (!tail && /网络异常|页面出错|加载失败|服务异常|网络错误/.test(message)) return {state:"failed"};
       }
+    }
+    if (tail) {
+      if (scrollSearch && (nextRow || cards.length < limit)) (nextRow || tail).scrollIntoView({block:"center",behavior:"instant"});
+      return {state:"cards",cards,loading,more:!!nextRow};
     }
     return {state:"waiting"};
   }
@@ -203,27 +255,6 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
   const targets = [];
   let playing = false, gallery = null;
   if (visual) {
-    // Clip only media visible in the current viewport. Reject account controls,
-    // overlays, partly covered pictures, tiny icons and background slides.
-    const blockers = visible(document,identity + ',[role="dialog"],iframe,input,textarea,[contenteditable="true"],[data-e2e*="login"],[data-e2e*="captcha"]');
-    const clip = el => {
-      if (!el.getBoundingClientRect || !document.elementFromPoint ||
-          el.closest('[data-e2e*="emoji"],[data-e2e*="avatar"],[class*="emoji"],[class*="badge"],[data-e2e*="logo"]')) return;
-      const box = el.getBoundingClientRect();
-      const x = Math.max(0,Math.ceil(box.left)), y = Math.max(0,Math.ceil(box.top));
-      const right = Math.min(innerWidth,Math.floor(box.right)), bottom = Math.min(innerHeight,Math.floor(box.bottom));
-      const width = right - x, height = bottom - y;
-      if (width < 64 || height < 48 || width * height < .75 * box.width * box.height) return;
-      if (blockers.some(node => {
-        const r = node.getBoundingClientRect();
-        return r.left < right && r.right > x && r.bottom > y && r.top < bottom;
-      })) return;
-      for (const i of [.05,.25,.5,.75,.95]) for (const j of [.05,.25,.5,.75,.95]) {
-        if (document.elementFromPoint(x+i*width,y+j*height) !== el) return;
-      }
-      return {x,y,width,height};
-    };
-    const isPhoto = el => el.complete && el.naturalWidth >= 64 && el.naturalHeight >= 48;
     const pictures = '[data-e2e="note-images"],[data-e2e="image-list"],[data-e2e="image-carousel"],[data-e2e="gallery"],[data-e2e="photo-slider"],.image-carousel,.note-images';
     const player = '[data-e2e="player-container"],[data-e2e="video-player"],[data-e2e="feed-active-video"],#video-player,#detail-video,.xgplayer,xg-video-container';
     const frames = commentsOnly ? [] : visible(document,"video").filter(el => primary(el) && el.closest(player) &&
@@ -347,12 +378,58 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
   return initial;
 }
 
-async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgress, onDiagnostic,
-  resume = false, readVisuals, limit = 3, excludeUrls = []} = {}) {
+const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+// Rank the page locally. Neither a title nor a matching cover verifies a post.
+function rankCards(cards,query,mode,limit,random) {
+  const phrase = normalize(query);
+  const pairs = new Set(Array.from(phrase,(_,i)=>phrase.slice(i,i+2)).filter(p=>p.length===2));
+  const score = value => {
+    const text = normalize(value);
+    if (text.includes(phrase)) return 2;
+    return [...pairs].filter(pair=>text.includes(pair)).length / Math.max(1,pairs.size);
+  };
+  const ranked = cards.filter(card=>!card.duplicate).map(card=>{
+    const cover = score(card.cover), title = score(card.title);
+    return {card,match:cover===2 || title===2,score:Math.max(cover,title)+cover/5};
+  }).sort((a,b)=>b.score-a.score);
+  if (mode==="exact") {
+    const matches=ranked.filter(item=>item.match);
+    if (matches.length) return matches.slice(0,limit).map(item=>item.card);
+    // When no exact text is visible, check partial matches, or at most
+    // one item lacking a readable thumbnail. Never spend the full allowance
+    // opening covers that visibly have nothing in common with the phrase.
+    const partial=ranked.filter(item=>item.score>0);
+    if (partial.length) return partial.slice(0,limit).map(item=>item.card);
+    return ranked.filter(item=>!item.card.cover).slice(0,1).map(item=>item.card);
+  }
+  const selected = ranked.slice(0,limit);
+  // Keep the strongest matches. Reserve at most one detail visit for a
+  // different wording/scene in this result set, without issuing another query.
+  if (mode==="explore" && limit>=2 && ranked.length>limit) {
+    const signature = item => normalize(item.card.cover || item.card.title);
+    const used = new Set(selected.slice(0,-1).map(signature));
+    const distinct = ranked.slice(limit-1).filter(item=>!used.has(signature(item)));
+    const related = distinct.filter(item=>item.score>0);
+    const pool = related.length ? related : distinct;
+    if (pool.length) selected[limit-1]=pool[Math.floor(random()*pool.length)];
+  }
+  return selected.map(item=>item.card);
+}
+
+async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false, signal, onProgress, onDiagnostic,
+  resume = false, readVisuals, limit = 3, excludeUrls = [], mode, coverHashes = new Set(),
+  priorCards = new Map(), coverBudget = 12, random = Math.random} = {}) {
   const results = [], candidates = [];
+  const planned = mode==="exact" || mode==="explore";
+  const covers = [], attempted = new Set(), coverStats = {seen:0,read:0,duplicates:0};
+  const canRead = !textOnly && typeof readVisuals === "function";
   limit = Number.isSafeInteger(limit) ? Math.min(6, Math.max(1,limit)) : 3;
+  if (planned) limit = Math.min(3,limit);
   const excluded = new Set(Array.from(excludeUrls || []).filter(validWork).map(link => link.split("/").pop()));
-  const finish = (status,reason) => ({status,reason,results,candidates});
+  let searched = false;
+  const finish = (status,reason) => ({status,reason,results,candidates,
+    ...(planned && searched ? {queries:[query]} : {}),
+    ...(coverStats.seen ? {covers,coverStats} : {})});
   const pending = new Set();
   const check = () => signal?.throwIfAborted();
   const progress = async message => { check(); await onProgress?.(message); check(); };
@@ -380,8 +457,64 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
           current.searchParams.getAll(key).some(id => search || id !== url.split("/").pop()));
     };
     let revealed = false, scrolls = 0, collected;
-    const visual = !search && typeof readVisuals === "function";
+    const visual = !search && canRead;
+    const preview = search && planned && canRead;
+    const cardLimit = planned && search ? 12 : limit;
     const cards = new Map();
+    const searchArgs = {url,search:true,covers:preview,limit:cardLimit,excludeIds:[...excluded]};
+    const inspectCards = async (scrollSearch=false) => {
+      check();
+      if (!samePage()) return {state:"mismatch"};
+      const live = await page.evaluate(readPage,{...searchArgs,scrollSearch});
+      check();
+      return samePage() ? live : {state:"mismatch"};
+    };
+    const readCovers = async () => {
+      for (const card of cards.values()) {
+        if (!card.clip || attempted.has(card.url)) continue;
+        if (priorCards.has(card.url)) {
+          Object.assign(card,priorCards.get(card.url));
+          continue;
+        }
+        if (attempted.size>=coverBudget) break;
+        if (!attempted.size) await progress("正在本机识别搜索结果主图…");
+        attempted.add(card.url);
+        const target = {kind:"cover",url:card.url,clip:card.clip,position:"主图 "+attempted.size};
+        let blocked;
+        const validateTarget = async item => {
+          if (blocked || item!==target) return false;
+          const live = await inspectCards();
+          if (["mismatch","login","challenge","failed"].includes(live.state)) blocked=live;
+          return !!live.cards?.some(c=>c.url===card.url && c.title===card.title && c.clip &&
+            ["x","y","width","height"].every(key=>c.clip[key]===target.clip[key]));
+        };
+        let rows;
+        try {
+          rows = await readVisuals(page,{url,query,bodyOnly,signal,targets:[target],validateTarget,coverHashes});
+        } catch { check(); }
+        // A wall or navigation may have appeared while OCR was running.
+        if (!await validateTarget(target)) {
+          if (blocked) return blocked;
+          continue;
+        }
+        const value = Array.isArray(rows) && rows.find(v=>v?.kind==="cover" && v.position===target.position);
+        if (!value) continue;
+        coverStats.seen++;
+        if (value.duplicate) {
+          coverStats.duplicates++;
+          card.duplicate=true;
+          priorCards.set(card.url,{duplicate:true});
+          continue;
+        }
+        const text = typeof value.text==="string" ? value.text.replace(/\s+/gu," ").trim().slice(0,260) : "";
+        if (!text || /@|https?:|[0-9]{7}|抖音号|微信号|手机号|验证码|身份证|住址|账号|密码|凭证|bearer|cookie|secret|token|sessionid|authorization/i
+          .test(text.normalize("NFKC").replace(/[\s-]/gu,""))) continue;
+        card.cover=text;
+        priorCards.set(card.url,{cover:text});
+        covers.push({url:card.url,title:card.title,text});
+        coverStats.read++;
+      }
+    };
     const waits = search ? 30 : 15;
     for (let attempt = 0; attempt <= waits; attempt++) {
       check();
@@ -390,7 +523,8 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
       // until the main media pass ends, then reveal public comments once.
       const reveal = !revealed && attempt >= (visual && !collected ? 5 : 2);
       const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal,
-        limit,excludeIds:search ? [...excluded,...cards.keys()] : [],scrollSearch:search && scrolls < 2,
+        limit:cardLimit,excludeIds:search ? [...excluded,...(preview ? [] : cards.keys())] : [],
+        scrollSearch:search && !preview && scrolls < 2,covers:preview,
         visual,commentsOnly:!!collected});
       check();
       if (data.state === "login" || data.state === "challenge") { await report(data.state); return data; }
@@ -402,9 +536,20 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
       if (!samePage()) { await report("mismatch"); return {state:"mismatch"}; }
       if (search && data.state === "cards") {
         for (const card of data.cards) {
-          if (validWork(card.url) && cards.size < limit) cards.set(card.url.split("/").pop(),card);
+          const id=card.url.split("/").pop();
+          if (validWork(card.url) && ((cards.size < cardLimit && !cards.has(id)) ||
+              (cards.has(id) && card.clip && !attempted.has(cards.get(id).url)))) cards.set(id,card);
         }
-        if (cards.size < limit && scrolls < 2 && attempt < waits) {
+        if (preview) {
+          if (attempt<2 && (data.loading || !data.cards.some(c=>c.clip))) { await page.waitForTimeout(300); continue; }
+          const blocked=await readCovers();
+          if (blocked) return blocked;
+        }
+        if ((cards.size < cardLimit || data.more) && scrolls < 2 && attempt < waits) {
+          if (preview) {
+            const live = await inspectCards(true);
+            if (live.state!=="cards") return live;
+          }
           scrolls++;
           await page.waitForTimeout(600);
           continue;
@@ -478,25 +623,28 @@ async function scan(page, {query, urls = [], bodyOnly = false, signal, onProgres
     }
     if (term && !currentWork) {
       await progress("正在抖音站内搜索…");
+      searched=true;
       const data = await visit(searchUrl,true,resume);
       const blocked = stop(data);
       if (blocked) return blocked;
       searchState = data.state;
       for (const card of data.cards || []) {
-        if (!validWork(card.url) || pending.has(card.url)) continue;
-        pending.add(card.url);
+        if (!validWork(card.url) || card.duplicate) continue;
         candidates.push({url:card.url,title:card.title});
       }
+      const selected = planned ? rankCards(data.cards || [],term,mode,limit,random) : candidates;
+      for (const card of selected) if (validWork(card.url)) pending.add(card.url);
     }
     if (currentWork) {
       if (!excluded.has(currentWork.split("/").pop())) pending.add(currentWork);
-    } else for (const url of Array.isArray(urls) ? urls : []) {
+    } else for (const url of mode!=="exact" && Array.isArray(urls) ? urls : []) {
       if (!validWork(url)) continue;
       const id = url.split("/").pop();
       if (!excluded.has(id) && ![...pending].some(link => link.endsWith("/"+id))) pending.add(url);
     }
     if (!pending.size) {
       if (searchState === "empty") return finish("done","抖音站内搜索未找到相关作品。");
+      if (mode==="exact" && covers.length) return finish("done","主图文字和标题未见相同措辞，保留识别文字供复核。");
       if (searchState === "cards" || currentWork) return finish("done","本页可核对的作品均已查过。");
       if (searchState === "failed") return finish("failed","未能打开抖音站内搜索。");
       if (searchState === "waiting") return {...finish("restricted","搜索页尚无可核对的作品链接。请等待页面加载，或在当前窗口打开一条抖音作品后继续。"),handoff:true};

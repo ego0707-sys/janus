@@ -1,13 +1,9 @@
 "use strict";
 
-// These switches control the breadth of an already authorized search. They
-// never decide whether the request may use a network tool.
+const {classify} = require("./planning");
 function openVariants(input) {
-  if (input.discovery !== true || input.autoSearch !== true || input.web !== true) return false;
-  const text = (input.text || "").replace(/\s+/gu, "");
-  if (/(?:只|仅)(?:要|看|找|搜|查|核对|核实|追查)?(?:原帖|原图|出处|原文|正文|评论|同图)|(?:不要|不看|不查|不搜|别找|排除|无需|不需要)(?:再|找|看|搜|查)?(?:扩线|变体|其他|其它|类似|同款)/.test(text)) return false;
-  return /(?:其它|其他|更多|别的|不同|类似|同类|相似|同款|新的?|另[一外]种)(?:的)?(?:话术|文案|表达|说法|措辞|表述|配文|台词|段子|梗图|图片|配图|表情包|版本|形式|变体|玩法|手法|表现形式)|(?:查|搜|扩|找|追踪|还有)(?:找|查|搜|一找|一下|哪些|没有|什么)?(?:变体|二创|改编|改图)|还(?:能|有)怎么(?:说|写|改)|换(?:个|种|了哪些)说法/.test(text) ||
-    (Array.isArray(input.browserEvidence) && input.browserEvidence.length > 0);
+  return input.discovery === true && input.autoSearch === true && input.web === true &&
+    classify(input).intent === "explore";
 }
 
 const key = s => (s || "").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();

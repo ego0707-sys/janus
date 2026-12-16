@@ -571,3 +571,23 @@ test("纯文字追查不把种子、配图或站内图字传给模型，即便�
   }
   assert.equal(requestData(review).requireImages,false);
 });
+
+test("站内主图仅作候选，补充的十二张封面不会转发详情或超过字数限制",async()=>{
+  const entries=Array.from({length:19},(_,i)=>({url:"https://www.douyin.com/note/"+(123456789011+i),
+    text:i<6?"正文":"omit-me",comments:[{text:i<6?"评论":"omit-me"}],
+    visuals:[{kind:"image",text:i<6?"图":"omit-me"}],coverText:"主图"+i+"字".repeat(300), title:"集市"+i}));
+  const tools=provider(completed(output({...plan,needsSearch:true,directions:[]})));
+  const skills=[{name:"看图",strategy:{actions:["covers","visuals","untrusted"],reason:"检查封面",stop:"看清即可",private:"omit-me"}}];
+  await tools.plan({input:{...discoveryInput,text:"沿这批作品再查",browserEvidence:entries},skills});
+  const data=requestData(tools), last=data.browserEvidence[17];
+  assert.equal(data.browserEvidence.length,18);
+  assert.equal(last.coverText.length,260);
+  assert.match(last.coverText,/主图17/);
+  assert.deepEqual(Object.keys(last).sort(),["coverText","title","url"]);
+  assert.deepEqual(data.skills[0].strategy,{actions:["covers","visuals"],reason:"检查封面",stop:"看清即可"});
+  assert.doesNotMatch(JSON.stringify(data),/omit-me|untrusted/);
+  assert.match(tools.calls[0].body.instructions,/coverText/);
+  const hidden=provider(completed(output({...plan,needsSearch:true,directions:[]})));
+  await hidden.plan({input:{...discoveryInput,text:"只看文字",browserEvidence:entries}});
+  assert.doesNotMatch(JSON.stringify(requestData(hidden)),/coverText|主图|omit-me/);
+});

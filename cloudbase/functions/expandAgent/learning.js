@@ -2,6 +2,7 @@
 
 const { links } = require("./investigate");
 const { offlineOnly } = require("./materials");
+const { selectMethods, methodVote } = require("./strategies");
 const unique = items => [...new Set(items.filter(Boolean))];
 const idsIn = text => String(text).toUpperCase().match(/\b(?:RAD|DOM)-\d+\b/g) || [];
 const seedIds = input => unique([...input.clueIds, ...idsIn(input.text)]).slice(0, 3);
@@ -46,7 +47,8 @@ function continuation(parent, root, source, chain, text) {
 // not store uploaded pictures, full questions, page bodies or model history.
 function lesson(run, item) {
   const source = run.reply.sources?.[item.index];
-  return { ...item, runId:run.id, rootId:run.rootId || run.id,
+  const method = methodVote(run.reply,item);
+  return { ...item, ...(method ? {method} : {}), runId:run.id, rootId:run.rootId || run.id,
     clueIds:run.seedIds || seedIds(run.input), focus:(run.reply.focus || "").slice(0,300),
     title:(source?.title || run.reply.focus || "整轮调查").slice(0,180), url:source?.url || "" };
 }
@@ -78,15 +80,7 @@ function selectExperience(input, catalog, published, entries, rootId) {
     for (const word of terms(text)) if (tokens.has(word)) n++;
     return n;
   }
-  const skills = ranked(published, s => {
-    const title = s.name || "";
-    if (/截图|识图|配图/.test(title) && !input.images?.length && !ids.length &&
-        !/截图|图片|画面|配图|识图/.test(focus)) return 0;
-    if (/评论区|跟帖/.test(title) && !/评论|互动|跟帖|接话|楼中楼|回复/.test(focus)) return 0;
-    const score = 2*overlap(title) + overlap([s.description,s.markdown].join(" "));
-    if (title.length >= 2 && focus.includes(title)) return score+10;
-    return score >= 2 ? score : 0;
-  },5);
+  const {skills,methods} = selectMethods(input,selected,published,entries,focus,overlap);
   const urls = new Set([...links(input.text), ...(c?.urls || [])]);
   // For a repeated evaluation of one page the latest relevant choice wins.
   const seen = new Set();
@@ -103,7 +97,7 @@ function selectExperience(input, catalog, published, entries, rootId) {
     return true;
   }).slice(0,8).map(({decision,reason,title,url}) => ({decision,reason,title,url}));
   const seedTitle = c && (c.sourceTitle || selected[0]?.title || c.focus || c.seedText || "原始材料");
-  return { skills, lessons, experience:{ skills:skills.map(s => s.name),
+  return { skills, lessons, experience:{ skills:skills.map(s => s.name), ...(methods.length ? {methods} : {}),
     lessons:lessons.map(({decision,reason,title}) => ({decision,reason,title})),
     continued:!!c, seedTitle:seedTitle?.slice(0,100) || "" } };
 }

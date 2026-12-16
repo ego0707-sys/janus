@@ -68,11 +68,15 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
   }
   function aggregate(j,status,reason) {
     const results=[...j.results.values()].slice(0,6);
-    const candidates=[...j.cards].filter(([key])=>!j.results.has(key)).slice(0,12).map(([,v])=>v);
+    const covers=[...j.covers.values()].slice(0,12);
+    const candidates=[...j.cards].filter(([key])=>!j.results.has(key) && !j.covers.has(key)).slice(0,12).map(([,v])=>v);
     if (status==="done" && results.length && j.steps.length>1)
       reason="已读取 "+results.length+" 条作品，画面文字和评论需对照原页核实。";
     if (j.visionFailed && status!=="login") reason=reason.slice(0,118)+" 部分画面文字识别失败，请检查本机识别环境。";
-    return {status,reason,results,candidates,...(j.task.queries && j.queries.length ? {queries:[...j.queries]} : {})};
+    return {status,reason,results,candidates,
+      ...(covers.length ? {covers} : {}),
+      ...(j.coverStats.seen ? {coverStats:{...j.coverStats}} : {}),
+      ...((j.task.mode || j.task.queries) && j.queries.length ? {queries:[...j.queries]} : {})};
   }
   async function run(j) {
     try {
@@ -86,10 +90,11 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         const {query,urls}=j.steps[j.index];
         const resumed=!!j.resumed;
         const current=resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
-        const limit=Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        const limit=j.task.mode ? Math.min(3,6-j.results.size) : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
         if (query && !j.queries.includes(query)) j.queries.push(query);
         const reply=await read(current,{
-          query,urls,bodyOnly:j.task.bodyOnly,signal:j.controller.signal,resume:resumed,
+          query,urls,mode:j.task.mode,bodyOnly:j.task.bodyOnly,textOnly:j.task.textOnly,signal:j.controller.signal,resume:resumed,
+          coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:12-j.seenThisStep,
           limit:query ? limit : Math.min(6-j.results.size,urls.length), excludeUrls:[...j.results.values()].map(item=>item.url),
           readVisuals:j.task.textOnly ? undefined : async (page,options)=>{
             try { return await readVisuals(page,options); }
@@ -115,10 +120,19 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         }
         for (const card of clean.candidates) j.cards.set(card.url.split("/").pop(),card);
         for (const work of clean.results) j.results.set(work.url.split("/").pop(),work);
+        for (const card of clean.covers || []) j.covers.set(card.url.split("/").pop(),card);
+        if (clean.coverStats) {
+          j.seenThisStep+=clean.coverStats.seen;
+          for (const field of Object.keys(j.coverStats)) j.coverStats[field]+=clean.coverStats[field];
+        }
         j.view=aggregate(j,clean.status,clean.reason);
         if (clean.status!=="done") return; // Do not continue across a gate or failure.
+        // Explore the first useful set of works. Other terms are fallbacks
+        // for an empty page, not instructions to repeat every search.
+        if (j.task.mode && (j.results.size || j.covers.size)) return;
         j.index++;
         j.resumed=false;
+        j.seenThisStep=0;
         if (j.index<j.steps.length && j.results.size<6) j.view=aggregate(j,"running","正在换词核查…");
       }
     } catch {
@@ -132,20 +146,26 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     const owner=body.threadId+body.runId+body.clientId;
     if (job && job.owner!==owner) return error(action==="start"?"busy":"not_found");
     if (action==="start") {
-      const {query,queries,urls,bodyOnly=false,textOnly=false}=body;
+      const {query,queries,urls,mode,bodyOnly=false,textOnly=false}=body;
       if (!Array.isArray(urls) || urls.length>6 || !urls.every(validWork) ||
           !(validQuery(query) || (query==="" && urls.length)) ||
           (queries!==undefined && (!validQueries(queries) || queries[0]!==query)) ||
+          (mode!==undefined && !["exact","explore"].includes(mode)) ||
+          (mode==="exact" && (urls.length || queries?.length>1)) ||
           typeof bodyOnly!=="boolean" || typeof textOnly!=="boolean") return error("invalid");
-      const task={query,urls,bodyOnly,textOnly,...(queries ? {queries} : {})};
+      const task={query,urls,bodyOnly,textOnly,mode,...(queries ? {queries} : {})};
       if (job && JSON.stringify(job.task)!==JSON.stringify(task)) return error("conflict");
       if (!job) {
-        // Inspect known public works first so a search login cannot erase them.
         const terms=queries || (query ? [query] : []);
         const steps=terms.map(query=>({query,urls:[]}));
-        if (!queries && query && urls.length<=3) steps[0].urls=urls; // legacy single search
+        // Planned searches prioritize result covers. Legacy requests keep
+        // their original navigation order and do not capture search media.
+        if (mode && urls.length) steps.push({query:"",urls:urls.slice(0,3)});
+        else if (!queries && query && urls.length<=3) steps[0].urls=urls;
         else if (urls.length) steps.unshift({query:"",urls:urls.slice(0,6-terms.length)});
-        const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
+        const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],
+          covers:new Map(),coverHashes:new Set(),priorCards:new Map(),seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},
+          controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
         j.timer=setTimeout(()=>void stop(j),ttl);
         j.timer.unref();
         void run(j);

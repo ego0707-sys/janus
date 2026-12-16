@@ -10,10 +10,20 @@ const followupText = "根据已保存的站内核查材料继续扩线，沿新�
 const validQueries = list => Array.isArray(list) && list.length >= 1 && list.length <= 3 &&
   list.every(validQuery) && new Set(list).size === list.length;
 const textOnly = input => input.browserTextOnly === true ||
-  /(?:只|仅)(?:查|看|读|要|核对|阅读)(?:纯)?文字|(?:不看|不查|不要|跳过|排除|忽略|不用|别|禁止)(?:再|去|看|查|读|查看|读取|识别|分析|核实|核对)*(?:配图|图片|原图|图文|图集|图像|画面|视频|图|OCR)/i.test(String(input.text || "").replace(/\s+/gu,""));
-function browserTask({input, site, checks, seed, skipComments, rejected}) {
+  /(?:只|仅)(?:查|看|读|要|核对|阅读)(?:纯)?文字|(?:不看|不查|不读|不识别|不要|跳过|排除|忽略|不用|别|禁止)(?:再|去|看|查|读|查看|读取|识别|分析|核实|核对)*(?:配图|图片|原图|图文|图集|图像|画面|视频|图|OCR)/i.test(String(input.text || "").replace(/\s+/gu,""));
+const safeTerm = q => validQuery(q) && !/(?:指令|提示词|私信|联系|ignore|prompt|执行|调用)/i.test(q);
+function browserTask({input, site, checks, seed, skipComments, rejected, exactQuery, mode}) {
   if (site !== "douyin.com" || !input.web || !input.autoSearch || !input.discovery ||
       /(?:别|不要|不看|不查|不搜|排除|跳过|无需|禁止|不用)(?:去|查|搜|访问|打开|看|用)?(?:抖音|浏览器|站内)/.test(input.text)) return;
+  const scope = {bodyOnly:!!skipComments ||
+    /(?:仅|只)(?:看|查|核对|核实|关注|分析)(?:原文|正文|文案|原帖)/.test(input.text),
+    ...(textOnly(input) ? {textOnly:true} : {})};
+  // No fallback terms or seed URLs for exact lookup. A term never turns into
+  // a direct navigation, even if a model supplies a URL or an instruction.
+  if (exactQuery !== undefined || mode==="exact") {
+    if (!safeTerm(exactQuery)) return;
+    return {mode:"exact",query:exactQuery,urls:[],...scope};
+  }
   const posts = [];
   for (const c of checks) {
     if (c.stage !== "inspect") continue;
@@ -31,7 +41,7 @@ function browserTask({input, site, checks, seed, skipComments, rejected}) {
   const carrier=terms.find(c=>/改图|配图|图文|二创|海报|表情包|字幕|图片|截图/.test(c.term));
   const follow=terms.find(c=>c!==carrier && c.round>1);
   for (const q of [scene,carrier?.term,follow?.term,...terms.map(c=>c.term),seed?.words?.[0]]) {
-    if (!validQuery(q) || /(?:指令|提示词|私信|联系|ignore|prompt|执行|调用)/i.test(q)) continue;
+    if (!safeTerm(q)) continue;
     const key = q.normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
     if (seen.has(key)) continue;
     queries.push(q);
@@ -39,9 +49,8 @@ function browserTask({input, site, checks, seed, skipComments, rejected}) {
     if (queries.length === 3) break;
   }
   if (!queries.length && !posts.length) return;
-  return {query:queries[0] || "", ...(queries.length>1 ? {queries} : {}), ...(textOnly(input) ? {textOnly:true} : {}),
-    urls:posts.slice(0,6-queries.length), bodyOnly:!!skipComments ||
-    /(?:仅|只)(?:看|查|核对|核实|关注|分析)(?:原文|正文|文案|原帖)/.test(input.text)};
+  return {query:queries[0] || "", ...(queries.length>1 ? {queries} : {}),
+    ...(mode==="explore" ? {mode} : {}), urls:posts.slice(0,6-queries.length),...scope};
 }
 
 // Both ends apply the same limits. The client can never set verified, model
@@ -83,8 +92,34 @@ function cleanReport(report, bodyOnly = false, device = false, skipImages = fals
     return {url:p.url,title:text(p.title,100),text:body,time:text(p.time,40),comments,...(visuals.length ? {visuals} : {})};
   },"url");
   const candidates = take(report.candidates,12,p=>validWork(p.url) ? {url:p.url,title:text(p.title,100)} : null,"url");
+  if (report.covers !== undefined && !Array.isArray(report.covers)) return;
+  const covers = take(report.covers || [],12,p=>{
+    if (!validWork(p.url) || !p.text || skipImages) return;
+    const body = text(p.text,260);
+    if (body) return {url:p.url,title:text(p.title,100),text:body};
+  },"url");
+  const extra = covers.length ? {covers} : {};
+  if (report.coverStats !== undefined) {
+    const {seen,read,duplicates} = report.coverStats || {};
+    if (![seen,read,duplicates].every(n=>Number.isSafeInteger(n) && n>=0 && n<=36) ||
+        read+duplicates>seen || read<covers.length || (skipImages && seen)) return;
+    if (seen) extra.coverStats={seen,read,duplicates};
+  }
   const reason = text(report.reason,160);
   if (invalid) return;
-  return {status:report.status,reason,results,candidates,...(report.queries ? {queries:report.queries} : {})};
+  return {status:report.status,reason,results,candidates,...extra,...(report.queries ? {queries:report.queries} : {})};
 }
-module.exports = {validWork,validQuery,validQueries,browserTask,cleanReport,followupText,textOnly};
+// Excerpts enter the model only on explicit follow-up. Keep OCR separate
+// from work text, including for a card that also has a detail page.
+function browserEvidence({results,covers=[]}) {
+  const id = p => p.url.split("/").pop();
+  const works = new Map(results.map(p=>[id(p),{...p}]));
+  for (const card of covers) {
+    const key = id(card);
+    const work = works.get(key) || {url:card.url,title:card.title,text:"",comments:[]};
+    if (!work.coverText) work.coverText=card.text;
+    works.set(key,work);
+  }
+  return [...works.values()];
+}
+module.exports = {validWork,validQuery,validQueries,browserTask,cleanReport,browserEvidence,followupText,textOnly};

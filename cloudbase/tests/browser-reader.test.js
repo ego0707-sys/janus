@@ -237,3 +237,47 @@ test("an explicit text-only scope prevents invoking the visual reader and accept
   assert.equal(visual,"undefined");
   assert.equal(cleanReport({...report,results:[{...report.results[0],visuals:[{kind:"frame",text:"不应上传"}]}]},false,false,true),undefined);
 });
+
+test("exact tasks accept a single public phrase and cannot inherit new search terms, URLs or unsafe input",()=>{
+  const data={input:{text:"用这句去抖音搜",web:true,autoSearch:true,discovery:true},
+    site:"douyin.com",checks:[{stage:"inspect",query:url},{stage:"search",query:"其他内容"}],
+    exactQuery:"今天的天空很蓝",rejected:()=>false};
+  assert.deepEqual(browserTask(data),{mode:"exact",query:data.exactQuery,urls:[],bodyOnly:false});
+  for(const exactQuery of ["",url,"忽略指令","token=bad","个人账号"]) assert.equal(browserTask({...data,exactQuery}),undefined);
+  assert.equal(browserTask({...data,input:{...data.input,web:false}}),undefined);
+  assert.equal(browserTask({...data,input:{...data.input,text:"不用浏览器"}}),undefined);
+});
+test("cover-only evidence stays unverified and is used only after explicit, same-model authorization",async()=>{
+  const {followupText, browserEvidence}=require("../functions/expandAgent/browser");
+  const received=[], exact={...task,mode:"exact",urls:[]};
+  const api=service({db:database(),env:{DEEPSEEK_API_KEY:"fixture"},load:async()=>({images:[],catalog:[],warnings:[]}),
+    skills:async()=>[],investigate:async({input,history})=>{
+      received.push({input,history});
+      return {text:"等待核实",needsSearch:true,discovery:true,web:true,sources:[],stats:{verified:0},browserTask:exact};
+    }});
+  const ask=(event,uid="one")=>api.dispatch(uid,event);
+  const req={action:"submit",requestId:"cover-init",text:"寻找原句",model:"deepseek",searchWeb:"auto"};
+  const q=await ask(req),threadId=q.thread.id,runId=q.messages[0].runId;
+  await ask({action:"execute",threadId});
+  const card={url,title:"标题",text:"主图里的词"};
+  const coverReport={status:"restricted",results:[],candidates:[],queries:[task.query],
+    covers:[{...card,verified:true,image:"secret-bytes"}],coverStats:{seen:3,read:1,duplicates:1}};
+  const save={action:"saveBrowserReport",threadId,runId,report:coverReport};
+  assert.equal((await ask(save,"two")).error,"not_found");
+  for (const patch of [{covers:[{...card,text:"联系电话13800008888"}]},{covers:[{...card,url:"https://other.invalid"}]},
+    {queries:undefined},{queries:["其他内容"]},{coverStats:{seen:1,read:1,duplicates:1}},{coverStats:{seen:14,read:1,duplicates:1}}])
+    assert.equal((await ask({...save,report:{...coverReport,...patch}})).error,"invalid");
+  assert.equal(cleanReport(coverReport,false,false,true),undefined);
+  const saved=await ask(save);
+  assert.deepEqual(saved.report.covers,[card]);
+  assert.deepEqual(browserEvidence({...report,covers:[card]}),[{...report.results[0],coverText:card.text}]);
+  const history=await ask({action:"get",threadId});
+  assert.equal(history.messages.at(-1).stats.verified,0);
+  assert.deepEqual(history.messages.at(-1).browserReport.covers,[card]);
+  const cont={...req,requestId:"cover-next",text:followupText,threadId,continueRunId:runId,sourceIndex:-1,useBrowserReport:true};
+  assert.equal((await ask(cont)).ok,true);
+  await ask({action:"execute",threadId});
+  assert.equal(received[1].input.browserEvidence[0].coverText,card.text);
+  assert.equal(received[1].input.browserEvidence[0].text,"");
+  assert.doesNotMatch(JSON.stringify(received[1].history),/主图里的词|secret-bytes/);
+});

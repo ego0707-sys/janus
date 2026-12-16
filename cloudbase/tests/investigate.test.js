@@ -13,10 +13,10 @@ const positive = (url, patch = {}) => ({
   url, title:"资产负债表示例", relation:"same_method", eventKey:url, reason:"同款文字结构，独立作品",
   isOriginal:true, evidence:text, commentEvidence:"", originalUrl:"", imageMatch:false, catalogIds:[], ...patch
 });
-function run({ input = {}, plan = {}, findings = [], pages = {}, history = [], methods = {} } = {}) {
+function run({ input = {}, plan = {}, findings = [], pages = {}, history = [], methods = {}, skills = [] } = {}) {
   const links = findings.map(f => ({url:f.url, title:f.title}));
   return investigate({
-    input:{ text, clueIds:[], images:[], web:true, model:"gpt", ...input }, catalog, history, skills:[],
+    input:{ text, clueIds:[], images:[], web:true, model:"gpt", ...input }, catalog, history, skills,
     tools:{
       plan:async () => ({focus:text, queries:["全民资产负债表"], criteria:["直接罗列损失"], exclusions:[],
         matches:[], targetPlatforms:[], requireImages:false, requireComments:false, ...plan}),
@@ -788,4 +788,116 @@ test("文字限定优先于模型核图要求，站内文字模式追查也不�
     assert.ok(seen.every(flag=>flag===false),limit);
     assert.doesNotMatch(JSON.stringify(result),/omit-me/);
   }
+});
+
+test("精确查抖音原话只准备一次站内搜索，区分同款与改写，不发云端查证请求",async()=>{
+  const phrase="今晚开到月亮落山";
+  for (const q of ["在抖音搜索『"+phrase+"』找同款视频","在抖音搜索「"+phrase+"」找同款话术",
+    "在抖音直接搜 "+phrase+"，找同款视频","在抖音搜一下"+phrase+"找同款话术","用这条境外帖的原话去抖音搜同款"]) {
+    const calls=[];
+    const never=async()=>{calls.push("unexpected");};
+    const result=await investigate({
+      input:{...discovery,web:true,text:q,clueIds:["case"]},
+      catalog:[{id:"case",postUrl:foreign,lookupPlatform:"抖音",quote:"文案「"+phrase+"」",title:"市场收摊"}],
+      skills:[{name:"查原话",strategy:{actions:["exact","covers"]}},{name:"备用",strategy:{actions:["exact","comments"]}}],
+      tools:{plan:async()=>({needsSearch:true,focus:"模型建议加词",queries:["模型改写","另一个站点"]}),inspect:never,assess:never,search:never}
+    });
+    assert.deepEqual(calls,[],q);
+    assert.deepEqual(result.browserTask,{mode:"exact",query:phrase,urls:[],bodyOnly:false});
+    assert.equal(result.investigation.intent,"exact");
+    assert.deepEqual(result.investigation.appliedMethods,["查原话"]);
+    assert.deepEqual(result.investigation.budget,{searches:0,pages:0,rounds:0});
+    assert.deepEqual(result.investigation.steps.map(s=>s.action),["browser","stop"]);
+    assert.equal(result.stats.searches,0);
+    assert.equal(result.searchUsed,false);
+    assert.deepEqual(result.checks,[]);
+    assert.match(result.text,/启动站内核查/);
+  }
+});
+
+test("授权或目标不明确时，不将模型臆测或其他目录中的多条引文作为精准站内词",async()=>{
+  for (const [text,web,needsSearch] of [
+    ["在抖音搜‘雨后河岸有晚霞’",false,true],
+    ["解释在抖音搜‘雨后河岸有晚霞’这句话",true,false],
+    ["在抖音搜索‘雨后河岸有晚霞’，还有没有其他话术",true,true],
+    ["在抖音和微博搜‘雨后河岸有晚霞’",true,true],
+    ["请搜索‘雨后河岸有晚霞’",true,true],
+    ["用这条帖子的原话去抖音搜同款",true,true]
+  ]){
+    const result=await run({input:{...discovery,text,web},plan:{needsSearch,summary:"解释",targetPlatforms:["抖音"],queries:["检索计划"]}});
+    assert.notEqual(result.browserTask?.mode,"exact",text);
+    if(!web || !needsSearch) {
+      assert.equal(result.investigation,undefined);
+      assert.equal(result.browserTask,undefined);
+    }
+    if(text.includes("其他话术")) assert.equal(result.investigation.intent,"explore");
+  }
+});
+
+test("同一已知作品的不同评论保留逐字出处并用于追查，不重复计算事件或再次展示",async()=>{
+  const old="清晨来逛花市", fresh="最后一束花留给傍晚";
+  const request={input:{...discovery,web:true,text:"找找其他话术",clueIds:["A"]},catalog:[{id:"A",postUrl:first,quote:"评论「"+old+"」"}],
+    tools:{plan:async()=>({needsSearch:true,queries:["花房花市"]}),
+      inspect:async({url})=>({url,status:"ok",text,comments:old+"。"+fresh,title:"原帖",checkedAt:"2026-03-15"}),
+      search:async()=>({status:"ok",results:[]}),
+      assess:async()=>({findings:[positive(first,{commentEvidence:fresh})],queries:[]})}};
+  const reply=await investigate(request);
+  assert.deepEqual(reply.commentLeads,[{url:first,title:"原帖",checkedAt:"2026-03-15",phrases:[fresh]}]);
+  assert.ok(!reply.text.split("检索候选词").at(-1).includes(fresh));
+  assert.ok(reply.investigation.steps.some(s=>s.action==="pivot" && s.url===first && s.evidence===fresh));
+  assert.equal(reply.stats.verified+reply.stats.traced+reply.stats.topics,0);
+  assert.equal((await investigate({...request,history:[reply]})).commentLeads,undefined);
+  const limited=await investigate({...request,input:{...request.input,browserBodyOnly:true}});
+  assert.equal(limited.commentLeads,undefined);
+  assert.ok(!limited.trails.some(t=>t.evidence===fresh));
+});
+
+test("候选很多但首批没有所需评论时，从已找到的作品补抽样，出现新证据才追查",async()=>{
+  const searches=[], hits=[];
+  const urls=Array.from({length:7},(_,i)=>"https://post.example/fair/"+i);
+  const phrase="带上篮子享春光";
+  const result=await run({input:{...discovery,text:"抽查评论看看还有哪些说法"},
+    skills:[{name:"补查评论",strategy:{actions:["comments"]}},{name:"第二种方法",strategy:{actions:["comments"]}}],
+    plan:{needsSearch:true,queries:["郊游海报"]},
+    methods:{
+      search:async({query})=>{searches.push(query);return {status:"ok",results:urls.map(url=>({url}))};},
+      inspect:async({url})=>{hits.push(url);return {url,status:"ok",text,comments:url===urls[6]?phrase:""};},
+      assess:async({pages,round})=>({queries:round===1?["没有依据的改写"]:[],findings:pages.map(p=>positive(p.url,{
+        relation:"unknown",isOriginal:false,commentEvidence:p.comments
+      }))})
+    }});
+  assert.deepEqual(hits,urls);
+  assert.deepEqual(searches,["郊游海报",phrase]);
+  assert.equal(result.stats.rounds,3);
+  assert.ok(result.investigation.steps.some(t=>t.action==="sample" && t.round===2 && /1 页有可读评论/.test(t.reason)));
+  assert.ok(result.investigation.steps.some(t=>t.action==="pivot" && t.round===3 && t.evidence===phrase));
+  assert.deepEqual(result.investigation.appliedMethods,["补查评论"]);
+});
+
+test("溯源已核实原始作品时停止，访问受限时不循环请求或自动登录",async()=>{
+  const result=await run({input:{...discovery,text:"核实原帖出处"},plan:{needsSearch:true},
+    findings:[positive(first)],methods:{assess:async()=>({findings:[positive(first,{relation:"original"})],queries:["多余的下一轮"]})}});
+  assert.equal(result.investigation.intent,"trace");
+  assert.equal(result.stats.traced,1);
+  assert.equal(result.stats.searches,1);
+  assert.match(result.investigation.stopReason,/溯源/);
+  const gate=await run({input:{...discovery,text:"找更多表达"},plan:{needsSearch:true},findings:[positive(first)],
+    methods:{inspect:async()=>({status:"restricted",reason:"请登录"}),assess:async()=>({findings:[],queries:["继续试同一处"]})}});
+  assert.equal(gate.stats.searches,1);
+  assert.match(gate.investigation.stopReason,/受限/);
+});
+
+test("单一原句在其他平台的近似改写不能当作精确命中，明示另查变体时才扩展",async()=>{
+  const question="在微博查询「午后的列车已经到站」";
+  const opts={input:{...discovery,text:question},plan:{needsSearch:true,queries:["泛查","另一个方向"]}};
+  const other=await run({...opts,findings:[positive(weibo)]});
+  assert.equal(other.investigation.intent,"exact");
+  assert.equal(other.stats.verified,0);
+  assert.equal(other.stats.searches,1);
+  assert.match(other.sources[0].reason,/完整指定短语/);
+  const phrase="午后的列车已经到站";
+  const yes=await run({...opts,findings:[positive(weibo,{evidence:phrase})],pages:{[weibo]:{text:phrase}}});
+  assert.equal(yes.stats.verified,1);
+  const explore=await run({...opts,input:{...discovery,text:question+"找同款，也查查其他说法"}});
+  assert.equal(explore.investigation.intent,"explore");
 });

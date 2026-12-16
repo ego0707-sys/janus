@@ -481,3 +481,113 @@ test("comment-only evidence needs a visible, explicitly matching owner and is al
     assert.deepEqual((await scan(b,{urls:[video],readVisuals:async () => []})).results,[]);
   }
 });
+
+const resultCover = (url,body,caption="公园随拍") =>
+  e("search-video-card",node("a",{href:url},body),e("search-title",caption));
+
+test("an exact search ranks one page of covers and reads only matching work IDs, preserving the original card as a separate clue",async()=>{
+  const dom=surface(resultCover(video,media("img",0,20,150,110)),
+    resultCover(note,media("img",200,20,150,110)),
+    resultCover(third,media("video",400,20,150,110)),
+    resultCover(other,media("img",600,20,150,110)));
+  const p=browser({[search]:{dom},[note]:{dom:content()},[third]:{dom:content()}});
+  const result=await scan(p,{query,mode:"exact",bodyOnly:true,readVisuals:async (_,args)=>{
+    const target=args.targets[0];
+    assert.equal(target.kind,"cover");
+    assert.equal(await args.validateTarget(target),true);
+    if (target.url===other) return [{...target,duplicate:true}];
+    return [{...target,text:target.url===video?"无关图文":"查找，公开措辞"}];
+  }});
+  assert.equal(result.status,"done");
+  assert.deepEqual(result.queries,[query]);
+  assert.deepEqual(p.urls,[search,note,third]);
+  assert.deepEqual(result.coverStats,{seen:4,read:3,duplicates:1});
+  assert.deepEqual(result.covers.map(c=>c.url),[video,note,third]);
+  assert.deepEqual(result.results.map(r=>r.text),["作品正文","作品正文"]);
+  assert.doesNotMatch(JSON.stringify(result.results),/查找|公园|clip|主图/);
+  assert.doesNotMatch(JSON.stringify(result),/clip|duplicate":|verified/);
+});
+
+test("one search handles at most twelve covers, three details and one different but related exploration sample",async()=>{
+  const urls=Array.from({length:15},(_,i)=>origin+"/video/"+(8800000000000+i));
+  const dom=surface(...urls.map((url,i)=>resultCover(url,media("img",20+i%5*185,40+Math.floor(i/5)*175,155,140))));
+  const p=browser({[search]:{dom},...Object.fromEntries(urls.map(url=>[url,{dom:content(comments())}]))});
+  const reads=[];
+  const result=await scan(p,{query,mode:"explore",random:()=>0.999,limit:6,readVisuals:async(_,args)=>{
+    const target=args.targets[0];
+    reads.push(target.url);
+    const i=urls.indexOf(target.url);
+    const text=i<2?query:i<6?"公开措辞" + i:"无关图片";
+    return [{...target,text}];
+  }});
+  assert.deepEqual(reads,urls.slice(0,12));
+  assert.deepEqual(result.coverStats,{seen:12,read:12,duplicates:0});
+  assert.deepEqual(p.urls,[search,urls[0],urls[1],urls[5]]);
+  assert.ok(result.results.every(r=>r.comments.length===2));
+});
+
+test("private, obscured, unrelated and mismatched covers cannot contribute OCR or redirect the search",async()=>{
+  const row=other.split("/").pop();
+  const dom=surface(
+    e("search-card",node("a",{href:video}),e("avatar",media("img",0,50,100,100))),
+    resultCover(note,node("div",{"data-video-id":row},media("img",120,50,100,100))),
+    resultCover(third,media("img",240,50,100,100)),
+    e("related-list",resultCover(other,media("img",360,50,100,100))),
+    e("search-list",node("li",{id:"waterflow_item_"+row},media("img",500,50,120,100))));
+  const hit=dom.elementFromPoint;
+  dom.elementFromPoint=(x,y)=>x===290&&y===100?node("span"):hit(x,y);
+  const p=browser({[search]:{dom},[video]:{dom:content()}});
+  const seen=[];
+  const result=await scan(p,{mode:"exact",query,bodyOnly:true,limit:1,readVisuals:async(_,args)=>{
+    const target=args.targets[0];
+    seen.push(target.url);
+    return [{...target,text:"联系 138 0000 0000"},{...target,position:"伪造主图",text:"不应记录"}];
+  }});
+  assert.deepEqual(seen,[other]);
+  assert.deepEqual(result.covers,[]);
+  assert.deepEqual(result.coverStats,{seen:1,read:0,duplicates:0});
+  assert.doesNotMatch(JSON.stringify(result),/不应记录|138 0000|伪造主图/);
+});
+
+test("login, challenge, content changes and abort during preview never attach stale OCR",async()=>{
+  for (const action of ["login","challenge","moved","abort"]) {
+    const crop=media("img",50,50,140,130);
+    const dom=surface(e("search-list",resultCover(video,crop)));
+    const p=browser({[search]:{dom},[video]:{dom:content()}});
+    const ctrl=new AbortController();
+    const result=await scan(p,{mode:"explore",query,bodyOnly:true,signal:ctrl.signal,readVisuals:async(_,args)=>{
+      if (action==="login") dom.add(e("search-list",node("p",{},"登录后才可查看更多作品")));
+      if (action==="challenge") dom.add(node("div",{id:"captcha_container"}));
+      if (action==="moved") crop.getBoundingClientRect=()=>({left:310,top:50,right:450,bottom:180,width:140,height:130});
+      if (action==="abort") ctrl.abort();
+      return [{...args.targets[0],text:"不可收录"}];
+    }});
+    assert.equal(result.status,{login:"login",challenge:"restricted",moved:"done",abort:"failed"}[action]);
+    assert.doesNotMatch(JSON.stringify(result),/不可收录/);
+    if (action!=="moved") assert.deepEqual(p.urls,[search]);
+  }
+});
+
+test("text-only searches keep the one-term detail ranking without a cover reader, and legacy search never captures a cover",async()=>{
+  const dom=surface(resultCover(video,media("img",20,80,160,100)),resultCover(note,media("img",230,80,150,100),query));
+  for (const args of [{mode:"exact",textOnly:true},{}]) {
+    const p=browser({[search]:{dom},[video]:{dom:content()},[note]:{dom:content()}});
+    let reads=0;
+    const result=await scan(p,{query,bodyOnly:true,...args,readVisuals:async()=>{reads++;}});
+    assert.equal(reads,0);
+    assert.equal(result.covers,undefined);
+    assert.equal(result.coverStats,undefined);
+    assert.deepEqual(p.urls,args.mode?[search,note]:[search,video,note]);
+  }
+});
+
+test("visible unrelated covers do not consume detail visits in exact mode",async()=>{
+  const dom=surface(resultCover(video,media("img",20,80,150,100)),resultCover(note,media("img",230,80,150,100)));
+  const p=browser({[search]:{dom}});
+  const result=await scan(p,{mode:"exact",query,urls:[third],readVisuals:async(_,args)=>[{...args.targets[0],text:"雨后天晴"}]});
+  assert.equal(result.status,"done");
+  assert.deepEqual(p.urls,[search]);
+  assert.deepEqual(result.results,[]);
+  assert.equal(result.covers.length,2);
+  assert.match(result.reason,/未见相同措辞/);
+});
