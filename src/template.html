@@ -2105,6 +2105,50 @@
     .ex-source p, .ex-check { margin-top: 4px; font-size: 15px; }
     .ex-source strong { font-weight: 600; }
     .ex-source .ex-reason { font-size: 14px; color: #575149; }
+    .ex-findings {
+      container-type:inline-size; line-height:1.55; margin:4px 0 15px;
+      padding:clamp(14px,2.4cqw,20px); border:1px solid #ded7cd; border-radius:17px; background:#fffdfa;
+    }
+    .ex-findings h3 { margin:0; font-size:21px; line-height:1.4; font-weight:600; color:var(--ink); }
+    .ex-findings .ex-counts { margin:4px 0 0; font-size:14px; color:#655f56; }
+    .ex-findings .ex-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:14px; }
+    .ex-findings figure { margin:0; min-width:0; }
+    .ex-findings .ex-single { margin-top:14px; display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:18px; }
+    .ex-shell .ex-turn .ex-shot {
+      width:100%; height:clamp(160px,min(62cqw,25dvh),275px); display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden; background:#eeeae3; padding:0; border-radius:11px; cursor:zoom-in;
+    }
+    .ex-turn .ex-shot img { width:100%; height:100%; object-fit:contain; border-radius:0; }
+    .ex-shot::after {
+      content:"⛶"; position:absolute; bottom:7px;right:7px; background:#fffefbe6; color:#403b35;
+      font:20px/30px system-ui; width:30px; border-radius:100%; box-shadow:0 1px 5px #34291d1a;
+    }
+    .ex-shell .ex-turn .ex-shot:disabled::after { display:none; }
+    .ex-pair figcaption { margin-top:9px; }
+    .ex-findings .ex-pair + .ex-comparison { padding-top:12px; margin-top:12px; border-top:1px solid var(--rule); }
+    .ex-findings .ex-record { margin-top:13px; padding-top:11px; border-top:1px solid var(--rule); }
+    .ex-findings .ex-relation { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:baseline; color:#665d53; font-size:13px; }
+    .ex-findings .ex-relation b { color:#755336; font-weight:550; }
+    .ex-findings .ex-relation b.is-verified { color:#346448; }
+    .ex-findings figcaption > strong { display:block; font-size:16px; line-height:1.5; font-weight:600; margin:4px 0; }
+    .ex-findings .ex-links { display:flex; flex-wrap:wrap; align-items:center; font-size:14px; gap:5px 13px; margin-top:5px; }
+    .ex-findings .ex-excerpt { white-space:pre-line; margin:4px 0; font-size:15px; }
+    .ex-findings .ex-comparison { color:#534739; margin:6px 0 3px; font-size:14px; }
+    .ex-findings details { margin:6px 0 0; }
+    .ex-findings details p { margin:5px 0; font-size:14px; }
+    .ex-findings .ex-actions button { padding:5px 7px; font-size:13px; }
+    .ex-turn .ex-summary > summary { padding:7px 0; }
+    .ex-turn .ex-summary .ex-focus { margin-top:10px; }
+    @container (max-width:510px) {
+      .ex-findings h3 { font-size:19px; }
+      .ex-findings .ex-single { display:block; }
+      .ex-single figcaption { margin-top:8px; }
+      .ex-findings .ex-pair { gap:10px; }
+      .ex-findings figcaption > strong { font-size:15px; }
+      .ex-pair .ex-relation, .ex-pair small, .ex-pair .ex-links { font-size:12px; }
+      .ex-pair .ex-excerpt, .ex-pair .ex-comparison { font-size:13px; }
+      .ex-pair .ex-actions button { min-height:38px; }
+    }
     .ex-turn .ex-focus { margin: 0 0 15px; border-left: 2px solid #ac8567; padding-left: 12px; }
     .ex-focus > :is(summary,p) { color: #494039; font-size: 15px; font-weight: 400; line-height: 1.65; }
     .ex-focus strong { font-weight: 600; margin-right: 9px; }
@@ -2206,6 +2250,13 @@
     .ex-shell .ex-send:enabled:hover { background: #0c0b0a; }
     .ex-shell .ex-attachments { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 2px 12px; }
     .ex-attachments:empty { display: none; }
+    .ex-shell #ex-image-consent {
+      display:flex; align-items:flex-start; flex-wrap:wrap; gap:3px 9px; font-size:14px;
+      line-height:1.55; margin:0 6px 9px; cursor:pointer;
+    }
+    #ex-image-consent input { flex:none; margin:3px 0; width:16px; height:16px; accent-color:var(--ink); }
+    #ex-image-consent small { flex:1 0 170px; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+    .ex-shell #ex-image-consent[hidden] { display:none; }
     .ex-chip { display: inline-flex; align-items: center; max-width: 100%; border-radius: 10px; background: #f5f2ee; overflow: hidden; }
     .ex-chip .ex-icon { width: 29px; height: 29px; font-size: 13px; }
     .ex-chip span { padding-left: 10px; font-size: 13px; }
@@ -5116,6 +5167,14 @@
         return rejected && model === id && (rejected === option || rejected.revision && rejected.revision === option?.revision);
       }
       const canAttach = () => legacy() || !!selectedModel()?.vision;
+      function canSearchUploads(d) {
+        const option = selectedModel();
+        const compact=d.text.replace(/\s+/gu,"");
+        return !!(s.ready && s.autoSearch && option?.imageSearch && option.web && option.vision && !needsChoice() &&
+          d.images.length && !d.continuation?.textOnly && !d.continuation?.useBrowserReport && !offlineOnly(d.text) &&
+          !/(?:只|仅)(?:查|看|读|要|核对|阅读)(?:纯)?文字|(?:不看|不查|不读|不识别|不要|跳过|排除|忽略|不用|别|禁止)(?:再|去|看|查|读|查看|读取|识别|分析|核实|核对)*(?:配图|图片|原图|图文|图集|图像|画面|视频|图|OCR)/i.test(compact) &&
+          !/(?:不要|不用|禁止|别|无需|不得|不允许|不)(?:再|用|把|将|拿|发|传|我的|这张|上传的)*(?:以图搜图|图片搜索|搜图|图搜|图片搜|配图搜|截图搜|上传图|外传)|(?:仅|只)(?:用|按|查|搜)?(?:关键词|文字|文本)(?:搜|查|检索)/.test(compact));
+      }
       function offlineOnly(text) {
         const compact = text.replace(/\s+/g,"").replace(/能不能(?=联网|上网|搜索|检索)/g,"能否");
         return /(?:不要|不用|请勿|无需|别|禁止|严禁|不许|不得|不必|不允许|不能|不准|不需要|不)(?:再|去|进行|使用|做|主动|自行|直接|帮我)*(?:联网|上网|搜索|检索|查网|用网络|(?:访问|打开|点开|浏览|读取|抓取)(?:这个|这些|该|提供的|此|任何|外部|公开)*(?:网址|链接|网络|外网|网站|网页|原页|原帖))/.test(compact)
@@ -5132,6 +5191,7 @@
       };
       function clearPreview() {
         s.preview = null;
+        s.evidence = null;
         const lightbox = $("lightbox");
         if (lightbox?.hasAttribute("data-ex-local")) {
           lightbox.classList.remove("show");
@@ -5141,6 +5201,7 @@
       }
       function leave() {
         clearTimeout(timer);
+        delete draft().searchUploadedImages;
         closeThreadMenu();
         dismissManage(true);
         closeCollect();
@@ -5194,6 +5255,10 @@
                 <div id="ex-status" class="ex-status" role="status"></div>
                 <div class="ex-composer">
                   <div class="ex-attachments" id="ex-attachments"></div>
+                  <label id="ex-image-consent" hidden>
+                    <input type="checkbox" id="ex-image-search" autocomplete="off">
+                    用上传图搜同款<small id="ex-image-scope"></small>
+                  </label>
                   <textarea rows="2" autocomplete="off" maxlength="4000" class="expand-input" id="expand-input" aria-label="发送线索或追问" placeholder="粘贴链接、上传截图，或描述你想查的线索"></textarea>
                   <div class="ex-controls">
                     ${btn("attach", "plus", "上传截图")}
@@ -5612,6 +5677,7 @@
             model:rawModel(option?.model), displayModel:modelLabel(option?.displayModel),
             revision:typeof option?.revision === "string" && /^[a-f0-9]{64}$/i.test(option.revision) ? option.revision : "",
             vision:originalApi || option?.vision === true,
+            imageSearch:option?.imageSearch === true,
             web:cap.web === true && (originalApi || option?.web === true)
           });
         }
@@ -5662,6 +5728,13 @@
         shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"],[data-ex="detach-source"]').forEach(b => { b.disabled = !s.ready || locked(); });
         shell.querySelectorAll('.ex-actions button,[data-ex="browser-follow"],[data-ex="browser-collect"]').forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
         const usingReport = !!d.continuation?.useBrowserReport;
+        const allowSearch = canSearchUploads(d);
+        const consent = $("ex-image-search");
+        if (!allowSearch) delete d.searchUploadedImages;
+        $("ex-image-consent").hidden = !allowSearch;
+        consent.checked = allowSearch && d.searchUploadedImages === true;
+        consent.disabled = !allowSearch || locked() || s.pending;
+        $("ex-image-scope").textContent = allowSearch ? "允许 " + selected + " 使用本次上传的图片联网搜图" : "";
         shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current) || usingReport;
         const attach = shell.querySelector('[data-ex="attach"]');
         attach.disabled = !s.ready || locked() || !canAttach() || usingReport || !!d.continuation?.textOnly;
@@ -5715,6 +5788,9 @@
       function attachment(runId, index = -1) {
         const key = runId + ":" + index, preview = s.preview?.key === key ? s.preview : null;
         const label = index < 0 ? "查看所附截图" : "查看证据原图";
+        if (index>=0 && s.evidence?.runId===runId && s.evidence.images[index]) {
+          return `<button type="button" data-ex="evidence" data-value="${esc(key)}">${label}</button>`;
+        }
         const trigger = `<button type="button" data-ex="photos" data-value="${esc(key)}" ${preview?.loading ? "disabled" : ""}>${preview?.loading ? "正在读取…" : label}</button>`;
         if (!preview || preview.loading) return trigger;
         if (!preview.images.length) return trigger + '<small class="ex-error" role="status">图片暂时无法读取，请重试。</small>';
@@ -5733,8 +5809,7 @@
         if (data.ok && Array.isArray(data.images)) {
           // Resolve the original index first, even if an earlier image is missing.
           const images = index < 0 ? data.images.slice(0,3) : [data.images[index]];
-          preview.images = images.filter(src => typeof src === "string" && src.length <= 2800000 &&
-            /^data:image\/(jpe?g|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(src));
+          preview.images = images.filter(validImage);
         }
         transcript();
         if (preview.images.length === 1) showPhoto(preview.images[0]);
@@ -5813,9 +5888,10 @@
           const checked = (typeof formatBeijing === "function" && formatBeijing(article.checkedAt)) || article.checkedAt;
           return `<section>${link(article.url,article.title || "查看报道")}${checked ? `<time>查阅于 ${esc(checked)}</time>` : ""}
             ${phrases.map(text => `<blockquote>${esc(text)}</blockquote>`).join("")}</section>`;
-        }).join("");
+        }).filter(Boolean);
         const label = comments ? "原页评论摘录 · 关联待复核，不计新增" : "公开文章转述 · 尚未核对原帖，不计新增";
-        return articles ? `<div class="ex-wording"><small>${label}</small>${articles}</div>` : "";
+        const rest = articles.length>1 ? `<details><summary>其他摘录 · ${articles.length-1}</summary>${articles.slice(1).join("")}</details>` : "";
+        return articles.length ? `<div class="ex-wording"><small>${label}</small>${articles[0]}${rest}</div>` : "";
       }
       // Only a member's explicit request can start the local assistant. Page text stays in
       // this tab until the member saves the displayed fields on this particular turn.
@@ -6252,6 +6328,7 @@
           d.continuation = {threadId:c.threadId,runId:c.runId,index:-1,title:"抖音站内材料",textOnly:c.task.textOnly};
         }
         d.text = prompt;
+        delete d.searchUploadedImages;
         d.images.push(...c.images);
         d.requestId = "";
         closeCollect();
@@ -6321,20 +6398,173 @@
         }
       }
 
-      function details(m) {
+      const sourceRows = m => Array.isArray(m.sources) ?
+        m.sources.map((item,index)=>({item,index})).filter(row=>row.item && typeof row.item==="object") : [];
+      const sourceStatus = item => Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] :
+        item.verified === true ? "已核实原帖" : "待复核";
+      const imageMatch = {same:"画面相同",variant:"可能是变体",different:"画面不同",uncertain:"相似度待核"};
+      const evidenceRef = (m,item) => browserId(m.runId) && item.evidenceRunId===m.runId &&
+        Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex>=0 && item.evidenceIndex<3;
+      const engineName = e => e==="image" ? "以图搜图" : e==="x" ? "X 线索" : "";
+      const validImage = src => typeof src==="string" && src.length<=2800000 &&
+        /^data:image\/(jpe?g|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(src);
+      // The service returns a maximum of three privately stored images in one request.
+      // Only prefetch the most recent complete member/reply pair, never a remote URL.
+      function prepareEvidence() {
+        const m=s.messages.at(-1), question=s.messages.at(-2);
+        if (!s.ready || s.loading || s.pending || s.sending || !m || !discovery(m) || m.kind==="error" ||
+            !question || !member(question) || question.runId!==m.runId || !browserId(s.active?.id) ||
+            !sourceRows(m).some(({item})=>evidenceRef(m,item) && externalUrl(item.url))) return;
+        if (s.evidence?.runId===m.runId) return;
+        const entry=s.evidence={runId:m.runId,threadId:s.active.id,loading:true,images:[]}, n=epoch;
+        void call("attachments",{runId:m.runId,evidence:true}).then(data=>{
+          if (!valid(n) || s.evidence!==entry || s.active?.id!==entry.threadId) return;
+          entry.loading=false;
+          if (data?.ok && Array.isArray(data.images)) {
+            // Never filter away an invalid entry and shift another source into its place.
+            entry.images=data.images.slice(0,3).map(v=>validImage(v) && v.length<=700000 ? v : "");
+          }
+          if (s.messages.at(-1)?.runId===entry.runId && !s.sending) transcript();
+        });
+      }
+      function evidenceShot(m,item) {
+        if (!evidenceRef(m,item)) return "";
+        const cache=s.evidence, index=item.evidenceIndex;
+        if (!cache || cache.runId!==m.runId) return "";
+        if (cache.loading) return '<button type="button" class="ex-shot" disabled>正在读取证据图…</button>';
+        const image=cache.images[index];
+        return image ? `<button type="button" class="ex-shot" data-ex="evidence" data-value="${m.runId}:${index}" aria-label="放大原页证据图"><img alt="原页证据图" src="${image}"></button>` : "";
+      }
+      function catalogComparison(m,item) {
+        const slot=item.imageComparison?.seedIndex;
+        const seeds=rows(m.seedImages);
+        const matching=slot ? seeds.filter(v=>v.slot===slot) : seeds;
+        const seed=matching.length===1 ? matching[0] : null;
+        const c=clue(seed?.id);
+        if (!seed || !Number.isSafeInteger(seed.slot) || seed.slot<1 || seed.slot>3 ||
+            !c || c.id!==seed.id || typeof seed.key!=="string" || !rows(c.images).includes(seed.key)) return "";
+        const src=IMAGES[seed.key];
+        if (typeof src!=="string" || !/^media\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(src)) return "";
+        return `<figure><button type="button" class="ex-shot" data-full="${esc(seed.key)}" aria-label="放大目录参考图">
+          <img alt="目录参考图" src="${esc(src)}"></button><figcaption>
+          <div class="ex-relation">目录参考 · ${esc(seed.id)}</div><strong>${esc(c.title)}</strong>
+          <div class="ex-links"><a href="#${esc(encodeURIComponent(c.id))}">查看目录</a></div>
+          </figcaption></figure>`;
+      }
+      function sourceExtras(item) {
+        const cmp=item.imageComparison;
+        const comparison=cmp && Object.hasOwn(imageMatch,cmp.relation) ?
+          `<p class="ex-comparison">图像比对 · ${imageMatch[cmp.relation]}${Number.isInteger(cmp.seedIndex)&&cmp.seedIndex>0&&cmp.seedIndex<=3 ? "（参考图 "+cmp.seedIndex+"）" : ""}</p>` : "";
+        const preview=externalUrl(item.previewUrl);
+        const photo=preview.startsWith("https://") && item.engine==="image" && !item.evidenceRunId &&
+          `<a href="${esc(preview)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看检索配图（待核） ↗</a>`;
+        return {comparison,photo:photo || "",reason:comparison && cmp.reason || ""};
+      }
+      function findingCaption(m,{item,index},hasPicture) {
+        const saved=judgment(m,index), {comparison,photo,reason}=sourceExtras(item);
+        const verified=item.verified===true && ["original","trace"].includes(item.kind);
+        const time=item.publishedAt ? "发布于 "+item.publishedAt : item.checkedAt ?
+          "查阅于 "+((typeof formatBeijing==="function" && formatBeijing(item.checkedAt)) || item.checkedAt) : "";
+        const where=item.platform || new URL(item.url).hostname.replace(/^www\./,"");
+        const meta=[engineName(item.engine),item.relation!==sourceStatus(item) && item.relation].filter(Boolean).join(" · ");
+        const heading=item.title || where;
+        const quote=typeof item.evidence==="string" ? item.evidence.trim() : "";
+        const first=quote.split(/\n原页配图文字/)[0].trim();
+        const excerpt=first.length<=96 ? first : [...first].slice(0,95).join("")+"…";
+        const more=[quote!==excerpt && quote,item.reason,reason].filter(Boolean);
+        const caption=`<div class="ex-relation"><b${verified?' class="is-verified"':""}>${esc(sourceStatus(item))}</b>${esc(meta)}</div>
+          <strong>${esc(heading)}</strong>
+          ${time?`<small>${esc(time)}</small>`:""}
+          <div class="ex-links">${link(item.url,where+" · "+(verified?"查看原帖":"查看原页"))}
+            ${item.originUrl ? link(item.originUrl,"查看来源") : ""}${photo}</div>`;
+        const notes=`${comparison}
+          ${excerpt ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
+          ${!hasPicture && evidenceRef(m,item) ? attachment(item.evidenceRunId,item.evidenceIndex) : ""}
+          ${more.length ? `<details><summary>${quote!==excerpt?"原文与关联依据":"关联依据"}</summary>${more.map(v=>`<p>${esc(v)}</p>`).join("")}</details>`:""}
+          ${reviewActions(m,index)}${saved?`<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>`:""}`;
+        return {caption,notes};
+      }
+      function findings(m) {
+        if (!discovery(m) || m.kind==="error") return;
+        const candidates=sourceRows(m).filter(({item})=>externalUrl(item.url));
+        const count=kind=>{
+          const matching=candidates.filter(({item})=>item.kind===kind);
+          if (!["original","trace"].includes(kind)) return matching.length;
+          const unique=new Set(matching.filter(({item})=>item.verified===true).map(({item})=>item.eventKey || item.url));
+          const reported=kind==="trace" ? m.stats?.traced : m.stats?.verified;
+          return Number.isSafeInteger(reported) && reported>=0 ? Math.min(unique.size,reported) : unique.size;
+        };
+        const leads=[...rows(m.wordingLeads),...rows(m.commentLeads)].some(v=>externalUrl(v.url)&&words(v.phrases).length);
+        if (!candidates.length && !leads && !m.stats) return;
+        const originals=count("original"), traced=count("trace"), topics=count("topic"), pending=count("pending");
+        const headline=originals ? `核实了 ${originals} 条新增样本` : traced ? `追溯到 ${traced} 条原帖` :
+          topics ? `发现 ${topics} 条独立选题` : leads ? "找到相关表达，原帖待核" :
+          pending ? `${pending} 条线索待复核` : "暂无核实的新增样本";
+        const reviewed=candidates.filter(r=>judgment(m,r.index)).length;
+        const inspected=rows(m.checks).filter(v=>v.stage==="inspect");
+        const attempts=inspected.length ? inspected : rows(m.checks).filter(v=>v.stage==="search");
+        const restricted=attempts.filter(v=>v.status==="restricted").length;
+        const failed=attempts.filter(v=>v.status==="failed").length;
+        const counts=[
+          !originals && (traced || topics || leads || pending) && "新增 0",
+          originals && traced && `溯源 ${traced}`,
+          (originals || traced) && topics && `独立选题 ${topics}`,
+          (originals || traced || topics || leads) && pending && `待复核 ${pending}`,
+          count("repost") && `转载 ${count("repost")}`,
+          count("duplicate") && `已收录或重复 ${count("duplicate")}`,
+          restricted && `访问受限 ${restricted}`, failed && `执行失败 ${failed}`,
+          reviewed && `已反馈 ${reviewed} 条`
+        ].filter(Boolean);
+        // Keep feedback/continuation keys tied to their original source indices.
+        const kinds=["original","trace","topic","pending","repost","seed","duplicate"];
+        const rank=item=>kinds.includes(item.kind) ? kinds.indexOf(item.kind) : kinds.length;
+        // A readable passage is more useful than an inaccessible image-search
+        // result. Keep the unaltered source indexes for feedback and follow-up.
+        const proof=item=>item.kind!=="pending" ? 0 :
+          (evidenceRef(m,item)?2:0)+(item.evidence ? (/^原页配图文字/.test(item.evidence)?1:3) : 0);
+        candidates.sort((a,b)=>rank(a.item)-rank(b.item) || proof(b.item)-proof(a.item));
+        const used=new Set();
+        const pictures=candidates.filter(r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
+          (s.evidence.loading || s.evidence.images[r.item.evidenceIndex])).slice(0,2);
+        let gallery="";
+        if (pictures.length) {
+          const seed=catalogComparison(m,pictures[0].item);
+          if (seed) pictures.length=1;
+          const pair=seed || pictures.length===2;
+          let sharedNotes="";
+          gallery=`<div${pair?' class="ex-pair"':""}>${seed}${pictures.map(r=>{
+            used.add(r.index);
+            const {caption,notes}=findingCaption(m,r,true);
+            if (seed) sharedNotes=notes;
+            return `<figure${pair?"":' class="ex-single"'}>${evidenceShot(m,r.item)}<figcaption>${caption}${seed?"":notes}</figcaption></figure>`;
+          }).join("")}</div>${sharedNotes}`;
+        }
+        const text=candidates.filter(r=>!used.has(r.index) && (!(originals || traced) || r.item.verified===true ||
+          r.item.kind==="topic")).slice(0,pictures.length ? 1 : 2).map(r=>{
+          used.add(r.index);
+          const {caption,notes}=findingCaption(m,r,false);
+          return `<figure class="ex-record"><figcaption>${caption}${notes}</figcaption></figure>`;
+        }).join("");
+        return {used,html:`<section class="ex-findings" aria-label="本轮发现"><h3>${headline}</h3>
+          ${counts.length ? `<p class="ex-counts">${counts.join(" · ")}</p>` : ""}
+          ${gallery}${text}</section>`};
+      }
+      function details(m, shown) {
         const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
         // Keep the original array index even when an incomplete history row is skipped.
-        const sources = Array.isArray(m.sources) ? m.sources.map((item,index) => ({item,index})).filter(row => row.item) : [];
+        const sources = sourceRows(m).filter(({index})=>!shown?.has(index));
         const block = (title, items, renderRow, note = "") => items.length ? `<details><summary>${title} · ${items.length}${note}</summary>${items.map(renderRow).join("")}</details>` : "";
         const reviewed = sources.filter(({index}) => judgment(m, index)).length;
         const note = discovery(m) ? " 条 · " + (reviewed ? "已反馈 " + reviewed + " 条" : "逐条反馈或追查") : "";
-        return block("来源与原页", sources, ({item,index}) => {
-          const kind = Object.hasOwn(sourceKinds, item.kind) ? sourceKinds[item.kind] : item.verified === true ? "已核实原帖" : "待复核";
+        return block(shown?.size ? "其他来源与原页" : "来源与原页", sources, ({item,index}) => {
+          const kind = sourceStatus(item);
+          const extra = sourceExtras(item);
           const saved = discovery(m) && judgment(m, index);
           return `<div class="ex-source"><strong>${esc(kind)} · ${link(item.url, item.title || item.platform || "查看原页")}</strong>
-            <small>${esc([item.platform, item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
+            <small>${esc([item.platform, engineName(item.engine), item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
+            ${extra.comparison}${esc(extra.reason)}${extra.photo}
             <p>${esc(item.evidence)}</p><p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
-            ${!legacy() && item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0 ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
+            ${!legacy() && (m.runId ? evidenceRef(m,item) : item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0) ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
             ${reviewActions(m, index)}${saved ? `<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>` : ""}</div>`;
         }, note) + trailsHtml(m) + block("独立选题", topics, t => `<div class="ex-source">${link(t.url, t.title)}<p>${esc(t.reason)}</p></div>`) +
           block("目录比对，不计入新增", matches, item => {
@@ -6346,7 +6576,7 @@
             const round = Number.isSafeInteger(c.round) && c.round > 0 ? "第 " + c.round + " 轮" : "";
             const stage = Object.hasOwn(stages, c.stage) ? stages[c.stage] : "";
             const query = c.stage === "inspect" && /^https?:\/\//i.test(c.query) ? link(c.query, c.query) : esc(c.query);
-            const record = [round, stage, query, esc(c.reason)].filter(Boolean).join(" · ");
+            const record = [round, stage, engineName(c.engine), query, esc(c.reason)].filter(Boolean).join(" · ");
             return `<p class="ex-check" data-status="${esc(c.status)}"><strong>${esc(status)}</strong>${record}</p>`;
           });
       }
@@ -6374,16 +6604,18 @@
             return link(item.url, (index + 1) + " · " + (item.platform || host));
           } catch { return ""; }
         }).join("");
-        const evidence = details(m);
+        const found = findings(m);
+        const evidence = details(m,found?.used);
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
+        const answer = `<div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
+          ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
+        const record = found ? `<details class="ex-summary"><summary>查看完整答复与调查依据</summary>${answer}${focusHtml(m)}</details>` : "";
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
-          ${focusHtml(m)}
-          <div class="ex-markdown${error ? " ex-error" : ""}">${renderExpandMarkdown(textOf(m), urls)}</div>
-          ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}
-          ${wordingHtml(m)}${wordingHtml(m,true)}${browserHtml(m)}
+          ${found ? found.html : focusHtml(m)+answer}
+          ${wordingHtml(m)}${wordingHtml(m,true)}${browserHtml(m)}${record}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
           <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
@@ -6391,6 +6623,7 @@
         </article>`;
       }
       function transcript(scroll = false, prepend = false) {
+        prepareEvidence();
         const box = $("expand-thread");
         const oldHeight = box.scrollHeight, oldTop = box.scrollTop;
         const follow = scroll || box.scrollTop + box.clientHeight >= box.scrollHeight - 60;
@@ -6423,7 +6656,8 @@
         else if (follow) {
           // A long completed answer should start in view. Never move a reader who scrolled up.
           const reply = log.lastElementChild;
-          if (!scroll && wasWaiting && !wasStreaming && !waiting && reply && reply.offsetHeight > box.clientHeight * .8) {
+          if (!waiting && reply && reply.offsetHeight > box.clientHeight * .8 &&
+              ((!scroll && wasWaiting && !wasStreaming) || ((scroll || wasWaiting) && reply.querySelector(".ex-findings")))) {
             box.scrollTop += reply.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
           } else box.scrollTop = box.scrollHeight;
         }
@@ -6561,6 +6795,7 @@
           const images = await readImages(files);
           if (!valid(n)) return;
           d.images.push(...images);
+          delete d.searchUploadedImages;
           d.requestId = "";
           notice();
         } catch (_) {
@@ -6718,6 +6953,7 @@
         if (!t || t.legacy || t.id !== s.active?.id) releaseBrowser();
         closeReview();
         const previous = draft();
+        delete previous.searchUploadedImages;
         if (!legacy() && !openingHistory() && (previous.text || previous.images.length || previous.ids.length)) previous.model = s.model;
         const n = ++epoch;
         clearTimeout(timer);
@@ -6829,8 +7065,10 @@
           // Auto-capable services interpret the full request, including an explicit offline instruction.
           const searchWeb = s.autoSearch ? "auto" : selectedModel().web && !offlineOnly(text);
           Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb, model:s.model });
+          if (searchWeb && d.searchUploadedImages && canSearchUploads(d)) payload.searchUploadedImages = true;
           if (d.revision) payload.modelRevision = d.revision;
         }
+        delete d.searchUploadedImages;
         notice();
         s.sending = true;
         s.messages.push({role:"member", text, hasImage:!!d.images.length, clueIds:d.ids});
@@ -6947,6 +7185,9 @@
           loadPhotos(v);
         } else if (a === "photo") {
           showPhoto(s.preview?.images[Number(v)]);
+        } else if (a === "evidence") {
+          const [id,index]=v.split(":");
+          if (s.evidence?.runId===id && /^[0-2]$/.test(index)) showPhoto(s.evidence.images[Number(index)]);
         } else if (a === "pick" && (legacy() || selectedModel()) && !locked() && !d.continuation?.useBrowserReport) {
           picker = new Set(d.ids);
           $("ex-filter").value = "";
@@ -6967,7 +7208,7 @@
           $("ex-picker").close();
         } else if (["confirm","remove","unpick"].includes(a) && !locked()) {
           if (a === "confirm") { d.ids = [...picker]; $("ex-picker").close(); }
-          if (a === "remove") d.images.splice(Number(v), 1);
+          if (a === "remove") { d.images.splice(Number(v), 1); delete d.searchUploadedImages; }
           if (a === "unpick") d.ids = d.ids.filter(id => id !== v);
           d.requestId = "";
           notice();
@@ -6980,6 +7221,7 @@
           if (!menu.hidden) void refreshModels();
         } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && !rejectedModel(v)) {
           s.model = d.model = v;
+          delete d.searchUploadedImages;
           d.revision = s.options.get(v).revision;
           d.rejected = null;
           d.requestId = "";
@@ -7010,6 +7252,12 @@
         syncOverlays();
         window.scrollTo(0,0);
         const input = $("expand-input");
+        $("ex-image-search").addEventListener("change", () => {
+          const d = draft();
+          d.searchUploadedImages = !locked() && !s.pending && canSearchUploads(d) && $("ex-image-search").checked;
+          d.requestId = "";
+          updateControls();
+        });
         input.addEventListener("input", () => {
           draft().text = input.value;
           draft().requestId = "";
