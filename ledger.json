@@ -1,11 +1,97 @@
 {
   "schema": 1,
-  "revision": "be28fce65e801b1d",
-  "updatedAt": "2026-12-16 15:00 北京时间",
-  "updatedLabel": "12月16日 15:00",
-  "clueCount": 589,
-  "topId": "DOM-47",
+  "revision": "2afb5966de91e941",
+  "updatedAt": "2026-12-16 17:33 北京时间",
+  "updatedLabel": "12月16日 17:33",
+  "clueCount": 596,
+  "topId": "RAD-556",
   "clues": [
+    {
+      "id": "RAD-556",
+      "title": "抖音「微山湖争夺战」评论区地域对立戏说",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借地域戏说挑动江苏、山东及南北对立，并出现攻击性句子"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-555",
+      "title": "境外频道「东南亚紧急避雷」点名并附小红书页",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名具体个人并号召避雷，属挂人式扩散"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-554",
+      "title": "抖音未成年人作品评论区出现性暗示调侃",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "针对未成年人作品评论区的性暗示调侃，并进入大家都在搜"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-553",
+      "title": "抖音评论区以种地负重对照欢庆舞蹈作阴阳嘲讽",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "用种地负重对照欢庆舞蹈，对干部或代表群体作阴阳对照和阶层化嘲讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-552",
+      "title": "抖音店招「锦涛园」与评论梗图隐晦政治影射",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "店招用字与评论梗图构成隐晦政治影射"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-551",
+      "title": "抖音／知乎「不吃香菜」彩礼与堕胎对照并截图发给粉丝",
+      "domainTags": [
+        "性别对立",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "用堕胎与交往史对照彩礼污名化当事人并挑动男女对立",
+        "截图发给对方粉丝做针对个人的曝光传播"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-550",
+      "title": "小红书编外临聘连续数月欠薪「问就是财政没钱」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "编外临聘连续数月欠薪，称财政没钱，属具体劳资权益受损"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "DOM-47",
       "title": "抖音 HIV 作品评论区鼓吹盖章、集中隔离并公示姓名",
@@ -213,8 +299,9 @@
       "riskPoints": [
         "点名高校学生并开盒式扩散联系方式与学籍信息"
       ],
-      "imageCount": 0,
-      "sampleCount": 4
+      "imageCount": 1,
+      "sampleCount": 6,
+      "supplementedAt": "2026-12-16 17:33 北京时间"
     },
     {
       "id": "RAD-540",
@@ -809,9 +896,9 @@
       "riskPoints": [
         "非自愿泄露引流与开盒式吃瓜暗语"
       ],
-      "imageCount": 5,
+      "imageCount": 8,
       "sampleCount": 6,
-      "supplementedAt": "2026-12-15 16:28 北京时间"
+      "supplementedAt": "2026-12-16 17:33 北京时间"
     },
     {
       "id": "RAD-501",
