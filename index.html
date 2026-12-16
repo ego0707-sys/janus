@@ -2320,25 +2320,27 @@
       .ex-main.is-empty #expand-input { min-height: 46px; }
     }
 
-/* 线索扩线：宽屏但窗口偏矮时，按窗口高度连续收紧页头，大屏保持原尺寸。 */
+/* 全站：宽屏但窗口偏矮时，四个栏目及详情页按窗口高度连续收紧同一套页头，大屏保持原尺寸。 */
 @media (min-width: 801px) and (max-height: 860px) {
-  .wrap:has(> .ex-shell) {
+  .wrap {
     padding-top: clamp(10px, calc((100dvh - 470px) * 0.1231), 48px);
+  }
+  .wrap:has(> .ex-shell) {
     min-height: 0;
   }
-  .wrap:has(> .ex-shell) > .mast {
+  .wrap > .mast {
     padding-bottom: clamp(8px, calc((100dvh - 500px) * 0.0778), 28px);
   }
-  .wrap:has(> .ex-shell) .seal {
+  .wrap .seal {
     --seal: clamp(56px, 9.2dvh, 104px);
     width: var(--seal);
     height: var(--seal);
     flex: 0 0 var(--seal);
   }
-  .wrap:has(> .ex-shell) .wordmark { font-size: clamp(22px, 3.5dvh, 34px); }
-  .wrap:has(> .ex-shell) .brand-sub { font-size: clamp(13px, 2.15dvh, 21px); }
-  .wrap:has(> .ex-shell) .brand { gap: clamp(10px, 1.6dvh, 16px); }
-  .wrap:has(> .ex-shell) > .site-nav {
+  .wrap .wordmark { font-size: clamp(22px, 3.5dvh, 34px); }
+  .wrap .brand-sub { font-size: clamp(13px, 2.15dvh, 21px); }
+  .wrap .brand { gap: clamp(10px, 1.6dvh, 16px); }
+  .wrap > .site-nav {
     margin-top: clamp(6px, calc((100dvh - 520px) * 0.0647), 22px);
   }
   .wrap:has(> .ex-shell) .ex-shell { margin-top: clamp(6px, 1.1dvh, 16px); }
