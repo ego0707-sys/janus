@@ -14,6 +14,14 @@ const denied = { ok:false, error:"not_found" };
 const invalid = { ok:false, error:"invalid" };
 const doc = (db, table, id) => db.collection("expand_" + table).doc(id);
 const notebook = (db, uid) => doc(db, "quota", hash("feedback",uid));
+const removed = (db, uid, id) => doc(db, "quota", hash("removed-thread",uid,id));
+const visible = (t, uid) => t?.uid === uid && t.status !== "deleting";
+// Never advance past a child whose removal wasn't acknowledged. A throw
+// rolls back this batch and the deletion marker remains available for retry.
+async function removeOne(ref) {
+  const result = await ref.remove();
+  if (Number(result?.deleted) !== 1) throw Error("history record changed");
+}
 const validIndex = index => Number.isSafeInteger(index) && index >= -1;
 const reviewable = (r, index) => r?.reply?.discovery && r.reply.needsSearch &&
   (index === -1 || !!r.reply.sources?.[index]);
@@ -92,7 +100,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (run?.uid!==uid || run.threadId!==threadId || run.id!==runId || run.browserReport ||
           !reviewable(run,-1) || !run.input?.web || run.offline || !run.reply.browserTask) return;
       const thread=await read(doc(tx,"threads",threadId));
-      if (thread?.uid!==uid || thread.id!==threadId || !Number.isSafeInteger(run.seq) ||
+      if (!visible(thread,uid) || thread.id!==threadId || !Number.isSafeInteger(run.seq) ||
           run.seq<1 || run.seq>thread.seq || (thread.seq===run.seq && thread.runId!==runId)) return;
       return run.reply.browserTask;
     }
@@ -117,11 +125,16 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     return JSON.parse(parts.map(p => p.data).join(""));
   }
   async function list(uid, before) {
-    const filter = { uid };
-    if (before) filter.updatedAtMs = db.command.lt(before);
-    const { data } = await db.collection("expand_threads").where(filter)
-      .orderBy("updatedAtMs", "desc").limit(80).get();
-    const threads = data.filter(t => t.uid === uid).map(view);
+    const threads = [];
+    while (threads.length < 80) {
+      const filter = { uid }, limit = 80 - threads.length;
+      if (before) filter.updatedAtMs = db.command.lt(before);
+      const { data } = await db.collection("expand_threads").where(filter)
+        .orderBy("updatedAtMs", "desc").limit(limit).get();
+      threads.push(...data.filter(t => visible(t, uid)).map(view));
+      if (data.length < limit) break;
+      before = data.at(-1).updatedAtMs;
+    }
     return { ok:true, threads, before:threads.length === 80 ? threads.at(-1).updatedAtMs : 0 };
   }
   async function runs(uid, t, before) {
@@ -131,9 +144,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   }
   async function get(uid, id, before) {
     if (!isId(id)) return denied;
-    const t = await read(doc(db, "threads", id));
-    if (t?.uid !== uid) return denied;
+    const ref = doc(db, "threads", id), t = await read(ref);
+    if (!visible(t,uid)) return denied;
     const rows = await runs(uid, t, before);
+    if (!visible(await read(ref),uid)) return denied;
     const thread = view(t);
     // Partial output is visible only to this turn's owner, never in the thread list or model history.
     if (!before && t.status === "running" && t.preview) thread.preview = t.preview;
@@ -142,9 +156,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   async function attachments(uid, id, evidence) {
     if (!isId(id)) return denied;
     const r = await read(doc(db, "runs", id));
-    if (r?.uid !== uid) return denied;
+    if (r?.uid !== uid || !isId(r.threadId)) return denied;
+    const parent = doc(db,"threads",r.threadId);
+    if (!visible(await read(parent),uid)) return denied;
     const target = evidence ? { uid, id:hash("evidence", id), parts:r.evidenceParts } : r;
-    return { ok:true, images:await images(uid, target) };
+    let files;
+    try { files = await images(uid, target); }
+    catch (error) {
+      if (!visible(await read(parent),uid)) return denied;
+      throw error;
+    }
+    return visible(await read(parent),uid) ? { ok:true, images:files } : denied;
   }
   async function submit(uid, requestId, threadId, input) {
     const id = hash("request", uid, requestId);
@@ -161,7 +183,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       const old = await read(run);
       if (old) return old.uid === uid && old.digest === digest ? { ok:true } : { ok:false, error:"conflict" };
       const t = await read(current);
-      if (threadId ? t?.uid !== uid : !!t) return denied;
+      if (threadId ? !visible(t,uid) : t || await read(removed(tx,uid,tid))) return denied;
       if (t && running(t)) return { ok:false, error:"busy" };
       const link = {};
       if (explicit || (t && wantsFollowup(input))) {
@@ -200,13 +222,124 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     if (row.uid !== uid || !Array.isArray(row.entries)) throw Error("invalid notebook");
     return row.entries;
   }
+
+  function checkVersion(t, {expectedTitle, expectedUpdatedAtMs}) {
+    if ((expectedTitle !== undefined && typeof expectedTitle !== "string") ||
+        (expectedUpdatedAtMs !== undefined && !Number.isSafeInteger(expectedUpdatedAtMs))) return invalid;
+    if ((expectedTitle !== undefined && expectedTitle !== t.title) ||
+        (expectedUpdatedAtMs !== undefined && expectedUpdatedAtMs !== t.updatedAtMs))
+      return {ok:false,error:"conflict"};
+  }
+  async function renameThread(uid, event) {
+    const {threadId, title} = event;
+    if (!isId(threadId) || typeof title !== "string" || !title.trim() ||
+        /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(title) || [...title.trim()].length > 60) return invalid;
+    return db.runTransaction(async tx => {
+      const ref = doc(tx,"threads",threadId), t = await read(ref);
+      if (!visible(t,uid)) return denied;
+      const error = checkVersion(t,event);
+      if (error) return error;
+      const patch = {title:title.trim()};
+      // The list cursor denotes message activity. Renaming never advances it.
+      await ref.update(patch);
+      return {ok:true,thread:view({...t,...patch})};
+    });
+  }
+
+  // Pre-upgrade feedback lacks a threadId. Resolve only the IDs in this
+  // member's bounded notebook; newer concurrent entries carry their owner.
+  async function legacyLessons(uid, threadId) {
+    const entries = await lessons(uid);
+    const ids = [...new Set(entries.filter(e => !e.threadId && isId(e.runId)).map(e => e.runId))];
+    const result = new Set();
+    for (let i=0; i<ids.length; i+=10) {
+      const {data} = await db.collection("expand_runs").where({_id:db.command.in(ids.slice(i,i+10))})
+        .field({_id:true,uid:true,threadId:true}).limit(10).get();
+      for (const r of data) if (r.uid === uid && r.threadId === threadId) result.add(r._id);
+    }
+    return result;
+  }
+  async function deleteThread(uid, event) {
+    const {threadId} = event;
+    if (!isId(threadId)) return invalid;
+    const legacy = await legacyLessons(uid,threadId);
+    const lock = await db.runTransaction(async tx => {
+      const ref = doc(tx,"threads",threadId), t = await read(ref);
+      if (!t) return (await read(removed(tx,uid,threadId)))?.deleted ?
+        {ok:true,threadId,deleted:true} : denied;
+      if (t.uid !== uid || t.id !== threadId) return denied;
+      if (t.status === "deleting") return t;
+      if (running(t)) return {ok:false,error:"busy"};
+      const error = checkVersion(t,event);
+      if (error) return error;
+      const old = await lessons(uid,tx);
+      const entries = old.filter(e => e.threadId !== threadId && !legacy.has(e.runId));
+      await handoff.finish(tx,uid,null,threadId);
+      if (entries.length !== old.length) {
+        if (entries.length) await notebook(tx,uid).set({uid,entries});
+        else await removeOne(notebook(tx,uid));
+      }
+      // Close all public paths before child cleanup. A timer can resume
+      // solely from this server-created row if the caller disconnects.
+      const marker = {id:threadId,uid,status:"deleting",updatedAtMs:t.updatedAtMs,deleteVersion:0};
+      await ref.set(marker);
+      return marker;
+    });
+    return lock.status === "deleting" ? purge(lock) : lock;
+  }
+  async function purge(marker) {
+    const {id:threadId,uid} = marker;
+    const done = {ok:true,threadId,deleted:true};
+    const until = Date.now()+6000;
+    for (let batch=0; batch<8 && Date.now()<until; batch++) {
+      // Project identifiers only. Never transfer historical images or full
+      // replies to enumerate children. Keep runs until all parts are gone.
+      const {data:runs} = await db.collection("expand_runs").where({uid,threadId})
+        .field({_id:true,id:true,uid:true,threadId:true}).limit(5).get();
+      if (runs.some(r => !isId(r.id) || r.id !== r._id || r.uid !== uid || r.threadId !== threadId))
+        throw Error("invalid history");
+      const owners = runs.flatMap(r => [r.id,hash("evidence",r.id)]);
+      const {data:assets} = owners.length ? await db.collection("expand_assets")
+        .where({uid,runId:db.command.in(owners)}).field({_id:true,uid:true,runId:true}).limit(11).get() : {data:[]};
+      if (assets.some(a => !isId(a._id) || a.uid !== uid || !owners.includes(a.runId)))
+        throw Error("invalid asset");
+      marker = await db.runTransaction(async tx => {
+        const ref = doc(tx,"threads",threadId), current = await read(ref);
+        if (!current) return null;
+        if (current.uid !== uid || current.status !== "deleting") throw Error("invalid deletion");
+        // A concurrent retry or timer already committed this batch.
+        if (current.deleteVersion !== marker.deleteVersion) return current;
+        if (!runs.length) {
+          // The first request ID deterministically generates this thread ID.
+          // Keep only a hashed replay guard, without member or message data.
+          await removed(tx,uid,threadId).set({deleted:true});
+          await removeOne(ref);
+          return null;
+        }
+        for (const a of assets.slice(0,10)) await removeOne(doc(tx,"assets",a._id));
+        if (assets.length <= 10) for (const r of runs) await removeOne(doc(tx,"runs",r.id));
+        const deleteVersion = current.deleteVersion+1;
+        await ref.update({deleteVersion});
+        return {...current,deleteVersion};
+      });
+      if (!marker) return done;
+    }
+    return {ok:true,threadId,deleted:false,pending:true};
+  }
+  async function resumeDeletion() {
+    const {data} = await db.collection("expand_threads").where({status:"deleting"})
+      .orderBy("updatedAtMs","asc").limit(1).get();
+    const marker = data[0];
+    if (marker?.uid && isId(marker.id) && marker.id === marker._id) await purge(marker);
+  }
+
   async function feedback(uid, {threadId, runId, index, decision, reason = ""}) {
     if (!isId(threadId) || !isId(runId) || !validIndex(index) ||
         !["keep","exclude","clear"].includes(decision) || typeof reason !== "string" ||
         reason.length > 300 || (decision !== "clear" && !reason.trim())) return invalid;
     return db.runTransaction(async tx => {
       const t = await read(doc(tx,"threads",threadId));
-      if (t?.uid !== uid) return denied;
+      if (!visible(t,uid)) return denied;
       const ref = doc(tx,"runs",runId), run = await read(ref);
       if (run?.uid !== uid || run.threadId !== threadId || !reviewable(run, index)) return denied;
       if (running(t)) return { ok:false, error:"busy" };
@@ -215,7 +348,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (decision !== "clear") {
         const item = {index,decision,reason:reason.trim()};
         feedback.push(item);
-        entries.unshift(lesson(run,item));
+        entries.unshift({...lesson(run,item),threadId});
       }
       await ref.update({ feedback });
       await notebook(tx,uid).set({ uid, entries:entries.slice(0,50) });
@@ -229,7 +362,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     if (!isId(threadId) || !isId(runId)) return invalid;
     return db.runTransaction(async tx=>{
       const ref=doc(tx,"runs",runId), run=await read(ref);
-      if (run?.uid!==uid || run.threadId!==threadId) return denied;
+      if (run?.uid!==uid || run.threadId!==threadId || !visible(await read(doc(tx,"threads",threadId)),uid)) return denied;
       const task=run.reply?.browserTask;
       if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
       const clean=cleanReport(report,task.bodyOnly,false,task.textOnly);
@@ -338,6 +471,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     return null;
   }
   return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport,
+    renameThread, deleteThread, resumeDeletion,
     handoff:handoff.dispatch };
 }
 module.exports = { createStore, read, hash, isId };

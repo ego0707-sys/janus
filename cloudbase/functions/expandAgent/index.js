@@ -131,7 +131,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       case "capabilities":
         return { ok:true, version:"expand-v1", browserFollowup:true, ...capabilities(env) };
       case "list": return store.list(uid, before);
+      case "legacyDelete": return require("./legacyHistory").deleteLegacyGroup(db,uid,event);
       case "get": return store.get(uid, threadId, before);
+      case "renameThread": return store.renameThread(uid, event);
+      case "deleteThread": return store.deleteThread(uid, event);
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
       case "feedback": return store.feedback(uid, event);
       case "saveBrowserReport": return store.saveBrowserReport(uid,event);
@@ -174,7 +177,9 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
 
   // This method is not a user action. No input-controlled thread ID or results on the timer path.
   async function tick() {
-    const next = await store.next();
+    const [next] = await Promise.all([store.next(), store.resumeDeletion().catch(() => {
+      console.error("expandAgent: pending history cleanup");
+    })]);
     if (next) await execute(next.uid, next.id);
     return { ok:true };
   }

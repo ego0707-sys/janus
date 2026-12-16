@@ -128,9 +128,10 @@ function createHandoff({db,now,read,hash,isId,loadTask,notify}) {
 
   // A saved report ends this wait in the same transaction. A different
   // tab's unrelated run cannot cancel, replace or consume it.
-  async function finish(tx,uid,runId) {
+  async function finish(tx,uid,runId,threadId) {
     const record=ref(tx,uid), row=await read(record);
-    if (row?.uid===uid && row.runId===runId && row.status!=="closed") await record.set(clear(row));
+    if (row?.uid===uid && row.status!=="closed" &&
+        (threadId ? row.threadId===threadId : row.runId===runId)) await record.set(clear(row));
   }
   async function dispatch(uid,event) {
     switch(event.action) {

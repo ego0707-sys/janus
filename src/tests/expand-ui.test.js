@@ -181,7 +181,8 @@ test("v1 loads earlier threads once, keeps both services, and preserves earlier 
   assert.match(p.history(), /加载更早对话/);
   p.act("more-list"); p.act("more-list"); await tick();
   assert.match(p.history(), /当前调查.*早期任务.*旧版记录/s);
-  assert.equal(p.history().split('data-value="v1-active"').length,2);
+  assert.equal(p.history().split('data-ex="open" data-value="v1-active"').length,2);
+  assert.equal(p.history().split('data-ex="thread-menu" data-value="v1-active"').length,2);
   assert.doesNotMatch(p.history(), /加载更早对话/);
   assert.deepEqual(p.calls.filter(c => c.data.before).map(c => c.data.before),[200]);
   p.act("open","v1-active"); await tick();

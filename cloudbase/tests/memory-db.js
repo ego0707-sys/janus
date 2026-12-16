@@ -21,27 +21,33 @@ function database({ missing } = {}) {
           async update(value) {
             if (!rows.has(id)) throw new Error("Missing record");
             Object.assign(rows.get(id), structuredClone(value));
-          }
+          },
+          async remove() { return { deleted:Number(rows.delete(id)) }; }
         };
       },
       where(filter) {
         const getRows = () => [...rows.values()].filter(row => Object.entries(filter).every(([k, v]) =>
           typeof v === "function" ? v(row[k]) : row[k] === v));
-        let sort = () => 0, max = 100;
+        let sort = () => 0, max = 100, fields;
         return {
           orderBy(field, dir) {
             sort = (a, b) => (a[field] - b[field]) * (dir === "desc" ? -1 : 1);
             return this;
           },
           limit(n) { max = n; return this; },
-          async get() { return { data:structuredClone(getRows().sort(sort).slice(0, max)) }; },
+          field(projection) { fields = projection; return this; },
+          async get() {
+            const page = getRows().sort(sort).slice(0,max);
+            return { data:structuredClone(fields ? page.map(r =>
+              Object.fromEntries(Object.entries(r).filter(([k])=>fields[k] || (k==="_id" && fields[k]!==false)))) : page) };
+          },
           async update(value) { getRows().forEach(row => Object.assign(row, structuredClone(value))); }
         };
       }
     };
   }
   return {
-    command:{ lt:n => x => x < n },
+    command:{ lt:n => x => x < n, in:values => x => values.includes(x), neq:v => x => x !== v },
     collection,
     runTransaction(fn) {
       const work = writes.then(async () => {

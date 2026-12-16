@@ -1982,6 +1982,40 @@
     .ex-shell .ex-item { display: flex; width: 100%; justify-content: flex-start; min-height: 37px; }
     .ex-item span, .ex-clip { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ex-shell [aria-current="true"], .ex-shell .ex-choice[aria-pressed="true"] { background: var(--selected); }
+    .ex-history-row { display:flex; align-items:center; min-width:0; border-radius:10px; }
+    .ex-history-row:hover, .ex-history-row:focus-within { background:var(--hover); }
+    .ex-history-row:has([aria-current="true"]), .ex-history-row:has([aria-expanded="true"]) { background:var(--selected); }
+    .ex-history-row .ex-item { flex:1; min-width:0; align-self:stretch; padding-right:1px; }
+    .ex-shell .ex-history-row .ex-item, .ex-shell .ex-history-row .ex-item:enabled:hover { background:none; }
+    .ex-shell .ex-history-row .ex-icon { width:32px; height:32px; margin-right:2px; color:#746e64; }
+    .ex-history-row .ex-icon svg { stroke-width:3.3; }
+    .ex-history-row .ex-icon:is(:hover,[aria-expanded="true"]) { color:var(--ink); }
+    .ex-thread-menu {
+      position:fixed; z-index:12; width:min(194px,calc(100vw - 20px)); padding:5px;
+      border:1px solid var(--rule); border-radius:14px; background:#fffdf9;
+      box-shadow:0 6px 26px #211a101c, 0 2px 6px #211a100a; overflow:auto;
+    }
+    .ex-thread-menu button { width:100%; min-height:40px; justify-content:flex-start; gap:11px; }
+    .ex-thread-menu .ex-label { display:inline; }
+    .ex-thread-menu .ex-danger { color:var(--accent); }
+    .ex-thread-menu .ex-danger:enabled:hover { background:#9e33270c; }
+    .ex-thread-menu hr { margin:4px 7px; border:0; border-top:1px solid var(--rule); }
+    .ex-thread-menu small { display:block; font-size:12px; color:var(--muted); margin:4px 9px 6px; }
+    .ex-shell #ex-manage { width:min(412px,calc(100% - 28px)); padding:22px; overflow:auto; }
+    #ex-manage p { font-size:14px; line-height:1.75; overflow-wrap:anywhere; color:#575047; }
+    #ex-manage #ex-manage-title { font-size:19px; margin-bottom:12px; }
+    #ex-manage #ex-manage-name { margin-bottom:8px; font-size:16px; font-weight:550; color:var(--ink); }
+    #ex-manage #ex-rename { margin:0 0 4px; background:white; font-size:16px; }
+    #ex-manage .ex-dialog-actions { margin-top:21px; justify-content:flex-end; gap:8px; }
+    #ex-manage .ex-dialog-actions button { min-height:42px; margin:0; padding:8px 18px; }
+    #ex-manage [data-ex="thread-dismiss"] { border:1px solid var(--rule); }
+    #ex-manage .ex-confirm-delete { background:var(--accent); }
+    #ex-manage .ex-confirm-delete:enabled:hover { background:#86291e; }
+    #ex-manage #ex-manage-error { color:var(--accent); margin-top:9px; }
+    @media (max-width:800px), (pointer:coarse) {
+      .ex-shell .ex-history-row .ex-icon { width:42px; height:44px; margin:0; }
+      .ex-thread-menu button { min-height:45px; }
+    }
     .ex-shell .ex-search {
       display: block; flex: none; margin: 8px 0; padding: 9px 11px; width: 100%;
       background: #ffffffc4; border: 1px solid var(--rule); border-radius: 10px; outline: none;
@@ -4928,7 +4962,11 @@
         send: "M12 21V4m-8 8 8-8 8 8", down: "m6 9 6 6 6-6", tick: "m4 12 5 5L20 6",
         close: "M5 5l14 14M5 19 19 5", copy: "M5 7H3v14h14v-2M7 3h14v14H7Z",
         retry: "M20 5v6h-6m6 0a8 8 0 1 0-1.6 6",
-        follow: "M5 4v8a3 3 0 0 0 3 3h12m-5-5 5 5-5 5"
+        follow: "M5 4v8a3 3 0 0 0 3 3h12m-5-5 5 5-5 5",
+        more: "M4 12h.2M12 12h.2M20 12h.2",
+        pencil: "m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z",
+        download: "M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4",
+        trash: "M3 6h18M9 6V3h6v3m-10 0 1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"
       };
       const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path[key]}"/></svg>`;
       const btn = (act, key, label, cls = "ex-icon", value = "", extra = "") =>
@@ -4941,7 +4979,7 @@
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
         pending: false, fold: false, preview: null, review: null, browser:null, browserFollowup:false,
-        listBefore: 0, messagesBefore: 0, listing: false, paging: false
+        listBefore: 0, messagesBefore: 0, listing: false, paging: false, threadMenu:null, manage:null
       });
       let s = personal("");
       let epoch = 0, timer = null, picker = new Set(), modelRequest = 0;
@@ -4983,6 +5021,8 @@
       }
       function leave() {
         clearTimeout(timer);
+        closeThreadMenu();
+        dismissManage(true);
         releaseBrowser();
         epoch++;
         closeReview();
@@ -5011,6 +5051,18 @@
               <div id="ex-history" class="ex-history"><p class="ex-note">正在读取个人历史…</p></div>
             </aside>
             <div class="ex-rail">${open}${create}</div>
+            <div class="ex-thread-menu" id="ex-thread-menu" role="menu" aria-label="对话操作" hidden></div>
+            <dialog class="ex-dialog" id="ex-manage" aria-labelledby="ex-manage-title" aria-describedby="ex-manage-name ex-manage-info">
+              <h2 id="ex-manage-title"></h2>
+              <p id="ex-manage-name"></p>
+              <input id="ex-rename" class="ex-search" type="text" autocomplete="off" aria-label="对话名称" hidden />
+              <p id="ex-manage-info"></p>
+              <p id="ex-manage-error" role="alert" hidden></p>
+              <div class="ex-dialog-actions">
+                <button type="button" id="ex-manage-dismiss" data-ex="thread-dismiss">取消</button>
+                <button type="button" id="ex-manage-confirm" class="ex-dialog-done" data-ex="thread-confirm"></button>
+              </div>
+            </dialog>
             <main class="ex-main is-empty" id="ex-main">
               <div class="ex-side-top">${open}<span class="ex-clip" id="ex-title"></span>${create}</div>
               <div class="ex-welcome"><span class="ex-art" aria-hidden="true"></span><h1>这次想查什么？</h1></div>
@@ -5076,12 +5128,298 @@
           if (label !== last) html += `<h3>${label}</h3>`;
           last = label;
           const name = esc((["pending","queued","running"].includes(t.status) ? "等待回复 · " : "") + (t.title || "未命名对话"));
-          html += `<button type="button" class="ex-item" data-ex="open" data-value="${esc(keyOf(t))}" aria-current="${s.key === keyOf(t)}" title="${name}"><span>${name}</span></button>`;
+          const key=keyOf(t);
+          html += `<div class="ex-history-row"><button type="button" class="ex-item" data-ex="open" data-value="${esc(key)}" aria-current="${s.key === key}" title="${name}"><span>${name}</span></button>
+            ${btn("thread-menu","more","对话操作 · "+(t.title || "未命名对话"),"ex-icon",key,
+              'aria-haspopup="menu" aria-controls="ex-thread-menu" aria-expanded="'+(s.threadMenu?.key===key)+'"')}</div>`;
         }
         if (s.historyError) html += `<p class="ex-note">${esc(s.historyError)}</p><button type="button" data-ex="refresh">重新加载</button>`;
         if (s.listBefore) html += `<button type="button" class="ex-item" data-ex="more-list" ${s.listing ? "disabled" : ""}>${s.listing ? "正在读取…" : "加载更早对话"}</button>`;
         $("ex-history").innerHTML = html || `<p class="ex-note">${q ? "没有匹配的对话" : "还没有历史对话"}</p>`;
       }
+      const threadBusy = t => ["queued","pending","running"].includes(t?.status);
+      function threadButton(key) {
+        return Array.from($("ex-history")?.querySelectorAll('[data-ex="thread-menu"]') || [])
+          .find(b=>b.dataset.value===key);
+      }
+      function closeThreadMenu(focus=false) {
+        const owner=s.threadMenu;
+        if (!owner) return;
+        s.threadMenu=null;
+        const menu=$("ex-thread-menu");
+        if (menu) { menu.hidden=true; menu.innerHTML=""; }
+        const button=threadButton(owner.key);
+        button?.setAttribute("aria-expanded","false");
+        if (focus) button?.focus({preventScroll:true});
+        window.removeEventListener?.("resize",owner.close);
+        window.removeEventListener?.("scroll",owner.close,true);
+      }
+      function threadMenu(key,button) {
+        const same=s.threadMenu?.key===key;
+        closeThreadMenu();
+        const t=s.threads.find(item=>keyOf(item)===key);
+        if (!t || same || !s.ready || s.manage || s.sending || s.reading || s.loading) return;
+        const menu=$("ex-thread-menu");
+        const item=(act,image,title,disabled=false)=>btn("thread-"+act,image,title,act==="delete"?"ex-danger":"ex-option",key,
+          'role="menuitem"'+(disabled?' disabled':""));
+        const busy=threadBusy(t);
+        const waiting=t.legacy && s.threads.some(a=>a.legacy && threadBusy(a));
+        const locked=busy || waiting || (s.key===key && s.browser?.saving);
+        menu.innerHTML=(t.legacy ? "" : item("rename","pencil","重命名"))+
+          item("export","download","导出调查记录",busy)+"<hr />"+item("delete","trash","删除对话",locked)+
+          (locked?'<small>请等待当前任务完成后再操作。</small>':"");
+        menu.hidden=false;
+        button.setAttribute("aria-expanded","true");
+        const anchor=button.getBoundingClientRect?.();
+        if (anchor) {
+          menu.style.maxHeight=Math.max(60,window.innerHeight-20)+"px";
+          const left=Math.max(10,Math.min(anchor.right-30,window.innerWidth-menu.offsetWidth-10));
+          const top=anchor.bottom+menu.offsetHeight+12<window.innerHeight ? anchor.bottom+4 : anchor.top-menu.offsetHeight-4;
+          menu.style.left=left+"px";
+          menu.style.top=Math.max(10,top)+"px";
+        }
+        const close=e=>{ if (e.target!==menu) closeThreadMenu(); };
+        s.threadMenu={key,close};
+        window.addEventListener?.("resize",close);
+        window.addEventListener?.("scroll",close,true);
+        menu.querySelector("button:enabled")?.focus({preventScroll:true});
+      }
+      function dismissManage(force=false) {
+        const job=s.manage;
+        if (!job || (job.saving && !force)) return;
+        s.manage=null;
+        const modal=$("ex-manage");
+        if (modal?.open) modal.close();
+        $("ex-rename").value="";
+        $("ex-manage-name").textContent="";
+        $("ex-manage-error").textContent="";
+        if (!force) threadButton(job.key)?.focus({preventScroll:true});
+      }
+      function manageBusy(job,busy) {
+        job.saving=busy;
+        $("ex-rename").disabled=busy;
+        $("ex-manage-confirm").disabled=busy;
+        $("ex-manage-dismiss").disabled=busy && job.mode!=="export";
+        $("ex-manage-confirm").textContent=busy ? (job.mode==="delete"?"正在删除…":"正在保存…") :
+          job.mode==="delete" ? "删除" : "保存";
+      }
+      function manageError(job,reason) {
+        if (job!==s.manage) return;
+        manageBusy(job,false);
+        const msg=$("ex-manage-error");
+        msg.textContent=reason;
+        msg.hidden=false;
+        if (job.mode==="export") $("ex-manage-dismiss").textContent="关闭";
+      }
+      function startManage(mode,key) {
+        const t=s.threads.find(item=>keyOf(item)===key);
+        if (!t || !s.ready || s.manage || s.sending || s.reading || s.loading) return;
+        const rename=mode==="rename", exporting=mode==="export";
+        if ((rename && t.legacy) || (!rename && threadBusy(t))) return;
+        if (mode==="delete" && (s.key===key && s.browser?.saving || t.legacy && s.threads.some(a=>a.legacy && threadBusy(a)))) return;
+        const job=s.manage={key,mode,thread:t,epoch};
+        const name=t.title || "未命名对话", input=$("ex-rename"), current=s.key===key;
+        $("ex-manage-title").textContent=rename ? "重命名对话" : exporting ? "导出调查记录" : "删除这段对话？";
+        $("ex-manage-name").textContent=rename ? "" : name;
+        $("ex-manage-name").hidden=rename;
+        const d=s.drafts.get(key);
+        const draftNote=d && (d.text || d.ids.length || d.images.length) ? "这段对话的草稿也会删除。" : "";
+        const local=current && s.browser && !s.browser.released ? "本机核查将结束。" : "";
+        const detail=t.legacy ? "将删除本机当前分组中的 "+(t.end-t.start)+" 条旧版消息。旧版云存储中的图片文件会保留。" :
+          "将删除这段对话中的消息、上传图片、核查记录和个人反馈。";
+        $("ex-manage-info").textContent=rename ? "最多 60 个字符。" : exporting ?
+          "正在整理全部消息、来源和已保存的核查记录。文本文件不含图片。" :
+          detail+draftNote+local+"删除后无法恢复。线索目录和团队经验不受影响。";
+        $("ex-manage-error").hidden=true;
+        input.hidden=!rename;
+        input.value=rename ? name : "";
+        const confirm=$("ex-manage-confirm");
+        confirm.hidden=exporting;
+        confirm.classList.toggle("ex-confirm-delete",mode==="delete");
+        $("ex-manage-dismiss").textContent="取消";
+        manageBusy(job,exporting);
+        $("ex-manage").showModal();
+        if (rename) { input.focus(); input.select?.(); }
+        else $("ex-manage-dismiss").focus();
+        if (exporting) void exportHistory(job);
+      }
+      function dropThread(t) {
+        const key=keyOf(t);
+        s.threads=s.threads.filter(a=>keyOf(a)!==key);
+        s.drafts.delete(key);
+        if (s.key===key) {
+          // select() normally remembers a draft. Do not retain the deleted one.
+          s.key="";
+          s.active=null;
+          s.messages=[];
+          void select(null);
+        } else historyHtml();
+      }
+      function legacyRequest(t) {
+        const allMessageIds=s.oldMessages.map(m=>m.id);
+        if (!t.id || !allMessageIds.length || !allMessageIds.every(id=>typeof id==="string" && id) ||
+            new Set(allMessageIds).size!==allMessageIds.length) return null;
+        return {threadId:t.id,updatedAtMs:s.old.updatedAtMs || 0,allMessageIds,
+          groupStarts:s.breaks.map(b=>allMessageIds[b.start]),messageIds:allMessageIds.slice(t.start,t.end)};
+      }
+      async function dropLegacy(job,payload) {
+        const data=await call("list",{},true);
+        if (s.manage!==job || !valid(job.epoch)) return;
+        const deleted=new Set(payload.messageIds);
+        const all=s.oldMessages.filter(m=>!deleted.has(m.id));
+        const fresh=data.ok && !received(data).some(m=>deleted.has(m.id)) ? data :
+          {thread:{id:payload.threadId,updatedAtMs:0},messages:all};
+        if (!fresh.thread && !fresh.threads?.length && !fresh.threadId) fresh.threadId=payload.threadId;
+        const previous=s.threads.filter(t=>t.legacy);
+        const drafts=new Map();
+        const current=s.active?.legacy ? s.oldMessages[s.active.start]?.id : null;
+        for (const t of previous) {
+          const key=keyOf(t);
+          if (s.drafts.has(key)) drafts.set(s.oldMessages[t.start]?.id,s.drafts.get(key));
+          s.drafts.delete(key);
+        }
+        const anchors=s.breaks.map(b=>({at:b.at,anchor:s.oldMessages[b.start]?.id})).filter(b=>!deleted.has(b.anchor));
+        const groups=groupHistory(fresh,null,anchors);
+        for (const t of groups) {
+          const d=drafts.get(s.oldMessages[t.start]?.id);
+          if (d) s.drafts.set(keyOf(t),d);
+        }
+        dismissManage(true);
+        if (current) {
+          const next=groups.find(t=>s.oldMessages[t.start]?.id===current);
+          if (!next) {
+            s.key=""; s.active=null; s.messages=[];
+            return select(null);
+          }
+          s.active=next;
+          s.key=keyOf(next);
+          s.messages=s.oldMessages.slice(next.start,next.end);
+          transcript(true);
+          syncDraft();
+        }
+        historyHtml();
+      }
+      async function confirmManage() {
+        const job=s.manage;
+        if (!job || job.saving || job.mode==="export" || !valid(job.epoch)) return;
+        const t=job.thread, rename=job.mode==="rename";
+        const title=$("ex-rename").value.trim();
+        if (rename && (!title || [...title].length>60 || /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(title))) {
+          manageError(job,"请输入 1 至 60 个字符的对话名称。");
+          $("ex-rename").focus();
+          return;
+        }
+        if (rename && title===t.title) return dismissManage();
+        const old=t.legacy && legacyRequest(t);
+        if (t.legacy && !old) return manageError(job,"旧版消息不完整，无法确认删除范围。请刷新后重试。");
+        const payload=old || {threadId:t.id};
+        if (!old && typeof t.title==="string") payload.expectedTitle=t.title;
+        if (rename) payload.title=title;
+        else if (!old && Number.isSafeInteger(t.updatedAtMs)) payload.expectedUpdatedAtMs=t.updatedAtMs;
+        $("ex-manage-error").hidden=true;
+        manageBusy(job,true);
+        const data=await call(old ? "legacyDelete" : rename ? "renameThread" : "deleteThread",payload);
+        if (job!==s.manage || !valid(job.epoch)) return;
+        if (!data.ok) {
+          const reason={
+            busy:"调查仍在进行，请等回复完成后再试。",
+            conflict:"对话已在其他地方更新。请刷新页面，核对内容后再操作。",
+            not_found:"未找到这段对话，请刷新列表。",
+            auth:"登录已失效，请重新登录。",
+            invalid:rename?"名称不符合要求，请修改后重试。":"无法确认删除范围，请刷新后重试。"
+          };
+          return manageError(job,Object.hasOwn(reason,data.error) ? reason[data.error] : "未能确认操作结果，请检查网络后重试。");
+        }
+        if (rename && data.thread?.id===t.id && data.thread.title) {
+          dismissManage(true);
+          const fresh={...t,title:data.thread.title};
+          s.threads=s.threads.map(a=>keyOf(a)===job.key ? {...a,title:fresh.title} : a);
+          if (s.key===job.key) { s.active={...s.active,title:fresh.title}; $("ex-title").textContent=fresh.title; }
+          historyHtml();
+          threadButton(job.key)?.focus({preventScroll:true});
+        } else if (old && data.deleted===old.messageIds.length) {
+          await dropLegacy(job,old);
+        } else if (!old && !rename && data.threadId===t.id && (data.deleted===true || data.pending===true)) {
+          dismissManage(true);
+          dropThread(t);
+          if (data.pending) notice("对话已从历史移除，云端正在清理剩余材料。");
+        } else manageError(job,"未能确认操作结果，请刷新后查看。");
+      }
+      function exportText(t,messages) {
+        const join=(...items)=>items.filter(v=>typeof v==="string" && v.trim()).join(" · ");
+        const parts=[t.title || "未命名对话","红孩子 · 线索扩线 · 文字记录（不含图片）"];
+        const record=(name,value)=>{ if (value) parts.push(name+"　"+value); };
+        const marked=(labels,key,fallback)=>Object.hasOwn(labels,key)?labels[key]:fallback;
+        let number=0;
+        for (const m of messages) {
+          if (member(m)) {
+            const time=Number.isSafeInteger(m.createdAtMs) && m.createdAtMs>0 ?
+              new Date(m.createdAtMs).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}) : "";
+            parts.push("",join("第 "+(++number)+" 轮",time),"我的提问");
+            for (const id of words(m.clueIds)) record("所选线索",join(id,clue(id)?.title));
+            if (m.hasImage || rows(m.images).length) parts.push("〔附有图片〕");
+          } else {
+            parts.push("",t.legacy ? "旧版回复" : formatModel(m.requestedModel,m.requestedVersion || m.model,m.modelLabel,m.displayModel));
+          }
+          if (textOf(m)) parts.push(textOf(m));
+          for (const c of rows(m.matches)) record("目录比对，不计新增",join(c.id,c.title,c.reason));
+          for (const a of rows(m.sources)) {
+            const kind=marked(sourceKinds,a.kind,a.verified===true?"已核实原帖":"待复核");
+            record(kind,join(a.title,a.platform,a.publishedAt,a.relation,a.reason,externalUrl(a.url)));
+            record("查阅时间",a.checkedAt);
+            record("原文摘录",a.evidence);
+          }
+          for (const a of rows(m.topics)) record("独立选题",join(a.title,a.reason,externalUrl(a.url)));
+          for (const a of rows(m.wordingLeads)) record("站外转述，待复核",join(...words(a.phrases),externalUrl(a.url)));
+          for (const a of rows(m.commentLeads)) record("原页评论，待复核",join(...words(a.phrases),externalUrl(a.url)));
+          for (const c of rows(m.checks)) record(marked(labels,c.status,"检索记录"),join(marked(stages,c.stage,""),c.query,c.reason));
+          for (const f of rows(m.feedback)) record("我的反馈",join(f.index===-1?"整轮":m.sources?.[f.index]?.title,marked(feedbackLabels,f.decision,""),f.reason));
+          const report=m.browserReport && browserReport(m.browserReport,m.browserTask);
+          if (!report) continue;
+          record("已保存的站内核查，不计新增",join(browserStatus[report.status],report.reason,m.browserReport.savedAt));
+          for (const p of [...report.results,...report.covers || [],...report.candidates]) {
+            record("待核查",join(p.title,p.text,p.time,p.url));
+            for (const v of rows(p.visuals)) record("图中文字",v.text);
+            for (const c of rows(p.comments)) record("可见评论",join(c.text,c.time));
+          }
+        }
+        return parts.join("\r\n")+"\r\n";
+      }
+      async function exportHistory(job) {
+        const t=job.thread;
+        const current=()=>s.manage===job && valid(job.epoch);
+        try {
+          const pages=[];
+          let before=0, updated;
+          if (t.legacy) pages.push(s.oldMessages.slice(t.start,t.end));
+          else do {
+            const data=await call("get",{threadId:t.id,...(before?{before}:{})});
+            if (!current()) return;
+            if (!data.ok || data.thread?.id!==t.id || threadBusy(data.thread) ||
+                (before && data.thread.updatedAtMs!==updated) || (data.before && !cursor(data.before,before || Infinity))) throw Error();
+            updated=data.thread.updatedAtMs;
+            const page=received(data);
+            if (!page.length) throw Error();
+            pages.push(page);
+            before=data.before;
+          } while (before);
+          const content=exportText(t,pages.reverse().flat());
+          const file=new Blob(["\ufeff",content],{type:"text/plain;charset=utf-8"});
+          const url=URL.createObjectURL(file);
+          try {
+            const anchor=document.createElement("a");
+            anchor.href=url;
+            const name=String(t.title || "调查记录").replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,"_");
+            anchor.download="线索扩线-"+[...name].slice(0,60).join("")+".txt";
+            anchor.click();
+          } finally { setTimeout(()=>URL.revokeObjectURL(url),30000); }
+          dismissManage(true);
+          threadButton(job.key)?.focus({preventScroll:true});
+        } catch {
+          if (current()) manageError(job,"无法完整导出这段对话，请刷新后重试。");
+        }
+      }
+
       function notice(message = "", retry = "") {
         s.retry = retry;
         $("ex-status").innerHTML = esc(message) + (retry ? ` <button type="button" data-ex="retry">${retry === "load" ? "重新读取" : "重试"}</button>` : "");
@@ -5957,19 +6295,22 @@
           title: thread.title || textOf(first).slice(0,32) || (first ? "图片线索" : "连续对话") };
       }
       // 旧服务只提供每位成员的一段连续记录。按成员和对话保存分界，不写入标题、提问、图片或回答。
-      function groupHistory(data, split = null) {
+      function groupHistory(data, split = null, anchors = null) {
         const all = received(data), t = oldThread(data);
         const key = "janus.expand.breaks.v1." + encodeURIComponent(s.uid) + "." + encodeURIComponent(t.id || "conversation");
         let starts;
         try { starts = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) {}
         if (!Array.isArray(starts)) starts = s.breaks;
-        starts = starts.filter(m => Number.isSafeInteger(m?.start) && m.start >= 0 && m.start < all.length && member(all[m.start]) && Number.isFinite(m.at));
+        if (anchors) starts=anchors;
+        const byId=new Map(all.map((m,i)=>[m.id,i]));
+        starts = starts.map(m=>m?.anchor ? {...m,start:byId.get(m.anchor)} : m)
+          .filter(m => Number.isSafeInteger(m?.start) && m.start >= 0 && m.start < all.length && member(all[m.start]) && Number.isFinite(m.at));
         if (split !== null && split < all.length && !starts.some(m => m.start === split)) starts.push({start:split, at:Date.now()});
         starts.sort((a,b) => a.start-b.start);
         if (all.length && starts[0]?.start !== 0) starts.unshift({start:0, at:0});
         s.breaks = starts;
-        if (split !== null) {
-          try { localStorage.setItem(key, JSON.stringify(starts.map(m => ({start:m.start, at:m.at})))); }
+        if (split !== null || anchors || starts.some(m=>!m.anchor && all[m.start]?.id)) {
+          try { localStorage.setItem(key, JSON.stringify(starts.map(m => ({start:m.start, at:m.at,anchor:all[m.start]?.id})))); }
           catch (_) { s.memoryOnly = true; }
         }
         s.old = t;
@@ -6035,6 +6376,7 @@
       }
       async function select(t) {
         if (s.sending || s.reading) return;
+        closeThreadMenu();
         if (!t || t.legacy || t.id !== s.active?.id) releaseBrowser();
         closeReview();
         const previous = draft();
@@ -6071,6 +6413,9 @@
           }
           apply(data, t.legacy, true);
           poll(n);
+        } else if (!t.legacy && data.error==="not_found") {
+          dropThread(t);
+          notice("这段对话已被删除或无法访问。");
         } else {
           s.loading = false;
           s.restoring = true;
@@ -6191,9 +6536,14 @@
         if (!$("ex-shell")) return false;
         if (!e.target.closest(".ex-model")) closeMenu();
         const b = e.target.closest("[data-ex]");
+        const menuKey=s.threadMenu?.key;
+        if (b?.dataset.ex!=="thread-menu") closeThreadMenu();
         if (!b) return false;
         e.preventDefault();
         const a = b.dataset.ex, v = b.dataset.value, d = draft(), input = $("expand-input");
+        if (a==="thread-dismiss") { dismissManage(); return true; }
+        if (a==="thread-confirm") { void confirmManage(); return true; }
+        if (s.manage) return true;
         if (a === "aside") {
           if (matchMedia("(max-width: 800px)").matches) {
             const opened = $("ex-shell").classList.toggle("ex-drawer");
@@ -6202,6 +6552,10 @@
           } else $("ex-shell").classList.toggle("ex-fold", s.fold = !s.fold);
         } else if (!currentUser && a !== "model") {
           openLogin();
+        } else if (a==="thread-menu") {
+          threadMenu(v,b);
+        } else if (["thread-rename","thread-delete","thread-export"].includes(a) && menuKey===v) {
+          startManage(a.slice(7),v);
         } else if (a === "search") {
           $("ex-search").hidden = !$("ex-search").hidden;
           $("ex-search").value = "";
@@ -6342,7 +6696,27 @@
           e.preventDefault();
           if (!s.review?.saving) closeReview();
         });
+        $("ex-manage").addEventListener("cancel",e=>{ e.preventDefault(); dismissManage(); });
+        $("ex-rename").addEventListener("keydown",e=>{
+          if (e.key==="Enter" && !e.isComposing && e.keyCode!==229 && s.manage?.mode==="rename") {
+            e.preventDefault(); void confirmManage();
+          }
+        });
         $("ex-shell").addEventListener("keydown", e => {
+          if (s.manage) return;
+          if (s.threadMenu) {
+            if (e.key==="Escape" || e.key==="Tab") {
+              if (e.key==="Escape") e.preventDefault();
+              closeThreadMenu(true);
+            } else if (["ArrowDown","ArrowUp","Home","End"].includes(e.key)) {
+              e.preventDefault();
+              const items=Array.from($("ex-thread-menu").querySelectorAll("button:enabled"));
+              const i=items.indexOf(document.activeElement);
+              const next=e.key==="Home"?0:e.key==="End"?items.length-1:i+(e.key==="ArrowUp"?-1:1);
+              items[(next+items.length)%items.length]?.focus();
+            }
+            return;
+          }
           if (e.key !== "Escape" || $("ex-picker").open || $("ex-review").open) return;
           closeMenu();
           $("ex-shell").classList.remove("ex-drawer");

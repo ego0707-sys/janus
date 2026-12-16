@@ -13,7 +13,7 @@ function stage(dir, media) {
   const {meta, clues} = validateCatalog(json("src/clues.json"), json("update.json"));
   fs.mkdirSync(dir, {mode:0o700});
   const files = ["browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
-    "planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
+    "legacyHistory.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);
