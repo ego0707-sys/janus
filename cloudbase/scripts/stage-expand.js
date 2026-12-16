@@ -17,7 +17,7 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json"))) 
     throw Error("Expected an array of distinct, approved procedure IDs");
   fs.mkdirSync(dir, {mode:0o700});
   fs.writeFileSync(path.join(dir,"approved-methods.json"),JSON.stringify(ids)+"\n");
-  const files = ["adaptive.js","approved-methods.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
+  const files = ["adaptive.js","approved-methods.js","caption-region.js","expression-leads.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
     "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");

@@ -719,3 +719,47 @@ test("独立读图只提交一张已取回的图，不传对话、网址、参�
     assert.equal(tools.calls.length,1);
   }
 });
+
+test("分区核读只提交一张原图，按画面次序还原清晰行，任何参考文本都不会发出",async()=>{
+  const lines={unsafe:false,bottom:[{text:"雨停了",clear:true}],middle:[{text:"不能展示",clear:false}],
+    top:[{text:"天气晴朗",clear:true}]};
+  const tools=provider(completed(output(lines)));
+  const result=await tools.readPicture({image,verify:true,imageText:"隐藏的首轮结果",seed:"参考图文字",url:"https://post.example/demo"});
+  assert.deepEqual(result,{status:"ok",imageText:"天气晴朗\n雨停了",incomplete:true});
+  assert.deepEqual(requestData(tools),{});
+  const body=tools.calls[0].body;
+  assert.equal(body.tools,undefined);
+  assert.equal(body.text.format.name,"picture_lines");
+  assert.equal(body.max_output_tokens,680);
+  assert.deepEqual(body.input[0].content.slice(1).map(c=>c.image_url),[image]);
+  assert.doesNotMatch(JSON.stringify(body),/隐藏的首轮结果|参考图文字|post\.example/);
+  assert.equal((await tools.readPicture({image:"https://post.example/img",verify:true})).status,"failed");
+  assert.equal(tools.calls.length,1);
+});
+
+test("核读拒绝过量、单行夹带多行或受保护内容，旧的整图答案不能代替复核",async()=>{
+  const base={bottom:[],middle:[],top:[],unsafe:false};
+  for (const [region,status] of [
+    [{unsafe:true},"restricted"],
+    [{middle:[{text:"挂人名单",clear:true}]},"restricted"],
+    [{bottom:[{text:"一行\n另一行",clear:true}]},"failed"],
+    [{top:Array(17).fill({text:"短行",clear:true})},"failed"],
+    [{top:[{text:"甲".repeat(101),clear:true}]},"failed"]
+  ]) {
+    const tools=provider(completed(output({...base,...region})));
+    const result=await tools.readPicture({image,verify:true});
+    assert.equal(result.status,status);
+    assert.equal(result.imageText,undefined);
+  }
+  const tools=provider(completed(output({change:"redraw",imageText:"旧有整图回答",unsafe:false})));
+  await assert.rejects(tools.readPicture({image,verify:true}),{code:"MODEL_FORMAT"});
+});
+
+test("单图返回的 type 别名仍需满足原枚举和安全字段，冲突字段不接受",async()=>{
+  const header={type:"layout",imageText:"夜市读书会",unsafe:false};
+  const read=fields=>provider(completed(output(fields)),{model:"deepseek",env:{DEEPSEEK_API_KEY:"test-key"}}).readPicture({image});
+  assert.deepEqual(await read(header),{status:"ok",change:"layout",imageText:"夜市读书会"});
+  assert.deepEqual(await read({...header,unsafe:true}),{status:"restricted",unsafe:true});
+  for(const patch of [{change:"redraw"},{unsafe:"false"},{unsafe:undefined},{type:"unknown"},{url:"https://post.example/demo"}])
+    await assert.rejects(read({...header,...patch}),{code:"MODEL_FORMAT"});
+});

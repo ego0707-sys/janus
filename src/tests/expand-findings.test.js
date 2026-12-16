@@ -38,7 +38,8 @@ test("latest findings use exact authorized image index once, retain original fee
   const p=await fixture();
   const body=p.transcript();
   assert.match(body,/核实了 1 条新增样本.*访问受限 1.*原页证据图.*已核实原帖.*以图搜图.*作品一.*发布于 2026-03-08.*查看原帖.*可能是变体.*文字位置不同/s);
-  assert.match(body,/class="ex-summary"><summary>.*调查全文.*其他来源与原页.*X 线索.*检索记录/s);
+  assert.match(body,/其他来源与原页.*X 线索.*class="ex-summary"><summary>.*调查全文.*检索记录/s);
+  assert.doesNotMatch(body.split('class="ex-summary"')[0],/附近活动|候选页|检索记录/);
   assert.ok(body.includes(valid));
   assert.ok(!body.includes(wrong));
   assert.doesNotMatch(body,/pixel\.test/);
@@ -61,6 +62,42 @@ const illustrated={...original,evidenceIndex:0,extraPictures:[
   extra(1,{change:"caption",imageText:"<b>独立识别</b>"}),extra(2,{change:"redraw"})
 ]};
 const pictures=()=>({ok:true,images:[valid,wrong,third]});
+
+test("主图逐张复核只展示已核对的文字，正文和图片仍可独立查看",async()=>{
+  const statuses=[
+    ["agreement","单图复核一致 · 图中文字待人工确认",true],
+    ["partial","单图复核部分一致 · 仅保留一致文字",true],
+    ["conflict","单图复核不一致 · 未采用图中文字",false],
+    ["unverified","单图复核未完成 · 未采用图中文字",false],
+    ["__proto__","单图复核未完成 · 未采用图中文字",false]
+  ];
+  for (const [reviewStatus,label,retained] of statuses) {
+    const item={...original,verified:false,kind:"pending",reviewStatus,
+      evidence:"公示栏移至东侧。\n原页配图文字（待人工复查）已丢弃的初读",imageText:"<b>独立核读</b>"};
+    const p=await fixture({messages:[question,{...reply,sources:[item]}]});
+    const body=p.transcript();
+    assert.ok(body.includes(label),reviewStatus);
+    assert.match(body,/待复核.*放大原页证据图.*公示栏移至东侧。.*单图复核/s);
+    assert.doesNotMatch(body,/已丢弃的初读|核实了 1 条|<b>独立核读|__proto__/);
+    assert.equal((body.match(/&lt;b&gt;独立核读&lt;\/b&gt;/g)||[]).length,retained?1:0);
+    p.act("evidence",runId+":1");
+    assert.equal(p.el("img").src,valid);
+  }
+});
+
+test("附图允许合法摘要，未完成和不一致的核读都不泄漏识别文字，历史无状态仍兼容",async()=>{
+  for (const [reviewStatus,label] of [["conflict","复核不一致"],["unverified","复核未完成"]]) {
+    const extraPictures=[extra(1,{imageHash:"b".repeat(64),reviewStatus:"partial"}),
+      extra(2,{imageHash:"c".repeat(64),reviewStatus})];
+    const p=await fixture({messages:[question,{...reply,sources:[{...illustrated,extraPictures}]}],images:pictures});
+    const body=p.transcript();
+    assert.match(body,/放大页内附图 2.*单图复核部分一致.*附图字1.*放大页内附图 3/s);
+    assert.ok(body.includes(label));
+    assert.doesNotMatch(body,/附图字2|b{64}|c{64}/);
+    p.act("evidence",runId+":2");
+    assert.equal(p.el("img").src,third);
+  }
+});
 
 test("同一来源的两张页内附图共享一次附件读取，放大各自的原图，计数和反馈仍只对应原来源",async()=>{
   const p=await fixture({messages:[question,{...reply,sources:[illustrated]}],images:pictures});
@@ -96,6 +133,8 @@ test("跨轮、重复、与其他来源主图重叠或字段不可信的附图�
     [extra(1,{evidenceRunId:other})],[extra(1,{evidenceIndex:"1"})],[extra(3)],
     [extra(0)],[extra(1),extra(1)],[extra(2),extra(1)],[extra(1,{change:"__proto__"})],
     [extra(1,{imageText:{text:"错位"}})],[extra(1,{imageUrl:"https://pixel.test/bad"})],
+    [extra(1,{imageHash:"A".repeat(64)})],[extra(1,{imageHash:"a".repeat(63)})],
+    [extra(1,{reviewStatus:"__proto__"})],[extra(1,{reviewStatus:["partial"]})],
     [null,null,extra(1)]
   ];
   for (const extraPictures of bad) {
@@ -161,6 +200,57 @@ test("a second readable quotation precedes the supplied seed without inflating n
   assert.ok(body.indexOf("另一段报道")>=0 && body.indexOf("另一段报道")<body.indexOf("已提供的链接"));
   assert.match(body,/暂无核实的新增样本/);
   assert.doesNotMatch(body,/待判定/);
+});
+
+test("已核实原文优先于待核配图，次要来源仍可查看逐图状态，反馈索引保持不变",async()=>{
+  const text={...original,title:"可核实的原文",url:"https://site.test/original",
+    evidence:"当日开放到傍晚。",evidenceIndex:undefined,evidenceRunId:undefined,imageComparison:undefined};
+  const photo={...original,kind:"pending",verified:false,title:"其他配图",reviewStatus:"conflict",
+    evidence:"原页配图文字（待人工复查）未确认旧文案",imageText:"识别有误"};
+  const p=await fixture({messages:[question,{...reply,sources:[photo,text]}]});
+  const body=p.transcript();
+  assert.match(body,/可核实的原文.*当日开放到傍晚。.*其他来源与原页.*其他配图.*单图复核不一致/s);
+  assert.doesNotMatch(body,/未确认旧文案|识别有误/);
+  assert.ok(body.split('class="ex-information"')[0].includes('data-ex="keep" data-value="'+runId+':1"'));
+});
+
+test("历史中无关、评估失败及仅受限的页面不作为发现或触发附件读取，保留失败和未命中状态",async()=>{
+  const sources=[
+    {...original,title:"无关文章",matchKind:"unrelated"},
+    {...original,title:"仅主题类似",matchKind:"topic_only",url:"https://site.test/topic"},
+    {...original,title:"未完成评估",kind:"pending",verified:false,url:"https://site.test/incomplete"},
+    {...pending,title:"无正文的受限链接"}
+  ];
+  const checks=sources.map(({url},i)=>({stage:"inspect",query:url,status:["miss","miss","failed","restricted"][i]}));
+  const p=await fixture({messages:[question,{...reply,sources,checks,stats:{verified:1,pending:2}}]});
+  const body=p.transcript();
+  assert.match(body,/暂无核实的新增样本.*已查未命中 2.*访问受限 1.*执行失败 1.*查看完整答复与调查依据.*检索记录/s);
+  assert.doesNotMatch(body,/无关文章|仅主题类似|未完成评估|无正文的受限链接|条线索待复核|核实来源|data-ex="keep"/);
+  p.act("photos",runId+":1");
+  await tick();
+  assert.deepEqual(requests(p,"attachments"),[]);
+});
+
+test("没有来源时也说明限制或失败，追查词与历史引用保留在折叠记录中",async()=>{
+  for (const kind of ["reply","error"]) {
+    const empty={...reply,kind,text:"本轮未能核完",sources:[],checks:[
+      {stage:"search",status:"hit",query:"检索词甲"},
+      {stage:"inspect",status:"restricted",query:"https://site.test/doc"},
+      {stage:"assess",status:"failed",reason:"缺少评估"}
+    ],trails:[{kind:"variant",query:"追查词乙",url:"https://site.test/old",evidence:"旧记录摘录",fromHistory:true}]};
+    const p=await fixture({messages:[question,empty]});
+    const [main,record]=p.transcript().split('class="ex-summary"');
+    assert.match(main,/访问受限 1.*执行失败 1/s);
+    assert.doesNotMatch(main,/检索词甲|追查词乙|缺少评估|旧记录摘录|已查未命中|条线索待复核/);
+    if (kind==="reply") assert.match(main,/核查未完成，暂时无法判断是否有新增/);
+    else assert.match(main,/ex-error.*本轮未能核完/s);
+    assert.match(record,/此前对话的追查依据.*旧记录摘录.*追查词乙.*检索记录.*检索词甲.*缺少评估/s);
+  }
+  for (const stats of [undefined,{searches:0,rounds:0}]) {
+    const old=await fixture({messages:[question,{...reply,text:"历史原文",sources:[],checks:[],stats}]});
+    assert.match(old.transcript(),/历史原文/);
+    assert.doesNotMatch(old.transcript(),/核查未完成|ex-summary|aria-label="本轮发现"/);
+  }
 });
 
 test("visual changes appear only for a valid variant, without promoting the source to verified",async()=>{

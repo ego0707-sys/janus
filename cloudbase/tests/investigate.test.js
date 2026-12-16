@@ -704,6 +704,7 @@ test("已读站外配图独立作为待复查材料，无正文不升格为已�
   const f=positive(first,{imageText,relation:"variant",matchKind:"variant",evidence:imageText});
   const imagePage={image,imageHash:"f".repeat(64),imageUrl};
   const result=await run({input:request,plan,findings:[f],methods:{
+    readPicture:async()=>({status:"ok",imageText}),
     inspect:async({url,requireImages})=>({status:"ok",url,text:"",...(requireImages?imagePage:{})})
   }});
   const s=result.sources[0];

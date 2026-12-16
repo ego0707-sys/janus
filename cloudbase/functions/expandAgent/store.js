@@ -29,8 +29,29 @@ const canUseReport = (input,parent) => input.useBrowserReport && input.continueR
   input.sourceIndex === -1 && input.web && parent.input.web && !staysOffline(input,parent) &&
   parent.reply.browserTask && (parent.browserReport?.results?.length || parent.browserReport?.covers?.length) &&
   parent.input.route === input.route && parent.input.model === input.model;
-// Browser reports are shown in the owner's history but are not model history.
-const modelHistory = runs => messages(runs).map(({browserReport,...message})=>message);
+// Only a continuation on the same route can reuse saved search leads.
+// The owner's original history remains intact when switching topics/models.
+function modelHistory(runs, next) {
+  const allowed = new Set();
+  for (const run of runs.slice().reverse()) {
+    if (!next?.route || run.input.route !== next.route || run.input.model !== next.model) break;
+    allowed.add(run.id);
+  }
+  return messages(runs).map(({browserReport,expressionLeads,...message})=>{
+    if (allowed.has(message.runId) && Array.isArray(expressionLeads)) message.expressionLeads=expressionLeads;
+    return message;
+  });
+}
+
+const reviewStates=new Set(["agreement","partial","conflict","unverified"]);
+function pictureReview(pic, data) {
+  if (pic.reviewStatus === undefined) return {};
+  const digest = createHash("sha256").update(Buffer.from(data.split(",")[1],"base64")).digest("hex");
+  if (pic.imageHash !== digest || !reviewStates.has(pic.reviewStatus))
+    return {reviewStatus:"unverified",imageText:""};
+  return {imageHash:digest,reviewStatus:pic.reviewStatus,
+    ...(["conflict","unverified"].includes(pic.reviewStatus) ? {imageText:""} : {})};
+}
 
 function missingDocument(err) {
   if (!err || typeof err !== "object") return false;
@@ -399,10 +420,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   }
   async function finish(job, reply) {
     const evidence = [];
+    const withheldText = new Set();
     const validPicture = data => typeof data==="string" && data.length<=700000 &&
       /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data);
     const sources = (reply.sources || []).map(({ evidenceImage, extraPictures, evidenceRunId, evidenceIndex, ...item }) => {
       if (validPicture(evidenceImage) && evidence.length < 3) {
+        const caption=item.imageText;
+        Object.assign(item,pictureReview(item,evidenceImage));
+        if (typeof caption==="string" && caption.trim() && item.imageText==="") {
+          withheldText.add(caption);
+          if (typeof item.evidence==="string") item.evidence=item.evidence.split("原页配图文字")[0].trim();
+        }
         item.evidenceRunId = job.runId;
         item.evidenceIndex = evidence.push(evidenceImage) - 1;
       }
@@ -418,11 +446,27 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
         (item.extraPictures ??= []).push({
           evidenceRunId:job.runId,evidenceIndex:evidence.push(pic.image)-1,
           change:["redraw","caption","layout","frame","none"].includes(pic.change)?pic.change:"uncertain",
-          imageText:typeof pic.imageText==="string" ? pic.imageText.slice(0,100) : ""
+          imageText:typeof pic.imageText==="string" ? pic.imageText.slice(0,100) : "",
+          ...pictureReview(pic,pic.image)
         });
       }
     }
     const saved = JSON.parse(JSON.stringify({ ...reply, sources }));
+    // The human-readable summary may already contain the flattened quotation.
+    // Drop that excerpt too if the attachment did not verify at write time.
+    if (withheldText.size && typeof saved.text==="string") {
+      for (const text of withheldText) {
+        saved.text=saved.text.replaceAll(text,"（配图文字未核实）")
+          .replaceAll(text.trim().replace(/\s+/gu," "),"（配图文字未核实）");
+      }
+    }
+    if (Array.isArray(saved.expressionLeads)) {
+      saved.expressionLeads = saved.expressionLeads.filter(lead=>lead?.kind!=="image" ||
+        sources.some(source=>source.url===lead.url && [source,...(source.extraPictures||[])].some(pic=>
+          pic.evidenceRunId===job.runId && pic.reviewStatus==="agreement" && pic.imageHash===lead.imageHash &&
+          typeof lead.phrase==="string" && lead.phrase && pic.imageText?.includes(lead.phrase))));
+      if (!saved.expressionLeads.length) delete saved.expressionLeads;
+    }
     if (Buffer.byteLength(JSON.stringify(saved)) > 90000) throw new Error("reply limit");
     return db.runTransaction(async tx => {
       const ref = doc(tx, "threads", job.id), t = await read(ref);
@@ -457,7 +501,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     while (saved.has(chain[0].parentId) && chain.length < pageSize) chain.unshift(saved.get(chain[0].parentId));
     // Branching from an older answer must not inherit unrelated later turns.
     if (chain[0].id !== root.id) chain.unshift(root);
-    result.history = modelHistory(chain);
+    result.history = modelHistory(chain,input);
     result.rootId = root.id;
     input.continuation = continuation(parent, root, source, chain, input.text);
     if (current.offline) input.web = false;

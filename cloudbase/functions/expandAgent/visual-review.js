@@ -3,6 +3,7 @@ const {bindPageImage,selectPageImage}=require("./visual-evidence");
 const {imageQuote}=require("./discovery");
 const {protectedMaterial}=require("./inspect");
 const {publicationSurface}=require("./adaptive");
+const VERIFY_TIMEOUT_MS=12000;
 
 const normalize=s=>String(s||"").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
 function sceneIn(text,original) {
@@ -27,38 +28,90 @@ function articleMatch(page,f,original) {
   if (words.some(w=>body.includes(w))) return words;
 }
 
+const lines=text=>text.split(/\r\n?|\n/).map(line=>line.trim().normalize("NFC")).filter(Boolean);
+const dense=text=>lines(text).length>1 || normalize(text).length>=12;
+const unverified=()=>({imageText:"",reviewStatus:"unverified"});
+
+// Keep only complete, identically read lines in the same order. Never use a
+// similar-looking character, a substring or a seed quote to repair a line.
+function agreement(text,second) {
+  const first=lines(text), next=lines(second.imageText);
+  if (!next.length || first.length>16 || next.length>16) return unverified();
+  if (!second.incomplete && first.length===next.length && first.every((line,i)=>line===next[i]))
+    return {imageText:next.join("\n"),reviewStatus:"agreement"};
+  const common=[];
+  let start=0;
+  for (const row of first) {
+    const index=next.indexOf(row,start);
+    if (index<0 || normalize(row).length<3) continue;
+    common.push(row);
+    start=index+1;
+  }
+  const imageText=common.join("\n");
+  return {imageText,reviewStatus:imageText?"partial":"conflict"};
+}
+
+async function verifyText(pic,text,{tools,budget,deadlineMs,call}) {
+  const expires=Date.now()+VERIFY_TIMEOUT_MS;
+  if (!tools.readPicture || !Number.isSafeInteger(budget.verifyRemaining) ||
+      budget.verifyRemaining<=0 || deadlineMs<expires+3000) return unverified();
+  budget.verifyRemaining--;
+  let second;
+  try { second=await call("readPicture",{image:pic.image,verify:true}); }
+  catch { return unverified(); }
+  if (second?.unsafe || second?.status==="restricted" || protectedMaterial(second?.imageText)) return null;
+  if (Date.now()>=expires || second?.status!=="ok" || !imageQuote(second.imageText)) return unverified();
+  return agreement(text,second);
+}
+
 // Inspect pictures independently so the wording in one picture cannot be
 // silently assigned to an adjacent photograph. No web tool or page body is
 // available to this second reader.
 async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget,original,reserve=false}) {
-  const candidates=pages.filter(page=>page.image && page.additionalImages?.length).map(page=>{
+  const candidates=pages.filter(page=>page.image && page.imageUrl && page.imageHash).map(page=>{
     const found=decision.findings.find(item=>item?.url===page.url);
     const f=found || {url:page.url,surface:"article",relation:"unrelated"};
+    if (["tool","profile","chat"].includes(publicationSurface(page,f)) || page.privacy ||
+        protectedMaterial(page,f.imageText)) {
+      f.imageText="";
+      bindPageImage(f,new Map());
+      return;
+    }
     const words=articleMatch(page,f,original);
     // A group reading can guide our choice of page, but cannot supply
     // a caption. This also applies when the budget is already exhausted.
-    const hint=imageQuote(f.imageText)?normalize(f.imageText):"";
+    if (!imageQuote(f.imageText)) f.imageText="";
+    const text=f.imageText.trim();
+    const hint=normalize(text);
+    const multi=!!page.additionalImages?.length;
+    const check=dense(text) || (hint.length>=6 && (f.relation==="variant" || f.imageComparison?.relation==="variant"));
+    if (!multi && !check) return;
     f.imageText="";
+    if (check || hint) f.reviewStatus="unverified";
     const changed=hint.length>=6 && !original?.words.some(s=>hint.includes(normalize(s)));
     const response=responseTitle(page,original);
-    const priority=(words?2:0)+(response?3:0)+(changed?1:0);
-    return {page,found,f,words,priority,changed,response,hint};
-  }).sort((a,b)=>b.priority-a.priority);
-  if (!tools.readPicture || !input.images?.length || budget.remaining<=0 ||
-      deadlineMs-Date.now()<40000) return;
-  for(const {page,found,f,words,changed,response,hint} of candidates) {
-    if(budget.remaining<2)break;
-    if (["tool","profile","chat"].includes(publicationSurface(page,f)) || page.privacy || protectedMaterial(page)) continue;
+    const priority=(words?2:0)+(response?3:0)+(changed?1:0)+(check?1:0);
+    return {page,found,f,words,priority,changed,response,hint,multi,text};
+  }).filter(Boolean).sort((a,b)=>b.priority-a.priority);
+  for(const {page,found,f,words,changed,response,hint,multi,text} of candidates) {
     if (reserve && original && !response && !changed && f.surface==="article" &&
         original.words.some(word=>normalize(page.title).includes(normalize(word)))) continue;
     const rejected=f.relation==="unrelated" || ["topic_only","unrelated"].includes(f.matchKind);
     if (rejected && !words) continue;
+    const before=selectPageImage(page,f);
+    if (!multi) {
+      if (rejected || !before.image || before.imageHash!==page.imageHash) continue;
+      const verified=await verifyText(before,text,{tools,budget,deadlineMs,call});
+      if (verified) Object.assign(f,verified);
+      else bindPageImage(f,new Map());
+      continue;
+    }
+    if (!tools.readPicture || !input.images?.length || budget.remaining<2 || deadlineMs-Date.now()<40000) continue;
     const entries=[page,...page.additionalImages].slice(0,Math.min(3,budget.remaining))
-      .filter(p=>p.image && p.imageHash && p.imageUrl);
+      .filter(p=>p.image && p.imageHash && p.imageUrl && !protectedMaterial(p.imageUrl));
     if(entries.length<2)continue;
     budget.remaining-=entries.length;
     const inspected=await Promise.all(entries.map(p=>call("readPicture",{image:p.image})));
-    const before=selectPageImage(page,f);
     const previous=before.imageHash;
     const valid=[];
     for (let i=0;i<entries.length;i++) {
@@ -76,17 +129,34 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
     valid.sort((a,b)=>rank(b)-rank(a));
     if(!valid.length) {
       bindPageImage(f,new Map());
-      return;
+      continue;
     }
     // This is a lead to inspect, never a new work or a source for
     // automatically generated queries. Keep rejected articles rejected
     // unless a separate picture actually bears different wording.
-    const alternate=words && valid.filter(pic=>{
+    const chooseAlternate=(verified=false)=>words && valid.filter(pic=>{
+      if (verified && !["agreement","partial"].includes(pic.reviewStatus)) return false;
       const text=normalize(pic.imageText);
       return text.length>=6 && !words.some(w=>text.includes(w)||w.includes(text)) &&
         ["redraw","caption","layout"].includes(pic.change);
     }).sort((a,b)=>normalize(b.imageText).length-normalize(a.imageText).length)[0];
-    if (rejected && !alternate) return;
+    // Spend the one independent reading on the strongest candidate first.
+    // Re-evaluate the choice using only the text that survived verification.
+    const proposed=chooseAlternate();
+    const target=proposed || valid[0];
+    for (const pic of [target,...valid.filter(p=>p!==target)]) {
+      const newCaption=pic===target && changed && normalize(pic.imageText).length>=6;
+      if (pic!==proposed && !dense(pic.imageText) && !newCaption) continue;
+      const verified=await verifyText(pic,pic.imageText,{tools,budget,deadlineMs,call});
+      if (verified) Object.assign(pic,verified);
+      else valid.splice(valid.indexOf(pic),1);
+    }
+    const alternate=chooseAlternate(true);
+    if (!valid.length || rejected && !alternate) {
+      if (target.reviewStatus) f.reviewStatus=target.reviewStatus;
+      bindPageImage(f,new Map());
+      continue;
+    }
     const main=alternate || valid[0];
     if (alternate) {
       Object.assign(f,{relation:"unknown",matchKind:"unknown",surface:"article",
@@ -103,8 +173,10 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
     f.sourceImageIndex=1;
     bindPageImage(f,new Map([[1,main]]));
     f.imageText=main.imageText;
+    if (main.reviewStatus) f.reviewStatus=main.reviewStatus;
+    else delete f.reviewStatus;
     f.extraPictures=valid.filter(pic=>pic!==main);
   }
 }
 
-module.exports={reviewPictures,responseTitle};
+module.exports={reviewPictures,responseTitle,VERIFY_TIMEOUT_MS};

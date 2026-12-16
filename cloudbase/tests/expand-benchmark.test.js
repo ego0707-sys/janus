@@ -71,3 +71,44 @@ test("both Agent entry points restore history even when a real model is unavaila
     assert.deepEqual(result.evidence,[]);
   }
 });
+
+test("独立盲测只认起点，拒绝提示和答案字段，上传图默认不外发搜图",async t=>{
+  const output=dir(t), calls=[];
+  const start={question:"请查同场景的新配文",images:[seed.image]};
+  const trial=extra=>run({mode:"blind",seed:{...start,...extra},env,output,fetcher:async(url,options)=>{
+    calls.push(JSON.parse(options.body));
+    return new Response(null,{status:400});
+  }});
+  for(const extra of [{answer:"不可注入"},{id:"RAD-075"},{history:[]},{query:"暗示"},{images:["invalid"]},{searchUploadedImages:1}]){
+    await assert.rejects(trial(extra),/blind input/);
+  }
+  assert.equal(calls.length,0);
+  const meta=await trial({});
+  assert.equal(calls.length,1);
+  const data=JSON.parse(calls[0].input[0].content[0].text);
+  assert.deepEqual(data.catalog,[]);
+  assert.equal(data.text,start.question);
+  assert.deepEqual(data.history,[]);
+  assert.equal(calls[0].input[0].content[1].image_url,seed.image);
+  const record=fs.readFileSync(path.join(output,"deepseek-blind.json"));
+  assert.equal(meta.digest,crypto.createHash("sha256").update(record).digest("hex"));
+  const archived=JSON.parse(record);
+  assert.deepEqual(archived.input.images,[seed.info.imageSha256]);
+  assert.equal(archived.input.searchUploadedImages,false);
+  assert.equal(archived.result.historyRestored,true);
+  await assert.rejects(trial({}),/EEXIST/);
+  assert.equal(calls.length,1);
+});
+
+test("空白目录下的纯文字起点也能提交、执行和封存，不回退到默认案例",async t=>{
+  const output=dir(t);
+  const {status}=await run({mode:"blind",env,output,seed:{question:"找一找同款手作市集"},fetcher:async(url,options)=>{
+    const req=JSON.parse(options.body);
+    assert.deepEqual(req.input[0].content.map(x=>x.type),["input_text"]);
+    return new Response(null,{status:400});
+  }});
+  assert.equal(status,"failed");
+  const input=fs.readFileSync(path.join(output,"deepseek-blind-input.json"),"utf8");
+  assert.doesNotMatch(input,/RAD-519|catalogSha256/);
+  assert.deepEqual(JSON.parse(input).images,[]);
+});

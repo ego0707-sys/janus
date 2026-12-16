@@ -416,3 +416,48 @@ test("automatic search honors user and provider limits and saves the real select
     assert.equal(result.messages[1].model,"gpt-test");
   }
 });
+
+test("独立复核与图片摘要必须匹配附件，只有一致的原句能在同模型同分支接着查",async()=>{
+  const digest=photo=>require("node:crypto").createHash("sha256").update(Buffer.from(photo.split(",")[1],"base64")).digest("hex");
+  const [main,a,b]=photos;
+  const url="https://news.example/original";
+  const imageLead=(phrase,imageHash)=>({url,kind:"image",anchor:"河边读书活动",phrase,imageHash});
+  const valid=imageLead("一盏灯照亮书页",digest(a));
+  const history=[];
+  const {ask}=fixture({investigate:async args=>{
+    history.push(args.history);
+    if(history.length>1)return {text:"继续核对",needsSearch:true,sources:[],checks:[]};
+    return {text:"有一张活动照片\n> 相邻图文字 应隐藏",needsSearch:true,
+      expressionLeads:[valid,imageLead("画面中的另一句话",digest(a)),imageLead(valid.phrase,digest(b)),
+        imageLead("主图文字未核准",digest(main)),{...valid,url:"https://other.example/a"}],
+      sources:[{url,evidenceImage:main,reviewStatus:"partial",imageHash:digest(main),imageText:"主图文字未核准",
+        extraPictures:[{image:a,imageHash:digest(a),reviewStatus:"agreement",imageText:valid.phrase,change:"layout"},
+          {image:b,imageHash:digest(a),reviewStatus:"agreement",imageText:"不应串图",change:"caption"}]},
+        {url:"https://post.example/second",evidenceImage:photos[3],reviewStatus:"agreement",imageHash:digest(main),
+          evidence:"活动正文\n原页配图文字（待人工复查）相邻图文字\n应隐藏",imageText:"相邻图文字\n应隐藏"}]};
+  }});
+  async function submit(overrides={}) {
+    const queued=await ask({...event,requestId:"multi-turn-"+history.length,searchWeb:"auto",...overrides});
+    assert.equal(queued.ok,true);
+    const done=await ask({action:"execute",threadId:queued.thread.id});
+    assert.equal(done.thread.status,"done");
+    return done;
+  }
+  const done=await submit(), first=done.messages[1],threadId=done.thread.id;
+  assert.deepEqual(first.expressionLeads,[valid]);
+  assert.equal(first.sources[1].evidence,"活动正文");
+  assert.doesNotMatch(JSON.stringify(first),/相邻图文字|应隐藏/);
+  const [ok,conflict]=[first.sources[0].extraPictures[0],first.sources[1]];
+  assert.equal(ok.imageHash,digest(a));
+  assert.equal(ok.reviewStatus,"agreement");
+  assert.equal(conflict.reviewStatus,"unverified");
+  assert.equal(conflict.imageText,"");
+  const next={threadId,text:"继续查",continueRunId:first.runId,sourceIndex:-1};
+  await submit(next);
+  assert.deepEqual(history.at(-1)[1].expressionLeads,[valid]);
+  await submit({...next,model:"grok"});
+  assert.equal(history.at(-1)[1].expressionLeads,undefined);
+  await submit({threadId,text:"换个话题，查一下花展"});
+  assert.ok(history.at(-1).every(row=>!row.expressionLeads));
+  assert.deepEqual((await ask({action:"get",threadId})).messages[1].expressionLeads,[valid]);
+});

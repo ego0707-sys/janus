@@ -11,7 +11,7 @@ const {createModelTools} = require("../../functions/expandAgent/models");
 const {createInspector,protectedMaterial} = require("../../functions/expandAgent/inspect");
 const {selectPageImage} = require("../../functions/expandAgent/visual-evidence");
 const {resolveProvider} = require("../../functions/expandAgent/providers");
-const {loadCatalog,validateCatalog} = require("../../functions/expandAgent/materials");
+const {loadCatalog,validateCatalog,readInput} = require("../../functions/expandAgent/materials");
 const root=path.resolve(__dirname,"../../..");
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const rows=x=>Array.isArray(x)?x:[];
@@ -32,6 +32,21 @@ function prepare(id="RAD-519", question="找找还有没有其他话术") {
     throw Error("Unexpected seed file");
   };
   return {info,file:path.join(root,file),image:"data:image/jpeg;base64,"+picture.toString("base64"),fetcher};
+}
+
+// Standalone blind inputs have no reference answer, catalogue, ID-dependent
+// lookup or networked fixture loader. Do not silently accept extra fields.
+function prepareBlind(start) {
+  if (!start || typeof start!=="object" || Array.isArray(start) ||
+      Object.keys(start).some(k=>!["question","images","searchUploadedImages"].includes(k)))
+    throw Error("unexpected blind input");
+  const {question,images=[],searchUploadedImages=false}=start;
+  const request=readInput({text:question,images,searchWeb:"auto"});
+  if (!request || !request.text || request.text!==question || typeof searchUploadedImages!=="boolean" ||
+      (searchUploadedImages && (!request.web || !images.length))) throw Error("invalid blind input");
+  const info={question,images:images.map(v=>hash(Buffer.from(v.split(",")[1],"base64"))),
+    searchUploadedImages,revision:"isolated-empty-catalog"};
+  return {info,images:images.slice()};
 }
 
 function referenceBody(seed,provider){
@@ -67,11 +82,19 @@ function referenceResult(data){
 
 async function runAgent({seed,model,env,fetcher,inspector,mode}){
   const selected=mode==="catalog";
+  const blind=mode==="blind";
   const profile=[],pages=[],withheld=new Set();
   let identicalInput=false;
   const user=randomUUID(),db=database();
   const api=service({db,env,skills:async()=>[],
     load:async(input,signal)=>{
+      if(blind){
+        if(input.clueIds.length || input.text!==seed.info.question ||
+            JSON.stringify(input.images)!==JSON.stringify(seed.images)) throw Error("non-identical blind input");
+        identicalInput=true;
+        return {catalog:[],images:input.images,imageRefs:input.images.map(()=>"用户上传"),
+          revision:seed.info.revision,warnings:[]};
+      }
       const m=await loadCatalog(input,signal,seed.fetcher,async()=>{throw Error("use pinned manifest")});
       if(m.catalogSnapshotOnly || m.revision!==seed.info.revision || m.images.length!==1 || m.images[0]!==seed.image)
         throw Error("non-identical image input");
@@ -92,7 +115,9 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
           profile.push(entry);
           if(data.catalog)data={...data,catalog:data.catalog.filter(c=>selected && c.id===seed.info.id)};
           if(data.query)entry.query=data.query;
-          if(name==="imageSearch" && data.image!==seed.image)throw Error("unexpected search image");
+          if (name==="readPicture") entry.verify=data.verify===true;
+          if(name==="imageSearch" && (blind ? (!seed.info.searchUploadedImages || !seed.images.includes(data.image)) :
+              data.image!==seed.image))throw Error("unexpected search image");
           let result;
           try { result=await run(data); }
           catch(error) {
@@ -133,7 +158,8 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
     }});
   const ask=data=>api.dispatch(user,data);
   const queued=await ask({action:"submit",requestId:randomUUID(),model,text:seed.info.question,searchWeb:"auto",
-    ...(selected ? {clueIds:[seed.info.id]} : {images:[seed.image],...(model==="deepseek"?{searchUploadedImages:true}:{})})});
+    ...(blind ? {images:seed.images,...(seed.info.searchUploadedImages?{searchUploadedImages:true}:{})} :
+      selected ? {clueIds:[seed.info.id]} : {images:[seed.image],...(model==="deepseek"?{searchUploadedImages:true}:{})})});
   if(!queued.ok||queued.messages.length!==1)throw Error("failed to start a clean session");
   const threadId=queued.thread.id;
   const result=await ask({action:"execute",threadId});
@@ -163,8 +189,10 @@ function seal(dir,name,data){
   return digest;
 }
 
-async function run({mode,model="deepseek",seed=prepare(),env=process.env,output,fetcher=globalThis.fetch,inspector}){
-  if(!["api","upload","catalog"].includes(mode)||!["deepseek","grok"].includes(model))throw Error("invalid experiment");
+async function run({mode,model="deepseek",seed,env=process.env,output,fetcher=globalThis.fetch,inspector}){
+  if(!["api","upload","catalog","blind"].includes(mode)||!["deepseek","grok"].includes(model))throw Error("invalid experiment");
+  if (mode==="blind") seed=prepareBlind(seed);
+  else seed=seed || prepare();
   const provider=resolveProvider(model,env);
   if(!provider?.vision||!provider.web)throw Error("model unavailable for images and web");
   const start=Date.now(),slug=model+"-"+mode;
@@ -183,7 +211,7 @@ async function run({mode,model="deepseek",seed=prepare(),env=process.env,output,
   return {mode,model,digest,elapsedMs:record.elapsedMs,status:result.status||"completed"};
 }
 
-module.exports={prepare,seal,referenceBody,referenceResult,run};
+module.exports={prepare,prepareBlind,seal,referenceBody,referenceResult,run};
 if(require.main===module){
   const [flag,mode,model,output]=process.argv.slice(2);
   if(flag!=="--live"||!output)throw Error("usage: node compare.js --live api|upload|catalog deepseek|grok PRIVATE_DIRECTORY");
