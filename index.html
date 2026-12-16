@@ -2650,9 +2650,17 @@
       return s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return slots[Number(i)]; });
     }
 
+    const TELEGRAM_RESERVED_PATHS = new Set(["s", "c", "addstickers", "joinchat", "proxy", "socks", "share", "iv", "bg", "addtheme", "addlist", "nft", "boost", "login", "confirmphone", "setlanguage", "addemoji", "invoice", "contact", "m", "k", "a", "z", "web", "dl"]);
+    function telegramPreviewUrl(url) {
+      const raw = String(url ?? "");
+      const m = raw.match(/^https?:\/\/(?:www\.)?(?:t\.me|telegram\.me)\/([A-Za-z][A-Za-z0-9_]{3,})\/(\d+)\/?$/i);
+      if (!m || TELEGRAM_RESERVED_PATHS.has(m[1].toLowerCase())) return raw;
+      return "https://t.me/s/" + m[1] + "/" + m[2];
+    }
+
     function linkLabel(label, href) {
       const p = matchPlatform(label);
-      const text = `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+      const text = `<a href="${esc(telegramPreviewUrl(href))}" target="_blank" rel="noopener">${esc(label)}</a>`;
       if (!p) return text;
       return `<span class="plat">${p.svg}${text}</span>`;
     }
@@ -2786,7 +2794,7 @@
     function fieldsHtml(c, compact) {
       const tip = foundTipFor(c);
       const postLinkField = c.postUrl
-        ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
+        ? `<a href="${esc(telegramPreviewUrl(c.postUrl))}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
         : esc(c.postLabel || "—");
       const items = isDomesticClue(c) ? [
         ["状态", statusHtml(c.status), "", ""],
@@ -2807,7 +2815,7 @@
         ["回查平台", plat(c.lookupPlatform), "", ""],
         ["境内结果", esc(c.domestic), "", ""],
         ["境外原帖", c.postUrl
-          ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel)}</a>`
+          ? `<a href="${esc(telegramPreviewUrl(c.postUrl))}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel)}</a>`
           : esc(c.postLabel || ""), ""],
         ["关键原句", esc(c.quote), "span-2", ""]
       ];
@@ -3673,16 +3681,16 @@
     function historyTextHtml(text, c) {
       let s = String(text || "");
       const slots = [];
-      s = s.replace(/https?:\/\/[^\s<>）)\]]+（(@[^，,）)]+)[^）]*）/g, function (m, acc) {
-        const url = m.match(/https?:\/\/[^\s<>）)\]]+/)[0];
+      s = s.replace(/https?:\/\/[^\s<>（）、。，；：「」【】《》）)\]]+（(@[^，,）)]+)[^）]*）/g, function (m, acc) {
+        const url = m.match(/https?:\/\/[^\s<>（）、。，；：「」【】《》）)\]]+/)[0];
         const token = "@@H" + slots.length + "@@";
-        slots.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(acc + " 所转原帖")}</a>`);
+        slots.push(`<a href="${esc(telegramPreviewUrl(url))}" target="_blank" rel="noopener">${esc(acc + " 所转原帖")}</a>`);
         return token;
       });
-      s = s.replace(/https?:\/\/[^\s<>）)\]]+/g, function (url) {
+      s = s.replace(/https?:\/\/[^\s<>（）、。，；：「」【】《》）)\]]+/g, function (url) {
         const token = "@@H" + slots.length + "@@";
         const same = c && c.postUrl && url.replace(/\/$/, "") === String(c.postUrl).replace(/\/$/, "");
-        slots.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(same ? "原帖" : url)}</a>`);
+        slots.push(`<a href="${esc(telegramPreviewUrl(url))}" target="_blank" rel="noopener">${esc(same ? "原帖" : url)}</a>`);
         return token;
       });
       let html = esc(s);
@@ -3720,7 +3728,7 @@
         `<li><time>${esc(h.time)}</time>${historyTextHtml(h.text, c)}</li>`
       ).join("");
       const postLink = c.postUrl
-        ? `<a href="${esc(c.postUrl)}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
+        ? `<a href="${esc(telegramPreviewUrl(c.postUrl))}" target="_blank" rel="noopener" data-stop="1">${esc(c.postLabel || "打开原帖")}</a>`
         : esc(c.postLabel || "");
       const domestic = isDomesticClue(c);
       const linksSection = (!domestic && links)
