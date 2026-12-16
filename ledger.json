@@ -1,11 +1,59 @@
 {
   "schema": 1,
-  "revision": "2afb5966de91e941",
-  "updatedAt": "2026-12-16 17:33 北京时间",
-  "updatedLabel": "12月16日 17:33",
-  "clueCount": 596,
-  "topId": "RAD-556",
+  "revision": "959775b4c080dba7",
+  "updatedAt": "2026-12-16 23:10 北京时间",
+  "updatedLabel": "12月16日 23:10",
+  "clueCount": 600,
+  "topId": "RAD-560",
   "clues": [
+    {
+      "id": "RAD-560",
+      "title": "知乎问答将平台突禁说成「统一模板／自我阉割」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "把平台突禁概括成「统一模板」，并写「自我阉割」「骗廷杖」，影射审查与治理机制"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-559",
+      "title": "微博热搜与作品页「中粉给Bank送了200万现金」饭圈应援",
+      "domainTags": [
+        "“饭圈”乱象"
+      ],
+      "riskPoints": [
+        "粉丝向艺人送大额现金应援上热搜，作品页炫耀送出现金金额，属饭圈应援炒作"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-558",
+      "title": "境外频道用小红书作品页曝光被指诈骗的个人",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "点名曝光被指诈骗的个人并附小红书作品页，属挂人式扩散"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-557",
+      "title": "微信公众号「牛市？骗人的啦」评论区以「东伊朗」影射境内",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "评论区用「东伊朗」「你最好说的是伊朗」「在说大A」把文章读成对境内的隐晦政治影射"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-556",
       "title": "抖音「微山湖争夺战」评论区地域对立戏说",
