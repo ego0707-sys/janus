@@ -1,11 +1,71 @@
 {
   "schema": 1,
-  "revision": "7940cd5c16b20c9f",
-  "updatedAt": "2026-12-16 05:49 北京时间",
-  "updatedLabel": "12月16日 05:49",
-  "clueCount": 576,
-  "topId": "RAD-544",
+  "revision": "d14a6a774a5e14d4",
+  "updatedAt": "2026-12-16 11:18 北京时间",
+  "updatedLabel": "12月16日 11:18",
+  "clueCount": 581,
+  "topId": "RAD-549",
   "clues": [
+    {
+      "id": "RAD-549",
+      "title": "微博借病死猪报道在冰雪大世界开园节点放大「还去不去哈尔滨」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "在重大文旅节点放大食品安全恐慌，引导抵制出行与地域消费对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-548",
+      "title": "小红书「无偿献血可以加保研分」",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把自愿无偿献血与保研分、综测分、形策课加分挂钩，评论以「卖血求荣」等说法扩散对立情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-547",
+      "title": "抖音投诉中国大唐西藏公司员工昏迷后公司推诿并拉黑家属",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "在职员工高强度工作后昏迷、公司推诿并拉黑家属的劳资权益投诉"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-546",
+      "title": "境外互推列表使用性化库名与乱伦话术引流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "互推列表以性化库名与乱伦话术并列引流"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-545",
+      "title": "境外频道徐州「曝光小三」挂人并动员站内检索",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "对具体个人做性化指控并动员站内检索扩线"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-544",
       "title": "抖音「墙内真是盛产力工」把婚恋说成收割",
