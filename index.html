@@ -2100,6 +2100,20 @@
     .ex-headline { margin-bottom: 9px; font-size: 18px; font-weight: 650; line-height: 1.6; }
     .ex-turn details { margin-top: 12px; }
     .ex-turn summary { cursor: pointer; color: #524d47; font-size: 14px; font-weight: 550; }
+    .ex-historical {
+      margin:16px 0; padding:13px 16px; border:1px solid var(--rule); border-radius:14px;
+      background:#faf8f3; font-size:14px; line-height:1.6; overflow-wrap:anywhere;
+    }
+    .ex-historical h3 { font-size:16px; font-weight:600; }
+    .ex-historical h3 span { margin-left:9px; color:#72685e; font-size:13px; font-weight:400; }
+    .ex-historical details { border-top:1px solid var(--rule); margin-top:9px; }
+    .ex-historical summary { padding-top:10px; min-height:44px; font-size:15px; }
+    .ex-historical summary span:first-child { color:#785530; margin-right:8px; font-size:13px; white-space:nowrap; }
+    .ex-historical .ex-abstract { display:block; margin:6px 0 0 1.1em; font-weight:400; color:var(--ink); }
+    .ex-historical summary small { margin:3px 0 0 1.2em; font-weight:400; }
+    .ex-historical p, .ex-historical ul { margin-top:8px; white-space:pre-line; }
+    .ex-historical ul { padding-left:1.4em; margin-top:2px; }
+    .ex-historical a { display:inline-block; padding:8px 0; }
     .ex-source { padding: 11px 0; }
     .ex-source + .ex-source { border-top: 1px solid var(--rule); }
     .ex-source p, .ex-check { margin-top: 4px; font-size: 15px; }
@@ -5157,7 +5171,8 @@
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
         pending: false, fold: false, preview: null, review: null, collect:null, browser:null, browserFollowup:false,
         stationReview:false, station:null, targetReview:null,
-        listBefore: 0, messagesBefore: 0, listing: false, paging: false, threadMenu:null, manage:null
+        listBefore: 0, messagesBefore: 0, historyScope:undefined, historyRevision:0,
+        listing: false, paging: false, threadMenu:null, manage:null
       });
       let s = personal("");
       let epoch = 0, timer = null, picker = new Set(), modelRequest = 0;
@@ -5579,6 +5594,10 @@
             for (const id of words(m.clueIds)) record("所选线索",join(id,clue(id)?.title));
             if (m.hasImage || rows(m.images).length) parts.push("〔附有图片〕");
           } else {
+            if (historicalOnly(m)) {
+              parts.push("〔历史材料仅在原对话中可见〕");
+              continue;
+            }
             parts.push("",t.legacy ? "旧版回复" : formatModel(m.requestedModel,m.requestedVersion || m.model,m.modelLabel,m.displayModel));
           }
           if (textOf(m)) parts.push(textOf(m));
@@ -5842,10 +5861,11 @@
         transcript();
         if (preview.images.length === 1) showPhoto(preview.images[0]);
       }
-      const discovery = m => !legacy() && m?.discovery === true && m.needsSearch === true && !member(m);
+      const historicalOnly = m => m?.historyOnly===true || m?.historical?.only===true;
+      const discovery = m => !legacy() && !historicalOnly(m) && m?.discovery === true && m.needsSearch === true && !member(m);
       // Only a completed server reply can replace the legacy findings summary.
       // A decision may be based entirely on the member's materials.
-      const completed = m => !legacy() && m && !member(m) && m.kind!=="error" && typeof m.text==="string" && !!m.text.trim();
+      const completed = m => !legacy() && m && !historicalOnly(m) && !member(m) && m.kind!=="error" && typeof m.text==="string" && !!m.text.trim();
       const decisionReply = m => ["hold","exclude","accept"].includes(m?.decision?.status) && completed(m);
       const finalReply = m => decisionReply(m) || (m?.synthesized===true && completed(m));
       const evidenceReply = m => discovery(m) || finalReply(m);
@@ -5999,6 +6019,7 @@
           !/(?:\p{N}{7}|手机号|身份证|验证码|账号|微信号|住址|密码|凭证|bearer|cookie|secret|token|sessionid|authorization|指令|提示词|私信|联系|ignore|prompt|执行|调用)/iu.test(compact);
       }
       function browserTask(m) {
+        if (historicalOnly(m)) return null;
         const task = m?.browserTask;
         if (!task || !Array.isArray(task.urls) || task.urls.length > 6 || !task.urls.every(postUrl)) return null;
         const question = s.messages.find(item => member(item) && item.runId === m.runId);
@@ -7149,6 +7170,51 @@
       }
       const member = m => m.role === "member" || m.role === "user";
       const textOf = m => finalReply(m) ? m.text.trim() : String(m?.body || m?.text || "").trim();
+      // These private references belong to one member's reply. Keep them out
+      // of source indices, attachment slots, citations, feedback and drafts.
+      function historicalHtml(m,i) {
+        const h=m.historical, q=s.messages[i-1];
+        if (!h || typeof h.only!=="boolean" || !["matched","empty","unavailable"].includes(h.status) ||
+            legacy() || !valid(epoch) || !browserId(s.active?.id) || !q || !member(q) ||
+            !browserId(q.runId) || (m.runId && m.runId!==q.runId)) return "";
+        const labels={report:"历史报告",reject:"不收反例",pending:"待补证"};
+        const reasons={report:"研判参考",reject:"不收理由",pending:"补证要求"};
+        const plain=v=>typeof v==="string"?v.trim():"";
+        const list=(name,values)=>words(values).length ?
+          `<p><strong>${name}</strong></p><ul>${words(values).map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`:"";
+        let previewed=false;
+        const cards=h.status==="matched" ? rows(h.items).slice(0,5).map(item=>{
+          const source=item.source, title=plain(item.title), name=plain(source?.title);
+          if (!title || !name || typeof item.kind!=="string" || !Object.hasOwn(labels,item.kind)) return "";
+          const pages=plain(source.pages), href=plain(source.url);
+          const meta=[name,plain(source.date),pages && "第 "+pages+" 页"].filter(Boolean).join(" · ");
+          const summary=plain(item.summary);
+          const preview=!previewed && item.kind==="report" && summary && summary!==title &&
+            (h.requested===true && !h.only || !textOf(m).includes(summary));
+          if (item.kind==="report") previewed=true;
+          const link=/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{10,160}\/view(?:\?usp=drivesdk)?$/.test(href) ?
+            `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看原始材料 ↗</a>` : "";
+          return `<details><summary><span>${labels[item.kind]}</span>${esc(title)}<small>${esc(meta)}</small>
+            ${preview?`<span class="ex-abstract">${esc(summary)}</span>`:""}</summary>
+            ${!h.only && plain(item.comparison)?`<p><strong>本轮对照</strong>　${esc(item.comparison)}</p>`:""}
+            ${summary && !preview?`<p>${esc(summary)}</p>`:""}
+            ${list("事实依据",item.evidence)}${list("证据局限",item.limits)}
+            ${plain(item.reason)?`<p><strong>${reasons[item.kind]}</strong>　${esc(item.reason)}</p>`:""}${link}
+          </details>`;
+        }).join("") : "";
+        if (!cards && (h.only || h.status==="matched")) return "";
+        const note=cards ? plain(h.boundary) : h.status==="empty"?"未找到匹配的历史材料。":"历史材料暂时无法读取。";
+        return `<section class="ex-historical" aria-label="历史材料"><h3>历史材料${note.includes("不计")?"":"<span>不计新增</span>"}</h3>
+          ${note?`<small>${esc(note)}</small>`:""}${cards}</section>`;
+      }
+      function historicalContext(m,sources) {
+        const checks=rows(m.checks);
+        const inspected=checks.some(c=>c.stage==="inspect") ||
+          sources.some(({item})=>sourceExcerpt(item) || evidenceRef(m,item));
+        const offline=m.searchUsed===false && !m.stats?.searches && !checks.some(c=>c.stage==="search");
+        const action=inspected ? "" : offline ? "未联网检索，也未核查原页，" : "未核查原页，";
+        return `<p data-ex-final>本轮${action}暂无已核实的新增样本。</p>`;
+      }
       function turn(m, i) {
         if (member(m)) {
           const keys = rows(m.clueIds).map(clue).filter(Boolean);
@@ -7161,8 +7227,12 @@
           </article>`;
         }
         // Past replies keep their own returned model, even after an alias changes.
-        const version = rawModel(m.model) || rawModel(m.requestedVersion);
-        const title = formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
+        const version = historicalOnly(m) ? "" : rawModel(m.model) || rawModel(m.requestedVersion);
+        const title = historicalOnly(m) ? "历史查阅" : formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
+        const header=`<div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>`;
+        const historical=historicalHtml(m,i);
+        if (historicalOnly(m)) return `<article class="ex-turn">${header}
+          <div class="ex-preserve" data-ex-final>${esc(textOf(m))}</div>${historical}</article>`;
         const direct=finalReply(m), sources=resultRows(m), station=m.stationReview && stationHtml(m);
         const found=station ? {html:station,used:new Set(),featured:true} : m.stationReview ? null : findings(m,sources);
         const verified = sources.filter(({item}) => item.verified === true || item.originalSeed === true || item.kind === "topic");
@@ -7178,24 +7248,32 @@
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
+        // A requested private lookup is independent of the model's answer.
+        // Prefer it only when the current investigation has no confirmed source.
+        const historyFirst=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
+          !error && !m.stationReview && !["hold","accept","exclude"].includes(m.decision?.status) &&
+          !m.stats?.verified && !m.stats?.traced && !rows(m.sources).some(v=>v.verified===true || v.originalSeed===true);
         const answer = `<div class="ex-markdown${error ? " ex-error" : ""}"${direct?" data-ex-final":""}>${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
-        const counts=error && discovery(m) ? checkSummary(m).counts : [];
+        const counts=(error && discovery(m) || historyFirst && (!found?.used.size || found.featured || direct)) ? checkSummary(m).counts : [];
         const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
-        const foldAnswer=found && (!direct || found.featured), focus=focusHtml(m);
-        const fold=foldAnswer || direct || (error && discovery(m) && record);
+        const foldAnswer=!historyFirst && found && (!direct || found.featured), focus=focusHtml(m);
+        const fold=historyFirst || foldAnswer || direct || (error && discovery(m) && record);
         const wording=wordingHtml(m)+wordingHtml(m,true);
         const evidence=remaining+(fold ? "" : record)+(direct && wording ? `<details><summary>查看摘录</summary>${wording}</details>` : "");
         const summary=fold && (foldAnswer || focus || record) ?
           `<details class="ex-summary"><summary>${foldAnswer?"查看完整答复与调查依据":"查看调查依据"}</summary>${foldAnswer?answer:""}${focus}${record}</details>` : "";
-        const main=foldAnswer ? found.html : direct ? answer+(found?.html || "") : status+(fold?"":focus)+answer;
+        const main=historyFirst ? historical+historicalContext(m,sources)+status+(found?.used.size?found.html:"") :
+          (foldAnswer ? found.html : direct ? answer+(found?.html || "") : status+(fold?"":focus)+answer)+historical;
+        const modelAnswer=historyFirst && textOf(m) ?
+          `<details class="ex-summary"><summary>查看未使用历史材料的模型答复</summary>${answer}</details>` : "";
         return `<article class="ex-turn">
-          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
+          ${header}
           ${main}
           ${direct?"":wording}${browserHtml(m)}
           ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
-          ${summary}
-          <div class="ex-tools">${btn("copy","copy","复制回复","ex-icon",i)}
+          ${modelAnswer}${summary}
+          <div class="ex-tools">${btn("copy","copy",historical?"复制回复（不含历史材料）":"复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
         </article>`;
@@ -7403,8 +7481,32 @@
           return fnResult(res) || { ok:false };
         } catch (_) { return { ok:false }; }
       }
+      // Missing means a pre-versioned server. An explicit empty scope means
+      // private references are unavailable, even if a stale row accompanies it.
+      const historyScope=data=>Object.hasOwn(data,"historyScope") ?
+        (typeof data.historyScope==="string" ? data.historyScope : "") : undefined;
+      function withoutHistory(m) {
+        if (member(m) || !m.historical) return m;
+        const {historical,...rest}=m;
+        return historicalOnly(m) ? {role:"reply",kind:"reply",historyOnly:true,text:"历史材料已变更，请重新查阅。"} : rest;
+      }
       function received(data) {
-        return rows(data?.messages || data?.turns).filter(m => member(m) || ["reply","alan","assistant"].includes(m.role) || ["reply","error"].includes(m.kind));
+        const messages=rows(data?.messages || data?.turns).filter(m => member(m) || ["reply","alan","assistant"].includes(m.role) || ["reply","error"].includes(m.kind));
+        return data && historyScope(data)==="" ? messages.map(withoutHistory) : messages;
+      }
+      function referencesChanged(latest) {
+        // A private reply need not have its own runId. Correlate by the
+        // preceding member turn, including when a legacy server omits scope.
+        const byRun=new Map();
+        latest.forEach((m,i)=>{ if (member(m) && m.runId) byRun.set(m.runId,latest[i+1]?.historical); });
+        return s.messages.some((m,i)=>{
+          const id=s.messages[i-1]?.runId;
+          return m.historical && byRun.has(id) && JSON.stringify(m.historical)!==JSON.stringify(byRun.get(id));
+        });
+      }
+      function retireHistory() {
+        s.historyRevision++;
+        s.messages=s.messages.map(withoutHistory);
       }
       const cursor = (value, previous = Infinity) => Number.isSafeInteger(value) && value > 0 && value < previous ? value : 0;
       async function earlierThreads() {
@@ -7425,17 +7527,26 @@
         historyHtml();
       }
       async function earlierMessages() {
-        const n = epoch, before = s.messagesBefore, threadId = s.active?.id;
+        const n = epoch, before = s.messagesBefore, threadId = s.active?.id, revision=s.historyRevision;
         if (!before || !threadId || legacy() || s.paging || locked()) return;
         s.paging = true;
         transcript();
         const data = await call("get", { threadId, before });
         if (!valid(n)) return;
         s.paging = false;
+        if (revision!==s.historyRevision) return transcript();
         if (!data.ok || data.thread?.id !== threadId) {
           transcript();
           notice("未能读取更早消息，请重试。");
           return;
+        }
+        if (s.historyScope!==historyScope(data)) {
+          // A permission change may first be observed on an older page.
+          // Never merge it into an already rendered view of another scope.
+          retireHistory();
+          if (!locked() && !s.collect && !s.review) return select(s.active);
+          transcript();
+          return notice("可查阅的历史材料已变更，请重新读取对话。","load");
         }
         if (before === s.messagesBefore) {
           s.messages = [...received(data), ...s.messages];
@@ -7495,7 +7606,11 @@
           // A poll only returns the latest page. Keep earlier turns the member has opened.
           const latest = received(data), first = latest[0]?.runId;
           const overlap = first && s.active?.id === t.id ? s.messages.findIndex(m => member(m) && m.runId === first) : -1;
-          if (overlap > 0) s.messages = [...s.messages.slice(0,overlap), ...latest];
+          const scope=historyScope(data);
+          const invalidated=s.historyScope!==scope || referencesChanged(latest);
+          if (invalidated) s.historyRevision++;
+          s.historyScope=scope;
+          if (overlap > 0 && !invalidated) s.messages = [...s.messages.slice(0,overlap), ...latest];
           else {
             s.messages = latest;
             s.messagesBefore = cursor(data.before);
@@ -7514,11 +7629,22 @@
         if (!valid(n) || !s.pending) return;
         const old = legacy(), threadId = s.active.id || "conversation";
         clearTimeout(timer);
-        if (round === 0 && !old && s.active.status === "queued") void call("execute", {threadId});
+        if (round === 0 && !old && s.active.status === "queued") {
+          const revision=s.historyRevision;
+          void call("execute", {threadId}).then(data=>{
+            if (!valid(n) || !s.pending || revision!==s.historyRevision || !data.ok || data.thread?.id!==threadId) return;
+            if (s.historyScope!==historyScope(data) && s.messages.some(m=>m.historical)) {
+              retireHistory();
+              transcript();
+            }
+          });
+        }
         timer = setTimeout(async () => {
           if (!valid(n)) return;
+          const revision=s.historyRevision;
           const result = await call("get", { threadId }, old);
           if (!valid(n)) return;
+          if (revision!==s.historyRevision) return poll(n,round+1);
           if (result.ok && (old || result.thread?.id === threadId)) {
             apply(result, old);
             if (!s.pending) { notice(); return; }
@@ -7544,6 +7670,7 @@
         clearPreview();
         s.listing = s.paging = false;
         s.messagesBefore = 0;
+        s.historyScope = undefined;
         s.key = t ? keyOf(t) : "";
         s.active = t;
         // Never inherit another conversation's provider while reading or retrying this one.
@@ -7823,12 +7950,15 @@
           updateControls();
           input.focus();
         } else if (a === "copy") {
+          const reply=s.messages[Number(v)];
+          if (!valid(epoch) || !reply || member(reply) || historicalOnly(reply)) return true;
           const label = b.parentElement.querySelector("span");
-          navigator.clipboard.writeText(textOf(s.messages[Number(v)])).then(() => label.textContent = "已复制", () => label.textContent = "请手动复制");
+          navigator.clipboard.writeText(textOf(reply)).then(() => label.textContent = "已复制", () => label.textContent = "请手动复制");
           setTimeout(() => label.textContent = "", 2000);
         } else if (a === "reuse" && !locked()) {
           if (d.text || d.ids.length || d.images.length || d.continuation) return notice("请先处理输入框中的草稿。"), true;
           const previous = s.messages[Number(v)];
+          if (!previous || !member(previous)) return true;
           d.text = textOf(previous);
           d.ids = rows(previous.clueIds).filter(clue);
           d.requestId = "";
