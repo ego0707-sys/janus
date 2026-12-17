@@ -57,6 +57,38 @@ function pictureReview(pic, data) {
     ...(["conflict","unverified"].includes(pic.reviewStatus) ? {imageText:""} : {})};
 }
 
+// Attachment slots are local to a run. A discarded or duplicate companion
+// can change the displayed position of a later image, never its source.
+function savedHighlights(reply, sources, positions, withheld) {
+  const result=[], used=new Set();
+  for (const h of reply.highlights.slice(0,5)) {
+    if (!Number.isSafeInteger(h?.sourceIndex) || used.has(h.sourceIndex)) continue;
+    const {sourceIndex,kind,text}=h, s=sources[sourceIndex];
+    if (!s || typeof text!=="string" || !text.trim() || text.length>180) continue;
+    const record={sourceIndex,kind,text};
+    if (kind==="image") {
+      const index=positions[sourceIndex].get(h.pictureIndex);
+      const pic=index===0?s:s.extraPictures?.[index-1];
+      if (!pic || !["agreement","partial"].includes(pic.reviewStatus) ||
+          !pic.imageText?.includes(text) || text.length>100) {
+        withheld.add(text);
+        continue;
+      }
+      record.pictureIndex=index;
+      s.highlightPictureIndex=index;
+    } else {
+      if (!["body","comment"].includes(kind) || typeof s.evidence!=="string") continue;
+      const quote=s.evidence.split("原页配图文字（待人工复查）")[0].split("评论原文：");
+      if (!quote[kind==="comment"?1:0]?.includes(text)) continue;
+    }
+    s.highlightKind=kind;
+    s.highlight=text;
+    used.add(sourceIndex);
+    result.push(record);
+  }
+  return result;
+}
+
 function missingDocument(err) {
   if (!err || typeof err !== "object") return false;
   const code = err.code || err.errCode || err.data?.code;
@@ -429,7 +461,11 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     const withheldText = new Set();
     const validPicture = data => typeof data==="string" && data.length<=700000 &&
       /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(data);
-    const sources = (reply.sources || []).map(({ evidenceImage, extraPictures, evidenceRunId, evidenceIndex, ...item }) => {
+    const positions=[];
+    const sources = (reply.sources || []).map(({ evidenceImage, extraPictures, evidenceRunId, evidenceIndex,
+        highlight, highlightKind, highlightPictureIndex, ...item }) => {
+      const slots=new Map();
+      positions.push(slots);
       if (validPicture(evidenceImage) && evidence.length < 3) {
         const caption=item.imageText;
         Object.assign(item,pictureReview(item,evidenceImage));
@@ -439,6 +475,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
         }
         item.evidenceRunId = job.runId;
         item.evidenceIndex = evidence.push(evidenceImage) - 1;
+        slots.set(0,0);
       }
       return item;
     });
@@ -446,7 +483,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     // before companions and never persist inline bytes inside history.
     for (const [i,item] of sources.entries()) {
       if (item.evidenceRunId!==job.runId || !Array.isArray(reply.sources[i].extraPictures)) continue;
-      for (const pic of reply.sources[i].extraPictures.slice(0,2)) {
+      for (const [j,pic] of reply.sources[i].extraPictures.slice(0,2).entries()) {
         if(evidence.length>=3) break;
         if (!validPicture(pic?.image) || evidence.includes(pic.image)) continue;
         (item.extraPictures ??= []).push({
@@ -455,14 +492,19 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
           imageText:typeof pic.imageText==="string" ? pic.imageText.slice(0,100) : "",
           ...pictureReview(pic,pic.image)
         });
+        positions[i].set(j+1,item.extraPictures.length);
       }
     }
-    const saved = JSON.parse(JSON.stringify({ ...reply, sources }));
-    // The human-readable summary may already contain the flattened quotation.
-    // Drop that excerpt too if the attachment did not verify at write time.
+    // Missing means legacy. An empty list means no excerpt passed review.
+    const highlights=Array.isArray(reply.highlights)?savedHighlights(reply,sources,positions,withheldText):undefined;
+    const saved = JSON.parse(JSON.stringify({ ...reply, sources, highlights }));
+    // Both inline summaries and the line-by-line Markdown quote may have
+    // been rendered before attachment verification.
     if (withheldText.size && typeof saved.text==="string") {
       for (const text of withheldText) {
-        saved.text=saved.text.replaceAll(text,"（配图文字未核实）")
+        const quote=text.split("\n").map(line=>"> "+line.trim().replace(/\s+/gu," ")
+          .replace(/([\\`*_\[\]<>|~])/g,"\\$1")).join("\n");
+        saved.text=saved.text.replaceAll(quote,"（配图文字未核实）").replaceAll(text,"（配图文字未核实）")
           .replaceAll(text.trim().replace(/\s+/gu," "),"（配图文字未核实）");
       }
     }

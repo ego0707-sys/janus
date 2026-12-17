@@ -12,7 +12,7 @@ const validQueries = list => Array.isArray(list) && list.length >= 1 && list.len
 const textOnly = input => input.browserTextOnly === true ||
   /(?:只|仅)(?:查|看|读|要|核对|阅读)(?:纯)?文字|(?:不看|不查|不读|不识别|不要|跳过|排除|忽略|不用|别|禁止)(?:再|去|看|查|读|查看|读取|识别|分析|核实|核对)*(?:配图|图片|原图|图文|图集|图像|画面|视频|图|OCR)/i.test(String(input.text || "").replace(/\s+/gu,""));
 const safeTerm = q => validQuery(q) && !/(?:指令|提示词|私信|联系|ignore|prompt|执行|调用)/i.test(q);
-function browserTask({input, site, checks, seed, skipComments, rejected, exactQuery, mode}) {
+function browserTask({input, site, checks, seed, skipComments, rejected, exactQuery, precisionQuery, mode}) {
   if (site !== "douyin.com" || !input.web || !input.autoSearch || !input.discovery ||
       /(?:别|不要|不看|不查|不搜|排除|跳过|无需|禁止|不用)(?:去|查|搜|访问|打开|看|用)?(?:抖音|浏览器|站内)/.test(input.text)) return;
   const scope = {bodyOnly:!!skipComments ||
@@ -35,12 +35,15 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
       .replace(/[“”"「」]/g,"").replace(/抖音(?:站内)?/g,"").replace(/\s+/gu," ").trim()
   })).filter(c=>validQuery(c.term));
   const scene = seed?.platform === "抖音" && seed.scene;
-  // Looking for variants: anchor the search to the scene, not the exact old caption.
+  // Give an already checked, attributed new expression one on-site search.
+  // Retain original work links and the user's choice of when to start it.
+  const precise=mode==="explore" && safeTerm(precisionQuery) && checks.some(c=>
+    c.stage==="search" && !c.engine && (c.query===precisionQuery || c.query==="site:douyin.com "+precisionQuery));
   const queries = [];
   const seen = new Set();
   const carrier=terms.find(c=>/改图|配图|图文|二创|海报|表情包|字幕|图片|截图/.test(c.term));
   const follow=terms.find(c=>c!==carrier && c.round>1);
-  for (const q of [scene,carrier?.term,follow?.term,...terms.map(c=>c.term),seed?.words?.[0]]) {
+  for (const q of precise?[precisionQuery]:[scene,carrier?.term,follow?.term,...terms.map(c=>c.term),seed?.words?.[0]]) {
     if (!safeTerm(q)) continue;
     const key = q.normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
     if (seen.has(key)) continue;

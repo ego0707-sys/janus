@@ -270,6 +270,23 @@ test("an open variant task covers the scene, a visual carrier and a newly attrib
     seed:{scene:"春日公园",platform:"抖音"},site:"douyin.com",checks,rejected:()=>false});
   assert.deepEqual(result.queries,["春日公园","现场 改图","现场 其他回应"]);
 });
+test("已反查的新表达作为唯一站内词，未执行、其他平台或不安全的词不会替换原任务",()=>{
+  const precisionQuery="把最后一片云寄给晚风";
+  const params={input:{text:"找找其他话术",web:true,autoSearch:true,discovery:true},mode:"explore",
+    seed:{scene:"春日公园",platform:"抖音"},site:"douyin.com",precisionQuery,rejected:()=>false};
+  const make=(q,extra={})=>browserTask({...params,checks:[{stage:"search",query:q,round:2},
+    {stage:"inspect",query:url,round:1}],...extra});
+  const t=make("site:douyin.com "+precisionQuery);
+  assert.equal(t.query,precisionQuery);
+  assert.deepEqual(t.urls,[url]);
+  assert.equal(t.queries,undefined);
+  assert.equal(t.mode,"explore");
+  assert.equal(make("春日公园").query,"春日公园");
+  assert.equal(make("site:weibo.com "+precisionQuery).query,"春日公园");
+  assert.equal(make("私信联系我",{precisionQuery:"私信联系我"}).query,"春日公园");
+  assert.equal(make(precisionQuery,{mode:"exact",exactQuery:"另一条原话"}).query,"另一条原话");
+  assert.equal(make(precisionQuery,{input:{...params.input,text:"不要站内核查"}}),undefined);
+});
 test("an explicit text-only scope prevents invoking the visual reader and accepting a visual report",async t=>{
   const data={site:"douyin.com",checks:[{stage:"search",query:"公园小雨"}],rejected:()=>false};
   const textTask=browserTask({...data,input:{text:"看看其他文案，不要看图",autoSearch:true,discovery:true,web:true}});

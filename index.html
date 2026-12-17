@@ -2147,6 +2147,17 @@
     .ex-findings details { margin:6px 0 0; }
     .ex-findings details p { margin:5px 0; font-size:14px; }
     .ex-findings .ex-actions button { padding:5px 7px; font-size:13px; }
+    .ex-findings .ex-expression { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); align-items:start; }
+    .ex-findings .ex-expression.has-image { grid-template-columns:minmax(0,40%) minmax(0,1fr); }
+    .ex-expression figcaption { min-width:0; overflow-wrap:anywhere; }
+    .ex-findings h3 + .ex-expression { margin-top:14px; }
+    .ex-expression + .ex-expression { border-top:1px solid var(--rule); margin-top:15px; padding-top:15px; }
+    .ex-shell .ex-turn .ex-expression > .ex-shot { height:clamp(195px,min(51cqw,39dvh),330px); }
+    .ex-expression .ex-quote {
+      white-space:pre-wrap; font-size:17px; font-weight:550; line-height:1.55; margin:7px 0; color:var(--ink);
+    }
+    .ex-expression details p { white-space:pre-wrap; }
+    .ex-expression .ex-links { margin:8px 0 0; }
     .ex-turn .ex-summary > summary { padding:7px 0; }
     .ex-turn .ex-summary .ex-focus { margin-top:10px; }
     @container (max-width:510px) {
@@ -2158,6 +2169,10 @@
       .ex-pair .ex-relation, .ex-pair small, .ex-pair .ex-links { font-size:12px; }
       .ex-pair .ex-excerpt, .ex-pair .ex-comparison { font-size:13px; }
       .ex-pair .ex-actions button { min-height:38px; }
+      .ex-findings .ex-expression.has-image { grid-template-columns:minmax(0,1fr); gap:11px; }
+      .ex-shell .ex-turn .ex-expression > .ex-shot { height:clamp(160px,min(80cqw,30dvh),260px); }
+      .ex-expression .ex-quote { font-size:16px; }
+      .ex-expression .ex-actions button { min-height:38px; }
     }
     .ex-turn .ex-focus { margin: 0 0 15px; border-left: 2px solid #ac8567; padding-left: 12px; }
     .ex-focus > :is(summary,p) { color: #494039; font-size: 15px; font-weight: 400; line-height: 1.65; }
@@ -6530,15 +6545,16 @@
         const text=["agreement","partial"].includes(code) && typeof item.imageText==="string" ? item.imageText.trim() : "";
         return {label:reviewLabels[code],text};
       }
-      function reviewHtml(item) {
+      function reviewHtml(item,m) {
+        if (m?.investigation?.intent==="explore" && !readablePicture(m,item)) return "";
         const review=pictureReview(item);
         return review ? `<div class="ex-image-review"><small>${review.label}</small>${esc(review.text)}</div>` : "";
       }
-      function sourceExcerpt(item) {
+      function sourceExcerpt(item,m) {
         const quote=typeof item.evidence==="string" ? item.evidence.trim() : "";
         // New replies keep a legacy copy of OCR at the end of "evidence".
         // Render reviewed lines only from imageText, once, apart from the page.
-        return Object.hasOwn(item,"reviewStatus") ?
+        return Object.hasOwn(item,"reviewStatus") || (m?.investigation?.intent==="explore" && !readablePicture(m,item)) ?
           quote.split(/(?:^|\n)原页配图文字（待人工复查）/)[0].trim() : quote;
       }
       const sourceStatus = item => Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] :
@@ -6547,7 +6563,7 @@
       const pictureChanges = {redraw:"疑似重绘",caption:"疑似重新配字",layout:"疑似裁剪拼接"};
       const changeLabel = cmp => cmp?.relation==="variant" && typeof cmp.change==="string" &&
         Object.hasOwn(pictureChanges,cmp.change) ? pictureChanges[cmp.change] : "";
-      const evidenceRef = (m,item) => browserId(m.runId) && item.evidenceRunId===m.runId &&
+      const evidenceRef = (m,item) => m.browserTask?.textOnly!==true && browserId(m.runId) && item.evidenceRunId===m.runId &&
         Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex>=0 && item.evidenceIndex<3;
       const pageChanges = {...pictureChanges,frame:"疑似其他帧",uncertain:"差异待核",none:""};
       function pagePictures(m,item) {
@@ -6588,6 +6604,15 @@
             (item.evidenceIndex===index || pagePictures(m,item).some(({pic})=>pic.evidenceIndex===index)));
         });
       }
+      function readablePicture(m,pic) {
+        if (!evidenceRef(m,pic) || !ownsEvidence(m.runId,pic.evidenceIndex)) return false;
+        const index=pic.evidenceIndex;
+        const claims=sourceRows(m).flatMap(({item})=>[item,...rows(item.extraPictures).slice(0,2)])
+          .filter(v=>evidenceRef(m,v) && v.evidenceIndex===index);
+        if (claims.length!==1 || claims[0]!==pic) return false;
+        return (s.evidence?.runId===m.runId && s.evidence.threadId===s.active.id && !!s.evidence.images[index]) ||
+          (s.preview?.key===m.runId+":"+index && !!s.preview.images.length);
+      }
       const engineName = e => e==="image" ? "以图搜图" : e==="x" ? "X 线索" : "";
       const validImage = src => typeof src==="string" && src.length<=2800000 &&
         /^data:image\/(jpe?g|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(src);
@@ -6619,9 +6644,10 @@
         const image=cache.images[index];
         return image ? `<button type="button" class="ex-shot" data-ex="evidence" data-value="${m.runId}:${index}" aria-label="放大${label}"><img alt="${label}" src="${image}"></button>` : "";
       }
-      function pagePicturesHtml(m,item) {
+      function pagePicturesHtml(m,item,featured) {
         const cached=s.evidence?.runId===m.runId;
         const pictures=pagePictures(m,item).map(({pic,label})=>{
+          if (pic===featured) return "";
           const key=m.runId+":"+pic.evidenceIndex;
           if (cached && !s.evidence.images[pic.evidenceIndex]) return "";
           const shot=cached ? evidenceShot(m,pic,label) : attachment(m.runId,pic.evidenceIndex,"查看"+label);
@@ -6667,7 +6693,7 @@
         const where=item.platform || new URL(item.url).hostname.replace(/^www\./,"");
         const meta=[engineName(item.engine),item.relation!=="待判定" && item.relation!==sourceStatus(item) && item.relation].filter(Boolean).join(" · ");
         const heading=item.title || where;
-        const quote=sourceExcerpt(item);
+        const quote=sourceExcerpt(item,m);
         const first=quote.split(/\n原页配图文字/)[0].trim();
         const excerpt=first.length<=96 ? first : [...first].slice(0,95).join("")+"…";
         const more=[quote!==excerpt && quote,item.reason,reason].filter(Boolean);
@@ -6678,7 +6704,7 @@
             ${item.originUrl ? link(item.originUrl,"查看来源") : ""}${photo}</div>`;
         const notes=`${comparison}
           ${excerpt && !(finalReply(m) && m.text.includes(excerpt)) ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
-          ${reviewHtml(item)}
+          ${reviewHtml(item,m)}
           ${!hasPicture && evidenceRef(m,item) ? attachment(item.evidenceRunId,item.evidenceIndex) : ""}
           ${more.length ? `<details><summary>${quote!==excerpt?"原文与关联依据":"关联依据"}</summary>${more.map(v=>`<p>${esc(v)}</p>`).join("")}</details>`:""}
           ${pagePicturesHtml(m,item)}
@@ -6701,13 +6727,97 @@
         }
         return {counts,incomplete:counts.length>0 && !misses && !pages.some(c=>c.status==="hit")};
       }
+      // The order of expressions is separate from the source array. History,
+      // feedback, follow-ups and evidence slots always use the original keys.
+      function expressionRows(m,candidates) {
+        if (!discovery(m) || decisionReply(m) || m.investigation?.intent!=="explore") return [];
+        const byIndex=new Map(candidates.map(r=>[r.index,r]));
+        const proposed=Array.isArray(m.highlights) ? m.highlights.slice(0,5) :
+          candidates.filter(r=>r.item.highlight).map(({index,item})=>({
+            sourceIndex:index,kind:item.highlightKind,text:item.highlight,pictureIndex:item.highlightPictureIndex
+          }));
+        // Historical explorations have no ordered extracts. Prefer legible,
+        // reviewed lettering over a generic illustration or the seed itself.
+        if (!proposed.length && !Object.hasOwn(m,"highlights")) {
+          for (const {index,item} of candidates) {
+            if (["topic","topic_only","unrelated"].includes(item.matchKind) || item.kind==="repost") continue;
+            const pictures=[item,...(Array.isArray(item.extraPictures)?item.extraPictures.slice(0,2):[])];
+            pictures.forEach((pic,pictureIndex)=>{
+              const text=pic && pictureReview(pic)?.text;
+              if (text && text.length>=8) proposed.push({sourceIndex:index,kind:"image",text,pictureIndex});
+            });
+          }
+          proposed.sort((a,b)=>b.text.length-a.text.length);
+        }
+        const featured=[], seen=new Set(), used=new Set();
+        for (const h of proposed) {
+          const row=byIndex.get(h?.sourceIndex);
+          if (!row || used.has(row.index) || typeof h.text!=="string") continue;
+          const {item,index}=row, {kind,pictureIndex}=h, text=h.text.trim();
+          const key=text.replace(/\s/gu,"");
+          const seedComment=item.kind==="seed" && kind==="comment" && Array.isArray(m.highlights);
+          if (!text || text.length>180 || seen.has(key) || (!seedComment &&
+              (item.originalSeed || !["original","trace","pending","topic","repost"].includes(item.kind)))) continue;
+          let pic=item, label="原页证据图";
+          if (kind==="image") {
+            if (![0,1,2].includes(pictureIndex) || text.length>100) continue;
+            if (pictureIndex) {
+              const extra=pagePictures(m,item).find(v=>v.pic===item.extraPictures[pictureIndex-1]);
+              if (!extra) continue;
+              ({pic,label}=extra);
+            }
+            if (!readablePicture(m,pic) || !pictureReview(pic)?.text.includes(text)) continue;
+          } else {
+            const parts=sourceExcerpt(item).split("原页配图文字（待人工复查）")[0].split("评论原文：");
+            if (!["body","comment"].includes(kind) || !parts[kind==="comment"?1:0]?.includes(text)) continue;
+          }
+          used.add(index);
+          seen.add(key);
+          featured.push({...row,kind,text,pic,label});
+        }
+        // A pending photograph must never displace a verified new work.
+        const original=r=>r.item.kind==="original" && r.item.verified===true;
+        if (candidates.some(original) && !featured.some(original)) return [];
+        return featured.sort((a,b)=>Number(original(b))-Number(original(a))).slice(0,3);
+      }
+      function expressionHtml(m,{item,index,pic,label,kind,text}) {
+        const shot=evidenceShot(m,pic,label), saved=judgment(m,index);
+        const verified=item.verified===true && ["original","trace"].includes(item.kind);
+        const where=String(item.platform || new URL(item.url).hostname).replace(/^www\./i,"");
+        const channel=kind==="comment" ? "评论原话" : item.surface==="article" ?
+          (kind==="image" ? "文章配图" : "文章摘录") : kind==="image" ? "图中配字" : "原页摘录";
+        const review=kind==="image" ? (pic.reviewStatus==="partial"?"仅展示两次识别都一致的行":"两次识别结果一致")+
+          (item.kind==="pending"?"":"，图中文字待复核") : "";
+        const {comparison,photo,reason}=sourceExtras(item);
+        const stamp=item.publishedAt ? "发布于 "+item.publishedAt : item.checkedAt ?
+          "查阅于 "+((typeof formatBeijing==="function" && formatBeijing(item.checkedAt)) || item.checkedAt) : "";
+        const quote=sourceExcerpt(item,m);
+        const context=[item.title,stamp,item.relation!=="待判定" && item.relation,quote,item.reason,reason,
+          pic!==item && [label,pageChanges[pic.change]].filter(Boolean).join(" · ")]
+          .filter(v=>v && v!==text && v!==sourceStatus(item));
+        const details=context.map(v=>`<p>${esc(v)}</p>`).join("")+comparison+photo+
+          (pic!==item || kind!=="image" || pictureReview(item)?.text!==text ? reviewHtml(item,m) : "")+
+          (pic!==item ? evidenceShot(m,item) || attachment(m.runId,item.evidenceIndex) : "")+
+          pagePicturesHtml(m,item,pic);
+        return `<figure class="ex-expression${shot?" has-image":""}">${shot}<figcaption>
+          <div class="ex-relation"><b${verified?' class="is-verified"':""}>${esc(sourceStatus(item))}</b>${channel}</div>
+          <p class="ex-quote">${esc(text)}</p>
+          ${review?`<small>${review}</small>`:""}
+          <div class="ex-links">${link(item.url,where+" · "+(verified?"查看原帖":"查看原页"))}
+            ${item.originUrl ? link(item.originUrl,"查看来源") : ""}
+            ${!shot && evidenceRef(m,pic) ? attachment(m.runId,pic.evidenceIndex,"查看"+label) : ""}</div>
+          ${details ? `<details><summary>来源详情</summary>${details}</details>` : ""}
+          ${reviewActions(m,index)}${saved?`<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>`:""}
+        </figcaption></figure>`;
+      }
       function findings(m,sources) {
         if (!evidenceReply(m) || m.kind==="error") return;
         const direct=finalReply(m);
         const available=r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
           (s.evidence.loading || s.evidence.images[r.item.evidenceIndex]);
-        if (direct && !sources.some(available)) return;
         const candidates=sources.filter(({item})=>externalUrl(item.url));
+        const featured=expressionRows(m,candidates);
+        if (direct && !featured.length && !sources.some(available)) return;
         const count=kind=>{
           const matching=candidates.filter(({item})=>item.kind===kind);
           if (!["original","trace"].includes(kind)) return matching.length;
@@ -6723,6 +6833,11 @@
         const headline=originals ? `核实了 ${originals} 条新增样本` : traced ? `追溯到 ${traced} 条原帖` :
           topics ? `发现 ${topics} 条独立选题` : leads ? "找到相关表达，原帖待核" :
           pending ? `${pending} 条线索待复核` : !candidates.length && summary.incomplete ? "核查未完成，暂时无法判断是否有新增" : "暂无核实的新增样本";
+        if (featured.length) return {
+          featured:true,used:new Set(featured.map(r=>r.index)),
+          html:`<section class="ex-findings" aria-label="本轮发现">${originals || traced ? `<h3>${headline}</h3>` : ""}
+            ${featured.map(r=>expressionHtml(m,r)).join("")}</section>`
+        };
         const reviewed=candidates.filter(r=>judgment(m,r.index)).length;
         const counts=[
           !originals && (traced || topics || leads || pending) && "新增 0",
@@ -6788,7 +6903,7 @@
           return `<div class="ex-source"><strong>${esc(kind)} · ${link(item.url, item.title || item.platform || "查看原页")}</strong>
             <small>${esc([item.platform, engineName(item.engine), item.relation, item.publishedAt ? "发布于 " + item.publishedAt : "", item.checkedAt ? "查阅于 " + item.checkedAt : ""].filter(Boolean).join(" · "))}</small>
             ${extra.comparison}${esc(extra.reason)}${extra.photo}
-            <p>${esc(sourceExcerpt(item))}</p>${reviewHtml(item)}<p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
+            <p>${esc(sourceExcerpt(item,m))}</p>${reviewHtml(item,m)}<p class="ex-reason">${esc(item.reason)}</p>${item.originUrl ? link(item.originUrl, "查看来源") : ""}
             ${!legacy() && (m.runId ? evidenceRef(m,item) : item.evidenceRunId && Number.isSafeInteger(item.evidenceIndex) && item.evidenceIndex >= 0) ? attachment(item.evidenceRunId, item.evidenceIndex) : ""}
             ${pagePicturesHtml(m,item)}
             ${reviewActions(m, index)}${saved ? `<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>` : ""}</div>`;
@@ -6842,13 +6957,13 @@
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
         const counts=error && discovery(m) ? checkSummary(m).counts : [];
         const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
-        const foldAnswer=found && !direct, focus=focusHtml(m);
+        const foldAnswer=found && (!direct || found.featured), focus=focusHtml(m);
         const fold=foldAnswer || direct || (error && discovery(m) && record);
         const wording=wordingHtml(m)+wordingHtml(m,true);
         const evidence=remaining+(fold ? "" : record)+(direct && wording ? `<details><summary>查看摘录</summary>${wording}</details>` : "");
         const summary=fold && (foldAnswer || focus || record) ?
           `<details class="ex-summary"><summary>${foldAnswer?"查看完整答复与调查依据":"查看调查依据"}</summary>${foldAnswer?answer:""}${focus}${record}</details>` : "";
-        const main=direct ? answer+(found?.html || "") : found ? found.html : status+(fold?"":focus)+answer;
+        const main=foldAnswer ? found.html : direct ? answer+(found?.html || "") : status+(fold?"":focus)+answer;
         return `<article class="ex-turn">
           <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>
           ${main}

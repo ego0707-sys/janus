@@ -417,6 +417,57 @@ test("automatic search honors user and provider limits and saves the real select
   }
 });
 
+test("图文重点只引用本轮原句，附图被去重后重新绑定位置，恢复和反馈沿用原来源序号",async()=>{
+  const [main,a,b]=photos;
+  const digest=photo=>require("node:crypto").createHash("sha256").update(Buffer.from(photo.split(",")[1],"base64")).digest("hex");
+  const text="纸上有一条河\n岸边点亮了灯",comment="有人问河水从哪儿来";
+  const sources=[
+    {url:"https://post.example/a",evidenceImage:main,evidence:"河边的书摊\n评论原文："+comment},
+    {url:"https://post.example/b",evidenceImage:a,verified:false,kind:"pending",extraPictures:[
+      {image:main,imageText:"这张重复，不能占用附图位置"},
+      {image:b,imageHash:digest(b),reviewStatus:"partial",imageText:text}]}
+  ];
+  const highlights=[{sourceIndex:1,kind:"image",text,pictureIndex:2},{sourceIndex:0,kind:"comment",text:comment}];
+  const {db,ask}=fixture({investigate:async()=>({text,needsSearch:true,discovery:true,highlights,sources})});
+  const queued=await ask(event),threadId=queued.thread.id,runId=queued.messages[0].runId;
+  const done=await ask({action:"execute",threadId}), reply=done.messages[1];
+  assert.deepEqual(reply.highlights,[{...highlights[0],pictureIndex:1},highlights[1]]);
+  assert.deepEqual(reply.sources.map(s=>s.url),sources.map(s=>s.url));
+  assert.equal(reply.sources[1].highlightPictureIndex,1);
+  assert.equal(reply.sources[1].highlight,text);
+  assert.equal(reply.sources[1].verified,false);
+  assert.equal(reply.sources[0].highlightKind,"comment");
+  const api=service({db,env,...tools});
+  assert.deepEqual(await api.dispatch(ana,{action:"get",threadId}),done);
+  const media=await api.dispatch(ana,{action:"attachments",runId,evidence:true});
+  assert.equal(media.images[reply.sources[1].extraPictures[0].evidenceIndex],b);
+  assert.equal((await api.dispatch(bob,{action:"get",threadId})).error,"not_found");
+  const feedback=await ask({action:"feedback",threadId,runId,index:1,decision:"keep",reason:"对照原图"});
+  assert.equal(feedback.ok,true);
+  const updated=await ask({action:"get",threadId});
+  assert.equal(updated.messages[1].feedback[0].index,1);
+});
+
+test("附件缺失、核读摘要不符或引文串位时不保存图文重点",async()=>{
+  const [main,a]=photos, text="不应显示的附图配字\n第二行待核读";
+  const sources=[
+    {url:"https://post.example/a",evidenceImage:main,extraPictures:[{image:a,imageHash:"f".repeat(64),reviewStatus:"agreement",imageText:text}]},
+    {url:"https://post.example/b",highlight:text,highlightKind:"image",highlightPictureIndex:0},
+    {url:"https://post.example/c",evidence:"正文片段\n评论原文：原评论"},
+    {url:"https://post.example/d",evidence:"真实原话"}
+  ];
+  const valid={sourceIndex:3,kind:"body",text:"真实原话"};
+  const highlights=[{sourceIndex:0,kind:"image",text,pictureIndex:1},{sourceIndex:1,kind:"image",text,pictureIndex:0},
+    {sourceIndex:2,kind:"comment",text:"正文片段"},{...valid,unrelated:"勿保存"}];
+  const {ask}=fixture({investigate:async()=>({text:"有一张图\n> "+text.replace("\n","\n> "),highlights,sources})});
+  const queued=await ask(event);
+  const reply=(await ask({action:"execute",threadId:queued.thread.id})).messages[1];
+  assert.deepEqual(reply.highlights,[valid]);
+  assert.equal(reply.sources[1].highlightPictureIndex,undefined);
+  assert.equal(reply.sources[2].highlight,undefined);
+  assert.doesNotMatch(JSON.stringify(reply),/不应显示|第二行待核读|勿保存|data:image/);
+});
+
 test("独立复核与图片摘要必须匹配附件，只有一致的原句能在同模型同分支接着查",async()=>{
   const digest=photo=>require("node:crypto").createHash("sha256").update(Buffer.from(photo.split(",")[1],"base64")).digest("hex");
   const [main,a,b]=photos;

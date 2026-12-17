@@ -25,7 +25,7 @@ async function read(options={}) {
   };
   const budget={remaining:3,verifyRemaining:1,...options.budget};
   await reviewPictures({pages:[page],decision:{findings:[item]},input:{images:[photo(0).image]},call,original:options.original,
-    tools:{readPicture:call},deadlineMs:Date.now()+(options.ms||90000),budget});
+    tools:{readPicture:call},deadlineMs:Date.now()+(options.ms||90000),budget,reserve:options.reserve});
   return {calls,checks,item,picture:selectPageImage(page,item),budget};
 }
 test("独立识别不混入邻图，已绑定的主图不会因附图是插画而被替换",async()=>{
@@ -97,6 +97,24 @@ test("多图原页被整批评估遗漏，仍按场景和正文补查，优先�
   assert.equal(decision.findings.length,2);
   assert.equal(decision.findings[1].relation,"unknown");
   assert.equal(selectPageImage(response,decision.findings[1]).imageHash,"h4");
+});
+
+test("标题只写原话与评论提示时，正文同时确认该句及场景才可提早核读附图",async()=>{
+  const original={scene:"山谷换书节",words:["把闲书带去旅行","让晚风翻开一页"]};
+  const title="评论区热议“把闲书带去旅行”";
+  const run=(text,heading=title)=>read({original,reserve:true,page:{title:heading,text},finding:{
+    imageText:original.words[0],relation:"unrelated",matchKind:"topic_only"
+  },reader:image=>({status:"ok",change:"layout",imageText:image===photo(2).image?
+    "把一条小河夹进书里\n让一片落叶成为书签":original.words[0]})});
+  const body=original.scene+"，活动现场写着"+original.words[0];
+  const result=await run(body);
+  assert.deepEqual(result.checks,[photo(2).image]);
+  assert.equal(result.item.reviewStatus,"agreement");
+  assert.equal(result.item.captionCandidate,true);
+  assert.equal(result.item.isOriginal,false);
+  for (const text of [original.words[0],original.scene,original.scene+original.words[1]])
+    assert.deepEqual((await run(text)).calls,[]);
+  assert.deepEqual((await run(body,"重读“把闲书带去旅行”")).calls,[]);
 });
 
 test("多图核查额度用尽或只剩一图时绝不把整组文字绑定到主图",async()=>{

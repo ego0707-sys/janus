@@ -3,7 +3,16 @@ const {bindPageImage,selectPageImage}=require("./visual-evidence");
 const {imageQuote}=require("./discovery");
 const {protectedMaterial}=require("./inspect");
 const {publicationSurface}=require("./adaptive");
+const {expressionScore}=require("./expression-leads");
+const {mundane}=require("./precision");
 const VERIFY_TIMEOUT_MS=12000;
+// This proof is never part of a provider response or persisted history.
+const verifiedReading=Symbol("independent picture reading");
+function confirmedReading(f,picture) {
+  const proof=f[verifiedReading];
+  return !!proof && proof.hash===picture.imageHash && proof.url===picture.imageUrl &&
+    proof.text===f.imageText && proof.status===f.reviewStatus;
+}
 
 const normalize=s=>String(s||"").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
 function sceneIn(text,original) {
@@ -13,9 +22,10 @@ function sceneIn(text,original) {
   return false;
 }
 
-function responseTitle(page,original) {
+function responseTitle(page,original,bodyQuotes) {
   return /评论区|热评|神评|网友回应|留言区|网友回复|配字|重新配文|改图|二创/.test(page.title) &&
-    sceneIn(page.title,original);
+    (sceneIn(page.title,original) || !!bodyQuotes?.some(word=>
+      normalize(page.title).includes(word) && normalize(page.text).includes(word)));
 }
 
 // A joint visual assessment can reject the lead photo before reading
@@ -61,7 +71,10 @@ async function verifyText(pic,text,{tools,budget,deadlineMs,call}) {
   catch { return unverified(); }
   if (second?.unsafe || second?.status==="restricted" || protectedMaterial(second?.imageText)) return null;
   if (Date.now()>=expires || second?.status!=="ok" || !imageQuote(second.imageText)) return unverified();
-  return agreement(text,second);
+  const result=agreement(text,second);
+  if (result.imageText) result[verifiedReading]={hash:pic.imageHash,url:pic.imageUrl,
+    text:result.imageText,status:result.reviewStatus};
+  return result;
 }
 
 // Inspect pictures independently so the wording in one picture cannot be
@@ -89,8 +102,12 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
     f.imageText="";
     if (check || hint) f.reviewStatus="unverified";
     const changed=hint.length>=6 && !original?.words.some(s=>hint.includes(normalize(s)));
-    const response=responseTitle(page,original);
-    const priority=(words?2:0)+(response?3:0)+(changed?1:0)+(check?1:0);
+    // A reaction headline may name just the quote. Require its literal
+    // occurrence and a scene match in the article before using a review slot.
+    const response=responseTitle(page,original,words);
+    const distinct=changed && expressionScore(text)>0;
+    const priority=(words?2:0)+(response?3:0)+(changed?1:0)+(check?1:0)+
+      (distinct?2:0)+(distinct && lines(text).length>=2?3:0);
     return {page,found,f,words,priority,changed,response,hint,multi,text};
   }).filter(Boolean).sort((a,b)=>b.priority-a.priority);
   for(const {page,found,f,words,changed,response,hint,multi,text} of candidates) {
@@ -101,6 +118,7 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
     const before=selectPageImage(page,f);
     if (!multi) {
       if (rejected || !before.image || before.imageHash!==page.imageHash) continue;
+      if (reserve && (mundane(text) || original && !changed)) continue;
       const verified=await verifyText(before,text,{tools,budget,deadlineMs,call});
       if (verified) Object.assign(f,verified);
       else bindPageImage(f,new Map());
@@ -131,19 +149,22 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
       bindPageImage(f,new Map());
       continue;
     }
-    // This is a lead to inspect, never a new work or a source for
-    // automatically generated queries. Keep rejected articles rejected
-    // unless a separate picture actually bears different wording.
+    // A changed caption is a lead, never a new work. Only a complete
+    // independently matching line may drive a same-run precision query.
+    // Partial agreement never qualifies for reuse on a later turn.
     const chooseAlternate=(verified=false)=>words && valid.filter(pic=>{
       if (verified && !["agreement","partial"].includes(pic.reviewStatus)) return false;
       const text=normalize(pic.imageText);
       return text.length>=6 && !words.some(w=>text.includes(w)||w.includes(text)) &&
         ["redraw","caption","layout"].includes(pic.change);
-    }).sort((a,b)=>normalize(b.imageText).length-normalize(a.imageText).length)[0];
+    }).sort((a,b)=>expressionScore(b.imageText)-expressionScore(a.imageText) ||
+      normalize(b.imageText).length-normalize(a.imageText).length)[0];
     // Spend the one independent reading on the strongest candidate first.
     // Re-evaluate the choice using only the text that survived verification.
     const proposed=chooseAlternate();
-    const target=proposed || valid[0];
+    const strong=valid.filter(pic=>!input.images.includes(pic.image) && expressionScore(pic.imageText)>0)
+      .sort((a,b)=>expressionScore(b.imageText)-expressionScore(a.imageText))[0];
+    const target=proposed || strong || valid[0];
     for (const pic of [target,...valid.filter(p=>p!==target)]) {
       const newCaption=pic===target && changed && normalize(pic.imageText).length>=6;
       if (pic!==proposed && !dense(pic.imageText) && !newCaption) continue;
@@ -173,10 +194,11 @@ async function reviewPictures({pages,decision,input,call,tools,deadlineMs,budget
     f.sourceImageIndex=1;
     bindPageImage(f,new Map([[1,main]]));
     f.imageText=main.imageText;
+    if(main[verifiedReading]) f[verifiedReading]=main[verifiedReading];
     if (main.reviewStatus) f.reviewStatus=main.reviewStatus;
     else delete f.reviewStatus;
     f.extraPictures=valid.filter(pic=>pic!==main);
   }
 }
 
-module.exports={reviewPictures,responseTitle,VERIFY_TIMEOUT_MS};
+module.exports={reviewPictures,responseTitle,confirmedReading,VERIFY_TIMEOUT_MS};

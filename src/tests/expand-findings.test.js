@@ -63,6 +63,94 @@ const illustrated={...original,evidenceIndex:0,extraPictures:[
 ]};
 const pictures=()=>({ok:true,images:[valid,wrong,third]});
 
+const explore={...reply,investigation:{intent:"explore",steps:[]},synthesized:true};
+test("优先展示经复核的附图和逐行配字，原始来源、追查及反馈索引保持不变",async()=>{
+  const text="山谷里听见松涛\n灯塔下看见潮汐\n<svg>晚霞</svg>";
+  const item={...illustrated,kind:"pending",verified:false,surface:"article",title:"配图所在报道",extraPictures:[
+    extra(1,{imageText:text,reviewStatus:"partial",change:"caption"}),extra(2,{reviewStatus:"agreement"})
+  ]};
+  const row={...explore,sources:[{...pending,kind:"seed",originalSeed:true},null,item],highlights:[
+    {kind:"image",text,sourceIndex:2,pictureIndex:1}
+  ]};
+  const p=await fixture({messages:[question,row],images:pictures});
+  const body=p.transcript(), first=body.split("<details><summary>来源详情")[0];
+  assert.match(first,/放大页内附图 2.*待复核.*文章配图.*山谷里听见松涛\n灯塔下看见潮汐\n&lt;svg&gt;晚霞&lt;\/svg&gt;.*仅展示两次识别都一致的行.*查看原页/s);
+  assert.ok(first.includes(wrong));
+  assert.doesNotMatch(first,/已核实原帖|新增样本|检索记录|配图所在报道|放大页内附图 3|<svg>晚霞/);
+  assert.match(body,/来源详情.*配图所在报道.*放大原页证据图.*页内附图 3.*其他来源与原页.*查看完整答复与调查依据.*调查全文/s);
+  assert.equal((body.match(/放大页内附图 2/g)||[]).length,1);
+  assert.equal((body.match(/山谷里听见松涛/g)||[]).length,1);
+  assert.ok(body.includes('data-ex="keep" data-value="'+runId+':2"'));
+  p.act("evidence",runId+":1");
+  assert.equal(p.el("img").src,wrong);
+  p.act("continue",runId+":2");
+  assert.match(p.el("ex-attachments").innerHTML,/配图所在报道/);
+});
+test("精确匹配原文和评论，已核实新作品优先于转载，去掉重复摘录但保留原始来源",async()=>{
+  const quote="清晨的风吹开了门。", feedback="评论里的另一种写法。";
+  const item={...original,evidence:quote,evidenceRunId:undefined,evidenceIndex:undefined};
+  const row={...explore,sources:[{...pending,kind:"repost",evidence:"正文\n评论原文："+feedback},item,
+    {...pending,evidence:quote,title:"同一句转述"}],highlights:[
+      {kind:"comment",text:feedback,sourceIndex:0},{kind:"body",text:quote,sourceIndex:1},
+      {kind:"body",text:quote,sourceIndex:2}
+    ]};
+  const p=await fixture({messages:[question,row]});
+  const body=p.transcript();
+  assert.match(body,/核实了 1 条新增样本.*已核实原帖.*原页摘录.*清晨的风.*查看原帖.*转载.*评论原话.*评论里的另一种写法.*查看原页.*其他来源与原页.*同一句转述/s);
+  assert.equal((body.match(/class="ex-quote"/g)||[]).length,2);
+  assert.deepEqual(requests(p,"attachments"),[]);
+});
+test("不从伪造摘录、错位或缺失的图片、核读冲突及原始起点提取新发现",async()=>{
+  const text="不应展示的识别内容";
+  const item={...illustrated,kind:"pending",verified:false,reviewStatus:"conflict",imageText:text,evidence:"正文",
+    extraPictures:[extra(1,{imageText:"缺图内容",reviewStatus:"agreement"})]};
+  const row={...explore,sources:[item,{...pending,kind:"seed",evidence:"用户原话"}],highlights:[
+    {sourceIndex:0,kind:"image",pictureIndex:0,text},{sourceIndex:0,kind:"image",pictureIndex:1,text:"缺图内容"},
+    {sourceIndex:0,kind:"comment",text:"正文"},{sourceIndex:0,kind:"body",text:"并不存在的原话"},
+    {sourceIndex:1,kind:"body",text:"用户原话"}
+  ]};
+  const p=await fixture({messages:[question,row],images:()=>({ok:true,images:[valid]})});
+  assert.doesNotMatch(p.transcript(),/ex-expression|不应展示的识别内容|缺图内容|并不存在的原话/);
+});
+test("旧探索记录优先显示后面的可辨识配字，其他任务仍沿用原有顺序",async()=>{
+  const text="路口的灯亮了\n夜市又开始了";
+  const item={...pending,surface:"article",evidenceIndex:1,evidenceRunId:runId,imageText:text,reviewStatus:"agreement"};
+  const row={...explore,synthesized:false,sources:[{...pending,title:"一般配图",matchKind:"topic",url:"https://site.test/a",
+    evidenceIndex:0,evidenceRunId:runId,imageText:"一行无关的宣传文字",reviewStatus:"agreement"},item]};
+  const p=await fixture({messages:[question,row]});
+  assert.match(p.transcript(),/class="ex-quote">路口的灯亮了\n夜市又开始了<\/p>.*其他来源与原页.*一般配图/s);
+  assert.ok(p.transcript().includes('data-ex="continue" data-value="'+runId+':1"'));
+  const exact=await fixture({messages:[question,{...row,investigation:{intent:"exact"}}]});
+  assert.doesNotMatch(exact.transcript(),/ex-expression/);
+  const known=await fixture({messages:[question,{...row,highlights:[]}]});
+  assert.doesNotMatch(known.transcript(),/ex-expression/);
+});
+test("历史识别文字只在取得本人本轮授权图片后展示，限文字任务不请求图证",async()=>{
+  const text="车站亮灯，晚风也到了。";
+  const item={...pending,evidenceIndex:1,evidenceRunId:runId,imageText:text,reviewStatus:"agreement",
+    evidence:"正文\n原页配图文字（待人工复查）"+text};
+  const row={...explore,synthesized:false,sources:[item]};
+  for (const [messages,reads] of [
+    [[question,row],1],[[{...question,runId:other},row],0],
+    [[question,{...row,browserTask:{mode:"explore",textOnly:true,query:"车站",urls:[]}}],0]
+  ]) {
+    const p=await fixture({messages,images:()=>({ok:false,error:"not_found"})});
+    assert.doesNotMatch(p.transcript(),/ex-expression|车站亮灯/);
+    assert.equal(requests(p,"attachments").length,reads);
+  }
+  const p=await fixture({messages:[question,row,{...question,runId:other},{...reply,runId:other,sources:[]}]});
+  assert.doesNotMatch(p.transcript(),/ex-expression|车站亮灯/);
+  p.act("photos",runId+":1");await tick();
+  assert.match(p.transcript(),/ex-expression.*车站亮灯/s);
+});
+test("只突出起点中新发现的评论，已提供的起点不计新增",async()=>{
+  const text="同样的画面，我听到了别的旁白。";
+  const item={...pending,kind:"seed",originalSeed:true,platform:"www.site.test",evidence:"正文\n评论原文："+text};
+  const p=await fixture({messages:[question,{...explore,sources:[item],highlights:[{sourceIndex:0,kind:"comment",text}]}]});
+  assert.match(p.transcript(),/已提供.*评论原话.*同样的画面.*site.test · 查看原页/s);
+  assert.doesNotMatch(p.transcript(),/已核实原帖|新增样本|www.site.test · 查看/);
+});
+
 const decision=status=>({status,policyVersion:"test-policy",ruleIds:["test-rule"]});
 const finalText="**结论**　先核对时间。\n\n**依据**　海报未写年份。\n\n还缺主办方公告，能补充吗？";
 test("三种判断和联网综合回答都直接展示一次，保留图证、来源和追查入口，检索过程默认折叠",async()=>{

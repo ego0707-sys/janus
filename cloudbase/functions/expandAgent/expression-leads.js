@@ -3,6 +3,7 @@
 const {createHash}=require("node:crypto");
 const {publicPhrase}=require("./discovery");
 const {protectedMaterial}=require("./inspect");
+const {expressionScore,precisionPhrase,usableExcerpt,mundane}=require("./precision");
 
 const list=value=>Array.isArray(value)?value.filter(Boolean):[];
 const key=s=>typeof s==="string"?s.normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase():"";
@@ -30,20 +31,39 @@ function expressionLeads({input,history,original,anchor,skipComments,noImages,sc
   const current=original?.scene || (anchor?.hasTerms ? anchor.main : "");
   const priorQueries=[...list(prior?.previousQueries),...history.flatMap(r=>
     list(r.checks).filter(c=>c.stage==="search").map(c=>c.query))].map(key);
-  const picturesAllowed=!noImages && !!input.images?.length;
+  const picturesAllowed=!noImages && !input.browserTextOnly && !!input.images?.length;
+  const canSearch=input.web===true && input.autoSearch===true && input.discovery===true &&
+    !input.catalogSnapshotOnly && !input.catalogUnavailable &&
+    !/(?:不要|不用|禁止|别|不准|不许|无需|不)(?:再|按|用|搜|检索|查|对|拿|把|这句|这条|图中){0,4}(?:反查|原句|原话|原文|逐字|精确检索)/u.test([input.text,prior?.seedText].join("，"));
+  const eligiblePage=page=>canSearch && page?.url && (!page.status || page.status==="ok") &&
+    !page.privacy && !protectedMaterial(page) && allowedUrl(page.url) && sameEvent(page);
+  const sentPictures=new Set(history.flatMap(reply=>list(reply.trails).map(item=>item.imageHash)).filter(Boolean));
+  const seedWords=list(original?.words).map(key).filter(word=>word.length>=3);
+  const knownPhrase=phrase=>known(phrase) || seedWords.some(word=>word.includes(phrase) || phrase.includes(word));
   const duplicate=phrase=>priorQueries.some(q=>q.includes(key(phrase))) || used.has(key(phrase));
   const permitted=record=>allowedUrl(record.url) && safe(record.anchor,4,36) && safe(record.phrase) &&
-    !known(key(record.phrase)) && !key(record.anchor).includes(key(record.phrase)) &&
+    usableExcerpt(record.phrase) && !mundane(record.phrase) &&
+    !knownPhrase(key(record.phrase)) && !key(record.anchor).includes(key(record.phrase)) &&
     !(skipComments && (record.kind==="comment" || record.comment || /评论|留言|回复|跟帖/.test(record.phrase))) &&
     !(record.kind==="image" && !picturesAllowed) &&
-    !(record.kind==="report" && (!scope.reports || !scope.reposts));
+    !((record.kind==="report" || record.report) && (!scope.reports || !scope.reposts));
   function sameEvent(page) {
     if (!safe(current,4,36)) return false;
     const body=key(page.text);
     if (body.includes(key(current))) return true;
     if (anchor?.hasTerms && anchor.main.split(/\s+/).every(t=>body.includes(key(t)))) return true;
     return !!(original?.scene && body.includes(key(original.scene.slice(0,5))) &&
-      list(original.words).some(w=>key(w).length>=6 && body.includes(key(w))));
+      seedWords.some(w=>w.length>=6 && body.includes(w))) || localContext(page);
+  }
+  // Partial OCR alone is never sufficient. Require the event and a known
+  // original quote together in nearby body text, outside each other.
+  function localContext(page) {
+    const scene=key(original?.scene), body=key(page.text);
+    if (scene.length<4) return false;
+    const name=scene.replace(/^(?:作品页|作品|评论区|笔记|视频页|帖子|视频)/u,"");
+    const place=(name.length>=4?name:scene).slice(0,5);
+    return seedWords.some(word=>word.length>=6 && body.split(word).some((part,i,parts)=>
+      i>0 && (parts[i-1].slice(-160).includes(place) || part.slice(0,160).includes(place))));
   }
   function remember(record) {
     if (saved.length>=8 || !permitted(record) || duplicate(record.phrase)) return false;
@@ -56,28 +76,57 @@ function expressionLeads({input,history,original,anchor,skipComments,noImages,sc
       hypothesis:item.kind==="image"?"沿独立核读一致的图中文字核查同一事件的其他来源":"沿原页逐字引文追查同一事件的其他来源",
       ...(item.kind==="image"?{imageHash:item.imageHash}:{}),...(fromHistory?{fromHistory:true}:{})};
   }
+  // Only these tasks are eligible for a single stand-alone lookup. The
+  // executor still applies the member's site, budget and search history.
+  function precise(record,excerpt,partial=false) {
+    const best=precisionPhrase(excerpt,{wholeLines:partial,accept:phrase=>
+      !duplicate(phrase) && permitted({...record,phrase})});
+    if (!best) return;
+    const {phrase,score}=best;
+    return {...task({...record,phrase}),query:phrase,precision:true,score,
+      ...(partial?{partial:true,hypothesis:"两次核读仅部分一致，取其中一行原话查找出处，仍需核实。"}:{})};
+  }
   function observe(page,follow,report) {
-    if (!sameEvent(page)) return;
-    for (const item of follow) {
-      if (item.url!==page.url) continue;
+    const result=[];
+    if (!eligiblePage(page)) return result;
+    for (const item of list(follow)) {
+      if (item.url!==page.url || !usableExcerpt(item.evidence)) continue;
       const phrase=item.evidence;
       const kind=report?"report":page.comments?.includes(phrase)?"comment":"body";
       if (kind!=="comment" && !page.text?.includes(phrase)) continue;
-      remember({url:item.url,phrase,anchor:current,kind,...(item.comment ? {comment:true} : {})});
+      const record={url:item.url,phrase,anchor:current,kind,...(item.comment ? {comment:true} : {})};
+      // Body excerpts may be narrative summaries. A quoted comment must
+      // belong to the comments, or carry an explicit in-text attribution.
+      const attributed=item.attributed===true || (kind==="comment" && item.comment===true);
+      const lookup=attributed && precise(record,phrase);
+      if (remember(record) && lookup) result.push(lookup);
     }
+    return result;
   }
-  function pictureTasks(page,pictures) {
-    const result=[];
-    if (!picturesAllowed || !sameEvent(page)) return result;
-    for (const pic of pictures) {
-      if (pic.reviewStatus!=="agreement" || !verifiedFile(pic) || !pic.imageText ||
-          !publicPhrase(pic.imageText.replace(/\n/g," ")) || unsafe.test(key(pic.imageText))) continue;
+  function pictureTasks(page,pictures,report=false) {
+    const result=[],lookups=[];
+    if (!picturesAllowed || !eligiblePage(page) || report && (!scope.reports || !scope.reposts)) return result;
+    for (const pic of list(pictures)) {
+      const partial=pic.reviewStatus==="partial" && pic.consistentLines===true;
+      if ((pic.reviewStatus!=="agreement" && !partial) || (partial && !localContext(page)) ||
+          !verifiedFile(pic) || list(input.images).includes(pic.image) ||
+          !usableExcerpt(pic.imageText) || pic.privacy || protectedMaterial(pic)) continue;
+      const base={kind:"image",url:page.url,anchor:current,imageHash:pic.imageHash,...(report?{report:true}:{})};
+      if (!sentPictures.has(pic.imageHash)) {
+        const lookup=precise(base,pic.imageText,partial);
+        if (lookup) {
+          sentPictures.add(pic.imageHash);
+          lookups.push(lookup);
+        }
+      }
+      // Partial OCR never enters the ordinary fallback or cross-turn store.
+      if (partial) continue;
       for (const phrase of pictureLines(pic.imageText)) {
-        const record={kind:"image",url:page.url,phrase,anchor:current,imageHash:pic.imageHash};
+        const record={...base,phrase};
         if (remember(record) && result.length<3) result.push(task(record));
       }
     }
-    return result;
+    return [...lookups,...result];
   }
   function corroborated(record,reply) {
     const s=list(reply.sources).find(s=>s.url===record.url);
@@ -132,4 +181,4 @@ function expressionLeads({input,history,original,anchor,skipComments,noImages,sc
   return {observe,pictureTasks,resume,blockImageText,blocked,retained,sameEvent};
 }
 
-module.exports={expressionLeads,safeExpression:safe};
+module.exports={expressionLeads,safeExpression:safe,expressionScore,verifiedFile};

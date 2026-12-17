@@ -23,7 +23,7 @@ test("release procedure list accepts only reviewed identifiers and never package
   stage(output,false,ids);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(output,"approved-methods.json"))),ids);
   for (const file of ["adaptive.js","visual-evidence.js","approved-methods.js","visual-review.js","caption-region.js","expression-leads.js","execution.js",
-    "related.js","work-context.js","work-links.js"])
+    "related.js","work-context.js","work-links.js","highlights.js","precision.js"])
     assert.ok(fs.existsSync(path.join(output,file)));
 });
 

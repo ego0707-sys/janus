@@ -80,6 +80,23 @@ function referenceResult(data){
     tools:data.usage?.server_tool_use||data.usage?.server_side_tool_usage_details};
 }
 
+// Validate the restored answer against the actual bytes available to its
+// owner, not just against the source index in the generated response.
+function checkHighlights(reply,images) {
+  for (const h of rows(reply.highlights)) {
+    const source=reply.sources[h.sourceIndex];
+    if (!source || !h.text || source.highlight!==h.text || source.highlightKind!==h.kind)
+      throw Error("highlight mismatch");
+    if(h.kind!=="image") continue;
+    const picture=[source,...rows(source.extraPictures)][h.pictureIndex];
+    const data=images[picture?.evidenceIndex];
+    if (source.highlightPictureIndex!==h.pictureIndex || !data || picture.evidenceRunId!==reply.runId ||
+        !["partial","agreement"].includes(picture.reviewStatus) || !picture.imageText?.includes(h.text) ||
+        hash(Buffer.from(data.split(",")[1],"base64"))!==picture.imageHash)
+      throw Error("evidence mismatch");
+  }
+}
+
 async function runAgent({seed,model,env,fetcher,inspector,mode}){
   const selected=mode==="catalog";
   const blind=mode==="blind";
@@ -115,6 +132,7 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
           profile.push(entry);
           if(data.catalog)data={...data,catalog:data.catalog.filter(c=>selected && c.id===seed.info.id)};
           if(data.query)entry.query=data.query;
+          if(Number.isSafeInteger(data.round))entry.round=data.round;
           if (name==="readPicture") entry.verify=data.verify===true;
           if(name==="imageSearch" && (blind ? (!seed.info.searchUploadedImages || !seed.images.includes(data.image)) :
               data.image!==seed.image))throw Error("unexpected search image");
@@ -178,6 +196,7 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
   if(!evidence.ok || rows(reply.sources).flatMap(s=>[s,...rows(s.extraPictures)])
       .some(s=>s.evidenceRunId && (s.evidenceRunId!==queued.messages[0].runId || !evidence.images[s.evidenceIndex])))
     throw Error("evidence mismatch");
+  checkHighlights(reply,evidence.images);
   return {status:history.thread.status,historyRestored:true,reply,profile,pages,evidence:evidence.images};
 }
 
@@ -215,7 +234,7 @@ async function run({mode,model="deepseek",seed,env=process.env,output,fetcher=gl
   return {mode,model,digest,elapsedMs:record.elapsedMs,status:result.status||"completed"};
 }
 
-module.exports={prepare,prepareBlind,seal,referenceBody,referenceResult,run};
+module.exports={prepare,prepareBlind,seal,referenceBody,referenceResult,run,checkHighlights};
 if(require.main===module){
   const [flag,mode,model,output]=process.argv.slice(2);
   if(flag!=="--live"||!output)throw Error("usage: node compare.js --live api|upload|catalog deepseek|grok PRIVATE_DIRECTORY");

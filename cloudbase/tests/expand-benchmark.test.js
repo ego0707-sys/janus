@@ -5,7 +5,7 @@ const crypto=require("node:crypto");
 const fs=require("node:fs");
 const os=require("node:os");
 const path=require("node:path");
-const {prepare,referenceBody,referenceResult,run,seal}=require("../experiments/expansion-benchmark/compare");
+const {prepare,referenceBody,referenceResult,run,seal,checkHighlights}=require("../experiments/expansion-benchmark/compare");
 const {resolveProvider}=require("../functions/expandAgent/providers");
 const env={DEEPSEEK_API_KEY:"fixture-key-for-testing",XAI_API_KEY:"fixture-grok"};
 const seed=prepare();
@@ -30,6 +30,18 @@ test("comparison sends one identical public seed image and the exact question, w
     assert.equal(body.instructions,undefined);
     assert.ok(body.tools.some(t=>t.type===(name==="grok"?"x_search":"deepseek_web_search")));
   }
+});
+
+test("图文重点须能回指历史来源和实际取回的对应附件，不能换图或串用旧轮次",()=>{
+  const text="纸飞机沿河流飞到南岸",pic={imageText:text,imageHash:seed.info.imageSha256,
+    reviewStatus:"partial",evidenceIndex:1,evidenceRunId:"current"};
+  const source={highlightKind:"image",highlight:text,highlightPictureIndex:1,extraPictures:[pic]};
+  const reply={runId:"current",sources:[{},source],highlights:[{kind:"image",text,sourceIndex:1,pictureIndex:1}]};
+  const another="data:image/jpeg;base64,QUJD";
+  checkHighlights(reply,[another,seed.image]);
+  assert.throws(()=>checkHighlights(reply,[seed.image,another]),/evidence mismatch/);
+  assert.throws(()=>checkHighlights({...reply,runId:"next"},[another,seed.image]),/evidence mismatch/);
+  assert.throws(()=>checkHighlights({...reply,sources:[source,{}]},[another,seed.image]),/highlight mismatch/);
 });
 
 test("direct API trials are sealed separately, retain citations and reject accidental reuse",async t=>{
