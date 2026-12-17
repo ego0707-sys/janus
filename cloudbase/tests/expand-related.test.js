@@ -117,6 +117,22 @@ test("同轮分批读取时重新检查站点权限，遇到登录限制时停�
   }
 });
 
+test("同域音乐页不挤占作品核查名额，明确的歌曲请求及用户给定的入口仍保留",async()=>{
+  const album="https://www.douyin.com/qishui/playlist/7654321";
+  const tracks=[album,"https://www.douyin.com/qishui/song/7654322","https://music.douyin.com/qishui/share/track?track_id=7654323",
+    "https://www.douyin.com/music/7654324"];
+  const plan={queries:["城市速写 装订"]};
+  const mixed=await run({plan,search:()=>[...tracks,work(1)]});
+  assert.deepEqual(mixed.visits,[work(0),work(1)]);
+  const only=await run({plan,search:()=>tracks});
+  assert.ok(only.reply.checks.some(c=>c.stage==="search" && c.status==="miss" && c.reason.includes("音乐页面")));
+  assert.ok(only.visits.every(url=>url===work(0)));
+  const seed=await run({input:{text:"查查其他类似内容 "+album},plan});
+  assert.ok(seed.visits.includes(album));
+  const wanted=await run({input:{text:"在抖音找找其他类似歌曲的评论 "+work(0)},plan,search:()=>[tracks[1]]});
+  assert.ok(wanted.visits.includes(tracks[1]));
+});
+
 test("不看评论时忽略评论链接，正文只保留真实关联线索，禁网、精查、溯源不扩展相关作品",async()=>{
   const pages={[work(0)]:{related:[related(1,"comment"),related(2,"recommendation")]}};
   const bodyOnly=await run({input:{text:"找找其他表达，不看评论 "+work(0)},pages});

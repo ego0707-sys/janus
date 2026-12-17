@@ -736,6 +736,15 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const initialPlan=safeProposal.filter(t=>!hasDirections || t.hypothesis).slice(0,5).map(execution.describe);
   const explicitWork=safeProposal.some(t=>t.target==='work');
   const needsDiscussion=variants && (commentTask || safeProposal.some(t=>t.target==='interaction'));
+  // Music shares an origin with short videos. A matching lyric on an audio
+  // landing page is a poor substitute for a post or its comment thread.
+  const musicRequested=/汽水音乐|歌单|歌曲|歌词|音乐|曲目|配乐|原声|单曲|bgm/i.test(
+    [input.text,prior.seedText,...[...ids].map(id=>byId.get(id)?.title)].join(' '));
+  const skipMusic=href=>{
+    if (!variants || musicRequested || seeds.has(key(href))) return false;
+    const {hostname,pathname}=new URL(href);
+    return hostname==='music.douyin.com' || (belongs(hostname,'douyin.com') && /^\/(?:qishui|music)(?:\/|$)/i.test(pathname));
+  };
   const titleTerm=(needsDiscussion || explicitWork) && execution.workTitle({plan:initialPlan,anchor,
     text:[input.text,prior.seedText,...safeProposal.map(t=>t.query)].join('\n'),platforms:targetPlatforms,words:original?.words});
   // A work query can split a known scene into place and activity. Do not
@@ -848,7 +857,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         log(res?.status === 'restricted' ? 'restricted' : 'failed',res?.reason || '未完成检索');
         return [];
       }
-      let withheld=0, excludedByScope=0, aggregated=0;
+      let withheld=0, excludedByScope=0, aggregated=0, musicPages=0;
       const urls = res.results.slice(0,10).flatMap(r => {
         const href = engine || sourceOnly || variants ? publicCandidate(r?.url) : url(r?.url);
         if (!href || (engine === 'x' && (!key(href).startsWith('x:') || !postPage(href)))) return [];
@@ -865,6 +874,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
           excludedByScope++;
           return [];
         }
+        if (skipMusic(href)) {
+          musicPages++;
+          return [];
+        }
         if (variants && !seeds.has(key(href)) && !rejected.has(key(href)) && !pagesSeen.has(key(href))) {
           if (execution.aggregate(href)) {
             candidatesSeen.set(key(href),'aggregate');
@@ -879,8 +892,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
           ...(via ? {route:via} : {}),...(variants && trail ? {target:execution.targetOf(trail)} : {}),
           ...(engine==='image' || variants ? {related:eventInfo.related(r)} : {})}];
       });
-      if (!urls.length && (withheld || excludedByScope || aggregated)) {
+      if (!urls.length && (withheld || excludedByScope || aggregated || musicPages)) {
         log(withheld ? 'restricted' : 'miss',withheld ? '已跳过受保护的候选页面' :
+          musicPages ? '已跳过音乐页面，未取得可核对的作品链接。' :
           aggregated ? '仅有聚合或导航页，没有可核对的作品链接。' : '没有符合本轮范围的新候选');
         return [];
       }
@@ -1014,7 +1028,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
         (!hop || !!paths.work(link,hop.fromUrl || candidate.url));
       const redirects=new Set([candidate.url]);
       const allowRedirect=link=>{
-        if (redirects.has(link) || !safeDestination(link) ||
+        if (redirects.has(link) || !safeDestination(link) || (!seeds.has(key(candidate.url)) && skipMusic(link)) ||
             (hop && key(link)!==key(candidate.url) && (pagesSeen.has(key(link)) || seeds.has(key(link))))) return false;
         redirects.add(link);
         return true;
