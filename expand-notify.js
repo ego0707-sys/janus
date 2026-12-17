@@ -2,7 +2,7 @@
 
 // Page-side coordinator. The phone never receives the desktop control key or
 // the local helper's credentials. Only the original tab can resume its reader.
-window.createExpandNotify = function createExpandNotify({call,openLogin,closeInbox}) {
+window.createExpandNotify = function createExpandNotify({call,openLogin,closeInbox,continueReview}) {
   const get = id => document.getElementById("expand-alerts"+id);
   const panel=get(""), state=get("-state"), link=get("-link");
   if (!panel || !link || typeof panel.showModal!=="function") {
@@ -17,8 +17,9 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
   let uid="", generation=0, checking=0, view="", foregroundTimer, countdown, active=null;
   let dismissed="", busy=false, deviceId="", setup=null, initiating=null;
   const local = new Set();
+  let outbound="";
   const valid = n => !!uid && n===generation;
-  const badge = () => state.textContent=active ? "待处理 ›" : deviceId ? "已开启 ›" : "设置 ›";
+  const badge = () => state.textContent=active ? "待处理 ›" : deviceId ? "已开启 ›" : "查看 ›";
   const request = async (action,body={},ms=9500) => {
     let timer;
     try {
@@ -139,13 +140,63 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       return url.href;
     } catch {}
   }
+  async function transfer({threadId,runId}) {
+    const n=generation;
+    if (!valid(n) || !token(threadId) || !token(runId) || busy) return {ok:false};
+    busy=true;
+    checking++;
+    const data=await request("handoffTransfer",{threadId,runId});
+    if (!valid(n)) return {ok:false};
+    busy=false;
+    const t=data?.handoff;
+    if (!data?.ok || !t?.transfer || !token(t.id) || t.threadId!==threadId || t.runId!==runId) {
+      message("暂未发出提醒",data?.error==="busy" ? "还有一项核查待处理，请先到消息通知查看。" :
+        data?.error==="rate_limited" ? "发送太频繁，请稍后再试。" : "请稍后重试，也可在另一台设备登录同一账号，直接打开原对话。");
+      schedule();
+      return {ok:false,error:data?.error};
+    }
+    outbound=t.id;
+    const minutes=Math.max(1,Math.ceil((t.expiresAtMs-data.nowMs)/60000));
+    show("outgoing","已发送站内核查提醒",[
+      "在另一台设备登录同一红孩子账号，打开「消息通知」里的站内核查提醒，即可回到这条对话。本机可以关闭。",
+      (data.pushed ? "已提交系统通知。" : "")+"提醒约 "+minutes+" 分钟内有效。抖音需在接手设备上登录。"
+    ],[["close","知道了","primary"],["revoke","撤回提醒","flat"]]);
+    schedule();
+    return {ok:true};
+  }
+  async function take(decision) {
+    const t=active,n=generation,revoke=decision==="revoke";
+    if (busy || !valid(n) || (revoke ? view!=="outgoing" || !outbound : view!=="task" || !t?.transfer)) return;
+    const handoffId=revoke?outbound:t.id;
+    checking++;
+    busy=true;
+    const data=await request("handoffTake",{handoffId,decision:revoke?"dismiss":decision});
+    if (!valid(n)) return;
+    busy=false;
+    if (outbound===handoffId) outbound="";
+    if (active?.id===handoffId) active=null;
+    badge();
+    schedule();
+    if (view!==(revoke?"outgoing":"task")) return;
+    if (!data?.ok) return message("未能处理提醒","请在消息通知中重试，或直接打开原对话。");
+    close();
+    if (decision==="open" && (data.threadId!==t.threadId || data.runId!==t.runId ||
+        !continueReview?.({threadId:t.threadId,runId:t.runId})))
+      message("暂未打开核查","请稍后从历史对话继续，已保存的内容仍在。");
+  }
   function renderTask() {
     const t=active;
     if (!t) return;
-    show("task","抖音需要你确认",[
+    if (t.transfer) show("task","在这台设备继续核查",[
+      "打开原对话，使用这台设备上的抖音查看作品。原设备可以关机。",
+      "只在抖音官方页面或 App 登录。请勿上传登录页、二维码或个人信息。"
+    ],[["open","继续核查","primary"],["dismiss","忽略提醒","flat"]]);
+    else show("task","抖音需要你确认",[
       "电脑上的站内核查已暂停。请在抖音官方页面或 App 完成登录或确认，只处理你本人发起的请求。",
       "手机登录可能只在本机生效。确认后可以让电脑重新检查，仍需登录时会标为访问受限。"
-    ],[["official","打开抖音","primary",t.url],["resume","让电脑复查"],["skip","跳过本轮","flat"]]);
+    ],[["official","打开抖音","primary",t.url],["resume","让电脑复查"],
+      ...(typeof continueReview==="function" && token(t.runId) && token(t.threadId) ?
+        [["switch","停止电脑核查，改在本机继续"]] : []),["skip","跳过本轮","flat"]]);
     const time=document.createElement("span");
     time.className="sub";
     get("-body").append(time);
@@ -155,7 +206,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       else if (active===t) {
         active=null;
         badge();
-        message("这次提醒已过期","手机操作已停止。请回到电脑查看原核查窗口。");
+        message("这次提醒已过期",t.transfer ? "可直接打开原对话继续核查。" : "手机操作已停止。请回到电脑查看原核查窗口。");
       }
     }
     countdown=setInterval(tick,1000);
@@ -163,11 +214,11 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
   }
   async function decide(decision) {
     const t=active, n=generation;
-    if (!valid(n) || view!=="task" || !t || busy || t.end<=Date.now()) return;
+    if (!valid(n) || view!=="task" || !t || t.transfer || busy || t.end<=Date.now()) return;
     checking++;
     busy=true;
     for (const b of get("-actions").querySelectorAll("button")) b.disabled=true;
-    const data=await request("handoffDecide",{handoffId:t.id,decision});
+    const data=await request("handoffDecide",{handoffId:t.id,decision:decision==="switch"?"skip":decision});
     if (!valid(n)) return;
     busy=false;
     if (!data?.ok && !["closed","not_found"].includes(data?.error)) {
@@ -182,7 +233,11 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
     badge();
     if (view!=="task") return;
     if (!data?.ok) return message("这次提醒已结束","它可能已过期，或已在其他设备处理。");
-    if (decision==="skip") message("已请求跳过","电脑收到后会停止本次接管，标记为访问受限。");
+    if (decision==="switch") {
+      close();
+      if (!continueReview?.({threadId:t.threadId,runId:t.runId}))
+        message("已请求停止电脑核查","请在本机从历史对话继续。");
+    } else if (decision==="skip") message("已请求跳过","电脑收到后会停止本次接管，标记为访问受限。");
     else message("已请求电脑复查","电脑需保持运行。核查结果以电脑实际读取的页面为准。");
   }
   function schedule() {
@@ -195,7 +250,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
     if (!uid || busy || (!mode && (document.hidden || (!isPhone() && !active)))) return schedule();
     const n=generation, seq=++checking;
     clearTimeout(foregroundTimer);
-    const data=await request("handoffPeek");
+    const data=await request("handoffPeek",typeof continueReview==="function" ? {acceptTransfer:true} : {});
     if (!valid(n) || seq!==checking) return;
     if (!data?.ok) {
       if (mode==="settings") void settings();
@@ -204,8 +259,11 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
     }
     const t=data.handoff, url=target(t?.url);
     const left=t?.expiresAtMs-data.nowMs;
-    const incoming=t?.platform==="douyin" && token(t.id) && url && left>0 && left<=180000 &&
-      !local.has(t.id) && !initiating ? {id:t.id,url,end:Date.now()+left} : null;
+    const transfer=t?.transfer===true;
+    const incoming=t?.platform==="douyin" && token(t.id) && url && left>0 && left<=(transfer?900000:180000) &&
+      (!transfer || (typeof continueReview==="function" && token(t.threadId) && token(t.runId))) &&
+      (outbound!==t.id || mode) && !local.has(t.id) && !initiating ?
+      {id:t.id,url,end:Date.now()+left,transfer,threadId:t.threadId,runId:t.runId} : null;
     if (expected && incoming?.id!==expected) {
       message("这次提醒已结束","请确认使用了发起核查的账号。过期或已处理的提醒无法继续。");
       return schedule();
@@ -215,7 +273,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
     else active=incoming;
     badge();
     if (!active && view==="task") message("这次提醒已结束","已在其他设备处理，或核查窗口已关闭。");
-    if (active && (mode || (!document.hidden && dismissed!==active.id && (!panel.open || last?.id!==active.id)))) renderTask();
+    if (active && mode!=="inbox" && (mode || (!document.hidden && dismissed!==active.id && (!panel.open || last?.id!==active.id)))) renderTask();
     else if (!active && mode==="settings") void settings();
     schedule();
   }
@@ -253,7 +311,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
   }
   const install="在 iPhone 或 iPad 上，请用 Safari 打开红孩子，轻点分享，选择「添加到主屏幕」。从主屏幕图标打开并登录同一账号，再到「消息通知」开启提醒。";
   const fallback="保持手机网页打开也能看到站内弹窗。";
-  const settingsTitle="站内核查登录提醒";
+  const settingsTitle="站内核查提醒";
   async function settings() {
     if (!uid || busy) return;
     const apple=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -277,7 +335,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       if (!valid(n) || view!=="settings") return;
       if (enabled && reg && await reg.pushManager.getSubscription() && await binding(reg,"expand-bind",id)) {
         if (valid(n) && view==="settings") show("settings","本机提醒已开启",
-          ["电脑核查需要你确认时，这台设备可以收到系统通知。","通知不会显示搜索词、对话和登录信息。"],[turnOff]);
+          ["换设备或核查需要你确认时，这台设备可以收到系统通知。","通知不会显示搜索词、对话和登录信息。"],[turnOff]);
         return;
       }
     } catch {}
@@ -285,7 +343,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
     if (Notification.permission==="denied") return show("settings","通知权限已关闭",
       ["请在系统或浏览器设置中允许红孩子发送通知。"+fallback],remove);
     setup={publicKey:info.publicKey};
-    show("settings",settingsTitle,["电脑核查需要你确认时，即使离开手机网页，也可以收到系统通知。",
+    show("settings",settingsTitle,["换设备或核查需要你确认时，即使离开手机网页，也可以收到系统通知。",
       "请在常用手机上开启。只提醒本人，通知中隐藏搜索内容和登录信息。"],[["enable","开启本机提醒","primary"],...remove]);
   }
   async function enable() {
@@ -323,7 +381,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       localStorage.setItem(deviceKey,JSON.stringify({deviceId:id,uid}));
       deviceId=id;
       badge();
-      if (view==="settings") message("本机提醒已开启","电脑遇到登录要求时，请点通知查看并处理。可在「消息通知」中随时关闭。");
+      if (view==="settings") message("本机提醒已开启","换设备或需要登录时，请点通知查看并处理。可在「消息通知」中随时关闭。");
     } catch {
       if (registered) {
         if (valid(n)) await request("pushUnsubscribe",{deviceId:id});
@@ -376,6 +434,7 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       close();
       uid=next;
       initiating=null;
+      outbound="";
       active=setup=null;
       busy=false;
       dismissed="";
@@ -403,7 +462,8 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
       case "settings": void settings(); break;
       case "enable": void enable(); break;
       case "disable": void disable(); break;
-      case "skip": case "resume": void decide(action); break;
+      case "open": case "dismiss": case "revoke": void take(action); break;
+      case "switch": case "skip": case "resume": void decide(action); break;
     }
   });
   link.addEventListener("click",()=>void peek("settings"));
@@ -415,5 +475,5 @@ window.createExpandNotify = function createExpandNotify({call,openLogin,closeInb
   worker()?.addEventListener("message",e=>{
     if (e.data?.type==="expand-open" && token(e.data.id)) route("#expand?handoff="+e.data.id);
   });
-  return {setUser,logout,desktop};
+  return {setUser,logout,desktop,transfer,checkInbox:()=>peek("inbox")};
 };
