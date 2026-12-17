@@ -5562,6 +5562,8 @@
               if (label) record(label,join(step.reason,step.query,observationText(step.observation)));
             }
           }
+          for (const hop of workVisits(m.investigation))
+            record("作品追查",join(hop.label,hop.from,hop.query,hop.url,hop.finalUrl,hop.outcome,hop.reason));
           for (const c of rows(m.matches)) record("目录比对，不计新增",join(c.id,c.title,c.reason));
           for (const a of rows(m.sources)) {
             const kind=marked(sourceKinds,a.kind,a.verified===true?"已核实原帖":"待复核");
@@ -5582,7 +5584,8 @@
           for (const p of [...report.results,...report.covers || [],...report.candidates]) {
             record("待核查",join(p.title,p.text,p.time,p.url));
             for (const v of rows(p.visuals)) record("图中文字",v.text);
-            for (const c of rows(p.comments)) record("可见评论",join(c.text,c.time));
+            for (const c of rows(p.comments)) record("可见评论",join(c.position,c.text,c.time));
+            for (const a of rows(p.related)) record("关联链接，待核查",join(relationNames[a.relation],a.title,a.url));
           }
         }
         return parts.join("\r\n")+"\r\n";
@@ -5820,6 +5823,22 @@
       const intents = {exact:"原话精查", explore:"探索变体", trace:"追溯原帖", decision:"收录判断", other:"调查计划"};
       const planActions = {browser:"站内待办",search:"检索",inspect:"核对",pivot:"转向",sample:"抽样",stop:"停止"};
       const planTargets = {work:"相关作品",interaction:"评论互动",expression:"同类表达",visual:"图像变体",report:"跨平台来源"};
+      const relationNames = {series:"同系列",recommendation:"相关推荐",comment:"评论引用",reference:"文中引用"};
+      function workVisits(plan) {
+        if (plan?.intent!=="explore") return [];
+        return rows(plan.hops).slice(0,12).flatMap(h=>{
+          const url = externalUrl(h.url), from = externalUrl(h.fromUrl);
+          if (!url || !Object.hasOwn(labels,h.status) || !["page","browser","candidate","search"].includes(h.via)) return [];
+          const label = h.via==="search" ? "检索定位" : h.via==="candidate" ? "站内候选" :
+            h.via==="browser" && !from ? "站内作品" :
+            from && Object.hasOwn(relationNames,h.relation) ? relationNames[h.relation] : "";
+          if (!label) return [];
+          const finalUrl=externalUrl(h.finalUrl);
+          return [{label,url,from,finalUrl:finalUrl===url?"":finalUrl,
+            query:h.via==="search" ? words([h.query])[0] || "" : "",outcome:labels[h.status],
+            reason:words([h.reason])[0] || ""}];
+        });
+      }
       // Planned directions can remain unexecuted. Only recorded actions and
       // checks describe what was actually attempted.
       function planDirections(plan) {
@@ -5862,7 +5881,12 @@
             ${x.query && x.reason ? `<small>${esc(round+x.query)}</small>` : ""}
             ${x.url && x.evidence ? `<small>${link(x.url,"依据")}　${esc(x.evidence)}</small>` : ""}</span></li>`;
         }).join("");
+        const visits=workVisits(plan).map(h=>`<li><b>${h.label}</b><span>
+          ${h.from ? link(h.from,"来源页")+" → " : ""}${link(h.url,"核查页")}${h.finalUrl ? " → "+link(h.finalUrl,"跳转页") : ""} · ${h.outcome}
+          ${h.query ? `<small>检索词 · ${esc(h.query)}</small>` : ""}
+          ${h.reason ? `<small>${esc(h.reason)}</small>` : ""}</span></li>`).join("");
         return `<div class="ex-plan">${outline}${methods}${steps ? `${outline ? "<strong>执行记录</strong>" : ""}<ol>${steps}</ol>` : ""}
+          ${visits ? `<strong>作品追查</strong><ol>${visits}</ol>` : ""}
           ${plan.stopReason ? `<p><strong>本轮进度</strong>${esc(plan.stopReason)}</p>` : ""}</div>`;
       }
       function focusHtml(m) {
@@ -5960,7 +5984,9 @@
         const query = queries[0] || task.query;
         if (!query && !task.urls.length) return null;
         if (task.mode==="exact" && (queries.length>1 || task.urls.length || query!==task.query)) return null;
+        if (task.sourceFirst!==undefined && (task.mode!=="explore" || task.sourceFirst!==true || !task.urls.length)) return null;
         return { query, ...(queries.length ? {queries} : {}), urls:task.urls, bodyOnly:task.bodyOnly === true,
+          ...(task.sourceFirst ? {sourceFirst:true} : {}),
           ...(["exact","explore"].includes(task.mode) ? {mode:task.mode} : {}),
           ...(task.textOnly === true ? {textOnly:true} : {}) };
       }
@@ -5974,11 +6000,24 @@
         if (!raw || typeof raw.status !== "string" || !Object.hasOwn(browserStatus,raw.status)) return null;
         const bodyOnly = task?.bodyOnly === true;
         const post = p => ({url:p.url, title:browserText(p.title,100)});
+        const related = p => {
+          if (task?.mode!=="explore") return {};
+          const seen=new Set([p.url.split("/").pop()]);
+          const links=rows(p.related).flatMap(a=>{
+            if (!postUrl(a.url) || !Object.hasOwn(relationNames,a.relation) || (bodyOnly && a.relation==="comment")) return [];
+            const id=a.url.split("/").pop();
+            if (seen.has(id)) return [];
+            seen.add(id);
+            return [{...post(a),relation:a.relation}];
+          }).slice(0,4);
+          return links.length ? {related:links} : {};
+        };
         const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,6).map(p => ({
-          ...post(p), text:browserText(p.text,480), time:browserText(p.time,40),
+          ...post(p), ...related(p), text:browserText(p.text,480), time:browserText(p.time,40),
           ...(task?.textOnly !== true && Array.isArray(p.visuals) ? {visuals:browserVisuals(p.visuals,bodyOnly)} : {}),
           comments:bodyOnly ? [] : rows(p.comments).slice(0,10).map(c => ({
-            text:browserText(c.text,220), time:browserText(c.time,40)
+            text:browserText(c.text,220), time:browserText(c.time,40),
+            ...(typeof c.position==="string" && /^(?:评论 (?:[1-9]|10)(?: · 回复 (?:[1-9]|10))?|回复 (?:[1-9]|10))$/.test(c.position) ? {position:c.position} : {})
           })).filter(c => c.text)
         })).filter(p => p.text || p.visuals?.length || p.comments.length);
         const covers = task?.mode && !task.textOnly ? rows(raw.covers).filter(p=>postUrl(p.url))
@@ -5997,6 +6036,7 @@
       }
       const hasBrowserText = report => !!(report?.results?.length || report?.covers?.length);
       const hasBrowserData = report => hasBrowserText(report) || !!report?.candidates?.length;
+      const canFollowBrowser = (report,task) => hasBrowserText(report) || task?.mode==="explore" && !!report?.candidates?.length;
       const canSaveBrowser = report => report?.status === "done" ||
         (["restricted","failed"].includes(report?.status) && hasBrowserData(report));
       function browserPages(report) {
@@ -6010,7 +6050,9 @@
           ${p.visuals?.length ? `<ul class="ex-visuals" aria-label="本机识别的图中文字，待人工核对">${p.visuals.map(v =>
             `<li><small>${visualLabels[v.kind]}文字${v.position ? " · " + esc(v.position) : ""}</small>${esc(v.text)}</li>`).join("")}</ul>` : ""}
           ${p.comments.length ? `<small>可见评论 · ${p.comments.length}</small><ul>${p.comments.map(c =>
-            `<li>${esc(c.text)}${time(c.time)}</li>`).join("")}</ul>` : ""}</section>`);
+            `<li>${c.position ? `<small>${esc(c.position)}</small>` : ""}${esc(c.text)}${time(c.time)}</li>`).join("")}</ul>` : ""}
+          ${p.related?.length ? `<small>本页关联链接 · 待核查</small><ul>${p.related.map(a=>
+            `<li>${relationNames[a.relation]} · ${link(a.url,a.title || "查看作品")}</li>`).join("")}</ul>` : ""}</section>`);
         for (const p of report.results) byUrl.delete(p.url);
         const covers = [...byUrl.values()].map(c=>`<section>${link(c.url,c.title || "查看主图对应作品")}${imageText(c)}</section>`);
         const links = report.candidates.map(c => `<section>${link(c.url,c.title || "查看候选作品")}<small>仅有链接，内容待核</small></section>`);
@@ -6025,6 +6067,7 @@
         }));
         for (const href of new Set(task.urls)) choices.push({href,
           label:(href.includes("/note/") ? "图文" : "视频") + " · " + href.split("/").pop()});
+        if (task.sourceFirst && terms.length) choices.unshift(...choices.splice(terms.length,1));
         const [first, ...others] = choices;
         const attrs = href => `href="${esc(href)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"`;
         const kinds = [terms.length>1 && "检索词", task.urls.length && "作品"].filter(Boolean).join("和");
@@ -6050,8 +6093,8 @@
         let status = "", hint = "", actions = "";
         if (saved) {
           status = browserStatus[saved.status] + " · 已保存";
-          if (s.browserFollowup && canSaveBrowser(saved) && hasBrowserText(saved)) {
-            actions = action("follow","据此追查",true) + "<small>确认发送后，才会授权云端模型读取材料。</small>";
+          if (s.browserFollowup && canSaveBrowser(saved) && canFollowBrowser(saved,m.browserTask)) {
+            actions = action("follow",hasBrowserText(saved)?"据此追查":"核查候选链接",true) + "<small>确认发送后，才会授权云端模型读取材料。</small>";
           }
         } else if (job?.cancelling) {
           status = "正在取消…";
@@ -6075,6 +6118,7 @@
           status = report ? browserStatus[report.status] : "";
           let help = "助手将打开本机独立 Chrome 窗口，仅读取公开作品" +
             (task.bodyOnly ? (task.textOnly ? "正文，不读取评论。" : "正文和画面，不读取评论。") : "及可见评论。") + scope;
+          if (task.mode==="explore") help += (task.sourceFirst ? "优先打开起点作品。" : "") + "可抽查同站的同系列和推荐作品，关联链接只作线索，可随时取消。";
           if (task.mode==="exact") help = "只搜一次原话，" +
             (task.textOnly ? "按标题筛选作品。" : "先看搜索主图，再核对相关作品。") +
             (task.bodyOnly ? "不读取评论。" : "") + scope;
@@ -6113,7 +6157,7 @@
       function browserFollowIssue(ref) {
         const m = browserTurn(ref.runId), option = selectedModel();
         if (!s.browserFollowup || !s.modern || currentUser?.uid !== s.uid || ref.threadId !== s.active?.id ||
-            !hasBrowserText(browserReport(m?.browserReport,m?.browserTask))) return "无法读取这轮站内材料，请重新打开对话。";
+            !canFollowBrowser(browserReport(m?.browserReport,m?.browserTask),m?.browserTask)) return "无法读取这轮站内材料，请重新打开对话。";
         const question = s.messages.find(item => member(item) && item.runId === ref.runId);
         const original = m.requestedModel || question?.model, version = m.requestedVersion || question?.requestedVersion;
         if (!option?.web || needsChoice() || original !== s.model || ref.revision !== option.revision ||
@@ -6123,7 +6167,7 @@
       function followBrowser(m) {
         if (!s.browserFollowup || s.review || locked() || s.pending) return;
         const report = browserReport(m?.browserReport,m?.browserTask);
-        if (!canSaveBrowser(report) || !hasBrowserText(report)) return;
+        if (!canSaveBrowser(report) || !canFollowBrowser(report,m?.browserTask)) return;
         const d = draft();
         if (d.text || d.ids.length || d.images.length || d.continuation) return notice("请先处理输入框中的草稿。");
         const ref = { threadId:s.active.id, runId:m.runId, index:-1, useBrowserReport:true,
