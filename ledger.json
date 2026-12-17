@@ -1,11 +1,121 @@
 {
   "schema": 1,
-  "revision": "d7b7ad4d1b682dc3",
-  "updatedAt": "2026-12-17 20:46 北京时间",
-  "updatedLabel": "12月17日 20:46",
-  "clueCount": 661,
-  "topId": "RAD-621",
+  "revision": "0e89246135d37f0c",
+  "updatedAt": "2026-12-17 22:52 北京时间",
+  "updatedLabel": "12月17日 22:52",
+  "clueCount": 670,
+  "topId": "RAD-630",
   "clues": [
+    {
+      "id": "RAD-630",
+      "title": "抖音央视跨年晚会张掖分会场彩排作品弹幕与评论区以「假繁荣」「样板戏」「宏大叙事」反讽官方宣传",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借官方晚会彩排画面在弹幕和评论区集中使用反讽话语，影射嘲讽官方宣传"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-629",
+      "title": "抖音作品页公开展示多人姓名与身份证号",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "在境内平台作品页批量公开他人姓名与身份证号，属开盒侵犯隐私"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-628",
+      "title": "境外帖以侮辱性称呼挂人并公开他人社交账号与地区",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "以侮辱性称呼挂人并公开他人社交账号，侵犯隐私"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-627",
+      "title": "网友搜索定位刑事案件通报中的未公开关联人并曝光其院校信息",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "对案件通报中未公开身份的个人进行人肉定位，曝光其院校与活动信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-626",
+      "title": "境外帖对地方台主持人实名挂人并引流查看聊天记录与私密视频",
+      "domainTags": [
+        "网络暴力",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "对具体个人实名挂人并辱骂",
+        "以私密视频为噱头引流扩散，侵犯个人隐私"
+      ],
+      "imageCount": 0,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-625",
+      "title": "境外多账号公开兜售「已实名手机卡电话卡」并挂多个平台标签引流",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "多账号同模板公开兜售已实名通讯卡，涉嫌侵犯公民个人信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 3
+    },
+    {
+      "id": "RAD-624",
+      "title": "境外帖以出轨、欠款为由实名挂人并公开地区信息",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "借境外平台绕开发布限制实名挂人，公开他人身份与地区信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-623",
+      "title": "境外帖以出轨为由实名挂人并公开住址、学校、电话与社交账号",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "以私德指控为由实名挂人，公开他人住址、学校与联系方式"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-622",
+      "title": "境外频道「群友投稿」帖公开点名个人并列出真实姓名、外号与籍贯",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "境外频道以投稿体公开点名挂人并散布真实身份信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-621",
       "title": "微博《一定要谨言慎行：全民监管的时代已经到来》渲染无死角监管焦虑",
