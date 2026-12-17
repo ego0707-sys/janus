@@ -101,6 +101,8 @@ test("text export reads all pages and includes source status without fetching im
   const p=await setup(e=>e.action==="get"?{ok:true,thread:a,before:e.before?0:2,messages:e.before?
     [{role:"member",text:"首轮问题",hasImage:true,runId:"private-id",clueIds:["RAD-075"]}]:
     [{role:"reply",text:"最新结果",checks:[{status:"restricted",query:"示例页"}],
+      investigation:{intent:"explore",goal:"找类似",plan:[{target:"work",hypothesis:"同系列中找作品"}],
+        steps:[{action:"inspect",reason:"核实正文",observation:{readable:1,comments:0}},{action:"pivot",reason:"改变方向"}]},
       sources:[{kind:"pending",url:"https://example.test/work",title:"待核对原页"}]}]}:null);
   let file,clicked=false;
   p.ctx.Blob=Blob;p.ctx.URL=class extends URL {static createObjectURL(v){file=v;return "blob:test";}};
@@ -108,6 +110,7 @@ test("text export reads all pages and includes source status without fetching im
   p.manage("export",key(a));await tick();
   assert.equal(clicked,true);
   assert.match(await file.text(),/RAD-075.*首轮问题.*最新结果.*待复核.*example.test\/work.*访问受限/s);
+  assert.match(await file.text(),/调查目标.*计划方向.*相关作品.*同系列中找作品.*核对.*可读 1 页.*读到评论 0 页.*转向.*改变方向/s);
   assert.doesNotMatch(await file.text(),/private-id/);
   assert.deepEqual(p.events("get").map(e=>e.before),[undefined,2]);
   assert.equal(p.events("attachments").length,0);

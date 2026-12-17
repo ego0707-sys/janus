@@ -5581,6 +5581,15 @@
             parts.push("",t.legacy ? "旧版回复" : formatModel(m.requestedModel,m.requestedVersion || m.model,m.modelLabel,m.displayModel));
           }
           if (textOf(m)) parts.push(textOf(m));
+          const directions = planDirections(m.investigation);
+          if (directions.length) {
+            record("调查目标",m.focus || m.investigation.goal);
+            for (const d of directions) record("计划方向",join(d.label,d.purpose));
+            for (const step of rows(m.investigation.steps)) {
+              const label = marked(planActions,step.action,"");
+              if (label) record(label,join(step.reason,step.query,observationText(step.observation)));
+            }
+          }
           for (const c of rows(m.matches)) record("目录比对，不计新增",join(c.id,c.title,c.reason));
           for (const a of rows(m.sources)) {
             const kind=marked(sourceKinds,a.kind,a.verified===true?"已核实原帖":"待复核");
@@ -5837,10 +5846,32 @@
       const words = a => rows(a).filter(v => typeof v === "string" && v.trim());
       const judgment = (m, index) => rows(m.feedback).find(f => f.index === index && Object.hasOwn(feedbackLabels, f.decision));
       const intents = {exact:"原话精查", explore:"探索变体", trace:"追溯原帖", decision:"收录判断", other:"调查计划"};
+      const planActions = {browser:"站内待办",search:"检索",inspect:"核对",pivot:"转向",sample:"抽样",stop:"停止"};
+      const planTargets = {work:"相关作品",interaction:"评论互动",expression:"同类表达",visual:"图像变体",report:"跨平台来源"};
+      // Planned directions can remain unexecuted. Only recorded actions and
+      // checks describe what was actually attempted.
+      function planDirections(plan) {
+        if (plan?.intent!=="explore") return [];
+        return rows(plan.plan).slice(0,8).flatMap(d=>{
+          const purpose = words([d.hypothesis,d.query])[0];
+          if (!purpose) return [];
+          const label = Object.hasOwn(planTargets,d.target) ? planTargets[d.target] :
+            Object.hasOwn(trailKinds,d.kind) ? trailKinds[d.kind] : "候选方向";
+          return [{label,purpose}];
+        });
+      }
+      function observationText(o) {
+        if (!o || typeof o!=="object") return "";
+        return [["readable","可读"],["comments","读到评论"],["restricted","受限"],["failed","失败"]]
+          .filter(([k])=>Number.isSafeInteger(o[k]) && o[k]>=0 && (o[k] || k==="readable" || k==="comments"))
+          .map(([k,label])=>label+" "+o[k]+(["restricted","failed"].includes(k) ? " 项" : " 页")).join(" · ");
+      }
       function planHtml(m) {
         const plan = m.investigation;
         if (!plan || !Object.hasOwn(intents,plan.intent)) return "";
-        const labels = {browser:"站内计划",search:"检索",inspect:"核对",pivot:"转向",sample:"抽样",stop:"停止"};
+        const directions = planDirections(plan);
+        const outline = directions.length ? `<strong>调查计划</strong>${m.focus ? `<p>${esc(m.focus)}</p>` : ""}
+          <ol>${directions.map(d=>`<li><b>${d.label}</b><span>${esc(d.purpose)}</span></li>`).join("")}</ol>` : "";
         const actions = {exact:"精确搜索",covers:"查看主图",comments:"抽查评论",visuals:"识别图中文字",cross:"对照站外转帖",source:"核对原页"};
         const applied = new Set(words(plan.appliedMethods));
         const methods = rows(m.experience?.methods).filter(v=>applied.has(v.name)).map(v=>{
@@ -5851,13 +5882,15 @@
             ${route ? `<small>${esc(route)}</small>` : ""}${v.reason ? `<p>${esc(v.reason)}</p>` : ""}
             ${v.stop ? `<small>${esc(v.stop)}</small>` : ""}${feedback ? `<small>${esc(feedback)}</small>` : ""}</div>`;
         }).join("");
-        const steps = rows(plan.steps).filter(x=>Object.hasOwn(labels,x.action) && x.action!=="stop").slice(0,32).map(x=>{
+        const steps = rows(plan.steps).filter(x=>Object.hasOwn(planActions,x.action) && x.action!=="stop").slice(0,32).map(x=>{
           const round = Number.isSafeInteger(x.round) && x.round>0 ? "第 "+x.round+" 轮 · " : "";
-          return `<li><b>${labels[x.action]}</b><span>${esc(x.reason || x.query || "")}
+          const observation = observationText(x.observation);
+          return `<li><b>${planActions[x.action]}</b><span>${esc(x.reason || x.query || "")}
+            ${observation ? `<small>${esc(observation)}</small>` : ""}
             ${x.query && x.reason ? `<small>${esc(round+x.query)}</small>` : ""}
             ${x.url && x.evidence ? `<small>${link(x.url,"依据")}　${esc(x.evidence)}</small>` : ""}</span></li>`;
         }).join("");
-        return `<div class="ex-plan">${methods}${steps ? `<ol>${steps}</ol>` : ""}
+        return `<div class="ex-plan">${outline}${methods}${steps ? `${outline ? "<strong>执行记录</strong>" : ""}<ol>${steps}</ol>` : ""}
           ${plan.stopReason ? `<p><strong>本轮进度</strong>${esc(plan.stopReason)}</p>` : ""}</div>`;
       }
       function focusHtml(m) {

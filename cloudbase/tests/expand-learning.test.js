@@ -39,6 +39,23 @@ function fixture(options = {}) {
   return {db,calls,ask,submit,run};
 }
 
+test("省略主语的同类追问复用当前调查素材，独立话题和新输入不借用旧图",async()=>{
+  const {run,calls} = fixture();
+  const {threadId} = await run({images:[jpeg]});
+  const result=await run({threadId,text:"找找还有没有其他类似的？"});
+  assert.equal(result.reply.experience.continued,true);
+  assert.deepEqual(calls[1].input.images,[jpeg]);
+  assert.equal(calls[1].input.continuation.seedText,text);
+  const ask=(text,extra={})=>wantsFollowup({autoSearch:true,text,images:[],clueIds:[],...extra});
+  assert.equal(ask("那还有同类样本吗"),true);
+  for(const s of ["有没有类似的摄影器材","解释一下‘有没有类似的’","不要找类似的","这张照片里还有类似的吗"])
+    assert.equal(ask(s),false,s);
+  assert.equal(ask("还有类似的吗",{images:[jpeg]}),false);
+  const other=await run({threadId,text:"那还有类似的吗？",model:"grok"});
+  assert.equal(other.reply.experience.continued,true);
+  assert.deepEqual(calls[2].input.images,[]);
+});
+
 test("RAD-075 继续查会重新读取三张原图，点选早期来源只接续该分支并排除后续无关对话", async () => {
   const {run,calls} = fixture({load:(input,signal) => loadCatalog(input,signal,
     async url => new Response(fs.readFileSync(path.resolve(__dirname,"../..",new URL(url).pathname.slice("/janus/".length)))))});

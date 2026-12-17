@@ -12,6 +12,11 @@ function wantsFollowup(input) {
   if (!input.autoSearch || input.images.length || seedIds(input).length || links(input.text).length) return false;
   const text = input.text.replace(/\s/g,"");
   if (/换个?话题|另一个|换一条|新线索|不(?:用|要|再|必)继续|别继续|忽略(?:前|上)|不要沿用/.test(text)) return false;
+  // Only short references with no new subject inherit the previous seed.
+  const reference = text.replace(/^(?:那|再)?(?:请|麻烦)?(?:帮我|帮忙)?(?:再)?(?:找找|找一下|看看|查查|搜下)?/u,"")
+    .replace(/^(?:还有没有|还有哪些|还有|有没有|有无)?(?:其他|其它|别的|更多)?/u,"")
+    .replace(/(?:吗|呢|么)?[。？！?!]*$/u,"");
+  if (/^(?:类似|相似|同类|同样|这样|这种)(?:的|的?(?:作品|样本|评论|表达|说法|话术|帖子|视频))$/u.test(reference)) return true;
   return /(?:继续|接着|接续|沿着|上(?:一)?(?:条|轮|次|面)|这种(?:情况|玩法|手法)|刚才|前面那|之前(?:查到|排除)|再(?:查|搜|找|追|核|看|试)|换(?:个|一批|一下|一组)?(?:词|关键词|平台)|^(?:这次|那就|只)(?:只)?(?:查|看|搜|找))/.test(text);
 }
 // Evidence added to a decision may be a new URL or attachment. Never attach a

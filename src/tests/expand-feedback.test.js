@@ -47,6 +47,23 @@ test("discovery renders actual directions, prior feedback and lead quotes only o
   assert.equal(plain.el("expand-input").value,"");
 });
 
+test("history keeps proposed directions separate from observations, pivots and browser tasks", async () => {
+  const investigation={intent:"explore",goal:"核查其他作品",plan:[
+    {target:"work",hypothesis:"先找同一系列的作品"},
+    {target:"interaction",hypothesis:"检查<回复>的上下文"},
+    {target:"__proto__",query:"待调查的备用方向"}
+  ],steps:[
+    {action:"inspect",reason:"检查起点",observation:{readable:1,comments:0,restricted:2,failed:"<svg>"}},
+    {action:"pivot",round:2,reason:"改查作品",query:"<候选>"},
+    {action:"browser",reason:"需要启动站内核查"},
+    {action:"stop",reason:"结束"}
+  ],stopReason:"未核实评论"};
+  const p=await open([{...answer,sources:[],investigation,trails:[]}]);
+  const t=p.transcript();
+  assert.match(t,/<details class="ex-focus"><summary>.*调查计划.*相关作品.*同一系列.*评论互动.*&lt;回复&gt;.*待调查的备用方向.*执行记录.*可读 1 页 · 读到评论 0 页 · 受限 2 项.*转向.*&lt;候选&gt;.*站内待办.*未核实评论/s);
+  assert.doesNotMatch(t,/已查方向|<回复>|<候选>|<svg>|__proto__/);
+});
+
 test("feedback targets the original source index, supports changing and clearing, and never upgrades evidence", async () => {
   const initial = [{index:-1,decision:"keep",reason:"整轮原因"}];
   const p = await open([{...answer,runId:earlier}, {...answer,feedback:initial}], ({index,decision,reason}) =>

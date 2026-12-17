@@ -1,4 +1,6 @@
 "use strict";
+const {offlineOnly} = require("./materials");
+const {textOnly} = require("./browser");
 
 // Text classification does not grant permission to search. Routing happens
 // only after the normal web, user-choice, catalog and provider gates.
@@ -6,7 +8,7 @@ const quotes = /[“「『‘"]([^“”「」『』‘’"\n]+)[”」』’"]/
 const unquote = text => String(text || "").replace(quotes," ").replace(/https?:\/\/[^\s，。！？]+/gi," ");
 const lookup = /搜|检索|查|找找|找一下|找同款|核实|核对|定位|(?:在|上)有(?:没有|人)|有没有人|找(?:到)?原帖/;
 const negative = /(?:别|无需|不必|不要|不许|不用|禁止|请勿|暂不|不能|不想)(?:再|去|进行|联网|上网|查|搜|找|用|到|在|打开|使用|浏览器|抖音|站内)*(?:搜|查|找|访问|联网|上网|检索|打开|浏览器|抖音|站内)|(?:怎么|怎样|如何|能否教我|示例|举例|模拟|假设|改写|翻译|解释|举个例子|拟定|润色|写一段)/;
-const restricted = /(?:只|仅)(?:要|看|找|搜|查|核对|核实|追查)?(?:原帖|原图|出处|原文|正文|同图)|(?:不要|不看|不查|不搜|别找|排除|无需|不需要)(?:再|找|看|搜|查)?(?:扩线|变体|其他|其它|类似|同款)/;
+const restricted = /(?:只|仅)(?:要|看|找|搜|搜索|查|核对|核实|追查|按|用)?(?:原帖|原图|出处|原文|正文|同图|原话|原句|这句)|(?:不要|不用|别|不看|不查|不搜|别找|排除|无需|不需要|不)(?:再|找|看|搜|查)?(?:扩线|变体|其他|其它|类似|同款)/;
 const alternatives = /(?:其它|其他|更多|别的|不同|类似|同类|相似|同款|新的?|另[一外]种)(?:的)?(?:话术|文案|表达|说法|措辞|表述|评论|留言|回复|配文|台词|段子|梗图|图片|配图|表情包|版本|形式|变体|玩法|手法|表现形式)|(?:查|搜|扩|找|追踪|还有)(?:找|查|搜|一找|一下|哪些|没有|什么)?(?:变体|二创|改编|改图)|还(?:能|有)怎么(?:说|写|改)|换(?:个|种|了哪些)说法|还有(?:哪些|什么|没有|谁)(?:不同|别的|在用|在说|怎么|其他)?(?:话术|文案|表达|说法|梗|配文|评论|版本|讲法|变体)|(?:同一|同个|这[件个]).{0,14}(?:怎么说|怎么写|怎么评论|不同表述|不同说法|抽样)|(?:抽样|抽查).{0,12}(?:评论|回复|画面|配图|作品)|(?:网友|大家|评论区).{0,4}怎么(?:说|写|看|评)/;
 const trace = /溯源|出处|追溯|来源|原帖|原贴|原图|原视频|原作品|原文链接|原始发布|首发|最早发布/;
 // Descriptions and hypothetical deliverables are not orders to use a tool.
@@ -76,12 +78,51 @@ function requestedPhrase(text) {
   return q;
 }
 
-function searchIntent(text,request,selected,browserEvidence) {
+// A referent may be in an attachment, selected work or previous turn. Quoted
+// material and URLs can supply context, never the action requested by a user.
+function hasSeed(input,text,selected) {
+  const prior=input.continuation;
+  return !!((input.images?.length && !textOnly(input)) || input.clueIds?.length || selected?.some(Boolean) ||
+    prior?.seedText || prior?.sourceTitle || prior?.clueIds?.length || prior?.urls?.length ||
+    /https?:\/\/\S|(?:线索|评论|作品|帖子|视频|原句|配文|描述)[：:]/i.test(text) ||
+    extractQuotes(text).some(q=>q.length>=2) ||
+    // A description can be a seed without a media attachment. It must be
+    // distinct from the request itself, not just a long "please find" phrase.
+    text.split(/[，,。！？!?；;\n]/).some(s=>s.trim().length>=8 && !inquiry.test(s)));
+}
+
+const inquiry = /找|搜|查|追踪|跟进|继续|扩线|挖|还有|还会|还[有能]?谁|(?:有没有|有无)(?:人|谁|更多|别的|其他|其它|类似|同类|这样)|(?:别人|其他人).{0,6}(?:也|这样|这么)/;
+const similar = /(?:类似|相似|同类|同样|相同)(?:的|样本|作品|案例|视频|帖子|做法|手法|情况|套路|现象)|(?:这样|这种|一样)的|(?:更多|其他|其它|别的)(?:的)?(?:样本|作品|案例|视频|帖子|线索)/;
+function contextualRequest(request) {
+  return !!request && !restricted.test(request) && !negative.test(request.replace(/能不能/g,"能否")) &&
+    !/(?:什么是|为什么|是什么意思|如何理解|举例说明|只需回答|只问|不要扩展|一字不差|完全一样|完整原句|精确搜)/.test(request);
+}
+
+// Give the planner a bounded choice on ambiguous follow-ups. Its suggestion
+// cannot select an exact phrase, grant web access or change the search scope.
+function canInferExplore(input,objective) {
+  if (objective?.intent!=="other" || objective.decision || input.autoSearch!==true ||
+      input.discovery!==true || input.web!==true || input.catalogUnavailable) return false;
+  const text=String(input.text || "");
+  const request=requestText(text);
+  return !offlineOnly(text) && hasSeed(input,text) && contextualRequest(request) && inquiry.test(request);
+}
+function resolveObjective(input,objective,plan) {
+  if (plan?.needsSearch===true && plan.explore===true && canInferExplore(input,objective))
+    return {...objective,intent:"explore"};
+  return objective;
+}
+
+function searchIntent(text,request,selected,input) {
   const broad = /(?:跨平台|多个平台|其他平台|其它平台|全网).{0,14}(?:扩线|追查|查找|找找|变体|转述|转发|转载|怎么传)|(?:扩线|追查|查找).{0,8}(?:跨平台|其他平台|其它平台)/.test(request);
   const expanding = !restricted.test(request) && (alternatives.test(request) || broad);
+  if (input && input.web!==false && contextualRequest(request) && !offlineOnly(text) && hasSeed(input,text,selected) &&
+      ((inquiry.test(request) || /看看|看下/.test(request)) && similar.test(request) ||
+        /^(?:同类样本|类似的|同类作品)[!。?]*$/.test(request)))
+    return {intent:"explore"};
   // "搜给定原话找同款" is still a lookup. "找同一事件的其他说法"
   // remains open-ended even when an example was supplied.
-  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || browserEvidence) return {intent:"explore"};
+  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || input?.browserEvidence?.length) return {intent:"explore"};
   if (lookup.test(request) && !negative.test(request) &&
       !/https?:\/\/|(?:截图|图片|照片|链接).{0,8}(?:核对|溯源|查找|原帖)/i.test(text)) {
     const fromSeed = /(?:用|拿|按|根据|以|这条|所选).{0,25}(?:原话|原句|原文|文案|这句话)/u.test(request) &&
@@ -121,7 +162,7 @@ function classify(input,selected) {
       !/(?:不要|无需|别|禁止|不用|不必)(?:再|去|继续|另外)*(?:查|找|搜|核实|溯源|扩线)/.test(t)).join("\n");
     const task=requestText(actions).replace(missingOriginal,"");
     const trace=directTrace.test(task);
-    const extra=searchIntent(actions,task,selected,false);
+    const extra=searchIntent(actions,task,selected);
     const explicitPhrase=/(?:搜索?|检索|查询)(?:一下|关键词|原话|原句|精确|[:：\s])*[“「『‘"]|用.{0,8}原话/.test(actions);
     const combined=!materialOnly && (extra.intent==="explore" ||
       (extra.intent==="exact" && (explicitPhrase || (!trace && /(?:搜|检索|查询)(?!索词|词|式)/.test(task)))));
@@ -133,7 +174,7 @@ function classify(input,selected) {
       /^(?:请|帮我|仅|只)*(?:分析|解读|总结|比较|对比)/.test(request) && !lookup.test(request) &&
       !directTrace.test(request) && !/https?:\/\//i.test(text))
     return {intent:"analysis"};
-  const result=searchIntent(text,request,selected,input.browserEvidence?.length);
+  const result=searchIntent(text,request,selected,input);
   if (result.intent==="trace" && sourcePlatform) result.sourcePlatform=sourcePlatform;
   return result;
 }
@@ -193,4 +234,4 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, skipComments, scopeOf, strategy, createInvestigation};
+module.exports = {classify, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation};
