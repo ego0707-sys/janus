@@ -33,7 +33,7 @@ test("caller identity is server-only, anonymous and HTTP calls cannot read or su
   assert.equal((await handle(app({uid:ana}), { ...event, httpMethod:"GET" }, env)).error, "auth");
   assert.equal((await handle(app({uid:ana}), event, { ...env, EXPAND_ALLOWED_UIDS:bob })).error, "auth");
   const cap = await handle(app({uid:ana}), { action:"capabilities" }, {});
-  assert.deepEqual(cap, { ok:true, version:"expand-v1", browserFollowup:true, models:[], web:false, searchMode:"auto",
+  assert.deepEqual(cap, { ok:true, version:"expand-v1", browserFollowup:true, stationReview:true, models:[], web:false, searchMode:"auto",
     modelOptions:["GPT","Grok","DeepSeek"].map(label => ({
       id:label.toLowerCase(), label, enabled:false, vision:true, web:true
     })) });

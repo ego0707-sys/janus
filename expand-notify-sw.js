@@ -76,7 +76,7 @@ self.addEventListener("push", event => {
   run(event, async () => {
     if (!await bound(data)) return;
     await self.registration.showNotification("站内核查等你确认", {
-      body:"在红孩子查看登录请求，可继续或跳过",
+      body:"在红孩子查看待处理的核查提醒",
       icon:new URL("expand-icon-192.png",home).href,
       tag, renotify:false, data
     });

@@ -23,7 +23,7 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), 
   const files = ["adaptive.js","approved-methods.js","caption-region.js","expression-leads.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
     "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
     "intake-policy.js","conclusion.js","execution.js","related.js","work-context.js","work-links.js",
-    "highlights.js","precision.js"];
+    "highlights.js","precision.js","browser-review.js","station.js"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);

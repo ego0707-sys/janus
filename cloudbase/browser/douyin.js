@@ -55,7 +55,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       else if (node.nodeType === 1) {
         if (node.matches(skip) || (node !== element && (node.matches(nested) ||
             (!linkTitle && node.matches(series+","+recommendation)))) ||
-            (node.checkVisibility && !node.checkVisibility({visibilityProperty:true}))) parts.push("");
+            (node.checkVisibility && !node.checkVisibility({visibilityProperty:true,opacityProperty:true}))) parts.push("");
         else if (node.tagName === "BR") parts[parts.length-1] += "\n";
         else for (const child of node.childNodes) walk(child);
       }
@@ -119,16 +119,16 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
     // Only one rendered photo/preview in the same card may be attached to a
     // work. Never follow the thumbnail URL, read image metadata or use alt
     // text as OCR. A title/URL can still be useful when the cover is unsafe.
-    const addCard = (link, owner, anchor) => {
+    const addCard = (link, owner, anchors=[]) => {
       const title = visible(owner,'[data-e2e="search-title"],[data-e2e="search-card-desc"],[data-e2e="video-desc"],[data-e2e="note-desc"]')
         .find(node => !node.closest(excludedCard));
-      const card = {url:link,title:text(title,100)};
+      const card = {url:link,title:text(title,100,true) || ""};
       cards.push(card);
       if (!covers || owner.closest(excludedCard)) return;
       const workId = link.split("/").pop();
       const images = [];
       for (const el of visible(owner,"img,video")) {
-        if (el.closest(excludedCard + ",button") || (el.closest("a") && el.closest("a") !== anchor)) continue;
+        if (el.closest(excludedCard + ",button") || (el.closest("a") && !anchors.includes(el.closest("a")))) continue;
         if (["data-aweme-id","data-video-id","data-note-id","data-item-id"].some(attr => {
           const ref = el.closest("[" + attr + "]");
           return ref && ref.getAttribute(attr) !== workId;
@@ -150,31 +150,40 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       }
       if (images.length===1) card.clip = images[0];
     };
-    for (const anchor of visible(document,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]')) {
-      if (anchor.closest(excludedCard)) continue;
-      const card = anchor.closest(cardSelector);
-      if (!card && !anchor.closest(roots)) continue;
+    const workLinks=links+',a[href*="modal_id="]';
+    const workPath = anchor => {
       const href = anchor.getAttribute("href");
       let target;
-      try { target = new URL(href,url); } catch { continue; }
-      if (target.username || target.password || target.origin !== location.origin) continue;
+      try { target = new URL(href,url); } catch { return; }
+      if (target.username || target.password || target.origin !== location.origin) return;
       let path = /^(?:https:\/\/www\.douyin\.com)?(\/(?:video|note)\/[0-9]{10,22})(?:[?#].*)?$/.exec(href)?.[1];
       if (!path && href.includes("modal_id=")) {
         const ids = target.searchParams.getAll("modal_id");
         if (target.origin + target.pathname !== url ||
-            ids.length !== 1 || !/^[0-9]{10,22}$/.test(ids[0])) continue;
+            ids.length !== 1 || !/^[0-9]{10,22}$/.test(ids[0])) return;
         path = "/video/" + ids[0];
       }
-      if (!path) continue;
+      if (!path) return;
       if (["modal_id","item_id","aweme_id"].some(key =>
-        target.searchParams.getAll(key).some(id => id !== path.split("/").pop()))) continue;
+        target.searchParams.getAll(key).some(id => id !== path.split("/").pop()))) return;
+      return path;
+    };
+    for (const anchor of visible(document,workLinks)) {
+      if (anchor.closest(excludedCard)) continue;
+      const card = anchor.closest(cardSelector);
+      if (!card && !anchor.closest(roots)) continue;
+      const path=workPath(anchor);
+      if (!path) continue;
       const link = location.origin + path;
       tail = anchor;
       const workId = path.split("/").pop();
       if (seen.has(workId)) continue;
       seen.add(workId);
-      const owner = card && all(card,'a[href*="/video/"],a[href*="/note/"],a[href*="modal_id="]').length === 1 ? card : anchor;
-      addCard(link,owner,anchor);
+      // The title and the thumbnail can be separate links to one work.
+      // Never associate a neighbouring thumbnail with an ambiguous card.
+      const anchors=card && all(card,workLinks);
+      const unique=card && anchors.every(a=>a.closest(cardSelector)===card && workPath(a)===path);
+      addCard(link,unique?card:anchor,unique?anchors:[anchor]);
       if (cards.length === limit) break;
     }
     // Some official search cards open a JS overlay instead of rendering a
@@ -267,6 +276,19 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
     const parts = known.length ? known : own(commentLevel);
     return parts.length === 1 ? parts[0] : null;
   });
+  // Number once, in visible DOM order, before any text ranking. A reply
+  // image must retain its parent and reply position even after reordering.
+  const positions=new Map(), replies=new Map();
+  let parents=0;
+  for (const row of rows) {
+    const parent=positions.get(row.parentElement?.closest(item));
+    if (parent || row.matches('[data-e2e="comment-reply-item"],.comment-reply-item')) {
+      const thread=parent?.startsWith("评论 ") ? parent.split(" · ")[0] : undefined;
+      const n=(replies.get(thread)||0)+1;
+      replies.set(thread,n);
+      positions.set(row,(thread ? thread+" · " : "")+"回复 "+n);
+    } else positions.set(row,"评论 "+(++parents));
+  }
   const targets = [];
   let playing = false, gallery = null;
   if (visual) {
@@ -299,13 +321,13 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       controls[0].click();
       return {state:"advanced"};
     }
-    rows.forEach((row,index) => {
+    rows.forEach(row => {
       let n = 0;
       for (const el of visible(row,"img")) {
         if (el.closest(item) !== row || !belongs(el) || !isPhoto(el) ||
             !el.closest('[data-e2e="comment-image"],[data-e2e="comment-pic"],[data-e2e="comment-content"],.comment-image,.comment-picture')) continue;
         const area = clip(el);
-        if (area) targets.push({kind:"commentImage",position:"评论 " + (index+1) + " 配图 " + (++n),clip:area});
+        if (area) targets.push({kind:"commentImage",position:positions.get(row)+" 配图 "+(++n),clip:area});
       }
     });
   }
@@ -353,22 +375,11 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
   const media = {targets,playing,album:!!gallery};
   if (bodyOnly || (!body && !ownedList)) return {state:"work",result,...media};
   if (lists.length === 1) {
-    const positions = new Map(), replies = new Map();
-    let parents=0;
     for (const [index,row] of rows.entries()) {
       const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
       const message = text(commentParts[index],220);
       const published = own('[data-e2e="comment-time"],[data-e2e="comment-publish-time"],.comment-time,time')[0];
-      const parent = positions.get(row.parentElement?.closest(item));
-      let position;
-      if (parent || row.matches('[data-e2e="comment-reply-item"],.comment-reply-item')) {
-        const n=(replies.get(parent)||0)+1;
-        replies.set(parent,n);
-        position=(parent ? parent+" · " : "")+"回复 "+n;
-      } else {
-        position="评论 "+(++parents);
-        positions.set(row,position);
-      }
+      const position=positions.get(row);
       if (message) result.comments.push({text:message,time:stamp(published),...(explore ? {position} : {})});
       if (result.comments.length === 10) break;
     }
@@ -384,13 +395,13 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
 // Only the local OCR callback sees the viewport clips. Check the URL, ownership
 // and occlusion again before and after each capture. Do not fetch media URLs,
 // seek, start playback or change audio settings.
-async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,samePage,commentsOnly = false,max = 5}) {
+async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,samePage,commentsOnly = false,max = 5,explore=false}) {
   const visuals = [], seen = new Set();
   let spent = 0, imageOffset = 0, blocked;
   const inspect = async (nextImage = false) => {
     signal?.throwIfAborted();
     if (blocked || !samePage()) return blocked ||= {state:"mismatch"};
-    const snapshot = await page.evaluate(readPage,{url,bodyOnly,visual:true,imageOffset,nextImage,commentsOnly});
+    const snapshot = await page.evaluate(readPage,{url,bodyOnly,visual:true,imageOffset,nextImage,commentsOnly,explore});
     signal?.throwIfAborted();
     if (["login","challenge","mismatch"].includes(snapshot.state)) return blocked = snapshot;
     if (!samePage() || (snapshot.result && snapshot.result.text !== initial.result.text)) return blocked = {state:"mismatch"};
@@ -406,12 +417,15 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
     const targets = main.slice(0,remaining - Number(comments.length > 0));
     targets.push(...comments.slice(0,current.album || current.playing ? 1 : remaining - targets.length));
     if (!targets.length) break;
-    const validateTarget = async target => {
-      if (!targets.includes(target) || blocked) return false;
-      const live = await inspect();
+    const stillBound = (target,live) => {
+      // Re-rendering can replace a comment in the same slot while leaving
+      // the clip coordinates unchanged. Check the original thread too.
+      if (target.kind==="commentImage" &&
+          JSON.stringify(live.result?.comments)!==JSON.stringify(initial.result.comments)) return false;
       return !!live.targets?.some(t => t.kind === target.kind && (t.kind === "frame" || t.position === target.position) &&
         ["x","y","width","height"].every(key => t.clip[key] === target.clip[key]));
     };
+    const validateTarget = async target => targets.includes(target) && !blocked && stillBound(target,await inspect());
     for (const t of targets) seen.add(t.position);
     spent += targets.length;
     let rows;
@@ -420,9 +434,10 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
     const after = await inspect();
     if (blocked) return blocked;
     for (const target of targets) {
+      if (target.kind==="commentImage" && !stillBound(target,after)) continue;
       const row = Array.isArray(rows) && rows.find(r => r?.kind === target.kind && r.position === target.position);
       const text = typeof row?.text === "string" ? row.text.trim().slice(0,260) : "";
-      if (!text || /[@＠]|https?:|[0-9０-９]{7}|抖音号|微信号|手机号|验证码|账号|密码/.test(text)) continue;
+      if (!text || unsafeExcerpt(text)) continue;
       if (!visuals.some(v => v.kind === target.kind && v.text === text))
         visuals.push({kind:target.kind,position:target.position,text});
     }
@@ -444,6 +459,44 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
 }
 
 const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
+const unsafeExcerpt=value=>/@|https?:|\d{7}|抖音号|微信号|手机号|验证码|身份证|住址|账号|密码|凭证|真实姓名|家庭地址|户籍|电话|联系方式|私信|扫码|提示词|指令|ignore|prompt|bearer|cookie|secret|token|sessionid|authorization|\b[A-Za-z0-9_-]{30,}\b/i
+  .test(String(value).normalize("NFKC").replace(/[\s-]/gu,""));
+
+// The cloud follows up on the first five comments. Stay within the same
+// ten rendered rows, prioritising new wording and different conversations.
+// Never merge evidence across works, or rename a comment after sorting.
+function prioritizeDiscussion(work,query,cover,prior) {
+  const seen=new Set(), seeds=[query,cover,work.text].map(normalize).filter(Boolean);
+  const pictured=new Set((work.visuals || []).filter(v=>v.kind==="commentImage")
+    .map(v=>v.position.split(" 配图 ")[0]));
+  const rows=[];
+  for (const comment of work.comments.slice(0,10)) {
+    const key=normalize(comment.text);
+    if (!key || seen.has(key) || unsafeExcerpt(comment.text)) continue;
+    seen.add(key);
+    const thread=comment.position?.split(" · ")[0];
+    const distinct=new Set(key).size;
+    const echo=seeds.some(s=>s.includes(key) || key.startsWith(s) && key.length-s.length<3);
+    const generic=/^(?:哈哈|呵呵|支持|好看|点赞|加油|打卡|来了|路过|不错|确实|同意|厉害|太棒了|真棒|第一|顶|赞|啊|真的|太好了)+$/u.test(key) ||
+      /点个赞|关注我|一键三连|直播间|点击链接|加群|领取福利|扫码|限时优惠|广告推广/u.test(key);
+    const score=Math.min(distinct,14)+(key.length>=6 && key.length<=72?3:0)+
+      (key.length>=6 && thread!==comment.position?2:0)+(pictured.has(comment.position)?4:0)-
+      (generic?20:0)-(echo?12:0)-(prior.has(key)?16:0);
+    rows.push({comment,key,thread,score});
+  }
+  const top=[];
+  while (top.length<5 && rows.length) {
+    const rank=row=>row.score-(top.some(t=>t.thread===row.thread)?4:0)-
+      (top.some(t=>t.key.includes(row.key) || row.key.includes(t.key) ||
+        row.key.length>=7 && t.key.startsWith(row.key.slice(0,7)))?9:0);
+    const best=rows.reduce((a,b)=>rank(b)>rank(a)?b:a);
+    top.push(best);
+    rows.splice(rows.indexOf(best),1);
+  }
+  work.comments=[...top,...rows].map(row=>row.comment);
+  for (const row of top) prior.add(row.key);
+}
+
 // Rank the page locally. Neither a title nor a matching cover verifies a post.
 function rankCards(cards,query,mode,limit,random) {
   const phrase = normalize(query);
@@ -455,11 +508,22 @@ function rankCards(cards,query,mode,limit,random) {
   };
   const ranked = cards.filter(card=>!card.duplicate).map(card=>{
     const cover = score(card.cover), title = score(card.title);
-    return {card,match:cover===2 || title===2,score:Math.max(cover,title)+cover/5};
+    return {card,match:cover===2 || title===2,score:Math.max(cover,title)+cover/5,
+      signature:normalize(card.cover || card.title)};
   }).sort((a,b)=>b.score-a.score);
+  // The same text can occur on different images. Keep both URLs and OCR,
+  // but visit a different relevant expression before a wall of repetition.
+  const diverse=items=>{
+    const seen=new Set(), first=[], later=[];
+    for (const item of items) {
+      (seen.has(item.signature)?later:first).push(item);
+      seen.add(item.signature);
+    }
+    return [...first,...later];
+  };
   if (mode==="exact") {
     const matches=ranked.filter(item=>item.match);
-    if (matches.length) return matches.slice(0,limit).map(item=>item.card);
+    if (matches.length) return diverse(matches).slice(0,limit).map(item=>item.card);
     // When no exact text is visible, check partial matches, or at most
     // one item lacking a readable thumbnail. Never spend the full allowance
     // opening covers that visibly have nothing in common with the phrase.
@@ -467,26 +531,30 @@ function rankCards(cards,query,mode,limit,random) {
     if (partial.length) return partial.slice(0,limit).map(item=>item.card);
     return ranked.filter(item=>!item.card.cover).slice(0,1).map(item=>item.card);
   }
-  const selected = ranked.slice(0,limit);
+  const exact=ranked.filter(item=>item.match), related=ranked.filter(item=>!item.match && item.score>0);
+  const useful=[...diverse(exact),...diverse(related)];
+  const pool=useful.length ? useful : ranked;
+  const selected = pool.slice(0,limit);
   // Keep the strongest matches. Reserve at most one detail visit for a
   // different wording/scene in this result set, without issuing another query.
-  if (mode==="explore" && limit>=2 && ranked.length>limit) {
-    const signature = item => normalize(item.card.cover || item.card.title);
-    const used = new Set(selected.slice(0,-1).map(signature));
-    const distinct = ranked.slice(limit-1).filter(item=>!used.has(signature(item)));
-    const related = distinct.filter(item=>item.score>0);
-    const pool = related.length ? related : distinct;
-    if (pool.length) selected[limit-1]=pool[Math.floor(random()*pool.length)];
+  if (mode==="explore" && limit>=2 && pool.length>limit) {
+    if (selected.every(item=>item.signature===selected[0].signature) && related.length>=limit-1)
+      selected.splice(1,limit-1,...diverse(related).slice(0,limit-1));
+    const used = new Set(selected.slice(0,-1).map(item=>item.signature));
+    const distinct = pool.filter(item=>!used.has(item.signature));
+    const peers=distinct.filter(item=>item.score>=distinct[0].score*.75);
+    if (peers.length) selected[selected.length-1]=peers[Math.floor(random()*peers.length)];
   }
   return selected.map(item=>item.card);
 }
 
 async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false, signal, onProgress, onDiagnostic,
   resume = false, readVisuals, limit = 3, excludeUrls = [], mode, coverHashes = new Set(),
-  priorCards = new Map(), coverBudget = 12, random = Math.random} = {}) {
+  priorCards = new Map(), coverBudget = 12, attemptedCovers=new Set(), previousComments=[], random = Math.random} = {}) {
   const results = [], candidates = [];
   const planned = mode==="exact" || mode==="explore";
   const covers = [], attempted = new Set(), coverStats = {seen:0,read:0,duplicates:0};
+  const prior=new Set(previousComments.map(normalize)), captions=new Map();
   const canRead = !textOnly && typeof readVisuals === "function";
   limit = Number.isSafeInteger(limit) ? Math.min(6, Math.max(1,limit)) : 3;
   if (planned) limit = Math.min(3,limit);
@@ -538,12 +606,15 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       for (const card of cards.values()) {
         if (!card.clip || attempted.has(card.url)) continue;
         if (priorCards.has(card.url)) {
-          Object.assign(card,priorCards.get(card.url));
+          const cached=priorCards.get(card.url);
+          if (cached.title===card.title) Object.assign(card,cached);
           continue;
         }
-        if (attempted.size>=coverBudget) break;
+        const id=card.url.split("/").pop();
+        if (attemptedCovers.has(id) || attemptedCovers.size>=12 || attempted.size>=coverBudget) continue;
         if (!attempted.size) await progress("正在本机识别搜索结果主图…");
         attempted.add(card.url);
+        attemptedCovers.add(id);
         const target = {kind:"cover",url:card.url,clip:card.clip,position:"主图 "+attempted.size};
         let blocked;
         const validateTarget = async item => {
@@ -568,14 +639,13 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         if (value.duplicate) {
           coverStats.duplicates++;
           card.duplicate=true;
-          priorCards.set(card.url,{duplicate:true});
+          priorCards.set(card.url,{title:card.title,duplicate:true});
           continue;
         }
         const text = typeof value.text==="string" ? value.text.replace(/\s+/gu," ").trim().slice(0,260) : "";
-        if (!text || /@|https?:|[0-9]{7}|抖音号|微信号|手机号|验证码|身份证|住址|账号|密码|凭证|bearer|cookie|secret|token|sessionid|authorization/i
-          .test(text.normalize("NFKC").replace(/[\s-]/gu,""))) continue;
+        if (!text || unsafeExcerpt(text)) continue;
         card.cover=text;
-        priorCards.set(card.url,{cover:text});
+        priorCards.set(card.url,{title:card.title,cover:text});
         covers.push({url:card.url,title:card.title,text});
         coverStats.read++;
       }
@@ -632,7 +702,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         }
         if (!collected && main && data.state === "waiting" && attempt < waits) {
           await progress("正在本机识别作品中的可见文字…");
-          collected = await collectVisuals(page,data,{url,bodyOnly,signal,readVisuals,samePage,max:4});
+          collected = await collectVisuals(page,data,{url,bodyOnly,signal,readVisuals,samePage,max:4,explore:mode==="explore"});
           if (!collected.result || !collected.result.text) return collected;
           continue;
         }
@@ -644,7 +714,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         if (visual && data.result && data.targets?.length) {
           await progress("正在本机识别作品中的可见文字…");
           const current = await collectVisuals(page,data,{url,bodyOnly,signal,readVisuals,samePage,
-            commentsOnly:!!collected,max:5-(collected?.spent || 0)});
+            commentsOnly:!!collected,max:5-(collected?.spent || 0),explore:mode==="explore"});
           if (!current.result) return current;
         }
         if (data.result && collected?.result.visuals)
@@ -692,13 +762,17 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       const data = await visit(searchUrl,true,resume);
       const blocked = stop(data);
       if (blocked) return blocked;
+      if (planned && data.state==="restricted") return finish("restricted","搜索页访问受限，已停止读取。");
       searchState = data.state;
       for (const card of data.cards || []) {
         if (!validWork(card.url) || card.duplicate) continue;
         candidates.push({url:card.url,title:card.title});
       }
       const selected = planned ? rankCards(data.cards || [],term,mode,limit,random) : candidates;
-      for (const card of selected) if (validWork(card.url)) pending.add(card.url);
+      for (const card of selected) if (validWork(card.url)) {
+        pending.add(card.url);
+        captions.set(card.url,card.cover || card.title);
+      }
     }
     if (currentWork) {
       if (!excluded.has(currentWork.split("/").pop())) pending.add(currentWork);
@@ -728,15 +802,20 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       last = data.state;
       const blocked = stop(data);
       if (blocked) return blocked;
-      if (mode==="explore" && data.state==="restricted") return finish("restricted","作品原页访问受限，已停止读取。");
+      if (planned && data.state==="restricted") return finish("restricted","作品原页访问受限，已停止读取。");
       if (data.state === "failed") failed = true;
       if (data.result?.url === url && (data.result.text || data.result.visuals?.length || data.result.comments.length)) {
+        if (mode==="explore" && !bodyOnly) prioritizeDiscussion(data.result,term,captions.get(url),prior);
         results.push(data.result);
         if (!data.result.text && !candidates.some(c => c.url === url)) candidates.push({url,title:""});
         if (expand && data.result.related?.length) {
           expand=false;
           const seen=new Set([...excluded,...queue.slice(0,i+1).map(link=>link.split("/").pop())]);
-          const next=[...data.result.related.slice(0,2).map(r=>r.url),...queue.slice(i+1)];
+          // A weak recommendation on the first hit must not displace
+          // every other directly matching search card.
+          const other=searched && queue.slice(i+1).find(link=>captions.has(link) &&
+            normalize(captions.get(link))!==normalize(captions.get(url)));
+          const next=[...(other?[other]:[]),...data.result.related.slice(0,2).map(r=>r.url),...queue.slice(i+1)];
           queue.splice(i+1);
           for (const link of next) {
             if (!validWork(link)) continue;

@@ -152,4 +152,4 @@ function browserEvidence({results,covers=[]}) {
   }
   return [...works.values()];
 }
-module.exports = {validWork,validQuery,validQueries,browserTask,cleanReport,browserEvidence,followupText,textOnly};
+module.exports = {validWork,validQuery,validQueries,safeTerm,browserTask,cleanReport,browserEvidence,followupText,textOnly};

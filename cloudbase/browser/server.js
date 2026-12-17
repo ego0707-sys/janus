@@ -95,6 +95,8 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         const reply=await read(current,{
           query,urls,mode:j.task.mode,bodyOnly:j.task.bodyOnly,textOnly:j.task.textOnly,signal:j.controller.signal,resume:resumed,
           coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:12-j.seenThisStep,
+          attemptedCovers:j.attemptedCovers,
+          previousComments:[...j.results.values()].flatMap(r=>r.comments.slice(0,5).map(c=>c.text)),
           limit:query || j.task.mode==="explore" ? limit : Math.min(6-j.results.size,urls.length),
           excludeUrls:[...j.results.values()].map(item=>item.url),
           readVisuals:j.task.textOnly ? undefined : async (page,options)=>{
@@ -167,7 +169,8 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         else if (!queries && query && urls.length<=3) steps[0].urls=urls;
         else if (urls.length) steps.unshift({query:"",urls:urls.slice(0,6-terms.length)});
         const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],
-          covers:new Map(),coverHashes:new Set(),priorCards:new Map(),seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},
+          covers:new Map(),coverHashes:new Set(),priorCards:new Map(),attemptedCovers:new Set(),
+          seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},
           controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
         j.expiresAt=Date.now()+ttl;
         j.timer=setTimeout(()=>void stop(j),ttl);

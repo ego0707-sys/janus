@@ -6,9 +6,11 @@ const denied = {ok:false,error:"not_found"};
 const invalid = {ok:false,error:"invalid"};
 const closed = {ok:false,error:"closed"};
 const maxLifetime = 180000;
+const transferLifetime = 15 * 60000;
 const day = 86400000;
 const active = (row,at) => !!row && row.expiresAtMs>at && (row.status==="waiting" || row.status==="decided");
-const ticket = ({id,threadId,runId,url,expiresAtMs}) => ({id,threadId,runId,platform:"douyin",url,expiresAtMs});
+const ticket = ({id,threadId,runId,url,expiresAtMs,transfer}) => ({id,threadId,runId,platform:"douyin",url,expiresAtMs,
+  ...(transfer ? {transfer:true} : {})});
 
 // This is a public work or search on the official site, never the active
 // browser's address, a login page, an authorization challenge or a screenshot.
@@ -57,16 +59,24 @@ function createHandoff({db,now,read,hash,isId,loadTask,notify}) {
     uid:row.uid,id:row.id,status:"closed",desktop:row.desktop,expiresAtMs:row.expiresAtMs,recent:row.recent
   });
 
-  async function open(uid,{desktopKey,threadId,runId,stepQuery,remainingMs=maxLifetime}) {
+  async function open(uid,{desktopKey,threadId,runId,stepQuery,remainingMs=maxLifetime},transfer=false) {
+    // A transfer is a bookmark to an owned turn, not a remote control
+    // session. There is no reader, polling key or login state to migrate.
+    if (transfer) {
+      if (stepQuery!==undefined || desktopKey!==undefined) return invalid;
+      desktopKey=randomBytes(16).toString("hex");
+    }
     if (![desktopKey,threadId,runId].every(isId) || !Number.isSafeInteger(remainingMs) ||
         remainingMs<1 || remainingMs>300000 || (stepQuery!==undefined && !validQuery(stepQuery))) return invalid;
     const desktop=owner(uid,desktopKey), id=randomBytes(16).toString("hex");
-    const until=now()+Math.min(maxLifetime,remainingMs);
+    const until=now()+(transfer ? transferLifetime : Math.min(maxLifetime,remainingMs));
     const result=await db.runTransaction(async tx=>{
       const record=ref(tx,uid), row=await read(record);
       const at=now();
       if (row && row.uid!==uid) return denied;
       if (active(row,at)) {
+        if (transfer && row.transfer && row.runId===runId && row.threadId===threadId)
+          return {ok:true,handoff:ticket(row)};
         if (row.desktop!==desktop) return {ok:false,error:"busy"};
         if (row.threadId!==threadId || row.runId!==runId || row.step!==hash(stepQuery || "")) return {ok:false,error:"conflict"};
         return {ok:true,handoff:ticket(row)};
@@ -80,6 +90,7 @@ function createHandoff({db,now,read,hash,isId,loadTask,notify}) {
       const url=destination(task,stepQuery);
       if (!url) return invalid;
       const next={uid,id,threadId,runId,url,desktop,status:"waiting",expiresAtMs:until,step:hash(stepQuery || ""),
+        ...(transfer ? {transfer:true} : {}),
         recent:[...recent,{at,desktop}]};
       await record.set(next);
       return {ok:true,created:true,handoff:ticket(next)};
@@ -90,16 +101,31 @@ function createHandoff({db,now,read,hash,isId,loadTask,notify}) {
     return {ok:true,handoff,nowMs:now(),pushed};
   }
 
-  async function peek(uid) {
+  async function peek(uid,acceptTransfer) {
     const row=await read(ref(db,uid)), nowMs=now();
-    return {ok:true,nowMs,handoff:row?.uid===uid && row.status==="waiting" && active(row,nowMs) ? ticket(row) : null};
+    return {ok:true,nowMs,handoff:row?.uid===uid && row.status==="waiting" && active(row,nowMs) &&
+      (!row.transfer || acceptTransfer===true) ? ticket(row) : null};
+  }
+
+  async function take(uid,{handoffId,decision}) {
+    if (!isId(handoffId) || !["open","dismiss"].includes(decision)) return invalid;
+    return db.runTransaction(async tx=>{
+      const record=ref(tx,uid), row=await read(record);
+      if (row?.uid!==uid || !row.transfer || row.id!==handoffId) return denied;
+      if (!active(row,now())) return closed;
+      const task=decision==="open" && await loadTask(tx,uid,row.threadId,row.runId);
+      await record.set(clear(row));
+      if (decision==="dismiss") return {ok:true};
+      if (!task || !destination(task) || !active(row,now())) return closed;
+      return {ok:true,threadId:row.threadId,runId:row.runId};
+    });
   }
 
   async function decide(uid,{handoffId,decision}) {
     if (!isId(handoffId) || !["resume","skip"].includes(decision)) return invalid;
     return db.runTransaction(async tx=>{
       const record=ref(tx,uid), row=await read(record);
-      if (row?.uid!==uid || row.id!==handoffId) return denied;
+      if (row?.uid!==uid || row.id!==handoffId || row.transfer) return denied;
       if (!active(row,now()) || row.status!=="waiting") return closed;
       // The phone asks for a recheck. It cannot certify login or save a result.
       await record.update({status:"decided",decision});
@@ -137,7 +163,9 @@ function createHandoff({db,now,read,hash,isId,loadTask,notify}) {
   async function dispatch(uid,event) {
     switch(event.action) {
       case "handoffOpen": return open(uid,event);
-      case "handoffPeek": return peek(uid);
+      case "handoffTransfer": return open(uid,event,true);
+      case "handoffTake": return take(uid,event);
+      case "handoffPeek": return peek(uid,event.acceptTransfer);
       case "handoffDecide": return decide(uid,event);
       case "handoffCancel": return desktop(uid,event,true);
       case "handoffPoll": return desktop(uid,event,false);

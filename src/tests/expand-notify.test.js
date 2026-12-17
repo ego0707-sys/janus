@@ -12,7 +12,7 @@ const url="https://www.douyin.com/search/%E6%B5%8B%E8%AF%95";
 const task={id,threadId,runId,platform:"douyin",url,expiresAtMs:95000};
 const packet={ok:true,nowMs:5000,handoff:task};
 const tick=async()=>{ for(let i=0;i<4;i++) await new Promise(resolve=>setImmediate(resolve)); };
-function page({phone=false,hash="#expand",reply=()=>({ok:true}),ios=false}={}) {
+function page({phone=false,hash="#expand",reply=()=>({ok:true}),ios=false,continueReview}={}) {
   const events={},store=new Map(),elements=new Map(),timers=new Map();
   const calls=[],writes=[],grants=[];
   const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
@@ -46,7 +46,7 @@ function page({phone=false,hash="#expand",reply=()=>({ok:true}),ios=false}={}) {
     setInterval(){return 1;},clearInterval(){}};
   vm.runInNewContext(script,ctx);
   const api=win.createExpandNotify({call:data=>{calls.push(JSON.parse(JSON.stringify(data)));return reply(data);},
-    openLogin(){events.login=true;},closeInbox(){}});
+    openLogin(){events.login=true;},closeInbox(){},continueReview});
   const press=action=>events["expand-alertsclick"]({target:{closest:()=>({dataset:{alert:action}})}});
   return {api,calls,writes,events,grants,store,timers,press,doc,actions:()=>el("expand-alerts-actions").nodes,
     title:()=>el("expand-alerts-title").textContent,dialog:()=>el("expand-alerts").open,
@@ -55,6 +55,49 @@ function page({phone=false,hash="#expand",reply=()=>({ok:true}),ios=false}={}) {
       timers.delete(fn);await fn();await tick();
     }};
 }
+
+test("transfer stays open when the sending tab closes and the phone opens only the assigned turn",async()=>{
+  const data={...packet,handoff:{...task,transfer:true,expiresAtMs:905000}};
+  const source=page({reply:()=>data});
+  source.api.setUser("one");
+  assert((await source.api.transfer({threadId,runId,secret:"unused"})).ok);
+  assert.deepEqual(source.calls,[{action:"handoffTransfer",threadId,runId}]);
+  assert.match(source.title(),/已发送/);
+  source.api.setUser("");
+  assert.equal(source.calls.length,1);
+  const opened=[];
+  const phone=page({phone:true,continueReview:arg=>!!opened.push(JSON.stringify(arg)),reply:d=>
+    d.action==="handoffPeek"?data:{ok:true,threadId,runId}});
+  phone.api.setUser("one");await tick();
+  assert.deepEqual(phone.calls[0],{action:"handoffPeek",acceptTransfer:true});
+  assert.match(phone.title(),/这台设备/);
+  assert(!phone.actions().some(a=>a.href));
+  phone.press("resume");phone.press("open");phone.press("open");await tick();
+  assert.deepEqual(phone.calls.slice(1),[{action:"handoffTake",handoffId:id,decision:"open"}]);
+  assert.deepEqual(opened.map(x=>JSON.parse(x)),[{threadId,runId}]);
+  assert.equal(phone.store.size,0);
+  assert(!phone.dialog());
+});
+
+test("a stale transfer cannot navigate after sign-out",async()=>{
+  let release;
+  const p=page({phone:true,continueReview:()=>assert.fail("stale navigation"),reply:d=>
+    d.action==="handoffPeek"?{...packet,handoff:{...task,transfer:true}}:new Promise(r=>{release=r;})});
+  p.api.setUser("one");await tick();
+  p.press("open");p.api.setUser("");release({ok:true,threadId,runId});await tick();
+  assert(!p.dialog());
+});
+
+test("phone can stop a paused desktop check and continue locally without confirming login",async()=>{
+  const opened=[];
+  const p=page({phone:true,continueReview:arg=>!!opened.push(arg.runId),reply:d=>d.action==="handoffPeek"?packet:{ok:true}});
+  p.api.setUser("one");await tick();
+  assert(p.actions().some(b=>b.dataset.alert==="switch"));
+  p.press("switch");await tick();
+  assert.deepEqual(p.calls.at(-1),{action:"handoffDecide",handoffId:id,decision:"skip"});
+  assert.deepEqual(opened,[runId]);
+  assert(!p.dialog());
+});
 
 test("login handoff forwards no reader token or report and the original tab rechecks only once",async()=>{
   const answers=[];

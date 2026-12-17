@@ -2217,6 +2217,11 @@
     .ex-browser a.ex-douyin-open { background: #292827; color: #fff; text-decoration: none; }
     .ex-browser a.ex-douyin-open:hover { background: #0c0b0a; color: #fff; }
     .ex-browser [data-ex="browser-collect"] { border: 1px solid #d5ccbf; background: transparent; }
+    .ex-browser [data-ex="browser-station"] { min-height:44px; font-weight:550; }
+    .ex-browser[data-target] { outline:2px solid #967853; outline-offset:3px; }
+    .ex-station .ex-relation { margin-bottom:5px; }
+    .ex-station .ex-quote + small { margin-top:11px; }
+    .ex-station .ex-links [data-ex="station-view"] { padding-inline:0; color:#5f4233; text-decoration:underline; }
     .ex-browser .ex-douyin-options { margin: 4px 0; }
     .ex-browser .ex-douyin-options summary { font-size: 13px; font-weight: 500; }
     .ex-douyin-options a { display: inline-block; padding: 6px 0; margin-right: 14px; max-width: 100%; }
@@ -2328,6 +2333,9 @@
     #ex-collect .ex-dialog-actions { margin-top:14px; justify-content:flex-end; flex-wrap:wrap; }
     #ex-collect .ex-dialog-actions button { min-height:42px; margin:0; padding:8px 15px; }
     #ex-collect-preview figure { margin:10px 0; position:relative; }
+    #ex-collect-preview figcaption { margin-top:8px; }
+    #ex-collect-preview select { padding:7px; color:inherit; font:inherit; border:1px solid var(--rule); border-radius:8px; background:white; }
+    #ex-collect-preview label { display:flex; align-items:center; gap:9px; }
     #ex-collect-preview img { display:block; width:100%; max-height:40vh; object-fit:contain; background:#efece6; border-radius:10px; }
     #ex-collect-preview button { position:absolute; top:4px; right:4px; background:#fff; box-shadow:0 1px 5px #0002; }
     #ex-collect-ack { display:flex; align-items:flex-start; gap:8px; line-height:1.5; margin:10px 0; }
@@ -2513,7 +2521,7 @@
         <h2 class="inbox-title" id="inbox-title">消息通知</h2>
         <button type="button" class="inbox-close" data-close-inbox>关闭</button>
       </div>
-      <button id="expand-alerts-link" type="button" aria-haspopup="dialog">站内核查登录提醒<small id="expand-alerts-state">设置 ›</small></button>
+      <button id="expand-alerts-link" type="button" aria-haspopup="dialog">站内核查提醒<small id="expand-alerts-state">查看 ›</small></button>
     </div>
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
@@ -2536,7 +2544,7 @@
     </div>
   </div>
   <button type="button" class="notify-opt" id="notify-opt" hidden>页面在后台时也提醒</button>
-  <script src="./expand-notify.js"></script>
+  <script src="./expand-notify.js?v=station1"></script>
   <script src="./expand-tab-capture.js"></script>
   <script>
     const IMAGES = __IMAGES__;
@@ -4254,7 +4262,7 @@
     function inboxItemsHtml() {
       if (noticesError) return `<div class="inbox-empty">${esc(noticesError)}</div>`;
       if (!noticesReady) return `<div class="inbox-empty">正在读取</div>`;
-      if (!notices.length) return `<div class="inbox-empty">暂无通知</div>`;
+      if (!notices.length) return `<div class="inbox-empty">暂无其他通知</div>`;
       return notices.map((n) => {
         const typeClass = n.type === "sample" ? "is-sample" : "is-clue";
         const typeLabel = n.type === "sample" ? "新样本" : "新线索";
@@ -4333,6 +4341,7 @@
       loginOpen = false;
       inboxOpen = true;
       syncOverlays();
+      window.expandAlerts?.checkInbox?.();
       if (currentUser && cbApp) {
         fetchNotices().then((rows) => {
           if (currentUser && profileUid === currentUser.uid) applyNoticeRows(rows);
@@ -5175,6 +5184,7 @@
         old: null, oldMessages: [], breaks: [], memoryOnly:false, key: "", drafts: new Map(), active: null, messages: [],
         sending: false, loading: false, reading: false, restoring: false, retry: "", historyError: "",
         pending: false, fold: false, preview: null, review: null, collect:null, browser:null, browserFollowup:false,
+        stationReview:false, station:null, targetReview:null,
         listBefore: 0, messagesBefore: 0, listing: false, paging: false, threadMenu:null, manage:null
       });
       let s = personal("");
@@ -5217,6 +5227,7 @@
       function clearPreview() {
         s.preview = null;
         s.evidence = null;
+        s.station = null;
         const lightbox = $("lightbox");
         if (lightbox?.hasAttribute("data-ex-local")) {
           lightbox.classList.remove("show");
@@ -5226,6 +5237,7 @@
       }
       function leave() {
         clearTimeout(timer);
+        s.targetReview=null;
         delete draft().searchUploadedImages;
         closeThreadMenu();
         dismissManage(true);
@@ -5302,10 +5314,12 @@
             <dialog class="ex-dialog" id="ex-collect" aria-labelledby="ex-collect-title" aria-describedby="ex-collect-help">
               <div class="ex-dialog-head"><h2 id="ex-collect-title">带回抖音结果</h2>${btn("collect-close","close","关闭")}</div>
               <p class="ex-subject" id="ex-collect-help"></p>
-              <label for="ex-collect-link">作品链接</label>
-              <input class="ex-search" id="ex-collect-link" type="text" autocomplete="off" maxlength="2048" placeholder="粘贴作品链接或抖音分享文案">
-              <label for="ex-collect-text">公开摘录</label>
-              <textarea class="ex-search" id="ex-collect-text" autocomplete="off" maxlength="2000"></textarea>
+              <div id="ex-collect-manual">
+                <label for="ex-collect-link">作品链接</label>
+                <input class="ex-search" id="ex-collect-link" type="text" autocomplete="off" maxlength="2048" placeholder="粘贴作品链接或抖音分享文案">
+                <label for="ex-collect-text">公开摘录</label>
+                <textarea class="ex-search" id="ex-collect-text" autocomplete="off" maxlength="2000"></textarea>
+              </div>
               <div id="ex-collect-media">
                 <div class="ex-collect-tools">
                   <button type="button" data-ex="collect-file" id="ex-collect-choose">选择截图</button>
@@ -5702,6 +5716,7 @@
         // Only the enabled ID list authorizes a submission. Extra options are display-only.
         s.autoSearch = cap.searchMode === "auto";
         s.browserFollowup = s.autoSearch && cap.browserFollowup === true;
+        s.stationReview = s.autoSearch && cap.stationReview === true;
         s.models = [...new Set(rows(cap.models).filter(modelId))];
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
@@ -5728,9 +5743,9 @@
         const n = epoch, request = ++modelRequest;
         const cap = await call("capabilities");
         if (!valid(n) || request !== modelRequest || s.sending || !cap.ok || cap.version !== "expand-v1") return;
-        const followup = s.browserFollowup;
+        const followup = s.browserFollowup, station = s.stationReview;
         configureModels(cap, false);
-        if (followup !== s.browserFollowup) return transcript();
+        if (followup !== s.browserFollowup || station !== s.stationReview) return transcript();
         updateControls();
       }
       function modelMenu(old) {
@@ -5765,7 +5780,7 @@
           b.title = !newOK && s.ready ? "新对话暂不可用" : "新对话";
         });
         shell.querySelectorAll('[data-ex="remove"],[data-ex="unpick"],[data-ex="detach-source"]').forEach(b => { b.disabled = !s.ready || locked(); });
-        shell.querySelectorAll('.ex-actions button,[data-ex="browser-follow"],[data-ex="browser-collect"]').forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
+        shell.querySelectorAll('.ex-actions button,[data-ex="browser-follow"],[data-ex="browser-collect"],[data-ex="browser-station"],[data-ex="browser-transfer"]').forEach(b => { b.disabled = !s.ready || locked() || s.pending; });
         const usingReport = !!d.continuation?.useBrowserReport;
         const allowSearch = canSearchUploads(d);
         const consent = $("ex-image-search");
@@ -5839,6 +5854,7 @@
         if (s.preview?.loading && s.preview.key === key) return;
         const [runId, raw] = key.split(":"), index = Number(raw), n = epoch;
         if (!runId || !Number.isSafeInteger(index) || index < -1 || index > 2 || key!==runId+":"+index) return;
+        if (index<0 && s.messages.some(m=>member(m) && m.runId===runId && m.stationReview)) return;
         if (index >= 0 && !ownsEvidence(runId,index)) return;
         const preview = { key, loading:true, images:[] };
         s.preview = preview;
@@ -6101,7 +6117,7 @@
         const links = report.candidates.map(c => `<section>${link(c.url,c.title || "查看候选作品")}<small>仅有链接，内容待核</small></section>`);
         return `<div class="ex-browser-list" tabindex="0" role="region" aria-label="抖音候选作品">${pages.join("")}${covers.join("")}${links.join("")}</div>`;
       }
-      function officialDouyin(task, action, login) {
+      function officialDouyin(task, action, login, station) {
         // Native links open one explicit target. No session, local helper,
         // turn identifier or storage access is needed for navigation.
         const terms = task.queries || (task.query ? [task.query] : []);
@@ -6118,7 +6134,7 @@
           ${others.map(({href,label})=>`<a ${attrs(href)}>${esc(label)}</a>`).join("")}</details>` : "";
         return `<div class="ex-douyin-row">
           <a class="ex-douyin-open" ${attrs(first.href)} aria-label="打开抖音，${esc(first.label)}（新标签页）">打开抖音</a>
-          ${action("collect","带回结果")}<small>${esc(first.label)}</small></div>
+          ${station ? action("station","巡查截图") : ""}${action("collect","带回结果")}<small>${esc(first.label)}</small></div>
           ${more}<small>${login ? "此链接仅供手动查看。" : "如需登录，请在抖音官网操作。"}登录状态不会同步给助手，带回的结果仍待核实。</small>`;
       }
       function browserHtml(m) {
@@ -6132,7 +6148,7 @@
         const action = (name,label,primary=false) =>
           `<button type="button" class="${primary ? "ex-browser-primary" : ""}" data-ex="browser-${name}" data-value="${m.runId}">${label}</button>`;
         const official = task && !job?.cancelling && (job?.offline || report?.status !== "running") ?
-          officialDouyin(task,action,report?.status === "login") : "";
+          officialDouyin(task,action,report?.status === "login",stationModel(m,task)) : "";
         let status = "", hint = "", actions = "";
         if (saved) {
           status = browserStatus[saved.status] + " · 已保存";
@@ -6172,7 +6188,9 @@
           report?.status === "done" ? "未返回候选作品。" : "";
         const terms = report?.queries || (official ? [] : task?.queries || (task?.query ? [task.query] : []));
         const stats = report?.coverStats;
-        return `<section class="ex-browser" aria-label="抖音站内核查">
+        if (official && !saved && report?.status!=="login" && s.stationReview && typeof window.expandAlerts?.transfer==="function")
+          actions+=action("transfer","换设备继续");
+        return `<section class="ex-browser" id="ex-browser-${m.runId}" tabindex="-1" aria-label="抖音站内核查">
           <header><strong>抖音站内核查</strong><small role="status">${status}</small></header>
           ${official}
           ${terms.length ? `<small>${report?.queries ? "实际检索词" : "检索词"} · ${esc(terms.join("、"))}</small>` : ""}
@@ -6196,6 +6214,52 @@
       }
       const browserIds = ({runId,threadId,clientId}) => ({runId,threadId,clientId});
       const browserTurn = runId => s.messages.find(m => !member(m) && m.runId === runId);
+      function stationModel(m,task) {
+        if (!s.stationReview || !task || task.textOnly || !discovery(m)) return;
+        const q=s.messages.find(r=>member(r) && r.runId===m.runId);
+        const id=m.requestedModel || q?.model, version=m.requestedVersion || q?.requestedVersion;
+        const option=s.options.get(id);
+        if (!s.models.includes(id) || !option?.web || !option.vision ||
+            (version && option.model && version!==option.model)) return;
+        return {id,...option};
+      }
+      // The alert carries identifiers only. Re-open the member's conversation
+      // through the normal owner-scoped get call, including earlier pages.
+      async function locateReview({threadId,runId}) {
+        if (!s.stationReview || !valid(epoch)) return notice("当前服务不支持跨设备核查。");
+        if (s.active?.id!==threadId || legacy() || !browserTurn(runId) || !$("ex-browser-"+runId))
+          await select(s.threads.find(t=>!t.legacy && t.id===threadId) || {id:threadId});
+        const n=epoch;
+        const here=()=>valid(n) && s.active?.id===threadId && !openingHistory();
+        while (here() && !browserTurn(runId) && s.messagesBefore) {
+          const before=s.messagesBefore;
+          await earlierMessages();
+          if (before===s.messagesBefore) break;
+        }
+        if (!here()) return;
+        const card=$("ex-browser-"+runId);
+        if (!card || !browserTask(browserTurn(runId))) return notice("找不到这次核查，请重新打开原对话。");
+        $("ex-shell").classList.remove("ex-drawer");
+        $("ex-main").inert=false;
+        card.focus({preventScroll:true});
+        card.scrollIntoView?.({block:"center"});
+        card.setAttribute("data-target","");
+        setTimeout(()=>card.removeAttribute("data-target"),2400);
+      }
+      function continueReview({threadId,runId}={}) {
+        if (!browserId(threadId) || !browserId(runId) || !currentUser?.uid || currentUser.uid!==s.uid ||
+            s.review || s.collect || s.manage || s.sending || s.reading ||
+            (s.browser && s.browser.threadId!==threadId && (!s.browser.released || canSaveBrowser(s.browser.report)))) return false;
+        const target={threadId,runId};
+        if (valid(epoch) && s.ready) {
+          if (!s.stationReview) return false;
+          void locateReview(target);
+        } else {
+          s.targetReview=target;
+          if (!expandPath() || !$("ex-shell")) goExpand("expand");
+        }
+        return true;
+      }
       const browserPrompt = "根据已保存的站内核查材料继续扩线，沿新发现的表达查找并核实其他公开样本";
       function browserFollowIssue(ref) {
         const m = browserTurn(ref.runId), option = selectedModel();
@@ -6349,32 +6413,48 @@
         for (const id of ["link","text","file"]) $("ex-collect-"+id).value = "";
         $("ex-collect-preview").innerHTML = "";
         $("ex-collect-safe").checked = false;
+        $("ex-collect-safe").disabled = false;
         $("ex-collect-ack").hidden = true;
         $("ex-collect-status").textContent = "";
       }
-      function openCollect(m,task) {
+      const shotKinds={search:"搜索页",work:"作品",comments:"评论区"};
+      const allowedShot=(k,task)=>Object.hasOwn(shotKinds,k) &&
+        (k!=="comments" || !task.bodyOnly) && (k!=="search" || !!task.query);
+      function openCollect(m,task,station=false) {
         if (locked() || s.pending || s.review) return notice("请等本轮结束后再带回结果。");
-        if (occupied(draft())) return notice("请先处理输入框中的草稿，避免覆盖已有内容。");
-        const media = !task.textOnly && canAttach();
+        if (!station && occupied(draft())) return notice("请先处理输入框中的草稿，避免覆盖已有内容。");
+        const model=station && stationModel(m,task);
+        if (station && !model) return;
+        const media = station || (!task.textOnly && canAttach());
         const capture = media && !!window.expandTabCapture?.available();
-        s.collect = {threadId:s.active.id, runId:m.runId, epoch, task, media, capture, images:[]};
+        s.collect = {threadId:s.active.id, runId:m.runId, epoch, task, media, capture, images:[],station,model};
+        $("ex-collect-title").textContent=station?"巡查抖音截图":"带回抖音结果";
+        $("ex-collect-manual").hidden=station;
+        $("ex-collect-add").textContent=station?"确认并巡查":"加入草稿";
         $("ex-collect-media").hidden = !media;
         $("ex-collect-capture").hidden = !capture;
         $("ex-collect-help").textContent = (media ? "链接、摘录或截图任选一项。" :
           task.textOnly ? "本轮只看文字，请粘贴链接或摘录。" : "当前模型只读文字，请粘贴链接或摘录。") +
           (task.bodyOnly ? "仅带回作品正文，不含评论。" : "") + "确认发送后才会提交核实。";
         $("ex-collect-text").placeholder = task.bodyOnly ? "粘贴作品正文" : "粘贴作品文案或公开评论";
+        if (station) $("ex-collect-help").textContent="为每张截图选择类型。"+
+          (task.bodyOnly?"本轮只看正文，请勿添加评论。":"")+"确认后将截图发送给原模型 "+
+          (model.displayModel || model.label)+"，结果保存在本对话中。不会以图搜图。";
         $("ex-collect-tip").textContent = (capture ? "截取时只选已登录的抖音结果标签页，取一张图后停止共享。" : "") +
           "也可直接粘贴截图，最多 3 张，共 2 MB。";
         collectBusy(false);
         $("ex-collect").showModal();
-        $("ex-collect-link").focus();
+        $(station?"ex-collect-choose":"ex-collect-link").focus();
       }
       function currentCollect(c) {
         return s.collect === c && valid(c.epoch) && s.active?.id === c.threadId && !!browserTask(browserTurn(c.runId));
       }
       function collectBusy(busy) {
         s.collect.busy = busy;
+        if (s.collect.station) {
+          $("ex-collect-preview").querySelectorAll("input,select,button").forEach(el=>{el.disabled=busy;});
+          $("ex-collect-safe").disabled=busy;
+        }
         $("ex-collect-add").disabled = busy;
         $("ex-collect-choose").disabled = $("ex-collect-capture").disabled = busy || s.collect.images.length >= 3;
       }
@@ -6382,17 +6462,44 @@
         $("ex-collect-status").textContent = text;
       }
       function collectPreview() {
+        const c=s.collect;
+        c.requestId="";
+        const choices=img=>Object.entries(shotKinds).filter(([k])=>allowedShot(k,c.task))
+          .map(([k,label])=>`<option value="${k}"${img.kind===k?" selected":""}>${label}</option>`).join("");
+        const info=(img,i)=>c.station ? `<figcaption>
+          <label>截图 ${i+1}<select data-shot-kind="${i}">${choices(img)}</select></label>
+          <input class="ex-search" type="url" autocomplete="off" maxlength="2048" id="ex-shot-url-${i}"
+            data-shot-url="${i}" value="${esc(img.url || "")}" aria-label="截图 ${i+1} 对应的作品链接"
+            placeholder="这张图的抖音作品长链接（可选）" ${img.kind==="search"?"hidden":""}>
+          </figcaption>` : "";
         $("ex-collect-preview").innerHTML = s.collect.images.map((img,i)=>
           '<figure><img alt="待检查截图 ' + (i+1) + '" src="' + esc(img.data) + '">' +
-          btn("collect-remove","close","移除截图 "+(i+1),"ex-icon",i) + '</figure>').join("");
+          btn("collect-remove","close","移除截图 "+(i+1),"ex-icon",i) + info(img,i) + '</figure>').join("");
         $("ex-collect-ack").hidden = !s.collect.images.length;
         $("ex-collect-safe").checked = false;
         collectStatus("");
       }
+      function collectInput(e) {
+        const c=s.collect;
+        if (!c || c.busy) return;
+        collectStatus("");
+        if (!c.station || !e?.target?.dataset) return;
+        const {shotKind,shotUrl}=e.target.dataset, i=Number(shotKind ?? shotUrl), img=c.images[i];
+        if (!img) return;
+        if (shotKind!==undefined) {
+          img.kind=e.target.value;
+          const link=$("ex-shot-url-"+i);
+          link.hidden=img.kind==="search";
+          if (link.hidden) img.url=link.value="";
+        } else img.url=e.target.value;
+        $("ex-collect-safe").checked=false;
+        c.requestId="";
+      }
       async function collectImages(files) {
         const c = s.collect;
         if (!c || !currentCollect(c) || c.busy) return;
-        if (!c.media || !canAttach()) return collectStatus("本轮只支持链接和摘录。");
+        if (!c.media || !(c.station ? stationModel(browserTurn(c.runId),c.task) : canAttach()))
+          return collectStatus("本轮只支持链接和摘录。");
         if (c.images.length >= 3) return collectStatus("请先移除一张截图。");
         collectBusy(true);
         try {
@@ -6407,7 +6514,7 @@
           if (error) return collectStatus(error);
           const images = await readImages(files);
           if (!currentCollect(c)) return;
-          c.images.push(...images);
+          c.images.push(...(c.station ? images.map(img=>({...img,kind:c.task.query?"search":"work",url:""})) : images));
           collectPreview();
         } catch (e) {
           if (currentCollect(c)) collectStatus(e?.code === "cancelled" ? "已取消截取，可直接粘贴截图。" :
@@ -6417,8 +6524,61 @@
           if (currentCollect(c)) collectBusy(false);
         }
       }
+      function stationUrl(value) {
+        const match=value.match(/^(https:\/\/www\.douyin\.com\/(?:video|note)\/(\d{10,22}))\/?(?:[?#][^\s\\]*)?$/);
+        if (!match || value.length>2048) return "";
+        const query=new URL(value).searchParams;
+        if (["modal_id","aweme_id","item_id"].some(k=>query.getAll(k).some(id=>id!==match[2]))) return "";
+        return match[1];
+      }
+      // Station review has its own request and retry key. Never send text,
+      // uploads, image-search consent or a pending continuation from the draft.
+      async function submitStation(c) {
+        const task=browserTask(browserTurn(c.runId)), model=stationModel(browserTurn(c.runId),task);
+        if (!model || model.id!==c.model.id || model.revision!==c.model.revision ||
+            task.bodyOnly!==c.task.bodyOnly || locked() || s.pending)
+          return collectStatus("对话或原模型配置有变化，请重新打开本轮核查。");
+        if (!c.images.length || c.images.length>3 || c.images.some(img=>!validImage(img.data)))
+          return collectStatus("请添加 1 至 3 张抖音截图。");
+        if (new Set(c.images.map(img=>img.data)).size!==c.images.length)
+          return collectStatus("截图有重复，请移除相同的图片。");
+        const shots=[];
+        for (const [i,img] of c.images.entries()) {
+          if (!allowedShot(img.kind,task))
+            return collectStatus("请检查截图 "+(i+1)+" 的类型。");
+          const value=img.url.trim(), url=stationUrl(value);
+          if (value && (!url || img.kind==="search")) return collectStatus("请检查截图 "+(i+1)+" 的作品长链接，或留空。");
+          shots.push({kind:img.kind,...(url?{url}:{})});
+        }
+        if (!$("ex-collect-safe").checked) return collectStatus("请检查截图，确认没有登录信息或个人隐私。");
+        c.requestId ||= crypto.randomUUID();
+        c.submitting=s.sending=true;
+        collectBusy(true);
+        updateControls();
+        collectStatus("正在提交截图…");
+        const data=await call("submit",{
+          threadId:c.threadId,requestId:c.requestId,continueRunId:c.runId,sourceIndex:-1,
+          model:model.id,...(model.revision?{modelRevision:model.revision}:{}),searchWeb:"auto",
+          text:"巡查抖音截图，筛选值得追查的线索",images:c.images.map(img=>img.data),stationReview:{shots}
+        });
+        if (s.collect!==c || !valid(c.epoch)) return;
+        c.submitting=s.sending=false;
+        collectBusy(false);
+        updateControls();
+        if (!data.ok || data.thread?.id!==c.threadId) {
+          if (data.error==="model_changed") void refreshModels();
+          return collectStatus(Object.hasOwn(submitErrors,data.error)?submitErrors[data.error]:"截图提交未确认，可保留本次内容重试。");
+        }
+        closeCollect();
+        clearPreview();
+        notice();
+        apply(data,false,true);
+        syncDraft();
+        poll(c.epoch);
+      }
       function collectAction(a,v) {
         const c = s.collect;
+        if (c.submitting) return;
         if (a === "collect-close" || !currentCollect(c)) return closeCollect();
         if (c.busy) return;
         if (a === "collect-file" && c.media) return $("ex-collect-file").click();
@@ -6429,6 +6589,7 @@
           return collectBusy(false);
         }
         if (a !== "collect-add") return;
+        if (c.station) return void submitStation(c);
         const raw = $("ex-collect-link").value.trim(), link = collectedUrl(raw);
         const excerpt = $("ex-collect-text").value.trim();
         if (raw && !link) return collectStatus("请粘贴一条抖音作品链接或官方分享短链接。");
@@ -6466,6 +6627,15 @@
         const m = browserTurn(runId), task = browserTask(m);
         if (name === "follow") return followBrowser(m);
         if (name === "collect" && task) return openCollect(m,task);
+        if (name === "station" && stationModel(m,task)) return openCollect(m,task,true);
+        if (name === "transfer" && !m.browserReport && s.stationReview && task && !s.pending && !locked() &&
+            typeof window.expandAlerts?.transfer==="function") {
+          const n=epoch;
+          let result;
+          try { result=await window.expandAlerts.transfer({threadId:s.active.id,runId}); } catch {}
+          if (valid(n) && !result?.ok) notice("换设备提醒未发出，请稍后重试。");
+          return;
+        }
         if (!task || m.browserReport) return;
         const job = s.browser, threadId = s.active.id;
         if (name === "start") {
@@ -6515,6 +6685,88 @@
           }
           transcript();
         }
+      }
+
+      // The service discards blocked screenshots. Its imageIndex refers to the
+      // retained upload array, while shotIndex always refers to the input order.
+      function stationRows(m) {
+        const review=m?.stationReview, q=s.messages[s.messages.indexOf(m)-1];
+        if (!review || !["done","partial","restricted","failed"].includes(review.status) ||
+            !valid(epoch) || legacy() || !browserId(s.active?.id) || !browserId(m.runId) || !q || !member(q) ||
+            q.runId!==m.runId || !Array.isArray(q.stationReview?.shots) || m.browserTask?.textOnly) return [];
+        const shots=q.stationReview.shots;
+        if (!shots.length || shots.length>3) return [];
+        const kinds={search:"candidate",work:"work",comments:"comment"};
+        const items=rows(review.items).slice(0,36);
+        let kept=0;
+        return shots.flatMap((meta,i)=>{
+          if (!Object.hasOwn(shotKinds,meta?.kind) || (meta.kind==="comments" && m.browserTask?.bodyOnly)) return [];
+          const checks=rows(review.checks).filter(v=>v.shotIndex===i);
+          if (checks.length!==1 || !Object.hasOwn(labels,checks[0].status)) return [];
+          const {status,reason}=checks[0];
+          const visible=["done","partial"].includes(review.status) && ["hit","miss"].includes(status);
+          const slot=meta.imageIndex;
+          const picture=visible && q.hasImage===true && Number.isSafeInteger(slot) && slot===kept &&
+            shots.filter(t=>t?.imageIndex===slot).length===1;
+          if (visible && Number.isSafeInteger(slot)) kept++;
+          const excerpts=visible && status==="hit" ? items.filter(v=>v.shotIndex===i && v.kind===kinds[meta.kind] &&
+            typeof v.text==="string" && v.text.trim() && v.text.length<=260).slice(0,12) : [];
+          const url=meta.kind!=="search" && postUrl(meta.url) && excerpts.some(v=>v.url===meta.url) ? meta.url : "";
+          const exact=v=>!!review.query && v.text.includes(review.query);
+          excerpts.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+          return [{i,kind:meta.kind,status,reason:browserText(reason,200),slot,picture,excerpts,url,
+            rank:excerpts.some(exact)?0:excerpts.length?1:2}];
+        }).sort((a,b)=>a.rank-b.rank);
+      }
+      async function loadStation(m,shotIndex) {
+        const allowed=stationRows(m).filter(r=>r.picture);
+        if (!allowed.length || (shotIndex!==undefined && !allowed.some(r=>r.i===shotIndex))) return;
+        const n=epoch, entry=s.station={threadId:s.active.id,runId:m.runId,latest:s.messages.at(-1)?.runId,images:[],loading:true};
+        const data=await call("attachments",{runId:m.runId,evidence:false});
+        if (!valid(n) || s.station!==entry || s.active?.id!==entry.threadId) return;
+        entry.loading=false;
+        const current=stationRows(m).filter(r=>r.picture);
+        if (data.ok && Array.isArray(data.images) && data.images.length===current.length)
+          entry.images=data.images.map(v=>validImage(v)?v:"");
+        transcript();
+        const target=current.find(r=>r.i===shotIndex);
+        if (target) showPhoto(entry.images[target.slot]);
+      }
+      function stationPhoto(key) {
+        const match=/^([a-f0-9]{32}):([012])$/.exec(key);
+        if (!match || locked() || !valid(epoch)) return;
+        const m=browserTurn(match[1]), row=stationRows(m).find(r=>r.i===Number(match[2]) && r.picture);
+        if (!row) return;
+        const cached=s.station?.runId===m.runId && s.station.threadId===s.active.id && s.station;
+        if (cached?.images?.[row.slot]) return showPhoto(cached.images[row.slot]);
+        if (!cached?.loading) void loadStation(m,row.i);
+      }
+      function stationHtml(m) {
+        const groups=stationRows(m);
+        if (!groups.length) return "";
+        const cache=s.station?.runId===m.runId && s.station.threadId===s.active.id && s.station;
+        const count=groups.reduce((n,r)=>n+r.excerpts.length,0);
+        const title=count ? "筛出 "+count+" 条待复核内容" :
+          ({restricted:"截图受限，无法核查",failed:"未能读清截图",partial:"未读完全部截图，暂未找到相关文字",
+            done:"这组截图中未找到相关文字"})[m.stationReview.status];
+        const quote=v=>`<small>${esc(browserText(v.position,60))}</small><p class="ex-quote">${esc(v.text)}</p>`;
+        const cards=groups.map(({i,kind,excerpts,url,picture,slot,status,reason})=>{
+          const label="截图 "+(i+1)+" · "+shotKinds[kind], image=picture && cache?.images?.[slot];
+          const key=m.runId+":"+i;
+          const shot=image ? `<button type="button" class="ex-shot" data-ex="station-view" data-value="${key}"
+            aria-label="放大${label}"><img alt="${label}" src="${image}"></button>` : "";
+          const rest=excerpts.slice(2);
+          return `<figure class="ex-expression${image?" has-image":""}">${shot}<figcaption>
+            <div class="ex-relation"><b>${excerpts.length?"来源待核":status==="hit"?"已核读":labels[status]}</b>${label}</div>
+            ${excerpts.slice(0,2).map(quote).join("")}
+            ${excerpts[0]?.reason?`<small>${esc(browserText(excerpts[0].reason,140))}</small>`:""}
+            ${rest.length?`<details><summary>其他摘录 · ${rest.length}</summary>${rest.map(quote).join("")}</details>`:""}
+            ${reason && !excerpts.length?`<p>${esc(reason)}</p>`:reason?.includes("独立核读未确认")?"<small>两次读图未能确认原句，请以原图为准。</small>":""}
+            <div class="ex-links">${url?link(url,"查看对应作品"):""}
+              ${picture && !image?`<button type="button" data-ex="station-view" data-value="${key}" ${cache?.loading?"disabled":""}>${cache?.loading?"正在读取截图…":cache?"重试读取截图":"查看截图"}</button>`:""}</div>
+          </figcaption></figure>`;
+        }).join("");
+        return `<section class="ex-findings ex-station" aria-label="截图巡查结果"><h3>${title}</h3>${cards}</section>`;
       }
 
       const sourceRows = m => Array.isArray(m.sources) ?
@@ -6933,13 +7185,14 @@
             ${keys.map(c => `<div class="ex-ref">${icon("folder")}${ref(c.id)}</div>`).join("")}
             <div class="ex-preserve">${esc(textOf(m))}</div>
             ${thumbs.length ? `<details><summary>查看目录截图</summary>${thumbs.map(thumb).join("")}</details>` : ""}
-            ${!legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
+            ${m.stationReview ? "" : !legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
           </article>`;
         }
         // Past replies keep their own returned model, even after an alias changes.
         const version = rawModel(m.model) || rawModel(m.requestedVersion);
         const title = formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
-        const direct=finalReply(m), sources=resultRows(m), found=findings(m,sources);
+        const direct=finalReply(m), sources=resultRows(m), station=m.stationReview && stationHtml(m);
+        const found=station ? {html:station,used:new Set(),featured:true} : m.stationReview ? null : findings(m,sources);
         const verified = sources.filter(({item}) => item.verified === true || item.originalSeed === true || item.kind === "topic");
         const urls = verified.map(({item}) => item.url);
         const citations = verified.slice(0,5).map(({item,index}, i) => {
@@ -6977,6 +7230,9 @@
       }
       function transcript(scroll = false, prepend = false) {
         prepareEvidence();
+        const latest=s.messages.at(-1);
+        if (s.ready && !s.pending && !locked() && latest?.stationReview && !member(latest) &&
+            s.station?.latest!==latest.runId) void loadStation(latest);
         const box = $("expand-thread");
         const oldHeight = box.scrollHeight, oldTop = box.scrollTop;
         const follow = scroll || box.scrollTop + box.clientHeight >= box.scrollHeight - 60;
@@ -7375,6 +7631,12 @@
         s.listBefore = cursor(list?.before);
         groupHistory(old.ok ? old : {});
         s.ready = true;
+        if (s.targetReview && s.stationReview) {
+          const target=s.targetReview;
+          s.targetReview=null;
+          return locateReview(target);
+        }
+        s.targetReview=null;
         const resumeId = modern && !s.key && storedBrowser()?.threadId;
         const target = s.threads.find(t => keyOf(t) === s.key || (resumeId && !t.legacy && t.id === resumeId)) ||
           (modern && !s.active?.legacy ? s.active : null);
@@ -7539,6 +7801,8 @@
           showPhoto(d.images[Number(v)]?.data);
         } else if (a === "photos") {
           loadPhotos(v);
+        } else if (a === "station-view") {
+          stationPhoto(v);
         } else if (a === "photo") {
           showPhoto(s.preview?.images[Number(v)]);
         } else if (a === "evidence") {
@@ -7644,8 +7908,8 @@
           if (!s.review?.saving) closeReview();
         });
         $("ex-manage").addEventListener("cancel",e=>{ e.preventDefault(); dismissManage(); });
-        $("ex-collect").addEventListener("cancel",e=>{ e.preventDefault(); closeCollect(); });
-        $("ex-collect").addEventListener("input",()=>{ if (s.collect && !s.collect.busy) collectStatus(""); });
+        $("ex-collect").addEventListener("cancel",e=>{ e.preventDefault(); if (!s.collect?.submitting) closeCollect(); });
+        $("ex-collect").addEventListener("input",collectInput);
         $("ex-collect").addEventListener("paste",e=>{
           const files=Array.from(e.clipboardData?.files || []);
           if (files.length) { e.preventDefault(); void collectImages(files); }
@@ -7693,7 +7957,7 @@
         syncDraft();
         connect();
       }
-      return { mount, leave, setUser, action, attach };
+      return { mount, leave, setUser, action, attach, continueReview };
     })();
 
     function renderExpand() { expandUI.mount(); }
@@ -8569,7 +8833,7 @@
         if (!cbApp || !currentUser) return null;
         return fnResult(await cbApp.callFunction({name:"expandAgent",data,parse:true}));
       },
-      openLogin, closeInbox
+      openLogin, closeInbox, continueReview:target=>expandUI.continueReview(target)
     });
     initAuth();
   </script>

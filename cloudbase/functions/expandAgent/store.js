@@ -3,6 +3,7 @@
 const { createHash, randomUUID } = require("node:crypto");
 const {cleanReport,browserEvidence} = require("./browser");
 const {createHandoff} = require("./handoff");
+const {stationContext}=require("./station");
 const { wantsFollowup, addsEvidence, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
 const isId = id => typeof id === "string" && /^[a-f0-9]{32}$/.test(id);
@@ -35,7 +36,7 @@ const canUseReport = (input,parent) => input.useBrowserReport && input.continueR
 // The owner's original history remains intact when switching topics/models.
 function modelHistory(runs, next) {
   // Do not reintroduce a withheld prompt through history on a later topic.
-  runs=runs.filter(r=>!r.reply?.decision?.ruleIds?.includes("protected"));
+  runs=runs.filter(r=>!r.input.stationReview && !r.reply?.decision?.ruleIds?.includes("protected"));
   const allowed = new Set();
   for (const run of runs.slice().reverse()) {
     if (!next?.route || run.input.route !== next.route || run.input.model !== next.model) break;
@@ -129,7 +130,9 @@ function view(t) {
 function messages(runs) {
   return runs.flatMap(r => {
     const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
-    const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion, hasImage:r.parts > 0,
+    const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion,
+      hasImage:r.parts > 0 && (!r.input.stationReview || !!r.reply),
+      ...(r.input.stationReview ? {stationReview:r.input.stationReview} : {}),
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
     return r.reply ? [question, { modelLabel, requestedVersion,
       ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply,
@@ -213,7 +216,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   async function attachments(uid, id, evidence) {
     if (!isId(id)) return denied;
     const r = await read(doc(db, "runs", id));
-    if (r?.uid !== uid || !isId(r.threadId)) return denied;
+    if (r?.uid !== uid || !isId(r.threadId) || (r.input?.stationReview && !r.reply)) return denied;
     const parent = doc(db,"threads",r.threadId);
     if (!visible(await read(parent),uid)) return denied;
     const target = evidence ? { uid, id:hash("evidence", id), parts:r.evidenceParts } : r;
@@ -248,6 +251,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
         const parent = await read(doc(tx, "runs", input.continueRunId || t.runId));
         if (parent?.uid !== uid || parent.threadId !== tid || !parent.reply) return denied;
         if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
+        if (input.stationReview && !stationContext(input,parent)) return {ok:false,error:"browser_unavailable"};
         if (input.useBrowserReport && !canUseReport(input,parent)) return {ok:false,error:"browser_unavailable"};
         if (parent.reply.decision || ((explicit || follow) &&
             (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId))) {
@@ -259,14 +263,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
           link.offline = staysOffline(input, parent);
         }
       }
+      if (input.stationReview && link.parentId!==input.continueRunId) return invalid;
       const at = await activity(tx, uid, true);
       if (at === null) return { ok:false, error:"quota" };
+      if (input.stationReview) await handoff.finish(tx,uid,link.parentId);
       const { images:files, ...question } = input;
       const parts = await putImages(tx, uid, id, files);
       const seq = (t?.seq || 0) + 1;
       await run.set({ id, threadId:tid, seq, uid, digest, input:question, parts, createdAtMs:at, ...link });
       const title = t?.title || input.text.slice(0, 38) || input.clueIds.join("、") || "图片线索";
       await current.set({ id:tid, uid, seq, title, model:input.model, status:"queued", progress:"已排队，等待调查",
+        ...(input.stationReview ? {station:true} : {}),
         updatedAtMs:at, runId:id, leaseUntil:0, token:"" });
       return { ok:true };
     });
@@ -522,7 +529,29 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       const at = await activity(tx, t.uid, false);
       const run = doc(tx, "runs", t.runId);
       const evidenceParts = await putImages(tx, t.uid, hash("evidence", t.runId), evidence);
-      await run.update({ reply:{ ...saved, createdAtMs:at }, evidenceParts });
+      const patch={reply:{ ...saved, createdAtMs:at }, evidenceParts};
+      if (t.station) {
+        // A timeout or an unreadable/login screen must never leave a
+        // retrievable attachment. Compact all accepted images atomically,
+        // keeping original shot numbers independent of the attachment index.
+        const row=await read(run);
+        if (row?.uid!==t.uid || row.id!==t.runId || !row.input.stationReview) throw Error("station owner");
+        const keep=new Set((saved.stationReview?.checks || []).filter(c=>
+          c.status==="hit" || c.status==="miss").map(c=>c.shotIndex));
+        const files=keep.size ? await images(t.uid,row) : [];
+        const accepted=[];
+        const shots=row.input.stationReview.shots.map((meta,i)=>{
+          if (!keep.has(i)) return meta;
+          if (!files[i]) throw Error("station attachment");
+          return {...meta,imageIndex:accepted.push(files[i])-1};
+        });
+        patch.input={...row.input,stationReview:{shots}};
+        if (accepted.length!==shots.length) {
+          patch.parts=await putImages(tx,t.uid,t.runId,accepted);
+          for (let i=patch.parts;i<row.parts;i++) await removeOne(doc(tx,"assets",hash(t.runId,i)));
+        }
+      }
+      await run.update(patch);
       await ref.update({ status:reply.kind === "error" ? "failed" : "done", updatedAtMs:at,
         progress:"", preview:"", token:"", leaseUntil:0 });
       return true;
@@ -534,6 +563,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     if (current?.id !== job.runId) throw new Error("missing run");
     const input = { ...current.input, images:await images(job.uid, current) };
     const result = { input, history:modelHistory(rows) };
+    if (!current.parentId && input.stationReview) throw Error("missing station task");
     if (!current.parentId) return result;
     const saved = new Map(rows.map(r => [r.id, r]));
     async function earlier(id) {
@@ -543,7 +573,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       saved.set(id,run);
       return run;
     }
-    const parent = await earlier(current.parentId), root = await earlier(current.rootId);
+    const parent = await earlier(current.parentId);
+    if (input.stationReview) {
+      const station=stationContext(input,parent);
+      if (!station || !reviewable(parent,-1)) throw Error("station unavailable");
+      if (!station.objective && current.rootId && current.rootId!==parent.id) {
+        const origin=await earlier(current.rootId);
+        if (origin.input.model===input.model && origin.input.route===input.route) station.objective=origin.reply.focus;
+      }
+      return {input,history:[],station};
+    }
+    const root = await earlier(current.rootId);
     const source = current.source && (await earlier(current.source.runId)).reply.sources[current.source.index];
     const chain = [parent];
     while (saved.has(chain[0].parentId) && chain.length < pageSize) chain.unshift(saved.get(chain[0].parentId));

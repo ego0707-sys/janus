@@ -9,6 +9,7 @@ const { selectExperience } = require("./learning");
 const { followupText, textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
 const {classify}=require("./planning");
+const {readStation,stationReply}=require("./station");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -69,7 +70,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const signal = controller.signal;
     let problem = "无法读取调查材料，请稍后重试。";
     try {
-      const { input, history, rootId, imageWithheld } = await store.context(job);
+      const { input, history, rootId, imageWithheld, station } = await store.context(job);
       const provider = resolveProvider(input.model, env);
       if (!allowed(uid, env) || unsupported(input, provider)) {
         problem = "所选模型已停用或配置已变更，未转交其他模型。请重新选择后提交。";
@@ -84,6 +85,12 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         nextUpdate = now() + 850;
         await store.progress(job, "正在回答…", text).catch(() => {});
       } });
+      if (input.stationReview) {
+        problem = "站内截图核读未完成，请稍后重试。";
+        await store.progress(job,"正在逐张核对截图与原话").catch(()=>{});
+        const reply=await stationReply(station,model,signal);
+        return await store.finish(job,{...reply,requestedModel:input.model,model:model.modelId,modelLabel:provider.label});
+      }
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
       let materials;
       try {
@@ -152,7 +159,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     if (before != null && (!Number.isSafeInteger(before) || before < 0)) return invalid;
     switch (action) {
       case "capabilities":
-        return { ok:true, version:"expand-v1", browserFollowup:true, ...capabilities(env) };
+        return { ok:true, version:"expand-v1", browserFollowup:true, stationReview:true, ...capabilities(env) };
       case "list": return store.list(uid, before);
       case "legacyDelete": return require("./legacyHistory").deleteLegacyGroup(db,uid,event);
       case "get": return store.get(uid, threadId, before);
@@ -162,6 +169,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       case "feedback": return store.feedback(uid, event);
       case "saveBrowserReport": return store.saveBrowserReport(uid,event);
       case "handoffOpen": case "handoffPeek": case "handoffDecide": case "handoffPoll": case "handoffCancel":
+      case "handoffTransfer": case "handoffTake":
         return store.handoff(uid,event);
       case "pushInfo": case "pushSubscribe": case "pushUnsubscribe":
         return pushService().dispatch(uid,event);
@@ -190,6 +198,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
           if (!input.web || !input.autoSearch || !input.continueRunId || input.sourceIndex !== -1 ||
               input.images.length || input.clueIds.length || input.text !== followupText) return invalid;
           input.useBrowserReport = true;
+        }
+        if (event.stationReview!==undefined) {
+          input.stationReview=readStation(input,event.stationReview);
+          if (!input.stationReview) return invalid;
         }
         return store.submit(uid, requestId, threadId, {
           ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,

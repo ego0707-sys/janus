@@ -24,7 +24,7 @@ test("the installed CloudBase SDK loads inside a clean function process and read
     cwd:path.join(__dirname,"../functions/expandAgent"), encoding:"utf8", timeout:10000,
     env:{ TCB_ENV:"janus-local-test", SCF_NAMESPACE:"janus-local-test", TCB_CONTEXT_KEYS:"TCB_ENV" }
   });
-  const result = { ok:true, version:"expand-v1", browserFollowup:true, models:[], web:false, searchMode:"auto",
+  const result = { ok:true, version:"expand-v1", browserFollowup:true, stationReview:true, models:[], web:false, searchMode:"auto",
     modelOptions:["GPT","Grok","DeepSeek"].map(label => ({
       id:label.toLowerCase(), label, enabled:false, vision:true, web:true
     })) };

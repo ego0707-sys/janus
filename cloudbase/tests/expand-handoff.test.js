@@ -14,6 +14,51 @@ const work="https://www.douyin.com/note/7130000000012";
 const task={mode:"explore",query:first,queries:[first,second],urls:[work],bodyOnly:false};
 const expectSearch=q=>"https://www.douyin.com/search/"+encodeURIComponent(q);
 
+test("独立接续与登录提醒隔离，原机离线后同成员仍可领取一次",async()=>{
+  const f=await fixture(),otherDevice=f.anotherDevice();
+  const call=(action,args={})=>otherDevice.dispatch(member,{action,...args});
+  const open=()=>f.call("handoffTransfer",{...f.ids,url:"https://example.invalid"});
+  const t=await open();
+  assert(t.ok && t.handoff.transfer);
+  assert.equal(t.handoff.expiresAtMs-t.nowMs,900000);
+  assert.equal(t.handoff.url,expectSearch(first));
+  assert.equal((await open()).handoff.id,t.handoff.id);
+  assert.equal(f.sent.length,1);
+  assert.deepEqual(Object.keys(f.sent[0].ticket).sort(),["expiresAtMs","id"]);
+  assert.equal((await f.peek()).handoff,null); // older clients cannot act on it
+  assert.equal((await f.call("handoffPeek",{acceptTransfer:true},stranger)).handoff,null);
+  assert.equal((await f.decide(t.handoff.id)).ok,false);
+  assert.equal((await f.open()).error,"busy");
+  f.advance(320000);
+  assert.deepEqual((await call("handoffPeek",{acceptTransfer:true})).handoff,t.handoff);
+  const event={handoffId:t.handoff.id,decision:"open"};
+  assert(!(await f.call("handoffTake",event,stranger)).ok);
+  const attempts=await Promise.all([call("handoffTake",event),call("handoffTake",event)]);
+  assert.deepEqual(attempts.filter(x=>x.ok),[{ok:true,...f.ids}]);
+  assert.equal((await call("handoffPeek",{acceptTransfer:true})).handoff,null);
+});
+
+test("不得代接本机控制、凭空创建、领取已撤回或已过期的任务",async()=>{
+  const f=await fixture();
+  const transfer=(args={})=>f.call("handoffTransfer",{...f.ids,...args});
+  assert(!(await transfer({desktopKey:desk})).ok);
+  assert(!(await transfer({runId:"0".repeat(32)})).ok);
+  assert(!(await transfer({stepQuery:first})).ok);
+  const local=await f.open();
+  const take=(ticket,decision="open")=>f.call("handoffTake",{handoffId:ticket.handoff.id,decision});
+  assert(!(await take(local)).ok);
+  assert((await f.cancel(local.handoff.id)).ok);
+  f.advance(11000);
+  const t=await transfer();
+  assert((await take(t,"dismiss")).ok);
+  assert(!(await take(t)).ok);
+  f.advance(11000);
+  const next=await transfer();
+  f.advance(900000);
+  assert.equal((await take(next)).error,"closed");
+  assert.equal((await f.call("handoffPeek",{acceptTransfer:true})).handoff,null);
+});
+
 async function fixture({browserTask=task, web=true, notify, execute=true, missing}={}) {
   let at=1750000000000, transactions=0;
   const db=database({missing}), sent=[];

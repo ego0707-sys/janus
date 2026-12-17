@@ -104,7 +104,7 @@ test("only a same-page application window can bind, and only its opaque device I
   await p.push();
   const notice=p.shown[0];
   assert.equal(notice.title,"站内核查等你确认");
-  assert.equal(notice.body,"在红孩子查看登录请求，可继续或跳过");
+  assert.equal(notice.body,"在红孩子查看待处理的核查提醒");
   assert.equal(notice.icon,root+"expand-icon-192.png");
   assert.equal(notice.renotify,false);
   assert.deepEqual(notice.data,payload);

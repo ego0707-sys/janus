@@ -575,6 +575,12 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       instructions:rules + "\n" + instructions
     });
     const result = automatic ? automaticPlanFields(response,schema) : response;
+    if (task==="browser_read" || task==="browser_reread") {
+      // Never discard a safety signal as a recoverable schema error.
+      if (result?.unsafe===true || result?.surface==="blocked") return {status:"restricted"};
+      if (result?.unsafe!==false || result.surface!==data.kind || !Array.isArray(result.rows))
+        return {status:"failed"};
+    }
     // Some vision responses use "type" for the edit label. Accept only
     // this exact alias; a second label or malformed safety flag must fail.
     if (schema===singlePicture && result && Object.hasOwn(result,"type") && !Object.hasOwn(result,"change")) {
@@ -610,6 +616,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
   // Only trusted built-in adapters can expose a native search. Never route
   // through a different model when the selected account lacks permission.
   const native = {};
+  if (provider.vision) native.readBrowserShot = require("./browser-review").shotReader(request);
   if (provider.vision) native.readPicture = async ({image,verify}) => {
     if(typeof image!=="string" || image.length>700000 ||
         !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image))
