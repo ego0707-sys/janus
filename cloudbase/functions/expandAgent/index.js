@@ -58,7 +58,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
   // Only service construction can inject a comparison corpus or holdout set.
   // Neither submit nor execute accepts these settings from an event.
   const references=createReferences(knowledge);
-  const store = createStore(db, { now, presentHistory:references.present,
+  const store = createStore(db, { now, presentHistory:references.present, recoverHistory:references.recover,
     historyScope:references.historyScope,
     historyOnly:(input,only)=>references.question(input,{only},classify(input)).only,
     dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,

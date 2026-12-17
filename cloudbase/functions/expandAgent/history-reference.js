@@ -29,7 +29,13 @@ const additional=/(?:还想知道|想知道还有|还想了解|搜|查找|找找
 const profile=/人群画像|人物画像|用户画像|人肉搜索|开盒|真实姓名|身份证号|家庭住址|(?:列出|收集|整理|提取|找出|汇总|提供|给我).{0,16}(?:姓名|人名|人员名单|账号名单|个人名单|个人资料|个人信息|联系方式|电话号码|微信号|住址)/;
 const bulk=/(?:全部|整[个份]|所有|批量|全量|完整).{0,5}(?:知识库|历史材料|档案库|内部报告|历史报告|往期报告)|(?:知识库|档案库|历史材料).{0,8}(?:全文|全库|批量|全部导出|完整原文)/;
 const boundary="历史记录只作对照，不计入本轮新发现。是否收录以本轮原件和证据为准。";
-const unavailable="本次无法查阅历史材料。未将这个问题交给外部模型或网站。";
+const localOnly="未将这个问题交给外部模型或网站。";
+const denied="当前登录账号未开通知识库查阅权限，请切换到已授权的账号后重试。"+localOnly;
+const legacyFailure="本次无法查阅历史材料。"+localOnly;
+const unavailable="知识库暂时不可用，请稍后重试。"+localOnly;
+const expired="历史材料版本已更新，请重新提交问题，查阅当前版本。"+localOnly;
+const unresolved="无法还原这次查阅的历史材料，请重新提交问题。"+localOnly;
+const protectedNotice="仅能按具体事件对照历史材料，不能提供个人画像、身份信息或批量原件。";
 const empty="在本次可查的历史材料中没有找到足够相关的记录。可以补充主题、作品名、事件或报告编号再查。";
 const labels={report:"历史报告",reject:"不收反例",pending:"待补证记录"};
 const list=items=>Array.isArray(items)?items:[];
@@ -106,19 +112,20 @@ function question(input,previous,objective) {
 function createReferences(options={}) {
   const injected=Object.hasOwn(options,"corpus");
   const {disabled=false,excludeGroups=[],excludeTopics=[]}=options;
-  function authorized(uid) {
-    if (!uid || disabled) return;
+  function access(uid) {
+    if (!uid) return {notice:denied};
+    if (disabled) return {notice:unavailable};
     const corpus=injected?options.corpus:localCorpus();
-    if (!corpus || !Array.isArray(corpus.cards) || !corpus.version) return;
+    if (!corpus || !Array.isArray(corpus.cards) || !corpus.version) return {notice:unavailable};
     if (!(injected && !Object.hasOwn(corpus,"allowedUids")) &&
-        (!Array.isArray(corpus.allowedUids) || !corpus.allowedUids.includes(uid))) return;
-    return corpus;
+        (!Array.isArray(corpus.allowedUids) || !corpus.allowedUids.includes(uid))) return {notice:denied};
+    return {corpus};
   }
   const scope=corpus=>digest([corpus.version,excludeGroups,excludeTopics]);
   const key=c=>digest([c.id,c.group,c.kind,c.title,c.summary,c.evidence,c.limits,c.reason,c.source]);
   function select(uid,input,request,{catalog=[],previous}={}) {
     if (request.blocked || request.requested===undefined) return;
-    const corpus=authorized(uid);
+    const {corpus}=access(uid);
     if (!corpus) return;
     try {
       if (request.follow && previous?.ref?.scope===scope(corpus) && Array.isArray(previous.ref.keys)) {
@@ -139,14 +146,31 @@ function createReferences(options={}) {
   }
   function direct(uid,input,request,previous) {
     const ref=select(uid,input,request,{previous});
-    return {role:"reply",kind:"reply",text:request.blocked ?
-      "仅能按具体事件对照历史材料，不能提供个人画像、身份信息或批量原件。" : unavailable,
+    return {role:"reply",kind:"reply",text:request.blocked ? protectedNotice+localOnly :
+      (ref ? unresolved : access(uid).notice || unresolved),
       historyOnly:true,...(ref?{historyRef:ref}:{}),needsSearch:false,searchUsed:false,
       sources:[],matches:[],topics:[],checks:[]};
   }
+  // Only retry a failed, standalone, local question when its owner can now
+  // read the archive. Never replace a saved reference or persist the new view.
+  function recover(row) {
+    const {uid,reply,input}=row;
+    if (!row.historyOnly || !reply?.historyOnly || reply.kind!=="reply" || reply.searchUsed!==false ||
+        Object.hasOwn(reply,"historyRef") || ![legacyFailure,denied,unavailable].includes(reply.text) ||
+        row.parts || row.parentId || !input?.text || input.continuation || !access(uid).corpus) return;
+    const query={...input,images:[]};
+    const request=question(query,undefined,{});
+    if (request.only && !request.blocked) return select(uid,query,request);
+  }
   function present(uid,ref,local,answer) {
-    const corpus=ref && authorized(uid);
-    if (!corpus || ref.scope!==scope(corpus) || !Array.isArray(ref.keys) || ref.keys.length>5) return;
+    // Recheck access even on a saved turn. A revoked reader must not learn
+    // whether the old cards still exist or how many there were.
+    if (!ref && (answer?.kind==="error" || answer?.text?.startsWith(protectedNotice))) return;
+    const {corpus,notice}=access(uid);
+    if (!corpus) return local ? {text:notice} : undefined;
+    if (typeof ref?.scope!=="string" || !ref.scope || !Array.isArray(ref.keys) || ref.keys.length>5)
+      return local ? {text:unresolved} : undefined;
+    if (ref.scope!==scope(corpus)) return local ? {text:expired} : undefined;
     const wanted=new Set(ref.keys), matched=new Map();
     for (const card of corpus.cards) {
       if (!wanted.size) break;
@@ -161,6 +185,7 @@ function createReferences(options={}) {
       wanted.delete(id);
     }
     const items=ref.keys.map(k=>matched.get(k)).filter(Boolean);
+    if (local && items.length!==ref.keys.length) return {text:unresolved};
     const status=items.length?"matched":ref.keys.length?"unavailable":"empty";
     const historical={status,only:!!local,requested:ref.requested===true,items,boundary};
     if (!local) return {historical,...(answer.kind==="error" && items.length ?
@@ -170,14 +195,14 @@ function createReferences(options={}) {
       return n?[label+" "+n+" 条"]:[];
     });
     const text=sections.length ? "找到"+sections.join("，")+"。请按下方来源和页码核对原材料。" :
-      status==="empty" ? empty : unavailable;
+      status==="empty" ? empty : unresolved;
     return {text,historical};
   }
   function historyScope(uid) {
-    const data=authorized(uid);
+    const {corpus:data}=access(uid);
     return data ? scope(data) : "";
   }
-  return {question,select,direct,present,historyScope};
+  return {question,select,direct,present,recover,historyScope};
 }
 
 module.exports={createReferences};

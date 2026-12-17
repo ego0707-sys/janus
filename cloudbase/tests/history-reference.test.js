@@ -74,7 +74,7 @@ test("纯历史问题只读授权卡片，三种处置分别列出，原文和�
   const revoked=(await send({action:"get",threadId})).messages.at(-1);
   assert.equal(revoked.historyOnly,true);
   assert.doesNotMatch(JSON.stringify(revoked),secret);
-  assert.match(revoked.text,/无法查阅/);
+  assert.match(revoked.text,/当前登录账号未开通知识库查阅权限，请切换到已授权的账号后重试。/);
   assert.doesNotMatch(revoked.text,/1 条/);
 });
 
@@ -357,4 +357,88 @@ test("纯历史轮入队后即使路由停用或执行中断，提问也不进�
     assert.deepEqual(calls[0].history,[]);
     assert.doesNotMatch(JSON.stringify(calls),/仅内部查询代号/);
   }
+});
+
+test("纯查档区分未授权、语料缺失、版本过期和引用损坏，失败不回填任何旧摘要",async()=>{
+  const data=corpus();
+  const {db,ask,send,calls}=fixture({corpus:data});
+  const first=await ask(local);
+  const get=async service=>{
+    const result=await service({action:"get",threadId:first.threadId});
+    return result.messages.at(-1);
+  };
+  const doc=db.collection("expand_runs").doc(first.response.messages[0].runId);
+  const original=(await doc.get()).data[0];
+  const check=(reply,reason)=>{
+    assert.equal(reply.historyOnly,true);
+    assert.match(reply.text,reason);
+    assert.match(reply.text,/未将这个问题交给外部模型或网站/);
+    assert.doesNotMatch(JSON.stringify(reply),secret);
+    assert.doesNotMatch(reply.text,/reader-a|reader-b|[0-9] 条/);
+  };
+  const rejected=/当前登录账号未开通知识库查阅权限，请切换到已授权的账号后重试。/;
+  check((await ask(local,{},"reader-b")).reply,rejected);
+  check((await fixture({corpus:null}).ask(local)).reply,/知识库暂时不可用，请稍后重试/);
+  check(await get(fixture({corpus:null},{db}).send),/知识库暂时不可用/);
+  data.version="fixture-v2";
+  check(await get(send),/历史材料版本已更新，请重新提交问题/);
+  data.allowedUids=[];
+  check(await get(send),rejected);
+  data.version="fixture-v1";
+  data.allowedUids=[uid];
+  // Retain either copy of the marker, never mix the public and local views.
+  const {historyOnly,historyRef,...rest}=original.reply;
+  await doc.update({reply:{...rest,historyRef}});
+  assert.deepEqual(await get(send),first.reply);
+  await doc.update({historyOnly:false,reply:original.reply});
+  assert.deepEqual(await get(send),first.reply);
+  for(const broken of [undefined,{}, {...historyRef,keys:{...historyRef.keys}},
+    {...historyRef,keys:[historyRef.keys[0],"f".repeat(64)]}]) {
+    await doc.update({historyOnly:true,reply:{...rest,
+      text:"本次无法查阅历史材料。未将这个问题交给外部模型或网站。",historyRef:broken}});
+    check(await get(send),/无法还原这次查阅的历史材料，请重新提交问题/);
+  }
+  assert.deepEqual(calls,[]);
+});
+
+test("账号获授权后可在原会话重查未获权的纯查档，原记录不变，撤权立即生效",async()=>{
+  for (const legacy of [false,true]) {
+    const data=corpus(),user="reader-b";
+    const {db,ask,send,calls}=fixture({corpus:data});
+    const {threadId,response,reply}=await ask(local,{},user);
+    assert.match(reply.text,/未开通/);
+    const doc=db.collection("expand_runs").doc(response.messages[0].runId);
+    if (legacy) {
+      const saved=(await doc.get()).data[0];
+      await doc.update({reply:{...saved.reply,text:"本次无法查阅历史材料。未将这个问题交给外部模型或网站。"}});
+    }
+    const before=await doc.get();
+    const get=async()=>(await send({action:"get",threadId},user)).messages[1];
+    assert.match((await get()).text,/未开通/);
+    data.allowedUids.push(user);
+    assert.equal((await send({action:"get",threadId},uid)).ok,false);
+    const recovered=await get();
+    assert.match(recovered.text,/按当前权限重新查询.*历史报告 1 条/);
+    assert.equal(recovered.historical.items.length,3);
+    assert.equal(recovered.historyRef,undefined);
+    assert.deepEqual(await doc.get(),before);
+    const later=await ask("第一条在哪一页？",{threadId},user);
+    assert.deepEqual(later.reply.historical.items,[recovered.historical.items[0]]);
+    data.allowedUids.pop();
+    assert.doesNotMatch(JSON.stringify(await send({action:"get",threadId},user)),secret);
+    assert.match((await get()).text,/未开通/);
+    assert.deepEqual(calls,[]);
+  }
+});
+
+test("授权变更只去掉混合调查的历史参考，不替换本轮公开结果",async()=>{
+  const data=corpus();
+  const {ask,send}=fixture({corpus:data});
+  const {reply,threadId}=await ask("湖畔换书节还有其他新作品吗？");
+  const {historical,...expected}=reply;
+  assert.equal(historical.only,false);
+  data.allowedUids=[];
+  assert.deepEqual((await send({action:"get",threadId})).messages.at(-1),expected);
+  data.allowedUids=[uid];data.version="fixture-v2";
+  assert.deepEqual((await send({action:"get",threadId})).messages.at(-1),expected);
 });

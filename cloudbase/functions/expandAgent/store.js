@@ -128,7 +128,7 @@ function view(t) {
   return { id, title, status, model, progress, updatedAtMs };
 }
 
-function messages(runs, present) {
+function messages(runs, present, recover) {
   return runs.flatMap(r => {
     const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion,
@@ -139,10 +139,14 @@ function messages(runs, present) {
     // Both live reads and restored history pass this point. Only an authorized
     // member view may resolve private references. Model history has no presenter.
     const {historyRef,historyOnly,historical,...answer}=r.reply;
+    const local=!!(r.historyOnly || historyOnly);
+    const retry=local && !historyRef && recover?.(r);
+    const view=present && (local || historyRef) ? present(r.uid,historyRef || retry,local,answer) : undefined;
     return [question, { modelLabel, requestedVersion,
       ...(displayModel && !answer.model ? {displayModel} : {}), ...answer,
-      ...((r.historyOnly || historyOnly) && present ? {historyOnly:true} : {}),
-      ...(historyRef && present ? present(r.uid,historyRef,historyOnly,answer) : {}),
+      ...(local && present ? {historyOnly:true} : {}),
+      ...view,
+      ...(retry && view?.historical ? {text:"此前未能查阅，已按当前权限重新查询。"+view.text} : {}),
       ...(r.reply.discovery ? { runId:r.id, feedback:r.feedback || [] } : {}),
       ...(r.browserReport ? {browserReport:r.browserReport} : {}) }];
   });
@@ -160,7 +164,7 @@ async function putImages(tx, uid, id, images) {
   return count;
 }
 
-function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, presentHistory, historyOnly, historyScope } = {}) {
+function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, presentHistory, recoverHistory, historyOnly, historyScope } = {}) {
   const handoff=createHandoff({db,now,read,hash,isId,notify:notifyHandoff,
     async loadTask(tx,uid,threadId,runId) {
       const run=await read(doc(tx,"runs",runId));
@@ -220,7 +224,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     const thread = view(t);
     // Partial output is visible only to this turn's owner, never in the thread list or model history.
     if (!before && t.status === "running" && t.preview) thread.preview = t.preview;
-    return { ok:true, thread, messages:messages(rows,presentHistory), before:rows[0]?.seq > 1 ? rows[0].seq : 0,
+    return { ok:true, thread, messages:messages(rows,presentHistory,recoverHistory), before:rows[0]?.seq > 1 ? rows[0].seq : 0,
       ...(historyScope ? {historyScope:historyScope(uid)} : {}) };
   }
   async function attachments(uid, id, evidence) {
@@ -579,7 +583,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     const result = { input, history:modelHistory(rows) };
     const previous=rows.at(-1);
     if (!current.parentId && (previous?.historyOnly || previous?.reply?.historyOnly))
-      result.previousHistory={only:true,ref:previous.reply?.historyRef};
+      result.previousHistory={only:true,ref:previous.reply?.historyRef || recoverHistory?.(previous)};
     if (!current.parentId && input.stationReview) throw Error("missing station task");
     if (!current.parentId) return result;
     const saved = new Map(rows.map(r => [r.id, r]));
