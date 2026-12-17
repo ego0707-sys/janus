@@ -6989,14 +6989,21 @@
         const pages=checks.filter(c=>c.stage==="inspect");
         const attempts=pages.length ? pages : checks.filter(c=>c.stage==="search");
         const counts=[];
-        const misses=attempts.filter(c=>c.status==="miss").length;
+        // A failed assessment may concern pages already counted as unreadable.
+        // Separate stages, and count a repeated page once per outcome.
+        const distinct=events=>new Set(events.map(c=>c.stage==="inspect" && c.query || c)).size;
+        const misses=distinct(attempts.filter(c=>c.status==="miss"));
         if (misses) counts.push("已查未命中 "+misses);
+        const names={inspect:"原页核查",search:"检索",assess:"评估",plan:"制定计划",seed:"读取线索",conclude:"整理答复"};
         for (const status of ["restricted","failed"]) {
           const events=checks.filter(c=>c.status===status);
-          if (!events.length) continue;
-          const stagesSeen=[...new Set(events.map(c=>Object.hasOwn(stages,c.stage)?stages[c.stage]:""))].filter(Boolean);
-          const stage=stagesSeen.length===1 && !attempts.includes(events[0]) ? stagesSeen[0]+" · " : "";
-          counts.push(stage+labels[status]+" "+events.length);
+          for (const stage of [...Object.keys(names),"other"]) {
+            const group=events.filter(c=>stage==="other" ? !Object.hasOwn(names,c.stage) : c.stage===stage);
+            if (!group.length) continue;
+            const label=stage==="other" ? labels[status] : status==="failed" ? names[stage]+"失败" :
+              stage==="inspect" ? "原页访问受限" : names[stage]+"访问受限";
+            counts.push(label+" "+distinct(group));
+          }
         }
         return {counts,incomplete:counts.length>0 && !misses && !pages.some(c=>c.status==="hit")};
       }
@@ -7279,7 +7286,7 @@
           sources.some(({item})=>sourceExcerpt(item) || evidenceRef(m,item));
         const offline=m.searchUsed===false && !m.stats?.searches && !checks.some(c=>c.stage==="search");
         const action=inspected ? "" : offline ? "未联网检索，也未核查原页，" : "未核查原页，";
-        return `<p data-ex-final>本轮${action}暂无已核实的新增样本。</p>`;
+        return `<div class="ex-conclusion" data-ex-final><h3>本轮${action}暂无已核实的新增样本。</h3></div>`;
       }
       function turn(m, i) {
         if (member(m)) {
@@ -7319,32 +7326,30 @@
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
-        // A requested private lookup is independent of the model's answer.
-        // Prefer it only when the current investigation has no confirmed source.
-        const historyFirst=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
+        // A historical match never changes the current verification outcome.
+        const matchedHistory=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
           !error && !m.stationReview && !["hold","accept","exclude"].includes(m.decision?.status) &&
           !m.stats?.verified && !m.stats?.traced && !rows(m.sources).some(v=>v.verified===true || v.originalSeed===true);
         const answer = `<div class="ex-markdown${error ? " ex-error" : ""}"${direct?" data-ex-final":""}>${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
-        const counts=(error && discovery(m) || historyFirst && !(found?.used.size && found.featured)) ? checkSummary(m).counts : [];
+        const showFindings=found && (!direct || found.featured) && (!matchedHistory || found.used.size);
+        const counts=(error && discovery(m) || matchedHistory && !showFindings) ? checkSummary(m).counts : [];
         const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
-        const foldAnswer=!historyFirst && found && (!direct || found.featured), focus=focusHtml(m);
+        const foldAnswer=showFindings || matchedHistory && !!textOf(m), focus=focusHtml(m);
         const wording=wordingHtml(m)+wordingHtml(m,true);
         const excerpts=wording ? `<details><summary>查看相关摘录 · 关联待核</summary>${wording}</details>` : "";
         const summary=foldAnswer || focus || record ?
           `<details class="ex-summary"><summary>${foldAnswer?"查看完整答复与调查依据":"查看调查依据"}</summary>${foldAnswer?answer:""}${focus}${record}</details>` : "";
-        const guidance=guidanceHtml(m,foldAnswer || historyFirst ? "" : textOf(m));
-        const main=historyFirst ? historical+(found?.used.size && found.featured ? found.html :
-          historicalContext(m,sources)+status+(found?.html && !found.featured?found.html:""))+guidance :
-          (foldAnswer ? found.html : answer+status+(found?.html || pair))+guidance+historical;
-        const modelAnswer=historyFirst && textOf(m) ?
-          `<details class="ex-summary"><summary>查看未使用历史材料的模型答复</summary>${answer}</details>` : "";
+        const guidance=guidanceHtml(m,foldAnswer ? "" : textOf(m));
+        const result=showFindings ? found.html : matchedHistory ?
+          historicalContext(m,sources)+status+(found?.html && !found.featured?found.html:pair) :
+          answer+status+(found?.html || pair);
         return `<article class="ex-turn">
           ${header}
-          ${main}
+          ${result}${guidance}${historical}
           ${excerpts}${browserHtml(m)}
           ${remaining ? `<div class="ex-information">${remaining}</div>` : ""}
-          ${modelAnswer}${summary}
+          ${summary}
           <div class="ex-tools">${btn("copy","copy",historical?"复制回复（不含历史材料）":"复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
