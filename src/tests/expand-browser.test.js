@@ -307,6 +307,17 @@ const cap = {browserFollowup:true,models:["gpt","grok"]};
 const saved = {...answer,requestedModel:"gpt",browserReport:report};
 const submits = p => p.calls.filter(c=>c.data.action === "submit").map(c=>c.data);
 
+test("多作品抽样仅在有多个名称且未指定原页时交给助手",async()=>{
+  const queries=["春日合唱","暮色信笺"];
+  for (const urls of [[],[url]]) {
+    const browserTask={mode:"explore",query:queries[0],queries,urls,sampleWorks:true};
+    const p=await open({message:{...answer,browserTask},request:()=>report});
+    assert.equal(p.transcript().includes("每个名称抽查一条"),!urls.length);
+    await p.run("start");
+    assert.equal(p.local[0].body.sampleWorks,urls.length?undefined:true);
+  }
+});
+
 test("探索任务优先原作，保存关联作品与回复位置，排除未授权字段与站外链接",async()=>{
   const browserTask={...task,mode:"explore",sourceFirst:true};
   const source=report.results[0];

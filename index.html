@@ -6074,6 +6074,7 @@
         if (task.sourceFirst!==undefined && (task.mode!=="explore" || task.sourceFirst!==true || !task.urls.length)) return null;
         return { query, ...(queries.length ? {queries} : {}), urls:task.urls, bodyOnly:task.bodyOnly === true,
           ...(task.sourceFirst ? {sourceFirst:true} : {}),
+          ...(task.sampleWorks === true && task.mode === "explore" && queries.length>1 && !task.urls.length && !task.bodyOnly ? {sampleWorks:true} : {}),
           ...(["exact","explore"].includes(task.mode) ? {mode:task.mode} : {}),
           ...(task.textOnly === true ? {textOnly:true} : {}) };
       }
@@ -6204,7 +6205,8 @@
           status = report ? browserStatus[report.status] : "";
           let help = "助手将打开本机独立 Chrome 窗口，仅读取公开作品" +
             (task.bodyOnly ? (task.textOnly ? "正文，不读取评论。" : "正文和画面，不读取评论。") : "及可见评论。") + scope;
-          if (task.mode==="explore") help += (task.sourceFirst ? "优先打开起点作品。" : "") + "可抽查同站的同系列和推荐作品，关联链接只作线索，可随时取消。";
+          if (task.sampleWorks) help += "优先核对不同作品，每个名称抽查一条，最多三条。";
+          else if (task.mode==="explore") help += (task.sourceFirst ? "优先打开起点作品。" : "") + "可抽查同站的同系列和推荐作品，关联链接只作线索，可随时取消。";
           if (task.mode==="exact") help = "只搜一次原话，" +
             (task.textOnly ? "按标题筛选作品。" : "先看搜索主图，再核对相关作品。") +
             (task.bodyOnly ? "不读取评论。" : "") + scope;

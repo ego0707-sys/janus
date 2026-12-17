@@ -70,8 +70,11 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     const results=[...j.results.values()].slice(0,6);
     const covers=[...j.covers.values()].slice(0,12);
     const candidates=[...j.cards].filter(([key])=>!j.results.has(key) && !j.covers.has(key)).slice(0,12).map(([,v])=>v);
-    if (status==="done" && results.length && j.steps.length>1)
-      reason="已读取 "+results.length+" 条作品，画面文字和评论需对照原页核实。";
+    if (status==="done" && results.length && (j.steps.length>1 || j.task.mode==="explore")) {
+      const withComments=results.filter(item=>item.comments.length).length;
+      reason="已读取 "+results.length+" 条作品" + (j.task.bodyOnly ? "。" :
+        withComments ? "，其中 "+withComments+" 条取得了可核对的评论。" : "，未取得可核对的评论。");
+    }
     if (j.visionFailed && status!=="login") reason=reason.slice(0,118)+" 部分画面文字识别失败，请检查本机识别环境。";
     return {status,reason,results,candidates,
       ...(covers.length ? {covers} : {}),
@@ -90,13 +93,13 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         const {query,urls}=j.steps[j.index];
         const resumed=!!j.resumed;
         const current=resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
-        const limit=j.task.mode ? 3-j.results.size : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        const limit=j.task.sampleWorks ? 1 : j.task.mode ? 3-j.results.size : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
         if (query && !j.queries.includes(query)) j.queries.push(query);
         const reply=await read(current,{
           query,urls,mode:j.task.mode,bodyOnly:j.task.bodyOnly,textOnly:j.task.textOnly,signal:j.controller.signal,resume:resumed,
           coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:12-j.seenThisStep,
           attemptedCovers:j.attemptedCovers,
-          previousComments:[...j.results.values()].flatMap(r=>r.comments.slice(0,5).map(c=>c.text)),
+          previousComments:j.task.sampleWorks ? [] : [...j.results.values()].flatMap(r=>r.comments.slice(0,5).map(c=>c.text)),
           limit:query || j.task.mode==="explore" ? limit : Math.min(6-j.results.size,urls.length),
           excludeUrls:[...j.results.values()].map(item=>item.url),
           readVisuals:j.task.textOnly ? undefined : async (page,options)=>{
@@ -132,7 +135,9 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         if (clean.status!=="done") return; // Do not continue across a gate or failure.
         // Explore the first useful set of works. Other terms are fallbacks
         // for an empty page, not instructions to repeat every search.
-        if (j.task.mode && (j.results.size || j.covers.size)) return;
+        // Different named works each get one slot. Generic query variants
+        // still stop at the first useful page or cover.
+        if (j.task.mode && !j.task.sampleWorks && (j.results.size || j.covers.size)) return;
         j.index++;
         j.resumed=false;
         j.seenThisStep=0;
@@ -149,15 +154,16 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     const owner=body.threadId+body.runId+body.clientId;
     if (job && job.owner!==owner) return error(action==="start"?"busy":"not_found");
     if (action==="start") {
-      const {query,queries,urls,mode,bodyOnly=false,textOnly=false,sourceFirst}=body;
+      const {query,queries,urls,mode,bodyOnly=false,textOnly=false,sourceFirst,sampleWorks}=body;
       if (!Array.isArray(urls) || urls.length>6 || !urls.every(validWork) ||
           !(validQuery(query) || (query==="" && urls.length)) ||
           (queries!==undefined && (!validQueries(queries) || queries[0]!==query)) ||
           (mode!==undefined && !["exact","explore"].includes(mode)) ||
           (sourceFirst!==undefined && (sourceFirst!==true || mode!=="explore" || !urls.length)) ||
+          (sampleWorks!==undefined && (sampleWorks!==true || mode!=="explore" || urls.length || bodyOnly || !queries || queries.length<2)) ||
           (mode==="exact" && (urls.length || queries?.length>1)) ||
           typeof bodyOnly!=="boolean" || typeof textOnly!=="boolean") return error("invalid");
-      const task={query,urls,bodyOnly,textOnly,mode,...(sourceFirst ? {sourceFirst} : {}),...(queries ? {queries} : {})};
+      const task={query,urls,bodyOnly,textOnly,mode,...(sampleWorks ? {sampleWorks} : {}),...(sourceFirst ? {sourceFirst} : {}),...(queries ? {queries} : {})};
       if (job && JSON.stringify(job.task)!==JSON.stringify(task)) return error("conflict");
       if (!job) {
         const terms=queries || (query ? [query] : []);

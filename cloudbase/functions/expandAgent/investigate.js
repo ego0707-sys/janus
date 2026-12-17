@@ -1712,13 +1712,14 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   }
   if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
   const discussionTitle=workTitle && needsDiscussion && site==='douyin.com' && !excludedHost(site);
+  const stationHosts=domains(targetPlatforms.join(' '));
   const station=variants && {
     works:grouped ? grouped.names.filter(n=>searches.some(c=>!c.engine && ['hit','miss'].includes(c.status) &&
       c.query.includes('"'+n+'"'))) : [],
     scenes:pictured && searches.some(c=>!c.engine && ['hit','miss'].includes(c.status) && c.query.includes(pictured.scene))
       ? [pictured.scene] : [],
     allowDouyin:!site && !singlePlatform && !scope.deny && !excludedHost('douyin.com') && !stats.verified && !stats.traced &&
-      !namedSites.length && !domains(targetPlatforms.join(' ')).length && commentTask &&
+      !namedSites.length && (!stationHosts.length || stationHosts.includes('douyin.com')) && commentTask &&
       /短视频|短片|视频配乐|视频原声/.test(input.text) && /评论|留言|回复|跟帖/.test(input.text)
   };
   const precisionQuery=site==='douyin.com' && trails.findLast(t=>t.precision &&

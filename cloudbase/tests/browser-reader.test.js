@@ -349,7 +349,7 @@ test("无指定站点只接收获准的作品短语和许可原页，站内候�
   const station={allowDouyin:true,works,scenes:["春日小桥相会"]};
   const base={input:{text:"找找其他短视频配乐和评论",web:true,autoSearch:true,discovery:true},site:"",
     mode:"explore",checks:[{stage:"search",query:"内部资料 近期报道"}],rejected:()=>false,station};
-  assert.deepEqual(browserTask(base),{mode:"explore",query:"白帆",queries:["白帆","远山灯影","夏夜微风"],urls:[],bodyOnly:false});
+  assert.deepEqual(browserTask(base),{mode:"explore",sampleWorks:true,query:"白帆",queries:["白帆","远山灯影","夏夜微风"],urls:[],bodyOnly:false});
   assert.equal(browserTask({...base,site:"weibo.com"}),undefined);
   assert.equal(browserTask({...base,station:{works}}),undefined);
   assert.equal(browserTask({...base,station:{allowDouyin:true}}),undefined);
@@ -370,8 +370,8 @@ test("无指定站点只接收获准的作品短语和许可原页，站内候�
   assert.deepEqual(task,{query:"春日小桥相会",urls:[url],sourceFirst:true,mode:"explore",bodyOnly:true});
 });
 
-test("授权作品分开检索，第二个作品登录暂停后原页续读，未执行短语不记作已查",async t=>{
-  const terms=["远山灯影","夏夜微风","桥下小船"],actions=[];
+test("授权作品分开检索，第二个作品登录暂停后原页续读",async t=>{
+  const terms=["远山灯影","夏夜微风"],actions=[];
   const selected=browserTask({input:{text:"找相关短视频和评论",web:true,autoSearch:true,discovery:true},
     mode:"explore",site:"",checks:[],station:{allowDouyin:true,works:terms},rejected:()=>false});
   let current="",closes=0;
@@ -399,4 +399,28 @@ test("授权作品分开检索，第二个作品登录暂停后原页续读，�
   assert.equal(saved.results[0].title,"页面配乐《夏夜微风》");
   assert.equal(saved.results[0].text,report.results[0].text);
   assert.equal(closes,1);
+});
+
+test("不同作品各抽查一条，有结果仍留名额，遇到受限立即停止，不夸大评论覆盖",async t=>{
+  const queries=["远山灯影","夏夜微风","桥下小船"];
+  const body={...identity,mode:"explore",sampleWorks:true,queries,query:queries[0],urls:[]};
+  for (const blocked of [true,false]) {
+    const calls=[];
+    const reader=createReader({open:async()=>({page:new EventEmitter(),close:async()=>{}}),read:async(_,args)=>{
+      calls.push([args.query,args.limit,args.excludeUrls.length]);
+      if (blocked && calls.length===2) return {status:"restricted",results:[],candidates:[]};
+      const work={url:url.slice(0,-1)+calls.length,title:args.query,text:args.query,comments:[]};
+      return {...report,results:[work]};
+    }});
+    t.after(()=>reader.close());
+    for (const patch of [{urls:[url]},{mode:"exact"},{queries:undefined},{bodyOnly:true}])
+      assert.equal((await reader.request("start",{...body,...patch})).error,"invalid");
+    await reader.request("start",body);await pause();
+    const out=await reader.request("status",identity),expected=queries.slice(0,blocked?2:3);
+    assert.deepEqual(calls,expected.map((q,i)=>[q,1,i]));
+    assert.deepEqual(out.queries,expected);
+    assert.equal(out.status,blocked?"restricted":"done");
+    assert.equal(out.results.length,blocked?1:3);
+    if (!blocked) assert.match(out.reason,/未取得可核对的评论/);
+  }
 });

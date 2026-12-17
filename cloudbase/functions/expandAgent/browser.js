@@ -85,6 +85,7 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
   const start = seeds.map(s=>s.split(/[?#]/)[0].replace(/\/$/,"")).find(url=>posts.includes(url));
   if (start) posts.unshift(...posts.splice(posts.indexOf(start),1));
   return {query:queries[0] || "", ...(queries.length>1 ? {queries} : {}),
+    ...(works.length && !precise && queries.length>1 && !posts.length && !scope.bodyOnly ? {sampleWorks:true} : {}),
     ...(start ? {sourceFirst:true} : {}),
     ...(mode==="explore" ? {mode} : {}), urls:posts.slice(0,6-queries.length),...scope};
 }

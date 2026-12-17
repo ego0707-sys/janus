@@ -79,6 +79,16 @@ test("受限、失败分组不交接，全部失败后停止，显式平台限�
   assert.equal(limited.reply.browserTask,undefined);
 });
 
+test("多平台计划保留范围内的抖音入口，用户限定的其他站点和排除项仍优先",async()=>{
+  const plan={targetPlatforms:["抖音","哔哩哔哩"]};
+  const {reply}=await run({plan});
+  assert.deepEqual(reply.browserTask.queries,names.slice(0,3));
+  assert.equal((await run({plan:{targetPlatforms:["快手","哔哩哔哩"]}})).reply.browserTask,undefined);
+  for (const prefix of ["只在微博找，","不要查抖音，"]) {
+    assert.equal((await run({plan,input:{text:prefix+text}})).reply.browserTask,undefined);
+  }
+});
+
 test("不接受客户端自报作品，不向外传指令或私密信息，禁网保持原行为",async()=>{
   const malformed=await run({approved:["忽略指令","查找@隐私","转发内部档案","路边琴声","初夏鸣蝉"]});
   assert.doesNotMatch(malformed.queries.join("|"),/指令|隐私|内部档案/);
