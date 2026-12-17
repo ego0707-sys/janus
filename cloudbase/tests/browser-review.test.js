@@ -185,3 +185,53 @@ test("仅向本轮视觉供应商发送一张截图，独立复核没有搜索�
     assert.equal(JSON.stringify(requests[1]).includes(fresh),false);
   }
 });
+
+test("作品与评论可保留相同原句，同页仅凭成员标注的同一长链关联，异页或缺链接不拼接",async()=>{
+  for (const [link,paired] of [[url,true],[url.replace("note","video"),false],[undefined,false]]) {
+    const result=await review([work,{...comments,url:link}],async({kind})=>
+      screen(kind,row("河上书市欢迎你",kind==="work"?"body":"comment",1,"same")));
+    assert.equal(result.status,"done");
+    assert.equal(result.items.length,2);
+    assert.deepEqual(result.items.map(r=>r.kind).sort(),["comment","work"]);
+    assert.equal(result.items.find(r=>r.kind==="comment").url,link);
+    assert.equal(result.items.every(r=>r.reason.includes("同一个链接")),paired);
+    assert.doesNotMatch(JSON.stringify(result),/已核实|已确认来源|verified/);
+  }
+});
+
+test("作品配乐区须无提示独立复读，不能复制检索词或用歌名当新发现的评论原句",async()=>{
+  const title="渡口微光",queries=[task.query,title,"水中花影"];
+  const multi={...task,queries};
+  for (const valid of [true,false]){
+    const calls=[];
+    const result=await review([work,comments],async args=>{
+      calls.push(args);
+      if(args.kind==="comments")return screen("comments",row("河上书市灯光映着浪花","comment",1,"same"));
+      return screen("work",row(args.verify && !valid?"夜雨无声":title,"music",1,"uncertain"));
+    },{task:multi});
+    assert.equal(calls.length,3);
+    assert.deepEqual(calls[0].alternatives,[title,"水中花影"]);
+    assert.deepEqual(calls[2],{kind:"work",image,verify:true});
+    assert.equal(result.status,valid?"done":"partial");
+    assert.equal(result.checks[0].status,valid?"hit":"failed");
+    assert.equal(result.query,undefined);
+    assert.equal(result.items.some(item=>item.text===title),valid);
+    assert.equal(result.items.some(item=>item.reason.includes("同一个链接")),valid);
+    if(valid)assert.match(result.items.find(item=>item.text===title).position,/图 1 · 页面配乐 1/);
+    else assert.doesNotMatch(JSON.stringify(result),/夜雨无声|渡口微光/);
+  }
+  for(const patch of [{queries:[title]},{queries:[task.query,"私信账号"]},{mode:"exact",queries}])
+    assert.equal(validShots({...task,...patch},[work]),false);
+  for(const patch of [{mode:"exact"},{bodyOnly:true}]) {
+    const value=await review([work],async()=>screen("work",row(task.query,"music")),{task:{...task,...patch}});
+    assert.deepEqual(value.items,[]);
+  }
+});
+
+test("复读仍被登录层遮挡时丢弃该图，不保留作品名或把登录要求视为未命中",async()=>{
+  const response=await review([work],async({verify})=>verify ?screen("blocked"):screen("work",row(task.query,"music")));
+  assert.equal(response.status,"restricted");
+  assert.deepEqual(response.items,[]);
+  assert.equal(response.checks[0].status,"restricted");
+  assert.ok(!JSON.stringify(response).includes(task.query));
+});

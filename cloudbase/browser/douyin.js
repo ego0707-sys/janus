@@ -31,7 +31,7 @@ function structure() {
 
 // Runs in the isolated page. Read rendered nodes only. Never inspect app state,
 // request payloads, cookies, account widgets, hidden data or the whole body.
-function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeIds = [], scrollSearch,
+function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 3, excludeIds = [], scrollSearch,
   visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false, explore = false, includeLinks = false }) {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const shown = el => !el.closest('[hidden],[aria-hidden="true"]') &&
@@ -261,6 +261,25 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
   const time = stamp(visible(document,'[data-e2e="detail-video-publish-time"],[data-e2e="video-publish-time"],[data-e2e="note-publish-time"],[data-e2e="publish-time"],.publish-time,time')
     .find(primary));
   const result = {url,title:body.slice(0,100),text:body,comments:[],time};
+  // Read only a dedicated music title on the active work. A search phrase,
+  // caption, hit in another card or a comment never supplies a soundtrack.
+  if (explore && !bodyOnly && typeof musicQuery==="string") {
+    const labels=visible(document,'[data-e2e="video-music-title"],[data-e2e="detail-video-music"],[data-e2e="video-music"],[data-e2e="music-name"],[data-e2e="music-title"],[aria-label="配乐名称"]')
+      .filter(el=>primary(el) && !el.closest(identity+',form,li,[role="dialog"]') &&
+        !all(el,identity+","+links).length);
+    if (labels.length===1) {
+      const raw=text(labels[0],100,true) || "";
+      const title=raw.replace(/^(?:背景音乐|音乐|配乐|歌曲|曲名)\s*[:：]\s*/u,"");
+      const quoted=/^《([^《》]{2,40})》$/u.exec(title);
+      const name=quoted ? quoted[1] : title;
+      const terms=musicQuery.split(/\s+/u);
+      const aligned=musicQuery===name || quoted && (!musicQuery || terms.includes(name));
+      if (aligned && /^[\p{L}\p{N} ·，。！？]{2,40}$/u.test(name) && /\p{L}/u.test(name) &&
+          !/(?:原声|作者|演唱|帐号|账号|昵称|用户|扫码|联系方式|电话|群号|验证码|登录|广告|\p{N}{5})/iu.test(name.normalize("NFKC").replace(/\s+/gu,""))) {
+        result.title="页面配乐《"+name+"》";
+      }
+    }
+  }
   const lists = bodyOnly ? [] : visible(document,list).filter(el => belongs(el) && !el.parentElement?.closest(list));
   // Without a caption or a visible main image the comments must explicitly
   // belong to this work. A generic standalone list on the same page is unsafe.
@@ -658,6 +677,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       // until the main media pass ends, then reveal public comments once.
       const reveal = !revealed && attempt >= (visual && !collected ? 5 : 2);
       const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal,
+        ...(!search && mode==="explore" && !bodyOnly ? {musicQuery:validQuery(query)?query:""} : {}),
         limit:cardLimit,excludeIds:search ? [...excluded,...(preview ? [] : cards.keys())] : [...excluded],
         scrollSearch:search && !preview && scrolls < 2,covers:preview,
         visual,commentsOnly:!!collected,explore:!search && mode==="explore",includeLinks});

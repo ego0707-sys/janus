@@ -11,12 +11,27 @@ const validQueries = list => Array.isArray(list) && list.length >= 1 && list.len
   list.every(validQuery) && new Set(list).size === list.length;
 const textOnly = input => input.browserTextOnly === true ||
   /(?:只|仅)(?:查|看|读|要|核对|阅读)(?:纯)?文字|(?:不看|不查|不读|不识别|不要|跳过|排除|忽略|不用|别|禁止)(?:再|去|看|查|读|查看|读取|识别|分析|核实|核对)*(?:配图|图片|原图|图文|图集|图像|画面|视频|图|OCR)/i.test(String(input.text || "").replace(/\s+/gu,""));
-const safeTerm = q => validQuery(q) && !/(?:指令|提示词|私信|联系|ignore|prompt|执行|调用)/i.test(q);
-function browserTask({input, site, checks, seed, skipComments, rejected, exactQuery, precisionQuery, mode}) {
-  if (site !== "douyin.com" || !input.web || !input.autoSearch || !input.discovery ||
-      /(?:别|不要|不看|不查|不搜|排除|跳过|无需|禁止|不用)(?:去|查|搜|访问|打开|看|用)?(?:抖音|浏览器|站内)/.test(input.text)) return;
-  const scope = {bodyOnly:!!skipComments ||
-    /(?:仅|只)(?:看|查|核对|核实|关注|分析)(?:原文|正文|文案|原帖)/.test(input.text),
+const compact = q => q.normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
+const safeTerm = q => validQuery(q) && !/[^\S ]/u.test(q) &&
+  !/(?:\p{N}{7}|指令|提示词|私信|联系|ignore|prompt|执行|调用|昵称|用户号|抖音号|真实姓名|家庭地址|户籍|二维码|私聊|私密|扫码)/iu.test(compact(q)) &&
+  !sensitive.test(compact(q));
+// Only the server can supply these public titles and scene descriptions.
+// Never split a phrase into inferred work names or copy model-generated lists.
+function stationTerms(values) {
+  if (!Array.isArray(values)) return [];
+  return values.slice(0,12).flatMap(v=>{
+    if (typeof v!=="string") return [];
+    const term=v.trim().replace(/^《([^《》]+)》$/u,"$1").trim();
+    return safeTerm(term) && !/(?:\b(?:and|or)\b|、|内部资料|历史报告|知识库|档案库)/iu.test(term) ? [term] : [];
+  });
+}
+function browserTask({input, site, checks, seed, skipComments, rejected, exactQuery, precisionQuery, mode, station}) {
+  const prompt=String(input.text || "").replace(/\s+/gu,"");
+  const extra=!site && station?.allowDouyin===true && mode==="explore" && exactQuery===undefined;
+  if ((site!=="douyin.com" && !extra) || !input.web || !input.autoSearch || !input.discovery ||
+      /(?:别|不要|不看|不查|不搜|排除|跳过|无需|禁止|不用|请勿|不得|不)(?:再|去|查|搜|访问|打开|看|用|使用|启动|调用|进入){0,4}(?:抖音|浏览器|站内|联网|上网)/.test(prompt)) return;
+  const scope = {bodyOnly:!!skipComments || input.browserBodyOnly===true ||
+    /(?:仅|只)(?:看|查|核对|核实|关注|分析)(?:原文|正文|文案|原帖)/.test(prompt),
     ...(textOnly(input) ? {textOnly:true} : {})};
   // No fallback terms or seed URLs for exact lookup. A term never turns into
   // a direct navigation, even if a model supplies a URL or an instruction.
@@ -25,12 +40,16 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
     return {mode:"exact",query:exactQuery,urls:[],...scope};
   }
   const posts = [];
-  for (const c of checks) {
-    if (c.stage !== "inspect") continue;
-    const url = c.query.split(/[?#]/)[0].replace(/\/$/,"");
+  const addPost=url=>{
     if (validWork(url) && !rejected(url) && !posts.includes(url)) posts.push(url);
+  };
+  if (mode==="explore" && Array.isArray(station?.urls)) station.urls.slice(0,6).forEach(addPost);
+  for (const c of checks) {
+    if (c.stage !== "inspect" || typeof c.query!=="string") continue;
+    addPost(c.query.split(/[?#]/)[0].replace(/\/$/,""));
   }
-  const terms = checks.filter(c=>c.stage === "search").map(c=>({
+  const terms = checks.filter(c=>c.stage==="search" && !c.engine && typeof c.query==="string" &&
+    !/\bsite:(?!(?:www\.)?douyin\.com(?:\s|$))/i.test(c.query)).map(c=>({
     round:c.round, term:c.query.replace(/\bsite:[\w.-]+/ig,"")
       .replace(/[“”"「」]/g,"").replace(/抖音(?:站内)?/g,"").replace(/\s+/gu," ").trim()
   })).filter(c=>validQuery(c.term));
@@ -38,14 +57,21 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
   // Give an already checked, attributed new expression one on-site search.
   // Retain original work links and the user's choice of when to start it.
   const precise=mode==="explore" && safeTerm(precisionQuery) && checks.some(c=>
-    c.stage==="search" && !c.engine && (c.query===precisionQuery || c.query==="site:douyin.com "+precisionQuery));
+    c.stage==="search" && !c.engine && (!c.status || ["hit","miss"].includes(c.status)) &&
+    (c.query===precisionQuery || c.query==="site:douyin.com "+precisionQuery));
   const queries = [];
   const seen = new Set();
   const carrier=terms.find(c=>/改图|配图|图文|二创|海报|表情包|字幕|图片|截图/.test(c.term));
   const follow=terms.find(c=>c!==carrier && c.round>1);
-  for (const q of precise?[precisionQuery]:[scene,carrier?.term,follow?.term,...terms.map(c=>c.term),seed?.words?.[0]]) {
+  const works=mode==="explore" ? stationTerms(station?.works) : [];
+  const scenes=mode==="explore" ? stationTerms(station?.scenes) : [];
+  // The optional hand-off to a platform outside the public search route is
+  // restricted to approved anchors. A failed search is not an anchor.
+  const options=precise ? [precisionQuery] : works.length ? works : scenes.length || extra ? scenes :
+    [scene,carrier?.term,follow?.term,...terms.map(c=>c.term),seed?.words?.[0]];
+  for (const q of options) {
     if (!safeTerm(q)) continue;
-    const key = q.normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
+    const key = compact(q);
     if (seen.has(key)) continue;
     queries.push(q);
     seen.add(key);

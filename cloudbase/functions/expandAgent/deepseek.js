@@ -31,7 +31,13 @@ async function structured({ post, model, task, instructions, data, images = [], 
   }
   let result;
   try { result = JSON.parse(message.content.map(p => p.text).join("")); } catch { /* No raw provider text in errors. */ }
-  if (!result || typeof result !== "object" || Array.isArray(result)) throw new Error("DeepSeek 返回格式无效");
+  if (!result || typeof result !== "object" || Array.isArray(result)) {
+    // Never use a refusal, an incomplete tool call or an untrusted message as
+    // retry permission. A completed assessment with broken JSON can be split.
+    const error=new Error("DeepSeek 返回格式无效");
+    if (task==="assess") error.code="MODEL_FORMAT";
+    throw error;
+  }
   return result;
 }
 

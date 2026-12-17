@@ -104,3 +104,25 @@ test("中断、读图失败、执行前切换路由均清除暂存图片，定�
     assert.equal(f.calls.length,mode==="broken"?3:0);
   }
 });
+
+test("回传同一作品的配乐和评论截图后可从原页接着查，历史与换设备保持一致，未计入新增",async()=>{
+  const title="海边小桥",extra="https://www.douyin.com/note/7011223344556";
+  const f=await fixture({queries:[task.query,title]},async({kind})=>surface(kind,
+    {...row(kind==="work"?title:"水里倒映着灯火",kind==="work"?"music":"comment"),relation:"same"}));
+  const result=await f.call("submit",{...f.submit,images:images.slice(0,2),
+    stationReview:{shots:[{kind:"work",url:extra},{kind:"comments",url:extra}]}});
+  assert.equal(result.ok,true);
+  const completed=await f.call("execute",{threadId:f.threadId});
+  const reply=completed.messages.at(-1);
+  assert.equal(reply.stats.verified,0);
+  assert.equal(reply.searchUsed,false);
+  assert.equal(reply.stationReview.items.length,2);
+  assert.ok(reply.stationReview.items.every(i=>i.reason.includes("同一个链接") && i.url===extra));
+  assert.deepEqual(reply.browserTask.urls,[extra,work]);
+  assert.equal(reply.browserTask.sourceFirst,true);
+  assert.equal(reply.browserTask.query,task.query);
+  assert.deepEqual(f.calls[2],{kind:"work",image:images[0],verify:true});
+  assert.deepEqual(await f.call("get",{threadId:f.threadId}),completed);
+  const transfer=await f.call("handoffTransfer",{threadId:f.threadId,runId:reply.runId});
+  assert(transfer.handoff.transfer);
+});

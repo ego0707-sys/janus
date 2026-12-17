@@ -557,3 +557,24 @@ test("商品开盒、隐私保护和新闻科普仍能正常核图", async () =>
     assert.equal(page.imageUrl, "https://post.example/post.png");
   }
 });
+
+test("可见文章容器内的延迟加载配图可复核，章节外的工具条、隐藏内容与评论配图不得进入",async()=>{
+  for (const marker of ['id="js_content"','class="article-content"','class="post-body"','class="entry-content"']) {
+    const calls=[];
+    const read=createInspector({lookup,request:async target=>{
+      calls.push(target.pathname);
+      if (target.href!==url) return imageResponse(png);
+      return response('<header>首页</header><div '+marker+'>活动现场<img data-src="/scene.png">'+
+        '<div style="opacity: 0">不可见<img src="/hidden"></div>'+
+        '<div data-testid="comment-list">下次还能参加吗<img src="/reply.png"></div>'+
+        '<section class="recommend">下期节目<img src="/other.png"></section>'+
+        '</div><div>更多推荐</div><img src="/extra.png">');
+    }});
+    const p=await read(multi);
+    assert.equal(p.status,"ok");
+    assert.equal(p.text,"活动现场");
+    assert.equal(p.comments,"下次还能参加吗");
+    assert.equal(p.imageUrl,"https://post.example/scene.png");
+    assert.deepEqual(calls,["/item/7","/scene.png"]);
+  }
+});

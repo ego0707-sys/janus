@@ -62,29 +62,40 @@ function linkCollector() {
     el.anchor=parent?.anchor;
     if (name!=="a" || !attrs.href || found.length>=100 || attrs.download!==undefined ||
         /(?:sponsored|author|nofollow-author|login)/i.test(attrs.rel||"")) return;
-    const entry={href:attrs.href.trim(),text:"",comment:el.comment,group:el.group,
+    const entry={href:attrs.href.trim(),text:"",comment:el.comment,group:el.group,scope:el.scope,
       commentLink:el.comment && !!publication(attrs.href.trim(),base),
-      attribute:(attrs["aria-label"]||attrs.title||"").slice(0,140)};
+      attribute:el.comment?"":(attrs["aria-label"]||attrs.title||"").slice(0,140)};
     found.push(entry);
     el.anchor=entry;
   }
-  function append(el,value) {
+  function append(el,value,base) {
     if (el?.heading && el.heading.text.length<64) el.heading.text+=value.slice(0,64-el.heading.text.length);
     if (el?.anchor && !el.ignoreLinks && el.anchor.text.length<140)
       el.anchor.text+=value.slice(0,140-el.anchor.text.length);
+    // A public citation can appear as plain text, without an anchor. Accept
+    // only visible, complete permalinks to known works, never URL fragments
+    // reconstructed from markup, scripts, captions, or an adjacent text node.
+    if (!el || el.anchor || el.ignoreLinks || el.group || found.length>=100 || !value.includes("https://")) return;
+    for (const match of value.matchAll(/(?:^|[\s(（【「:：])((?:https:\/\/)[^\s<>"'，。！？、）】」)]+)/gu)) {
+      const href=match[1];
+      if (publication(href,base)) found.push({href,text:href,comment:el.comment,scope:el.scope});
+      if (found.length>=100) break;
+    }
   }
   function close(el,parent) {
     if (!el?.heading || !parent || parent.heading===el.heading) return;
     const text=el.heading.text.trim();
     parent.section=series.test(text)?"series":recommend.test(text)?"recommendation":"";
   }
-  function finish(base,hasBase,protectedMaterial) {
+  function finish(base,hasBase,protectedMaterial,include=()=>true) {
     const current=publication(base?.href),seen=new Set(),out=[];
     for (const entry of found) {
-      if (hasBase && !/^https:\/\//i.test(entry.href)) continue;
+      if (!include(entry) || (hasBase && !/^https:\/\//i.test(entry.href))) continue;
       const post=publication(entry.href,base,entry.group);
       if (!post || post.key===current?.key) continue;
       let title=(entry.text.trim() || entry.attribute).normalize("NFKC").replace(/\s+/gu," ").trim();
+      if (/^https:\/\//i.test(title) && publication(title)?.key===post.key)
+        title=entry.comment?"公开回复中的作品链接":"原页引用的作品链接";
       if (!title || protectedMaterial(title,post.url) || ad.test(title) || unsafe.test(title.replace(/\s+/gu,""))) continue;
       const relation=entry.comment?"comment":entry.group || (/^(?:[上下]一?[集期回]|第[一二三四五六七八九十\d]+[集期回])/u.test(title)?"series":"reference");
       out.push({key:post.key,relation,title:title.slice(0,100),url:post.url});

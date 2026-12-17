@@ -677,3 +677,39 @@ test("visible unrelated covers do not consume detail visits in exact mode",async
   assert.equal(result.covers.length,2);
   assert.match(result.reason,/未见相同措辞/);
 });
+
+test("本机核查只保留作品页明确匹配的配乐名，同页正文、评论、回复及位置仍可独立回看",async()=>{
+  for (const [q,label] of [["落日航线","落日航线"],["落日航线 渡轮","配乐：《落日航线》"]]) {
+    const link=origin+"/search/"+encodeURIComponent(q);
+    const dom=content(e("video-music-title",label),comments(),e("recommend-list",e("music-name","另一首歌")));
+    const p=browser({[link]:{dom:documentWith(card(video))},[video]:{dom}});
+    const result=await scan(p,{query:q,mode:"explore"});
+    assert.equal(result.status,"done");
+    const work=result.results[0];
+    assert.equal(work.url,video);
+    assert.equal(work.title,"页面配乐《落日航线》");
+    assert.equal(work.text,"作品正文");
+    assert.deepEqual(work.comments.map(c=>c.position).sort(),["评论 1","评论 1 · 回复 1"]);
+    assert.doesNotMatch(JSON.stringify(work),/隐藏昵称|另一首歌|用户|渡轮/);
+  }
+});
+
+test("不据搜词、评论或隐藏推荐猜曲名，不把作者、原声、错页或截短匹配写进标题",async()=>{
+  const q="落日航线",link=origin+"/search/"+encodeURIComponent(q);
+  for(const extra of [
+    [],[e("video-music-title","落日")],[e("video-music-title","落日航线演唱版")],
+    [e("music-title","落日航线 - @作者")],[e("video-music","落日航线的原声")],
+    [e("music-name",e("user-name","落日航线"))],[e("music-name","落日航线"),e("music-name","另一首歌")],
+    [e("recommend-list",e("music-name",q))],[e("comment-item",e("music-title",q))],
+    [node("div",{"data-aweme-id":"123"},e("music-title",q))],
+    [node("span",{"data-e2e":"music-name",hidden:true},q)]
+  ]){
+    const p=browser({[link]:{dom:documentWith(card(video))},[video]:{dom:content(...extra,comments())}});
+    const result=await scan(p,{query:q,mode:"explore"});
+    assert.equal(result.results[0].title,"作品正文");
+  }
+  const p=browser({[link]:{dom:documentWith(card(video))},[video]:{dom:content(e("music-name",q),comments())}});
+  const bodyOnly=await scan(p,{query:q,mode:"explore",bodyOnly:true});
+  assert.equal(bodyOnly.results[0].title,"作品正文");
+  assert.deepEqual(bodyOnly.results[0].comments,[]);
+});

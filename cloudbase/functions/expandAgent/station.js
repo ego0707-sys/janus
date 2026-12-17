@@ -41,8 +41,20 @@ async function stationReply({task,shots,objective},tools,signal) {
       partial:"可读部分未发现相关文字，其余截图未能核读。",done:"在可读区域没有找到相关文字。"})[review.status];
   // The next task is still click-to-open. Never turn a member's screenshot
   // or an extracted sentence into a network request or a verified post.
-  const browserTask=review.query ?
+  let browserTask=review.query ?
     {mode:"explore",query:review.query,urls:[],bodyOnly:!!task.bodyOnly} : task;
+  // An uploaded work or comment can supply a precise next destination.
+  // Only accept the link the member attached to that specific readable
+  // screenshot. Never lift a URL from OCR or a neighbouring search card.
+  if (task.mode==="explore") {
+    const links=review.items.filter(item=>item.kind!=="candidate" && validWork(item.url) &&
+      item.url===shots[item.shotIndex]?.url).map(item=>item.url);
+    if (links.length) {
+      const count=browserTask.queries?.length || Number(!!browserTask.query);
+      const urls=[...new Set([...links,...(browserTask.urls || []).filter(validWork)])].slice(0,6-count);
+      browserTask={...browserTask,urls,...(!review.query ? {sourceFirst:true} : {})};
+    }
+  }
   return {role:"reply",kind:"reply",text,discovery:true,needsSearch:true,searchUsed:false,
     stationReview:review,browserTask,sources:[],checks:review.checks.map(({shotIndex,status,reason})=>({
       query:"截图 "+(shotIndex+1),status,reason})),

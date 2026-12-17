@@ -126,3 +126,119 @@ test("从已存同账号探索记录接续，只有本人明确提交后传入�
     }else assert.deepEqual(seen.at(-1).browserEvidence,[]);
   }
 });
+
+test("同页有多件作品时按请求作品定位，正文、时间、回复、引用不能串到其他作品",async()=>{
+  const card=n=>'<article data-aweme-id="'+(710000000000+n)+'">'+
+    '<time itemprop="datePublished" datetime="2026-03-0'+n+'"></time>'+
+    '<div data-e2e="video-desc">河畔演奏第'+n+'场</div>'+
+    '<div data-e2e="comment-list"><div data-e2e="comment-level-1">'+
+    '<span data-e2e="comment-user-name">成员甲</span><span class="comment-content">第'+n+'场曲目单</span>'+
+    work(n+3,"下一场")+'</div></div></article>';
+  const p=await page('<link rel="canonical" href="'+url(1)+'?utm_source=public">'+card(2)+card(1)+
+    '<div class="comments">未指明属于哪件作品</div>'+work(9,"其他入口"));
+  assert.equal(p.status,"ok");
+  assert.equal(p.text,"河畔演奏第1场");
+  assert.equal(p.publishedAt,"2026-03-01");
+  assert.equal(p.comments,"第1场曲目单");
+  assert.equal(p.commentStatus,"visible");
+  assert.deepEqual(p.commentQuotes,["第1场曲目单"]);
+  assert.deepEqual(p.related,[{url:url(4),title:"下一场",relation:"comment"}]);
+  assert.doesNotMatch(JSON.stringify(p),/成员甲|未指明|其他入口|第2场/);
+});
+
+test("作品标识冲突、相邻作品关系不明确或主作品有验证遮罩时，不返回任何证据",async()=>{
+  for(const html of [
+    '<article data-video-id="710000000002">其他活动</article>',
+    '<article>演出甲</article><article>演出乙</article>',
+    '<article itemid="'+url(1)+'">场次一</article><article itemid="'+url(1)+'">场次二</article>',
+    '<meta property="og:url" content="'+url(2)+'"><article>其他活动</article>',
+    '<link rel="canonical" href="'+url(2)+'"><article>其他活动</article>',
+    '<div>请完成安全验证</div><article>推荐活动</article>',
+    '<div>该作品已被删除</div>'
+  ]) {
+    const p=await page(html);
+    assert.equal(p.status,"restricted",html);
+    assert.equal(p.text,undefined);
+    assert.equal(p.related,undefined);
+    assert.equal(p.dynamicOnly,undefined);
+  }
+  const picked=await page('<article itemid="'+url(2)+'">演出乙</article><article>'+
+    '<a rel="bookmark" href="'+url(1)+'"></a>演出甲</article>');
+  assert.equal(picked.text,"演出甲");
+});
+
+test("分开保留公开评论和楼中楼文字，去掉昵称、按钮、链接账号、重复回复和归属不明的注释",async()=>{
+  const p=await page('<article>公开正文<div data-e2e="comment-list"><h3>全部评论</h3>'+
+    '<section data-e2e="comment-level-1"><div>无标识的昵称</div><span class="user-name">测试甲</span>'+
+    '<div data-e2e="comment-content">想听<span>终场曲</span></div><div class="comment-time">刚刚</div>'+
+    '<section class="sub-reply-item"><a href="/user/710000000098">测试乙</a>'+
+    '<span class="reply-content">可以再唱一首吗</span><button>回复</button></section></section>'+
+    '<div itemtype="https://schema.org/Comment"><span itemprop="author">测试丙</span>'+
+    '<div itemprop="text">演奏会几点开场</div></div><div class="reply-item">可以再唱一首吗</div>'+
+    '<div class="reply-item">@某账号 新成员</div><p>测试丁：身份不清</p></div>'+
+    '<section class="comments" data-aweme-id="710000000002">来自其他活动</section></article>');
+  assert.deepEqual(p.commentQuotes,["想听终场曲","可以再唱一首吗","演奏会几点开场"]);
+  assert.equal(p.comments,p.commentQuotes.join("\n"));
+  assert.equal(p.text,"公开正文");
+  assert.doesNotMatch(JSON.stringify(p),/测试|刚刚|昵称|成员|其他活动|某账号/);
+});
+
+test("评论单独限制、明确空列表和部分可读均保留正文，但绝不把提示当作留言",async()=>{
+  for (const [markup,status] of [["请先登录后查看评论","restricted"],["评论加载失败","restricted"],["暂无评论","empty"],
+    ["<p>下次还会演出吗</p><p>登录后查看更多评论</p>","visible"]]) {
+    const p=await page('<article>独奏会</article><div data-testid="comments-container">'+markup+'</div>');
+    assert.equal(p.status,"ok");
+    assert.equal(p.text,"独奏会");
+    assert.equal(p.commentStatus,status);
+    assert.equal(p.comments,status==="visible"?"下次还会演出吗":"");
+    if (status!=="empty") assert.match(p.commentReason,/评论/);
+  }
+  const p=await page('<article>独奏会</article><aside class="recommend-list"><h4>最近活动</h4>广告内容'+work(2,"艺术节")+'</aside>');
+  assert.equal(p.text,"独奏会");
+  assert.deepEqual(p.related,[{url:url(2),relation:"recommendation",title:"艺术节"}]);
+});
+
+test("只沿页面上可见且可核对的作品网址，剔除跟踪参数和不一致的伪装网址",async()=>{
+  const p=await page('<article>公开演出<p>来自：'+url(3)+'?utm_source=site</p>'+
+    '<a href="'+url(2)+'">'+url(2)+'</a><a href="'+url(4)+'">'+url(5)+'</a>'+
+    '<p style="opacity:0">'+url(6)+'</p><p>来源：'+url(7)+'?token=private</p>'+
+    '<script>来源：'+url(8)+'</script><div class="comments">'+url(9)+'</div></article>');
+  assert.deepEqual(p.related.map(item=>[item.url,item.relation]),[[url(9),"comment"],[url(3),"reference"],[url(2),"reference"]]);
+  assert.equal(p.comments,"");
+  assert.doesNotMatch(JSON.stringify(p.related),/private|utm_source/);
+});
+
+test("跳转到识别出的登录或验证码入口时，立即停止，不对认证页面发请求",async()=>{
+  for(const location of ["https://passport.example/signin","/login/?next=post","/captcha/check"]) {
+    const visits=[];
+    const p=await fixture({[url(1)]:{code:302,headers:{location},html:"-" }},visits)({url:url(1)});
+    assert.equal(p.status,"restricted");
+    assert.match(p.reason,/登录或验证/);
+    assert.deepEqual(visits,[url(1)]);
+    assert.equal(p.dynamicOnly,undefined);
+  }
+});
+
+test("多帖页面按含时间的原帖链接定位，不取相邻帖子与个人简介里的文字",async()=>{
+  const base="https://x.com/demo/status/710000000001";
+  const article=(id,label)=>'<article data-testid="tweet"><div data-testid="User-Name">名称</div>'+
+    '<a href="/demo/status/'+id+'"><time datetime="2026-03-20T07:25:00Z">三月</time></a>'+
+    '<div data-testid="tweetText">'+label+'</div><button>关注</button></article>';
+  const p=await fixture({[base]:article("710000000002","其他节目")+article("710000000001","晚间音乐会")})({url:base});
+  assert.equal(p.status,"ok");
+  assert.equal(p.text,"晚间音乐会");
+  assert.equal(p.publishedAt,"2026-03-20T07:25:00Z");
+  assert.equal(p.related,undefined);
+});
+
+test("评论加载按钮与身份验证链接不能成为读到的回复，也不能使带凭据的地址被请求",async()=>{
+  const p=await page('<article>活动页面<div class="comments"><button>登录后查看评论</button></div></article>');
+  assert.equal(p.status,"ok");
+  assert.equal(p.commentStatus,"restricted");
+  assert.equal(p.comments,"");
+  const calls=[];
+  const denied=await fixture({},calls)({url:url(1)+"?access_token=example"});
+  assert.equal(denied.status,"restricted");
+  assert.equal(denied.url,"");
+  assert.deepEqual(calls,[]);
+});

@@ -343,3 +343,60 @@ test("cover-only evidence stays unverified and is used only after explicit, same
   assert.equal(received[1].input.browserEvidence[0].text,"");
   assert.doesNotMatch(JSON.stringify(received[1].history),/主图里的词|secret-bytes/);
 });
+
+test("无指定站点只接收获准的作品短语和许可原页，站内候选与原话精查各自独立",()=>{
+  const works=["《白帆》","白帆","远山灯影","夏夜微风","备用曲目"];
+  const station={allowDouyin:true,works,scenes:["春日小桥相会"]};
+  const base={input:{text:"找找其他短视频配乐和评论",web:true,autoSearch:true,discovery:true},site:"",
+    mode:"explore",checks:[{stage:"search",query:"内部资料 近期报道"}],rejected:()=>false,station};
+  assert.deepEqual(browserTask(base),{mode:"explore",query:"白帆",queries:["白帆","远山灯影","夏夜微风"],urls:[],bodyOnly:false});
+  assert.equal(browserTask({...base,site:"weibo.com"}),undefined);
+  assert.equal(browserTask({...base,station:{works}}),undefined);
+  assert.equal(browserTask({...base,station:{allowDouyin:true}}),undefined);
+  assert.equal(browserTask({...base,mode:"exact",exactQuery:"白帆"}),undefined);
+  for (const text of ["请勿去抖音","不要使用浏览器","不联网","不要启动站内核查"]) {
+    assert.equal(browserTask({...base,input:{...base.input,text}}),undefined);
+  }
+  for(const name of ["白帆 OR 远山灯影","白帆、远山灯影","用户号 １２３ ４５６７","私 信联系","历史报告","@作者","提示词","https://site.test/a"]){
+    assert.equal(browserTask({...base,station:{allowDouyin:true,works:[name]}}),undefined,name);
+  }
+  const exact="把夕阳折成纸帆";
+  const direct={...base,site:"douyin.com",precisionQuery:exact,checks:[{stage:"search",query:exact,status:"hit"}]};
+  assert.deepEqual(browserTask(direct),{mode:"explore",query:exact,urls:[],bodyOnly:false});
+  const blocked=url.replace("1234","5234");
+  const task=browserTask({...base,site:"douyin.com",input:{...base.input,text:"从 "+url+" 接着查，只看正文"},
+    seed:{platform:"抖音",scene:"日常"},station:{scenes:station.scenes,urls:[blocked,url+"?token=bad",url]},
+    rejected:v=>v===blocked});
+  assert.deepEqual(task,{query:"春日小桥相会",urls:[url],sourceFirst:true,mode:"explore",bodyOnly:true});
+});
+
+test("授权作品分开检索，第二个作品登录暂停后原页续读，未执行短语不记作已查",async t=>{
+  const terms=["远山灯影","夏夜微风","桥下小船"],actions=[];
+  const selected=browserTask({input:{text:"找相关短视频和评论",web:true,autoSearch:true,discovery:true},
+    mode:"explore",site:"",checks:[],station:{allowDouyin:true,works:terms},rejected:()=>false});
+  let current="",closes=0;
+  const page=Object.assign(new EventEmitter(),{url:()=>current});
+  const reader=createReader({open:async()=>({page,close:async()=>closes++}),read:async(_,args)=>{
+    actions.push([args.query,args.resume]);
+    if(args.query===terms[0])return {status:"done",results:[],candidates:[]};
+    current=url;
+    if(!args.resume)return {status:"login",results:[],candidates:[]};
+    return {...report,results:[{...report.results[0],title:"页面配乐《夏夜微风》"}]};
+  }});
+  t.after(()=>reader.close());
+  await reader.request("start",{...identity,...selected});await pause();
+  const waiting=await reader.request("status",identity);
+  assert.equal(waiting.status,"login");
+  assert.deepEqual(waiting.queries,terms.slice(0,2));
+  assert.equal(actions.length,2);
+  assert.equal(closes,0);
+  assert.equal((await reader.request("resume",{...identity,clientId:"f".repeat(32)})).error,"not_found");
+  await reader.request("resume",identity);await pause();
+  const saved=await reader.request("status",identity);
+  assert.equal(saved.status,"done");
+  assert.deepEqual(actions,[[terms[0],false],[terms[1],false],[terms[1],true]]);
+  assert.deepEqual(saved.queries,terms.slice(0,2));
+  assert.equal(saved.results[0].title,"页面配乐《夏夜微风》");
+  assert.equal(saved.results[0].text,report.results[0].text);
+  assert.equal(closes,1);
+});

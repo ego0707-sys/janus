@@ -9,7 +9,7 @@ const crypto = require("node:crypto");
 const zlib = require("node:zlib");
 const { Parser } = require("htmlparser2");
 const { imageSize } = require("image-size");
-const { linkCollector } = require("./work-links");
+const { linkCollector, publication } = require("./work-links");
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 512 * 1024;
@@ -104,6 +104,12 @@ function requestPage(url, options) {
   return new Promise((resolve, reject) => {
     transport.get(url, options, resolve).on("error", reject);
   });
+}
+
+function accessGate(url) {
+  return /^(?:accounts?|login|passport|sso|signin|captcha)\./i.test(url.hostname) ||
+    /\/(?:login|sign[-_]?in|passport|sso|captcha|challenge|oauth2?|verify(?:captcha)?|wappoc_appmsgcaptcha)(?:[/.]|$)/i.test(url.pathname) ||
+    [...url.searchParams.keys()].some(k=>/(?:^|[_-])(?:token|secret|access_token|auth|passwd|password|sessionid|cookie|credential)$/i.test(k));
 }
 
 async function getPage(url, lookup, request, signal, image) {
@@ -205,6 +211,8 @@ async function readBody(res, requireImages, target) {
     throw dynamic("原页只显示等待或加载提示，未取得正文");
   }
   const gate = /请先登录|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|访问过于频繁|出于安全原因|verify you are human|enable javascript|sign in to (?:view|continue)/i;
+  if (stub.length<300 && /^(?:此|该|抱歉)?(?:视频|内容|作品|笔记|帖子|微博|推文|文章)(?:已被?|暂时?|当前)?(?:不存在|不可见|无法播放|无法查看|不支持播放|下架|删除|被删除|设为私密|仅自己可见)|^(?:this(?:post|video|tweet|page)(?:is)?(?:unavailable|private|doesn.?texist)|nothingtoseehere)/i.test(stub))
+    throw new PageError("原页提示作品已移除或不可公开查看","restricted");
   if ((!page.text && (!requireImages || !page.imageSources?.length || /登录|验证|sign in|log ?in/i.test(page.title))) ||
       /安全验证|访问受限|登录验证|access denied|just a moment|captcha/i.test(page.title) ||
       gate.test(page.text.slice(0, 640)) || (page.text.length < 160 && /扫码登录|登录后查看|打开.{0,10}查看全文|登录 \/ 注册|^log ?in\b/i.test(page.text))) {
@@ -216,7 +224,15 @@ async function readBody(res, requireImages, target) {
 const clean = (value, max) => value.replace(/\s+/g, " ").trim().slice(0, max);
 const OMIT = new Set(["script", "style", "noscript", "template", "iframe", "svg", "canvas", "nav", "footer", "textarea"]);
 const BLOCK = new Set(["br", "div", "p", "article", "section", "li", "tr", "h1", "h2", "h3"]);
-const COMMENT = /(?:^|\s)(?:comments?|comment[-_](?:list|item|body|content|text)|comments[-_](?:list|container)|reply[-_](?:list|item|content)|评论区|评论列表)(?:$|\s)/i;
+const COMMENT = /(?:^|\s)(?:comments?|repl(?:y|ies)|comments?[-_]?(?:list|area|section|container|wrap|item|body|content|text|level[-_]?\d+)|reply[-_]?(?:list|item|content|text|body)|sub[-_]?reply[-_]?item|评论区|评论列表|评论内容)(?:$|\s)/i;
+const REPLY_ITEM = /(?:^|\s)(?:(?:comment|reply)[-_]?(?:item|level[-_]?\d+)|sub[-_]?reply[-_]?item)(?:$|\s)/i;
+const REPLY_BODY = /(?:^|\s)(?:(?:comment|reply)[-_]?(?:text|content|body)|reviewBody|正文评论)(?:$|\s)/i;
+const IDENTITY = /(?:^|[\s_-])(?:author|avatar|username|user[-_]?name|nick[-_]?name|nickname|user[-_]?(?:info|card|link)|profile|screen[-_]?name|byline|评论者|用户名|昵称|头像)(?:$|[\s_-])/i;
+const CONTROL = /(?:^|[\s_-])(?:time|date|count|likes?|actions?|toolbar|meta|location|ip[-_]?location|badges?|buttons?|footer|tools?|publish[-_]?time|点赞|属地)(?:$|[\s_-])/i;
+const ARTICLE = /(?:^|\s)(?:articleBody|(?:article|entry|post)[-_]?(?:body|content)|rich_media_content|js_content|note-detail|detail-video|video-detail|tweet)(?:$|\s)/i;
+const BODY = /(?:^|\s)(?:tweetText|video[-_](?:desc(?:-text)?|title)|note[-_](?:desc|text|title)|desc-info-text|weibo-text)(?:$|\s)/i;
+const COMMENT_GATE = /登录|登陆|打开(?:客户端|应用|app)|访问受限|评论已关闭|该作品不支持评论|加载失败|刷新重试|加载中|正在加载|请完成验证|sign in to|log in to|comments (?:are )?disabled/i;
+const PLACEHOLDER = /^(?:(?:全部|热门|最新|精彩|相关)?(?:评论|回复)(?:区|列表)?[\s(（\d万条）)]*|(?:暂无|还没有|暂时没有|没有更多)(?:任何)?(?:评论|回复|留言)[。！…]*|(?:查看|更多|展开|收起|显示|加载)(?:全部|更多)?\s*\d*\s*(?:条)?(?:回复|评论)|抢沙发|发布|点赞|分享|举报|转发|写评论|发表评论|\d+\s*(?:条|个)?(?:评论|回复))$/i;
 const ORNAMENT = /(?:^|[\s./_-])(?:avatars?|icons?|logos?|profile(?:[-_]?images?)?|emojis?|smilies|sprites?|qr[-_]?code|share[-_]?buttons?|ads?|advertisement|recommend(?:ed|ations)?|related|tracking|pixels?|spacer|placeholder|blank)(?:$|[\s./_-])|头像|二维码|表情包按钮/i;
 
 function articleImage(attrs) {
@@ -257,79 +273,170 @@ function rankImages(sources, base, candidate, focus) {
   return [...new Map(items.map(item => [item.url.href, item.url])).values()];
 }
 
+// No page scripts, hidden hydration data or synthetic summaries. Keep a
+// separate buffer for each visible publication so a feed or a recommendation
+// cannot silently provide the current post's text, timestamp or pictures.
+function section() {
+  return {text:"",body:"",publishedAt:"",comments:[],commentBytes:0,images:[],ids:new Set()};
+}
+
+function replies(scopes) {
+  const commentQuotes=[],seen=new Set();
+  let length=0,restricted=false,structured=false,empty=false;
+  for (const scope of scopes) {
+    if (scope.blockedComments) restricted=true;
+    for (const item of scope.comments) {
+      const line=clean(item.text,1000);
+      if (!line) continue;
+      if (protectedMaterial(line)) throw new ProtectedPage();
+      if (COMMENT_GATE.test(line) && line.length<120) { restricted=true; continue; }
+      if (item.owner.explicit && !item.content) continue;
+      if (PLACEHOLDER.test(line)) {
+        if (/^(?:暂无|还没有|暂时没有|没有更多)/.test(line)) empty=true;
+        continue;
+      }
+      // Never promote an attribution, contact detail or interface label to
+      // reply evidence. Do not join around a removed identity or hyperlink.
+      if (/[@＠]|https?:\/\/|(?:微信号?|手机号|用户名|昵称|IP属地)\s*[:：]|\d{7,}|^(?:回复\s*)?[^\s:：]{1,24}[:：]|^\d+(?:\.\d+)?[万k]?$|^\d+\s*(?:分钟|秒|天|小时)前/i.test(line)) continue;
+      if (seen.has(line) || length+line.length+1>4000 || commentQuotes.length>=40) continue;
+      structured ||= item.structured;
+      seen.add(line);
+      commentQuotes.push(line);
+      length+=line.length+1;
+    }
+  }
+  return {comments:commentQuotes.join(structured?"\n":" "),
+    ...(commentQuotes.length?{commentStatus:"visible",commentQuotes}:restricted?{commentStatus:"restricted"}:empty?{commentStatus:"empty"}:{}),
+    ...(restricted?{commentReason:"原页提示评论需登录、加载或暂不可查看"}:{})};
+}
+
 function parsePage(html,target) {
-  const stack = [];
-  const links=linkCollector();
-  let text = "", comments = "", title = "", ogTitle = "", publishedAt = "";
-  const articleImages = [], markedImages = [];
-  let articles = 0, hasBase = false;
+  const stack=[],root=section(),articles=[],links=linkCollector();
+  const current=publication(target?.href);
+  const ownId=current?.key.split(":").at(-1);
+  let title="",ogTitle="",hasBase=false,conflict=false;
   function append(str) {
-    const el = stack.at(-1);
+    const el=stack.at(-1);
+    if (el?.commentControl && COMMENT_GATE.test(str)) el.scope.blockedComments=true;
     if (el?.hidden) return;
     if (el?.title) {
-      if (title.length < 256) title += str;
+      if (title.length<256) title+=str.slice(0,256);
       return;
     }
     if (el?.head) return;
-    links.append(el,str);
-    // A recommendation title belongs to a different publication. Never
-    // use its words to verify this post or the surrounding comments.
-    if (el?.anchor && (el.group || el.anchor.commentLink)) return;
-    // Keep quotations from replies out of the evidence for the post itself.
+    links.append(el,str,target);
+    const scope=el?.scope || root;
+    if (el?.group || el?.anchor?.commentLink || el?.outside) return;
+    if (/https?:\/\/[^\s]+[?&](?:\w+_)?(?:token|secret|auth|password|sessionid|cookie|credential)=/i.test(str)) return;
     if (el?.comment) {
-      if (comments.length < 8000) comments += str;
-    } else if (text.length < 24000) text += str;
+      if (scope.commentBytes>=8000 || scope.comments.length>=160) return;
+      if (!scope.line || scope.line.owner!==el.owner || scope.line.content!==el.content) {
+        if (!str.trim()) return;
+        scope.line={owner:el.owner,text:"",structured:el.structured,content:el.content};
+        scope.comments.push(scope.line);
+      }
+      const value=str.slice(0,8000-scope.commentBytes);
+      scope.line.text+=value;
+      scope.commentBytes+=value.length;
+    } else {
+      if (scope.text.length<24000) scope.text+=str.slice(0,24000-scope.text.length);
+      if (el?.body && scope.body.length<12000) scope.body+=str.slice(0,12000-scope.body.length);
+    }
   }
   new Parser({
-    onopentag(name, attrs) {
-      if (stack.length > 160) throw new PageError("原页结构超过解析上限");
-      const parent = stack.at(-1);
-      const hidden = parent?.hidden || OMIT.has(name) || attrs.hidden !== undefined || /^true$/i.test(attrs["aria-hidden"]) ||
-        /display\s*:\s*none|visibility\s*:\s*hidden/i.test(attrs.style || "");
-      const comment = parent?.comment || COMMENT.test([attrs.itemprop, attrs.id, attrs.class, attrs["aria-label"]].join(" "));
-      if (!hidden && comment && !parent?.comment) {
-        // Even inline comment elements should not join two unrelated fragments.
-        append(" ");
-        if (comments.length && comments.length < 8000) comments += " ";
-      }
-      const article = parent?.article || name === "article" || attrs.itemprop === "articleBody";
-      const decoration = parent?.decoration || ["aside", "header", "button"].includes(name) ||
-        /avatar|icon|logo|profile|emoji|头像|表情/i.test([attrs.class, attrs.id, attrs.alt].join(" ")) ||
-        ORNAMENT.test([attrs.class, attrs.id, attrs["aria-label"], attrs.itemprop].join(" ")) ||
-        /(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style || "");
-      if (!hidden && name==="a" && (parent?.comment || parent?.group)) append(" ");
-      stack.push({ hidden, comment, article, decoration, head: parent?.head || name === "head", title: name === "title" });
+    onopentag(name,attrs) {
+      if (stack.length>160) throw new PageError("原页结构超过解析上限");
+      const parent=stack.at(-1),scope=parent?.scope || root;
+      const label=[attrs.itemprop,attrs.id,attrs.class,attrs["aria-label"],attrs["data-e2e"],attrs["data-testid"]].join(" ").slice(0,1200);
+      const workId=attrs["data-aweme-id"] || attrs["data-video-id"] || attrs["data-note-id"] || attrs["data-tweet-id"] || attrs["data-bvid"];
+      const comment=!!(parent?.comment || COMMENT.test(label) || /\/Comment$/i.test(attrs.itemtype||""));
+      const identity=IDENTITY.test(label) || /^author$/i.test(attrs.rel) ||
+        (comment && (name==="time" || name==="header" || CONTROL.test(label) ||
+          /^(?:name|creator|publisher)$/i.test(attrs.itemprop) || (name==="a" && !publication(attrs.href,target)) ||
+          /(?:^|\s)(?:name|user|nickname|userName|userTag)(?:$|\s)/i.test(label)));
+      const concealed=parent?.hidden || OMIT.has(name) || attrs.hidden!==undefined || /^true$/i.test(attrs["aria-hidden"]) ||
+        /display\s*:\s*none|visibility\s*:\s*hidden|(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style||"") ||
+        (comment && ownId && workId && workId!==ownId);
+      const control=name==="button" || attrs.role==="button" || name==="form";
+      const hidden=concealed || identity || control;
+      if (parent?.comment && (hidden || name==="a" || BLOCK.has(name) || REPLY_BODY.test(label))) scope.line=null;
+      if (!hidden && comment && !parent?.comment) append(" ");
+      const el={hidden,comment,scope,head:parent?.head || name==="head",title:name==="title",
+        commentControl:comment && !concealed && control};
+      stack.push(el);
       if (hidden) return;
-      links.open(stack.at(-1),parent,name,attrs,target);
-      if (BLOCK.has(name)) append(" ");
-      const key = attrs.property || attrs.name || attrs.itemprop;
-      if (name === "meta" && key === "og:title") ogTitle = attrs.content || "";
-      if (name === "base" && attrs.href) hasBase = true;
-      if (article && !parent?.article && !comment) articles++;
-      // 只查明确标注的正文图片。分享封面、头像、评论配图及列表页均不作为正文证据。
-      const found = article ? articleImages : markedImages;
-      if (found.length < 12 && name === "img" && (article || attrs.itemprop === "image") &&
-          !parent?.head && !comment && !decoration) {
-        const image = articleImage(attrs);
-        if (image && !found.some(item => item.src === image.src)) found.push(image);
+      links.open(el,parent,name,attrs,target);
+      el.outside=parent?.outside || el.group || /(?:^|[\s_-])(?:sponsored|advertisement|advert|user-card|ad|ads)(?:$|[\s_-])/i.test(label);
+      if (el.outside) return;
+      if (comment) {
+        const item=REPLY_ITEM.test(label) || /\/Comment$/i.test(attrs.itemtype||"");
+        el.owner=parent?.comment && !item?parent.owner:{};
+        el.content=!item && (parent?.content || REPLY_BODY.test(label) || /(?:^|\s)(?:content|text)(?:$|\s)/.test(label));
+        if (el.content) el.owner.explicit=true;
+        el.structured=parent?.structured || item || el.content;
       }
-      if (!publishedAt && !comment && (name === "meta" || name === "time") &&
-          (/^(article:published_time|datepublished|pubdate|publishdate|publish_time)$/i.test(key) || attrs.pubdate !== undefined)) {
-        const stamp = attrs.datetime || attrs.content || "";
-        if (/^\d{4}-\d\d-\d\d/.test(stamp) && stamp.length <= 40 && Number.isFinite(Date.parse(stamp))) publishedAt = stamp;
+      const key=attrs.property || attrs.name || attrs.itemprop;
+      if (name==="meta" && key==="og:title") ogTitle=attrs.content || "";
+      if (name==="base" && attrs.href) hasBase=true;
+      if (current && ((name==="link" && /\bcanonical\b/i.test(attrs.rel)) || (name==="meta" && key==="og:url"))) {
+        const canonical=publication(attrs.href || attrs.content,target);
+        if (canonical && canonical.key!==current.key) conflict=true;
+      }
+      if (!comment && !el.head && (name==="article" || (scope===root && (ARTICLE.test(label) || (current && workId))))) {
+        if (articles.length>=64) throw new PageError("页面包含过多作品，无法核对原页归属","restricted");
+        el.scope=section();
+        articles.push(el.scope);
+      }
+      let linkedTime=false;
+      if (!comment && el.scope!==root) {
+        if (workId && /^[a-zA-Z0-9_-]{5,40}$/.test(workId)) el.scope.ids.add(workId);
+        const timeLink=name==="time" && el.anchor?.href;
+        const permalink=attrs.itemid || timeLink || (name==="a" && /\bbookmark\b/i.test(attrs.rel)?attrs.href:undefined);
+        const post=publication(permalink,target);
+        if (post && current) {
+          linkedTime=timeLink && post.key===current.key;
+          el.scope.ids.add(post.key===current.key?ownId:"other");
+        }
+      }
+      el.body=parent?.body || BODY.test(label);
+      el.decoration=parent?.decoration || ["aside","header"].includes(name) ||
+        /avatar|icon|logo|profile|emoji|头像|表情/i.test(label+" "+(attrs.alt || "")) || ORNAMENT.test(label);
+      if (BLOCK.has(name)) append(" ");
+      if (!comment && !el.head && !el.decoration && name==="img" && (el.scope!==root || attrs.itemprop==="image")) {
+        const found=el.scope.images;
+        const image=found.length<12 && articleImage(attrs);
+        if (image && !found.some(item=>item.src===image.src)) found.push(image);
+      }
+      if (!el.scope.publishedAt && !comment && (name==="meta" || name==="time") &&
+          (/^(article:published_time|datepublished|pubdate|publishdate|publish_time)$/i.test(key) || attrs.pubdate!==undefined || linkedTime)) {
+        const stamp=attrs.datetime || attrs.content || "";
+        if (/^\d{4}-\d\d-\d\d/.test(stamp) && stamp.length<=40 && Number.isFinite(Date.parse(stamp))) el.scope.publishedAt=stamp;
       }
     },
-    ontext: append,
+    ontext:append,
     onclosetag(name) {
       if (BLOCK.has(name)) append(" ");
-      links.close(stack.pop(),stack.at(-1));
+      const el=stack.pop(),parent=stack.at(-1);
+      if (el?.comment && (el.hidden || name==="a" || BLOCK.has(name) || el.owner!==parent?.owner)) el.scope.line=null;
+      links.close(el,parent);
     }
   }).end(html);
-  const found = articles ? articleImages : markedImages;
-  const imageSources = articles > 1 ? [] : found.filter(({ src }) => !hasBase || /^https?:\/\//i.test(src));
-  const related=links.finish(target,hasBase,protectedMaterial);
-  return { title: clean(title || ogTitle, 200), publishedAt, text: clean(text, 12000), comments: clean(comments, 4000), imageSources,
-    ...(related.length ? {related} : {}) };
+  if (conflict) throw new PageError("原页标注的作品与请求链接不一致，未采信该页面","restricted");
+  const matches=current?articles.filter(s=>s.ids.size===1 && s.ids.has(ownId)):[];
+  const multiple=articles.length>1;
+  if ((multiple && matches.length!==1 && (current || articles.some(s=>s.text.trim()))) ||
+      (current && articles.length===1 && articles[0].ids.size && !matches.length))
+    throw new PageError("未能在页面中唯一定位所请求的作品","restricted");
+  const selected=matches[0] || (!multiple && articles[0]) || root;
+  const scopes=selected===root || multiple?[selected]:[selected,root];
+  if (selected!==root && /请先登录后|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|请拖动滑块|verify you are human/i.test(root.text.slice(0,640)))
+    throw new PageError("原页提示需登录或验证，未采用页面材料","restricted");
+  const text=clean(selected.body.trim() || selected.text.trim() || (!current?root.text:""),12000);
+  const found=multiple && selected===root?[]:selected.images;
+  const imageSources=found.filter(({src})=>!hasBase || /^https?:\/\//i.test(src));
+  const related=links.finish(target,hasBase,protectedMaterial,entry=>scopes.includes(entry.scope));
+  return {title:clean(title || ogTitle,200),publishedAt:selected.publishedAt || (!multiple?root.publishedAt:""),
+    text,...replies(scopes),imageSources,...(related.length?{related}:{})};
 }
 
 function createInspector({ signal, lookup = dns.lookup, request = requestPage, timeoutMs = MULTI_IMAGE_TIMEOUT_MS } = {}) {
@@ -348,6 +455,10 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
       for (let hop = 0; hop <= 3; hop++) {
         ctrl.signal.throwIfAborted();
         if (protectedMaterial(target.href)) throw new ProtectedPage();
+        if (accessGate(target)) {
+          if (image) budget.restricted=true;
+          throw new PageError("原页要求登录或验证，已停止读取","restricted");
+        }
         if (image) {
           if (visited.size >= MAX_IMAGE_REQUESTS || visited.has(target.href) ||
               target.href === current.href || decorativeURL(target)) throw new PageError("跳过重复或非正文配图");
@@ -358,6 +469,10 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
           const code = res.statusCode;
           if (REDIRECTS.has(code)) {
             target = pageURL(res.headers.location, target);
+            if (accessGate(target)) {
+              if (image) budget.restricted=true;
+              throw new PageError("跳转到登录或验证页，已停止读取","restricted");
+            }
             if (!image && allowRedirect && !allowRedirect(target.href))
               throw new PageError("跳转地址超出本次核查范围，已停止", "restricted");
             continue;
@@ -376,7 +491,9 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
     }
     async function run() {
       if (protectedMaterial(candidate)) throw new ProtectedPage();
-      current = pageURL(url);
+      const address=pageURL(url);
+      if (accessGate(address)) throw new PageError("原页要求登录或验证，已停止读取","restricted");
+      current = address;
       const { target, data: { imageSources = [], ...body } } = await fetchResource(current, false);
       current = target;
       page = { status: "ok", ...body };

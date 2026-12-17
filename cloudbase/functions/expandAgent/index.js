@@ -96,7 +96,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (!input.stationReview && !input.useBrowserReport && !historicalRequest.blocked)
         lookup=()=>references.select(uid,input,historicalRequest,{catalog:materials?.catalog,previous:previousHistory});
       let nextUpdate = 0;
-      const model = modelTools({ model:input.model, env, signal, onPreview:async text => {
+      const model = modelTools({ model:input.model, env, signal, deadlineMs, onPreview:async text => {
         if (!input.autoSearch || signal.aborted || now() < nextUpdate) return;
         nextUpdate = now() + 850;
         await store.progress(job, "正在回答…", text).catch(() => {});
@@ -144,6 +144,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       problem = "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
       const reply = await investigate({
+        ...(prepared.publicWorks ? {publicWorks:prepared.publicWorks} : {}),
         ...(prepared.guidance ? {guidance:prepared.guidance} : {}),
         ...(prepared.fromPicture ? {pictureGuidance:prepared.fromPicture} : {}),
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
