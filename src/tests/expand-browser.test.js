@@ -307,6 +307,39 @@ const cap = {browserFollowup:true,models:["gpt","grok"]};
 const saved = {...answer,requestedModel:"gpt",browserReport:report};
 const submits = p => p.calls.filter(c=>c.data.action === "submit").map(c=>c.data);
 
+test("探索任务优先原作，保存关联作品与回复位置，排除未授权字段与站外链接",async()=>{
+  const browserTask={...task,mode:"explore",sourceFirst:true};
+  const source=report.results[0];
+  const link={url:second,relation:"series",title:"下一集<待核>"};
+  const reply={...report,candidates:[],results:[{...source,
+    comments:[{...source.comments[0],position:"评论 1 · 回复 2"}],
+    related:[{...link,verified:true},link,{...link,url:url.replace("/video/","/note/")},{...link,url:"https://other.invalid/1"}]}]};
+  const p=await open({message:{...answer,browserTask},request:()=>reply});
+  assert.deepEqual(officialLinks(p),[url,searchUrl(task.query)]);
+  await p.run("start");
+  assert.equal(p.local[0].body.sourceFirst,true);
+  assert.match(p.transcript(),/评论 1 · 回复 2.*本页关联链接 · 待核查.*同系列.*下一集&lt;待核&gt;/s);
+  await p.run("save");
+  const value=cloudSaves(p)[0].data.report.results[0];
+  assert.deepEqual(JSON.parse(JSON.stringify(value.related)),[link]);
+  assert.equal(value.comments[0].position,"评论 1 · 回复 2");
+  const restore=await open({message:{...saved,browserTask,browserReport:reply},cap});
+  assert.match(restore.transcript(),/已保存.*同系列.*下一集&lt;待核&gt;/s);
+});
+
+test("仅候选链接的探索任务可主动追查，原话精查保持原边界",async()=>{
+  const browserReport={status:"restricted",results:[],candidates:report.candidates};
+  for(const mode of ["explore","exact"]) {
+    const p=await open({message:{...saved,browserTask:{...task,mode,urls:[]},browserReport},cap});
+    assert.equal(p.transcript().includes("核查候选链接"),mode==="explore");
+    if (mode==="explore") {
+      await p.run("follow");
+      assert.equal(p.el("expand-input").value,followPrompt);
+      assert.equal(submits(p).length,0);
+    }
+  }
+});
+
 test("multi-query tasks show actual searches and bounded, attributed visual excerpts before opt-in saving",async()=>{
   const urls=Array.from({length:20},(_,i)=>url.slice(0,-2)+(i+10));
   const queries=["检索词甲","检索词乙","检索词丙"];

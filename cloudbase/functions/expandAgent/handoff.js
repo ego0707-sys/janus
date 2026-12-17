@@ -15,6 +15,7 @@ const ticket = ({id,threadId,runId,url,expiresAtMs}) => ({id,threadId,runId,plat
 function destination(task,stepQuery) {
   const {query,queries,urls,mode}=task;
   if (!Array.isArray(urls) || urls.length>6 || !urls.every(validWork) ||
+      (task.sourceFirst!==undefined && (task.sourceFirst!==true || mode!=="explore" || !urls.length)) ||
       (mode!==undefined && !["exact","explore"].includes(mode)) ||
       !(validQuery(query) || (query==="" && urls.length)) ||
       (queries!==undefined && (!validQueries(queries) || queries[0]!==query)) ||
@@ -22,7 +23,7 @@ function destination(task,stepQuery) {
   const terms=queries || (query?[query]:[]);
   if (stepQuery!==undefined && (!validQuery(stepQuery) || !terms.includes(stepQuery))) return;
   // Match the companion's first step for old tasks that opened works first.
-  if (!stepQuery && urls.length && (!query || (!mode && (queries || urls.length>3)))) return urls[0];
+  if (!stepQuery && urls.length && (task.sourceFirst || !query || (!mode && (queries || urls.length>3)))) return urls[0];
   const term=stepQuery || query;
   if (validQuery(term)) return "https://www.douyin.com/search/"+encodeURIComponent(term);
 }

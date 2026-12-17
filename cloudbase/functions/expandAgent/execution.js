@@ -3,6 +3,7 @@
 const {sensitiveQuery}=require("./native-search");
 const {protectedMaterial}=require("./inspect");
 const {publicPhrase}=require("./discovery");
+const {workQueries}=require("./work-context");
 
 // These labels describe the evidence sought. Neither a suggested direction
 // nor a search result establishes a relationship between two works.
@@ -104,9 +105,19 @@ function workTitle({plan,anchor,text,platforms,words=[]}) {
 function aggregate(link) {
   const {hostname,pathname}=new URL(link);
   if (/(^|\.)douban\.com$/.test(hostname) && /^\/group\/topic\/\d+/.test(pathname)) return false;
-  return /^(?:search|passport|login|accounts|space)\./i.test(hostname) ||
+  return /^(?:search|passport|login|accounts|space)\./i.test(hostname) || hostname==="so.douyin.com" ||
     /^\/(?:search(?:_result|s)?|login|signin|passport|topics?|hashtag|tags?|profile|users?|popular|hotlist|channels?|results?)(?:\/|$)/i.test(pathname) ||
     /(^|\.)douyin\.com$/.test(hostname) && /^\/(?:shipin|jingxuan|hot|discover|collection|challenge)(?:\/|$)/i.test(pathname);
+}
+
+// These searches are hypotheses. They have no parent URL or quoted
+// evidence. Only a separate, readable publication can verify a match.
+function workLookups(context,site) {
+  return workQueries(context).map(term=>({
+    kind:"scene",target:"work",route:"related",
+    query:(site?"site:"+site+" ":"")+term,
+    hypothesis:"按作品标题、系列或相邻集数查找候选，实际关联须核对原页。"
+  }));
 }
 
 // Keep one slot for a genuinely different lead (e.g. a separate source
@@ -150,4 +161,4 @@ function relatedWork({title,site,observation,needsDiscussion,scope,explicitWork,
     hypothesis:reason+"，按作品线索定位相关发布页"+(needsDiscussion?"，再核对评论。":"。")};
 }
 
-module.exports={targetOf,approved,distinct,describe,workTitle,aggregate,prioritize,observe,relatedWork};
+module.exports={targetOf,approved,distinct,describe,workTitle,aggregate,prioritize,observe,relatedWork,workLookups};

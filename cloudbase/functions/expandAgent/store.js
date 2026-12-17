@@ -25,9 +25,11 @@ async function removeOne(ref) {
 const validIndex = index => Number.isSafeInteger(index) && index >= -1;
 const reviewable = (r, index) => r?.reply?.discovery && (r.reply.needsSearch || (index === -1 && r.reply.decision)) &&
   (index === -1 || !!r.reply.sources?.[index]);
+const hasLeads = (report,task) => report?.results?.length || report?.covers?.length ||
+  (task?.mode==="explore" && report?.candidates?.length);
 const canUseReport = (input,parent) => input.useBrowserReport && input.continueRunId === parent.id &&
   input.sourceIndex === -1 && input.web && parent.input.web && !staysOffline(input,parent) &&
-  parent.reply.browserTask && (parent.browserReport?.results?.length || parent.browserReport?.covers?.length) &&
+  parent.reply.browserTask && hasLeads(parent.browserReport,parent.reply.browserTask) &&
   parent.input.route === input.route && parent.input.model === input.model;
 // Only a continuation on the same route can reuse saved search leads.
 // The owner's original history remains intact when switching topics/models.
@@ -390,7 +392,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (run?.uid!==uid || run.threadId!==threadId || !visible(await read(doc(tx,"threads",threadId)),uid)) return denied;
       const task=run.reply?.browserTask;
       if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
-      const clean=cleanReport(report,task.bodyOnly,false,task.textOnly);
+      const clean=cleanReport(report,task.bodyOnly,false,task.textOnly,task.mode);
       if (!clean || Buffer.byteLength(JSON.stringify(clean))>118000 ||
           (task.mode==="exact" && (clean.results.length>3 || clean.coverStats?.seen>12)) ||
           (clean.covers?.length && (!task.mode || !clean.queries?.length)) ||
@@ -511,9 +513,14 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     if (current.offline) input.web = false;
     if (input.useBrowserReport) {
       if (!canUseReport(input,parent)) throw Error("unavailable report");
-      const report = cleanReport(parent.browserReport,parent.reply.browserTask.bodyOnly,false,parent.reply.browserTask.textOnly);
-      if (!report || !(report.results.length || report.covers?.length)) throw Error("missing report");
+      const task = parent.reply.browserTask;
+      const report = cleanReport(parent.browserReport,task.bodyOnly,false,task.textOnly,task.mode);
+      if (!hasLeads(report,task)) throw Error("missing report");
       input.browserEvidence = browserEvidence(report);
+      // Only a deliberate follow-up on a saved exploration may reuse the
+      // remaining work links. They have no verified content of their own.
+      if (task.mode==="explore" && input.web && report.candidates.length)
+        input.browserCandidates=report.candidates;
       if (parent.reply.browserTask.bodyOnly) input.browserBodyOnly = true;
       if (parent.reply.browserTask.textOnly) input.browserTextOnly = true;
     }

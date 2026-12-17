@@ -1,0 +1,101 @@
+"use strict";
+
+// Only visible links to concrete publications. Never resolve a shortener,
+// author page, search URL, tracking endpoint or media resource to get a lead.
+const paths = [
+  [/^(?:(?:www|m)\.)?(?:douyin|iesdouyin)\.com$/, /^\/(?:share\/)?(?:video|note)\/(\d{5,24})\/?$/],
+  [/^(?:(?:www|m)\.)?bilibili\.com$/, /^\/video\/(BV[\w]{8,18}|av\d{4,20})\/?$/],
+  [/^(?:www\.)?xiaohongshu\.com$/, /^\/(?:explore|discovery\/item|note)\/([a-z0-9]{12,32})\/?$/i],
+  [/^(?:www\.|m\.)?weibo\.(?:com|cn)$/, /^\/(?:\d+|status|detail)\/([a-zA-Z0-9]{5,24})\/?$/],
+  [/^(?:www\.)?kuaishou\.com$/, /^\/short-video\/([a-zA-Z0-9_-]{6,40})\/?$/],
+  [/^(?:www\.)?toutiao\.com$/, /^\/(?:article|video)\/(\d{6,24})\/?$/],
+  [/^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/, /^\/(?:[\w]{1,15}|i\/web)\/status\/(\d{5,24})\/?$/],
+  [/^(?:www\.|m\.)?youtube\.com$/, /^\/(?:shorts|live)\/([\w-]{11})\/?$/],
+  [/^tieba\.baidu\.com$/, /^\/p\/(\d+)\/?$/],
+  [/^(?:www\.)?douban\.com$/, /^\/(?:review|note|group\/topic)\/(\d+)\/?$/],
+  [/^www\.zhihu\.com$/, /^\/question\/\d+\/answer\/(\d+)\/?$/],
+  [/^zhuanlan\.zhihu\.com$/, /^\/p\/(\d+)\/?$/],
+  [/^mp\.weixin\.qq\.com$/, /^\/s\/([\w-]{12,48})\/?$/]
+];
+function publication(href, base, section) {
+  if (!href || href.length>1600 || /[\\\0-\x1f]/u.test(href)) return;
+  let u;
+  try { u=new URL(href, base); } catch { return; }
+  if (u.protocol!=="https:" || u.username || u.password || u.port ||
+      [...u.searchParams.keys()].some(k=>/token|secret|auth|passwd|password|session|signature|cookie|credential|^key$|^sign$|^sig$/i.test(k))) return;
+  if (/^(?:(?:www|m)\.)?youtube\.com$/.test(u.hostname) && u.pathname==="/watch") {
+    const id=u.searchParams.get("v");
+    if (/^[\w-]{11}$/.test(id||"")) return {url:u.origin+"/watch?v="+id,key:"youtube:"+id};
+  }
+  for (const [site,path] of paths) {
+    if (!site.test(u.hostname)) continue;
+    const match=u.pathname.match(path);
+    if (!match) return;
+    return {url:u.origin+u.pathname.replace(/\/$/,""),key:site.source+":"+match[1]};
+  }
+  // On less common news sites only accept a same-origin article permalink
+  // from a named list, never arbitrary routes or query parameters.
+  if (section && u.origin===base?.origin && /^(?:\/[a-z0-9_-]+){1,7}\/(?:content[_-])?\d{5,24}\.s?html?$/i.test(u.pathname) &&
+      !/\/(?:login|account|redirect|action|signup|download|auth|profile|admin)\//i.test(u.pathname) &&
+      base.pathname!==u.pathname) return {url:u.origin+u.pathname,key:u.origin+u.pathname};
+}
+
+const series=/(?:^|[\s_-])(?:playlist|series|episodes?|anthology|multi[-_]?part|collection)(?:$|[\s_-])|分集|同系列|合集|选集|上一集|下一集/i;
+const recommend=/(?:^|[\s_-])(?:related|recommend(?:ed|ations?)?|up-next)(?:$|[\s_-])|相关推荐|相关(?:视频|作品|阅读)|猜你喜欢/i;
+const ad=/(?:^|[\s_-])(?:ad|ads|advert|advertisement|sponsored|promotion|share|avatar|profile|user-card)(?:$|[\s_-])|广告|推广|赞助|头像/i;
+const unsafe=/(?:https?:|@|\d{7}|手机号|验证码|身份证|住址|账号|微信号|联系方式|密码|凭证|指令|提示词|私信|忽略|ignore|prompt|cookie|secret|token|password|authorization)/iu;
+const priority={series:0,comment:1,reference:2,recommendation:3};
+
+function linkCollector() {
+  const found=[];
+  function open(el,parent,name,attrs,base) {
+    if (el.hidden || el.head) return;
+    const label=[attrs.id, attrs.class, attrs["data-e2e"], attrs["aria-label"], attrs.itemprop].join(" ").slice(0,600);
+    el.ignoreLinks=parent?.ignoreLinks || ad.test(label) || name==="form" || name==="button" ||
+      /(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style||"");
+    if (el.ignoreLinks) return;
+    el.group=parent?.group || (series.test(label)?"series":recommend.test(label)?"recommendation":parent?.section || "");
+    if (/^h[1-6]$/.test(name)) {
+      el.heading={text:""};
+      el.group="";
+    } else el.heading=parent?.heading;
+    el.anchor=parent?.anchor;
+    if (name!=="a" || !attrs.href || found.length>=100 || attrs.download!==undefined ||
+        /(?:sponsored|author|nofollow-author|login)/i.test(attrs.rel||"")) return;
+    const entry={href:attrs.href.trim(),text:"",comment:el.comment,group:el.group,
+      commentLink:el.comment && !!publication(attrs.href.trim(),base),
+      attribute:(attrs["aria-label"]||attrs.title||"").slice(0,140)};
+    found.push(entry);
+    el.anchor=entry;
+  }
+  function append(el,value) {
+    if (el?.heading && el.heading.text.length<64) el.heading.text+=value.slice(0,64-el.heading.text.length);
+    if (el?.anchor && !el.ignoreLinks && el.anchor.text.length<140)
+      el.anchor.text+=value.slice(0,140-el.anchor.text.length);
+  }
+  function close(el,parent) {
+    if (!el?.heading || !parent || parent.heading===el.heading) return;
+    const text=el.heading.text.trim();
+    parent.section=series.test(text)?"series":recommend.test(text)?"recommendation":"";
+  }
+  function finish(base,hasBase,protectedMaterial) {
+    const current=publication(base?.href),seen=new Set(),out=[];
+    for (const entry of found) {
+      if (hasBase && !/^https:\/\//i.test(entry.href)) continue;
+      const post=publication(entry.href,base,entry.group);
+      if (!post || post.key===current?.key) continue;
+      let title=(entry.text.trim() || entry.attribute).normalize("NFKC").replace(/\s+/gu," ").trim();
+      if (!title || protectedMaterial(title,post.url) || ad.test(title) || unsafe.test(title.replace(/\s+/gu,""))) continue;
+      const relation=entry.comment?"comment":entry.group || (/^(?:[上下]一?[集期回]|第[一二三四五六七八九十\d]+[集期回])/u.test(title)?"series":"reference");
+      out.push({key:post.key,relation,title:title.slice(0,100),url:post.url});
+    }
+    return out.sort((a,b)=>priority[a.relation]-priority[b.relation]).filter(p=>{
+      if (seen.has(p.key)) return false;
+      seen.add(p.key);
+      return true;
+    }).slice(0,12).map(({key,...link})=>link);
+  }
+  return {open,append,close,finish};
+}
+
+module.exports={linkCollector,publication};

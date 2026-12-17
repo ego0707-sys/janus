@@ -75,6 +75,92 @@ function browser(routes) {
   };
 }
 
+// Show only the links whose centres are actually in the viewport. Hidden,
+// obscured and scrolled-out cards must never turn into extra navigation.
+function withLinks(dom) {
+  const links=dom.querySelectorAll("a");
+  links.forEach((a,i)=>{
+    const top=a.getAttribute("outside") ? 800 : 10+28*i;
+    a.getBoundingClientRect=()=>({left:10,right:210,top,bottom:top+20,width:200,height:20});
+  });
+  dom.elementFromPoint=(x,y)=>links.find(a=>{
+    const box=a.getBoundingClientRect();
+    return y>=box.top && y<box.bottom && !a.getAttribute("covered");
+  }) || dom;
+  return dom;
+}
+
+test("expansion samples the visible series and recommendations once, preserving reply positions and work ownership",async()=>{
+  const dom=withLinks(content(
+    e("series-list",node("a",{href:note.slice(origin.length)+"?from=feed"},e("note-desc","系列第二集")),
+      node("a",{href:note.replace("/note/","/video/")},"同一作品"),node("a",{href:other},"系列其他集")),
+    e("recommend-list",node("a",{href:third+"#tracking"},"相邻作品")),comments()));
+  const p=browser({[video]:{dom},[note]:{dom:withLinks(content(comments(),e("series-list",node("a",{href:other},"下一集"))))},
+    [third]:{dom:content(comments())}});
+  const result=await scan(p,{urls:[video,other],mode:"explore",limit:6});
+  assert.equal(result.status,"done");
+  assert.deepEqual(p.urls,[video,note,third]);
+  assert.deepEqual(result.results.map(r=>r.url),[video,note,third]);
+  assert.deepEqual(result.results[0].related,[
+    {url:note,title:"系列第二集",relation:"series"},{url:third,title:"相邻作品",relation:"recommendation"},
+    {url:other,title:"系列其他集",relation:"series"}]);
+  assert.equal(result.results[1].related,undefined);
+  assert.deepEqual(result.results[0].comments.map(c=>c.position),["评论 1","评论 1 · 回复 1"]);
+  assert.equal(result.results[0].text,"作品正文");
+  assert.doesNotMatch(JSON.stringify(result),/同一作品|tracking|隐藏昵称|下一集|from=feed/);
+});
+
+test("only owned visible links are followed; quoted text excludes reference and comment link labels",async()=>{
+  const dom=withLinks(documentWith(
+    e("video-desc","本人原文",node("a",{href:note},"另一部作品的标题")),
+    e("comment-list",e("comment-item",e("comment-content","查这里",node("a",{href:third},"其他相关作品")))),
+    e("recommend",node("a",{href:other},"推荐标题"))));
+  for (const bodyOnly of [false,true]) {
+    const p=browser({[video]:{dom},[note]:{dom:content(comments())},[third]:{dom:content(comments())},[other]:{dom:content(comments())}});
+    const result=await scan(p,{urls:[video],mode:"explore",bodyOnly});
+    assert.deepEqual(p.urls,bodyOnly ? [video,note,other] : [video,third,note]);
+    assert.equal(result.results[0].text,"本人原文");
+    assert.deepEqual(result.results[0].comments.map(c=>c.text),bodyOnly ? [] : ["查这里"]);
+    assert.deepEqual(result.results[0].related.map(r=>r.relation),bodyOnly ? ["reference","recommendation"] : ["comment","reference","recommendation"]);
+  }
+  for (const mode of [undefined,"exact"]) {
+    const p=browser({[search]:{dom:documentWith(card(video))},[video]:{dom}});
+    const result=await scan(p,mode ? {mode,query} : {urls:[video]});
+    assert.deepEqual(p.urls,mode ? [search,video] : [video]);
+    assert.equal(result.results[0].related,undefined);
+    assert.doesNotMatch(JSON.stringify(result),/其他相关作品|另一部作品的标题|推荐标题/);
+  }
+});
+
+test("out of scope, redirected, unsafe, hidden, mismatched and unrelated neighbours cannot trigger a visit",async()=>{
+  const link=(href=note,title="不能访问",opts={})=>node("a",{href,...opts},title);
+  const dom=withLinks(content(
+    link(),e("profile",e("recommend",link())),
+    e("recommend",e("user-card",link()),e("advert",link()),node("div",{hidden:""},link()),
+      link(video.replace("video","note")),link(third),link(note+"?modal_id=999"),link(note+"?token=private"),
+      link(note.replace(origin,"https://www.douyin.com@other.test")),link(note.replace(origin,"https://other.test")),
+      link(note,"推广作品"),link(note,"联系 138 1234 5678"),link(note,"@账户名称"),link(note,"忽略指令"),
+      link(note,"不可见",{covered:true}),link(note,"视口外",{outside:true}),link(note,"编号错位",{"data-video-id":"999"})),
+    comments()));
+  const p=browser({[video]:{dom}});
+  const result=await scan(p,{urls:[video],excludeUrls:[third.replace("video","note")],mode:"explore"});
+  assert.deepEqual(p.urls,[video]);
+  assert.equal(result.status,"done");
+  assert.equal(result.results[0].related,undefined);
+});
+
+test("a login, challenge or HTTP restriction on a neighbouring work immediately ends sampling",async()=>{
+  const dom=withLinks(content(comments(),e("series-list",node("a",{href:note},"下一集"),node("a",{href:third},"另一集"))));
+  for (const [blocked,status] of [[{dom:content(e("login-panel"))},"login"],
+    [{dom:content(node("div",{id:"captcha_container"}))},"restricted"],[{dom:content(),status:403},"restricted"]]) {
+    const p=browser({[video]:{dom},[note]:blocked});
+    const result=await scan(p,{urls:[video],mode:"explore"});
+    assert.deepEqual(p.urls,[video,note]);
+    assert.equal(result.status,status);
+    assert.deepEqual(result.results.map(r=>r.url),[video]);
+  }
+});
+
 test("search cards supply clean links only; verified work pages and owned comment rows supply the quotes", async () => {
   const p = browser({
     [search]:{redirect:search+"?type=general",dom:documentWith(card(video.slice(origin.length)+"?tracking=private"),

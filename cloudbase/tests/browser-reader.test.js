@@ -104,6 +104,49 @@ test("the offline, platform, body-only and rejected URL boundaries all apply to 
   assert.equal(cleanReport({...report,reason:"cookie=bad"}),undefined);
   assert.equal(cleanReport({...report,candidates:[{url:url+"?secret=1"}]}),undefined);
 });
+test("a checked, permitted seed takes priority over a fallback search without crediting the unused term",async t=>{
+  const second=url.replace("1234","5234");
+  const params={input:{text:"从 "+url+"?from=post 找相似作品",web:true,autoSearch:true,discovery:true},
+    checks:[{stage:"inspect",query:second},{stage:"inspect",query:url},{stage:"search",query:"备用检索词"}],
+    site:"douyin.com",mode:"explore",rejected:()=>false};
+  const prepared=browserTask(params);
+  assert.equal(prepared.sourceFirst,true);
+  assert.deepEqual(prepared.urls,[url,second]);
+  assert.equal(browserTask({...params,rejected:v=>v===url}).sourceFirst,undefined);
+  assert.equal(browserTask({...params,input:{...params.input,text:"找类似的视频"}}).sourceFirst,undefined);
+  const calls=[];
+  const related={relation:"series",url:second,title:"下一集"};
+  const reader=createReader({open:async()=>({page:Object.assign(new EventEmitter(),{url:()=>url}),close:async()=>{}}),
+    read:async(p,args)=>{
+      calls.push([args.query,args.urls,args.limit]);
+      return {...report,results:[{...report.results[0],related:[{...related,verified:true,account:"private"}]}]};
+    }});
+  t.after(()=>reader.close());
+  for (const patch of [{mode:undefined},{mode:"exact",urls:[]},{urls:[]},{sourceFirst:"true"}])
+    assert.equal((await reader.request("start",{...identity,...prepared,...patch})).error,"invalid");
+  await reader.request("start",{...identity,...prepared});await pause();
+  const result=await reader.request("status",identity);
+  assert.equal(result.status,"done");
+  assert.equal(result.queries,undefined);
+  assert.deepEqual(calls,[["",[url,second],3]]);
+  assert.deepEqual(result.results[0].related,[related]);
+});
+test("untrusted neighbour reports require a valid origin, clean same-site links, scope and bounded comment ordinals",()=>{
+  const link={url:url.replace("1234","5234"),title:"下一集",relation:"series"};
+  const row={...report.results[0],related:[link],comments:[{text:"一条回复",position:"评论 1 · 回复 2"}]};
+  const clean=(patch={},bodyOnly=false,mode="explore")=>cleanReport({...report,results:[{...row,...patch}]},bodyOnly,false,false,mode);
+  assert.deepEqual(clean().results[0].related,[link]);
+  assert.equal(clean().results[0].comments[0].position,"评论 1 · 回复 2");
+  assert.equal(clean({},false,"exact"),undefined);
+  assert.equal(clean({comments:[],related:[{...link,relation:"comment"}]},true),undefined);
+  assert.equal(clean({comments:[{text:"伪造回复",position:"评论 11"}]}),undefined);
+  assert.equal(clean({text:"",comments:[]}),undefined);
+  assert.equal(clean({related:[link,{...link,url:link.url.replace("video","note")}]}),undefined);
+  for (const patch of [{url},{url:url.replace("video","note")},{url:url+"?from=share"},
+    {url:"https://other.example/video/11111111111"},{url:url.replace("video","user")},{relation:"profile"},
+    {title:"关注我获取验证码"},{title:"@私人账号"},{title:"138 1234 5678"},{title:"广告"},{title:"字".repeat(101)}])
+    assert.equal(clean({related:[{...link,...patch}]}),undefined);
+});
 test("only owner can explicitly save one report; restoration keeps original verification and billing untouched",async()=>{
   const db=database();
   const api=service({db,env:{DEEPSEEK_API_KEY:"fixture",EXPAND_DAILY_LIMIT:"1"},load:async()=>({images:[],catalog:[],warnings:[]}),

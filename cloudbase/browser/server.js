@@ -90,12 +90,13 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         const {query,urls}=j.steps[j.index];
         const resumed=!!j.resumed;
         const current=resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
-        const limit=j.task.mode ? Math.min(3,6-j.results.size) : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        const limit=j.task.mode ? 3-j.results.size : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
         if (query && !j.queries.includes(query)) j.queries.push(query);
         const reply=await read(current,{
           query,urls,mode:j.task.mode,bodyOnly:j.task.bodyOnly,textOnly:j.task.textOnly,signal:j.controller.signal,resume:resumed,
           coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:12-j.seenThisStep,
-          limit:query ? limit : Math.min(6-j.results.size,urls.length), excludeUrls:[...j.results.values()].map(item=>item.url),
+          limit:query || j.task.mode==="explore" ? limit : Math.min(6-j.results.size,urls.length),
+          excludeUrls:[...j.results.values()].map(item=>item.url),
           readVisuals:j.task.textOnly ? undefined : async (page,options)=>{
             try { return await readVisuals(page,options); }
             catch (err) { j.visionFailed=true; throw err; }
@@ -103,7 +104,7 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
           onProgress:message=>{if (job===j) j.view.reason=(j.steps.length>1 ? (j.index+1)+"/"+j.steps.length+" " : "")+message;}
         });
         if (j !== job) return;
-        const clean=cleanReport(reply,j.task.bodyOnly,true,j.task.textOnly);
+        const clean=cleanReport(reply,j.task.bodyOnly,true,j.task.textOnly,j.task.mode);
         if (!clean) throw Error();
         if (reply.handoff && !resumed && clean.status==="restricted" && safePage(current.url())) {
           clean.status="login";
@@ -146,21 +147,23 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     const owner=body.threadId+body.runId+body.clientId;
     if (job && job.owner!==owner) return error(action==="start"?"busy":"not_found");
     if (action==="start") {
-      const {query,queries,urls,mode,bodyOnly=false,textOnly=false}=body;
+      const {query,queries,urls,mode,bodyOnly=false,textOnly=false,sourceFirst}=body;
       if (!Array.isArray(urls) || urls.length>6 || !urls.every(validWork) ||
           !(validQuery(query) || (query==="" && urls.length)) ||
           (queries!==undefined && (!validQueries(queries) || queries[0]!==query)) ||
           (mode!==undefined && !["exact","explore"].includes(mode)) ||
+          (sourceFirst!==undefined && (sourceFirst!==true || mode!=="explore" || !urls.length)) ||
           (mode==="exact" && (urls.length || queries?.length>1)) ||
           typeof bodyOnly!=="boolean" || typeof textOnly!=="boolean") return error("invalid");
-      const task={query,urls,bodyOnly,textOnly,mode,...(queries ? {queries} : {})};
+      const task={query,urls,bodyOnly,textOnly,mode,...(sourceFirst ? {sourceFirst} : {}),...(queries ? {queries} : {})};
       if (job && JSON.stringify(job.task)!==JSON.stringify(task)) return error("conflict");
       if (!job) {
         const terms=queries || (query ? [query] : []);
         const steps=terms.map(query=>({query,urls:[]}));
-        // Planned searches prioritize result covers. Legacy requests keep
-        // their original navigation order and do not capture search media.
-        if (mode && urls.length) steps.push({query:"",urls:urls.slice(0,3)});
+        // Prefer an explicitly supplied work to a fresh search only on
+        // expansion. Never report a fallback term as an executed search.
+        if (sourceFirst) steps.unshift({query:"",urls:urls.slice(0,3)});
+        else if (mode && urls.length) steps.push({query:"",urls:urls.slice(0,3)});
         else if (!queries && query && urls.length<=3) steps[0].urls=urls;
         else if (urls.length) steps.unshift({query:"",urls:urls.slice(0,6-terms.length)});
         const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],

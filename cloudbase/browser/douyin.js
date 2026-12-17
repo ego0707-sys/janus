@@ -32,30 +32,37 @@ function structure() {
 // Runs in the isolated page. Read rendered nodes only. Never inspect app state,
 // request payloads, cookies, account widgets, hidden data or the whole body.
 function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeIds = [], scrollSearch,
-  visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false }) {
+  visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false, explore = false, includeLinks = false }) {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const shown = el => !el.closest('[hidden],[aria-hidden="true"]') &&
     (!el.checkVisibility || el.checkVisibility({ visibilityProperty:true, opacityProperty:true })) &&
     el.getClientRects().length > 0;
   const visible = (el, selector) => all(el, selector).filter(shown);
-  const excluded = '[data-e2e*="recommend"],[data-e2e*="related"],[data-e2e*="suggest"],[data-e2e*="sidebar"],[data-e2e*="advert"],#related-video,.recommend,.related,aside,nav';
+  const series = '[data-e2e*="series"],[data-e2e*="collection"],[data-e2e*="episode"],[data-e2e*="mix-list"],[data-e2e*="playlist"],[aria-label="合集"],[aria-label="选集"],.series,.playlist,.collection,#video-collection';
+  const recommendation = '[data-e2e*="recommend"],[data-e2e*="related"],#related-video,.recommend,.related,[aria-label="相关推荐"],[aria-label="相关视频"]';
+  const ad = '[data-e2e*="advert"],[data-e2e="ad"],[data-e2e*="promotion"],[data-e2e*="sponsor"],[data-ad],[class*="advert"],.ad,[aria-label*="广告"]';
+  const excluded = series + "," + recommendation + "," + ad + ',[data-e2e*="suggest"],[data-e2e*="sidebar"],aside,nav';
   const identity = 'a[href*="/user/"],[data-e2e*="user"],[data-e2e*="author"],[data-e2e*="nickname"],[data-e2e*="mention"],[data-e2e*="avatar"],[class*="avatar"],.nickname,.user-name';
-  const skip = identity + ',[hidden],[aria-hidden="true"],button,script,style,svg';
-  const nested = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],[data-e2e="comment-time"],[data-e2e="comment-list"]';
-  const text = (element, size) => {
+  const skip = identity + "," + ad + ',[hidden],[aria-hidden="true"],button,script,style,svg';
+  const links = 'a[href*="/video/"],a[href*="/note/"]';
+  const nested = links + ',[data-e2e="comment-item"],[data-e2e="comment-reply-item"],[data-e2e="comment-time"],[data-e2e="comment-list"]';
+  const text = (element, size, linkTitle = false) => {
     if (!element || element.closest(identity)) return "";
     // Keep a contiguous excerpt instead of splicing a quote across a mention.
     const parts = [""];
     function walk(node) {
       if (node.nodeType === 3) parts[parts.length-1] += node.nodeValue;
       else if (node.nodeType === 1) {
-        if (node.matches(skip) || (node !== element && node.matches(nested)) ||
+        if (node.matches(skip) || (node !== element && (node.matches(nested) ||
+            (!linkTitle && node.matches(series+","+recommendation)))) ||
             (node.checkVisibility && !node.checkVisibility({visibilityProperty:true}))) parts.push("");
         else if (node.tagName === "BR") parts[parts.length-1] += "\n";
         else for (const child of node.childNodes) walk(child);
       }
     }
     walk(element);
+    if (linkTitle && parts.some(part => /@|https?:|\d{7}|广告|推广|赞助|扫码|私信|抖音号|微信号|联系方式|手机号|验证码|身份证|住址|账号|密码|凭证|真实姓名|家庭地址|户籍|个人隐私|开盒|人肉搜索|裸照|私密照|提示词|指令|ignore|prompt|bearer|cookie|secret|token|sessionid|authorization|\b[A-Za-z0-9_-]{30,}\b/i
+      .test(part.normalize("NFKC").replace(/[\s-]/gu,"")))) return;
     return parts.flatMap(p => p.split(/[\w.+-]*[@＠][^\s，。！？、]+|(?:抖音号|微信号|手机号|账号)\s*[:：]?\s*[\w-]+|[0-9０-９]{7,}/))
       .map(p => p.trim()).reduce((a,b) => a.length >= b.length ? a : b,"").slice(0,size);
   };
@@ -230,7 +237,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
       const owner = el.closest("[" + attr + "]");
       if (owner && owner.getAttribute(attr) !== id) return false;
     }
-    const link = el.closest('a[href*="/video/"],a[href*="/note/"]');
+    const link = el.closest(links);
     return !link || new URL(link.getAttribute("href"),location.origin).href.split(/[?#]/)[0] === url;
   };
   const item = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],.comment-item,.comment-reply-item';
@@ -252,6 +259,14 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
     .some(attr => lists[0].closest("[" + attr + "]")?.getAttribute(attr) === id);
   if (!body && !visual && !ownedList) return {state:"waiting"};
   const rows = lists.length === 1 && (body || ownedList) ? visible(lists[0],item).filter(belongs).slice(0,10) : [];
+  const commentBody = '[data-e2e="comment-content"],[data-e2e="comment-text"],[data-e2e="comment-item-content"],.comment-content,.comment-text';
+  const commentLevel = '[data-e2e="comment-level-1"],[data-e2e="comment-level-2"]';
+  const commentParts = rows.map(row => {
+    const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
+    const known = own(commentBody);
+    const parts = known.length ? known : own(commentLevel);
+    return parts.length === 1 ? parts[0] : null;
+  });
   const targets = [];
   let playing = false, gallery = null;
   if (visual) {
@@ -295,16 +310,66 @@ function readPage({ url, search, bodyOnly, reveal, modalId, limit = 3, excludeId
     });
   }
   if (!body && !ownedList && !targets.some(t => t.kind !== "commentImage")) return {state:"waiting"};
+  // Only collect links actually visible on this work. Do not click cards,
+  // read author feeds, inspect hidden metadata, or navigate to share URLs.
+  if (explore && includeLinks && document.elementFromPoint) {
+    const unsafe = identity + "," + ad + ',[data-e2e*="profile"],[data-e2e*="share"],.profile,.user-card,[role="dialog"],form,button,header,footer,nav';
+    const found = [], seen = new Set([id,...excludeIds]);
+    for (const a of all(document,links).slice(0,80)) {
+      if (!shown(a) || a.closest(unsafe) || visible(a,ad).length) continue;
+      const {left,right,top,bottom}=a.getBoundingClientRect();
+      const x=(left+right)/2, y=(top+bottom)/2;
+      if (right<=left || bottom<=top || x<0 || y<0 || x>=innerWidth || y>=innerHeight ||
+          document.elementFromPoint(x,y)?.closest("a") !== a) continue;
+      let relation;
+      const row=a.closest(item);
+      if (row || a.closest(list)) {
+        const content=commentParts[rows.indexOf(row)];
+        if (!content || a.closest(commentBody+","+commentLevel)!==content) continue;
+        relation="comment";
+      } else if (a.closest(series)) relation="series";
+      else if (a.closest(recommendation)) relation="recommendation";
+      else if (desc[0] && a.closest('[data-e2e="video-desc"],[data-e2e="note-desc"],[data-e2e="video-description"],h1')===desc[0]) relation="reference";
+      else continue;
+      const href=a.getAttribute("href");
+      const match=href.match(/^(?:https:\/\/www\.douyin\.com)?(\/(?:video|note)\/(\d{10,22}))\/?(?:[?#].*)?$/);
+      if (!match || seen.has(match[2]) || href.length>1600) continue;
+      const params=new URL(href,url).searchParams;
+      if ([...params.keys()].some(k=>/token|secret|auth|passwd|password|session|signature|cookie|credential|^key$|^sig(n)?$/i.test(k)) ||
+          ["modal_id","aweme_id","item_id"].some(k=>params.getAll(k).some(v=>v!==match[2])) ||
+          ["data-aweme-id","data-video-id","data-note-id","data-item-id"].some(attr=>{
+            const owner=a.closest("["+attr+"]");
+            return owner && owner.getAttribute(attr)!==match[2] && (owner===a || owner.getAttribute(attr)!==id);
+          })) continue;
+      const title=text(a,100,true);
+      if (title===undefined) continue;
+      seen.add(match[2]);
+      found.push({url:location.origin+match[1],title,relation});
+    }
+    // Sample one from each visible route before filling the remaining slots.
+    const first=["series","comment","reference","recommendation"].map(r=>found.find(f=>f.relation===r)).filter(Boolean);
+    if (found.length) result.related=[...new Set([...first,...found])].slice(0,4);
+  }
   const media = {targets,playing,album:!!gallery};
   if (bodyOnly || (!body && !ownedList)) return {state:"work",result,...media};
   if (lists.length === 1) {
-    for (const row of rows) {
+    const positions = new Map(), replies = new Map();
+    let parents=0;
+    for (const [index,row] of rows.entries()) {
       const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
-      const known = own('[data-e2e="comment-content"],[data-e2e="comment-text"],[data-e2e="comment-item-content"],.comment-content,.comment-text');
-      const parts = known.length ? known : own('[data-e2e="comment-level-1"],[data-e2e="comment-level-2"]');
-      const message = parts.length === 1 ? text(parts[0],220) : "";
+      const message = text(commentParts[index],220);
       const published = own('[data-e2e="comment-time"],[data-e2e="comment-publish-time"],.comment-time,time')[0];
-      if (message) result.comments.push({text:message,time:stamp(published)});
+      const parent = positions.get(row.parentElement?.closest(item));
+      let position;
+      if (parent || row.matches('[data-e2e="comment-reply-item"],.comment-reply-item')) {
+        const n=(replies.get(parent)||0)+1;
+        replies.set(parent,n);
+        position=(parent ? parent+" · " : "")+"回复 "+n;
+      } else {
+        position="评论 "+(++parents);
+        positions.set(row,position);
+      }
+      if (message) result.comments.push({text:message,time:stamp(published),...(explore ? {position} : {})});
       if (result.comments.length === 10) break;
     }
     if (!result.comments.length && reveal && !targets.length) lists[0].scrollIntoView({block:"start"});
@@ -433,7 +498,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
   const pending = new Set();
   const check = () => signal?.throwIfAborted();
   const progress = async message => { check(); await onProgress?.(message); check(); };
-  const visit = async (url, search, currentPage = false) => {
+  const visit = async (url, search, currentPage = false, includeLinks = false) => {
     check();
     let response;
     const report = async (state, inspect = false) => {
@@ -523,9 +588,9 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       // until the main media pass ends, then reveal public comments once.
       const reveal = !revealed && attempt >= (visual && !collected ? 5 : 2);
       const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal,
-        limit:cardLimit,excludeIds:search ? [...excluded,...(preview ? [] : cards.keys())] : [],
+        limit:cardLimit,excludeIds:search ? [...excluded,...(preview ? [] : cards.keys())] : [...excluded],
         scrollSearch:search && !preview && scrolls < 2,covers:preview,
-        visual,commentsOnly:!!collected});
+        visual,commentsOnly:!!collected,explore:!search && mode==="explore",includeLinks});
       check();
       if (data.state === "login" || data.state === "challenge") { await report(data.state); return data; }
       if (response?.status() >= 400) {
@@ -652,16 +717,34 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         finish("failed","请提供公开检索短语或抖音作品原页。");
     }
     let failed = false, last;
-    for (const url of [...pending].slice(0,limit)) {
+    // At most one hop from the starting work and at most two neighbours.
+    // A login during a neighbour visit must not start another branch.
+    let expand=mode==="explore" && !(resume && excluded.size);
+    const queue=[...pending];
+    for (let i=0; i<queue.length && i<limit; i++) {
+      const url=queue[i];
       await progress(bodyOnly ? "正在核对抖音作品正文…" : "正在核对抖音作品正文和公开评论…");
-      const data = await visit(url,false,!!currentWork && !modal);
+      const data = await visit(url,false,url===currentWork && !modal,expand);
       last = data.state;
       const blocked = stop(data);
       if (blocked) return blocked;
+      if (mode==="explore" && data.state==="restricted") return finish("restricted","作品原页访问受限，已停止读取。");
       if (data.state === "failed") failed = true;
       if (data.result?.url === url && (data.result.text || data.result.visuals?.length || data.result.comments.length)) {
         results.push(data.result);
         if (!data.result.text && !candidates.some(c => c.url === url)) candidates.push({url,title:""});
+        if (expand && data.result.related?.length) {
+          expand=false;
+          const seen=new Set([...excluded,...queue.slice(0,i+1).map(link=>link.split("/").pop())]);
+          const next=[...data.result.related.slice(0,2).map(r=>r.url),...queue.slice(i+1)];
+          queue.splice(i+1);
+          for (const link of next) {
+            if (!validWork(link)) continue;
+            const id=link.split("/").pop();
+            if (!seen.has(id)) queue.push(link);
+            seen.add(id);
+          }
+        }
       }
     }
     if (!results.length && failed) return finish("failed","抖音作品页面暂时无法读取。");

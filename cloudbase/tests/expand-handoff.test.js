@@ -94,6 +94,18 @@ test("只信任服务端成员身份，其他账号或错误的桌面标识无�
   assert.equal(f.sent.length,1);
 });
 
+test("优先原作时手机与电脑指向同一作品，切换到检索后沿用已核准检索词",async()=>{
+  const browserTask={...task,sourceFirst:true};
+  const f=await fixture({browserTask});
+  assert.equal((await f.open()).handoff.url,work);
+  const g=await fixture({browserTask});
+  assert.equal((await g.open({stepQuery:second})).handoff.url,expectSearch(second));
+  for (const patch of [{urls:[]},{mode:undefined},{sourceFirst:"yes"}]) {
+    const invalid=await fixture({browserTask:{...browserTask,...patch}});
+    assert.equal((await invalid.open()).error,"invalid");
+  }
+});
+
 test("新建时逐一核对真实线程、轮次、待核任务、访问权限和该步检索词",async()=>{
   const f=await fixture();
   for (const patch of [{stepQuery:"未规划检索"},{stepQuery:"https://untrusted.invalid"},{remainingMs:-1},

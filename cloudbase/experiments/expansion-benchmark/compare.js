@@ -126,6 +126,7 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
             throw error;
           }
           entry.status=result.status;
+          if (name==="plan" && result.workContext) entry.workContext=result.workContext;
           if (name==="readPicture" && result.status==="ok"){
             entry.imageHash=hash(Buffer.from(data.image.split(",")[1],"base64"));
             entry.change=result.change;
@@ -152,6 +153,9 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
           withheld.add(httpURL(args.url));
           pages.push({status:"restricted",privacy:true});
         }else pages.push({url:httpURL(args.url),status:p.status,title:p.title,hasImage:!!p.image,hasComments:!!p.comments,
+          ...(p.dynamicOnly?{dynamicOnly:true}:{}),
+          ...(p.related?.length ? {linkCounts:Object.fromEntries(["series","recommendation","comment","reference"]
+            .map(k=>[k,rows(p.related).filter(r=>r.relation===k).length]))} : {}),
           imageAudit:p.imageAudit,imageHashes:[p,...rows(p.additionalImages)].map(pic=>pic.imageHash).filter(Boolean)});
         return p;
       };

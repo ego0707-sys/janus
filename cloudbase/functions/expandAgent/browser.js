@@ -49,13 +49,20 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
     if (queries.length === 3) break;
   }
   if (!queries.length && !posts.length) return;
+  // Only reorder links already checked against the member's scope. A search
+  // result mentioning the same topic is not a user-selected starting point.
+  const seeds = mode==="explore" ? [...(String(input.text || "").match(/https?:\/\/[^\s，。！？；、<>“”「」）)\]]+/gi) || []),
+    ...(Array.isArray(input.continuation?.urls) ? input.continuation.urls.filter(v=>typeof v==="string") : [])] : [];
+  const start = seeds.map(s=>s.split(/[?#]/)[0].replace(/\/$/,"")).find(url=>posts.includes(url));
+  if (start) posts.unshift(...posts.splice(posts.indexOf(start),1));
   return {query:queries[0] || "", ...(queries.length>1 ? {queries} : {}),
+    ...(start ? {sourceFirst:true} : {}),
     ...(mode==="explore" ? {mode} : {}), urls:posts.slice(0,6-queries.length),...scope};
 }
 
 // Both ends apply the same limits. The client can never set verified, model
 // output, counts or history identity. Keep search cards apart from post excerpts.
-function cleanReport(report, bodyOnly = false, device = false, skipImages = false) {
+function cleanReport(report, bodyOnly = false, device = false, skipImages = false, mode) {
   if (!report || !(["done","failed","restricted",...(device ? ["login"] : [])].includes(report.status)) ||
       !Array.isArray(report.results) || !Array.isArray(report.candidates)) return;
   let invalid = false;
@@ -82,14 +89,34 @@ function cleanReport(report, bodyOnly = false, device = false, skipImages = fals
   const results = take(report.results, 6, p=>{
     if (!validWork(p.url) || !Array.isArray(p.comments) || (bodyOnly && p.comments.length)) return;
     const body = text(p.text,480);
-    const comments = take(p.comments,10,c=>({text:text(c.text,220),time:text(c.time,40)}),"text");
+    const comments = take(p.comments,10,c=>{
+      if (c.position!==undefined && (typeof c.position!=="string" ||
+          !/^(?:评论 (?:[1-9]|10)(?: · 回复 (?:[1-9]|10))?|回复 (?:[1-9]|10))$/.test(c.position))) return;
+      return {text:text(c.text,220),time:text(c.time,40),...(c.position ? {position:c.position} : {})};
+    },"text");
+    // A reference describes a link visible on this page. It never grants
+    // verified status, supplies a quote, or permits an arbitrary navigation.
+    if (p.related!==undefined && (mode!=="explore" || !Array.isArray(p.related))) return;
+    const seenIds=new Set([p.url.split("/").pop()]);
+    const related = take(p.related || [],4,r=>{
+      if (!validWork(r.url) || !["series","recommendation","comment","reference"].includes(r.relation) ||
+          (bodyOnly && r.relation==="comment")) return;
+      const id=r.url.split("/").pop();
+      if (seenIds.has(id)) return;
+      const title=text(r.title,100);
+      if ((r.title && !title) || /广告|推广|赞助|扫码|私信|抖音号|联系方式|真实姓名|家庭地址|户籍|个人隐私|开盒|人肉搜索|裸照|私密照|提示词|指令|ignore|prompt/i.test(title) ||
+          sensitive.test(title.normalize("NFKC").replace(/[\s-]/gu,""))) return;
+      seenIds.add(id);
+      return {url:r.url,title,relation:r.relation};
+    },"url");
     if (p.visuals !== undefined && (!Array.isArray(p.visuals) || (skipImages && p.visuals.length))) return;
     const visuals = take(p.visuals || [],5,v=>{
       if (!["frame","image","commentImage"].includes(v.kind) || (bodyOnly && v.kind==="commentImage")) return;
       return {kind:v.kind,position:text(v.position,40),text:text(v.text,260)};
     },"text");
     if (!body && !comments.length && !visuals.length) return;
-    return {url:p.url,title:text(p.title,100),text:body,time:text(p.time,40),comments,...(visuals.length ? {visuals} : {})};
+    return {url:p.url,title:text(p.title,100),text:body,time:text(p.time,40),comments,
+      ...(related.length ? {related} : {}),...(visuals.length ? {visuals} : {})};
   },"url");
   const candidates = take(report.candidates,12,p=>validWork(p.url) ? {url:p.url,title:text(p.title,100)} : null,"url");
   if (report.covers !== undefined && !Array.isArray(report.covers)) return;

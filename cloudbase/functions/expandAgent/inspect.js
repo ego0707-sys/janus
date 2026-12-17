@@ -9,6 +9,7 @@ const crypto = require("node:crypto");
 const zlib = require("node:zlib");
 const { Parser } = require("htmlparser2");
 const { imageSize } = require("image-size");
+const { linkCollector } = require("./work-links");
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 512 * 1024;
@@ -175,7 +176,7 @@ async function readImage(res, budget) {
   };
 }
 
-async function readBody(res, requireImages) {
+async function readBody(res, requireImages, target) {
   const type = res.headers["content-type"] || "";
   if (!/^(text\/(?:html|plain)|application\/xhtml\+xml)(?:\s*;|$)/i.test(type)) {
     throw new PageError("原页非可核查的文本网页", "restricted");
@@ -186,19 +187,28 @@ async function readBody(res, requireImages) {
     (!plain && /<meta\s+[^>]*charset\s*=\s*["']?([\w.-]+)/i.exec(bytes.subarray(0, 2048).toString("latin1"))?.[1]) || "utf-8";
   const decoded = new TextDecoder(charset).decode(bytes);
   const contentHash = crypto.createHash("sha256").update(bytes).digest("hex");
-  const page = plain ? { text: clean(decoded, 12000), title: "", comments: "", publishedAt: "" } : parsePage(decoded);
+  const page = plain ? { text: clean(decoded, 12000), title: "", comments: "", publishedAt: "" } : parsePage(decoded,target);
   if (protectedMaterial(page, ...(page.imageSources || []).flatMap(i => [i.label, i.src]))) throw new ProtectedPage();
   // Some sites return an HTTP 200 shell at many distinct post URLs. Its
   // identical body is neither article evidence nor proof of a shared original.
   const stub = page.text.normalize("NFKC").replace(/[\s\u200B-\u200D\uFEFF.。!，,·]+/gu, "");
+  const dynamic = message => {
+    const error=new PageError(message,"restricted");
+    // This flag never permits retrying the same URL or following links
+    // inside a shell. Even an ambiguous login/challenge suppresses it.
+    if ((!stub || /^(?:pleasewait|loading|正在加载中?|加载中|请稍候|请稍等|请耐心等待)+$/i.test(stub)) &&
+        !/登录|登陆|身份|验证|访问受限|访问过于频繁|扫码|人机|滑块|验证码|sign[\s_-]?in|log[\s_-]?in|captcha|challenge|blocked|forbidden|access denied|just a moment|rate.limit/i.test(decoded))
+      Object.assign(error,{dynamicOnly:true,message:"原页只显示等待或加载提示，未取得正文"});
+    return error;
+  };
   if (stub.length <= 100 && /^(?:pleasewait|loading|justamoment|正在加载中?|加载中|请稍候|请稍等|请耐心等待)+$/i.test(stub)) {
-    throw new PageError("原页只显示等待或加载提示，未取得正文", "restricted");
+    throw dynamic("原页只显示等待或加载提示，未取得正文");
   }
   const gate = /请先登录|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|访问过于频繁|出于安全原因|verify you are human|enable javascript|sign in to (?:view|continue)/i;
   if ((!page.text && (!requireImages || !page.imageSources?.length || /登录|验证|sign in|log ?in/i.test(page.title))) ||
       /安全验证|访问受限|登录验证|access denied|just a moment|captcha/i.test(page.title) ||
       gate.test(page.text.slice(0, 640)) || (page.text.length < 160 && /扫码登录|登录后查看|打开.{0,10}查看全文|登录 \/ 注册|^log ?in\b/i.test(page.text))) {
-    throw new PageError("未取得公开正文，可能需要登录、验证或动态加载", "restricted");
+    throw dynamic("未取得公开正文，可能需要登录、验证或动态加载");
   }
   return { ...page, contentHash };
 }
@@ -247,8 +257,9 @@ function rankImages(sources, base, candidate, focus) {
   return [...new Map(items.map(item => [item.url.href, item.url])).values()];
 }
 
-function parsePage(html) {
+function parsePage(html,target) {
   const stack = [];
+  const links=linkCollector();
   let text = "", comments = "", title = "", ogTitle = "", publishedAt = "";
   const articleImages = [], markedImages = [];
   let articles = 0, hasBase = false;
@@ -260,6 +271,10 @@ function parsePage(html) {
       return;
     }
     if (el?.head) return;
+    links.append(el,str);
+    // A recommendation title belongs to a different publication. Never
+    // use its words to verify this post or the surrounding comments.
+    if (el?.anchor && (el.group || el.anchor.commentLink)) return;
     // Keep quotations from replies out of the evidence for the post itself.
     if (el?.comment) {
       if (comments.length < 8000) comments += str;
@@ -282,8 +297,10 @@ function parsePage(html) {
         /avatar|icon|logo|profile|emoji|头像|表情/i.test([attrs.class, attrs.id, attrs.alt].join(" ")) ||
         ORNAMENT.test([attrs.class, attrs.id, attrs["aria-label"], attrs.itemprop].join(" ")) ||
         /(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style || "");
+      if (!hidden && name==="a" && (parent?.comment || parent?.group)) append(" ");
       stack.push({ hidden, comment, article, decoration, head: parent?.head || name === "head", title: name === "title" });
       if (hidden) return;
+      links.open(stack.at(-1),parent,name,attrs,target);
       if (BLOCK.has(name)) append(" ");
       const key = attrs.property || attrs.name || attrs.itemprop;
       if (name === "meta" && key === "og:title") ogTitle = attrs.content || "";
@@ -305,16 +322,18 @@ function parsePage(html) {
     ontext: append,
     onclosetag(name) {
       if (BLOCK.has(name)) append(" ");
-      stack.pop();
+      links.close(stack.pop(),stack.at(-1));
     }
   }).end(html);
   const found = articles ? articleImages : markedImages;
   const imageSources = articles > 1 ? [] : found.filter(({ src }) => !hasBase || /^https?:\/\//i.test(src));
-  return { title: clean(title || ogTitle, 200), publishedAt, text: clean(text, 12000), comments: clean(comments, 4000), imageSources };
+  const related=links.finish(target,hasBase,protectedMaterial);
+  return { title: clean(title || ogTitle, 200), publishedAt, text: clean(text, 12000), comments: clean(comments, 4000), imageSources,
+    ...(related.length ? {related} : {}) };
 }
 
 function createInspector({ signal, lookup = dns.lookup, request = requestPage, timeoutMs = MULTI_IMAGE_TIMEOUT_MS } = {}) {
-  return async function inspect({ url, requireImages = false, multiImage = false, candidate, focus }) {
+  return async function inspect({ url, requireImages = false, multiImage = false, candidate, focus, allowRedirect }) {
     const ctrl = new AbortController();
     const stop = () => ctrl.abort();
     const started = performance.now();
@@ -339,6 +358,8 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
           const code = res.statusCode;
           if (REDIRECTS.has(code)) {
             target = pageURL(res.headers.location, target);
+            if (!image && allowRedirect && !allowRedirect(target.href))
+              throw new PageError("跳转地址超出本次核查范围，已停止", "restricted");
             continue;
           }
           if (RESTRICTED.has(code)) {
@@ -346,7 +367,7 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
             throw new PageError("原页限制访问，HTTP " + code, "restricted");
           }
           if (code !== 200) throw new PageError("原页读取失败，HTTP " + code);
-          return { target, data: image ? await readImage(res, budget) : await readBody(res, requireImages === true) };
+          return { target, data: image ? await readImage(res, budget) : await readBody(res, requireImages === true, target) };
         } finally {
           res.destroy();
         }
@@ -418,7 +439,8 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
       if (error instanceof ProtectedPage) return { status: "restricted", privacy: true, reason: "内容涉及个人隐私或未成年人保护，已停止读取" };
       if (page?.imageAudit && ctrl.signal.aborted) page.imageAudit.stop = "timeout";
       if (page && !signal?.aborted) result = page.image ? page : { ...page, imageReason: "原页配图未通过读取或格式核查" };
-      else if (error instanceof PageError) result = { status: error.status, reason: error.message };
+      else if (error instanceof PageError) result = { status: error.status, reason: error.message,
+        ...(error.dynamicOnly===true?{dynamicOnly:true}:{}) };
       else result = { status: "failed", reason: signal?.aborted ? "调查已中止" : ctrl.signal.aborted ? "原页核查超时" : "原页连接或解析失败" };
     } finally {
       clearTimeout(timer);

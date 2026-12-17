@@ -47,6 +47,21 @@ test("discovery renders actual directions, prior feedback and lead quotes only o
   assert.equal(plain.el("expand-input").value,"");
 });
 
+test("作品追查标清跳转来源与核查结果，不能把候选和关键词当成原页链接",async()=>{
+  const hops=[
+    {via:"page",relation:"series",fromUrl:"https://site.test/a",url:"https://site.test/b",status:"hit",reason:"核实不同原文"},
+    {via:"browser",relation:"comment",fromUrl:"https://site.test/b",url:"https://site.test/c",status:"restricted",reason:"需登录"},
+    {via:"search",query:"<作品名>",url:"https://site.test/d",status:"miss",reason:"仅题材相似"},
+    {via:"page",relation:"__proto__",fromUrl:"https://site.test/a",url:"https://site.test/b",status:"hit",reason:"不应显示"},
+    {via:"search",query:"隐藏",url:"javascript:alert(1)",status:"hit"},
+    {via:"browser",url:"https://site.test/d",status:"<script>",reason:"隐藏"}
+  ];
+  const p=await open([{...answer,sources:[],investigation:{intent:"explore",hops},trails:[]}]);
+  const t=p.transcript();
+  assert.match(t,/作品追查.*同系列.*来源页.*核查页.*命中.*评论引用.*访问受限.*检索定位.*已查未命中.*&lt;作品名&gt;/s);
+  assert.doesNotMatch(t,/javascript:alert|<作品名>|不应显示|__proto__/);
+});
+
 test("history keeps proposed directions separate from observations, pivots and browser tasks", async () => {
   const investigation={intent:"explore",goal:"核查其他作品",plan:[
     {target:"work",hypothesis:"先找同一系列的作品"},

@@ -83,6 +83,7 @@ function requestedPhrase(text) {
 function hasSeed(input,text,selected) {
   const prior=input.continuation;
   return !!((input.images?.length && !textOnly(input)) || input.clueIds?.length || selected?.some(Boolean) ||
+    (input.useBrowserReport===true && input.browserCandidates?.length) ||
     prior?.seedText || prior?.sourceTitle || prior?.clueIds?.length || prior?.urls?.length ||
     /https?:\/\/\S|(?:线索|评论|作品|帖子|视频|原句|配文|描述)[：:]/i.test(text) ||
     extractQuotes(text).some(q=>q.length>=2) ||
@@ -122,7 +123,10 @@ function searchIntent(text,request,selected,input) {
     return {intent:"explore"};
   // "搜给定原话找同款" is still a lookup. "找同一事件的其他说法"
   // remains open-ended even when an example was supplied.
-  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || input?.browserEvidence?.length) return {intent:"explore"};
+  if ((expanding && alternatives.test(request.replace(/同款/g,""))) || input?.browserEvidence?.length ||
+      (input?.useBrowserReport===true && input.browserCandidates?.length && contextualRequest(request) &&
+        /继续|追查|扩线|接着/.test(request) && !directTrace.test(request)))
+    return {intent:"explore"};
   if (lookup.test(request) && !negative.test(request) &&
       !/https?:\/\/|(?:截图|图片|照片|链接).{0,8}(?:核对|溯源|查找|原帖)/i.test(text)) {
     const fromSeed = /(?:用|拿|按|根据|以|这条|所选).{0,25}(?:原话|原句|原文|文案|这句话)/u.test(request) &&
