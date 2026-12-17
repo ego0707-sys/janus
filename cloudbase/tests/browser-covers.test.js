@@ -41,7 +41,7 @@ test("planned searches record only executed terms, preserve separate cover excer
   await pause();
   const next=await reader.request("status",identity);
   assert.deepEqual(next.queries,["第一组",query]);
-  assert.deepEqual(calls,[[query,"exact",3,"function"],["第一组","explore",3,"function"],[query,"explore",3,"function"]]);
+  assert.deepEqual(calls,[[query,"exact",3,"function"],["第一组","explore",30,"function"],[query,"explore",30,"function"]]);
 });
 
 test("a login resume keeps earlier cover counts and never restarts the keyword",async t=>{

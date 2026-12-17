@@ -5663,7 +5663,7 @@
           for (const f of rows(m.feedback)) record("我的反馈",join(f.index===-1?"整轮":m.sources?.[f.index]?.title,marked(feedbackLabels,f.decision,""),f.reason));
           const report=m.browserReport && browserReport(m.browserReport,m.browserTask);
           if (!report) continue;
-          record("已保存的站内核查，不计新增",join(browserStatus[report.status],report.reason,m.browserReport.savedAt));
+          record("已保存的站内核查，不计新增",join(browserStatus[report.status],report.reason,browserCounts(report,m.browserTask),m.browserReport.savedAt));
           for (const p of [...report.results,...report.covers || [],...report.candidates]) {
             record("待核查",join(p.title,p.text,p.time,p.url));
             for (const v of rows(p.visuals)) record("图中文字",v.text);
@@ -6100,27 +6100,48 @@
           }).slice(0,4);
           return links.length ? {related:links} : {};
         };
-        const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,6).map(p => ({
+        const results = rows(raw.results).filter(p => postUrl(p.url)).slice(0,task?.mode==="exact"?3:6).map(p => ({
           ...post(p), ...related(p), text:browserText(p.text,480), time:browserText(p.time,40),
           ...(task?.textOnly !== true && Array.isArray(p.visuals) ? {visuals:browserVisuals(p.visuals,bodyOnly)} : {}),
           comments:bodyOnly ? [] : rows(p.comments).slice(0,10).map(c => ({
             text:browserText(c.text,220), time:browserText(c.time,40),
-            ...(typeof c.position==="string" && /^(?:评论 (?:[1-9]|10)(?: · 回复 (?:[1-9]|10))?|回复 (?:[1-9]|10))$/.test(c.position) ? {position:c.position} : {})
+            ...(typeof c.position==="string" && /^(?:评论 (?:[1-9]\d?|100)(?: · 回复 (?:[1-9]\d?|100))?|回复 (?:[1-9]\d?|100))$/.test(c.position) ? {position:c.position} : {})
           })).filter(c => c.text)
         })).filter(p => p.text || p.visuals?.length || p.comments.length);
         const covers = task?.mode && !task.textOnly ? rows(raw.covers).filter(p=>postUrl(p.url))
           .slice(0,12).map(p=>({...post(p),text:browserText(p.text,260)})).filter(p=>p.text) : [];
+        const count = key => results.reduce((sum,p)=>sum+(p[key]?.length||0),0);
+        const within = (n,min,max) => Number.isSafeInteger(n) && n>=min && n<=max;
+        const {works,comments,frames}=raw.coverage || {};
+        const coverage=task?.mode==="explore" && within(works,results.length,30) &&
+          within(comments,count("comments"),bodyOnly?0:works*100) &&
+          (frames===undefined || within(frames,count("visuals"),task.textOnly?0:works*5)) ?
+          {works,comments,...(frames!==undefined?{frames}:{})} : null;
         const stats = raw.coverStats;
         const coverStats = task?.mode && !task.textOnly && stats &&
-          [stats.seen,stats.read,stats.duplicates].every(n=>Number.isSafeInteger(n) && n>=0 && n<=36) &&
+          [stats.seen,stats.read,stats.duplicates].every(n=>within(n,0,coverage?100:task.mode==="exact"?12:36)) &&
           stats.seen>0 && stats.read>=covers.length && stats.read+stats.duplicates<=stats.seen ?
           {seen:stats.seen,read:stats.read,duplicates:stats.duplicates} : null;
         const candidates = rows(raw.candidates).filter(p => postUrl(p.url) &&
           !results.some(r=>r.url===p.url) && !covers.some(c=>c.url===p.url)).slice(0,12).map(post);
         const queries = browserQueries(raw.queries);
         return {status:raw.status, reason:browserText(raw.reason,160), results, candidates,
-          ...(covers.length ? {covers} : {}), ...(coverStats ? {coverStats} : {}),
+          ...(covers.length ? {covers} : {}), ...(coverStats ? {coverStats} : {}), ...(coverage ? {coverage} : {}),
           ...(queries.length ? {queries} : {})};
+      }
+      function browserCounts(report,task) {
+        const stats=report?.coverStats, sample=report?.coverage, lines=[];
+        if (sample) {
+          const describe=(works,comments,frames)=>[
+            works+" 条作品",!task?.bodyOnly && comments+" 条评论",frames && !task?.textOnly && frames+" 处画面文字"
+          ].filter(Boolean).join("、");
+          const count=key=>report.results.reduce((sum,p)=>sum+(p[key]?.length||0),0);
+          lines.push("本机查看 "+describe(sample.works,sample.comments,sample.frames)+
+            "。筛选后保留 "+describe(report.results.length,count("comments"),count("visuals"))+"。");
+        }
+        if (stats) lines.push("查看主图 "+stats.seen+" 张 · 读到文字 "+stats.read+" 张 · 重复 "+stats.duplicates+" 张"+
+          (sample?" · 保留 "+(report.covers?.length||0)+" 张摘录":""));
+        return lines.join(" ");
       }
       const hasBrowserText = report => !!(report?.results?.length || report?.covers?.length);
       const hasBrowserData = report => hasBrowserText(report) || !!report?.candidates?.length;
@@ -6205,8 +6226,11 @@
           status = report ? browserStatus[report.status] : "";
           let help = "助手将打开本机独立 Chrome 窗口，仅读取公开作品" +
             (task.bodyOnly ? (task.textOnly ? "正文，不读取评论。" : "正文和画面，不读取评论。") : "及可见评论。") + scope;
-          if (task.sampleWorks) help += "优先核对不同作品，每个名称抽查一条，最多三条。";
+          if (task.sampleWorks) help += "按名称分配抽查名额，遇到新证据会多看几条。";
           else if (task.mode==="explore") help += (task.sourceFirst ? "优先打开起点作品。" : "") + "可抽查同站的同系列和推荐作品，关联链接只作线索，可随时取消。";
+          if (task.mode==="explore") help += "新版助手会根据已读内容调整核查范围，最长 15 分钟。本机最多查看 30 条作品"+
+            (task.textOnly?"":"和 100 张主图")+(task.bodyOnly?"":"，每条作品最多抽看 100 条评论")+
+            "。仅带回筛选后的少量摘录和查看数量。";
           if (task.mode==="exact") help = "只搜一次原话，" +
             (task.textOnly ? "按标题筛选作品。" : "先看搜索主图，再核对相关作品。") +
             (task.bodyOnly ? "不读取评论。" : "") + scope;
@@ -6218,7 +6242,7 @@
         const detail = hasBrowserData(report) ? "候选内容待复核，不计入新增。" :
           report?.status === "done" ? "未返回候选作品。" : "";
         const terms = report?.queries || (official ? [] : task?.queries || (task?.query ? [task.query] : []));
-        const stats = report?.coverStats;
+        const counts = browserCounts(report,m.browserTask);
         const transfer=official && !saved && report?.status!=="login" && s.stationReview && typeof window.expandAlerts?.transfer==="function" ?
           action("transfer","换设备继续") : "";
         return `<section class="ex-browser" id="ex-browser-${m.runId}" tabindex="-1" aria-label="抖音站内核查">
@@ -6227,7 +6251,7 @@
           ${terms.length ? `<details><summary>助手核查范围</summary><small>${report?.queries ? "实际检索词" : "检索词"} · ${esc(terms.join("、"))}</small></details>` : ""}
           ${hint ? `<p>${esc(hint)}</p>` : ""}
           ${report?.reason ? `<p>${esc(report.reason)}</p>` : ""}
-          ${stats ? `<p>查看主图 ${stats.seen} 张 · 读到文字 ${stats.read} 张 · 重复 ${stats.duplicates} 张</p>` : ""}
+          ${counts ? `<p>${esc(counts)}</p>` : ""}
           ${detail ? `<small>${detail}</small>` : ""}${browserPages(report)}
           ${report?.status === "login" && job?.alertText ? `<small role="status">${esc(job.alertText)}</small>` : ""}
           ${job?.error ? `<p role="status" class="ex-error">${esc(job.error)}</p>` : ""}

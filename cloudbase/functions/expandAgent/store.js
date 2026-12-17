@@ -1,7 +1,7 @@
 "use strict";
 
 const { createHash, randomUUID } = require("node:crypto");
-const {cleanReport,browserEvidence} = require("./browser");
+const {cleanReport,browserEvidence,reportByteLimit} = require("./browser");
 const {createHandoff} = require("./handoff");
 const {createSkillLoop}=require("./skill-loop");
 const {stationContext}=require("./station");
@@ -465,8 +465,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       const task=run.reply?.browserTask;
       if (!task || !reviewable(run,-1) || !run.input.web || run.offline) return invalid;
       const clean=cleanReport(report,task.bodyOnly,false,task.textOnly,task.mode);
-      if (!clean || Buffer.byteLength(JSON.stringify(clean))>118000 ||
+      if (!clean || Buffer.byteLength(JSON.stringify(clean))>reportByteLimit ||
           (task.mode==="exact" && (clean.results.length>3 || clean.coverStats?.seen>12)) ||
+          (clean.coverage && clean.coverStats?.seen && !clean.queries?.length) ||
           (clean.covers?.length && (!task.mode || !clean.queries?.length)) ||
           clean.queries?.some((q,i) => q !== (task.queries || [task.query])[i])) return invalid;
       if (run.browserReport) {

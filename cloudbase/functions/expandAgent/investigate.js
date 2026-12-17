@@ -1759,7 +1759,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       restricted:attempted.some(c=>c.status==='restricted'),failed,searched:searched.size>0});
     if (!sourceOnly && investigateWeb && !preparedExact) final.text+='\n\n'+lines.join('\n\n');
     if (preparedExact) final.text+='\n\n'+(task ? '已另外准备原句检索，尚未执行。' : '未能准备安全的原句检索。');
-  } else if (enabled && !featured.length && canWrite && !failed && !snapshotOnly && Date.now()+2500<deadlineMs) {
+  } else if (enabled && !featured.length && canWrite && !failed && !snapshotOnly &&
+      (sources.length || !task) && Date.now()+2500<deadlineMs) {
+    // An unstarted local task with no source excerpts has nothing to rank.
+    // Keep the factual access summary and the hand-off instead of asking
+    // the model to pick quotes from an empty list.
     await progress('conclude','正在根据核实的材料整理答复…');
     final=await summarize({input,call,sources,stats,checks,check});
   }

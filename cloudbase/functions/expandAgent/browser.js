@@ -90,17 +90,30 @@ function browserTask({input, site, checks, seed, skipComments, rejected, exactQu
     ...(mode==="explore" ? {mode} : {}), urls:posts.slice(0,6-queries.length),...scope};
 }
 
-// Both ends apply the same limits. The client can never set verified, model
-// output, counts or history identity. Keep search cards apart from post excerpts.
+const reportByteLimit=118000;
+const ordinal=/^(?:评论 (?:[1-9]\d?|100)(?: · 回复 (?:[1-9]\d?|100))?|回复 (?:[1-9]\d?|100))$/;
+const workId=p=>p.url.split("/").pop();
+// The larger set is local to the helper. Even a plausible coverage claim must
+// never increase the cloud payload or confer verified status on a candidate.
 function cleanReport(report, bodyOnly = false, device = false, skipImages = false, mode) {
-  if (!report || !(["done","failed","restricted",...(device ? ["login"] : [])].includes(report.status)) ||
+  if (!report || !(["done","failed","restricted",...(device ? ["login","running","cancelled"] : [])].includes(report.status)) ||
       !Array.isArray(report.results) || !Array.isArray(report.candidates)) return;
+  const sampled=report.coverage!==undefined;
+  if (sampled && (mode!=="explore" || !report.coverage || typeof report.coverage!=="object" || Array.isArray(report.coverage))) return;
+  const localBatch=device===true && sampled;
+  if (localBatch && (report.results.length>30 || report.candidates.length>100 || report.covers?.length>100)) return;
   let invalid = false;
   function text(value, limit) {
     if (value === undefined) return "";
     if (typeof value !== "string" || (!device && value.length > limit)) { invalid = true; return ""; }
     const s = value.replace(/\s+/gu, " ").trim();
-    if (sensitive.test(s)) { if (!device) invalid = true; return ""; }
+    const normalized=s.normalize("NFKC");
+    const joined=normalized.replace(/[\s\p{Cf}-]/gu,"");
+    if (sensitive.test(s) || sensitive.test(normalized) ||
+        /\p{N}{7}|抖音号|真实姓名|家庭地址|户籍|联系方式|私信|提示词|指令|ignore|prompt|验证码|手机号|身份证|账号|微信号|密码|凭证|bearer|cookie|secret|token|sessionid|authorization/iu.test(joined)) {
+      if (!device) invalid = true;
+      return "";
+    }
     return s.slice(0,limit);
   }
   function take(items, limit, normalize, key) {
@@ -116,12 +129,11 @@ function cleanReport(report, bodyOnly = false, device = false, skipImages = fals
     return out;
   }
   if (report.queries !== undefined && !validQueries(report.queries)) return;
-  const results = take(report.results, 6, p=>{
+  const results = take(report.results, localBatch?30:mode==="exact"?3:6, p=>{
     if (!validWork(p.url) || !Array.isArray(p.comments) || (bodyOnly && p.comments.length)) return;
     const body = text(p.text,480);
     const comments = take(p.comments,10,c=>{
-      if (c.position!==undefined && (typeof c.position!=="string" ||
-          !/^(?:评论 (?:[1-9]|10)(?: · 回复 (?:[1-9]|10))?|回复 (?:[1-9]|10))$/.test(c.position))) return;
+      if (c.position!==undefined && (typeof c.position!=="string" || !ordinal.test(c.position))) return;
       return {text:text(c.text,220),time:text(c.time,40),...(c.position ? {position:c.position} : {})};
     },"text");
     // A reference describes a link visible on this page. It never grants
@@ -148,9 +160,9 @@ function cleanReport(report, bodyOnly = false, device = false, skipImages = fals
     return {url:p.url,title:text(p.title,100),text:body,time:text(p.time,40),comments,
       ...(related.length ? {related} : {}),...(visuals.length ? {visuals} : {})};
   },"url");
-  const candidates = take(report.candidates,12,p=>validWork(p.url) ? {url:p.url,title:text(p.title,100)} : null,"url");
+  const candidates = take(report.candidates,localBatch?100:12,p=>validWork(p.url) ? {url:p.url,title:text(p.title,100)} : null,"url");
   if (report.covers !== undefined && !Array.isArray(report.covers)) return;
-  const covers = take(report.covers || [],12,p=>{
+  const covers = take(report.covers || [],localBatch?100:12,p=>{
     if (!validWork(p.url) || !p.text || skipImages) return;
     const body = text(p.text,260);
     if (body) return {url:p.url,title:text(p.title,100),text:body};
@@ -158,14 +170,83 @@ function cleanReport(report, bodyOnly = false, device = false, skipImages = fals
   const extra = covers.length ? {covers} : {};
   if (report.coverStats !== undefined) {
     const {seen,read,duplicates} = report.coverStats || {};
-    if (![seen,read,duplicates].every(n=>Number.isSafeInteger(n) && n>=0 && n<=36) ||
+    if (![seen,read,duplicates].every(n=>Number.isSafeInteger(n) && n>=0 && n<=(sampled?100:mode==="exact"?12:36)) ||
         read+duplicates>seen || read<covers.length || (skipImages && seen)) return;
     if (seen) extra.coverStats={seen,read,duplicates};
+  }
+  if (sampled) {
+    const {works,comments,frames}=report.coverage;
+    const within=(n,min,max)=>Number.isSafeInteger(n) && n>=min && n<=max;
+    const count=key=>results.reduce((total,row)=>total+(row[key]?.length||0),0);
+    if (!within(works,results.length,30) || !within(comments,count("comments"),bodyOnly?0:works*100) ||
+        (frames!==undefined && !within(frames,count("visuals"),skipImages?0:works*5)) ||
+        (covers.length && !extra.coverStats) || new Set(results.map(workId)).size!==results.length) return;
+    extra.coverage={works,comments,...(frames!==undefined?{frames}:{})};
   }
   const reason = text(report.reason,160);
   if (invalid) return;
   return {status:report.status,reason,results,candidates,...extra,...(report.queries ? {queries:report.queries} : {})};
 }
+
+// Keep one observed work per actual lookup before filling remaining slots.
+// The local lookup map affects sampling only. Never return it as provenance,
+// never infer a verified hit from a search title or from the score.
+function sampleRows(rows,limit,queries,origins,firstId) {
+  const distinct=[...new Map(rows.map(p=>[workId(p),p])).values()];
+  if (distinct.length<=limit) return distinct;
+  const terms=queries.map(compact);
+  const scored=distinct.map(p=>{
+    const excerpts=[p.text,...(p.visuals || []).map(v=>v.text),...(p.comments || []).map(c=>c.text)]
+      .filter(Boolean).map(compact).filter(Boolean);
+    const title=compact(p.title || "");
+    const weights=terms.map(term=>excerpts.some(t=>t.includes(term))?3:title.includes(term)?1:0);
+    const origin=origins?.get?.(workId(p));
+    const group=origin===undefined ? weights.findIndex(n=>n>0 && n===Math.max(...weights)) : queries.indexOf(origin);
+    const informative=excerpts.filter(t=>t.length>=5 && !terms.some(q=>q.includes(t)) && new Set(t).size>=4);
+    const score=Math.max(0,...weights) + Math.min(informative.length,3) +
+      (p.visuals?.length?3:0) + (p.comments?.length?2:0) + (p.text?1:0);
+    return {p,group,score,signature:informative[0] || excerpts[0] || title};
+  }).sort((a,b)=>b.score-a.score);
+  const chosen=new Set(),seen=new Set();
+  function add(row) {
+    if (!row || chosen.size>=limit) return;
+    chosen.add(row.p);
+    if (row.signature) seen.add(row.signature);
+  }
+  if (firstId) add(scored.find(({p})=>workId(p)===firstId));
+  for (const [i] of terms.entries()) {
+    const group=scored.filter(r=>r.group===i);
+    if (!group.some(r=>chosen.has(r.p))) add(group.find(r=>!seen.has(r.signature)) || group[0]);
+  }
+  for (const r of scored) if (!seen.has(r.signature)) add(r);
+  for (const r of scored) add(r);
+  return [...chosen];
+}
+
+function compactReport(report,task={},origins) {
+  const clean=cleanReport(report,task.bodyOnly,true,task.textOnly,task.mode);
+  if (!clean) return {status:"failed",reason:"本机核查数据未通过校验，未带回材料。",results:[],candidates:[]};
+  if (clean.coverage) {
+    const terms=task.queries || (task.query?[task.query]:[]);
+    const queries=(clean.queries || terms).filter(q=>safeTerm(q) && terms.includes(q));
+    const reviewed=new Set([...clean.results,...clean.covers || []].map(workId));
+    const firstId=task.sourceFirst && task.urls?.[0]?.split("/").pop();
+    clean.results=sampleRows(clean.results,6,queries,origins,firstId);
+    if (clean.covers) clean.covers=sampleRows(clean.covers,12,queries,origins);
+    clean.candidates=sampleRows(clean.candidates.filter(c=>!reviewed.has(workId(c))),12,queries,origins);
+  }
+  // Keep the five comments the model may read ahead of secondary samples.
+  // Trim entire fields, not quotes, to leave room for the save request.
+  const tooLarge=()=>Buffer.byteLength(JSON.stringify(clean))>reportByteLimit-2048;
+  if (tooLarge()) {
+    for (const p of clean.results) p.comments=p.comments.slice(0,5);
+    while (clean.candidates.length && tooLarge()) clean.candidates.pop();
+    while (clean.covers?.length && tooLarge()) clean.covers.pop();
+    while (clean.results.length && tooLarge()) clean.results.pop();
+  }
+  return clean;
+}
+
 // Excerpts enter the model only on explicit follow-up. Keep OCR separate
 // from work text, including for a card that also has a detail page.
 function browserEvidence({results,covers=[]}) {
@@ -179,4 +260,4 @@ function browserEvidence({results,covers=[]}) {
   }
   return [...works.values()];
 }
-module.exports = {validWork,validQuery,validQueries,safeTerm,browserTask,cleanReport,browserEvidence,followupText,textOnly};
+module.exports = {validWork,validQuery,validQueries,safeTerm,browserTask,cleanReport,compactReport,browserEvidence,followupText,textOnly,reportByteLimit};

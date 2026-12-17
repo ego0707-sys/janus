@@ -1,7 +1,8 @@
 "use strict";
 
 const http = require("node:http");
-const {validWork,validQuery,validQueries,cleanReport} = require("../functions/expandAgent/browser");
+const {validWork,validQuery,validQueries,cleanReport,compactReport} = require("../functions/expandAgent/browser");
+const {createBudget,ceilings}=require("./budget");
 const {scan} = require("./douyin");
 const {readVisuals} = require("./vision");
 const PORT=17659;
@@ -50,7 +51,7 @@ async function launch() {
   } catch (e) { await browser.close(); throw e; }
 }
 
-function createReader({open=launch,read=scan,ttl=300000}={}) {
+function createReader({open=launch,read=scan,ttl}={}) {
   let job;
   const cancelled = view("cancelled","已关闭独立窗口并清除本机记录。");
   function dropSession(j) {
@@ -67,19 +68,23 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
     await dropSession(j);
   }
   function aggregate(j,status,reason) {
-    const results=[...j.results.values()].slice(0,6);
-    const covers=[...j.covers.values()].slice(0,12);
-    const candidates=[...j.cards].filter(([key])=>!j.results.has(key) && !j.covers.has(key)).slice(0,12).map(([,v])=>v);
+    const results=[...j.results.values()].slice(0,j.budget?ceilings.works:6);
+    const covers=[...j.covers.values()].slice(0,j.budget?ceilings.covers:12);
+    const candidates=[...j.cards].filter(([key])=>!j.results.has(key) && !j.covers.has(key)).slice(0,j.budget?100:12).map(([,v])=>v);
     if (status==="done" && results.length && (j.steps.length>1 || j.task.mode==="explore")) {
       const withComments=results.filter(item=>item.comments.length).length;
       reason="已读取 "+results.length+" 条作品" + (j.task.bodyOnly ? "。" :
         withComments ? "，其中 "+withComments+" 条取得了可核对的评论。" : "，未取得可核对的评论。");
     }
     if (j.visionFailed && status!=="login") reason=reason.slice(0,118)+" 部分画面文字识别失败，请检查本机识别环境。";
-    return {status,reason,results,candidates,
+    const report={status,reason,results,candidates,
       ...(covers.length ? {covers} : {}),
       ...(j.coverStats.seen ? {coverStats:{...j.coverStats}} : {}),
       ...((j.task.mode || j.task.queries) && j.queries.length ? {queries:[...j.queries]} : {})};
+    if (!j.budget) return report;
+    report.coverage={works:results.length,comments:j.comments,
+      frames:results.reduce((n,r)=>n+(r.visuals?.length||0),0)};
+    return compactReport(report,j.task,j.origins);
   }
   async function run(j) {
     try {
@@ -89,15 +94,25 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         j.session=session;
         session.page.once("close",()=>{ if (j === job && j.session) void stop(j); });
       }
-      while (j.index < j.steps.length && j.results.size < 6) {
+      const maxWorks=j.budget?ceilings.works:6;
+      while (j.index < j.steps.length && j.results.size < maxWorks) {
+        if (j.budget && Date.now()>=j.deadline) {
+          j.view=aggregate(j,"failed","已到本轮核查时间上限，未完成的部分不计为未命中。");
+          return;
+        }
         const {query,urls}=j.steps[j.index];
         const resumed=!!j.resumed;
         const current=resumed && j.session.resumePage ? j.session.resumePage() : j.session.page;
-        const limit=j.task.sampleWorks ? 1 : j.task.mode ? 3-j.results.size : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        if (j.budget && !j.group)
+          j.group=j.budget.group(query,j.task.sampleWorks ? j.steps.length-j.index : 1);
+        const limit=j.group ? (query ? j.group.capacity : Math.min(j.group.capacity,urls.length+2)) :
+          j.task.mode ? 3-j.results.size : Math.ceil((6-j.results.size)/(j.steps.length-j.index));
+        if (limit<=0) break;
         if (query && !j.queries.includes(query)) j.queries.push(query);
         const reply=await read(current,{
           query,urls,mode:j.task.mode,bodyOnly:j.task.bodyOnly,textOnly:j.task.textOnly,signal:j.controller.signal,resume:resumed,
-          coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:12-j.seenThisStep,
+          coverHashes:j.coverHashes,priorCards:j.priorCards,coverBudget:j.group?j.group.previews:12-j.seenThisStep,
+          budget:j.group,deadline:j.deadline,
           attemptedCovers:j.attemptedCovers,
           previousComments:j.task.sampleWorks ? [] : [...j.results.values()].flatMap(r=>r.comments.slice(0,5).map(c=>c.text)),
           limit:query || j.task.mode==="explore" ? limit : Math.min(6-j.results.size,urls.length),
@@ -125,23 +140,31 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
           clean.status="restricted";clean.reason="原页未取得可安全展示的内容。";
         }
         for (const card of clean.candidates) j.cards.set(card.url.split("/").pop(),card);
-        for (const work of clean.results) j.results.set(work.url.split("/").pop(),work);
+        const before=j.results.size;
+        for (const work of clean.results) {
+          const id=work.url.split("/").pop();
+          if (!j.results.has(id)) { j.results.set(id,work);j.origins.set(id,query); }
+        }
+        if (j.budget && j.results.size>before) {
+          const fresh=[...j.results.values()].slice(before);
+          j.comments+=fresh.length===clean.results.length && clean.coverage ? clean.coverage.comments :
+            fresh.reduce((n,x)=>n+x.comments.length,0);
+        }
         for (const card of clean.covers || []) j.covers.set(card.url.split("/").pop(),card);
         if (clean.coverStats) {
           j.seenThisStep+=clean.coverStats.seen;
           for (const field of Object.keys(j.coverStats)) j.coverStats[field]+=clean.coverStats[field];
         }
         j.view=aggregate(j,clean.status,clean.reason);
-        if (clean.status!=="done") return; // Do not continue across a gate or failure.
-        // Explore the first useful set of works. Other terms are fallbacks
-        // for an empty page, not instructions to repeat every search.
-        // Different named works each get one slot. Generic query variants
-        // still stop at the first useful page or cover.
+        if (clean.status!=="done" || j.view.status==="failed") return;
+        // Different names share the global budget. Generic variants are
+        // fallbacks, not instructions to repeat a productive search.
         if (j.task.mode && !j.task.sampleWorks && (j.results.size || j.covers.size)) return;
         j.index++;
+        j.group=undefined;
         j.resumed=false;
         j.seenThisStep=0;
-        if (j.index<j.steps.length && j.results.size<6) j.view=aggregate(j,"running","正在换词核查…");
+        if (j.index<j.steps.length && j.results.size<maxWorks) j.view=aggregate(j,"running","正在换词核查…");
       }
     } catch {
       if (job===j) j.view=aggregate(j,"failed","未能启动或读取独立 Chrome 窗口，请确认已安装 Chrome 并重试。");
@@ -176,10 +199,13 @@ function createReader({open=launch,read=scan,ttl=300000}={}) {
         else if (urls.length) steps.unshift({query:"",urls:urls.slice(0,6-terms.length)});
         const j=job={owner,task,steps,index:0,results:new Map(),cards:new Map(),queries:[],
           covers:new Map(),coverHashes:new Set(),priorCards:new Map(),attemptedCovers:new Set(),
-          seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},
+          seenThisStep:0,coverStats:{seen:0,read:0,duplicates:0},comments:0,origins:new Map(),
+          budget:mode==="explore"?createBudget():undefined,
           controller:new AbortController(),view:view("running","正在打开独立 Chrome 窗口…")};
-        j.expiresAt=Date.now()+ttl;
-        j.timer=setTimeout(()=>void stop(j),ttl);
+        const duration=ttl??(j.budget ? (sampleWorks || (!textOnly && !bodyOnly) ? 900000 : 600000) : 300000);
+        j.expiresAt=Date.now()+duration;
+        j.deadline=j.expiresAt-Math.min(25000,Math.floor(duration/10));
+        j.timer=setTimeout(()=>void stop(j),duration);
         j.timer.unref();
         void run(j);
       }

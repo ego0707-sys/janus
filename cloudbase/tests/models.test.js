@@ -541,7 +541,7 @@ test("新表达可读取正文配图，不要求与种子同图，图中文字�
 test("站内追查保留后几条作品画面，逐条限制评论与图字，继承正文限定",async()=>{
   const browserEvidence=Array.from({length:7},(_,i)=>({
     url:"https://www.douyin.com/note/"+(123456789011+i),text:"作品"+i,
-    comments:Array.from({length:8},(_,j)=>({text:"留言"+j})),
+    comments:Array.from({length:8},(_,j)=>({text:"留言"+j,position:j?"评论 101":"评论 100 · 回复 95"})),
     visuals:Array.from({length:6},(_,j)=>({text:"作品"+i+"图"+j+"字".repeat(300)}))
   }));
   for (const browserBodyOnly of [false,true]) {
@@ -550,6 +550,10 @@ test("站内追查保留后几条作品画面，逐条限制评论与图字，�
     const data=requestData(tools), last=data.browserEvidence[5];
     assert.equal(data.browserEvidence.length,6);
     assert.equal(last.comments.length,browserBodyOnly?0:5);
+    if (!browserBodyOnly) {
+      assert.equal(last.comments[0].position,"评论 100 · 回复 95");
+      assert.equal(last.comments[1].position,undefined);
+    }
     assert.equal(last.visuals.length,5);
     assert.equal(last.visuals[4].text.length,260);
     assert.match(last.visuals[4].text,/作品5图4/);

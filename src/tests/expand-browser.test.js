@@ -312,7 +312,9 @@ test("多作品抽样仅在有多个名称且未指定原页时交给助手",asy
   for (const urls of [[],[url]]) {
     const browserTask={mode:"explore",query:queries[0],queries,urls,sampleWorks:true};
     const p=await open({message:{...answer,browserTask},request:()=>report});
-    assert.equal(p.transcript().includes("每个名称抽查一条"),!urls.length);
+    assert.equal(p.transcript().includes("按名称分配抽查名额，遇到新证据会多看几条"),!urls.length);
+    assert.match(p.transcript(),/最长 15 分钟.*30 条作品.*100 张主图.*最多抽看 100 条评论/);
+    assert.doesNotMatch(p.transcript(),/每个名称抽查一条/);
     await p.run("start");
     assert.equal(p.local[0].body.sampleWorks,urls.length?undefined:true);
   }
@@ -743,4 +745,43 @@ test("本机启动未连接后切换为手工带回，不在历史恢复时重�
   assert.equal(payload.threadId,thread.id);
   const reopened=await open({session:p.session});
   assert.equal(reopened.local.length,0);
+});
+
+test("本机覆盖数和带回摘录分开展示，高位评论的原始位置可保存恢复，未保存时不写对话",async()=>{
+  const browserTask={...task,mode:"explore"};
+  const sample={...report,queries:[task.query],coverage:{works:30,comments:2400,frames:86,private:"不传"},
+    coverStats:{seen:100,read:79,duplicates:9},covers:[{url:second,text:"搜索主图摘录"}],
+    results:[{...report.results[0],comments:[{text:"现场的另一种说法",position:"评论 100 · 回复 99",raw:"不传"}],
+      visuals:[{kind:"frame",text:"画面另一行文字"}]}]};
+  const p=await open({message:{...answer,browserTask},request:()=>sample});
+  await p.run("start");
+  const check=view=>{
+    assert.match(view.transcript(),/本机查看 30 条作品、2400 条评论、86 处画面文字。筛选后保留 1 条作品、1 条评论、1 处画面文字。/);
+    assert.match(view.transcript(),/查看主图 100 张 · 读到文字 79 张 · 重复 9 张 · 保留 1 张摘录/);
+    assert.match(view.transcript(),/不计入新增.*评论 100 · 回复 99.*现场的另一种说法/s);
+    assert.doesNotMatch(view.transcript(),/不传|2400 条新增/);
+  };
+  check(p);
+  assert.doesNotMatch(JSON.stringify([...p.session,...p.store,...p.calls]),/coverage|2400|现场的另一种说法/);
+  await p.run("save");
+  const payload=cloudSaves(p)[0].data.report;
+  assert.deepEqual(payload.coverage,{works:30,comments:2400,frames:86});
+  assert.equal(payload.results[0].comments[0].position,"评论 100 · 回复 99");
+  assert.doesNotMatch(JSON.stringify(payload),/不传/);
+  check(await open({message:{...saved,browserTask,browserReport:payload},cap}));
+});
+
+test("覆盖数字与任务范围冲突或超过上限时不采用，旧报告不能虚增精确检索数量",async()=>{
+  const forged={...report,coverStats:{seen:100,read:70,duplicates:10},
+    results:[{...report.results[0],comments:[{text:"其他说法",position:"评论 101"}]}]};
+  for (const [mode,coverage] of [["explore",{works:31,comments:99}],["explore",{works:1,comments:101}],
+    ["explore",{works:1,comments:1,frames:6}],["exact",{works:1,comments:1}]]) {
+    const browserTask={...task,mode,urls:[]};
+    const p=await open({message:{...saved,browserTask,browserReport:{...forged,coverage}}});
+    assert.doesNotMatch(p.transcript(),/本机查看|查看主图 100|评论 101/);
+  }
+  const taskOnly={...task,mode:"explore",textOnly:true,bodyOnly:true};
+  const page=await open({message:{...saved,browserTask:taskOnly,browserReport:{...report,coverage:{works:3,comments:0,frames:0}}}});
+  assert.match(page.transcript(),/本机查看 3 条作品。筛选后保留 1 条作品。/);
+  assert.doesNotMatch(page.transcript(),/一条可见评论|0 条评论|画面文字/);
 });

@@ -293,7 +293,7 @@ function browserContext(input) {
       item.time = clean(e.time,40);
       item.comments = hideComments ? [] : rows(e.comments).slice(0,5).map(c => ({
         text:clean(c?.text,220),time:clean(c?.time,40),
-        ...(typeof c?.position==="string" && /^(?:评论 (?:[1-9]|10)(?: · 回复 (?:[1-9]|10))?|回复 (?:[1-9]|10))$/u.test(c.position)
+        ...(typeof c?.position==="string" && /^(?:评论 (?:[1-9]\d?|100)(?: · 回复 (?:[1-9]\d?|100))?|回复 (?:[1-9]\d?|100))$/u.test(c.position)
           ? {position:c.position} : {})
       })).filter(c => c.text);
       // Unopened cards cannot supply a title or a quotation to the planner.

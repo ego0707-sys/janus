@@ -1,6 +1,7 @@
 "use strict";
 
 const { validQuery, validWork } = require("../functions/expandAgent/browser");
+const { unsafeExcerpt } = require("./vision");
 const root = "https://www.douyin.com";
 
 // Optional local integration diagnostics. No page text, attributes, URLs,
@@ -32,7 +33,8 @@ function structure() {
 // Runs in the isolated page. Read rendered nodes only. Never inspect app state,
 // request payloads, cookies, account widgets, hidden data or the whole body.
 function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 3, excludeIds = [], scrollSearch,
-  visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false, explore = false, includeLinks = false }) {
+  visual, nextImage, imageOffset = 0, commentsOnly = false, covers = false, explore = false, includeLinks = false,
+  advanceComments = false, expectedBody, commentLimit = 10 }) {
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const shown = el => !el.closest('[hidden],[aria-hidden="true"]') &&
     (!el.checkVisibility || el.checkVisibility({ visibilityProperty:true, opacityProperty:true })) &&
@@ -46,14 +48,18 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
   const skip = identity + "," + ad + ',[hidden],[aria-hidden="true"],button,script,style,svg';
   const links = 'a[href*="/video/"],a[href*="/note/"]';
   const nested = links + ',[data-e2e="comment-item"],[data-e2e="comment-reply-item"],[data-e2e="comment-time"],[data-e2e="comment-list"]';
-  const text = (element, size, linkTitle = false) => {
+  const text = (element, size, linkTitle = false, comment = false) => {
     if (!element || element.closest(identity)) return "";
     // Keep a contiguous excerpt instead of splicing a quote across a mention.
     const parts = [""];
     function walk(node) {
-      if (node.nodeType === 3) parts[parts.length-1] += node.nodeValue;
+      if (node.nodeType === 3) {
+        if (comment && !commentTextVisible(node)) parts.push("");
+        else parts[parts.length-1] += node.nodeValue;
+      }
       else if (node.nodeType === 1) {
-        if (node.matches(skip) || (node !== element && (node.matches(nested) ||
+        if (node.matches(skip) || (comment && node!==element && node.matches(commentMeta+","+item+","+commentLevel)) ||
+            (node !== element && (node.matches(nested) ||
             (!linkTitle && node.matches(series+","+recommendation)))) ||
             (node.checkVisibility && !node.checkVisibility({visibilityProperty:true,opacityProperty:true}))) parts.push("");
         else if (node.tagName === "BR") parts[parts.length-1] += "\n";
@@ -83,21 +89,59 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
   // Check its presence only, never inspect the login form or its contents.
   if (visible(document,'#login-pannel,#login-panel,article[id*="login"],[data-e2e="login-modal"],[data-e2e="login-panel"],iframe[src*="login"]').length ||
       login.test(gate)) return { state:"login" };
+  // The player can be a wide box containing a portrait frame. Its side
+  // panels and letterbox bars are not part of the work. Resolve the visible
+  // media rectangle from layout only, without touching src, canvas or audio.
+  const mediaBox = el => {
+    const box = el.getBoundingClientRect();
+    if (typeof getComputedStyle !== "function") return box;
+    const style = getComputedStyle(el);
+    const inset = side => (parseFloat(style["border"+side+"Width"]) || 0) + (parseFloat(style["padding"+side]) || 0);
+    let left = box.left + inset("Left"), top = box.top + inset("Top");
+    let width = box.right - inset("Right") - left, height = box.bottom - inset("Bottom") - top;
+    if (!(width > 0 && height > 0)) return;
+    if (["contain","scale-down","none"].includes(style.objectFit)) {
+      const w = el.videoWidth || el.naturalWidth, h = el.videoHeight || el.naturalHeight;
+      const ratio = style.objectFit==="none" ? 1 :
+        Math.min(width/w,height/h,style.objectFit==="scale-down" ? 1 : Infinity);
+      const pos = style.objectPosition.split(" ");
+      if (pos.length!==2 || !pos.every(p=>/^\d+(?:\.\d+)?%$/.test(p) && parseFloat(p)<=100)) return;
+      left += Math.max(0,width-w*ratio) * parseFloat(pos[0])/100;
+      top += Math.max(0,height-h*ratio) * parseFloat(pos[1])/100;
+      width = Math.min(width,w*ratio);
+      height = Math.min(height,h*ratio);
+    }
+    return {left,top,width,height,right:left+width,bottom:top+height};
+  };
   // Clip only media visible in the current viewport. Reject account controls,
   // overlays, partly covered pictures, tiny icons and background slides.
-  const blockers = (visual || covers) && visible(document,identity + ',[role="dialog"],iframe,input,textarea,[contenteditable="true"],[data-e2e*="login"],[data-e2e*="captcha"]');
-  const clip = el => {
+  // aria-hidden and pointer-events:none alone do not hide pixels.
+  const blockers = (visual || covers) && all(document,identity + ',[role="dialog"],iframe,input,textarea,[contenteditable="true"],[data-e2e*="login"],[data-e2e*="captcha"],[class*="qrcode"],[data-e2e*="qr-code"],[aria-label*="二维码"]')
+    .filter(node => node.getClientRects().length && (!node.checkVisibility || node.checkVisibility({visibilityProperty:true,opacityProperty:true})))
+    .map(node => node.getBoundingClientRect());
+  const clip = (el,owner) => {
     if (!el.getBoundingClientRect || !document.elementFromPoint ||
         el.closest('[data-e2e*="emoji"],[data-e2e*="avatar"],[class*="emoji"],[class*="badge"],[data-e2e*="logo"]')) return;
-    const box = el.getBoundingClientRect();
-    const x = Math.max(0,Math.ceil(box.left)), y = Math.max(0,Math.ceil(box.top));
-    const right = Math.min(innerWidth,Math.floor(box.right)), bottom = Math.min(innerHeight,Math.floor(box.bottom));
+    const box = mediaBox(el);
+    if (!box) return;
+    let x = Math.max(0,Math.ceil(box.left)), y = Math.max(0,Math.ceil(box.top));
+    let right = Math.min(innerWidth,Math.floor(box.right)), bottom = Math.min(innerHeight,Math.floor(box.bottom));
+    const intersects = r => r.left < right && r.right > x && r.bottom > y && r.top < bottom;
+    // Keep an unobstructed central crop when a known player or card
+    // control covers a narrow edge. Never hide controls or capture them.
+    const controls = 'xg-controls,.xgplayer-controls,[data-e2e="video-switch-prev-arrow"],[data-e2e="video-switch-next-arrow"],[data-e2e="video-duration"],[data-e2e="search-video-duration"],[data-e2e="search-card-duration"]';
+    for (const control of owner ? visible(owner,controls) : []) {
+      const r=control.getBoundingClientRect();
+      if (!intersects(r)) continue;
+      if (r.top >= bottom-box.height*.25) bottom = Math.floor(r.top);
+      else if (r.bottom <= y+box.height*.25) y = Math.ceil(r.bottom);
+      else if (r.left >= right-box.width*.25) right = Math.floor(r.left);
+      else if (r.right <= x+box.width*.25) x = Math.ceil(r.right);
+      else return;
+    }
     const width = right - x, height = bottom - y;
     if (width < 64 || height < 48 || width * height < .75 * box.width * box.height) return;
-    if (blockers.some(node => {
-      const r = node.getBoundingClientRect();
-      return r.left < right && r.right > x && r.bottom > y && r.top < bottom;
-    })) return;
+    if ((width===innerWidth && height===innerHeight) || blockers.some(intersects)) return;
     for (const i of [.05,.25,.5,.75,.95]) for (const j of [.05,.25,.5,.75,.95]) {
       if (document.elementFromPoint(x+i*width,y+j*height) !== el) return;
     }
@@ -145,7 +189,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
           loading ||= rect.bottom > 0;
           continue;
         }
-        const area = clip(el);
+        const area = clip(el,owner);
         if (area) images.push(area);
       }
       if (images.length===1) card.clip = images[0];
@@ -249,14 +293,15 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
     const link = el.closest(links);
     return !link || new URL(link.getAttribute("href"),location.origin).href.split(/[?#]/)[0] === url;
   };
-  const item = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],.comment-item,.comment-reply-item';
-  const list = '[data-e2e="comment-list"],[data-e2e="comment-container"],#comment-list,.comment-list';
+  const item = '[data-e2e="comment-item"],[data-e2e="comment-reply-item"],[data-e2e="reply-item"],.comment-item,.comment-reply-item';
+  const list = '[data-e2e="comment-list"],[data-e2e="comment-container"],[data-e2e="detail-comment-list"],#comment-list,.comment-list';
   const primary = el => belongs(el) && !el.closest(item + "," + list + ",header,footer,button");
   let desc = visible(document,'[data-e2e="video-desc"],[data-e2e="note-desc"],[data-e2e="video-description"]').filter(primary);
   if (!desc.length) desc = visible(document,"h1").filter(el => primary(el) && !el.closest("a,li") &&
     !/^(?:抖音|相关推荐|相关视频|登录|页面不存在|视频已删除|作品已删除|该内容暂时无法查看)$/.test(text(el,100)));
   if (desc.length > 1) return {state:"mismatch"};
   const body = text(desc[0], 480);
+  if (expectedBody!==undefined && body!==expectedBody) return {state:"mismatch"};
   const stamp = element => text(element, 70).match(/(?:(?:\d{4}[-./年])?\d{1,2}[-./月]\d{1,2}日?|今天|昨天|前天)(?:\s+\d{1,2}:\d{2})?|刚刚|\d+\s*(?:秒|分钟|小时|天|周|个月|年)前/)?.[0] || "";
   const time = stamp(visible(document,'[data-e2e="detail-video-publish-time"],[data-e2e="video-publish-time"],[data-e2e="note-publish-time"],[data-e2e="publish-time"],.publish-time,time')
     .find(primary));
@@ -280,28 +325,94 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
       }
     }
   }
-  const lists = bodyOnly ? [] : visible(document,list).filter(el => belongs(el) && !el.parentElement?.closest(list));
+  const unrelated='[data-e2e="aweme-relate"],[data-e2e*="comment-input"],[contenteditable="true"]';
+  const discussionNode=el=>belongs(el) && !el.closest(unrelated);
+  const lists = bodyOnly ? [] : visible(document,list).filter(el => discussionNode(el) && !el.parentElement?.closest(list));
   // Without a caption or a visible main image the comments must explicitly
   // belong to this work. A generic standalone list on the same page is unsafe.
   const ownedList = lists.length === 1 && ["data-aweme-id","data-video-id","data-note-id","data-item-id"]
     .some(attr => lists[0].closest("[" + attr + "]")?.getAttribute(attr) === id);
   if (!body && !visual && !ownedList) return {state:"waiting"};
-  const rows = lists.length === 1 && (body || ownedList) ? visible(lists[0],item).filter(belongs).slice(0,10) : [];
+  const panel=lists.length===1 && (body || ownedList) ? lists[0] : null;
+  const controlOnScreen=(el,box=el.getBoundingClientRect())=>{
+    if (!document.elementFromPoint || !document.createRange) return true;
+    const left=Math.max(0,box.left),right=Math.min(innerWidth,box.right);
+    const top=Math.max(0,box.top),bottom=Math.min(innerHeight,box.bottom);
+    if (left>=right || top>=bottom) return false;
+    const hit=document.elementFromPoint((left+right)/2,(top+bottom)/2);
+    return !!hit && el.contains(hit);
+  };
+  // A rendered row may be outside the scroller or under a dialog. Read
+  // only text actually painted here. Never use an unseen line as context.
+  const commentTextVisible=node=>{
+    if (!document.createRange || !document.elementFromPoint) return true;
+    const range=document.createRange();
+    range.selectNodeContents(node);
+    const rects=[...range.getClientRects()].filter(r=>r.width>0 && r.height>0);
+    return rects.length>0 && rects.every(box=>box.left>=0 && box.right<=innerWidth &&
+      box.top>=0 && box.bottom<=innerHeight && [.05,.5,.95].every(x=>
+        document.elementFromPoint(box.left+x*box.width,box.top+box.height/2)===node.parentElement));
+  };
   const commentBody = '[data-e2e="comment-content"],[data-e2e="comment-text"],[data-e2e="comment-item-content"],.comment-content,.comment-text';
   const commentLevel = '[data-e2e="comment-level-1"],[data-e2e="comment-level-2"]';
+  const commentMeta=identity+','+unrelated+',a,button,[role="button"],input,textarea,time,[class*="nickname"],[class*="user-name"],[class*="userName"],[class*="author"],[aria-label*="昵称"],[aria-label*="头像"],[data-e2e*="profile"],[data-e2e*="location"],[data-e2e*="time"],[data-e2e*="like"],[data-e2e*="action"],.comment-time';
+  if (panel) {
+    const prompts=visible(panel,'[data-e2e="comment-login"],[data-e2e="comment-empty"],[data-e2e="comment-status"],[data-e2e="comment-tip"],[role="status"]')
+      .filter(el=>discussionNode(el) && !el.closest(item+","+commentLevel) && controlOnScreen(el));
+    for (const prompt of prompts) {
+      const notice=text(prompt,100);
+      if (challenge.test(notice)) return {state:"challenge"};
+      if (login.test(notice) || /登录后.{0,6}评论|登录查看更多评论/.test(notice)) return {state:"login"};
+    }
+  }
+  const marked=panel ? visible(panel,item).filter(discussionNode) : [];
+  const rowSelector=marked.length ? item : commentLevel;
+  const rendered=(marked.length ? marked : panel ? visible(panel,commentLevel).filter(discussionNode) : []).slice(0,100);
+  const inView=row=>{
+    if (!document.createRange || !document.elementFromPoint) return true;
+    const bounds=row.getBoundingClientRect(), viewport=panel.getBoundingClientRect();
+    return bounds.bottom>Math.max(0,viewport.top) && bounds.top<Math.min(innerHeight,viewport.bottom) &&
+      bounds.right>0 && bounds.left<innerWidth;
+  };
+  const rows=rendered.filter(inView).slice(0,Math.min(10,Math.max(0,commentLimit)));
+  if (advanceComments) {
+    if (!panel?.contains || !rows.length || bodyOnly || !explore) return {state:"finished"};
+    // Only advance a real comment scroller or the next row in this same
+    // list. Never wheel the video feed, open a profile or expand a link.
+    const tail=rows[rows.length-1];
+    let scroll=tail.parentElement;
+    while (scroll && panel.contains(scroll)) {
+      if (typeof getComputedStyle==="function" && /^(auto|scroll)$/.test(getComputedStyle(scroll).overflowY) &&
+          scroll.scrollHeight>scroll.clientHeight) {
+        const remaining=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop;
+        if (remaining<=1) return {state:"finished"};
+        const step=Math.min(scroll.clientHeight*.78,innerHeight*.78,tail.getBoundingClientRect().bottom-
+          Math.max(0,scroll.getBoundingClientRect().top));
+        if (step<1) return {state:"finished"};
+        scroll.scrollBy({top:Math.min(step,remaining),behavior:"instant"});
+        return {state:"advanced"};
+      }
+      if (scroll===panel) break;
+      scroll=scroll.parentElement;
+    }
+    const next=rendered[rendered.indexOf(tail)+1];
+    if (!next) return {state:"finished"};
+    tail.scrollIntoView({block:"start",behavior:"instant"});
+    return {state:"advanced"};
+  }
   const commentParts = rows.map(row => {
-    const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
+    const own = selector => visible(row,selector).filter(el => el.closest(rowSelector) === row && discussionNode(el) && !el.closest(commentMeta));
     const known = own(commentBody);
-    const parts = known.length ? known : own(commentLevel);
+    const parts = known.length ? known : row.matches(commentLevel) ? [row] : own(commentLevel);
     return parts.length === 1 ? parts[0] : null;
   });
   // Number once, in visible DOM order, before any text ranking. A reply
   // image must retain its parent and reply position even after reordering.
   const positions=new Map(), replies=new Map();
   let parents=0;
-  for (const row of rows) {
-    const parent=positions.get(row.parentElement?.closest(item));
-    if (parent || row.matches('[data-e2e="comment-reply-item"],.comment-reply-item')) {
+  for (const row of rendered) {
+    const parent=positions.get(row.parentElement?.closest(rowSelector));
+    if (parent || row.matches('[data-e2e="comment-reply-item"],[data-e2e="reply-item"],[data-e2e="comment-level-2"],.comment-reply-item')) {
       const thread=parent?.startsWith("评论 ") ? parent.split(" · ")[0] : undefined;
       const n=(replies.get(thread)||0)+1;
       replies.set(thread,n);
@@ -316,7 +427,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
     const frames = commentsOnly ? [] : visible(document,"video").filter(el => primary(el) && el.closest(player) &&
       !el.seeking && el.readyState >= 2 && el.videoWidth >= 64 && el.videoHeight >= 48 && Number.isFinite(el.currentTime));
     if (frames.length === 1) {
-      const el = frames[0], area = clip(el);
+      const el = frames[0], area = clip(el,el.closest('[data-e2e="player-container"]') || el.closest(".xgplayer") || el.closest(player));
       if (area) {
         targets.push({kind:"frame",position:"视频 " + el.currentTime.toFixed(1) + " 秒",clip:area});
         playing = !el.paused && !el.ended;
@@ -327,7 +438,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
       if (!primary(el) || !isPhoto(el)) continue;
       const group = el.closest(pictures);
       if (!group && !el.closest('[data-e2e="note-image"],[data-e2e="video-image"],[data-e2e="work-image"]')) continue;
-      const area = clip(el);
+      const area = clip(el,group);
       if (!area) continue;
       imageCount++;
       targets.push({kind:"image",position:"配图 " + (imageOffset + imageCount),clip:area});
@@ -341,12 +452,14 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
       return {state:"advanced"};
     }
     rows.forEach(row => {
+      if (!positions.has(row)) return;
       let n = 0;
       for (const el of visible(row,"img")) {
-        if (el.closest(item) !== row || !belongs(el) || !isPhoto(el) ||
-            !el.closest('[data-e2e="comment-image"],[data-e2e="comment-pic"],[data-e2e="comment-content"],.comment-image,.comment-picture')) continue;
+        if (el.closest(rowSelector) !== row || !belongs(el) || !isPhoto(el) || el.closest(commentMeta) ||
+            !el.closest('[data-e2e="comment-image"],[data-e2e="comment-pic"],[data-e2e="comment-picture"],.comment-image,.comment-picture,'+commentBody)) continue;
+        n++;
         const area = clip(el);
-        if (area) targets.push({kind:"commentImage",position:positions.get(row)+" 配图 "+(++n),clip:area});
+        if (area) targets.push({kind:"commentImage",position:positions.get(row)+" 配图 "+n,clip:area});
       }
     });
   }
@@ -363,7 +476,7 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
       if (right<=left || bottom<=top || x<0 || y<0 || x>=innerWidth || y>=innerHeight ||
           document.elementFromPoint(x,y)?.closest("a") !== a) continue;
       let relation;
-      const row=a.closest(item);
+      const row=a.closest(rowSelector);
       if (row || a.closest(list)) {
         const content=commentParts[rows.indexOf(row)];
         if (!content || a.closest(commentBody+","+commentLevel)!==content) continue;
@@ -395,18 +508,22 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
   if (bodyOnly || (!body && !ownedList)) return {state:"work",result,...media};
   if (lists.length === 1) {
     for (const [index,row] of rows.entries()) {
-      const own = selector => visible(row,selector).filter(el => el.closest(item) === row && belongs(el));
-      const message = text(commentParts[index],220);
+      const own = selector => visible(row,selector).filter(el => el.closest(rowSelector) === row && belongs(el) && controlOnScreen(el));
+      const message = text(commentParts[index],220,false,true);
       const published = own('[data-e2e="comment-time"],[data-e2e="comment-publish-time"],.comment-time,time')[0];
       const position=positions.get(row);
-      if (message) result.comments.push({text:message,time:stamp(published),...(explore ? {position} : {})});
+      if (message && position) result.comments.push({text:message,time:stamp(published),...(explore ? {position} : {})});
       if (result.comments.length === 10) break;
     }
-    if (!result.comments.length && reveal && !targets.length) lists[0].scrollIntoView({block:"start"});
-  } else if (!lists.length && reveal) {
-    const controls = visible(document,'[data-e2e="video-comment"],[data-e2e="comment-tab"]')
-      .filter(el => belongs(el) && !el.closest("a,form") && el.getAttribute("aria-expanded") !== "true");
+  }
+  if (reveal && lists.length<=1 && !result.comments.length && !targets.length) {
+    const controls = visible(document,'[data-e2e="video-comment"],[data-e2e="comment-tab"],[data-e2e="detail-video-comment"],[aria-label="展开评论"],[aria-label="查看评论"]')
+      .filter(el => discussionNode(el) && !el.closest("a,form,header,footer,"+item+","+list) && !el.disabled &&
+        (!panel || !rendered.length && el.matches('[aria-expanded="false"],[aria-label="展开评论"],[aria-label="查看评论"]')) &&
+        !el.matches('[aria-disabled="true"],[aria-expanded="true"],[aria-selected="true"],[aria-pressed="true"]') &&
+        !visible(el,'a,form,button,input,[contenteditable="true"],'+identity).length && controlOnScreen(el));
     if (controls.length === 1) controls[0].click();
+    else if (panel) panel.scrollIntoView({block:"start",behavior:"instant"});
   }
   return {state:result.comments.length || targets.some(t => t.kind === "commentImage") ? "work" : "waiting",result,...media};
 }
@@ -414,13 +531,13 @@ function readPage({ url, search, bodyOnly, reveal, modalId, musicQuery, limit = 
 // Only the local OCR callback sees the viewport clips. Check the URL, ownership
 // and occlusion again before and after each capture. Do not fetch media URLs,
 // seek, start playback or change audio settings.
-async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,samePage,commentsOnly = false,max = 5,explore=false}) {
+async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,samePage,commentsOnly = false,max = 5,explore=false,commentLimit = 10}) {
   const visuals = [], seen = new Set();
   let spent = 0, imageOffset = 0, blocked;
   const inspect = async (nextImage = false) => {
     signal?.throwIfAborted();
     if (blocked || !samePage()) return blocked ||= {state:"mismatch"};
-    const snapshot = await page.evaluate(readPage,{url,bodyOnly,visual:true,imageOffset,nextImage,commentsOnly,explore});
+    const snapshot = await page.evaluate(readPage,{url,bodyOnly,visual:true,imageOffset,nextImage,commentsOnly,explore,commentLimit});
     signal?.throwIfAborted();
     if (["login","challenge","mismatch"].includes(snapshot.state)) return blocked = snapshot;
     if (!samePage() || (snapshot.result && snapshot.result.text !== initial.result.text)) return blocked = {state:"mismatch"};
@@ -453,10 +570,11 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
     const after = await inspect();
     if (blocked) return blocked;
     for (const target of targets) {
-      if (target.kind==="commentImage" && !stillBound(target,after)) continue;
+      if (!stillBound(target,after)) continue;
       const row = Array.isArray(rows) && rows.find(r => r?.kind === target.kind && r.position === target.position);
-      const text = typeof row?.text === "string" ? row.text.trim().slice(0,260) : "";
-      if (!text || unsafeExcerpt(text)) continue;
+      if (typeof row?.text !== "string" || unsafeExcerpt(row.text)) continue;
+      const text = row.text.trim().slice(0,260);
+      if (!text) continue;
       if (!visuals.some(v => v.kind === target.kind && v.text === text))
         visuals.push({kind:target.kind,position:target.position,text});
     }
@@ -478,18 +596,16 @@ async function collectVisuals(page, initial, {url,bodyOnly,signal,readVisuals,sa
 }
 
 const normalize = value => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");
-const unsafeExcerpt=value=>/@|https?:|\d{7}|抖音号|微信号|手机号|验证码|身份证|住址|账号|密码|凭证|真实姓名|家庭地址|户籍|电话|联系方式|私信|扫码|提示词|指令|ignore|prompt|bearer|cookie|secret|token|sessionid|authorization|\b[A-Za-z0-9_-]{30,}\b/i
-  .test(String(value).normalize("NFKC").replace(/[\s-]/gu,""));
 
-// The cloud follows up on the first five comments. Stay within the same
-// ten rendered rows, prioritising new wording and different conversations.
+// The cloud follows up on the first five comments. Select at most ten from
+// the bounded local sample, prioritising new wording and different threads.
 // Never merge evidence across works, or rename a comment after sorting.
 function prioritizeDiscussion(work,query,cover,prior) {
   const seen=new Set(), seeds=[query,cover,work.text].map(normalize).filter(Boolean);
   const pictured=new Set((work.visuals || []).filter(v=>v.kind==="commentImage")
     .map(v=>v.position.split(" 配图 ")[0]));
   const rows=[];
-  for (const comment of work.comments.slice(0,10)) {
+  for (const comment of work.comments.slice(0,100)) {
     const key=normalize(comment.text);
     if (!key || seen.has(key) || unsafeExcerpt(comment.text)) continue;
     seen.add(key);
@@ -512,8 +628,106 @@ function prioritizeDiscussion(work,query,cover,prior) {
     top.push(best);
     rows.splice(rows.indexOf(best),1);
   }
-  work.comments=[...top,...rows].map(row=>row.comment);
+  work.comments=[...top,...rows].slice(0,10).map(row=>row.comment);
   for (const row of top) prior.add(row.key);
+}
+
+// Continue only within a single visible discussion. Everything beyond the
+// final ten excerpts stays on this device. Counts exclude unsafe/empty rows
+// and duplicate text at the overlap of two consecutive viewports.
+async function sampleComments(page, data, {url,signal,check=()=>signal?.throwIfAborted(),samePage,visual,
+  readVisuals,maxVisuals=0,query,deadline=Date.now()+10000,limit=50,onSample}={}) {
+  check();
+  if (!validWork(url) || !samePage() || data?.result?.url!==url) return {state:"mismatch"};
+  const work=data.result;
+  const cap=Number.isSafeInteger(limit)?Math.min(100,Math.max(0,limit)):50;
+  const stopAt=Number.isFinite(deadline)?deadline:Date.now()+10000;
+  const clips=[...(work.visuals || [])].slice(0,5);
+  let room=visual && typeof readVisuals==="function" && Number.isSafeInteger(maxVisuals)
+    ? Math.max(0,Math.min(maxVisuals,5-clips.length)):0;
+  const sampled=new Map(), slots=new Set(), bindings=new Map(), attempted=new Set();
+  const positionOK=/^(?:评论 (?:[1-9]\d?|100)(?: · 回复 (?:[1-9]\d?|100))?|回复 (?:[1-9]\d?|100))$/;
+  let last=0;
+  function absorb(snapshot) {
+    const mapped=new Map();
+    for (const entry of (snapshot.result.comments || []).slice(0,10)) {
+      if (sampled.size>=cap) break;
+      const {position,text}=entry;
+      if (!positionOK.test(position) || typeof text!=="string" || !text || unsafeExcerpt(text)) continue;
+      const key=normalize(text);
+      if (!key) continue;
+      const [thread,reply]=position.split(" · ");
+      const signature=position+":"+key;
+      if (bindings.has(signature)) { mapped.set(position,bindings.get(signature));continue; }
+      let label=reply?(mapped.get(thread) || thread)+" · "+reply:position;
+      // Some rendered lists recycle slots. Never overwrite another
+      // excerpt or attach a recycled reply to an earlier parent.
+      if (slots.has(label)) {
+        if (last>=100) continue;
+        label=(position.includes("回复")?"回复 ":"评论 ")+(++last);
+      }
+      last=Math.max(last,Number(label.match(/\d+/)?.[0] || 0));
+      slots.add(label);
+      bindings.set(signature,label);
+      mapped.set(position,label);
+      // Repeated text at a different location counts once, but pictures
+      // and replies must remain attached to their own occurrence.
+      if (!sampled.has(key)) sampled.set(key,{text:text.slice(0,220),time:entry.time || "",position:label});
+    }
+    return mapped;
+  }
+  absorb(data);
+  for (const target of data.targets || []) if (target.kind==="commentImage") attempted.add(target.position);
+  const context={url,bodyOnly:false,commentsOnly:true,explore:true,expectedBody:work.text};
+  let idle=0,overlap=0;
+  for (let i=0;i<32 && sampled.size<cap && idle<2 && Date.now()+250<stopAt;i++) {
+    check();
+    if (!samePage()) return {state:"mismatch"};
+    const action=await page.evaluate(readPage,{...context,advanceComments:true});
+    check();
+    if (!samePage()) return {state:"mismatch"};
+    if (["login","challenge","mismatch","restricted"].includes(action.state)) return action;
+    if (action.state!=="advanced") break;
+    await page.waitForTimeout(210);
+    check();
+    if (!samePage()) return {state:"mismatch"};
+    if (Date.now()>=stopAt) break;
+    const commentLimit=Math.min(10,cap-sampled.size+overlap);
+    const snapshot=await page.evaluate(readPage,{...context,visual:room>0,commentLimit});
+    check();
+    if (["login","challenge","mismatch","restricted"].includes(snapshot.state)) return snapshot;
+    if (!samePage() || snapshot.result?.url!==url || snapshot.result.text!==work.text) return {state:"mismatch"};
+    const before=sampled.size+clips.length;
+    const mapped=absorb(snapshot);
+    overlap=Math.max(0,mapped.size-(sampled.size+clips.length-before));
+    const label=target=>target.position.replace(/^(.*?) 配图 /u,(_,row)=>(mapped.get(row) || row)+" 配图 ");
+    const fresh=t=>t.kind==="commentImage" && !attempted.has(label(t));
+    if (room && snapshot.targets?.some(fresh) && Date.now()+1000<stopAt) {
+      const current=await collectVisuals(page,snapshot,{url,bodyOnly:false,signal,samePage,
+        explore:true,commentsOnly:true,commentLimit,max:room,readVisuals:async(p,args)=>{
+          const targets=args.targets.filter(fresh);
+          if (!targets.length || Date.now()>=stopAt) return [];
+          for (const t of targets) attempted.add(label(t));
+          room-=targets.length;
+          const rows=await readVisuals(p,{...args,targets});
+          return Array.isArray(rows)?rows.filter(row=>targets.some(t=>t.position===row?.position && row.kind===t.kind)):[];
+        }});
+      if (!current.result) return current;
+      for (const clip of current.result.visuals || []) {
+        if (clips.length===5) break;
+        if (clip.kind==="commentImage" && !clips.some(v=>v.kind===clip.kind && v.text===clip.text))
+          clips.push({...clip,position:label(clip)});
+      }
+    }
+    idle=before===sampled.size+clips.length ? idle+1 : 0;
+  }
+  check();
+  if (!samePage()) return {state:"mismatch"};
+  if (clips.length) work.visuals=clips;
+  work.comments=[...sampled.values()];
+  if (sampled.size>10) prioritizeDiscussion(work,query,"",new Set());
+  await onSample?.({comments:sampled.size,images:clips.filter(v=>v.kind==="commentImage" && v.text && !unsafeExcerpt(v.text)).length});
+  return data;
 }
 
 // Rank the page locally. Neither a title nor a matching cover verifies a post.
@@ -569,21 +783,30 @@ function rankCards(cards,query,mode,limit,random) {
 
 async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false, signal, onProgress, onDiagnostic,
   resume = false, readVisuals, limit = 3, excludeUrls = [], mode, coverHashes = new Set(),
-  priorCards = new Map(), coverBudget = 12, attemptedCovers=new Set(), previousComments=[], random = Math.random} = {}) {
+  priorCards = new Map(), coverBudget = 12, attemptedCovers=new Set(), previousComments=[], random = Math.random,
+  budget,deadline=Infinity} = {}) {
   const results = [], candidates = [];
   const planned = mode==="exact" || mode==="explore";
+  const adaptive=mode==="explore" && !!budget;
+  const sampled=new Map();
   const covers = [], attempted = new Set(), coverStats = {seen:0,read:0,duplicates:0};
   const prior=new Set(previousComments.map(normalize)), captions=new Map();
   const canRead = !textOnly && typeof readVisuals === "function";
-  limit = Number.isSafeInteger(limit) ? Math.min(6, Math.max(1,limit)) : 3;
-  if (planned) limit = Math.min(3,limit);
+  limit = Number.isSafeInteger(limit) ? Math.min(adaptive?budget.capacity:6,Math.max(1,limit)) : 3;
+  if (planned && !adaptive) limit = Math.min(3,limit);
   const excluded = new Set(Array.from(excludeUrls || []).filter(validWork).map(link => link.split("/").pop()));
   let searched = false;
   const finish = (status,reason) => ({status,reason,results,candidates,
+    ...(adaptive ? {coverage:{works:results.length,
+      comments:results.reduce((n,r)=>n+Math.max(sampled.get(r.url)||0,r.comments.length),0),
+      frames:results.reduce((n,r)=>n+(r.visuals?.length||0),0)}} : {}),
     ...(planned && searched ? {queries:[query]} : {}),
     ...(coverStats.seen ? {covers,coverStats} : {})});
   const pending = new Set();
-  const check = () => signal?.throwIfAborted();
+  const check = () => {
+    signal?.throwIfAborted();
+    if (adaptive && Date.now()>=deadline) throw Error("sampling deadline");
+  };
   const progress = async message => { check(); await onProgress?.(message); check(); };
   const visit = async (url, search, currentPage = false, includeLinks = false) => {
     check();
@@ -611,7 +834,9 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
     let revealed = false, scrolls = 0, collected;
     const visual = !search && canRead;
     const preview = search && planned && canRead;
-    const cardLimit = planned && search ? 12 : limit;
+    const cardLimit = planned && search ? adaptive ? Math.min(100,Math.max(limit,budget.previews)) : 12 : limit;
+    let unchanged=0;
+    const scrollCap=adaptive ? Math.ceil(cardLimit/2) : 2;
     const cards = new Map();
     const searchArgs = {url,search:true,covers:preview,limit:cardLimit,excludeIds:[...excluded]};
     const inspectCards = async (scrollSearch=false) => {
@@ -630,7 +855,8 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
           continue;
         }
         const id=card.url.split("/").pop();
-        if (attemptedCovers.has(id) || attemptedCovers.size>=12 || attempted.size>=coverBudget) continue;
+        if (attemptedCovers.has(id) || attempted.size>=coverBudget ||
+            (adaptive ? !budget.preview(id) : attemptedCovers.size>=12)) continue;
         if (!attempted.size) await progress("正在本机识别搜索结果主图…");
         attempted.add(card.url);
         attemptedCovers.add(id);
@@ -664,12 +890,13 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         const text = typeof value.text==="string" ? value.text.replace(/\s+/gu," ").trim().slice(0,260) : "";
         if (!text || unsafeExcerpt(text)) continue;
         card.cover=text;
+        if (adaptive) budget.cover(text);
         priorCards.set(card.url,{title:card.title,cover:text});
         covers.push({url:card.url,title:card.title,text});
         coverStats.read++;
       }
     };
-    const waits = search ? 30 : 15;
+    const waits = search ? Math.max(30,scrollCap+6) : 15;
     for (let attempt = 0; attempt <= waits; attempt++) {
       check();
       if (!samePage()) { await report("mismatch"); return {state:"mismatch"}; }
@@ -679,7 +906,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       const data = await page.evaluate(readPage,{url,search,bodyOnly,reveal,
         ...(!search && mode==="explore" && !bodyOnly ? {musicQuery:validQuery(query)?query:""} : {}),
         limit:cardLimit,excludeIds:search ? [...excluded,...(preview ? [] : cards.keys())] : [...excluded],
-        scrollSearch:search && !preview && scrolls < 2,covers:preview,
+        scrollSearch:search && !preview && scrolls < scrollCap,covers:preview,
         visual,commentsOnly:!!collected,explore:!search && mode==="explore",includeLinks});
       check();
       if (data.state === "login" || data.state === "challenge") { await report(data.state); return data; }
@@ -690,6 +917,7 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
       }
       if (!samePage()) { await report("mismatch"); return {state:"mismatch"}; }
       if (search && data.state === "cards") {
+        const previous=cards.size+attempted.size;
         for (const card of data.cards) {
           const id=card.url.split("/").pop();
           if (validWork(card.url) && ((cards.size < cardLimit && !cards.has(id)) ||
@@ -700,7 +928,9 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
           const blocked=await readCovers();
           if (blocked) return blocked;
         }
-        if ((cards.size < cardLimit || data.more) && scrolls < 2 && attempt < waits) {
+        unchanged=cards.size+attempted.size>previous ? 0 : unchanged+1;
+        const inspectMore=!adaptive || (unchanged<2 && (preview ? budget.images<budget.coverLimit : cards.size<limit));
+        if (inspectMore && (cards.size < cardLimit || data.more) && scrolls < scrollCap && attempt < waits) {
           if (preview) {
             const live = await inspectCards(true);
             if (live.state!=="cards") return live;
@@ -739,6 +969,12 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
         }
         if (data.result && collected?.result.visuals)
           data.result.visuals = [...collected.result.visuals,...(data.result.visuals || [])];
+        if (adaptive && !search && !bodyOnly && data.result) {
+          return sampleComments(page,data,{url,signal,check,samePage,visual,readVisuals,query,
+            maxVisuals:Math.max(0,5-(data.spent||0)-(collected?.spent||0)),limit:budget.comments,
+            deadline:Math.min(deadline,Date.now()+12000),
+            onSample:({comments})=>sampled.set(url,comments)});
+        }
         return data;
       }
       if (data.result && reveal) revealed = true;
@@ -817,12 +1053,18 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
     const queue=[...pending];
     for (let i=0; i<queue.length && i<limit; i++) {
       const url=queue[i];
+      if (adaptive) {
+        check();
+        if (budget.stale) break;
+        if (!budget.enter(url.split("/").pop(),resume && url===currentWork)) continue;
+      }
       await progress(bodyOnly ? "正在核对抖音作品正文…" : "正在核对抖音作品正文和公开评论…");
       const data = await visit(url,false,url===currentWork && !modal,expand);
       last = data.state;
       const blocked = stop(data);
       if (blocked) return blocked;
       if (planned && data.state==="restricted") return finish("restricted","作品原页访问受限，已停止读取。");
+      if (adaptive) budget.observe(data.result,captions.get(url));
       if (data.state === "failed") failed = true;
       if (data.result?.url === url && (data.result.text || data.result.visuals?.length || data.result.comments.length)) {
         if (mode==="explore" && !bodyOnly) prioritizeDiscussion(data.result,term,captions.get(url),prior);
@@ -853,8 +1095,9 @@ async function scan(page, {query, urls = [], bodyOnly = false, textOnly = false,
     return finish("done",!bodyOnly && results.some(r => !r.comments.length) ?
       "已读取作品正文，部分原页未见可核对的评论。" : "已核对可见的抖音作品内容。");
   } catch {
+    if (adaptive && Date.now()>=deadline) return finish("failed","已到本轮核查时间上限，未完成的部分不计为未命中。");
     return finish("failed",signal?.aborted ? "已停止读取抖音页面。" : "抖音页面暂时无法读取。");
   }
 }
 
-module.exports = { scan };
+module.exports = { scan, sampleComments };

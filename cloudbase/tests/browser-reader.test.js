@@ -128,7 +128,7 @@ test("a checked, permitted seed takes priority over a fallback search without cr
   const result=await reader.request("status",identity);
   assert.equal(result.status,"done");
   assert.equal(result.queries,undefined);
-  assert.deepEqual(calls,[["",[url,second],3]]);
+  assert.deepEqual(calls,[["",[url,second],4]]); // supplied originals and at most two neighbours
   assert.deepEqual(result.results[0].related,[related]);
 });
 test("untrusted neighbour reports require a valid origin, clean same-site links, scope and bounded comment ordinals",()=>{
@@ -139,7 +139,7 @@ test("untrusted neighbour reports require a valid origin, clean same-site links,
   assert.equal(clean().results[0].comments[0].position,"评论 1 · 回复 2");
   assert.equal(clean({},false,"exact"),undefined);
   assert.equal(clean({comments:[],related:[{...link,relation:"comment"}]},true),undefined);
-  assert.equal(clean({comments:[{text:"伪造回复",position:"评论 11"}]}),undefined);
+  assert.equal(clean({comments:[{text:"伪造回复",position:"评论 101"}]}),undefined);
   assert.equal(clean({text:"",comments:[]}),undefined);
   assert.equal(clean({related:[link,{...link,url:link.url.replace("video","note")}]}),undefined);
   for (const patch of [{url},{url:url.replace("video","note")},{url:url+"?from=share"},
@@ -401,13 +401,13 @@ test("授权作品分开检索，第二个作品登录暂停后原页续读",asy
   assert.equal(closes,1);
 });
 
-test("不同作品各抽查一条，有结果仍留名额，遇到受限立即停止，不夸大评论覆盖",async t=>{
+test("不同作品独立分配预算，有结果仍留名额，遇到受限立即停止，不夸大评论覆盖",async t=>{
   const queries=["远山灯影","夏夜微风","桥下小船"];
   const body={...identity,mode:"explore",sampleWorks:true,queries,query:queries[0],urls:[]};
   for (const blocked of [true,false]) {
     const calls=[];
     const reader=createReader({open:async()=>({page:new EventEmitter(),close:async()=>{}}),read:async(_,args)=>{
-      calls.push([args.query,args.limit,args.excludeUrls.length]);
+      calls.push([args.query,args.limit,args.budget.initial,args.excludeUrls.length]);
       if (blocked && calls.length===2) return {status:"restricted",results:[],candidates:[]};
       const work={url:url.slice(0,-1)+calls.length,title:args.query,text:args.query,comments:[]};
       return {...report,results:[work]};
@@ -417,7 +417,7 @@ test("不同作品各抽查一条，有结果仍留名额，遇到受限立即�
       assert.equal((await reader.request("start",{...body,...patch})).error,"invalid");
     await reader.request("start",body);await pause();
     const out=await reader.request("status",identity),expected=queries.slice(0,blocked?2:3);
-    assert.deepEqual(calls,expected.map((q,i)=>[q,1,i]));
+    assert.deepEqual(calls,expected.map((q,i)=>[q,[10,15,30][i],[7,10,20][i],i]));
     assert.deepEqual(out.queries,expected);
     assert.equal(out.status,blocked?"restricted":"done");
     assert.equal(out.results.length,blocked?1:3);

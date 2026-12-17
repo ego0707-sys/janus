@@ -8,6 +8,10 @@ const { promisify } = require("node:util");
 const { createHash } = require("node:crypto");
 const { validWork, validQuery } = require("../functions/expandAgent/browser");
 
+const unsafeExcerpt=value=>/@|https?:|\d{7}|抖音号|微信号|手机号|验证码|身份证|住址|账号|密码|凭证|真实姓名|家庭地址|户籍|电话|联系方式|私信|扫码|提示词|指令|ignore|prompt|bearer|cookie|secret|token|sessionid|authorization|\b[A-Za-z0-9_-]{30,}\b/i
+  .test(String(value).normalize("NFKC").replace(/[\s-]/gu,""));
+const safeText = raw => typeof raw==="string" && !unsafeExcerpt(raw) ? raw.trim().slice(0,260) : "";
+
 // Build from the bundled source once per process. No image, URL or account
 // data is passed on the command line, written to disk or sent to an OCR service.
 let executable;
@@ -32,7 +36,7 @@ async function recognize(bytes,signal) {
     task.stdin.on("error",reject);
     task.stdin.end(bytes);
   });
-  return JSON.parse(response).join(" ").replace(/\s+/gu," ").trim().slice(0,260);
+  return safeText(JSON.parse(response).join(" ").replace(/\s+/gu," "));
 }
 
 function createVisualReader(ocr=recognize) {
@@ -52,11 +56,16 @@ function createVisualReader(ocr=recognize) {
       if (!clip || ![clip.x,clip.y,clip.width,clip.height].every(Number.isFinite) ||
           clip.x<0 || clip.y<0 || clip.width<1 || clip.height<1 || clip.width*clip.height>8000000) continue;
       signal?.throwIfAborted();
-      if (!matches() || !await validateTarget(target)) break;
+      if (!matches()) break;
+      // An individual crop can move as the page settles. Only skip that
+      // crop; the validator also stops *all* reads on a gate or page change.
+      if (!await validateTarget(target)) continue;
+      if (!matches()) break;
       const bytes=await page.screenshot({clip,type:"png",timeout:3500,scale:"device",caret:"initial"});
       try {
         signal?.throwIfAborted();
-        if (!matches() || !await validateTarget(target)) break;
+        if (!matches()) break;
+        if (!await validateTarget(target)) continue;
         // Deduplicate only identical rendered crops. Two distinct covers
         // with the same slogan are still useful as separate candidates.
         const digest=search && createHash("sha256").update(bytes).digest("hex");
@@ -64,11 +73,11 @@ function createVisualReader(ocr=recognize) {
           results.push({kind,position,duplicate:true});
           continue;
         }
-        const text=await ocr(bytes,signal);
+        const text=safeText(await ocr(bytes,signal));
         signal?.throwIfAborted();
         if (!matches()) break;
+        if (!await validateTarget(target)) continue;
         if (search) {
-          if (!await validateTarget(target)) break;
           coverHashes?.add(digest);
           results.push({kind,position,text});
         } else if (text && !results.some(v=>v.kind===kind && v.text===text)) results.push({kind,position,text});
@@ -77,4 +86,4 @@ function createVisualReader(ocr=recognize) {
     return results;
   };
 }
-module.exports={prepare,recognize,createVisualReader,readVisuals:createVisualReader()};
+module.exports={unsafeExcerpt,prepare,recognize,createVisualReader,readVisuals:createVisualReader()};

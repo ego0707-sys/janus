@@ -10,7 +10,7 @@ const scene="桥头公园百人合唱";
 const original="每个人的歌声都有颜色";
 const catalog=[{id:"sample",title:"抖音作品页"+scene+"「"+original+"」",quote:"作品文案「"+original+"」",lookupPlatform:"抖音"}];
 const video=n=>"https://www.douyin.com/video/"+(401000000000+n);
-async function run({input={},plan={},approved=names,search=()=>[],inspect=()=>({status:"failed"}),
+async function run({input={},plan={},approved=names,search=()=>[],inspect=()=>({status:"failed"}),finalize,
     assess=()=>({findings:[],queries:[]}),...rest}={}) {
   const calls=[],visits=[],reviews=[];
   const reply=await investigate({input:{text,web:true,autoSearch:true,discovery:true,images:[],...input},
@@ -22,7 +22,7 @@ async function run({input={},plan={},approved=names,search=()=>[],inspect=()=>({
         return Array.isArray(found)?{status:"ok",results:found}:found;
       },
       inspect:async arg=>{visits.push(arg.url);return {url:arg.url,...inspect(arg)};},
-      assess:async arg=>{reviews.push(arg);return assess(arg);}
+      assess:async arg=>{reviews.push(arg);return assess(arg);},finalize
     }});
   return {reply,calls,visits,reviews,queries:calls.map(c=>c.query)};
 }
@@ -40,6 +40,15 @@ test("分组定位多个公开作品，留出脱离已知名的原始主题路�
   assert.equal(reply.stats.searches,5);
   assert.equal(reply.investigation.plan.length,5);
   assert.ok(reply.investigation.steps.some(s=>s.query===queries[0] && s.reason.includes("分组")));
+});
+
+test("只有待执行站内核查且没有可引用材料时，不把空证据交给模型选引文",async()=>{
+  let finalCalls=0;
+  const {reply}=await run({finalize:async()=>{finalCalls++;throw Error("empty evidence");}});
+  assert.equal(finalCalls,0);
+  assert.ok(reply.browserTask.sampleWorks);
+  assert.equal(reply.stats.verified,0);
+  assert.equal(reply.checks.some(c=>c.stage==="conclude"),false);
 });
 
 test("新一组优先于无关详情抽样，跳过歌词下载，真实作品与同页评论可以提供新追查依据",async()=>{
