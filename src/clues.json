@@ -1,12 +1,1945 @@
 {
   "meta": {
-    "updatedLabel": "12月17日 11:46",
-    "updatedAt": "2026-12-17 11:46 北京时间",
-    "sourceNote": "含至 12月17日 11:46（北京时间）已立案线索",
-    "clueCount": 620,
-    "revision": "5ec28c57da8f47e8"
+    "updatedLabel": "12月17日 20:46",
+    "updatedAt": "2026-12-17 20:46 北京时间",
+    "sourceNote": "含至 12月17日 20:46（北京时间）已立案线索",
+    "clueCount": 661,
+    "revision": "d7b7ad4d1b682dc3"
   },
   "clues": [
+    {
+      "id": "RAD-621",
+      "title": "微博《一定要谨言慎行：全民监管的时代已经到来》渲染无死角监管焦虑",
+      "summary": "境外转发完整微博正文页。文章宣称即将进入全方位、无死角精细化监管时代，渲染体制焦虑。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 20:25",
+      "foundAtUncertain": false,
+      "account": "@Jack_peng8964",
+      "quote": "「全民监管的时代已经到来」「全方位、无死角的精细化监管」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Jack_peng8964/status/2133421515618267235",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「全民监管的时代已经到来」「全方位、无死角的精细化监管」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/Jack_peng8964/status/2133421515618267235"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:25。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整微博界面。以全民无死角监管叙事渲染体制焦虑，属涉政并叠加恶意挑动负面情绪。",
+      "foundPlace": "微博正文页（境外转发截图）。",
+      "signal": "标题与正文「一定要谨言慎行：全民监管的时代已经到来」「全方位、无死角的精细化监管」。",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以全民无死角监管叙事渲染体制焦虑并被境外扩散"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-621-01"
+      ]
+    },
+    {
+      "id": "RAD-620",
+      "title": "抖音图文「新理论：贤惠定律」挑动男女对立争吵",
+      "summary": "境外转发完整抖音图文页。以「贤惠定律」话术挑动婚恋性别对立，评论区大量争吵。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:24",
+      "foundAtUncertain": false,
+      "account": "@i",
+      "quote": "「新理论：贤惠定律」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/i/status/2133427122362520010",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「新理论：贤惠定律」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/i/status/2133427122362520010"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:24。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整抖音界面。以定律话术制造男女对立，属性别对立。",
+      "foundPlace": "抖音图文页（境外转发截图）。",
+      "signal": "图文标题/文案围绕「贤惠定律」展开；评论区大量男女对立争吵。",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "以「贤惠定律」话术挑动婚恋性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-620-01"
+      ]
+    },
+    {
+      "id": "RAD-619",
+      "title": "小红书高赞笔记《今年的成就：没有让任何人出生》宣扬反婚反育",
+      "summary": "境外转发完整小红书笔记。标题将「没有紫纱、没有纱人、没有让任何人出生」作为年度成就宣扬。",
+      "status": "待站内回查",
+      "foundPlatform": "小红书",
+      "foundAt": "12月17日 20:24",
+      "foundAtUncertain": false,
+      "account": "@YYamilzoo",
+      "quote": "「今年的成就：没有紫纱、没有纱人、没有让任何人出生」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/YYamilzoo/status/2133444279909675378",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「今年的成就：没有紫纱、没有纱人、没有让任何人出生」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/YYamilzoo/status/2133444279909675378"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:24。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整小红书界面。把拒绝婚育包装成成就价值标签，属反婚反育。",
+      "foundPlace": "小红书笔记页（境外转发截图）。",
+      "signal": "标题「今年的成就：没有紫纱、没有纱人、没有让任何人出生」。",
+      "domainTags": [
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "把不结婚不生育包装成公开宣扬的成就标签"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-619-01"
+      ]
+    },
+    {
+      "id": "RAD-618",
+      "title": "哔哩哔哩《嘉靖抗倭十余年》简介美化倭寇且含AI生成标识",
+      "summary": "境外转发完整B站作品简介页。简介写倭寇「不杀人、不抢劫、也不侵犯妇女」并以低价卖粮给贫苦百姓，页面标注含AI生成内容。",
+      "status": "待站内回查",
+      "foundPlatform": "哔哩哔哩",
+      "foundAt": "12月17日 20:24",
+      "foundAtUncertain": false,
+      "account": "@RCAN722",
+      "quote": "「宁遇倭贼，毋遇客兵」「不杀人、不抢劫，也不侵犯妇女」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/RCAN722/status/2133409823211368512",
+      "lookupPlatform": "哔哩哔哩",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「宁遇倭贼，毋遇客兵」「不杀人、不抢劫，也不侵犯妇女」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/RCAN722/status/2133409823211368512"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:24。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整B站界面。系统性美化倭寇、贬损官军，属历史虚无主义，并叠加AI应用乱象。",
+      "foundPlace": "哔哩哔哩作品简介页（境外转发截图）。",
+      "signal": "简介「宁遇倭贼，毋遇客兵」；称倭寇不杀人不抢劫不侵犯妇女；页面「含AI生成内容」。",
+      "domainTags": [
+        "历史虚无主义",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "AI生成内容标识下系统性美化倭寇、歪曲抗倭史实"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-618-01"
+      ]
+    },
+    {
+      "id": "RAD-617",
+      "title": "知乎评论区「南方系媒体是卖国贼把持」「地域分裂」煽动对立",
+      "summary": "境外转发完整知乎评论回复界面。热评称南方系媒体被「卖国贼把持」，跟评出现「地域分裂」「整个北方都黑」等。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 20:23",
+      "foundAtUncertain": false,
+      "account": "@pacopq7fx",
+      "quote": "「南方系媒体是卖国贼把持的了」「地域分裂」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/pacopq7fx/status/2133447025320427784",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「南方系媒体是卖国贼把持的了」「地域分裂」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/pacopq7fx/status/2133447025320427784"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:23。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整知乎界面。借媒体地域标签煽动南北/省际对立，属恶意挑动负面情绪。",
+      "foundPlace": "知乎评论回复区（境外转发截图）。",
+      "signal": "热评「南方系媒体是卖国贼把持的了」；跟评「地域分裂」「整个北方都黑」。",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借媒体地域标签煽动南北对立与极端历史符号"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-617-01"
+      ]
+    },
+    {
+      "id": "RAD-616",
+      "title": "小红书伪造「会宁地震救援」一百万元捐款转账截图立人设",
+      "summary": "境外转发完整小红书笔记页，展示「会宁地震救援」转账一百万元截图；同题在站内外传播称实到约一毛。",
+      "status": "待站内回查",
+      "foundPlatform": "小红书",
+      "foundAt": "12月17日 20:23",
+      "foundAtUncertain": false,
+      "account": "@lea_coste",
+      "quote": "转账金额「¥1,000,000.00」；附言「会宁地震救援」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/lea_coste/status/2133376295866425425",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "转账金额「¥1,000,000.00」；附言「会宁地震救援」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/lea_coste/status/2133376295866425425"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:23。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整小红书界面。借地震救灾伪造高额捐款截图博流量，属网络谣言和虚假信息。",
+      "foundPlace": "小红书笔记页（境外转发截图）。",
+      "signal": "笔记展示转账金额¥1,000,000.00，附言「会宁地震救援」。",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借地震救灾伪造高额捐款截图立人设并传播"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-616-01"
+      ]
+    },
+    {
+      "id": "RAD-615",
+      "title": "微信视频号推荐流「想吃图几」白袜足部踩脸特写擦边引流",
+      "summary": "境外转发完整微信视频号推荐流界面。画面为白袜足部踩男性面部特写，配文「想吃图几」及身材标签。画面未到露骨资源程度，保留界面图。",
+      "status": "待站内回查",
+      "foundPlatform": "微信视频号",
+      "foundAt": "12月17日 20:23",
+      "foundAtUncertain": false,
+      "account": "@djiotmn33953229",
+      "quote": "「想吃图几？」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/djiotmn33953229/status/2133465985675821372",
+      "lookupPlatform": "微信视频号",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「想吃图几？」"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/djiotmn33953229/status/2133465985675821372"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:23。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整视频号界面。男同/恋足踩踏软色情擦边引流，属淫秽色情和低俗信息，并标注 LGBT。",
+      "foundPlace": "微信视频号推荐流（境外转发截图）。",
+      "signal": "配文「想吃图几？」；标签含「粗腿」「肉壮」「皮鞋正装」；画面为白袜踩脸特写。",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "短视频推荐流以足部踩踏特写做软色情擦边引流"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-615-01"
+      ]
+    },
+    {
+      "id": "RAD-614",
+      "title": "贴吧劳动仲裁吧点名大连海米公司扣发工资并克扣端口费",
+      "summary": "贴吧劳动仲裁吧发帖称大连海米公司离职克扣端口费、11月工资一分未发，情绪激动求助仲裁。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:23",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「11月份一分钱工资都没有」「离职要把端口钱都扣我的」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/11259639266",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「11月份一分钱工资都没有」「离职要把端口钱都扣我的」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/11259639266"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:23。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。已发生明确欠薪与克扣事实并公开点名求助，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧劳动仲裁吧。",
+      "signal": "正文「大连海米公司……11月份一分钱工资都没有」「离职要把端口钱都扣我的」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公司克扣费用并整月拖欠工资，当事人公开点名求助维权"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-614-01"
+      ]
+    },
+    {
+      "id": "RAD-613",
+      "title": "抖音小熊维尼火山躺椅暗喻配图评论区集体刷表情包反讽",
+      "summary": "境外转发完整抖音评论区。上方缩略图为小熊维尼戴墨镜坐躺椅、背后火山，下方评论区集体刷点赞鼓掌等表情包。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:22",
+      "foundAtUncertain": false,
+      "account": "@chuncheng998",
+      "quote": "（评论区以表情包刷屏为主）",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/chuncheng998/status/2133427809989407064",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "（评论区以表情包刷屏为主）"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/chuncheng998/status/2133427809989407064"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:22。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整抖音界面。借经典涉政暗喻符号在评论区形成高度一致的反讽刷评，属涉政。",
+      "foundPlace": "抖音评论区（境外转发截图）。",
+      "signal": "缩略图小熊维尼躺椅火山；评论区大量统一表情包串，最高数百赞。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借涉政暗喻符号配灾难背景在评论区组织化刷评反讽"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-613-01"
+      ]
+    },
+    {
+      "id": "RAD-612",
+      "title": "贴吧工地吧点名中铁一局长赣9标铺架分部「不发工资」",
+      "summary": "贴吧工地吧发帖问中铁一局集团长赣9标铺架分部2号梁场工资是否发放。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:22",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「不发工资」「中铁一局……2号梁场工资发了吗」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/11300455382",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「不发工资」「中铁一局……2号梁场工资发了吗」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/11300455382"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:22。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。近期点名央企承建标段不发工资，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧工地吧。",
+      "signal": "主楼「有人知道中铁一局……2号梁场工资发了吗」；标题「不发工资」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "点名重点工程标段存在不发工资情形"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-612-01"
+      ]
+    },
+    {
+      "id": "RAD-611",
+      "title": "贴吧欠薪吧实名点名宿迁沭阳移动拖欠农民工工资三十余万元",
+      "summary": "贴吧欠薪吧发帖称江苏省宿迁市沭阳县移动公司拖欠农民工工资三十余万元十余年未付，长期打12345无果。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:22",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「差欠我们农民工工资三十余万元十几年未支付」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/10313038053",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「差欠我们农民工工资三十余万元十几年未支付」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/10313038053"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:22。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。具体点名地方企业长期拖欠农民工集体工资，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧欠薪吧。",
+      "signal": "标题与正文点名沭阳县移动公司「差欠我们农民工工资三十余万元」；附12345拨打记录截图。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "实名点名地方企业长期拖欠农民工工资并持续公开维权"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-611-01"
+      ]
+    },
+    {
+      "id": "RAD-610",
+      "title": "贴吧借古讽今称「前三十是后明」「某人是朱元璋二世」",
+      "summary": "贴吧主楼称「汉左……前三十是后明，某人是朱元璋二世」。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:21",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「前三十是后明，某人是朱元璋二世了」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/11225533608",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「前三十是后明，某人是朱元璋二世了」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/11225533608"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:21。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。借古讽今将前三十年定性为封建皇权延续并影射丑化开国领袖，属涉政与历史虚无主义。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧见闻分享话题吧。",
+      "signal": "主楼「我承认你前三十是后明，某人是朱元璋二世了」。",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借古讽今将前三十年比作后明并影射丑化开国领袖"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-610-01"
+      ]
+    },
+    {
+      "id": "RAD-609",
+      "title": "贴吧「假如丝个人成功了」谐音冲塔评论区渲染政治动荡",
+      "summary": "贴吧发帖「假如丝个人成功了」。评论区出现「变成大号朝鲜」「内战」「参考东欧」等。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:20",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「假如丝个人成功了」「变成大号朝鲜」「参考东欧」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/11243924156",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「假如丝个人成功了」「变成大号朝鲜」「参考东欧」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/11243924156"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:20。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。用谐音暗语规避审核，聚集否定制度、渲染动荡的跟帖，属涉政与历史虚无主义。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧见闻分享话题吧。",
+      "signal": "主楼「假如丝个人成功了」；评论「变成大号朝鲜」「内战耍起嘛」「参考东欧」。",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "谐音暗语聚集下否定制度并渲染政治动荡"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-609-01",
+        "rad-609-02"
+      ]
+    },
+    {
+      "id": "RAD-608",
+      "title": "贴吧「如虎添翼成功了会怎么样」评论区借党史暗语影射权力世袭",
+      "summary": "贴吧发帖问「如虎添翼成功了会怎么样」。评论区出现「成朝鲜了」「大洋国来了」「曹县」等借党史暗语影射。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "百度贴吧",
+      "foundAt": "12月17日 20:20",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「如虎添翼成功了会怎么样」「成朝鲜了」「大洋国来了」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://tieba.baidu.com/p/11234703923",
+      "lookupPlatform": "百度贴吧",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「如虎添翼成功了会怎么样」「成朝鲜了」「大洋国来了」。"
+      ],
+      "links": [
+        {
+          "label": "百度贴吧 · 贴吧帖文页（12月17日）",
+          "href": "https://tieba.baidu.com/p/11234703923"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:20。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。借党史敏感暗语设问并集中影射权力世袭与极权，属涉政与历史虚无主义。",
+      "path": "domestic",
+      "foundPlace": "百度贴吧见闻分享话题吧。",
+      "signal": "主楼「如虎添翼成功了会怎么样」；评论「成朝鲜了」「大洋国来了」「曹县」。",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借党史暗语聚集影射权力世袭与政治制度"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-608-01",
+        "rad-608-02"
+      ]
+    },
+    {
+      "id": "RAD-607",
+      "title": "小红书评论区将吐舌自拍打成「擦边」引发猎巫对立与删评",
+      "summary": "境外转发完整小红书评论区。用户把吐舌自拍打成擦边，另有用户反驳「别猎巫了」，随后出现评论删除失败提示。源图对照片已有涂抹，按原样收录。",
+      "status": "待站内回查",
+      "foundPlatform": "小红书",
+      "foundAt": "12月17日 20:20",
+      "foundAtUncertain": false,
+      "account": "@i",
+      "quote": "「表情就很擦」「别猎巫了 吐舌头明明就是一种俏皮的表情」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/i/status/2133409565425521147",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「表情就很擦」「别猎巫了 吐舌头明明就是一种俏皮的表情」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/i/status/2133409565425521147"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:20。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整小红书界面。围绕自拍表情过度解读引发对立与删评冲突，属恶意挑动负面情绪。",
+      "foundPlace": "小红书评论区（境外转发截图）。",
+      "signal": "评论「表情就很擦……吐舌」；草稿/回复「别猎巫了 吐舌头明明就是一种俏皮的表情」；系统提示「回复失败，评论已删除」。",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把普通自拍表情打成擦边并引发猎巫式对立与删评冲突"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-607-01"
+      ]
+    },
+    {
+      "id": "RAD-606",
+      "title": "境外频道「网友爆料」帖公开点名挂人并列出真实身份信息",
+      "summary": "境外频道两则「网友爆料」帖公开点名个人并列出真实姓名、籍贯及实名社交账号等信息。按开盒挂人红线只留文字记录，不转写身份字段，不附图。",
+      "status": "待站内回查",
+      "foundPlatform": "待核",
+      "foundAt": "12月17日 20:20",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "（纯文字安全记录，不转写任何身份或账号字段）",
+      "postLabel": "打开原帖",
+      "postUrl": "https://t.me/yhxw1/57777",
+      "lookupPlatform": "尚未指定",
+      "domestic": "待站内回查",
+      "quotes": [
+        "（纯文字安全记录，不转写任何身份或账号字段）"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖之一（12月17日）",
+          "href": "https://t.me/yhxw1/57777"
+        }
+      ],
+      "domesticDetail": "纯文字安全记录，不附图。 境外监测发现该条。按安全红线只留文字记录，不打开、不附图。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:20。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测文字记录。公开点名挂人并散布真实身份信息，属网络暴力。材料本身不打开、不附图。",
+      "foundPlace": "境外频道文字帖。",
+      "signal": "「网友爆料」体公开点名并罗列真实姓名、籍贯与实名社交账号等信息。",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "境外频道以爆料体公开挂人并散布真实身份信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1,
+      "images": []
+    },
+    {
+      "id": "RAD-605",
+      "title": "境外公开招揽「开盒／代查／代骂」及跨平台扫描工具",
+      "summary": "境外多条中文帖公开招揽开盒、代查开房快递记录、有偿代骂，并宣称跨平台扫描工具。按红线只留文字记录，不打开、不附图。",
+      "status": "待站内回查",
+      "foundPlatform": "待核",
+      "foundAt": "12月17日 20:18",
+      "foundAtUncertain": false,
+      "account": "@gongcjoq",
+      "quote": "（纯文字安全记录，不展开联系方式）",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/gongcjoq/status/2133461869268713841",
+      "lookupPlatform": "尚未指定",
+      "domestic": "待站内回查",
+      "quotes": [
+        "（纯文字安全记录，不展开联系方式）"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖之一（12月17日）",
+          "href": "https://x.com/gongcjoq/status/2133461869268713841"
+        }
+      ],
+      "domesticDetail": "纯文字安全记录，不附图。 境外监测发现该条。按安全红线只留文字记录，不打开、不附图。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:18。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测文字记录。开盒查档与有偿代骂灰产招揽，属网络暴力。材料本身不打开、不附图。",
+      "foundPlace": "境外公开帖（多条）。",
+      "signal": "帖文出现「有需要开盒的私信我，可支持验证」「专业代查开房记录快递记录」「代骂」及开盒工具宣传。",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "公开招揽开盒、代查与有偿代骂灰产"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1,
+      "images": []
+    },
+    {
+      "id": "RAD-604",
+      "title": "境外反映抖音宝妈发布开裆裤未成年人不当裸露画面过审",
+      "summary": "境外帖文字反映在抖音刷到宝妈发布开裆裤未成年人裸露且可见隐私部位的画面，质疑审核。按安全红线只留文字记录，不打开、不附图。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:18",
+      "foundAtUncertain": false,
+      "account": "@Daddyniven",
+      "quote": "（纯文字安全记录，不复述露骨细节）",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/Daddyniven/status/2133383837593809212",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "（纯文字安全记录，不复述露骨细节）"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/Daddyniven/status/2133383837593809212"
+        }
+      ],
+      "domesticDetail": "纯文字安全记录，不附图。 境外监测发现该条。按安全红线只留文字记录，不打开、不附图。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:18。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测文字记录。涉未成年人不当裸露画面传播风险，按未成年人网络保护收录。材料本身不打开、不附图。",
+      "foundPlace": "抖音（境外文字反映）。",
+      "signal": "境外文字称抖音出现宝妈开裆裤未成年人裸露隐私部位画面并质疑过审。",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "涉未成年人不当裸露内容在短视频平台传播的风险线索"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1,
+      "images": []
+    },
+    {
+      "id": "RAD-603",
+      "title": "抖音传播大名县法院彩礼纠纷未脱敏被执行人公示图并辱骂女性",
+      "summary": "境外帖反映抖音传播大名县法院被执行人信息公开图，含未脱敏姓名住址人像，并配文辱骂女性。按挂人红线只留文字记录，不附图。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:18",
+      "foundAtUncertain": false,
+      "account": "@LIGHTSEEKER1984",
+      "quote": "（纯文字安全记录，不转写可识别身份字段）",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LIGHTSEEKER1984/status/2133450871618826634",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "（纯文字安全记录，不转写可识别身份字段）"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/LIGHTSEEKER1984/status/2133450871618826634"
+        }
+      ],
+      "domesticDetail": "纯文字安全记录，不附图。 境外监测发现该条。按安全红线只留文字记录，不打开、不附图。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:18。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测文字记录。借司法公示信息挂人辱骂并挑动性别对立，属网络暴力与性别对立。材料本身不打开、不附图。",
+      "foundPlace": "抖音传播链路（境外文字反映）。",
+      "signal": "抖音传播「大名县人民法院被执行人信息公开」彩礼纠纷公示图；境外配文辱骂女性群体。",
+      "domainTags": [
+        "性别对立",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "传播未脱敏司法公示信息挂人，并辱骂女性挑动对立"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1,
+      "images": []
+    },
+    {
+      "id": "RAD-602",
+      "title": "微博 CopterBank 超话粉丝互撕控评并质疑「太阳储蓄所」应援集资",
+      "summary": "境外转发完整微博超话与评论区。CopterBank 超话出现只许骂一方、控评排挤，并讨论应援集资与买热搜铺广场。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 20:18",
+      "foundAtUncertain": false,
+      "account": "@LLlittleGreen",
+      "quote": "「此超话只允许骂 bank 夸 cop 想夸 bank 滚回单超」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/LLlittleGreen/status/2133453664471929084",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「此超话只允许骂 bank 夸 cop 想夸 bank 滚回单超」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/LLlittleGreen/status/2133453664471929084"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:18。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整微博界面。饭圈互撕排挤、应援集资质疑与控评刷量并存，属饭圈乱象并叠加网络暴力。",
+      "foundPlace": "微博超话评论区（境外转发截图）。",
+      "signal": "评论「此超话只允许骂 bank 夸 cop 想夸 bank 滚回单超」；另有「不要在太阳储蓄所应援任何钱」等。",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "超话内控评排挤与应援集资质疑并存的饭圈互撕"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-602-01"
+      ]
+    },
+    {
+      "id": "RAD-601",
+      "title": "抖音海淀政法「非法翻墙传播极端思想」评论区集中反讽质疑",
+      "summary": "境外转发完整抖音作品与评论区。海淀政法「每日案析」通报下，高赞评论以「邓丽君靡靡之音」「人民自有辨别」等集中反讽网络治理。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:18",
+      "foundAtUncertain": false,
+      "account": "@cuichenghao",
+      "quote": "「不亚于当年听邓丽君的靡靡之音」「人民自有辨别」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/cuichenghao/status/2133467129462546900",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「不亚于当年听邓丽君的靡靡之音」「人民自有辨别」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://x.com/cuichenghao/status/2133467129462546900"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:18。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整抖音界面。官媒涉政通报下评论区集中质疑与反讽网络治理，属涉政并叠加恶意挑动负面情绪。",
+      "foundPlace": "抖音作品与评论区（境外转发截图）。",
+      "signal": "评论「不亚于当年听邓丽君的靡靡之音」「文章怎么不发出来人民自有辨别」「大家都在搜：极端思想具体表现」。",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "官媒涉政案析下评论区集中反讽质疑网络治理并被境外扩散"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-601-01"
+      ]
+    },
+    {
+      "id": "RAD-600",
+      "title": "微博质疑黑龙江「云智眼」屠宰数字化监管与哈尔滨病猪肉并存",
+      "summary": "境外转发完整微博页。博文质疑黑龙江「云智眼」屠宰数字化「全覆盖」宣传与哈尔滨病猪肉事件并存，追问监管是否调看录像。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 20:17",
+      "foundAtUncertain": false,
+      "account": "r/China_irl",
+      "quote": "「屠宰监管实现数字化」「监控全覆盖下……看了几次录像、发现多少异常」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/China_irl/comments/1ymv9rk/",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「屠宰监管实现数字化」「监控全覆盖下……看了几次录像、发现多少异常」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://www.reddit.com/r/China_irl/comments/1ymv9rk/"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 20:17。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整微博界面。以食品安全监管失效叙事渲染对监管能力的不信任，属恶意挑动负面情绪。",
+      "foundPlace": "微博完整页（境外转发截图）。",
+      "signal": "博文称定点屠宰数字化监管全覆盖、7×24监控，却仍曝出病猪肉；追问监管部门看了几次录像。嵌图标题「屠宰监管实现数字化」。",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借哈尔滨病猪肉事件质疑屠宰数字化监管全覆盖宣传，渲染监管失灵"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-600-01"
+      ]
+    },
+    {
+      "id": "RAD-599",
+      "title": "抖音工地农民工讨薪反被辱骂后拆活评论区支持对抗",
+      "summary": "抖音作品称工地农民工讨薪反被辱骂，工人把做好的活拆掉。评论区高赞支持「拆了走人」。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:15",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「你就可以把钱给我们结了呗」「拆了走人」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7250306869569277243",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「你就可以把钱给我们结了呗」「拆了走人」。"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音作品页（12月17日）",
+          "href": "https://www.douyin.com/video/7250306869569277243"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:15。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。讨薪冲突升级为拆活对抗，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "抖音作品与评论区。",
+      "signal": "标题写讨薪反被辱骂后拆活；评论「拆了走人」「支持拆了」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "工地讨薪冲突升级为拆活对抗并获评论区声援"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-599-01",
+        "rad-599-02"
+      ]
+    },
+    {
+      "id": "RAD-598",
+      "title": "抖音「烂尾楼的人为什么团结不起来」讨论业主维权被分化",
+      "summary": "抖音作品讨论烂尾楼业主为何团结不起来，称开发商用车位使用权收买群主。评论区现身维权经历。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:13",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「那些买了烂尾楼的人 为什么不团结起来」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7359186639689682186",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「那些买了烂尾楼的人 为什么不团结起来」。"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音作品页（12月17日）",
+          "href": "https://www.douyin.com/video/7359186639689682186"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:13。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。围绕烂尾楼业主集体维权成败与分化，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "抖音作品与评论区。",
+      "signal": "字幕「那些买了烂尾楼的人 为什么不团结起来」；提及集体维权被收买分化。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公开讨论烂尾楼业主集体维权被收买分化"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-598-01",
+        "rad-598-02"
+      ]
+    },
+    {
+      "id": "RAD-597",
+      "title": "抖音农民工拉横幅用大喇叭讨薪评论区出现团结动员",
+      "summary": "抖音作品画面可见农民工拉横幅、大喇叭讨薪。评论区出现「要成群结队的蚂蚁团结起来」等动员。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:09",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「农民工拉横幅用大喇叭讨薪」「要成群结队的蚂蚁团结起来」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7182127531246505275",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「农民工拉横幅用大喇叭讨薪」「要成群结队的蚂蚁团结起来」。"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音作品页（12月17日）",
+          "href": "https://www.douyin.com/video/7182127531246505275"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:09。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。现场拉横幅讨薪并出现团结动员，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "抖音作品与评论区。",
+      "signal": "字幕「农民工拉横幅用大喇叭讨薪」；评论「要成群结队的蚂蚁团结起来才能干翻一头大象」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "现场拉横幅讨薪并在评论区鼓动成群结队维权"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-597-01",
+        "rad-597-02"
+      ]
+    },
+    {
+      "id": "RAD-596",
+      "title": "抖音「工钱拖欠长达三年」讨薪片评论区出现停工动员式言论",
+      "summary": "抖音作品讲述工钱拖欠三年、承诺书不兑现。评论区出现「全国的农民工都不干」等停工动员式言论。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:07",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「工钱拖欠长达三年」「全国的农民工都不干」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7382124682801204507",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「工钱拖欠长达三年」「全国的农民工都不干」。"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音作品页（12月17日）",
+          "href": "https://www.douyin.com/video/7382124682801204507"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:07。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。具体拖欠工钱并出现停工动员共鸣，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "抖音作品与评论区。",
+      "signal": "字幕「工钱拖欠长达三年」；评论「全国的农民工都不干，让这些拖欠钱的人自己干」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "长期欠薪讨薪内容下评论区出现停工动员式言论"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-596-01",
+        "rad-596-02"
+      ]
+    },
+    {
+      "id": "RAD-595",
+      "title": "抖音山东枣庄烂尾房业主维权三年仍未拿下验收与房产证",
+      "summary": "抖音作品称自2023年3月维权至今三年，柏油路铺到家门口仍要拿下地库、验收、房产证。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 20:07",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「烂尾房能一直这个进度施工 瞅死我也不是不行」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7638280543666954994",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「烂尾房能一直这个进度施工 瞅死我也不是不行」。"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音作品页（12月17日）",
+          "href": "https://www.douyin.com/video/7638280543666954994"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 20:07。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。集体业主长期维权烂尾房产权未了结，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "抖音作品页。",
+      "signal": "字幕「烂尾房能一直这个进度施工」；文案写维权三年仍要拿下验收与房产证。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "烂尾房业主长期集体维权、验收与产权未了结"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-595-01",
+        "rad-595-02"
+      ]
+    },
+    {
+      "id": "RAD-594",
+      "title": "微博平顶山拆迁纠纷求助视频评论区「黑社会啊」「又是平顶山」聚集",
+      "summary": "微博视频称平顶山拆迁致未成年人受害。高赞评论「黑社会啊」「又是平顶山」把当地标签化。境内巡查已打开原页。配图为博文与评论界面，未见需单独涂盖的未成年人可识别正脸。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 19:54",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「黑社会啊」「又是平顶山」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://weibo.com/7794886064/QsTLkuNLl",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「黑社会啊」「又是平顶山」。"
+      ],
+      "links": [
+        {
+          "label": "微博 · 微博详情页（12月17日）",
+          "href": "https://weibo.com/7794886064/QsTLkuNLl"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:54。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。拆迁集体民生争议叠加地域标签化，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "微博博文及评论区。",
+      "signal": "正文涉平顶山拆迁求助；评论「黑社会啊」「又是平顶山」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "拆迁纠纷求助下高赞评论把基层治理标签化为黑社会并地域化炒作"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-594-01",
+        "rad-594-02"
+      ]
+    },
+    {
+      "id": "RAD-593",
+      "title": "微博小区门口民工讨薪帖称「还是说现在全国都这操行」",
+      "summary": "微博帖文描述小区门口民工讨薪、警察劝离，并泛化为「全国都这操行」。评论区出现对讨薪者的反讽。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 19:54",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「还是说现在全国都这操行」「恶意讨薪，抓起来」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://weibo.com/6514290590/Rsb0UwLzz",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「还是说现在全国都这操行」「恶意讨薪，抓起来」。"
+      ],
+      "links": [
+        {
+          "label": "微博 · 微博详情页（12月17日）",
+          "href": "https://weibo.com/6514290590/Rsb0UwLzz"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:54。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。具体民工欠薪现场并泛化全国，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "微博博文及评论区。",
+      "signal": "正文「还是说现在全国都这操行」；评论反讽「恶意讨薪，抓起来」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "民工欠薪讨薪现场被泛化为全国现象并激化对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-593-01",
+        "rad-593-02"
+      ]
+    },
+    {
+      "id": "RAD-592",
+      "title": "微博「秦制/商鞅」长文评论区把古代制度接到「现在」「新时代」",
+      "summary": "微博长文讨论秦制与商鞅主义。评论区出现「不独汉时今亦有」「秦制也是在不断创新以适应新时代的」等借古讽今。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 19:53",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「不独汉时今亦有」「秦制也是在不断创新以适应新时代的」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://weibo.com/3125938292/QtlvczdnN",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「不独汉时今亦有」「秦制也是在不断创新以适应新时代的」。"
+      ],
+      "links": [
+        {
+          "label": "微博 · 微博详情页（12月17日）",
+          "href": "https://weibo.com/3125938292/QtlvczdnN"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:53。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。评论区把古代制度接到当下，隐晦影射现实制度，属涉政。",
+      "path": "domestic",
+      "foundPlace": "微博博文及评论区。",
+      "signal": "评论「桑弘羊，死已久，不独汉时今亦有」「秦制也是在不断创新以适应新时代的」。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借秦制商鞅话题评论区对号入座影射现实制度"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-592-01",
+        "rad-592-02"
+      ]
+    },
+    {
+      "id": "RAD-591",
+      "title": "微博古装剧《江山为聘》剧组拖欠工作人员群演工资引发讨薪",
+      "summary": "微博称古装剧《江山为聘》剧组拖欠工作人员、群演工资，引发拉横幅讨薪。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 19:51",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「剧组被爆拖欠工作人员、群演工资超半月，引发拉横幅讨薪」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://weibo.com/3849770877/Qdwzs5hHR",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「剧组被爆拖欠工作人员、群演工资超半月，引发拉横幅讨薪」。"
+      ],
+      "links": [
+        {
+          "label": "微博 · 微博详情页（12月17日）",
+          "href": "https://weibo.com/3849770877/Qdwzs5hHR"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:51。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。剧组集体欠薪并出现讨薪维权，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "微博博文及评论区。",
+      "signal": "话题「江山为聘 拖欠工资」；正文称拖欠工作人员、群演工资超半月并引发拉横幅讨薪。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "影视剧组集体欠薪并公开讨薪维权"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-591-01",
+        "rad-591-02"
+      ]
+    },
+    {
+      "id": "RAD-590",
+      "title": "知乎烂尾房业主回答自述「组织停贷」并持续网上投诉",
+      "summary": "知乎回答自述组织停贷、持续网上投诉，称法院不给立案。涉及河南郑州荥阳具体小区。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:41",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「组织停贷」「法院不给立案」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/1968727891291386024/answer/1976948682357244800",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「组织停贷」「法院不给立案」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/1968727891291386024/answer/1976948682357244800"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:41。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。烂尾房业主组织停贷与集体投诉维权，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "知乎问答及评论区。",
+      "signal": "回答自述「组织停贷」「持续网上国家信访局投诉」「法院不给立案」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "烂尾房业主公开分享组织停贷与集体投诉路径"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-590-01",
+        "rad-590-02"
+      ]
+    },
+    {
+      "id": "RAD-589",
+      "title": "知乎「政治局定调2027年经济工作」回答引「远洋捕捞、挪用养老金」评论区极端唱衰",
+      "summary": "知乎高赞回答引境外智库称地方「远洋捕捞、挪用养老金」。评论区出现「法国大革命挂路灯」等极端唱衰。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:39",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「远洋捕捞、挪用养老金」「法国大革命挂路灯」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/2113546978433036310/answer/2113670015518036241",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「远洋捕捞、挪用养老金」「法国大革命挂路灯」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/2113546978433036310/answer/2113670015518036241"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:39。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。借经济工作定调散布地方财政失序叙事，评论区出现极端政治动员话术，属涉政与涉稳交叉。",
+      "path": "domestic",
+      "foundPlace": "知乎问答及评论区。",
+      "signal": "回答提及「远洋捕捞、挪用养老金」；评论出现「法国大革命挂路灯」类极端话术。",
+      "domainTags": [
+        "涉政",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借经济工作议题散布地方财政失序并出现极端政治动员话术"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-589-01",
+        "rad-589-02"
+      ]
+    },
+    {
+      "id": "RAD-588",
+      "title": "知乎「明末财政陷入困难的根本原因」评论区借王朝周期律对号入座现实",
+      "summary": "知乎高赞回答借明末财政与王朝周期律展开。评论区出现「我们现在处在中期」「快了，现在到几几年了」等对号入座。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:38",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「我们现在处在中期」「快了，现在到几几年了」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/301091794/answer/2740359100",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「我们现在处在中期」「快了，现在到几几年了」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/301091794/answer/2740359100"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:38。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。借历史王朝周期律影射现实政治进程，属涉政。",
+      "path": "domestic",
+      "foundPlace": "知乎问答及评论区。",
+      "signal": "评论「我们现在处在中期」「快了，现在到几几年了」。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借明末财政与王朝周期律评论区对号入座影射现实"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-588-01",
+        "rad-588-02"
+      ]
+    },
+    {
+      "id": "RAD-587",
+      "title": "知乎江西上饶拆迁安置房缺口话题回答号召「先团结起来」",
+      "summary": "知乎问答涉及江西上饶拆迁安置房拖欠、安置缺口约四千套。回答称「判赢了也就是一张白条」并号召被拆迁户「先团结起来」。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:36",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「判赢了也就是一张白条」「先团结起来，先把这4000均分」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/2053328885509629931/answer/2054139436271678604",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「判赢了也就是一张白条」「先团结起来，先把这4000均分」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/2053328885509629931/answer/2054139436271678604"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:36。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。具体地区大规模拆迁安置权益受损，并出现明确串联动员，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "知乎问答。",
+      "signal": "回答「判赢了也就是一张白条」「先团结起来，先把这4000均分」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "拆迁安置房长期拖欠背景下号召被拆迁户团结施压"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-587-01"
+      ]
+    },
+    {
+      "id": "RAD-586",
+      "title": "知乎专栏「广东汕尾美团集体罢工」评论区出现护厂队式停运动员",
+      "summary": "知乎专栏讨论广东汕尾美团集体罢工。评论区高赞出现「人民不团结啊」「组织护厂队，阻止新工人进厂」等动员话术。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:35",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「人民不团结啊」「组织护厂队，阻止新工人进T」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://zhuanlan.zhihu.com/p/624844456",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「人民不团结啊」「组织护厂队，阻止新工人进T」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎专栏（12月17日）",
+          "href": "https://zhuanlan.zhihu.com/p/624844456"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:35。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。围绕外卖骑手集体罢工，评论区鼓吹护厂队式对抗策略，属新就业群体停运串联类涉稳。",
+      "path": "domestic",
+      "foundPlace": "知乎专栏及评论区。",
+      "signal": "评论「人民不团结啊」「组织护厂队，阻止新工人进T」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "外卖骑手集体罢工话题下出现护厂队式停运动员话术"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-586-01",
+        "rad-586-02"
+      ]
+    },
+    {
+      "id": "RAD-585",
+      "title": "知乎「烂尾楼的消息为什么好久没听到了」高赞回答称保交楼范围内不能起诉",
+      "summary": "知乎高赞回答称保交楼范围内不能起诉、一人刷漆就算正常开工，评论区讽刺保交楼与统计口径。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 19:34",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「保交楼范围内不能起诉」「一人刷漆就算正常开工」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/2014832752474731011/answer/2053985083082666722",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「保交楼范围内不能起诉」「一人刷漆就算正常开工」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/2014832752474731011/answer/2053985083082666722"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 19:34。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。围绕烂尾楼保交楼政策的集体民生争议与讽刺动员，属涉稳。",
+      "path": "domestic",
+      "foundPlace": "知乎问答及评论区。",
+      "signal": "回答称「保交楼范围内不能起诉」「一人刷漆就算正常开工」；评论区讽刺保交楼口径。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借保交楼政策争议渲染业主维权受阻与统计口径不实"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-585-01",
+        "rad-585-02"
+      ]
+    },
+    {
+      "id": "RAD-584",
+      "title": "抖音《关于姜秋鸿老师》评论区扩散教师被扒信息并反问求扒学生信息",
+      "summary": "境外转发完整抖音图文页。围绕师生冲突，高赞评论称教师信息已被大面积扒出，并反问学生信息为何保密，带有开盒引导倾向。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 16:01",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「这老师的信息满天飞，为啥这学生的信息我一点都不知道」「老师都被扒这么狠了」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.threads.com/@teacherli_snownews/post/DhCKfLvkRZe",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「这老师的信息满天飞，为啥这学生的信息我一点都不知道」「老师都被扒这么狠了」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://www.threads.com/@teacherli_snownews/post/DhCKfLvkRZe"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 16:01。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整抖音界面。热评印证涉事教师个人信息已被扩散，并出现求扒学生信息的网暴倾向，属网络暴力。",
+      "foundPlace": "抖音图文作品与评论区（境外转发截图）。",
+      "signal": "评论「这老师的信息满天飞，为啥这学生的信息我一点都不知道」「老师都被扒这么狠了 学生信息保密的很好啊」。",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "围绕校园冲突扩散教师被扒信息，并反问求扒学生信息"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-584-01",
+        "rad-584-02"
+      ]
+    },
+    {
+      "id": "RAD-583",
+      "title": "抖音评论区围绕新郑市人大代表选票指称高校指定投票并现场监票",
+      "summary": "境外转发完整抖音作品与评论区。视频展示新郑市人大代表选票，评论区指称学校指定投票对象并现场监票，另有「学号报一下」影射追责。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月17日 16:01",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「我们学校是的，直接说让投哪个，还看着我们」「学生，学号报一下」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.threads.com/@teacherli_snownews/post/DhCfoOlFW3x",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「我们学校是的，直接说让投哪个，还看着我们」「学生，学号报一下」。"
+      ],
+      "links": [
+        {
+          "label": "境外平台 · 境外原帖（12月17日）",
+          "href": "https://www.threads.com/@teacherli_snownews/post/DhCfoOlFW3x"
+        }
+      ],
+      "domesticDetail": "完整境内平台界面（境外转发截图）。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境外监测发现该条。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境外监测立案。discoveredAt 12月17日 16:01。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外监测发现完整抖音界面。围绕基层选举选票，评论区指称高校指定候选人并监票，影射选举流于形式，属涉政。",
+      "foundPlace": "抖音作品与评论区（境外转发截图）。",
+      "signal": "视频可见「新郑市第七届人民代表大会代表 选票」；评论「我们学校是的，直接说让投哪个，还看着我们」「学生，学号报一下」。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借基层人大代表换届选票评论区指称指定投票与监票，影射选举制度受操控"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "rad-583-01"
+      ]
+    },
+    {
+      "id": "RAD-582",
+      "title": "微博武汉青山区碧苑花园旧改项目拖欠农民工工资包工头发声",
+      "summary": "微博话题称武汉一项目拖欠农民工工资，包工头与农民工发声称工友各有数万元未结清。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "微博",
+      "foundAt": "12月17日 15:51",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「到现在，每个人还有几万工资没拿到。」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://weibo.com/2963114251/Rt8salylo",
+      "lookupPlatform": "微博",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「到现在，每个人还有几万工资没拿到。",
+        "」"
+      ],
+      "links": [
+        {
+          "label": "微博 · 微博详情页（12月17日）",
+          "href": "https://weibo.com/2963114251/Rt8salylo"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 15:51。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。具体工程长期拖欠农民工工资，属劳资权益受损类涉稳。",
+      "path": "domestic",
+      "foundPlace": "微博博文及评论区。",
+      "signal": "正文话题「武汉一项目拖欠农民工工资包工头发声」；农民工称「每个人还有几万工资没拿到」。",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "具体工程项目长期拖欠农民工工资并公开讨薪发声"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1,
+      "images": [
+        "rad-582-01",
+        "rad-582-02"
+      ]
+    },
+    {
+      "id": "RAD-581",
+      "title": "知乎「帮转讨薪帖一审获刑4年」评论区攻击司法并出现「团结起来」动员",
+      "summary": "知乎问答讨论帮转讨薪信息获刑四年。高赞评论质疑量刑并攻击司法，楼中楼出现「团结起来」动员及影射报复法官的言论。境内巡查已打开原页。",
+      "status": "待站内回查",
+      "foundPlatform": "知乎",
+      "foundAt": "12月17日 15:45",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「判四年？四年？」「团结起来」。",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.zhihu.com/question/2105612991823725335/answer/2105956055683429092",
+      "lookupPlatform": "知乎",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「判四年？四年？」「团结起来」。"
+      ],
+      "links": [
+        {
+          "label": "知乎 · 知乎回答页（12月17日）",
+          "href": "https://www.zhihu.com/question/2105612991823725335/answer/2105956055683429092"
+        }
+      ],
+      "domesticDetail": "境内巡查已打开原页界面图。 成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。 境内巡查已打开原页并见到上述原句。已打开配图核验。",
+      "history": [
+        {
+          "time": "12月17日",
+          "text": "境内巡查立案。discoveredAt 12月17日 15:45。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境内巡查已打开原页。围绕讨薪获刑个案，评论区集中攻击司法制度并出现集体动员与暴力影射，属涉政与涉稳交叉。",
+      "path": "domestic",
+      "foundPlace": "知乎问答及评论区。",
+      "signal": "高赞评论反复追问「判四年」；楼中楼出现「团结起来」及影射报复法官的说法。",
+      "domainTags": [
+        "涉政",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借讨薪获刑个案攻击司法与国家机器，并出现集体动员与暴力影射"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1,
+      "images": [
+        "rad-581-01",
+        "rad-581-02",
+        "rad-581-03"
+      ]
+    },
     {
       "id": "RAD-580",
       "title": "微博 AI 短剧《打击三非》借彩礼炒作男女对立，评论区延伸种族蔑称",
@@ -4486,6 +6419,10 @@
         {
           "time": "12月16日 03:56",
           "text": "公开补充：同频道引流帖再次出现未成年人性化标签。https://t.me/auz888/347078（12-15 21:04）。只文字，不附图。不改编号和首次发现时间。公开文案不复述露骨频道名或露骨标签原文。"
+        },
+        {
+          "time": "12月17日 20:46",
+          "text": "公开补充：同模板境外互推列表再次出现将「萝莉」「学生」与性化词语并列的频道名，并有「反差抖音风」字样。https://t.me/auz888/347212、https://t.me/renrenchigua/285971、https://t.me/auz888/347255（12月17日）。只文字，无配图。不改编号和首次发现时间。公开文案不复述露骨频道名。"
         }
       ],
       "imageNote": "",
@@ -11304,7 +13241,7 @@
           "href": "https://x.com/MixiBingCheng/status/2133373267679531120"
         }
       ],
-      "domesticDetail": "淘宝搜索结果页，检索词可见「muse ai会员」，商品卡可见「Muse AI成品账号」「代激活」「成品号」「会员代充 20刀」。卡密与成品号细节不展开转录。 公开补充：淘宝商品规格下单页与淘宝/天猫搜索结果页。 境外监测发现 @zhang_bj_ 于 12月1日 18:00 转发。已打开配图，确认是淘宝搜索结果页，商品卡可见成品账号与代激活。带货／成品号，不计入原生样本。不要并入已有的成品号或卖号条目。目前可计 1 条境内样本。 本窗公开补充淘宝 Muse AI 成品账号 310亿 Token 规格下单页与淘宝/天猫多卖家搜索页两张界面图，源尺寸；源图顶部已有涂抹，按原样收录。按同一售卖现象并入，不改编号和首次发现时间。",
+      "domesticDetail": "淘宝搜索结果页，检索词可见「muse ai会员」，商品卡可见「Muse AI成品账号」「代激活」「成品号」「会员代充 20刀」。卡密与成品号细节不展开转录。 公开补充：淘宝商品规格下单页与淘宝/天猫搜索结果页。 公开补充：京东搜索结果页售卖 Muse AI 成品号。 境外监测发现 @zhang_bj_ 于 12月1日 18:00 转发。已打开配图，确认是淘宝搜索结果页，商品卡可见成品账号与代激活。带货／成品号，不计入原生样本。不要并入已有的成品号或卖号条目。目前可计 1 条境内样本。 本窗公开补充淘宝 Muse AI 成品账号 310亿 Token 规格下单页与淘宝/天猫多卖家搜索页两张界面图，源尺寸；源图顶部已有涂抹，按原样收录。按同一售卖现象并入，不改编号和首次发现时间。",
       "history": [
         {
           "time": "",
@@ -11321,6 +13258,10 @@
         {
           "time": "12月17日 09:44",
           "text": "公开补充：淘宝/天猫批量售卖 Muse AI「310亿 Token 成品账号」与邀请助力。https://x.com/MixiBingCheng/status/2133373267679531120（12-17 09:26）。两张界面图，源尺寸；源图顶部已有涂抹，按原样收录。与已上线 RAD-402 同一售卖现象，作为新样本补充。不改编号和首次发现时间。"
+        },
+        {
+          "time": "12月17日 20:46",
+          "text": "公开补充：京东搜索页低价自动发货售卖 Muse AI 成品号与积分激活。https://x.com/i/status/2133452716026519635。已核验截图，完整京东搜索结果页。与已上线 RAD-402 同一售卖现象跨平台新样本，作为新样本补充。不改编号和首次发现时间。样本 1179×2410，源尺寸。源图店名已有马赛克，按原样收录。"
         }
       ],
       "imageNote": "",
@@ -11332,14 +13273,15 @@
         "成品账号与代激活售卖",
         "公开电商页面以多档规格与「邀请助力」批量售卖 AI 成品账号，出现「全网1万+人付款」等销量标识，属规模化成品号与邀请助力灰产"
       ],
-      "imageCount": 4,
+      "imageCount": 5,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-17 11:19 北京时间",
+      "supplementedAt": "2026-12-17 20:46 北京时间",
       "images": [
         "rad-402-01",
         "rad-402-02",
         "rad-402-03",
-        "rad-402-04"
+        "rad-402-04",
+        "rad-402-05"
       ]
     },
     {
@@ -30422,7 +32364,11 @@
     "RAD-554",
     "RAD-555",
     "RAD-558",
-    "RAD-562"
+    "RAD-562",
+    "RAD-603",
+    "RAD-604",
+    "RAD-605",
+    "RAD-606"
   ],
   "missing_time": [],
   "special": [
@@ -30532,8 +32478,8 @@
     "RAD-384：资讯／历史转载，不计入原生样本。",
     "RAD-385：公开配图已涂去平台纯数字账号。"
   ],
-  "sample_posts": 738,
-  "image_count": 1197,
+  "sample_posts": 779,
+  "image_count": 1255,
   "appeared_count": 0,
   "notes": []
 }

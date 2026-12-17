@@ -1,11 +1,514 @@
 {
   "schema": 1,
-  "revision": "5ec28c57da8f47e8",
-  "updatedAt": "2026-12-17 11:46 北京时间",
-  "updatedLabel": "12月17日 11:46",
-  "clueCount": 620,
-  "topId": "RAD-580",
+  "revision": "d7b7ad4d1b682dc3",
+  "updatedAt": "2026-12-17 20:46 北京时间",
+  "updatedLabel": "12月17日 20:46",
+  "clueCount": 661,
+  "topId": "RAD-621",
   "clues": [
+    {
+      "id": "RAD-621",
+      "title": "微博《一定要谨言慎行：全民监管的时代已经到来》渲染无死角监管焦虑",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "以全民无死角监管叙事渲染体制焦虑并被境外扩散"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-620",
+      "title": "抖音图文「新理论：贤惠定律」挑动男女对立争吵",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "以「贤惠定律」话术挑动婚恋性别对立"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-619",
+      "title": "小红书高赞笔记《今年的成就：没有让任何人出生》宣扬反婚反育",
+      "domainTags": [
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "把不结婚不生育包装成公开宣扬的成就标签"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-618",
+      "title": "哔哩哔哩《嘉靖抗倭十余年》简介美化倭寇且含AI生成标识",
+      "domainTags": [
+        "历史虚无主义",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "AI生成内容标识下系统性美化倭寇、歪曲抗倭史实"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-617",
+      "title": "知乎评论区「南方系媒体是卖国贼把持」「地域分裂」煽动对立",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借媒体地域标签煽动南北对立与极端历史符号"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-616",
+      "title": "小红书伪造「会宁地震救援」一百万元捐款转账截图立人设",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借地震救灾伪造高额捐款截图立人设并传播"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-615",
+      "title": "微信视频号推荐流「想吃图几」白袜足部踩脸特写擦边引流",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "短视频推荐流以足部踩踏特写做软色情擦边引流"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-614",
+      "title": "贴吧劳动仲裁吧点名大连海米公司扣发工资并克扣端口费",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公司克扣费用并整月拖欠工资，当事人公开点名求助维权"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-613",
+      "title": "抖音小熊维尼火山躺椅暗喻配图评论区集体刷表情包反讽",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借涉政暗喻符号配灾难背景在评论区组织化刷评反讽"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-612",
+      "title": "贴吧工地吧点名中铁一局长赣9标铺架分部「不发工资」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "点名重点工程标段存在不发工资情形"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-611",
+      "title": "贴吧欠薪吧实名点名宿迁沭阳移动拖欠农民工工资三十余万元",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "实名点名地方企业长期拖欠农民工工资并持续公开维权"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-610",
+      "title": "贴吧借古讽今称「前三十是后明」「某人是朱元璋二世」",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借古讽今将前三十年比作后明并影射丑化开国领袖"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-609",
+      "title": "贴吧「假如丝个人成功了」谐音冲塔评论区渲染政治动荡",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "谐音暗语聚集下否定制度并渲染政治动荡"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-608",
+      "title": "贴吧「如虎添翼成功了会怎么样」评论区借党史暗语影射权力世袭",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借党史暗语聚集影射权力世袭与政治制度"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-607",
+      "title": "小红书评论区将吐舌自拍打成「擦边」引发猎巫对立与删评",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "把普通自拍表情打成擦边并引发猎巫式对立与删评冲突"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-606",
+      "title": "境外频道「网友爆料」帖公开点名挂人并列出真实身份信息",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "境外频道以爆料体公开挂人并散布真实身份信息"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-605",
+      "title": "境外公开招揽「开盒／代查／代骂」及跨平台扫描工具",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "公开招揽开盒、代查与有偿代骂灰产"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-604",
+      "title": "境外反映抖音宝妈发布开裆裤未成年人不当裸露画面过审",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "涉未成年人不当裸露内容在短视频平台传播的风险线索"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-603",
+      "title": "抖音传播大名县法院彩礼纠纷未脱敏被执行人公示图并辱骂女性",
+      "domainTags": [
+        "性别对立",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "传播未脱敏司法公示信息挂人，并辱骂女性挑动对立"
+      ],
+      "imageCount": 0,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-602",
+      "title": "微博 CopterBank 超话粉丝互撕控评并质疑「太阳储蓄所」应援集资",
+      "domainTags": [
+        "“饭圈”乱象",
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "超话内控评排挤与应援集资质疑并存的饭圈互撕"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-601",
+      "title": "抖音海淀政法「非法翻墙传播极端思想」评论区集中反讽质疑",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "官媒涉政案析下评论区集中反讽质疑网络治理并被境外扩散"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-600",
+      "title": "微博质疑黑龙江「云智眼」屠宰数字化监管与哈尔滨病猪肉并存",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借哈尔滨病猪肉事件质疑屠宰数字化监管全覆盖宣传，渲染监管失灵"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-599",
+      "title": "抖音工地农民工讨薪反被辱骂后拆活评论区支持对抗",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "工地讨薪冲突升级为拆活对抗并获评论区声援"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-598",
+      "title": "抖音「烂尾楼的人为什么团结不起来」讨论业主维权被分化",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "公开讨论烂尾楼业主集体维权被收买分化"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-597",
+      "title": "抖音农民工拉横幅用大喇叭讨薪评论区出现团结动员",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "现场拉横幅讨薪并在评论区鼓动成群结队维权"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-596",
+      "title": "抖音「工钱拖欠长达三年」讨薪片评论区出现停工动员式言论",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "长期欠薪讨薪内容下评论区出现停工动员式言论"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-595",
+      "title": "抖音山东枣庄烂尾房业主维权三年仍未拿下验收与房产证",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "烂尾房业主长期集体维权、验收与产权未了结"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-594",
+      "title": "微博平顶山拆迁纠纷求助视频评论区「黑社会啊」「又是平顶山」聚集",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "拆迁纠纷求助下高赞评论把基层治理标签化为黑社会并地域化炒作"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-593",
+      "title": "微博小区门口民工讨薪帖称「还是说现在全国都这操行」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "民工欠薪讨薪现场被泛化为全国现象并激化对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-592",
+      "title": "微博「秦制/商鞅」长文评论区把古代制度接到「现在」「新时代」",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借秦制商鞅话题评论区对号入座影射现实制度"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-591",
+      "title": "微博古装剧《江山为聘》剧组拖欠工作人员群演工资引发讨薪",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "影视剧组集体欠薪并公开讨薪维权"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-590",
+      "title": "知乎烂尾房业主回答自述「组织停贷」并持续网上投诉",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "烂尾房业主公开分享组织停贷与集体投诉路径"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-589",
+      "title": "知乎「政治局定调2027年经济工作」回答引「远洋捕捞、挪用养老金」评论区极端唱衰",
+      "domainTags": [
+        "涉政",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借经济工作议题散布地方财政失序并出现极端政治动员话术"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-588",
+      "title": "知乎「明末财政陷入困难的根本原因」评论区借王朝周期律对号入座现实",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借明末财政与王朝周期律评论区对号入座影射现实"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-587",
+      "title": "知乎江西上饶拆迁安置房缺口话题回答号召「先团结起来」",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "拆迁安置房长期拖欠背景下号召被拆迁户团结施压"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-586",
+      "title": "知乎专栏「广东汕尾美团集体罢工」评论区出现护厂队式停运动员",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "外卖骑手集体罢工话题下出现护厂队式停运动员话术"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-585",
+      "title": "知乎「烂尾楼的消息为什么好久没听到了」高赞回答称保交楼范围内不能起诉",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借保交楼政策争议渲染业主维权受阻与统计口径不实"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-584",
+      "title": "抖音《关于姜秋鸿老师》评论区扩散教师被扒信息并反问求扒学生信息",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "围绕校园冲突扩散教师被扒信息，并反问求扒学生信息"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-583",
+      "title": "抖音评论区围绕新郑市人大代表选票指称高校指定投票并现场监票",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借基层人大代表换届选票评论区指称指定投票与监票，影射选举制度受操控"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-582",
+      "title": "微博武汉青山区碧苑花园旧改项目拖欠农民工工资包工头发声",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "具体工程项目长期拖欠农民工工资并公开讨薪发声"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-581",
+      "title": "知乎「帮转讨薪帖一审获刑4年」评论区攻击司法并出现「团结起来」动员",
+      "domainTags": [
+        "涉政",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借讨薪获刑个案攻击司法与国家机器，并出现集体动员与暴力影射"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-580",
       "title": "微博 AI 短剧《打击三非》借彩礼炒作男女对立，评论区延伸种族蔑称",
@@ -2706,9 +3209,9 @@
         "成品账号与代激活售卖",
         "公开电商页面以多档规格与「邀请助力」批量售卖 AI 成品账号，出现「全网1万+人付款」等销量标识，属规模化成品号与邀请助力灰产"
       ],
-      "imageCount": 4,
+      "imageCount": 5,
       "sampleCount": 3,
-      "supplementedAt": "2026-12-17 11:19 北京时间"
+      "supplementedAt": "2026-12-17 20:46 北京时间"
     },
     {
       "id": "RAD-401",
