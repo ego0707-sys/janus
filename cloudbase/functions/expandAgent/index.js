@@ -10,6 +10,7 @@ const { followupText, textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
 const {classify}=require("./planning");
 const {readStation,stationReply}=require("./station");
+const {createReferences}=require("./history-reference");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -46,7 +47,7 @@ function searchIndexes(input, materials, provider) {
 }
 
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
-  modelTools = createModelTools, inspector = createInspector, notifyHandoff,
+  modelTools = createModelTools, inspector = createInspector, notifyHandoff, knowledge,
   investigate = args => require("./investigate").investigate(args) }) {
   const limit = Number(env.EXPAND_DAILY_LIMIT);
   let push;
@@ -54,7 +55,13 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const {createPush}=require("./push");
     return push ||= createPush({db,env,now});
   };
-  const store = createStore(db, { now, dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,
+  // Only service construction can inject a comparison corpus or holdout set.
+  // Neither submit nor execute accepts these settings from an event.
+  const references=createReferences(knowledge);
+  const store = createStore(db, { now, presentHistory:references.present,
+    historyScope:references.historyScope,
+    historyOnly:(input,only)=>references.question(input,{only},classify(input)).only,
+    dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,
     notifyHandoff:notifyHandoff || ((uid,ticket)=>pushService().notify(uid,ticket)) });
 
   async function execute(uid, id) {
@@ -68,17 +75,26 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 210000);
     const signal = controller.signal;
-    let problem = "无法读取调查材料，请稍后重试。";
+    let problem = "无法读取调查材料，请稍后重试。", lookup;
     try {
-      const { input, history, rootId, imageWithheld, station } = await store.context(job);
+      const { input, history, rootId, imageWithheld, station, previousHistory } = await store.context(job);
       const provider = resolveProvider(input.model, env);
       if (!allowed(uid, env) || unsupported(input, provider)) {
         problem = "所选模型已停用或配置已变更，未转交其他模型。请重新选择后提交。";
         throw new Error();
       }
       // Capture the validated route before yielding to asynchronous material loading.
-      const withheld=protectedDecision(input,classify(input));
+      const objective=classify(input);
+      const withheld=protectedDecision(input,objective);
       if (withheld) return await store.finish(job,{...withheld,requestedModel:input.model,modelLabel:provider.label});
+      const historicalRequest=references.question(input,previousHistory,objective);
+      if (job.historyOnly || historicalRequest.only)
+        return await store.finish(job,references.direct(uid,input,historicalRequest,previousHistory));
+      // The local lookup remains usable when a provider or catalog call fails.
+      // Do not recover references for rejected, sensitive or station requests.
+      let materials;
+      if (!input.stationReview && !input.useBrowserReport && !historicalRequest.blocked)
+        lookup=()=>references.select(uid,input,historicalRequest,{catalog:materials?.catalog,previous:previousHistory});
       let nextUpdate = 0;
       const model = modelTools({ model:input.model, env, signal, onPreview:async text => {
         if (!input.autoSearch || signal.aborted || now() < nextUpdate) return;
@@ -92,7 +108,6 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         return await store.finish(job,{...reply,requestedModel:input.model,model:model.modelId,modelLabel:provider.label});
       }
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
-      let materials;
       try {
         materials = await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
       } catch (error) {
@@ -142,11 +157,25 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
+      // Finalize the independent result first. Private cards are never part
+      // of model input, external queries, source counts or decision evidence.
+      delete result.historyOnly;
+      delete result.historyRef;
+      delete result.historical;
+      if (reply.decision?.ruleIds?.includes("protected") ||
+          result.checks.some(c=>c.status==="restricted" && /受保护|个人隐私|未成年人保护/.test(c.reason)))
+        lookup=undefined;
+      const ref=lookup?.();
+      if (ref) result.historyRef=ref;
+      lookup=undefined;
       problem = "未能完整保存调查证据，本次没有计入新增，请稍后重试。";
       await store.finish(job, result);
     } catch {
       const message = signal.aborted ? "调查超过时间上限，未获得完整结果，请稍后重试。" : problem;
-      await store.finish(job, failure(message, job.model));
+      const result=failure(message, job.model);
+      const ref=lookup?.();
+      if (ref) result.historyRef=ref;
+      await store.finish(job,result);
     } finally {
       clearTimeout(timeout);
       controller.abort();

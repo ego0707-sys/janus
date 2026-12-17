@@ -36,7 +36,8 @@ const canUseReport = (input,parent) => input.useBrowserReport && input.continueR
 // The owner's original history remains intact when switching topics/models.
 function modelHistory(runs, next) {
   // Do not reintroduce a withheld prompt through history on a later topic.
-  runs=runs.filter(r=>!r.input.stationReview && !r.reply?.decision?.ruleIds?.includes("protected"));
+  runs=runs.filter(r=>!r.input.stationReview && !r.historyOnly && !r.reply?.historyOnly &&
+    !r.reply?.decision?.ruleIds?.includes("protected"));
   const allowed = new Set();
   for (const run of runs.slice().reverse()) {
     if (!next?.route || run.input.route !== next.route || run.input.model !== next.model) break;
@@ -127,17 +128,23 @@ function view(t) {
   return { id, title, status, model, progress, updatedAtMs };
 }
 
-function messages(runs) {
+function messages(runs, present) {
   return runs.flatMap(r => {
     const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion,
       hasImage:r.parts > 0 && (!r.input.stationReview || !!r.reply),
       ...(r.input.stationReview ? {stationReview:r.input.stationReview} : {}),
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
-    return r.reply ? [question, { modelLabel, requestedVersion,
-      ...(displayModel && !r.reply.model ? {displayModel} : {}), ...r.reply,
+    if (!r.reply) return [question];
+    // Both live reads and restored history pass this point. Only an authorized
+    // member view may resolve private references. Model history has no presenter.
+    const {historyRef,historyOnly,historical,...answer}=r.reply;
+    return [question, { modelLabel, requestedVersion,
+      ...(displayModel && !answer.model ? {displayModel} : {}), ...answer,
+      ...((r.historyOnly || historyOnly) && present ? {historyOnly:true} : {}),
+      ...(historyRef && present ? present(r.uid,historyRef,historyOnly,answer) : {}),
       ...(r.reply.discovery ? { runId:r.id, feedback:r.feedback || [] } : {}),
-      ...(r.browserReport ? {browserReport:r.browserReport} : {}) }] : [question];
+      ...(r.browserReport ? {browserReport:r.browserReport} : {}) }];
   });
 }
 
@@ -153,7 +160,7 @@ async function putImages(tx, uid, id, images) {
   return count;
 }
 
-function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}) {
+function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, presentHistory, historyOnly, historyScope } = {}) {
   const handoff=createHandoff({db,now,read,hash,isId,notify:notifyHandoff,
     async loadTask(tx,uid,threadId,runId) {
       const run=await read(doc(tx,"runs",runId));
@@ -167,14 +174,16 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
   });
   // Use one monotonic cursor per member. Concurrent updates in the same millisecond
   // must not strand a thread on the boundary between two pages.
-  async function activity(tx, uid, submit) {
+  async function activity(tx, uid, submit, local=false) {
     const ref = doc(tx, "quota", hash(uid));
     const previous = await read(ref);
     const time = now(), day = Math.floor((time + 8 * 3600000) / 86400000);
     const count = previous?.day === day ? previous.count : 0;
-    if (submit && count >= dailyLimit) return null;
+    const historyCount = previous?.day === day ? previous.historyCount || 0 : 0;
+    if (submit && (local ? historyCount : count) >= dailyLimit) return null;
     const at = Math.max(time, (previous?.lastMs || 0) + 1);
-    await ref.set({ day, count:count + Number(submit), lastMs:at });
+    await ref.set({ day, count:count + Number(submit && !local), lastMs:at,
+      historyCount:historyCount + Number(submit && local) });
     return at;
   }
   async function images(uid, run) {
@@ -211,7 +220,8 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     const thread = view(t);
     // Partial output is visible only to this turn's owner, never in the thread list or model history.
     if (!before && t.status === "running" && t.preview) thread.preview = t.preview;
-    return { ok:true, thread, messages:messages(rows), before:rows[0]?.seq > 1 ? rows[0].seq : 0 };
+    return { ok:true, thread, messages:messages(rows,presentHistory), before:rows[0]?.seq > 1 ? rows[0].seq : 0,
+      ...(historyScope ? {historyScope:historyScope(uid)} : {}) };
   }
   async function attachments(uid, id, evidence) {
     if (!isId(id)) return denied;
@@ -246,15 +256,18 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
       if (threadId ? !visible(t,uid) : t || await read(removed(tx,uid,tid))) return denied;
       if (t && running(t)) return { ok:false, error:"busy" };
       const link = {};
+      // Mark local-only prompts before a queued job can fail, time out or
+      // outlive its model route. The question must never enter a later prompt.
+      const local=historyOnly?.(input,t?.historyOnly);
       const follow=t && wantsFollowup(input);
-      if (explicit || follow || (t && addsEvidence(input))) {
+      if (explicit || (!local && (follow || (t && addsEvidence(input))))) {
         const parent = await read(doc(tx, "runs", input.continueRunId || t.runId));
         if (parent?.uid !== uid || parent.threadId !== tid || !parent.reply) return denied;
         if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
         if (input.stationReview && !stationContext(input,parent)) return {ok:false,error:"browser_unavailable"};
         if (input.useBrowserReport && !canUseReport(input,parent)) return {ok:false,error:"browser_unavailable"};
-        if (parent.reply.decision || ((explicit || follow) &&
-            (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId))) {
+        if (!local && !parent.historyOnly && !parent.reply.historyOnly && (parent.reply.decision || ((explicit || follow) &&
+            (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId)))) {
           link.parentId = parent.id;
           link.rootId = parent.rootId || parent.id;
           link.seedIds = parent.seedIds || seedIds(parent.input);
@@ -264,16 +277,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
         }
       }
       if (input.stationReview && link.parentId!==input.continueRunId) return invalid;
-      const at = await activity(tx, uid, true);
+      const at = await activity(tx, uid, true, !!(local && historyScope?.(uid)));
       if (at === null) return { ok:false, error:"quota" };
       if (input.stationReview) await handoff.finish(tx,uid,link.parentId);
       const { images:files, ...question } = input;
       const parts = await putImages(tx, uid, id, files);
       const seq = (t?.seq || 0) + 1;
-      await run.set({ id, threadId:tid, seq, uid, digest, input:question, parts, createdAtMs:at, ...link });
+      const privateTurn=local?{historyOnly:true}:{};
+      await run.set({ id, threadId:tid, seq, uid, digest, input:question, parts, createdAtMs:at, ...link, ...privateTurn });
       const title = t?.title || input.text.slice(0, 38) || input.clueIds.join("、") || "图片线索";
       await current.set({ id:tid, uid, seq, title, model:input.model, status:"queued", progress:"已排队，等待调查",
-        ...(input.stationReview ? {station:true} : {}),
+        ...(input.stationReview ? {station:true} : {}), ...privateTurn,
         updatedAtMs:at, runId:id, leaseUntil:0, token:"" });
       return { ok:true };
     });
@@ -563,6 +577,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff } = {}
     if (current?.id !== job.runId) throw new Error("missing run");
     const input = { ...current.input, images:await images(job.uid, current) };
     const result = { input, history:modelHistory(rows) };
+    const previous=rows.at(-1);
+    if (!current.parentId && (previous?.historyOnly || previous?.reply?.historyOnly))
+      result.previousHistory={only:true,ref:previous.reply?.historyRef};
     if (!current.parentId && input.stationReview) throw Error("missing station task");
     if (!current.parentId) return result;
     const saved = new Map(rows.map(r => [r.id, r]));

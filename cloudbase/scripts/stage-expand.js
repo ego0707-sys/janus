@@ -1,7 +1,7 @@
 "use strict";
 
-// Generate a code-only deployment directory outside the site. No member data,
-// environment files or credentials belong in this directory.
+// The optional member-scoped archive is never inferred from the source tree.
+// Only an explicit offline build may add it, outside the public site.
 const fs = require("node:fs");
 const path = require("node:path");
 const { validateCatalog } = require("../functions/expandAgent/materials");
@@ -11,19 +11,41 @@ const root = path.resolve(__dirname, "../..");
 const fn = path.resolve(__dirname, "../functions/expandAgent");
 const json = file => JSON.parse(fs.readFileSync(path.resolve(root, file)));
 
-function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), domains) {
+function archiveBytes(file,dir) {
+  const source=fs.realpathSync(file);
+  const dest=path.resolve(fs.realpathSync(path.dirname(dir)),path.basename(dir));
+  if ([source,dest].some(p=>p===root || p.startsWith(root+path.sep)) ||
+      fs.statSync(source).size > 8*1024*1024 || fs.statSync(source).mode & 0o077)
+    throw Error("Archive must be private and staged outside the public tree");
+  const content=fs.readFileSync(source),data=JSON.parse(content);
+  const only=(o,keys)=>o && typeof o==="object" && Object.keys(o).every(k=>keys.includes(k));
+  if (!only(data,["version","allowedUids","cards"]) || !/^[0-9a-f]{24}$/.test(data.version) ||
+      !Array.isArray(data.allowedUids) || !data.allowedUids.length ||
+      data.allowedUids.some(uid=>typeof uid!=="string" || !/^[\w.-]{3,128}$/.test(uid)) ||
+      !Array.isArray(data.cards) || !data.cards.length || data.cards.length>5000 ||
+      data.cards.some(c=>!only(c,["id","kind","group","title","summary","terms","topics","limits","evidence","reason","source"]) ||
+        !["report","reject","pending"].includes(c.kind) || !c.id || !c.group || !c.title || !c.summary ||
+        !only(c.source,["title","date","pages","url"]) ||
+        (c.source.url && !/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(c.source.url))))
+    throw Error("Invalid private archive");
+  return content;
+}
+
+function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), domains, knowledgePath) {
+  const archive=knowledgePath && archiveBytes(knowledgePath,dir);
   const {meta, clues} = validateCatalog(json("src/clues.json"), json("update.json"));
   const ids=approvedIds(methods);
   if (!Array.isArray(methods) || ids.length!==methods.length)
     throw Error("Expected an array of distinct, approved procedure IDs");
   if (domains!==undefined) validateDomains(domains);
   fs.mkdirSync(dir, {mode:0o700});
+  if (archive) fs.writeFileSync(path.join(dir,"private-knowledge.json"),archive,{mode:0o600,flag:"wx"});
   if (domains!==undefined) fs.writeFileSync(path.join(dir,"approved-domains.json"),JSON.stringify(domains)+"\n");
   fs.writeFileSync(path.join(dir,"approved-methods.json"),JSON.stringify(ids)+"\n");
   const files = ["adaptive.js","approved-methods.js","caption-region.js","expression-leads.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
     "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
     "intake-policy.js","conclusion.js","execution.js","related.js","work-context.js","work-links.js",
-    "highlights.js","precision.js","browser-review.js","station.js"];
+    "highlights.js","precision.js","browser-review.js","station.js","knowledge.js","history-reference.js"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);
@@ -52,8 +74,9 @@ if (require.main === module) {
   if (media) options.shift();
   const methods=options[0]==="--methods" && options[1] ? json(options.splice(0,2)[1]) : undefined;
   const domains=options[0]==="--domains" && options[1] ? json(options.splice(0,2)[1]) : undefined;
+  const knowledge=options[0]==="--knowledge" && options[1] ? options.splice(0,2)[1] : undefined;
   if (!dir || options.length)
-    throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media] [--methods FILE] [--domains FILE]");
-  console.log(stage(dir,media,methods,domains));
+    throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media] [--methods FILE] [--domains FILE] [--knowledge FILE]");
+  console.log(stage(dir,media,methods,domains,knowledge));
 }
 module.exports = { stage };

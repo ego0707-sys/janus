@@ -21,6 +21,7 @@ qa/
 .tcb/
 cloudbase/functions/*/node_modules/
 cloudbase/functions/expandAgent/approved-domains.json
+private-knowledge.json
 *.secret.json
 serviceAccount*.json
 .env.secret
