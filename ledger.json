@@ -1,11 +1,211 @@
 {
   "schema": 1,
-  "revision": "1ee541b9b9429d3a",
-  "updatedAt": "2026-12-17 11:19 北京时间",
-  "updatedLabel": "12月17日 11:19",
-  "clueCount": 604,
-  "topId": "RAD-564",
+  "revision": "5ec28c57da8f47e8",
+  "updatedAt": "2026-12-17 11:46 北京时间",
+  "updatedLabel": "12月17日 11:46",
+  "clueCount": 620,
+  "topId": "RAD-580",
   "clues": [
+    {
+      "id": "RAD-580",
+      "title": "微博 AI 短剧《打击三非》借彩礼炒作男女对立，评论区延伸种族蔑称",
+      "domainTags": [
+        "性别对立",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借 AI 短剧彩礼叙事挑动性别对立，并带动评论区出现种族贬损与群体对立言论"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-579",
+      "title": "微博多账号以「无限制无违禁词」「随便开🚗」邀请码与私信导流无审核 AI 聊天",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "多账号以「无限制无违禁词」及「开🚗」话术加邀请码返利、私信导流，规模化引流无审核 AI 聊天平台"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-578",
+      "title": "哔哩哔哩 FaceFusion 换脸教程评论区以「敲666」批量引导私信分发",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以评论区「敲666」口令批量分发 AI 换脸软件整合包，并导流私信扩散"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-577",
+      "title": "哔哩哔哩 AI 辅助短剧解说炒作婚恋焦虑，评论区集中挑动性别对立",
+      "domainTags": [
+        "性别对立",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借 AI 辅助短剧解说炒作婚恋焦虑，评论区高赞集中挑动性别对立并污名化婚姻关系"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-576",
+      "title": "知乎专栏发布标注「内容疑似 AI 生成」的虚假卫健委停医保政策谣言",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "以疑似 AI 生成内容冒用卫健委、医保局名义编造停医保与骗补政策谣言博流"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-575",
+      "title": "哔哩哔哩低价售卖境外 AI 接码日抛号与会员成品号并导流站外发卡网",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "站内低价售卖境外 AI 接码日抛号与会员成品号，并绕过平台导流至站外发卡网站"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-574",
+      "title": "知乎 AI 换脸与图生视频问答下以「无限制」「卸甲」暗语钓鱼引流",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以「无限制」「卸甲」等暗语在 AI 换脸与图生视频问答下钓鱼，诱导转私域获取违规工具"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-573",
+      "title": "知乎专栏推广 GPT/Codex-Plus 成品号月卡并演示翻墙，号商自述倒卖接码号",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "公开推广境外大模型成品号月卡并演示翻墙使用，另有号商自述规模化倒卖成品号与日抛接码号"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-572",
+      "title": "快手 AI 数字人「寻找大网红」奉承围猎中老年致老人自报住址姓氏",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以 AI 数字人「寻找大网红」话术奉承围猎中老年，评论区已出现 7 旬用户信以为真并自报住址与姓氏的后果"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "RAD-571",
+      "title": "贴吧 sillytavern吧招揽境外 AI 家庭组合租并租售「过风控」小号",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "有组织招揽境外 AI 账号家庭组合租，并配套租售已绑定手机号与双因素验证的「过风控」小号"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-570",
+      "title": "贴吧 claude吧违规境外 AI API 中转站公开导流与线下客服发卡密",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "公开提供未备案境外大模型 API 中转接入，并以线下客服发卡密方式收费变现"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-569",
+      "title": "哔哩哔哩「可破甲」「无限制」低俗擦边 AI 工作流评论区谐音引流私信与微信",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以「可破甲」「无限制」「突破底线」宣介绕过安全限制的 AI 工作流，并用谐音暗语向私信与微信引流"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-568",
+      "title": "知乎问答下集中推广「无违禁词」违规 AI 聊天平台并外链引流",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借问答集中宣介「无违禁词／无任何限制词」违规 AI 聊天平台，以外链、拆字与微信付费兑换码完成引流变现"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-567",
+      "title": "贴吧同一账号连续发帖售卖境外 AI 会员直充月卡/卡密并导流私信",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "高频发帖兜售境外 AI 会员第三方代充卡密与「掉线包补」，并导流私信完成交易"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-566",
+      "title": "抖音 AI 生成「人的一生不结婚会怎样」晚年剧情及评论区反婚反育聚集",
+      "domainTags": [
+        "AI应用乱象",
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "以 AI 生成短片切入「不结婚晚年」制造极端对照，评论区聚集否定婚姻生育价值、污名化传宗接代的反婚反育话术"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "RAD-565",
+      "title": "贴吧 chatgpt吧评论区教唆「培养好感度」绕过审核诱导 GPT 生成色情图片",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "公开传授通过多轮对话「培养好感度」削弱内容安全护栏、诱导大模型生成色情图片的方法"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-564",
       "title": "抖音作品及评论区现「下毒去吧 我怕坐牢」「我想守寡都想疯了」",

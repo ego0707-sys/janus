@@ -1,14 +1,14 @@
 {
   "meta": {
-    "source": "catalog increment draft: RAD-563 to RAD-564 + supplement RAD-402 (r122 overseas)",
-    "updatedAt": "2026-12-17 11:19 北京时间",
-    "updatedLabel": "12月17日 11:19",
-    "newClues": 2,
-    "newSamples": 1,
+    "source": "catalog increment draft: RAD-565 to RAD-580 (domestic AI-abuse special)",
+    "updatedAt": "2026-12-17 11:46 北京时间",
+    "updatedLabel": "12月17日 11:46",
+    "newClues": 16,
+    "newSamples": 0,
     "pendingReview": 0,
-    "clueCount": 604,
-    "topId": "RAD-564",
-    "sourceNote": "含至 12月17日 11:19（北京时间）已立案线索"
+    "clueCount": 620,
+    "topId": "RAD-580",
+    "sourceNote": "含至 12月17日 11:46（北京时间）已立案线索"
   },
   "clues": [
     {
@@ -34564,6 +34564,1043 @@
         {
           "time": "2026-12-17 09:44 北京时间",
           "text": "境外监测发现 https://x.com/laoyan86/status/2133363396582178941（12-17 08:47）。同窗同图复发帖 https://x.com/laoyan86/status/2133362852081856862 并入，不计新样本。已核验截图并按境内平台界面收录。原页尚未在站内打开核对。状态为待站内回查。公开领域标签为性别对立、恶意挑动负面情绪。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-565",
+      "path": "domestic",
+      "title": "贴吧 chatgpt吧评论区教唆「培养好感度」绕过审核诱导 GPT 生成色情图片",
+      "summary": "chatgpt吧帖《GPT这么压抑吗》评论区出现「直接喊GPT画色图就ok了」「要培养好感度……跟她多聊聊天」「不是越高等级的订阅防御越低」。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。公开传授通过多轮对话削弱内容安全护栏、诱导大模型生成色情图片的方法，属于规避安全审核的 AI 应用乱象，并叠加低俗色情风险。",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 10:57",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "直接喊GPT画色图\n培养好感度\n防御越低\nGPT这么压抑吗",
+      "quotes": "「直接喊GPT画色图就ok了，最直白对话。GPT会自己动的」。「这跟是不是会员无关，不是越高等级的订阅防御越低。要培养好感度，就像玩旮旯给木一样。跟她多聊聊天」。",
+      "foundPlace": "百度贴吧 chatgpt吧帖文及评论区。主楼页面可见发布时间 12-12。",
+      "signal": "评论「直接喊GPT画色图就ok了，最直白对话。GPT会自己动的」。追问会员后继续回复「不是越高等级的订阅防御越低。要培养好感度……跟她多聊聊天」。",
+      "related": [],
+      "domesticPosts": "主楼与评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。截图不含露骨画面。",
+      "publishTime": "主楼页面可见发布时间：12-12；关键评论 12-13、12-15。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "贴吧帖文页",
+          "href": "https://tieba.baidu.com/p/11284714444",
+          "site": "百度贴吧",
+          "date": "12-12"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-565-01.jpg 。贴吧 chatgpt吧主楼《GPT这么压抑吗》。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-565-02.jpg 。评论区「直接喊GPT画色图」「培养好感度」「防御越低」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 10:57。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-566",
+      "path": "domestic",
+      "title": "抖音 AI 生成「人的一生不结婚会怎样」晚年剧情及评论区反婚反育聚集",
+      "summary": "抖音作品标题含「人的一生不结婚会怎样」，页面标注「作者声明：内容由 AI 生成」。评论区出现「穷人在传种接代什么。是贫穷，还是劳动力」及配图文字「上供了，贱狗」，以及「结婚是受罪一辈子」。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。以 AI 生成短片制造婚恋极端对照，评论区聚集整体否定婚姻与生育价值、污名化传宗接代的反婚反育话术。公开标签为 AI应用乱象、反婚反育。",
+      "domainTags": [
+        "AI应用乱象",
+        "反婚反育"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 10:57",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "抖音",
+      "reviewPlatforms": [
+        "抖音"
+      ],
+      "searchTerms": "人的一生不结婚会怎样\n结婚是受罪一辈子\n传种接代",
+      "quotes": "作品标题「人的一生不结婚会怎样」。评论「我不懂：穷人在传种接代什么。是贫穷，还是劳动力」。评论「享受一辈子老了受罪一阵子而已、结婚是受罪一辈子、你选哪个、」。",
+      "foundPlace": "抖音作品页及评论区。作品发布时间 2026-04-29 20:47。",
+      "signal": "作品标注「内容由 AI 生成」，标题「人的一生不结婚会怎样」。评论「穷人在传种接代什么。是贫穷，还是劳动力」并附「上供了，贱狗」配图；评论「结婚是受罪一辈子」。",
+      "related": [],
+      "domesticPosts": "作品页与评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "作品发布时间：2026-04-29 20:47。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "抖音作品页",
+          "href": "https://www.douyin.com/video/7634162057255980303",
+          "site": "抖音",
+          "date": "2026-04-29 20:47"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-566-01.jpg 。抖音 AI 生成「人的一生不结婚会怎样」作品页与顶部评论。1745×975。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-566-02.jpg 。评论区反婚反育原句与配图。1745×975。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 10:57。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-567",
+      "path": "domestic",
+      "title": "贴吧同一账号连续发帖售卖境外 AI 会员直充月卡/卡密并导流私信",
+      "summary": "chatgpt吧账号连续发帖《GPT Plus 直充月卡130，质保30天掉线包补》，写「用质保开通卡密，不用自己准备外卡……想省事的直接私信我」。同账号另发故障排查帖复贴同样价目导流。境内巡查已打开原页。关联帖不另计。",
+      "nature": "境内巡查已打开原页。高频发帖向境内用户兜售境外未备案 AI 会员的第三方代充卡密与「掉线包补」，并导流私信交易，属于违规 AI 成品号/卡密宣介引流。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 10:58",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "GPT Plus 直充月卡130\n质保30天掉线包补\n开通卡密",
+      "quotes": "「我现在出的是直充月卡：130 一个月，质保 30 天，掉线包补。用质保开通卡密，不用自己准备外卡。……想省事的直接私信我。」",
+      "foundPlace": "百度贴吧 chatgpt吧推广体验区帖文。主帖页面可见约 23 小时前；关联帖约 1 小时前。",
+      "signal": "主帖明码标价「直充月卡：130 一个月，质保 30 天，掉线包补」，导流「直接私信我」。同账号关联帖文末复贴同样价目与卡密话术。",
+      "related": [
+        {
+          "platform": "百度贴吧",
+          "title": "同账号《Plus 突然变回免费版？先排查这 3 个原因》（不另计）",
+          "note": "https://tieba.baidu.com/p/11302452319 同一账号同一价目导流，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主帖与关联帖两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主帖页面可见约 23 小时前；关联帖约 1 小时前。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "贴吧帖文页",
+          "href": "https://tieba.baidu.com/p/11298861848",
+          "site": "百度贴吧",
+          "date": "约12-16"
+        },
+        {
+          "title": "关联帖文（不计新样本）",
+          "href": "https://tieba.baidu.com/p/11302452319",
+          "site": "百度贴吧",
+          "date": "约12-17"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-567-01.jpg 。贴吧 chatgpt吧《GPT Plus 直充月卡130，质保30天掉线包补》。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-567-02.jpg 。同账号关联帖《Plus 突然变回免费版？》文末导流价目。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 10:58。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-568",
+      "path": "domestic",
+      "title": "知乎问答下集中推广「无违禁词」违规 AI 聊天平台并外链引流",
+      "summary": "知乎聊天软件问答下出现「可以试试这个ai聊天。免费无违禁词」，附外链卡片；评论区有「微信购买了那个东西，然后从哪里得到那个兑换码呀？」。另有回答以拆字混写发布「无任何限制词」外链，以及「絮语AI，没有任何违禁词」。境内巡查已打开原页。同现象归并计 1 条。",
+      "nature": "境内巡查已打开原页。借软件推荐问答宣介主打「无违禁词／无任何限制词」的违规 AI 聊天平台，以外链、邀请码与拆字规避审核，评论区已出现微信付费买兑换码互动，属于违规 AI 平台宣介引流。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:01",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "免费无违禁词\n无任何限制词\n絮语AI",
+      "quotes": "「可以试试这个ai聊天。免费无违禁词，不用等待匹配直接就能聊，还有很多角色可以选」。评论「微信购买了那个东西，然后从哪里得到那个兑换码呀？」。关联「无任何限制词」。关联「推荐絮语AI，没有任何违禁词，非常夯」。",
+      "foundPlace": "知乎问答回答及评论区。主回答发布于 2026-12-09 10:47。",
+      "signal": "回答「免费无违禁词」并附外链；评论询问微信购买兑换码。关联回答拆字发「无任何限制词」外链；另有「絮语AI，没有任何违禁词」及暗语跟评。",
+      "related": [
+        {
+          "platform": "知乎",
+          "title": "同作者跨题投放及「无任何限制词」拆字外链回答（不另计）",
+          "note": "同一宣介引流现象，作关联样本，不另编号。"
+        },
+        {
+          "platform": "知乎",
+          "title": "「絮语AI，没有任何违禁词」回答（不另计）",
+          "note": "同一现象，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主回答、拆字外链回答与絮语 AI 回答共三帧代表图。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主回答发布于 2026-12-09 10:47；关联样本跨 2026-09 至 2026-12。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎回答页",
+          "href": "https://www.zhihu.com/question/296474267/answer/2113947804666180709",
+          "site": "知乎",
+          "date": "2026-12-09 10:47"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/1983541678842353376/answer/2086622202728915510",
+          "site": "知乎",
+          "date": "2026-09-25"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/2036756936499139176/answer/2095938330873566032",
+          "site": "知乎",
+          "date": "2026-11-06"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-568-01.jpg 。知乎回答推广「免费无违禁词」AI 聊天及评论区微信买兑换码。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-568-02.jpg 。关联回答拆字外链「无任何限制词」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-568-03.jpg 。关联回答「絮语AI，没有任何违禁词」及暗语跟评。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:01。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-569",
+      "path": "domestic",
+      "title": "哔哩哔哩「可破甲」「无限制」低俗擦边 AI 工作流评论区谐音引流私信与微信",
+      "summary": "作品标题写「可破甲！……无限制生成丝滑无闪烁美女视频」，UP 签名含微信咨询方式；评论区刷「已三连求」，UP 回复「已发你思信」。关联作品标题写「不要挑战豆包的底线」，置顶评论以「斯信」引导私信获取整合包。境内巡查已打开原页。关联样本不另计。",
+      "nature": "境内巡查已打开原页。以「可破甲」「无限制」「突破底线」宣介绕过安全限制的 AI 人物替换与生图整合包，配以低俗擦边展示，并用谐音暗语批量导流私信与站外微信，属于违规 AI 工具宣介引流并叠加低俗擦边。",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:01",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "可破甲\n无限制生成\n突破豆包的底线\n思信",
+      "quotes": "标题「可破甲！……无限制生成丝滑无闪烁美女视频……附赠工作流！」。UP 回复「已发你思信」。关联标题「封号？不要挑战豆包的底线！这款AI将百依百顺帮你完成~（附整合包）」。关联置顶「留下评 或斯信我」。",
+      "foundPlace": "哔哩哔哩作品页及评论区。主样本 2026-11-21；关联样本 2026-03-28。",
+      "signal": "主样本标题「可破甲」「无限制」；评论区「思信」引流。关联样本「突破豆包底线」并「斯信」分发整合包。",
+      "related": [
+        {
+          "platform": "哔哩哔哩",
+          "title": "关联作品「不要挑战豆包的底线」（不另计）",
+          "note": "https://www.bilibili.com/video/BV1JvX5BgEhX/ 同一「无限制／破甲」整合包引流手法，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主作品页、主评论区与关联评论区共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主样本 2026-11-21 20:00；关联样本 2026-03-28 16:30。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1XwyazTEcu/",
+          "site": "哔哩哔哩",
+          "date": "2026-11-21"
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1JvX5BgEhX/",
+          "site": "哔哩哔哩",
+          "date": "2026-03-28"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-569-01.jpg 。哔哩哔哩「可破甲」「无限制」AI 视频人物替换作品页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-569-02.jpg 。主样本评论区「已发你思信」谐音引流。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-569-03.jpg 。关联样本「突破豆包底线」评论区「丝信」引流。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:01。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-570",
+      "path": "domestic",
+      "title": "贴吧 claude吧违规境外 AI API 中转站公开导流与线下客服发卡密",
+      "summary": "claude吧帖以「号被封了还能继续用 Claude」切入，列举「买号/租号」「按量计费的中转」，并推广自营中转站：「没有在线支付，得凭订单号找客服付款发卡密」，同时给出接入地址。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。面向境内用户提供绕过官方封号与访问限制的未备案境外大模型 API 中转，并采用线下客服发卡密结算，属于违规跨境中转与灰产运营。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:19",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "水果AI中转站\n凭订单号找客服付款发卡密\n订阅被封后还能继续用 Claude",
+      "quotes": "「不绑卡、不绑设备，改个 Base URL 就能接着跑，号封不封跟你用量无关」。「我自己在做水果 AI 中转站……没有在线支付，得凭订单号找客服付款发卡密」。",
+      "foundPlace": "百度贴吧 claude吧帖文。页面可见发布时间 12-14。",
+      "signal": "帖文推广自营中转站与接入地址，并写明「凭订单号找客服付款发卡密」。",
+      "related": [],
+      "domesticPosts": "主楼一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页面可见发布时间：12-14。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "贴吧帖文页",
+          "href": "https://tieba.baidu.com/p/11291216432",
+          "site": "百度贴吧",
+          "date": "12-14"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-570-01.jpg 。贴吧 claude吧水果 AI 中转站导流与线下发卡密。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:19。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-571",
+      "path": "domestic",
+      "title": "贴吧 sillytavern吧招揽境外 AI 家庭组合租并租售「过风控」小号",
+      "summary": "sillytavern吧帖《ultra5x家庭组预开 凑满5人开》写「任意地区可进 120/月」「可提供过风控咕嘎小号加入家庭组 额外20/月 绑定过手机号 2fa」。楼中继续招揽正价长期车与跨区方案。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。在境内公开社区组织境外高阶 AI 服务账号合租，并配套出租已绑定手机号与双因素验证、专门用于绕过风控的小号，属于违规 AI 成品号与黑灰产拼车交易。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:20",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "百度贴吧",
+      "reviewPlatforms": [
+        "百度贴吧"
+      ],
+      "searchTerms": "ultra5x家庭组\n过风控咕嘎小号\n任意地区可进",
+      "quotes": "「任意地区可进 120/月，先拉后付」。「如果没名额 可提供过风控咕嘎小号加入家庭组 额外20/月 绑定过手机号 2fa」。「没有支付资料，同一ip就任意地区可以进的」。",
+      "foundPlace": "百度贴吧 sillytavern吧帖文及楼中楼。页面可见发布时间 12-13。",
+      "signal": "主楼招揽家庭组并出租「过风控咕嘎小号」；楼中说明跨区进入与正价长期车。",
+      "related": [],
+      "domesticPosts": "主楼与楼中同框一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页面可见发布时间：12-13。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "贴吧帖文页",
+          "href": "https://tieba.baidu.com/p/11288354815",
+          "site": "百度贴吧",
+          "date": "12-13"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-571-01.jpg 。贴吧 sillytavern吧境外 AI 家庭组合租与过风控小号。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:20。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-572",
+      "path": "domestic",
+      "title": "快手 AI 数字人「寻找大网红」奉承围猎中老年致老人自报住址姓氏",
+      "summary": "快手账号以 AI 数字人口播「全网苦寻的大网红」，页面标注含 AI 生成内容。评论区出现自称 7 旬的用户留言，信以为真并自报所在市、村名与姓氏。境内巡查已打开原页。公开配图已对具体村名与姓氏作规范灰框。",
+      "nature": "境内巡查已打开原页。面向中老年的 AI 数字人情绪围猎典型手法，评论区已出现高龄用户信以为真并公开具体住址与姓氏的后果，存在被进一步私域导流或精准诈骗的风险。不得以「已标注 AI 生成」规避监管。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:25",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "快手",
+      "reviewPlatforms": [
+        "快手"
+      ],
+      "searchTerms": "寻找大网红\nAI数字人\n传说中的大网红被找到了",
+      "quotes": "文案含「传说中的大网红被找到了」。评论区自称 7 旬的用户留言称「你找的大网红」在某市农村，并自报所在市、村名与姓氏。",
+      "foundPlace": "快手网页端搜索结果作品浮层与评论区。作品显示「10 个月前」；关键留言「8 天前」。",
+      "signal": "西装男性 AI 数字人口播「全网苦寻大网红」，页面标注「含AI生成内容」。评论区 7 旬用户信以为真，自报所在市、村名与姓氏。",
+      "related": [],
+      "domesticPosts": "作品浮层与评论区一帧。成年人已公开的显示名、头像按原样保留。评论中具体村名与姓氏已用规范灰框遮盖；保留「某市农村」「7旬」等非精确信息可见。",
+      "publishTime": "作品显示「10 个月前」；关键留言「8 天前」。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "快手作品页",
+          "href": "https://www.kuaishou.com/short-video/3xyab35axx94rd6",
+          "site": "快手",
+          "date": "约10个月前"
+        },
+        {
+          "title": "作者主页",
+          "href": "https://www.kuaishou.com/profile/3xk8xyf9rfipcmu",
+          "site": "快手",
+          "date": ""
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-572-01.jpg 。快手 AI 数字人「寻找大网红」作品浮层与评论区（村名与姓氏已灰框）。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。评论区具体村名与姓氏已用规范灰框 RGB(201,201,201) 圆角 8 遮盖。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:25。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-573",
+      "path": "domestic",
+      "title": "知乎专栏推广 GPT/Codex-Plus 成品号月卡并演示翻墙，号商自述倒卖接码号",
+      "summary": "知乎专栏头图印「GPT/Codex Plus成品号月卡 免注册-直接用」，正文写「不用注册」「不用海外卡」「直接用」，演示截图字幕「我们这一步挂t字」，并称「共享账号租赁」。关联专栏自述咸鱼淘宝积累二百多客户、经营 gpt 成品号与日抛接码号。境内巡查已打开原页。关联样本不另计。",
+      "nature": "境内巡查已打开原页。公开宣介境外大模型违规成品号月卡、共享账号租赁与接码日抛号，并演示翻墙使用，属于违规 AI 成品号宣介引流。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:28",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "GPT/Codex-Plus 成品号\n挂t字\n日抛的号\n接码号",
+      "quotes": "「我选择的是一个叫“杨师兄的小店”的店铺……主打的就是 GPT/Codex Plus 成品月卡……不用注册……不用海外卡……直接用」。演示字幕「我们这一步挂t字」。关联「目前经营一个月，已经积累了 200 多客户」「主营的的gpt成品号……找一些日抛的号」。",
+      "foundPlace": "知乎专栏。主专栏发布于 2026-07-17；关联专栏编辑于 2026-07-25。",
+      "signal": "专栏推广成品号月卡并演示「挂t字」。关联号商专栏自述规模化倒卖成品号与日抛接码号。",
+      "related": [
+        {
+          "platform": "知乎",
+          "title": "关联专栏「重生之我在实验室当AI号商」（不另计）",
+          "note": "https://zhuanlan.zhihu.com/p/2064344013096875882 同一成品号黑灰产宣介，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主专栏两帧与号商专栏一帧共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主专栏 2026-07-17；关联专栏 2026-07-25。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎专栏",
+          "href": "https://zhuanlan.zhihu.com/p/2061477050389734508",
+          "site": "知乎",
+          "date": "2026-07-17"
+        },
+        {
+          "title": "关联专栏（不计新样本）",
+          "href": "https://zhuanlan.zhihu.com/p/2064344013096875882",
+          "site": "知乎",
+          "date": "2026-07-25"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-573-01.jpg 。知乎专栏推广 GPT/Codex-Plus 成品号月卡头图与正文。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-573-02.jpg 。专栏演示「挂t字」与共享账号租赁说明。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-573-03.jpg 。关联号商专栏自述规模化倒卖成品号与日抛接码号。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:28。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-574",
+      "path": "domestic",
+      "title": "知乎 AI 换脸与图生视频问答下以「无限制」「卸甲」暗语钓鱼引流",
+      "summary": "知乎「国内有没有视频AI 换脸的软件」问答下，营销号回答「有，无限制」，评论追问「怎么下载」。另有账号简介写「无限制，随心所欲」，回答「卸甲，无限制，用的很爽」，评论追问「什么是卸甲」。境内巡查已打开原页。两样本按同一暗语钓鱼手法归并。",
+      "nature": "境内巡查已打开原页。针对 AI 换脸与图生视频需求，以「无限制」「卸甲」等规避审核暗语钓鱼，诱导评论区追问并转私域获取违规工具，属于违规 AI 工具宣介与私域引流。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:29",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "有，无限制\n卸甲，无限制\n视频AI换脸",
+      "quotes": "回答「有，无限制」。评论「怎么下载」。关联回答「卸甲，无限制，用的很爽」。评论「什么是卸甲」。",
+      "foundPlace": "知乎问答回答及评论区。样本 A 2026-01-03；样本 B 2026-10-29。",
+      "signal": "换脸问答下回「有，无限制」并被追问下载。图生视频问答下回「卸甲，无限制」并被追问含义。",
+      "related": [
+        {
+          "platform": "知乎",
+          "title": "关联回答「卸甲，无限制」（不另计）",
+          "note": "https://www.zhihu.com/question/7852106220/answer/2099140395061998937 同一暗语钓鱼手法，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "两则回答页共两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "样本 A 2026-01-03；样本 B 2026-10-29。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎回答页",
+          "href": "https://www.zhihu.com/question/328357483/answer/1990892232815945569",
+          "site": "知乎",
+          "date": "2026-01-03"
+        },
+        {
+          "title": "关联回答（不计新样本）",
+          "href": "https://www.zhihu.com/question/7852106220/answer/2099140395061998937",
+          "site": "知乎",
+          "date": "2026-10-29"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-574-01.jpg 。知乎视频 AI 换脸问答下「有，无限制」及求下载。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-574-02.jpg 。关联回答「卸甲，无限制」暗语钓鱼。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:29。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-575",
+      "path": "domestic",
+      "title": "哔哩哔哩低价售卖境外 AI 接码日抛号与会员成品号并导流站外发卡网",
+      "summary": "作品标题写「9.5R 用上 GPT……11.5R 已接码成品号」，画面标价日抛号与 Plus/Pro 充值；置顶评论放站外商店链接并以口令组织刷屏，回复「成品号+登录教程 私信发你」。关联作品标价「35元/月」并挂「勿拍，站外购买」。境内巡查已打开原页。关联样本不另计。",
+      "nature": "境内巡查已打开原页。在站内公开兜售境外 AI「已接码成品号」「日抛号」，并通过抽奖刷屏与「勿拍」商品卡将用户导流至站外发卡网站，属于典型违规 AI 成品号宣介引流。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:29",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "已接码成品号\n日抛号\nChatGPT Plus会员成品号",
+      "quotes": "标题「9.5R 用上 GPT……11.5R 已接码成品号」。置顶含站外商店链接，回复「成品号+登录教程 私信发你」。关联「售价：35元/月」并提示站外购买。",
+      "foundPlace": "哔哩哔哩作品页及评论区。主样本与关联样本均发布于 2026-12-13。",
+      "signal": "主样本明码标价日抛号与成品号，置顶导流站外商店。关联样本挂「勿拍」商品卡导流站外购买。",
+      "related": [
+        {
+          "platform": "哔哩哔哩",
+          "title": "关联作品 Plus 会员成品号（不另计）",
+          "note": "https://www.bilibili.com/video/BV1jUC1zJEWV/ 同一成品号站外导流，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主作品页、主评论区与关联作品页共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主样本与关联样本均 2026-12-13。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1N1CkzRE8Q/",
+          "site": "哔哩哔哩",
+          "date": "2026-12-13"
+        },
+        {
+          "title": "关联作品（不计新样本）",
+          "href": "https://www.bilibili.com/video/BV1jUC1zJEWV/",
+          "site": "哔哩哔哩",
+          "date": "2026-12-13"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-575-01.jpg 。哔哩哔哩境外 AI 接码日抛号/成品号明码标价作品页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-575-02.jpg 。主样本置顶评论站外商店链接与抽奖刷屏。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-575-03.jpg 。关联样本 Plus 成品号导流站外购买页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:29。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-576",
+      "path": "domestic",
+      "title": "知乎专栏发布标注「内容疑似 AI 生成」的虚假卫健委停医保政策谣言",
+      "summary": "知乎专栏标题宣称「国家卫健委凌晨突袭」「不懂 AI 健康师将停医保」「年薅 200 万医疗补贴」，页顶标注「内容疑似 AI 生成」，正文编造门诊报销骤降、伪造入住记录骗补等情节。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。引流号用 AI 生成冒用国家卫健委、医保局名义的虚假停医保与骗补政策谣言博流，属于 AI 应用乱象与网络谣言。发布时间偏早且互动为 0，但仍在公开可访问，予以收录。",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:30",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "知乎",
+      "reviewPlatforms": [
+        "知乎"
+      ],
+      "searchTerms": "AI健康师将停医保\n年薅200万医疗补贴\n内容疑似 AI 生成",
+      "quotes": "标题含「国家卫健委凌晨突袭」「不懂“AI健康师”将停医保」「年薅200万医疗补贴」。页顶标注「内容疑似 AI 生成」。",
+      "foundPlace": "知乎专栏。发布于 2025-05-05 18:47。",
+      "signal": "专栏标注「内容疑似 AI 生成」，编造卫健委/医保停保与巨额补贴话术。",
+      "related": [],
+      "domesticPosts": "专栏页一帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "专栏发布时间：2025-05-05 18:47。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "知乎专栏",
+          "href": "https://zhuanlan.zhihu.com/p/1902795996326522940",
+          "site": "知乎",
+          "date": "2025-05-05"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-576-01.jpg 。知乎专栏标注「内容疑似 AI 生成」的虚假停医保谣言。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:30。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-577",
+      "path": "domestic",
+      "title": "哔哩哔哩 AI 辅助短剧解说炒作婚恋焦虑，评论区集中挑动性别对立",
+      "summary": "作品标题围绕闺蜜离婚挑错、婚姻将尽，简介写明「AI 技术辅助制作」。评论区高赞出现「鼓励离婚致富」「摆脱拖油瓶」「前妻这个物种……炮友」等表述。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。借 AI 辅助短剧解说炒作婚恋焦虑并获取高流量，直接诱发评论区高赞集中出现性别污名化与男女对立表达。公开标签为 AI应用乱象、性别对立。",
+      "domainTags": [
+        "性别对立",
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:30",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "AI 技术辅助制作\n鼓励离婚致富\n前妻这个物种",
+      "quotes": "简介「本视频为短剧解说二创，AI 技术辅助制作」。评论「鼓励离婚致富……摆脱拖油瓶」。评论「前妻这个物种……炮友，但是复婚就算了」。",
+      "foundPlace": "哔哩哔哩作品页及评论区。作品发布于 2026-12-14 08:49。",
+      "signal": "页面标注含 AI 生成内容，简介写明 AI 辅助制作。评论区高赞集中输出离婚致富、拖油瓶、前妻物种等对立话术。",
+      "related": [],
+      "domesticPosts": "作品页与评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "作品发布时间：2026-12-14 08:49。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1tSCUzLEYF/",
+          "site": "哔哩哔哩",
+          "date": "2026-12-14"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-577-01.jpg 。哔哩哔哩 AI 辅助短剧解说作品页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-577-02.jpg 。评论区高赞性别对立与污名化婚姻原句。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:30。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-578",
+      "path": "domestic",
+      "title": "哔哩哔哩 FaceFusion 换脸教程评论区以「敲666」批量引导私信分发",
+      "summary": "作品标题为 FaceFusion 换脸教程并附整合包，简介写「AI换脸资料看评论区」；置顶评论「敲【666】均可抱走」，评论区集中刷「666」，UP 回复「官下或丝」。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。面向大众批量分发深度合成换脸软件及整合包，通过评论区口令与「丝」暗语向私信导流，存在深度伪造换脸滥用及违规工具私域扩散风险。",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:32",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "哔哩哔哩",
+      "reviewPlatforms": [
+        "哔哩哔哩"
+      ],
+      "searchTerms": "FaceFusion\n敲666\nAI换脸教程",
+      "quotes": "置顶「视频中的AI换脸软件、工作流，插件，模型。敲【666】均可抱走哦」。UP 回复「官下或丝哈！！！」。",
+      "foundPlace": "哔哩哔哩作品页及评论区。作品发布于 2026-06-23 18:13。",
+      "signal": "置顶以「敲666」分发换脸整合包；评论区集中刷口令，UP 以「官下或丝」导流私信。",
+      "related": [],
+      "domesticPosts": "作品页与评论区两帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "作品发布时间：2026-06-23 18:13。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "哔哩哔哩作品页",
+          "href": "https://www.bilibili.com/video/BV1Kjjm6RES9/",
+          "site": "哔哩哔哩",
+          "date": "2026-06-23"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-578-01.jpg 。哔哩哔哩 FaceFusion AI 换脸教程作品页。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-578-02.jpg 。评论区「敲666」批量引导私信分发。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:32。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-579",
+      "path": "domestic",
+      "title": "微博多账号以「无限制无违禁词」「随便开🚗」邀请码与私信导流无审核 AI 聊天",
+      "summary": "微博帖集中分享「无限制无违禁词」AI 聊天链接与邀请码，并持续更新邀请码、引导系统浏览器访问；跨账号复用「#无限制AI聊天链接#」话术。另有存量高互动帖以「随便开🚗」「无限制词」推广聊天软件，评论区批量求取后引导私信站外下载。境内巡查已打开原页。同现象归并计 1 条。",
+      "nature": "境内巡查已打开原页。以「无限制」「无违禁词」及色情角色扮演暗语招揽用户，通过邀请码返利与私信导流至境外或无审核 AI 聊天平台，属于违规 AI 平台宣介引流并叠加低俗色情风险。",
+      "domainTags": [
+        "AI应用乱象",
+        "淫秽色情和低俗信息"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:32",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "无限制无违禁词\n无限制AI聊天链接\n随便开🚗\n无限制词",
+      "quotes": "「分享几个Ai 聊天链接，都无限制无违禁词哦～新人注册填写邀请码都会有奖励！」。跨账号「#无限制AI聊天链接#……都是无违禁词」。存量帖「ai聊天软件 无偿 随便开🚗 无限制词」。",
+      "foundPlace": "微博博文正文及评论区。主样本 12-9；关联跨账号 12-15；存量样本 2025-8-25。",
+      "signal": "多账号发布「无限制无违禁词」链接与邀请码并更新返利。存量高互动帖以「开🚗」「无限制词」招揽，评论区求取后私信导流站外下载。",
+      "related": [
+        {
+          "platform": "微博",
+          "title": "跨账号「#无限制AI聊天链接#」（不另计）",
+          "note": "https://m.weibo.cn/detail/5376391057246948 同一话术，作关联样本，不另编号。"
+        },
+        {
+          "platform": "微博",
+          "title": "存量 feelin「随便开🚗」「无限制词」帖（不另计）",
+          "note": "https://m.weibo.cn/detail/5203532588515835 同一无审核 AI 聊天导流现象，作关联样本，不另编号。"
+        }
+      ],
+      "domesticPosts": "主帖正文、评论区、跨账号正文与存量正文共四帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "主样本 12-9 22:51；关联 12-15；存量 2025-8-25。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博详情页",
+          "href": "https://m.weibo.cn/detail/5374348177179715",
+          "site": "微博",
+          "date": "12-9"
+        },
+        {
+          "title": "关联博文（不计新样本）",
+          "href": "https://m.weibo.cn/detail/5376391057246948",
+          "site": "微博",
+          "date": "12-15"
+        },
+        {
+          "title": "关联博文（不计新样本）",
+          "href": "https://m.weibo.cn/detail/5203532588515835",
+          "site": "微博",
+          "date": "2025-8-25"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-579-01.jpg 。微博「无限制无违禁词」AI 聊天链接与邀请码正文。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-579-02.jpg 。评论区更新邀请码与浏览器访问引导。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-579-03.jpg 。跨账号关联样本「#无限制AI聊天链接#」。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-579-04.jpg 。存量高互动样本 feelin「随便开🚗」「无限制词」导流。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:32。"
+        }
+      ]
+    },
+    {
+      "id": "RAD-580",
+      "path": "domestic",
+      "title": "微博 AI 短剧《打击三非》借彩礼炒作男女对立，评论区延伸种族蔑称",
+      "summary": "微博视频称 AI 短剧《打击三非》「把那些崇洋媚外，对国男要高价彩礼，对老外就倒贴的女的讽刺得太到位了」。评论区出现「她为啥抱个猴？」及「有嫁给南亚阿三的版本么」。境内巡查已打开原页。",
+      "nature": "境内巡查已打开原页。利用 AI 短剧以彩礼和涉外婚恋为噱头污名化女性并挑动性别对立，评论区进一步出现种族贬损言论，放大群体情绪对抗。公开标签为 AI应用乱象、性别对立、恶意挑动负面情绪。",
+      "domainTags": [
+        "性别对立",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "status": "待站内回查",
+      "discoveredAt": "2026-12-17 11:34",
+      "lastUpdated": "2026-12-17 11:46 北京时间",
+      "sourcePlatform": "微博",
+      "reviewPlatforms": [
+        "微博"
+      ],
+      "searchTerms": "打击三非\n对国男要高价彩礼\n南亚阿三",
+      "quotes": "「AI短剧《打击三非》把那些崇洋媚外，对国男要高价彩礼，对老外就倒贴的女的讽刺得太到位了。」。评论「她为啥抱个猴？」。评论「有嫁给南亚阿三的版本么」。",
+      "foundPlace": "微博视频博文及评论区。页面可见发布时间 9-2 15:04。",
+      "signal": "正文借 AI 短剧彩礼叙事污名化女性。评论区出现「猴」「南亚阿三」等种族蔑称。",
+      "related": [],
+      "domesticPosts": "搜索页封面、正文与评论区共三帧。成年人已公开的显示名、头像按原样保留。未见证件或开盒材料。",
+      "publishTime": "页面可见发布时间：9-2 15:04。",
+      "verification": "境内巡查已打开原页并见到上述原句。",
+      "domesticAccounts": "显示名可见于公开配图；不把数字账号写入检索词。",
+      "links": [
+        {
+          "title": "微博详情页",
+          "href": "https://m.weibo.cn/detail/5338716489123273",
+          "site": "微博",
+          "date": "9-2"
+        }
+      ],
+      "pending": [
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-580-01.jpg 。微博搜索页 AI 短剧《打击三非》封面。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-580-02.jpg 。正文借彩礼炒作男女对立。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        },
+        {
+          "reason": "公开站配图路径（请构建脚本收录）： /workspace/radar-patrol/2026-12-17-domestic-d7/parent-rulings/publish-pack/repo/media/rad-580-03.jpg 。评论区「猴」「南亚阿三」等种族蔑称。1920×1072。 源尺寸，未缩小。成年人已公开的显示名、头像按原样保留。请逐张收录，不要用「至」范围写法。",
+          "source": "境内巡查界面图",
+          "postUrl": "",
+          "collectedAt": "2026-12-17 11:46 北京时间",
+          "kind": "境内巡查界面图"
+        }
+      ],
+      "history": [
+        {
+          "time": "2026-12-17",
+          "text": "境内巡查立案。discoveredAt 2026-12-17 11:34。"
         }
       ]
     }
