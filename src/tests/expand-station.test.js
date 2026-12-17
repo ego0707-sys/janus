@@ -67,7 +67,7 @@ test("只发送逐图确认的截图及各自长链，原模型原对话执行�
     if (e.action==="get" && submitted) return {ok:true,thread,messages:[question,reply,uploaded,reviewed]};
   }});
   p.draft("正在写的另一段话");
-  assert.match(p.transcript(),/巡查截图.*带回结果.*换设备继续/s);
+  assert.match(p.transcript(),/<header>.*换设备继续<\/button><\/header>.*巡查截图.*带回结果.*更多核查方式/s);
   p.act("browser-station",runId);
   assert.equal(p.el("ex-collect-manual").hidden,true);
   p.el("ex-collect-text").value="其他摘录";

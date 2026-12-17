@@ -115,9 +115,22 @@ function resolveObjective(input,objective,plan) {
 }
 
 function searchIntent(text,request,selected,input) {
+  // A single quoted phrase plus an explicit question about *reuse* is a
+  // lookup even without the verb 搜. Don't infer a target from the quotation
+  // itself, an example, a comparison or a request for alternative wording.
+  const reuse=extractQuotes(text).length===1 && !trace.test(request) &&
+    !/(?:含义|解读|意思|举例|示范|设计|编写|教学|不要|不许|不用|禁止|请勿|无需|只想了解|(?:其他|别的|不同|类似)的?(?:文案|表述|表达|话术|说法)|改写|变体|改图)/.test(request) &&
+    /(?:还有哪些|还有什么|哪些|还有谁|有没有|找一?找|帮我找|帮忙找|查一?查|搜|找出|想找|寻找|找同款|谁也|谁还)/.test(request) &&
+    /同款|同一句|同样的?(?:话|句子|配文|文案)|相同的?(?:话|句子|文案|配文)|一模一样|原句|这句(?:话)?|(?:视频|帖子|作品|还?有谁|谁还).{0,6}(?:用了|在用|用过|引用|出现过|也说)/.test(request);
   const broad = /(?:跨平台|多个平台|其他平台|其它平台|全网).{0,14}(?:扩线|追查|查找|找找|变体|转述|转发|转载|怎么传)|(?:扩线|追查|查找).{0,8}(?:跨平台|其他平台|其它平台)/.test(request);
-  const expanding = !restricted.test(request) && (alternatives.test(request) || broad);
-  if (input && input.web!==false && contextualRequest(request) && !offlineOnly(text) && hasSeed(input,text,selected) &&
+  // Move from one work to another with the same interaction, even when the
+  // objects differ (songs, articles, clips, etc.). A known phrase remains
+  // exact and questions about meaning alone do not request new works.
+  const acrossWorks=!reuse && /(?:还有哪些|还有什么|哪些其他|还(?:有没|能找[到出])有?|找找其他|再查其他).{0,16}(?:歌[曲单]?|曲目|配乐|视频|作品|短片|文章|帖[子文]|图文|直播|节目|话题|音频)/.test(request) &&
+    /评论|留言|回复|跟帖|同类|同样|类似|配乐|混剪|改编|引用|相似/.test(request) &&
+    !/举例|如何|解释|请教|写一段|是什么意思|分析一下/.test(request) && contextualRequest(request);
+  const expanding = !restricted.test(request) && (alternatives.test(request) || broad || acrossWorks);
+  if (!reuse && input && input.web!==false && contextualRequest(request) && !offlineOnly(text) && hasSeed(input,text,selected) &&
       ((inquiry.test(request) || /看看|看下/.test(request)) && similar.test(request) ||
         /^(?:同类样本|类似的|同类作品)[!。?]*$/.test(request)))
     return {intent:"explore"};
@@ -127,7 +140,7 @@ function searchIntent(text,request,selected,input) {
       (input?.useBrowserReport===true && input.browserCandidates?.length && contextualRequest(request) &&
         /继续|追查|扩线|接着/.test(request) && !directTrace.test(request)))
     return {intent:"explore"};
-  if (lookup.test(request) && !negative.test(request) &&
+  if ((lookup.test(request) || reuse) && !negative.test(request) &&
       !/https?:\/\/|(?:截图|图片|照片|链接).{0,8}(?:核对|溯源|查找|原帖)/i.test(text)) {
     const fromSeed = /(?:用|拿|按|根据|以|这条|所选).{0,25}(?:原话|原句|原文|文案|这句话)/u.test(request) &&
       !/(?:不要|不用|忽略|排除|不看|不查|不准|不参考).{0,8}(?:目录|原话|原句|原文)/.test(request);

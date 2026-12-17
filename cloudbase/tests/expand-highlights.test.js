@@ -180,3 +180,40 @@ test("末轮才出现完整证据时只延长一次精查，8 词 12 页封顶�
   assert.equal(reply.stats.verified,0);
   assert.equal(reply.highlights[0].text,caption);
 });
+
+test("查评论只读到重复的作品名时留核查记录，有同页评论、正文线索或受限的页面分别保留",async()=>{
+  const title="城市艺术周木偶剧展播";
+  const evidence="展览的最后一场演出邀请观众一起配音";
+  const quote="下一次我想替木偶讲一段外婆的故事";
+  const {reply}=await run({input:{text:"找找其他评论区互动",images:[],clueIds:[]},
+    search:({round})=>round===1?[1,2,3,4].map(n=>({url:work(n)})):[],
+    inspect:({url})=>url===work(4)?{status:"restricted",reason:"登录后可读"}:
+      {title:title+" - 剧场",text:url===work(3)?evidence:title,comments:url===work(2)?quote:""},
+    assess:({pages})=>({queries:[],findings:pages.map(p=>finding(p.url,{surface:"work",evidence:p.text,
+      reason:"作品原文仍待复核",commentEvidence:p.comments,imageText:""}))})});
+  assert.equal(reply.stats.verified,0);
+  assert.ok(!reply.sources.some(s=>s.url===work(1)));
+  assert.ok(reply.checks.some(c=>c.query===work(1) && c.status==="miss" && /评论原话/.test(c.reason)));
+  assert.ok(reply.sources.some(s=>s.url===work(2) && s.evidence.includes(quote)));
+  assert.ok(reply.sources.some(s=>s.url===work(3) && s.evidence.includes(evidence)));
+  assert.ok(reply.checks.some(c=>c.query===work(4) && c.status==="restricted"));
+});
+
+test("报道中只有旧原话或局部画面说明加泛赞时不列为新配字，具体新配字仍可追查",async()=>{
+  const neutral="社区手工艺人集市开张\n真的好热闹呀";
+  for (const [words,keep] of [[neutral,false],[original,false],[caption,true]]) {
+    const {reply}=await run({
+      inspect:()=>({...primary,additionalImages:[photo(2)]}),
+      assess:({pages})=>({queries:[],findings:pages.map(p=>finding(p.url,{evidence:article,imageText:original}))}),
+      read:({image,verify})=>({imageText:image===primary.image?original:words,change:"caption",incomplete:!!verify})
+    });
+    assert.equal(reply.stats.pending,Number(keep),words);
+    assert.equal(reply.stats.verified,0);
+    if(keep) assert.equal(reply.highlights[0].text,caption);
+    else {
+      assert.deepEqual(reply.highlights,[]);
+      assert.ok(reply.checks.some(c=>c.query===page(1) && c.status==="miss"));
+      assert.doesNotMatch(reply.text,/社区手工艺人/);
+    }
+  }
+});

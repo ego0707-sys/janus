@@ -209,8 +209,24 @@ function methodSkill(skill) {
 }
 
 async function publishedSkills(db) {
-  const { data } = await db.collection("experience_skills").where({ status: "published" })
-    .orderBy("confirmedAtMs", "desc").limit(50).get();
-  return data.filter(s => s.status === "published").map(methodSkill).filter(Boolean);
+  // Page before ranking. Recency may break ties but must not exclude older
+  // procedures. Never fetch author details, posts or conversations here.
+  const methods=[],seen=new Set(),size=50;
+  for(let offset=0;;) {
+    let query=db.collection("experience_skills").where({status:"published"})
+      .orderBy("confirmedAtMs","desc").orderBy("_id","asc");
+    if(offset)query=query.skip(offset);
+    const {data}=await query.field({_id:true,status:true,name:true,description:true,markdown:true}).limit(size).get();
+    const count=seen.size;
+    for (const row of data) {
+      if(seen.has(row._id) || row.status!=="published") continue;
+      seen.add(row._id);
+      const method=methodSkill(row);
+      if(method)methods.push(method);
+    }
+    if(data.length<size || count===seen.size)break;
+    offset+=data.length;
+  }
+  return methods;
 }
 module.exports = { readInput, loadCatalog, publishedSkills, validateCatalog, offlineOnly, methodSkill, imageSize, mentionedClues };

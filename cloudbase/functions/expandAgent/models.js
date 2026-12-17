@@ -12,6 +12,7 @@ const { validWork, textOnly } = require("./browser");
 const { classify, canInferExplore, strategy, skipComments } = require("./planning");
 const {normalizeWorkContext}=require("./work-context");
 const intake = require("./intake-policy");
+const {instructions:guidanceInstructions}=require("./evidence-guidance");
 
 const str = { type: "string" }, bool = { type: "boolean" };
 const array = (items = str) => ({ type: "array", items });
@@ -669,6 +670,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         data.catalog=data.catalog.filter(c=>data.clueIds.includes(c.id));
       }
       const explore = discover && data.web && data.objective?.intent==="explore";
+      if (explore && args.publicWorks?.length) data.knownPublicWorks=args.publicWorks;
       const infer = discover && data.web && canInferExplore(args.input,data.objective);
       const result = await request("plan", data, {
         schema:infer ? inferredPlan : explore ? eventPlan : discover ? discoveryPlan : auto ? autoPlanSchema : planSchema,
@@ -683,7 +685,9 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           (textOnly(args.input) ? "\n用户限定只看文字。只查文字内容，不查找或分析图片、图中文字和改图，requireImages=false。" : "") +
           (args.input.catalogUnavailable ? "\n本轮无法读取目录。只回答可以根据已提供材料独立解答的问题，不推测目录的内容、收录状况或新增数量。" :
             args.input.catalogSnapshotOnly ? "\n目录为发布时的历史快照，不能断言当前的收录状况、最新情况或新增数量。" : "") +
-          (args.objective?.decision ? "\n"+intake.forPlanning : ""),
+          (args.objective?.decision ? "\n"+intake.forPlanning : "") +
+          (scoped ? "" : guidanceInstructions(args.guidance,"plan")) +
+          (data.knownPublicWorks ? "\nknownPublicWorks 是已知公开作品名，供定位起点，不代表已证实相关，不能当作新增。先从中抽一两部，用具体作品名和本题场景定位使用它的公开作品，沿实际同页证据寻找其他作品。保留至少一条查其他作品的方向。不要拿泛题材或旧曲目的单独录音代替本题要求的使用场景。":""),
         images:textOnly(args.input) ? [] : rows(args.input.images).slice(0,3), tokens:auto ? 5000 : 3000
       });
       const expanded = explore || result.explore===true;
@@ -706,11 +710,12 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       if (scoped) result.matches = result.matches.filter(m => data.catalog.some(c => c.id === m.id));
       return result;
     },
-    async finalize({data,images=[],decision}) {
+    async finalize({data,images=[],decision,guidance}) {
       return request(decision ? "intake" : "conclusion",data,{
         images,schema:decision ? intakeDecision : synthesis,tokens:1600,limit:18000,
-        instructions:decision ? intake.forDecision :
-          "根据问题挑选可直接回答用户的证据，按重要性排序最多三条。picks 的 ref 使用对应证据编号，quote 逐字摘录该条 excerpt 中最有用的连续原话，4 至 70 字。没有证据则留空。gap 只选尚无法确定且用户关心的内容，original 为原帖，image 为图内文字，comments 为评论互动，distinct 为其他独立样本，none 为无。不要把转述当原帖。"
+        instructions:(decision ? intake.forDecision :
+          "根据问题挑选可直接回答用户的证据，按重要性排序最多三条。picks 的 ref 使用对应证据编号，quote 逐字摘录该条 excerpt 中最有用的连续原话，4 至 70 字。没有证据则留空。gap 只选尚无法确定且用户关心的内容，original 为原帖，image 为图内文字，comments 为评论互动，distinct 为其他独立样本，none 为无。不要把转述当原帖。") +
+          guidanceInstructions(guidance,"finalize")
       });
     },
     async checkSurface({image}) {
@@ -786,7 +791,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           (variant ? "\n" + variantReview : "") + (visual ? "\n" + visualReview : "") +
           (visual ? "\n每页查看 imageIndexes 中的所有图，sourceImageIndex 填最贴合任务的一张图的全局编号，只能从本页列表选择。后续所有图字、画面判断只取这张图，禁止混用相邻页、种子或外部配文。无可用图填 0，图字留空。" : "") +
           (compare ? "\n逐页对照所选图和种子。imageComparison.seedIndex 填最相关的种子编号 1 至 seedImageCount，无法对应时填 0。比较主体相对位置、姿态、固定背景与构图。same 仅指同一画面。variant 需至少两处独特的构图对应，且有可见的重新绘制（edit=redraw）、重新配字（caption）或裁剪拼接（layout），在 reason 写出可核对的对应和改动。仅同场景的其他帧填 frame，不能据此判为绘制改图。不同画面填 different，无法分辨填 uncertain，确认未改填 none。仅 same 可填 imageMatch=true。配图不能证明原发身份。" : "") +
-          (data.browserEvidence ? "\n" + browserRules : ""),
+          (data.browserEvidence ? "\n" + browserRules : "") + guidanceInstructions(args.guidance,"assess"),
         images, tokens:4800
       });
       const byUrl = new Map(pages.map(page => [page.url, page]));

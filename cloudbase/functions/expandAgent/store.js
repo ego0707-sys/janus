@@ -3,6 +3,7 @@
 const { createHash, randomUUID } = require("node:crypto");
 const {cleanReport,browserEvidence} = require("./browser");
 const {createHandoff} = require("./handoff");
+const {createSkillLoop}=require("./skill-loop");
 const {stationContext}=require("./station");
 const { wantsFollowup, addsEvidence, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
@@ -165,6 +166,18 @@ async function putImages(tx, uid, id, images) {
 }
 
 function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, presentHistory, recoverHistory, historyOnly, historyScope } = {}) {
+  const loop=createSkillLoop({db,now,read});
+  // Only process committed evidence, outside the user's transaction. A
+  // secondary write failure must never turn a completed task into a retry.
+  async function observe(id) {
+    try { await loop.observe(id); }
+    catch { console.warn("expandAgent: skill observation deferred"); }
+  }
+  async function sweepSkills() {
+    if(Math.floor(now()/60000)%60!==0)return;
+    try { await loop.sweep(); }
+    catch { console.warn("expandAgent: skill review deferred"); }
+  }
   const handoff=createHandoff({db,now,read,hash,isId,notify:notifyHandoff,
     async loadTask(tx,uid,threadId,runId) {
       const run=await read(doc(tx,"runs",runId));
@@ -421,7 +434,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     if (!isId(threadId) || !isId(runId) || !validIndex(index) ||
         !["keep","exclude","clear"].includes(decision) || typeof reason !== "string" ||
         reason.length > 300 || (decision !== "clear" && !reason.trim())) return invalid;
-    return db.runTransaction(async tx => {
+    const saved=await db.runTransaction(async tx => {
       const t = await read(doc(tx,"threads",threadId));
       if (!visible(t,uid)) return denied;
       const ref = doc(tx,"runs",runId), run = await read(ref);
@@ -438,6 +451,8 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       await notebook(tx,uid).set({ uid, entries:entries.slice(0,50) });
       return {ok:true, feedback};
     });
+    if(saved.ok)await observe(runId);
+    return saved;
   }
 
   // User-supplied local readings are separate from the cloud's verified findings.
@@ -541,7 +556,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       if (!saved.expressionLeads.length) delete saved.expressionLeads;
     }
     if (Buffer.byteLength(JSON.stringify(saved)) > 90000) throw new Error("reply limit");
-    return db.runTransaction(async tx => {
+    const committed=await db.runTransaction(async tx => {
       const ref = doc(tx, "threads", job.id), t = await read(ref);
       if (t?.token !== job.token || t.runId !== job.runId || t.uid !== job.uid) return false;
       const at = await activity(tx, t.uid, false);
@@ -574,6 +589,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
         progress:"", preview:"", token:"", leaseUntil:0 });
       return true;
     });
+    if(committed && !job.historyOnly && !reply.historyOnly && reply.kind==="reply" && reply.discovery)
+      await observe(job.runId);
+    return committed;
   }
   async function context(job) {
     const rows = await runs(job.uid, job);
@@ -646,7 +664,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     return null;
   }
   return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport,
-    renameThread, deleteThread, resumeDeletion,
+    renameThread, deleteThread, resumeDeletion, sweepSkills,
     handoff:handoff.dispatch };
 }
 module.exports = { createStore, read, hash, isId };

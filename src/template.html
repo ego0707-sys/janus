@@ -2053,16 +2053,17 @@
     .ex-shell a { color: #5f4233; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #98796594; }
     .ex-shell a:hover { color: var(--accent); }
     .ex-reply-head { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; line-height: 1.5; }
-    .ex-reply-head .ex-art { flex: none; width: 32px; height: 32px; background-size: 318% auto; background-position: 45% 17%; border-radius: 50%; }
-    .ex-reply-head strong { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+    .ex-reply-head .ex-art { flex: none; width: 26px; height: 26px; background-size: 318% auto; background-position: 45% 17%; border-radius: 50%; }
+    .ex-reply-head b { flex:none; font-weight:600; font-size:14px; }
+    .ex-reply-head strong { font-weight: 450; font-size: 13px; overflow-wrap: anywhere; color:var(--muted); border-left:1px solid var(--rule); padding-left:10px; }
     .ex-progress { margin: 4px 0 0 3px; }
     .ex-progress::before {
       content: ""; display: inline-block; vertical-align: middle; margin-right: 9px;
-      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      width: 15px; height: 15px; border-radius: 50%; border:2px solid var(--rule); border-top-color:var(--accent);
     }
     @media (prefers-reduced-motion: no-preference) {
-      .ex-progress::before { animation: ex-pulse 1.3s ease-in-out infinite alternate; }
-      @keyframes ex-pulse { from { opacity: .25; } to { opacity: .95; } }
+      .ex-progress::before { animation: ex-turn-wheel 1s linear infinite; }
+      @keyframes ex-turn-wheel { to { transform:rotate(360deg); } }
     }
     .ex-markdown { font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
     .ex-markdown > * + * { margin-top: .9em; }
@@ -2100,16 +2101,14 @@
     .ex-headline { margin-bottom: 9px; font-size: 18px; font-weight: 650; line-height: 1.6; }
     .ex-turn details { margin-top: 12px; }
     .ex-turn summary { cursor: pointer; color: #524d47; font-size: 14px; font-weight: 550; }
-    .ex-historical {
-      margin:16px 0; padding:13px 16px; border:1px solid var(--rule); border-radius:14px;
-      background:#faf8f3; font-size:14px; line-height:1.6; overflow-wrap:anywhere;
-    }
-    .ex-historical h3 { font-size:16px; font-weight:600; }
-    .ex-historical h3 span { margin-left:9px; color:#72685e; font-size:13px; font-weight:400; }
+    .ex-historical { margin:14px 0; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+    .ex-historical .ex-abstract { white-space:pre-line; }
+    .ex-historical .ex-archive-body { margin-top:6px; padding:12px 15px; border:1px solid var(--rule); border-radius:12px; background:#fffefa; }
+    .ex-conclusion .ex-preserve { margin-top:7px; }
     .ex-historical details { border-top:1px solid var(--rule); margin-top:9px; }
     .ex-historical summary { padding-top:10px; min-height:44px; font-size:15px; }
     .ex-historical summary span:first-child { color:#785530; margin-right:8px; font-size:13px; white-space:nowrap; }
-    .ex-historical .ex-abstract { display:block; margin:6px 0 0 1.1em; font-weight:400; color:var(--ink); }
+    .ex-historical summary .ex-abstract { display:block; margin:6px 0 0 1.1em; font-weight:400; color:var(--ink); }
     .ex-historical summary small { margin:3px 0 0 1.2em; font-weight:400; }
     .ex-historical p, .ex-historical ul { margin-top:8px; white-space:pre-line; }
     .ex-historical ul { padding-left:1.4em; margin-top:2px; }
@@ -2119,12 +2118,16 @@
     .ex-source p, .ex-check { margin-top: 4px; font-size: 15px; }
     .ex-source strong { font-weight: 600; }
     .ex-source .ex-reason { font-size: 14px; color: #575149; }
-    .ex-findings {
-      container-type:inline-size; line-height:1.55; margin:4px 0 15px;
-      padding:clamp(14px,2.4cqw,20px); border:1px solid #ded7cd; border-radius:17px; background:#fffdfa;
+    .ex-findings { container-type:inline-size; line-height:1.6; margin:4px 0 15px; }
+    .ex-findings h3, .ex-turn .ex-conclusion h3 {
+      margin:0; font-size:clamp(19px,3.55cqw,23px); line-height:1.46; font-weight:620; letter-spacing:-.02em; color:var(--ink); text-wrap:pretty;
     }
-    .ex-findings h3 { margin:0; font-size:21px; line-height:1.4; font-weight:600; color:var(--ink); }
-    .ex-findings .ex-counts { margin:4px 0 0; font-size:14px; color:#655f56; }
+    .ex-turn .ex-counts, .ex-turn .ex-guidance { margin-top:7px; font-size:14px; line-height:1.7; color:#655f56; }
+    .ex-guidance li { margin:7px 0 0 1em; }
+    .ex-guidance b { color:var(--ink); font-weight:550; }
+    .ex-turn .ex-progress { font-size:15px; }
+    .ex-turn .ex-findings .ex-links a, .ex-turn .ex-historical a { color:var(--accent); font-weight:500; text-decoration:none; }
+    .ex-turn .ex-findings .ex-links a:hover, .ex-turn .ex-historical a:hover { text-decoration:underline; }
     .ex-findings .ex-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:14px; }
     .ex-findings figure { margin:0; min-width:0; }
     .ex-findings .ex-single { margin-top:14px; display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); gap:18px; }
@@ -2150,7 +2153,9 @@
     .ex-turn .ex-image-review small { color:#785530; }
     .ex-pair figcaption { margin-top:9px; }
     .ex-findings .ex-pair + .ex-comparison { padding-top:12px; margin-top:12px; border-top:1px solid var(--rule); }
-    .ex-findings .ex-record { margin-top:13px; padding-top:11px; border-top:1px solid var(--rule); }
+    .ex-findings .ex-record, .ex-findings .ex-expression:not(.has-image) {
+      margin-top:14px; padding:clamp(12px,3cqw,18px); border:1px solid var(--rule); border-radius:13px; background:#fffefa;
+    }
     .ex-findings .ex-relation { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:baseline; color:#665d53; font-size:13px; }
     .ex-findings .ex-relation b { color:#755336; font-weight:550; }
     .ex-findings .ex-relation b.is-verified { color:#346448; }
@@ -2164,7 +2169,7 @@
     .ex-findings .ex-expression { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); align-items:start; }
     .ex-findings .ex-expression.has-image { grid-template-columns:minmax(0,40%) minmax(0,1fr); }
     .ex-expression figcaption { min-width:0; overflow-wrap:anywhere; }
-    .ex-findings h3 + .ex-expression { margin-top:14px; }
+    .ex-findings :is(h3,.ex-counts) + .ex-expression { margin-top:14px; }
     .ex-expression + .ex-expression { border-top:1px solid var(--rule); margin-top:15px; padding-top:15px; }
     .ex-shell .ex-turn .ex-expression > .ex-shot { height:clamp(195px,min(51cqw,39dvh),330px); }
     .ex-expression .ex-quote {
@@ -2172,7 +2177,9 @@
     }
     .ex-expression details p { white-space:pre-wrap; }
     .ex-expression .ex-links { margin:8px 0 0; }
-    .ex-turn .ex-summary > summary { padding:7px 0; }
+    .ex-turn .ex-summary, .ex-turn .ex-guidance details { border-top:1px solid var(--rule); }
+    .ex-turn .ex-summary > summary, .ex-turn .ex-guidance summary,
+    .ex-turn .ex-historical .ex-archive > summary { padding:9px 0 4px; font-size:13px; font-weight:450; color:#655f56; }
     .ex-turn .ex-summary .ex-focus { margin-top:10px; }
     @container (max-width:510px) {
       .ex-findings h3 { font-size:19px; }
@@ -2223,7 +2230,7 @@
     .ex-browser .ex-browser-primary { background: #292827; color: #fff; }
     .ex-browser .ex-browser-primary:enabled:hover { background: #0c0b0a; }
     .ex-douyin-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin: 10px 0 6px; }
-    .ex-douyin-row small { flex: 1 1 9em; min-width: 0; }
+    .ex-browser header [data-ex="browser-transfer"] { padding:0 6px; min-height:32px; font-size:13px; background:none; color:var(--accent); }
     .ex-browser a.ex-douyin-open, .ex-browser [data-ex="browser-collect"] {
       display: inline-flex; align-items: center; justify-content: center; font-weight: 550;
       min-height: 44px; padding: 7px 15px; border-radius: 22px;
@@ -6012,7 +6019,7 @@
           whole ? button("review", "反馈本轮", "反馈整轮调查结果") :
           button("keep", "采纳", "采纳这条来源，值得继续关注") + button("exclude", "排除", "排除这条来源");
         const follow = supplement ? button("continue",icon("follow")+"补充证据","为本轮判断补充证据") :
-          button("continue",icon("follow")+"接着查",whole ? "沿本轮发现接着查" : "沿这条来源接着查");
+          button("continue",icon("follow")+(whole ? "接着查" : "追查这条"),whole ? "沿本轮发现接着查" : "沿这条来源接着查");
         return `<div class="ex-actions">${discovery(m)?review:""}${follow}</div>`;
       }
       function wordingHtml(m, comments=false) {
@@ -6138,7 +6145,7 @@
         const links = report.candidates.map(c => `<section>${link(c.url,c.title || "查看候选作品")}<small>仅有链接，内容待核</small></section>`);
         return `<div class="ex-browser-list" tabindex="0" role="region" aria-label="抖音候选作品">${pages.join("")}${covers.join("")}${links.join("")}</div>`;
       }
-      function officialDouyin(task, action, login, station) {
+      function officialDouyin(task, action, login, station, helper) {
         // Native links open one explicit target. No session, local helper,
         // turn identifier or storage access is needed for navigation.
         const terms = task.queries || (task.query ? [task.query] : []);
@@ -6150,13 +6157,14 @@
         if (task.sourceFirst && terms.length) choices.unshift(...choices.splice(terms.length,1));
         const [first, ...others] = choices;
         const attrs = href => `href="${esc(href)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"`;
-        const kinds = [terms.length>1 && "检索词", task.urls.length && "作品"].filter(Boolean).join("和");
-        const more = others.length ? `<details class="ex-douyin-options"><summary>其他${kinds} · ${others.length}</summary>
-          ${others.map(({href,label})=>`<a ${attrs(href)}>${esc(label)}</a>`).join("")}</details>` : "";
+        const more = `<details class="ex-douyin-options"><summary>${helper?"更多核查方式":"核查范围"}</summary>
+          <small>${esc(first.label)}</small>
+          ${others.map(({href,label})=>`<a ${attrs(href)}>${esc(label)}</a>`).join("")}
+          <small>${login ? "此链接仅供手动查看。" : "如需登录，请在抖音官网操作。"}登录状态不会同步给助手，带回的结果仍待核实。</small>
+          ${helper?`<footer>${helper}</footer>`:""}</details>`;
         return `<div class="ex-douyin-row">
-          <a class="ex-douyin-open" ${attrs(first.href)} aria-label="打开抖音，${esc(first.label)}（新标签页）">打开抖音</a>
-          ${station ? action("station","巡查截图") : ""}${action("collect","带回结果")}<small>${esc(first.label)}</small></div>
-          ${more}<small>${login ? "此链接仅供手动查看。" : "如需登录，请在抖音官网操作。"}登录状态不会同步给助手，带回的结果仍待核实。</small>`;
+          <a class="ex-douyin-open" ${attrs(first.href)} aria-label="打开抖音（新标签页）">打开抖音</a>
+          ${station ? action("station","巡查截图") : ""}${action("collect","带回结果")}</div>${more}`;
       }
       function browserHtml(m) {
         if (legacy() || !browserId(m.runId) || !browserId(s.active?.id)) return "";
@@ -6168,9 +6176,7 @@
           "只在本机识别图中文字，不上传原图，点保存后写入对话。";
         const action = (name,label,primary=false) =>
           `<button type="button" class="${primary ? "ex-browser-primary" : ""}" data-ex="browser-${name}" data-value="${m.runId}">${label}</button>`;
-        const official = task && !job?.cancelling && (job?.offline || report?.status !== "running") ?
-          officialDouyin(task,action,report?.status === "login",stationModel(m,task)) : "";
-        let status = "", hint = "", actions = "";
+        let status = "", hint = "", actions = "", helper = "";
         if (saved) {
           status = browserStatus[saved.status] + " · 已保存";
           if (s.browserFollowup && canSaveBrowser(saved) && canFollowBrowser(saved,m.browserTask)) {
@@ -6202,19 +6208,21 @@
           if (task.mode==="exact") help = "只搜一次原话，" +
             (task.textOnly ? "按标题筛选作品。" : "先看搜索主图，再核对相关作品。") +
             (task.bodyOnly ? "不读取评论。" : "") + scope;
-          actions = action("start",report ? "用本机助手重新核查" : "用本机助手核查") +
+          helper = action("start",report ? "用本机助手重新核查" : "用本机助手核查") +
             `<details class="ex-browser-help"><summary>助手说明</summary><small>${esc(help)}</small></details>`;
         }
+        const official = task && !job?.cancelling && (job?.offline || report?.status !== "running") ?
+          officialDouyin(task,action,report?.status === "login",stationModel(m,task),helper) : "";
         const detail = hasBrowserData(report) ? "候选内容待复核，不计入新增。" :
           report?.status === "done" ? "未返回候选作品。" : "";
         const terms = report?.queries || (official ? [] : task?.queries || (task?.query ? [task.query] : []));
         const stats = report?.coverStats;
-        if (official && !saved && report?.status!=="login" && s.stationReview && typeof window.expandAlerts?.transfer==="function")
-          actions+=action("transfer","换设备继续");
+        const transfer=official && !saved && report?.status!=="login" && s.stationReview && typeof window.expandAlerts?.transfer==="function" ?
+          action("transfer","换设备继续") : "";
         return `<section class="ex-browser" id="ex-browser-${m.runId}" tabindex="-1" aria-label="抖音站内核查">
-          <header><strong>抖音站内核查</strong><small role="status">${status}</small></header>
+          <header><strong>抖音站内核查</strong><small role="status">${status}</small>${transfer}</header>
           ${official}
-          ${terms.length ? `<small>${report?.queries ? "实际检索词" : "检索词"} · ${esc(terms.join("、"))}</small>` : ""}
+          ${terms.length ? `<details><summary>助手核查范围</summary><small>${report?.queries ? "实际检索词" : "检索词"} · ${esc(terms.join("、"))}</small></details>` : ""}
           ${hint ? `<p>${esc(hint)}</p>` : ""}
           ${report?.reason ? `<p>${esc(report.reason)}</p>` : ""}
           ${stats ? `<p>查看主图 ${stats.seen} 张 · 读到文字 ${stats.read} 张 · 重复 ${stats.duplicates} 张</p>` : ""}
@@ -6830,8 +6838,8 @@
         return Object.hasOwn(item,"reviewStatus") || (m?.investigation?.intent==="explore" && !readablePicture(m,item)) ?
           quote.split(/(?:^|\n)原页配图文字（待人工复查）/)[0].trim() : quote;
       }
-      const sourceStatus = item => Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] :
-        item.verified === true ? "已核实原帖" : "待复核";
+      const sourceStatus = item => item.kind==="trace" && item.verified!==true ? "待复核" :
+        Object.hasOwn(sourceKinds,item.kind) ? sourceKinds[item.kind] : item.verified === true ? "已核实原帖" : "待复核";
       const imageMatch = {same:"画面相同",variant:"可能是变体",different:"画面不同",uncertain:"相似度待核"};
       const pictureChanges = {redraw:"疑似重绘",caption:"疑似重新配字",layout:"疑似裁剪拼接"};
       const changeLabel = cmp => cmp?.relation==="variant" && typeof cmp.change==="string" &&
@@ -6949,6 +6957,26 @@
           <div class="ex-links"><a href="#${esc(encodeURIComponent(c.id))}">查看目录</a></div>
           </figcaption></figure>`;
       }
+      // Input slots precede the catalog slots. Never pair a picture from a
+      // different turn, guess among multiple uploads, or fetch private originals.
+      function suppliedComparison(m,i) {
+        const q=s.messages[i-1];
+        if (legacy() || !valid(epoch) || !browserId(s.active?.id) || !q || !member(q) ||
+            !browserId(q.runId) || m.runId!==q.runId || !q.hasImage || q.stationReview ||
+            m.kind==="error" || m.stationReview || m.browserTask?.textOnly || historicalOnly(m) ||
+            s.preview?.key!==q.runId+":-1" || s.preview.images.length!==1) return "";
+        const seeds=rows(m.seedImages), seed=seeds[0], src=s.preview.images[0];
+        if (seed?.slot!==2 || !rows(q.clueIds).includes(seed.id) || !validImage(src)) return "";
+        const catalog=catalogComparison(m,{imageComparison:{seedIndex:2}});
+        if (!catalog) return "";
+        return `<section class="ex-findings ex-evidence" aria-label="本轮提供的两张图片">
+          <div class="ex-pair">${catalog}<figure>
+          <button type="button" class="ex-shot" data-ex="photo" data-value="0" aria-label="放大你补充的图片">
+            <img src="${esc(src)}" alt="你补充的图片"></button>
+          <figcaption><div class="ex-relation">你补充的图片</div></figcaption></figure></div></section>`;
+      }
+      const pageLinkLabel = (item,verified) => verified ? "查看原帖" :
+        item.kind==="repost" ? "查看转帖" : item.surface==="article" ? "查看文章" : "查看原页";
       function sourceExtras(item) {
         const cmp=item.imageComparison;
         const comparison=cmp && Object.hasOwn(imageMatch,cmp.relation) ?
@@ -6973,7 +7001,7 @@
         const caption=`<div class="ex-relation"><b${verified?' class="is-verified"':""}>${esc(sourceStatus(item))}</b>${esc(meta)}</div>
           <strong>${esc(heading)}</strong>
           ${time?`<small>${esc(time)}</small>`:""}
-          <div class="ex-links">${link(item.url,where+" · "+(verified?"查看原帖":"查看原页"))}
+          <div class="ex-links">${link(item.url,where+" · "+pageLinkLabel(item,verified))}
             ${item.originUrl ? link(item.originUrl,"查看来源") : ""}${photo}</div>`;
         const notes=`${comparison}
           ${excerpt && !(finalReply(m) && m.text.includes(excerpt)) ? `<p class="ex-excerpt">${esc(excerpt)}</p>`:""}
@@ -6989,14 +7017,21 @@
         const pages=checks.filter(c=>c.stage==="inspect");
         const attempts=pages.length ? pages : checks.filter(c=>c.stage==="search");
         const counts=[];
-        const misses=attempts.filter(c=>c.status==="miss").length;
+        // A failed assessment may concern pages already counted as unreadable.
+        // Separate stages, and count a repeated page once per outcome.
+        const distinct=events=>new Set(events.map(c=>c.stage==="inspect" && c.query || c)).size;
+        const misses=distinct(attempts.filter(c=>c.status==="miss"));
         if (misses) counts.push("已查未命中 "+misses);
+        const names={inspect:"原页核查",search:"检索",assess:"评估",plan:"制定计划",seed:"读取线索",conclude:"整理答复"};
         for (const status of ["restricted","failed"]) {
           const events=checks.filter(c=>c.status===status);
-          if (!events.length) continue;
-          const stagesSeen=[...new Set(events.map(c=>Object.hasOwn(stages,c.stage)?stages[c.stage]:""))].filter(Boolean);
-          const stage=stagesSeen.length===1 && !attempts.includes(events[0]) ? stagesSeen[0]+" · " : "";
-          counts.push(stage+labels[status]+" "+events.length);
+          for (const stage of [...Object.keys(names),"other"]) {
+            const group=events.filter(c=>stage==="other" ? !Object.hasOwn(names,c.stage) : c.stage===stage);
+            if (!group.length) continue;
+            const label=stage==="other" ? labels[status] : status==="failed" ? names[stage]+"失败" :
+              stage==="inspect" ? "原页访问受限" : names[stage]+"访问受限";
+            counts.push(label+" "+distinct(group));
+          }
         }
         return {counts,incomplete:counts.length>0 && !misses && !pages.some(c=>c.status==="hit")};
       }
@@ -7076,21 +7111,24 @@
           <div class="ex-relation"><b${verified?' class="is-verified"':""}>${esc(sourceStatus(item))}</b>${channel}</div>
           <p class="ex-quote">${esc(text)}</p>
           ${review?`<small>${review}</small>`:""}
-          <div class="ex-links">${link(item.url,where+" · "+(verified?"查看原帖":"查看原页"))}
+          <div class="ex-links">${link(item.url,where+" · "+pageLinkLabel(item,verified))}
             ${item.originUrl ? link(item.originUrl,"查看来源") : ""}
             ${!shot && evidenceRef(m,pic) ? attachment(m.runId,pic.evidenceIndex,"查看"+label) : ""}</div>
           ${details ? `<details><summary>来源详情</summary>${details}</details>` : ""}
           ${reviewActions(m,index)}${saved?`<div class="ex-feedback-note">我的反馈 · ${esc(saved.reason)}</div>`:""}
         </figcaption></figure>`;
       }
-      function findings(m,sources) {
+      function findings(m,sources,pair) {
         if (!evidenceReply(m) || m.kind==="error") return;
-        const direct=finalReply(m);
+        // A synthesized quote may be from a repost. The verified source
+        // counts and actual evidence take priority over a prose retelling.
+        const direct=finalReply(m) && (decisionReply(m) || !discovery(m) ||
+          (!Array.isArray(m.sourceRefs) && textOf(m).length<=360));
         const available=r=>evidenceRef(m,r.item) && m.runId===s.evidence?.runId &&
           (s.evidence.loading || s.evidence.images[r.item.evidenceIndex]);
         const candidates=sources.filter(({item})=>externalUrl(item.url));
         const featured=expressionRows(m,candidates);
-        if (direct && !featured.length && !sources.some(available)) return;
+        if (direct && !featured.length && !sources.some(available) && !pair) return;
         const count=kind=>{
           const matching=candidates.filter(({item})=>item.kind===kind);
           if (!["original","trace"].includes(kind)) return matching.length;
@@ -7101,27 +7139,33 @@
         const leads=[...rows(m.wordingLeads),...rows(m.commentLeads)].some(v=>externalUrl(v.url)&&words(v.phrases).length);
         const summary=checkSummary(m);
         // A prepared task or an old reply with no attempts is not a negative result.
-        if (!candidates.length && !leads && !summary.counts.length && !m.searchUsed && !m.stats?.searches) return;
-        const originals=count("original"), traced=count("trace"), topics=count("topic"), pending=count("pending");
+        const attempted=summary.counts.length || m.searchUsed || m.stats?.searches;
+        if (!candidates.length && !leads && !attempted && !pair && textOf(m).length<=360) return;
+        const originals=count("original"), traced=count("trace"), topics=count("topic");
+        const pending=candidates.filter(({item})=>sourceStatus(item)==="待复核").length;
+        const repost=count("repost"), known=count("duplicate"), supplied=count("seed");
         const headline=originals ? `核实了 ${originals} 条新增样本` : traced ? `追溯到 ${traced} 条原帖` :
-          topics ? `发现 ${topics} 条独立选题` : leads ? "找到相关表达，原帖待核" :
-          pending ? `${pending} 条线索待复核` : !candidates.length && summary.incomplete ? "核查未完成，暂时无法判断是否有新增" : "暂无核实的新增样本";
-        if (featured.length) return {
-          featured:true,used:new Set(featured.map(r=>r.index)),
-          html:`<section class="ex-findings" aria-label="本轮发现">${originals || traced ? `<h3>${headline}</h3>` : ""}
-            ${featured.map(r=>expressionHtml(m,r)).join("")}</section>`
-        };
+          topics ? `发现 ${topics} 条独立选题` : pending ? `${pending} 条线索待复核，暂无已核实新增` :
+          leads ? "找到相关表达，原帖待核" : repost ? "找到了转载，暂无已核实新增" :
+          known ? "找到已知或重复线索，暂无已核实新增" : featured.length && supplied ? "起点作品里有相关评论，关联待核" :
+          summary.incomplete ? "核查未完成，暂时无法判断是否有新增" : !attempted && !candidates.length ? "本轮尚未核实原页" :
+          "暂无核实的新增样本";
         const reviewed=candidates.filter(r=>judgment(m,r.index)).length;
         const counts=[
-          !originals && (traced || topics || leads || pending) && "新增 0",
+          !originals && (traced || topics || (leads && !pending)) && "新增 0",
           originals && traced && `溯源 ${traced}`,
           (originals || traced) && topics && `独立选题 ${topics}`,
-          (originals || traced || topics || leads) && pending && `待复核 ${pending}`,
-          count("repost") && `转载 ${count("repost")}`,
-          count("duplicate") && `已收录或重复 ${count("duplicate")}`,
+          (originals || traced || topics) && pending && `待复核 ${pending}`,
+          repost && `转载 ${repost}`,
+          known && `已收录或重复 ${known}`,
           ...summary.counts,
           reviewed && `已反馈 ${reviewed} 条`
         ].filter(Boolean);
+        const result=(used,body)=>({featured:true,used,html:`<section class="ex-findings" aria-label="本轮发现">
+          <h3>${headline}</h3>${counts.length ? `<p class="ex-counts">${counts.join(" · ")}</p>` : ""}
+          ${body}</section>`});
+        if (featured.length) return result(new Set(featured.map(r=>r.index)),
+          featured.map(r=>expressionHtml(m,r)).join(""));
         // Keep feedback/continuation keys tied to their original source indices.
         const kinds=["original","trace","topic","pending","repost","duplicate","seed"];
         const rank=item=>kinds.includes(item.kind) ? kinds.indexOf(item.kind) : kinds.length;
@@ -7151,16 +7195,15 @@
             return `<figure${pair?"":' class="ex-single"'}>${evidenceShot(m,r.item)}<figcaption>${caption}${seed?"":notes}</figcaption></figure>`;
           }).join("")}</div>${sharedNotes}`;
         }
-        if (direct) return gallery ? {used,html:`<section class="ex-findings ex-evidence" aria-label="原页图证">${gallery}</section>`} : undefined;
+        if (direct) return gallery ? {used,html:`<section class="ex-findings ex-evidence" aria-label="原页图证">${gallery}</section>`} :
+          pair ? {used,html:pair} : undefined;
         const text=candidates.filter(r=>!used.has(r.index) && (!(originals || traced) || r.item.verified===true ||
           r.item.kind==="topic")).slice(0,pictures.length ? 1 : 2).map(r=>{
           used.add(r.index);
           const {caption,notes}=findingCaption(m,r,false);
           return `<figure class="ex-record"><figcaption>${caption}${notes}</figcaption></figure>`;
         }).join("");
-        return {used,html:`<section class="ex-findings" aria-label="本轮发现"><h3>${headline}</h3>
-          ${counts.length ? `<p class="ex-counts">${counts.join(" · ")}</p>` : ""}
-          ${gallery}${text}</section>`};
+        return result(used,(gallery || (!originals && !traced && pair) || "") + text);
       }
       function details(m, all, shown) {
         const matches = rows(m.matches), checks = rows(m.checks), topics = rows(m.topics);
@@ -7198,6 +7241,32 @@
       }
       const member = m => m.role === "member" || m.role === "user";
       const textOf = m => finalReply(m) ? m.text.trim() : String(m?.body || m?.text || "").trim();
+      function conclusionHtml(text) {
+        // Server excerpts may be Markdown-escaped. Treat them as plain text,
+        // without splitting quoted sentences or auto-linking private content.
+        text=text.replace(/\\([\\`*_[\]<>|~])/g,"$1");
+        const quote=text.match(/^原报告的风险表述(?:（第[\d、]+页）)?(?=为「)/)?.[0];
+        const first=quote || text.match(/^[^\n。！？「]{1,60}(?:[。！？]|(?=\n|$))/u)?.[0];
+        const rest=first ? text.slice(first.length+(quote?1:0)).trim() : text;
+        return `<div class="ex-conclusion" data-ex-final>${first?`<h3>${esc(first)}</h3>`:""}
+          ${rest?`<div class="ex-preserve">${esc(rest)}</div>`:""}</div>`;
+      }
+      function guidanceHtml(m,shownText) {
+        const g=m.guidance;
+        if (!g || legacy() || m.kind==="error" || historicalOnly(m) || !valid(epoch)) return "";
+        const plain=v=>typeof v==="string"?v.trim():"";
+        const summary=plain(g.summary);
+        const status={supported:"已有依据",missing:"缺少证据",unknown:"尚未确认"};
+        const checks=rows(g.checks).slice(0,3).filter(c=>plain(c.label) && Object.hasOwn(status,c.status));
+        const gaps=checks.some(c=>c.status!=="supported");
+        const items=checks.map(c=>{
+          const note=plain(c.note);
+          return `<li><b>${esc(c.label)}</b> · ${status[c.status]}${note && note!==summary ? `<p>${esc(note)}</p>`:""}</li>`;
+        }).join("");
+        const intro=summary && !shownText.includes(summary) ? `<p>${esc(summary)}</p>` : "";
+        return intro || items ? `<div class="ex-guidance">${intro}
+          ${items?`<details><summary>${gaps?"还需要什么证据？":"核对判断依据"}</summary><ul>${items}</ul></details>`:""}</div>` : "";
+      }
       // These private references belong to one member's reply. Keep them out
       // of source indices, attachment slots, citations, feedback and drafts.
       function historicalHtml(m,i) {
@@ -7210,30 +7279,34 @@
         const plain=v=>typeof v==="string"?v.trim():"";
         const list=(name,values)=>words(values).length ?
           `<p><strong>${name}</strong></p><ul>${words(values).map(v=>`<li>${esc(v)}</li>`).join("")}</ul>`:"";
-        let previewed=false;
+        let abstract="";
         const cards=h.status==="matched" ? rows(h.items).slice(0,5).map(item=>{
           const source=item.source, title=plain(item.title), name=plain(source?.title);
           if (!title || !name || typeof item.kind!=="string" || !Object.hasOwn(labels,item.kind)) return "";
           const pages=plain(source.pages), href=plain(source.url);
           const meta=[name,plain(source.date),pages && "第 "+pages+" 页"].filter(Boolean).join(" · ");
           const summary=plain(item.summary);
-          const preview=!previewed && item.kind==="report" && summary && summary!==title &&
-            (h.requested===true && !h.only || !textOf(m).includes(summary));
-          if (item.kind==="report") previewed=true;
-          const link=/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{10,160}\/view(?:\?usp=drivesdk)?$/.test(href) ?
+          if (!abstract && h.requested===true && !h.only && item.kind==="report" && summary) abstract=summary;
+          const riskPage=/^[1-9]\d{0,4}(?:、[1-9]\d{0,4}){0,9}$/.test(plain(item.riskPage)) && plain(item.riskPage);
+          const link=/^https:\/\/(?:drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{10,160}\/view|docs\.google\.com\/document\/d\/[A-Za-z0-9_-]{10,160}\/edit)(?:\?usp=drivesdk)?$/.test(href) ?
             `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看原始材料 ↗</a>` : "";
-          return `<details><summary><span>${labels[item.kind]}</span>${esc(title)}<small>${esc(meta)}</small>
-            ${preview?`<span class="ex-abstract">${esc(summary)}</span>`:""}</summary>
+          return `<details><summary><span>${labels[item.kind]}</span>${esc(title)}<small>${esc(meta)}</small></summary>
             ${!h.only && plain(item.comparison)?`<p><strong>本轮对照</strong>　${esc(item.comparison)}</p>`:""}
-            ${summary && !preview?`<p>${esc(summary)}</p>`:""}
+            ${summary && summary!==title?`<p>${esc(summary)}</p>`:""}
+            ${item.kind==="report" && plain(item.risk)?`<p><strong>报告中的风险说明${riskPage?" · 第 "+esc(riskPage)+" 页":""}</strong>　${esc(item.risk)}</p>`:""}
             ${list("事实依据",item.evidence)}${list("证据局限",item.limits)}
             ${plain(item.reason)?`<p><strong>${reasons[item.kind]}</strong>　${esc(item.reason)}</p>`:""}${link}
           </details>`;
         }).join("") : "";
         if (!cards && (h.only || h.status==="matched")) return "";
         const note=cards ? plain(h.boundary) : h.status==="empty"?"未找到匹配的历史材料。":"历史材料暂时无法读取。";
-        return `<section class="ex-historical" aria-label="历史材料"><h3>历史材料${note.includes("不计")?"":"<span>不计新增</span>"}</h3>
-          ${note?`<small>${esc(note)}</small>`:""}${cards}</section>`;
+        const lead=abstract && !decisionReply(m) && !m.stats?.verified && !m.stats?.traced &&
+          !rows(m.sources).some(v=>v.verified===true || v.originalSeed===true) && m.kind!=="error" ?
+          `<p class="ex-abstract"><strong>历史报告</strong>　${esc(abstract)}</p>` : "";
+        return `<section class="ex-historical" aria-label="历史材料">${lead}${cards ?
+          `<details class="ex-archive"><summary>${h.only?"核对原始证据":"历史材料 · 不计新增"}</summary>
+            <div class="ex-archive-body">${note?`<small>${esc(note)}</small>`:""}${cards}</div></details>` :
+          `<small>${esc(note)}</small>`}</section>`;
       }
       function historicalContext(m,sources) {
         const checks=rows(m.checks);
@@ -7241,7 +7314,7 @@
           sources.some(({item})=>sourceExcerpt(item) || evidenceRef(m,item));
         const offline=m.searchUsed===false && !m.stats?.searches && !checks.some(c=>c.stage==="search");
         const action=inspected ? "" : offline ? "未联网检索，也未核查原页，" : "未核查原页，";
-        return `<p data-ex-final>本轮${action}暂无已核实的新增样本。</p>`;
+        return `<div class="ex-conclusion" data-ex-final><h3>本轮${action}暂无已核实的新增样本。</h3></div>`;
       }
       function turn(m, i) {
         if (member(m)) {
@@ -7257,12 +7330,17 @@
         // Past replies keep their own returned model, even after an alias changes.
         const version = historicalOnly(m) ? "" : rawModel(m.model) || rawModel(m.requestedVersion);
         const title = historicalOnly(m) ? "历史查阅" : formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
-        const header=`<div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(title)}</strong></div>`;
+        const header=`<div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><b>红孩子</b><strong title="${esc(version)}">${esc(title)}</strong></div>`;
         const historical=historicalHtml(m,i);
-        if (historicalOnly(m)) return `<article class="ex-turn">${header}
-          <div class="ex-preserve" data-ex-final>${esc(textOf(m))}</div>${historical}</article>`;
+        if (historicalOnly(m)) {
+          // A direct lookup can quote private source text. Apply the same
+          // authorization and turn binding to the lead and its attachments.
+          const text=m.historical?.status==="matched" && !historical ? "当前无法查阅这份历史材料。" : textOf(m);
+          return `<article class="ex-turn">${header}${conclusionHtml(text)}${historical}</article>`;
+        }
         const direct=finalReply(m), sources=resultRows(m), station=m.stationReview && stationHtml(m);
-        const found=station ? {html:station,used:new Set(),featured:true} : m.stationReview ? null : findings(m,sources);
+        const pair=suppliedComparison(m,i);
+        const found=station ? {html:station,used:new Set(),featured:true} : m.stationReview ? null : findings(m,sources,pair);
         const verified = sources.filter(({item}) => item.verified === true || item.originalSeed === true || item.kind === "topic");
         const urls = verified.map(({item}) => item.url);
         const citations = verified.slice(0,5).map(({item,index}, i) => {
@@ -7276,35 +7354,51 @@
         const saved = discovery(m) && judgment(m, -1);
         const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
-        // A requested private lookup is independent of the model's answer.
-        // Prefer it only when the current investigation has no confirmed source.
-        const historyFirst=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
+        // A historical match never changes the current verification outcome.
+        const matchedHistory=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
           !error && !m.stationReview && !["hold","accept","exclude"].includes(m.decision?.status) &&
           !m.stats?.verified && !m.stats?.traced && !rows(m.sources).some(v=>v.verified===true || v.originalSeed===true);
         const answer = `<div class="ex-markdown${error ? " ex-error" : ""}"${direct?" data-ex-final":""}>${renderExpandMarkdown(textOf(m), urls)}</div>
           ${citations ? `<div class="ex-source-links" aria-label="核实来源">${citations}</div>` : ""}`;
-        const counts=(error && discovery(m) || historyFirst && (!found?.used.size || found.featured || direct)) ? checkSummary(m).counts : [];
+        const showFindings=found && (!direct || found.featured) && (!matchedHistory || found.used.size);
+        const counts=(error && discovery(m) || matchedHistory && !showFindings) ? checkSummary(m).counts : [];
         const status=counts.length ? `<small>${counts.join(" · ")}</small>` : "";
-        const foldAnswer=!historyFirst && found && (!direct || found.featured), focus=focusHtml(m);
-        const fold=historyFirst || foldAnswer || direct || (error && discovery(m) && record);
+        const foldAnswer=showFindings || matchedHistory && !!textOf(m), focus=focusHtml(m);
         const wording=wordingHtml(m)+wordingHtml(m,true);
-        const evidence=remaining+(fold ? "" : record)+(direct && wording ? `<details><summary>查看摘录</summary>${wording}</details>` : "");
-        const summary=fold && (foldAnswer || focus || record) ?
+        const excerpts=wording ? `<details><summary>查看相关摘录 · 关联待核</summary>${wording}</details>` : "";
+        const summary=foldAnswer || focus || record ?
           `<details class="ex-summary"><summary>${foldAnswer?"查看完整答复与调查依据":"查看调查依据"}</summary>${foldAnswer?answer:""}${focus}${record}</details>` : "";
-        const main=historyFirst ? historical+historicalContext(m,sources)+status+(found?.used.size?found.html:"") :
-          (foldAnswer ? found.html : direct ? answer+(found?.html || "") : status+(fold?"":focus)+answer)+historical;
-        const modelAnswer=historyFirst && textOf(m) ?
-          `<details class="ex-summary"><summary>查看未使用历史材料的模型答复</summary>${answer}</details>` : "";
+        const guidance=guidanceHtml(m,foldAnswer ? "" : textOf(m));
+        const result=showFindings ? found.html : matchedHistory ?
+          historicalContext(m,sources)+status+(found?.html && !found.featured?found.html:pair) :
+          answer+status+(found?.html || pair);
         return `<article class="ex-turn">
           ${header}
-          ${main}
-          ${direct?"":wording}${browserHtml(m)}
-          ${evidence ? `<div class="ex-information">${evidence}</div>` : ""}
-          ${modelAnswer}${summary}
+          ${result}${guidance}${historical}
+          ${excerpts}${browserHtml(m)}
+          ${remaining ? `<div class="ex-information">${remaining}</div>` : ""}
+          ${summary}
           <div class="ex-tools">${btn("copy","copy",historical?"复制回复（不含历史材料）":"复制回复","ex-icon",i)}
             ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
         </article>`;
+      }
+      function currentProgress() {
+        if (s.loading) return "正在读取对话…";
+        if (s.sending) return "正在提交…";
+        if (legacy()) return "已提交，等待回复…";
+        if (s.active?.status==="queued") return "已提交，等待处理…";
+        // Progress messages describe observed stages only. In particular,
+        // never render streamed drafts or infer a provider before routing.
+        const progress=String(s.active?.progress || "");
+        if (/^正在核对 \d{1,3} 个公开页面…$/.test(progress)) return progress;
+        if (/^正在(?:读取提供的原页|核查原页)/.test(progress)) return "正在核查原页…";
+        if (/^正在(?:阅读|理解|读取线索|重新核对调查计划)/.test(progress)) return "正在阅读你的问题…";
+        if (/^正在(?:搜索|换一组|按首轮|沿原页|检查还有)/.test(progress)) return "正在查找相关线索…";
+        if (/^正在(?:逐张|比对|核对材料)/.test(progress)) return "正在核对证据…";
+        if (/^正在(?:回答|根据核实)/.test(progress)) return "正在整理答复…";
+        if (/^正在查阅历史/.test(progress)) return "正在查阅历史材料…";
+        return "正在处理…";
       }
       function transcript(scroll = false, prepend = false) {
         prepareEvidence();
@@ -7315,36 +7409,25 @@
         const oldHeight = box.scrollHeight, oldTop = box.scrollTop;
         const follow = scroll || box.scrollTop + box.clientHeight >= box.scrollHeight - 60;
         const log = $("ex-transcript");
-        const open = Array.from(log.querySelectorAll("details"), item => item.open);
+        const open = Array.from(log.querySelectorAll("details"), item => item.open && item.querySelector("summary")?.textContent);
         const waiting = s.pending || s.sending;
         $("ex-main").classList.toggle("is-empty", !(s.messages.length || waiting || s.loading));
         const earlier = s.messagesBefore ? `<button type="button" data-ex="more-messages" ${s.paging ? "disabled" : ""}>${s.paging ? "正在读取…" : "加载更早消息"}</button>` : "";
         const wasWaiting = !!log.querySelector("[data-ex-pending]");
-        const wasStreaming = !!log.querySelector("[data-ex-preview]");
-        const pending = s.messages.at(-1), id = s.sending && !legacy() ? s.model : s.active?.model;
-        // Once accepted, the question carries the version for this turn, even if the menu changes.
-        const option = s.sending ? selectedModel() : null;
-        const version = rawModel(pending?.requestedVersion) || option?.model || "";
-        const name = s.loading ? "正在读取对话…" :
-          formatModel(id, version, pending?.modelLabel || option?.label, pending?.displayModel || option?.displayModel);
-        const progress = s.sending ? "正在提交…" : s.active?.progress || "已提交，等待回复…";
-        const preview = s.pending && !s.loading && !s.sending && !legacy() && typeof s.active?.preview === "string" ?
-          s.active.preview.slice(0,12000) : "";
         log.innerHTML = earlier + s.messages.map(turn).join("") + (waiting || s.loading ? `<article class="ex-turn" data-ex-pending>
-          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><strong title="${esc(version)}">${esc(name)}</strong></div>
-          ${preview ? `<div class="ex-markdown" data-ex-preview aria-busy="true">${renderExpandMarkdown(preview)}</div>` : ""}
-          ${s.loading ? "" : `<span class="ex-progress" role="status">${esc(progress)}</span>`}</article>` : "");
+          <div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><b>红孩子</b>
+          <span class="ex-progress" role="status">${currentProgress()}</span></div></article>` : "");
         if (!scroll) {
           const details = log.querySelectorAll("details");
           const offset = prepend ? details.length - open.length : 0;
-          details.forEach((el,i) => { el.open = !!open[i-offset]; });
+          details.forEach((el,i) => { el.open = !!open[i-offset] && open[i-offset]===el.querySelector("summary")?.textContent; });
         }
         if (prepend) box.scrollTop = oldTop + box.scrollHeight - oldHeight;
         else if (follow) {
           // A long completed answer should start in view. Never move a reader who scrolled up.
           const reply = log.lastElementChild;
           if (!waiting && reply && reply.offsetHeight > box.clientHeight * .8 &&
-              ((!scroll && wasWaiting && !wasStreaming) || ((scroll || wasWaiting) && reply.querySelector(".ex-findings,[data-ex-final]")))) {
+              ((!scroll && wasWaiting) || ((scroll || wasWaiting) && reply.querySelector(".ex-findings,[data-ex-final]")))) {
             box.scrollTop += reply.getBoundingClientRect().top - box.getBoundingClientRect().top - 16;
           } else box.scrollTop = box.scrollHeight;
         }
@@ -8146,6 +8229,9 @@
     }
 
     function skillSourceLabel(skill) {
+      if (skill?.authorName === "Agent 总结" && !skill.postId && typeof skill.id === "string" &&
+          /^agent_loop_v1_[a-z]{3,16}$/.test(skill.id)) return "Agent 总结";
+      if (skill?.authorName === "Agent 总结" || String(skill?.sourceLabel || "").trim() === "Agent 总结") return "成员分享";
       if (skill && skill.sourceLabel) return String(skill.sourceLabel);
       const author = (skill && skill.authorName) || "同事";
       return "根据" + author + "的经验整理";

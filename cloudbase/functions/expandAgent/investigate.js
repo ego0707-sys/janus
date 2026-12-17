@@ -13,6 +13,7 @@ const {expressionLeads,safeExpression} = require("./expression-leads");
 const {openVariants, publicPhrase, imageQuote, variantQueries, expressions, nativeLookup, compareImage, eventContext} = require("./discovery");
 const {pageURL,protectedMaterial} = require("./inspect");
 const {adjudicate,summarize,protectedDecision} = require("./conclusion");
+const {assessGuidance}=require("./evidence-guidance");
 
 const rows = v => Array.isArray(v) ? v.filter(Boolean) : [];
 const cut = (v, n = 300) => typeof v === 'string' ? v.trim().slice(0, n) : '';
@@ -284,6 +285,20 @@ const directLookup = /^(?:请|麻烦)?(?:帮我|帮忙)?(?:再)?(?:查查?|查�
 const unsafePhrase = /(?:https?:|@|[0-9０-９]{5}|电话|身份证|住址|账号|网名|微信号|联系方式|开盒|隐私|不公开|未成年|密码|凭证|token|secret|cookie|bearer)/i;
 const phraseKey = value => norm(value).replace(/\p{P}/gu,'');
 
+// An illustration in a report about the right event can still be the old
+// caption, or just a short description followed by an exclamation. A partial
+// reading of that sort is not evidence for a new form of expression.
+function freshCaption(pic,known) {
+  const lines=cut(pic.imageText,100).split(/[\n。！？]+/u).map(phraseKey).filter(Boolean);
+  const fresh=lines.filter(line=>line.length>=3 && !known(line));
+  const reaction=line=>mundane(line) ||
+    /^(?:太|好|很|真是?|真的|非常|十分|特别|超级|实在|简直|这么|多么).{1,7}(?:了|啊|啦|哇|呀|哦|呐)$/u.test(line);
+  const specific=fresh.filter(line=>!reaction(line));
+  if (!specific.length) return false;
+  return pic.reviewStatus!=="partial" || !lines.some(reaction) || specific.length>1 ||
+    specific[0].length>12 || /[？?「」“”]/u.test(pic.imageText);
+}
+
 function catalogWording(c) {
   if (!c || unsafePhrase.test(c.title + ' ' + c.quote)) return;
   const quote = cut(c.quote,400);
@@ -438,12 +453,12 @@ async function batch(items, fn) {
   return result;
 }
 
-async function investigate({ input, history = [], catalog = [], skills = [], tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
+async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], pictureGuidance, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
   const pictureBudget={remaining:3,verifyRemaining:1};
   const localHistory=history;
   // The server can cross-check approved leads against image references, but
   // the extra attachments and the stored lead list never enter model history.
-  history=history.map(({expressionLeads,highlights,...m})=>Array.isArray(m.sources) ? {...m,
+  history=history.map(({expressionLeads,highlights,guidance:priorGuidance,...m})=>Array.isArray(m.sources) ? {...m,
     sources:rows(m.sources).map(({extraPictures,evidenceImage,highlight,highlightKind,highlightPictureIndex,...source})=>source)} : m);
   const noImages = textOnly(input);
   if (noImages) input = {...input, images:[], imageRefs:[],
@@ -463,6 +478,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     ...strings(prior.clueIds).slice(0,3)]);
   const objective=classify(input,[...ids].map(id=>byId.get(id)));
   const isDecision=objective.decision===true;
+  let methods=Array.isArray(guidance) && (isDecision || objective.intent!=="exact") ? guidance : [];
   const withheld=protectedDecision(input,objective);
   if (withheld) return withheld;
   const sourceOnly=objective.intent==='decision';
@@ -521,6 +537,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     try {
       const remaining = deadlineMs - Date.now();
       if (remaining <= 0) throw Error();
+      if (methods.length && ["plan","assess","finalize"].includes(name)) args={...args,guidance:methods};
       return await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
     } catch (error) {
       // Only local, fixed messages may enter history. Never expose a raw API error.
@@ -589,6 +606,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     check('plan','制定检索计划','failed',reason + (isDecision?'，只根据已给材料判断。':'，改用目录中的场景和引文检索'));
   }
   if (!fallback) Object.assign(objective,resolveObjective(input,objective,plan));
+  if (!methods.length && !fallback && !noImages && input.images?.length && (isDecision || plan.needsSearch) &&
+      typeof pictureGuidance==="function") {
+    methods=rows(pictureGuidance(plan.focus,objective));
+  }
   const exploring=auto && discovery && input.web && plan.needsSearch && objective.intent==='explore' && !fallback;
   const queryKey = exploring ? phraseKey : norm;
   const priorQueries = new Set(rows(prior.previousQueries).slice(-20).map(queryKey));
@@ -658,7 +679,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const {focus} = plan;
   const requireImages = !noImages && (plan.requireImages === true || !!(auto && discovery && input.images?.length &&
     /以图搜图|找同图|同一张图|原图出处|这张图.{0,8}(?:溯源|出处|来源)/.test(input.text)));
-  const requireComments = !skipComments && (plan.requireComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text));
+  // An explicit interaction task needs a quote from the same page. A related
+  // topic by itself may prioritize sampling but cannot change the user goal.
+  const discussionCheck=exploring && !skipComments && methods.includes("discussion");
+  const askedForComments=discussionCheck &&
+    /(?:查找|寻找|查|搜|找|类似|同款|变体|其他|哪些).{0,14}(?:评论区|评论互动|回复串|留言|跟帖)|(?:评论区|评论互动|回复串|留言|跟帖).{0,12}(?:互动|同款|原话|说法|表达|变体|类似)/.test(input.text);
+  const requireComments = !skipComments && (plan.requireComments || askedForComments || /(?:必须|只查|核实|核对|查一下|看一下|看)评论区/.test(input.text));
   const commentTask = !skipComments && (requireComments || /评论区|评论互动|跟帖互动|楼中楼/.test(input.text));
   const criteria = strings(plan.criteria), exclusions = strings(plan.exclusions);
   const externalLead = (candidate,href) => !!(candidate.engine || candidate.route) &&
@@ -726,9 +752,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   if (variants && !input.continuation && !rows(input.browserEvidence).length)
     queries = variantQueries(queries,original,skipComments,readImages,wording);
   const results = [];
-  const wantComments = variants && !skipComments && (commentTask || route.has('comments') || proposal.some(t=>t.target==='interaction') ||
+  const wantComments = variants && !skipComments && (commentTask || discussionCheck || route.has('comments') || proposal.some(t=>t.target==='interaction') ||
     /评论|留言|跟帖|热评|回复|话术|说法|表达/.test(input.text));
-  const wantMedia = variants && readImages && (route.has('visuals') || route.has('covers') ||
+  const wantMedia = variants && readImages && (methods.includes("picture") || route.has('visuals') || route.has('covers') ||
     /画面|封面|主图|图片|图上|插图|配图|改图|字幕|二创/.test(input.text));
   let topicOnly=0, stopReason='', sample=[], deferred=[];
   const restrictedHosts=new Set();
@@ -1391,6 +1417,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
   const labels = {original:'溯源原帖', same_method:'同款手法', variant:'变体', repost:'转载', topic:'独立选题'};
   const supplied = [];
   const pictures = [];
+  const commentPages=new Set();
+  const seekingCaption=variants && (wording || /(?:新|其他|其它|别的|不同|换|改|重).{0,6}(?:配字|字幕|配文|文案|图文|说法|表达|话术)/u.test(input.text));
   for (const {p,f,seed,known,round:step,skip,comparison,surface,nonWork,extra,images,report,attributed} of results) {
     const eventKey = cut(f.eventKey,150), event = norm(eventKey), identity = key(p.url);
     if (emitted.has(identity)) continue;
@@ -1409,11 +1437,30 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     const visual = !!(rows(input.images).length && f.imageMatch === true && p.image && p.imageHash && url(p.imageUrl));
     const origin = url(f.originalUrl);
     const originUrl = origin && !protectedLinks.has(key(origin)) && key(origin) !== identity && (pagesSeen.has(key(origin)) || p.text?.includes(origin)) ? origin : '';
+    if (variants && !seed && !known && !skip && !comment && !attributed.length &&
+        comparison?.relation!=="variant" && !visual && !originUrl) {
+      const uncertain=f.relation==="unknown" || f.matchKind==="unknown";
+      const onlyTitle=!evidence || phraseKey(p.title || f.title).includes(phraseKey(evidence));
+      const weakDiscussion=(commentTask || discussionCheck) && uncertain && onlyTitle &&
+        !imageText && !extra.length && !event && !/评论|回复|留言|跟帖|弹幕/.test(evidence);
+      const repeat=rows(original?.words).some(w=>phraseKey(w).length>=4 &&
+        [p.title,evidence,p.text].some(line=>phraseKey(line).includes(phraseKey(w))));
+      const old=highlights ? highlights.knownText : tracker.known;
+      const weakCaption=report && uncertain && (f.captionCandidate || (seekingCaption && repeat)) &&
+        ![...extra,{imageText,reviewStatus:f.reviewStatus}].some(pic=>freshCaption(pic,old));
+      if (weakDiscussion || weakCaption) {
+        check("inspect",p.url,"miss",weakDiscussion ?
+          "只有标题或作品信息，未见可对应到这条作品的评论原话。" :
+          "报道涉及同一事件，未取得可区分的新配字或对应改图证据。",p.engine);
+        continue;
+      }
+    }
     const s = {url:p.url, title:cut(p.title) || cut(f.title) || '查看原页', platform:cut(p.source) || new URL(p.url).hostname,
       publishedAt:cut(p.publishedAt), checkedAt:cut(p.checkedAt) || new Date().toISOString(), eventKey,
       relation:labels[f.relation] || '待判定', reason:cut(f.reason), evidence:[evidence,comment && '评论原文：'+comment].filter(Boolean).join('\n'),
       verified:false,kind:'pending'};
     if (f.matchKind) s.matchKind = cut(f.matchKind,20);
+    if (comment && evidence) commentPages.add(p.url);
     if (surface) s.surface=cut(surface,20);
     if (p.engine) s.engine = p.engine;
     if (p.previewUrl && !p.image) s.previewUrl = p.previewUrl;
@@ -1638,7 +1685,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], too
     final=await summarize({input,call,sources,stats,checks,check});
   }
   const hops=paths && paths.finish(checks,sources);
+  const review=methods.length && (investigateWeb || isDecision || methods.includes("wording"))
+    ? assessGuidance(methods,{decision:final?.decision,sources,checks,comments:commentPages}) : undefined;
   return {role:'reply', kind:!final && (failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary))) ? 'error' : 'reply',
+    ...(review?{guidance:review}:{}),
     ...(wordingLeads.length ? {wordingLeads} : {}),
     ...(commentLeads.length ? {commentLeads} : {}),
     ...(variants ? {highlights:featured} : {}),

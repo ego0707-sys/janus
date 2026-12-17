@@ -194,7 +194,7 @@ test("configuration alone adds a fourth provider, with saved attribution after r
   assert.equal(calls.length, 1);
 });
 
-test("SSE direct answer → owner preview → validated completion and historic snapshot without loading the quoted link", async () => {
+test("SSE direct answer keeps the owner draft out of the conversation until completion and never loads the quoted link", async () => {
   const db = database(), env = { DEEPSEEK_API_KEY:"fixture" };
   let output, execution, threadId, visits = 0, requests = 0;
   let received;
@@ -227,14 +227,21 @@ test("SSE direct answer → owner preview → validated completion and historic 
   },user);
   await p.mount(); p.draft("不要联网，只解释这段文字 "+original); p.act("send"); await tick();
   await Promise.race([previewReady,execution.then(() => {throw Error("ended before streaming");})]);
-  await p.poll();
-  assert.match(p.transcript(),/data-ex-preview.*<strong>互动<\/strong>/s);
-  assert.doesNotMatch(p.transcript(),/private-data|needsSearch/);
-  const list = await api.dispatch(user,{action:"list"});
-  assert.equal("preview" in list.threads[0],false);
-  assert.equal((await api.dispatch("other-user",{action:"get",threadId})).error,"not_found");
-  emit({type:"response.completed",response:{status:"completed",model:"deepseek-flash-2026",output:[completion(plan)]}});
-  output.close();
+  try {
+    await p.poll();
+    const owner=await api.dispatch(user,{action:"get",threadId});
+    assert.equal(owner.thread.status,"running");
+    assert.equal(owner.thread.progress,"正在回答…");
+    assert.equal(owner.thread.preview,part);
+    assert.match(p.transcript(),/data-ex-pending.*role="status">正在整理答复…/s);
+    assert.doesNotMatch(p.transcript(),/data-ex-preview|互动|private-data|needsSearch/);
+    const list = await api.dispatch(user,{action:"list"});
+    assert.equal("preview" in list.threads[0],false);
+    assert.equal((await api.dispatch("other-user",{action:"get",threadId})).error,"not_found");
+  } finally {
+    emit({type:"response.completed",response:{status:"completed",model:"deepseek-flash-2026",output:[completion(plan)]}});
+    output.close();
+  }
   const result = await execution;
   await p.poll();
   assert.equal(result.thread.status,"done");

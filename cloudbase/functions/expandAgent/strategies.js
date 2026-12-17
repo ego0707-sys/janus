@@ -4,6 +4,7 @@ const {createHash} = require("node:crypto");
 const {methodSkill,offlineOnly} = require("./materials");
 const {classify,skipComments,scopeOf} = require("./planning");
 const {textOnly} = require("./browser");
+const {learnedGuidance} = require("./skill-loop");
 
 // A team's confirmed procedure can prioritize known actions. It cannot
 // introduce a tool, a target, a search term, a budget or evidence.
@@ -143,11 +144,15 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
     const {name,description,markdown}=skill;
     const sites=platforms(name);
     if (sites.length && target.length && !sites.some(s=>target.includes(s))) continue;
-    const {found,actions,cues}=actionSet(skill,allowed);
+    // A validated sequence is indivisible. Removing a refused action could
+    // turn a comment-to-image check into an unsupported body-only claim.
+    const learned=learnedGuidance(skill,allowed,intent,input);
+    if (learned===false) continue;
+    const {found,actions,cues}=learned || actionSet(skill,allowed);
     if (found.size && !actions.length) continue;
     const lexical=2*overlap(name)+overlap(description+" "+markdown);
     const named=name.length>=2 && focus.includes(name);
-    const transfer=actions.length && transferable(skill,actions,intent);
+    const transfer=actions.length && (learned || transferable(skill,actions,intent));
     if (!transfer && !named && lexical<2) continue;
     let score=Math.min(lexical,8)+(named?10:0);
     if (!actions.length) {
@@ -159,11 +164,11 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
     const reason=named ? "本轮材料提到了该方法" : transfer ?
       {explore:"可用于发现与原表达不同的说法",trace:"可用于从现有材料回查原帖",decision:"只核对影响收录判断的原始证据",exact:"已提供原话，适合直接查找同款"}[intent] :
       "方法与这次线索中的具体特征相符";
-    const stop=methods[actions[0]].stop;
+    const stop=learned?.stop || methods[actions[0]].stop;
     const strategy={actions,reason,stop};
     // Send only the relevant procedure to the planner. In particular do not
     // use an example from the original skill as a lead in this investigation.
-    const guidance={name,description:reason,markdown:instructions(actions,cues),strategy};
+    const guidance={name,description:learned?.description || reason,markdown:learned?.markdown || instructions(actions,cues),strategy};
     const method={name,...strategy,intent,revision,...(kept||excluded ? {kept,excluded} : {})};
     score+=(transfer?6:2)+Math.max(-5,Math.min(5,3*(kept-excluded)));
     options.push({score,skill:guidance,method});

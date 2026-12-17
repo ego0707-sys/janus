@@ -121,6 +121,9 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       const warnings = [...materials.warnings];
       if (materials.resolvedClueIds) input.clueIds = materials.resolvedClueIds;
+      const prepared=references.prepare(uid,{...input,vision:provider.vision,images:materials.images},historicalRequest,
+        {catalog:materials.catalog,objective,previous:previousHistory});
+      lookup=()=>prepared.ref;
       if (imageWithheld) warnings.push({status:"restricted",query:"上轮上传图片",
         reason:"模型已更换，本轮未将上次上传的图片发送给新模型。如需核对，请再次上传。"});
       const confirmed = await skills(db).catch(() => {
@@ -141,12 +144,15 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       problem = "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
       const reply = await investigate({
+        ...(prepared.guidance ? {guidance:prepared.guidance} : {}),
+        ...(prepared.fromPicture ? {pictureGuidance:prepared.fromPicture} : {}),
         input:{ ...input, catalogUnavailable:!!materials.catalogUnavailable,
           catalogSnapshotOnly:!!materials.catalogSnapshotOnly,
           searchableImageIndexes:searchIndexes(input,materials,provider),
           images:provider.vision && !textOnly(input) ? materials.images : [], imageRefs:provider.vision && !textOnly(input) ? materials.imageRefs : [] },
         history, catalog:materials.catalog, skills:selected?.skills || confirmed.slice(0,5),
-        tools:{ ...model, inspect:args => inspect({ ...args, requireImages:provider.vision && !textOnly(input) && args.requireImages }) }, deadlineMs,
+        tools:{ ...model, ...(prepared.publicWorks ? {plan:args=>model.plan({...args,publicWorks:prepared.publicWorks})} : {}),
+          inspect:args => inspect({ ...args, requireImages:provider.vision && !textOnly(input) && args.requireImages }) }, deadlineMs,
         onProgress:({ message }) => message ? store.progress(job, message).catch(() => {}) : undefined
       });
       if (!reply || !reply.text) throw new Error();
@@ -157,8 +163,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
-      // Finalize the independent result first. Private cards are never part
-      // of model input, external queries, source counts or decision evidence.
+      // Only public checks and permitted public work names informed the investigation. Private references
+      // stay separate from the model, public sources and decision evidence.
       delete result.historyOnly;
       delete result.historyRef;
       delete result.historical;
@@ -250,6 +256,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       console.error("expandAgent: pending history cleanup");
     })]);
     if (next) await execute(next.uid, next.id);
+    else await store.sweepSkills();
     return { ok:true };
   }
   return { dispatch, tick };

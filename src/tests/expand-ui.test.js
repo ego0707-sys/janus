@@ -323,7 +323,8 @@ test("product versions follow each turn while the picker updates independently a
   assert.equal(p.el("ex-model").title,raw);
   assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash<\/span>/);
   p.draft("请分析"); p.act("send");
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*正在提交/s);
+  assert.match(p.transcript(),/data-ex-pending.*正在提交/s);
+  assert.doesNotMatch(p.transcript(),/DeepSeek|deepseek-flash/);
   await tick();
   const {data} = submissions(p)[0];
   assert.equal(data.model,option.id);
@@ -333,7 +334,8 @@ test("product versions follow each turn while the picker updates independently a
   option.displayModel = "新产品版本";
   p.act("model"); await tick();
   assert.match(p.el("ex-model").innerHTML,/新产品版本/);
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*等待回复/s);
+  assert.match(p.transcript(),/data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript(),/DeepSeek|deepseek-flash|新产品版本/);
   await p.poll();
   assert.match(p.transcript(),/title="deepseek-flash">DeepSeek Flash<.*旧版回答.*title="deepseek-flash">DeepSeek V4\.1 Flash<.*本轮回答/s);
   assert.doesNotMatch(p.transcript(),/新产品版本|1214/);
@@ -355,7 +357,8 @@ test("reopened DeepSeek history hides release dates, keeps other labels and neve
   assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4 Pro</);
   assert.match(p.el("ex-menu").innerHTML,/title="deepseek-v4-pro">\s*<span>DeepSeek V4 Pro<\/span>/);
   assert.match(p.transcript(),/title="deepseek-v4-pro">DeepSeek V4 Pro<.*title="deepseek-flash">DeepSeek V4\.1 Flash</s);
-  assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*title="deepseek-flash">DeepSeek Flash</s);
+  assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript().split("data-ex-pending")[1],/DeepSeek|deepseek-flash/);
 });
 
 test("display names are bounded and escaped, and historical turns do not borrow today's version", async () => {
@@ -373,7 +376,8 @@ test("display names are bounded and escaped, and historical turns do not borrow 
     assert.match(html,/&lt;img src=x&gt; &amp; &quot;型号&quot;/);
     assert.doesNotMatch(html,/<img|超长尾部|\[object Object\]/);
   }
-  assert.match(p.transcript(),/>DeepSeek V3<.*data-ex-pending.*title="deepseek-v2">DeepSeek V2</s);
+  assert.match(p.transcript(),/>DeepSeek V3<.*data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript().split("data-ex-pending")[1],/DeepSeek|deepseek-v2/);
 });
 
 test("auto mode delegates to the server, old APIs honor explicit offline instructions", async () => {

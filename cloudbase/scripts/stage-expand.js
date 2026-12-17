@@ -23,10 +23,15 @@ function archiveBytes(file,dir) {
       !Array.isArray(data.allowedUids) || !data.allowedUids.length ||
       data.allowedUids.some(uid=>typeof uid!=="string" || !/^[\w.-]{3,128}$/.test(uid)) ||
       !Array.isArray(data.cards) || !data.cards.length || data.cards.length>5000 ||
-      data.cards.some(c=>!only(c,["id","kind","group","title","summary","terms","topics","limits","evidence","reason","source"]) ||
+      data.cards.some(c=>!only(c,["id","kind","group","title","summary","terms","topics","limits","evidence","reason","source","risk","riskPage","publicWorks"]) ||
+        (c.publicWorks!==undefined && (c.kind!=="report" || !Array.isArray(c.publicWorks) || c.publicWorks.length>12 ||
+          c.publicWorks.some(n=>typeof n!=="string" || !/^[\u3400-\u9fff]{2,18}$/u.test(n) ||
+            !c.terms?.includes(n) || !c.summary?.includes("《"+n+"》")))) ||
+        (c.risk!==undefined && (typeof c.risk!=="string" || c.risk.length>240 || c.kind!=="report")) ||
+        (c.riskPage!==undefined && (typeof c.riskPage!=="string" || c.riskPage.length>60)) ||
         !["report","reject","pending"].includes(c.kind) || !c.id || !c.group || !c.title || !c.summary ||
         !only(c.source,["title","date","pages","url"]) ||
-        (c.source.url && !/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view(?:\?usp=drivesdk)?$/.test(c.source.url))))
+        (c.source.url && !/^https:\/\/(?:drive\.google\.com\/file\/d\/[\w-]+\/view|docs\.google\.com\/document\/d\/[\w-]+\/edit)(?:\?usp=drivesdk)?$/.test(c.source.url))))
     throw Error("Invalid private archive");
   return content;
 }
@@ -45,7 +50,8 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), 
   const files = ["adaptive.js","approved-methods.js","caption-region.js","expression-leads.js","visual-evidence.js","visual-review.js","browser.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
     "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
     "intake-policy.js","conclusion.js","execution.js","related.js","work-context.js","work-links.js",
-    "highlights.js","precision.js","browser-review.js","station.js","knowledge.js","history-reference.js"];
+    "highlights.js","precision.js","browser-review.js","station.js","knowledge.js","history-reference.js",
+    "evidence-guidance.js","skill-loop.js"];
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);

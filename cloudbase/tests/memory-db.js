@@ -28,16 +28,18 @@ function database({ missing } = {}) {
       where(filter) {
         const getRows = () => [...rows.values()].filter(row => Object.entries(filter).every(([k, v]) =>
           typeof v === "function" ? v(row[k]) : row[k] === v));
-        let sort = () => 0, max = 100, fields;
+        let sort = () => 0, offset=0, max = 100, fields;
         return {
           orderBy(field, dir) {
-            sort = (a, b) => (a[field] - b[field]) * (dir === "desc" ? -1 : 1);
+            const prior=sort;
+            sort = (a, b) => prior(a,b) || (a[field]<b[field]?-1:a[field]>b[field]?1:0) * (dir === "desc" ? -1 : 1);
             return this;
           },
+          skip(n) { offset=n; return this; },
           limit(n) { max = n; return this; },
           field(projection) { fields = projection; return this; },
           async get() {
-            const page = getRows().sort(sort).slice(0,max);
+            const page = getRows().sort(sort).slice(offset,offset+max);
             return { data:structuredClone(fields ? page.map(r =>
               Object.fromEntries(Object.entries(r).filter(([k])=>fields[k] || (k==="_id" && fields[k]!==false)))) : page) };
           },

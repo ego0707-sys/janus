@@ -17,7 +17,7 @@ function fixture(answer) {
   });
 }
 
-test("progress, direct-answer preview and completion keep the version of that turn and render only reply markdown", async () => {
+test("等待时只展示进度，不渲染草稿，最终答复按本轮版本展示 Markdown", async () => {
   let phase = 0;
   const p = fixture(() => {
     if (phase === 0) return {ok:true,thread:{...thread,progress:"正在阅读你的问题…"},messages:[question]};
@@ -26,11 +26,12 @@ test("progress, direct-answer preview and completion keep the version of that tu
       {role:"reply",requestedModel:"grok",model:"grok-4.1-2026",text:"**这是结论**\n\n- 第一点\n- 第二点"}]};
   });
   await p.mount(); p.act("open","v1-one"); await tick();
-  assert.match(p.transcript(),/Grok 4\.1<\/strong>.*正在阅读/s);
+  assert.match(p.transcript(),/红孩子.*正在阅读/s);
+  assert.doesNotMatch(p.transcript(),/Grok|grok-4/);
   assert.match(p.el("ex-model").innerHTML,/Grok 4\.7/);
   phase++; await p.poll();
-  assert.match(p.transcript(),/data-ex-preview.*<strong>这是片段<\/strong> &lt;img/s);
-  assert.doesNotMatch(p.transcript(),/<img src=x>|Grok 4\.7/);
+  assert.match(p.transcript(),/正在整理答复/);
+  assert.doesNotMatch(p.transcript(),/data-ex-preview|这是片段|img src=x|Grok/);
   phase++; await p.poll();
   assert.match(p.transcript(),/Grok 4\.1-2026.*<strong>这是结论<\/strong>.*<ul><li>第一点/s);
   assert.match(p.transcript(),/\*\*请查\*\*/);
@@ -51,4 +52,27 @@ test("only verified pages can render clickable citations in the answer, without 
   assert.match(main,/<blockquote>.*引文.*<\/blockquote>/s);
   assert.match(main,/核实来源/);
   assert.match(details,/待复核.*检索记录/s);
+});
+
+test("未知进度文本和预览均不向对话输出内部计划，已知阶段只报告实际核查量",async()=>{
+  let progress="内部检索词 · 不该显示";
+  const p=fixture(()=>({ok:true,thread:{...thread,progress,preview:"还没有确认的草稿"},messages:[question]}));
+  await p.mount();p.act("open","v1-one");await tick();
+  assert.match(p.transcript(),/正在处理/);
+  assert.doesNotMatch(p.transcript(),/内部检索词|草稿|grok/i);
+  progress="正在核对 3 个公开页面…";await p.poll();
+  assert.match(p.transcript(),/正在核对 3 个公开页面/);
+  assert.doesNotMatch(p.transcript(),/已核实|草稿|grok/i);
+});
+
+test("经验分享仅给系统生成的总结显示指定来源标识，保留普通成员的来源",()=>{
+  const {html}=require("./expand-page");
+  const source=html.slice(html.indexOf("    function skillSourceLabel("),html.indexOf("    function skillListMeta("));
+  const label=require("node:vm").runInNewContext(source+"\nskillSourceLabel");
+  const auto={id:"agent_loop_v1_comments",authorName:"Agent 总结"};
+  assert.equal(label(auto),"Agent 总结");
+  for(const patch of [{id:"sk_manual"},{postId:"post"},{id:[auto.id]},{id:"agent_loop_v1_1"},{authorName:"林",sourceLabel:"Agent 总结"}])
+    assert.equal(label({...auto,...patch}),"成员分享");
+  assert.equal(label({authorName:"林"}),"根据林的经验整理");
+  assert.equal(label({sourceLabel:"编辑整理"}),"编辑整理");
 });
