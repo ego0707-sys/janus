@@ -197,10 +197,14 @@ function classify(input,selected) {
 }
 
 const allowed = new Set(["exact","covers","comments","visuals","cross","source"]);
+// Only the packaged procedure can opt in. A user-authored strategy or a
+// deserialized copy of a past response cannot manufacture this action.
+const soundtrackSkills = new WeakSet();
 function strategy(skill) {
   const value = skill?.strategy;
   if (!Array.isArray(value?.actions)) return;
-  const actions = [...new Set(value.actions.filter(action => allowed.has(action)))];
+  const actions = [...new Set(value.actions.filter(action => allowed.has(action) ||
+    (action==="soundtrack" && soundtrackSkills.has(skill))))];
   if (!actions.length) return;
   const short = s => typeof s === "string" ? s.trim().slice(0,160) : "";
   return {actions,reason:short(value.reason),stop:short(value.stop)};
@@ -226,7 +230,10 @@ function createInvestigation(intent,skills) {
   const methods = new Map(), applied = new Set();
   for (const skill of skills.slice(0,5)) {
     if (typeof skill?.name !== "string" || !skill.name.trim()) continue;
-    for (const action of strategy(skill)?.actions || []) if (!methods.has(action)) methods.set(action,skill.name);
+    for (const action of strategy(skill)?.actions || []) {
+      if (action==="soundtrack" && intent!=="explore") continue;
+      if (!methods.has(action)) methods.set(action,skill.name);
+    }
   }
   let schedule = intent === "exact" ? exact : intent === "decision" ? decision : standard;
   const ceiling = intent === "exact" || intent === "decision" ? schedule : intent === "explore" ? expanded : guided;
@@ -251,4 +258,5 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation};
+module.exports = {classify, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
+  requestText, soundtrackSkills};

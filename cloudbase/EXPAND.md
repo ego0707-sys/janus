@@ -197,7 +197,7 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 
 同一事件的短引文可以在剩余检索名额内用于追查。未用过的短句随来源保存，接续时只检查当前分支、同一模型配置的历史记录，并再次核对页面、证据原话、已搜内容、反馈和本轮限制。图中文字还需要逐行一致、来源与文件摘要相符。已保存的图片必须能对应到同一轮的私有附件。原始附图和候选清单不传入模型历史。搜索词命中本身不增加独立样本数。
 
-发布时按[调查方法清单](APPROVED-METHODS.md)选择启用的版本。保留现有方法时，从上次部署包复制已确认的编号清单，作为打包参数 `--methods "$backup/approved-methods.json"` 传入。若省略，打包会使用仓库的空清单。
+发布时按[调查方法清单](APPROVED-METHODS.md)选择启用的版本。保留现有方法时，从上次部署包复制已确认的编号清单，加入本次启用的版本，作为打包参数 `--methods "$backup/approved-methods.json"` 传入。若省略，打包会使用仓库的默认清单。
 
 官方接口与应用的同图对照步骤见[扩线盲测说明](experiments/expansion-benchmark/README.md)。
 

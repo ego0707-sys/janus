@@ -5,7 +5,7 @@ const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const execution = require("./execution");
-const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack}=require("./work-routes");
+const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,rankEdits}=require("./work-routes");
 const {traversal} = require("./related");
 const {eventAnchor,redirect,publicationSurface,samePicture} = require("./adaptive");
 const {selectPageImage} = require("./visual-evidence");
@@ -863,7 +863,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     stationHosts.length ? platforms.map(([,host])=>host).filter(host=>stationHosts.includes(host)) :
     !singlePlatform && !scope.deny && /短视频|视频配乐|视频原声/.test(input.text) ? ['bilibili.com','douyin.com'] : [];
   const grouped=canSchedule && workRoutes({publicWorks,text:input.text,proposal:safeProposal,plan,
-    skipComments,allowed:allowedTask,sites:lookupSites.filter(host=>!excludedSearchSite(host)),scope,publicOnly});
+    skipComments,allowed:allowedTask,sites:lookupSites.filter(host=>!excludedSearchSite(host)),scope,publicOnly,
+    soundtrack:route.has("soundtrack")});
   const listening=grouped?.listening;
   // A sampled reply can substantiate a result but cannot seed another
   // search. Later assessments may also see it in previousFindings.
@@ -993,6 +994,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         }
         if (chronology) return call("findEvents",{query,subject:listening.subject,fullName:confirmedName});
         if (screenRoute) return screen.search(query);
+        if (grouped && grouped.usesSkill(query)) route.apply("soundtrack");
         return call('search',{query,round,focus,
           ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names,
             ...(screen?{commentSubject:listening.subject}:{})} : {})});
@@ -1012,6 +1014,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         log(events.length?"hit":"miss",events.length?"从公开史料中找到相关事件名，仅供定位短片。":"未能确认同一历史主题下的具体事件。");
         return [];
       }
+      const editLookup=!engine && grouped && grouped.edits(query);
       let withheld=0, excludedByScope=0, aggregated=0, musicPages=0, unlabelled=0;
       const urls = res.results.slice(0,10).flatMap(r => {
         const href = engine || sourceOnly || variants ? publicCandidate(r?.url) : url(r?.url);
@@ -1033,6 +1036,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           musicPages++;
           return [];
         }
+        if (editLookup && (seeds.has(key(href)) || rejected.has(key(href)) || !targetPost(href) ||
+            stopped(href) || !publication(href)?.key.startsWith("youtube:"))) {
+          excludedByScope++;
+          return [];
+        }
         const labelRank=!engine && grouped ? grouped.labelRank(query,href,cut(r.title,160),cut(r.snippet,500)) : undefined;
         if (labelRank===0) {
           unlabelled++;
@@ -1046,7 +1054,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           }
           candidatesSeen.set(key(href),targetPost(href)?'work':'other');
         }
-        if (listening && !engine) listening.observe(href,cut(r.title,160),cut(r.snippet,240));
+        if (listening && !engine && !editLookup) listening.observe(href,cut(r.title,160),cut(r.snippet,240));
         if (screen && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) && r.topicTitles) {
           screen.connect(href,r.topicTitles);
           if (r.historicalContext===true) historicalTopic=true;
@@ -1066,6 +1074,18 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           ...(via ? {route:via} : {}),...(variants && trail ? {target:execution.targetOf(trail)} : {}),
           ...(engine==='image' || variants ? {related:!!listening?.signal(href) || eventInfo.related(r)} : {})}];
       });
+      if (editLookup && urls.length) {
+        const scores=rankEdits(urls,listening.subject,grouped.names);
+        const first=urls.filter(c=>scores.has(c.url) && !pagesSeen.has(key(c.url)) &&
+          !protectedLinks.has(key(c.url)) && !byUrl.has(key(c.url)) && !pastUrls.has(key(c.url)))
+          .sort((a,b)=>scores.get(b.url)-scores.get(a.url))[0];
+        if (!first) {
+          log("miss","未找到有对应题材线索的独立剪辑。");
+          return [];
+        }
+        log("hit","找到一条相关剪辑，仍须核对原页配乐与同页评论。");
+        return [{...first,screenRank:scores.get(first.url)}];
+      }
       if (!urls.length && (withheld || excludedByScope || aggregated || musicPages || unlabelled)) {
         log(withheld ? 'restricted' : 'miss',withheld ? '已跳过受保护的候选页面' :
           unlabelled ? '摘要中没有同时符合所问主题和单曲标注的作品。' :
@@ -1303,6 +1323,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       return inspectedPage;
     });
     const pages = inspected.filter(p=>p && !protectedLinks.has(key(p.url)));
+    // An inline comment feed belongs to the same evidence boundary as
+    // a separate public reply sample. Never search its text or credits.
+    if (publicOnly && listening && route.has("soundtrack")) {
+      for (const page of pages) if (cut(page.comments) || page.musicCard) sampledWorks.add(key(page.url));
+    }
     const settledMusic=new Set();
     // Bind each comment sample to a verified public work before ranking it.
     // Do not look up blocked works, approach another endpoint after denial,

@@ -10,15 +10,15 @@ const clean=value=>typeof value==="string" && /^[\u3400-\u9fff]{2,18}$/u.test(va
   publicPhrase(value) && !/指令|地址|登录|姓名|昵称|用户|群号|身份|私密|私人|内部|档案|知识库|报告|密钥|令牌/.test(value);
 const discussion=/评论|留言|跟帖|回复|热评/;
 const video=/短视频|短片|视频配乐|视频原声/;
-const worksTopic=/曲目|歌曲|歌名|配乐|音乐|书名|影视|影片|电影|剧名|节目|作品/;
-const alternatives=/其他|其它|别的|还有|哪些|更多|相近|类似|同类|同款|相似|另外|不同|扩线/;
+const worksTopic=/曲目|歌曲|歌名|(?:哪些|哪几首|其他|其它|别的)歌(?!词|单|迷|手)|配乐|音乐|书名|影视|影片|电影|剧名|节目|作品/;
+const alternatives=/其他|其它|别的|还有|哪些|哪几首|更多|相近|类似|同类|同款|相似|另外|不同|扩线/;
 const generic=/^(?:核实|查找|相关|原帖|作品|更多|其他|同类|同款|类似|相似|网上|视频|短视频|评论区?|互动|回复|讨论|报告|历史|页面|抖音|微博|小红书|歌曲|歌名|音乐|配乐|原声|话术|原话|表达|图片|截图|文字|搜索|检索)+$/;
 const offTopic=/歌词下载|纯歌词|歌词大全|乐谱下载|铃声下载|下载工具|读书笔记|小说阅读|章节目录|教材下载/;
 const playlist=/(?:\d{2,4}|[十百千])首.{0,30}(?:歌曲|音乐|金曲|合[集辑])|(?:歌曲|音乐|金曲|纯音|曲目)[合专]?[辑集]|歌单|连续播放|串烧|无损音乐/u;
 const compilation=/(?:[2-9二三四五六七八九十百千]|\d{2,4})首(?:歌|金曲|纯音|热曲|精选)|(?:听歌|纯音乐|歌曲|音乐|金曲|热曲|纯享|好听|循环|经典|精选|bgm).{0,18}(?:合[辑集]|大串联|连播|连放|不间断|盘点)|(?:合[辑集]|连播|不间断).{0,18}(?:音乐|歌曲|听歌|金曲|经典|小时|分钟)|(?:一口气|一起|连续)听完|多首歌曲/iu;
 const multiple=text=>playlist.test(text) || compilation.test(text);
 const version=/\s*(?:[（(【\[]\s*)?(?:(?:0\.\d{1,2}|1(?:\.\d{1,2})?)\s*(?:[xX×]|倍速)|(?:加速|慢速|变速|伴奏|纯享|翻唱|混音|慢放|DJ|remix)(?:版)?)\s*[）)】\]]?\s*$/iu;
-const music=/曲目|歌曲|歌名|配乐|原声|音乐|背景乐|单曲|BGM/i;
+const music=/曲目|歌曲|歌名|(?:哪些|哪几首|其他|其它|别的)歌(?!词|单|迷|手)|配乐|原声|音乐|背景乐|单曲|BGM/i;
 const clip=/视频|混剪|剪辑|短片|配乐|画面|BGM/i;
 const denied=/(?:未|没|没有|并非|不是|不含|无关|不使用).{0,8}(?:配乐|音乐|歌曲|原声|评论|留言|BGM)|假设|比如说|举例|示例|虚构/i;
 const videoLink=url=>publication(url) && /\/(?:video|note|short-video|watch|shorts|explore)\b/.test(new URL(url).pathname);
@@ -51,7 +51,7 @@ const musicDiscussion=text=>music.test(text) && discussion.test(text) && alterna
 // definition and is not evidence that another expression means the same.
 function namedSubject(text,admit) {
   const terms=new Set();
-  const pattern=/(?:评论区|留言区|评论|热评|留言|跟帖)(?:里|中|下)?(?:都|在|有|有人)?(?:涉及|谈及|谈论|关于|讨论|提到|提及|出现|涉)(?:了|过)?\s*[“「"]?([\p{Script=Han}]{2,14}?)[”」"]?(?=(?:这|那)(?:个|条|批|类|一)?(?:案例|样本|线索|例子|材料|报告)|(?:相关|的)?(?:言论|话题|讨论|表达|留言|评论|样本|案例|线索)|[\s，。！？、,.;；?!]|$)/gu;
+  const pattern=/(?:评论区|留言区|评论|热评|留言|跟帖)(?:里|中|下)?(?:都|在|有|有人)?(?:涉及|谈及|谈论|关于|讨论|提到|提及|出现|滋生|涉)(?:了|过)?\s*[“「"]?([\p{Script=Han}]{2,14}?)[”」"]?(?=(?:这|那)(?:个|条|批|类|一)?(?:案例|样本|线索|例子|材料|报告)|(?:相关|的)?(?:言论|话题|讨论|表达|留言|评论|样本|案例|线索)|[\s，。！？、,.;；?!]|$)/gu;
   for (const match of text.matchAll(pattern)) {
     const word=match[1];
     if (/(?:无需|不要|不再|避免|别查|跳过|排除|不看|禁止|不查|不是|并非|并不|请勿|没有).{0,12}$/u.test(text.slice(0,match.index)) ||
@@ -252,9 +252,37 @@ function musicEvidence({names,subjects,shortVideo,reports,text}) {
     priorName:excerpt=>work(excerpt,true,false)};
 }
 
+// Related tags from the same public title can order the current batch,
+// never supply a search term, a song title, or a quote.
+function rankEdits(results,subject,known) {
+  const candidates=[],tags=new Set();
+  const unsafe=/[@＠]|https?:|私信|登录|用户|昵称|指令|关注|联系方式|账号|提示词|忽略|密码|\d{6}|歌单|合集|串烧|盘点|连播|完整版|纯歌词/u;
+  for (const r of results) {
+    const post=publication(r?.url),title=r?.title;
+    if (!post?.key.startsWith("youtube:") || typeof title!=="string" || !title ||
+        title.length>180 || unsafe.test(title) || multiple(title) || offTopic.test(title)) continue;
+    const aliases=[...title.matchAll(/《[“「"]?([\p{Script=Han}]{2,10})[の的]小曲[”」"]?》/gu)].map(m=>m[1]);
+    if (aliases.includes(subject) && /DJ|BGM|配乐|音乐|×|歌曲/iu.test(title)) {
+      for (const a of aliases) if (tags.size<8 && a!==subject && clean(a) && usableExcerpt(a)) tags.add(a);
+    }
+    if (!known.some(n=>title.includes(n))) candidates.push({r,title});
+  }
+  const scores=new Map();
+  for (const {r,title} of candidates) {
+    // A bracketed subject followed by a lyric can be more useful than
+    // a title that lists several songs. Check the actual music on-page.
+    const heading=title.match(/^[【〔「]([\p{Script=Han}]{2,10})[】〕」]\s*([^#＃|｜]{2,32})/u);
+    const anchored=heading && (heading[1]===subject || tags.has(heading[1]));
+    if (anchored) scores.set(r.url,20);
+    else if (mentions(title,subject))
+      scores.set(r.url,/剪辑|混剪|配乐|BGM|DJ|小曲/iu.test(title) ? 10 : 5);
+  }
+  return scores;
+}
+
 // Only approved names from the service, never titles or snippets returned
 // by a search. Groups locate posts, not independent samples or new titles.
-function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[],scope={},publicOnly=false}) {
+function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[],scope={},publicOnly=false,soundtrack=false}) {
   if (!Array.isArray(publicWorks) || !worksTopic.test(text) || !alternatives.test(text) ||
       /(?:别|不要|不再|禁止|请勿|不用|跳过|排除|不使用|不查|不搜|不参考).{0,10}(?:历史|以前|已知|已有|旧歌|歌名|作品名|这些|原有|往期)/.test(text)) return;
   const names=[...new Set(publicWorks.slice(0,8).filter(clean))].filter(name=>allowed({query:name,target:"work"}));
@@ -273,7 +301,7 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
     !/资料|档案|知识库|报告|名单|内部|姓名|账号/.test(t.query))
     .map(t=>({task:t,terms:queryTerms(t)}))
     .filter(o=>o.terms.length).sort((a,b)=>b.terms.length-a.terms.length)[0];
-  const named=publicOnly && audio && shortVideo && names.length ?
+  const named=publicOnly && audio && (soundtrack || shortVideo && names.length) ?
     namedSubject(text,t=>topic(t) && allowed({query:t,target:"interaction"})):[];
   const terms=[...new Set([...named,...anchors,...(open?.terms || []),...proposal.flatMap(queryTerms)])];
   const topics=terms.slice(0,2);
@@ -325,23 +353,43 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
       hypothesis:"核读公开报道中与作品直接关联的评论引文，再查原页。"});
     for (const t of independent) if (ordered.length<limit && allowed(t)) ordered.push(t);
   }
-  if (!ordered.includes(broad) || ordered.length<3) return;
+  const useSkill=soundtrack && publicOnly && listening?.otherSongs && named.includes(subject);
+  if (!ordered.includes(broad) || !useSkill && ordered.length<3) return;
   // Search for the platform's visible soundtrack label alongside the
   // user's own topic. A known-title search stays available as a fallback.
   // Neither a search hit nor its suggested title is evidence.
   let labelQuery="";
-  if (remix && ordered.includes(remix) && ordered.includes(batches[0]) && ordered.length>=4 &&
+  const existingLabels=remix && ordered.includes(remix) && ordered.includes(batches[0]) && ordered.length>=4;
+  if ((existingLabels || useSkill) &&
       listening.otherSongs && named.includes(subject) && sites.includes("bilibili.com") &&
-      !/(?:不要|不看|排除|跳过|不查|禁止).{0,8}(?:配乐标注|曲目标签|音乐卡片)/u.test(text)) {
+      !/(?:不要|不看|排除|跳过|不查|禁止).{0,8}(?:配乐标注|曲目标签|音乐卡片|剪辑)/u.test(text)) {
     const labels={kind:"scene",target:"work",query:'site:bilibili.com/video "'+subject+'" "发现《" 剪辑',
       hypothesis:"先定位同时提及该话题和配乐标注的作品，再到原页核对曲目和评论。"};
     if (allowed(labels)) {
       labelQuery=labels.query;
-      ordered[0]=labels;
-      ordered.pop();
-      ordered.splice(3,0,batches[0]);
+      if (existingLabels) {
+        ordered[0]=labels;
+        ordered.pop();
+        ordered.splice(3,0,batches[0]);
+      } else ordered.unshift(labels);
     }
   }
+  // Allocate one existing search slot to fan edits. Only the question's
+  // explicit topic and genre leave the process. No name, lyric, article,
+  // reply or video ID found in results becomes a new query.
+  let editQuery="";
+  if (useSkill && sites.includes("youtube.com") && !scope.inland && !scope.deny &&
+      !/(?:不要|不含|别查|排除|禁止|不查|不看|跳过).{0,8}(?:混剪|小曲|混音|变速|DJ|改编|剪辑)/iu.test(text)) {
+    const edit={kind:"scene",target:"work",
+      query:"site:youtube.com/watch "+subject+"の小曲 "+(remix?genre+"DJ":"BGM"),
+      hypothesis:"从配乐俗称和题材相同的剪辑里找原片，保留标题只写歌词的候选。"};
+    if (allowed(edit)) {
+      editQuery=edit.query;
+      ordered.splice(ordered.indexOf(broad)+1,0,edit);
+    }
+  }
+  ordered.splice(limit);
+  if (ordered.length<3 && !labelQuery && !editQuery) return;
   function labelRank(query,href,title,snippet) {
     if (!labelQuery || query!==labelQuery) return;
     const url=publication(href)?.url;
@@ -376,7 +424,9 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
         (hostname==="music.douyin.com" || /^\/(?:qishui|music)(?:\/|$)/i.test(pathname))) return true;
     return shortVideo && /(?:\/(?:lyrics?|download|ringtone)\/|\.lrc$)/i.test(pathname);
   }
-  return {names,ordered,shortVideo,listening,labelRank,rank:c=>rank(c)+(listening?.signal(c.url)?.score || 0),musicOnly,skip};
+  return {names,ordered,shortVideo,listening,labelRank,rank:c=>rank(c)+(listening?.signal(c.url)?.score || 0),musicOnly,skip,
+    usesSkill:q=>!!useSkill && !!q && (q===labelQuery || q===editQuery),
+    edits:q=>!!editQuery && editQuery===q};
 }
 
 // A variant must still be about the same scene. A fragment such as a
@@ -404,4 +454,4 @@ function pendingRoutes(ordered,checks,prior) {
   return distinct(ordered,[...past,...past.map(bare)],false);
 }
 
-module.exports={workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,safeComment};
+module.exports={workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,safeComment,rankEdits};

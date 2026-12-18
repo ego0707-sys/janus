@@ -7,11 +7,12 @@
 | `cross-source-v1` | 允许跨平台的开放查找或溯源 | 区分转述平台和发布平台，有依据时用平台别称回查。按原作归并转发。无法回到原帖时标为待核。 |
 | `cross-visual-v1` | 同上，且本轮有图并允许看图 | 先确认完整作品界面，再核对图中文字。排除工具页、聊天截图和主页网格。不能用转述配文补全看不清的原话。 |
 | `sample-comments-v1` | 允许评论抽样的开放查找 | 先定位作品，再核对少量有上下文的回复。记录实际读到的内容。缺少上下文或没有新表达时停止。 |
+| `soundtrack-comments-v1` | 允许公开检索，询问其他歌曲及其评论话题 | 结合配乐俗称与题材找混剪。标题可以只写歌词。仅在同一作品能核实用曲和相关评论时计入。 |
 | `exact-covers-v1` | 按已知原句查同款，允许看图 | 使用给定原句，先看结果页主图，再回到不同作品核对。候选足够时停止换词，同一原作只计一次。 |
 
 ## 发布清单
 
-仓库中的 `functions/expandAgent/approved-methods.json` 默认为 `[]`。发布人员只把经确认的版本编号写入部署包内的同名文件。例如，单独开启跨平台溯源时使用以下内容。
+仓库中的 `functions/expandAgent/approved-methods.json` 默认启用 `soundtrack-comments-v1`。显式指定的发布清单会替换默认清单。要给既有环境增加这项方法，将该编号追加到该环境原有的清单中，每项只保留一次。例如，单独开启跨平台溯源时使用以下内容。
 
 ```json
 ["cross-source-v1"]
@@ -25,10 +26,16 @@
 
 ## 验证
 
+核对找歌技能时，分别检查三个环节。
+
+1. 在允许的站点内，根据用户明确给出的评论主题和曲风查找带有配乐标注或小曲俗称的公开作品。不得用历史答案、评论者信息或未公开的材料构造检索词。
+2. 同一批视频中，有的标题会并列写出主题和其他题材的配乐俗称。后者只用于本批排序，优先核对标题以相同题材开头、后接歌词式文字的单条剪辑。排除歌单和合集。已知歌可帮助定位题材，不计为新歌。
+3. 打开原页，核实作品编号、平台单曲标注或作者的明确署名，以及该作品下单条可引用的相关评论。短片核查沿用 180 秒上限。遇到访问限制即停止。历史首屏回放只能验证排序，须另行报告实时发现和同页核实结果。
+
 在仓库根目录运行以下测试。测试模拟不同发布清单，不改动实际配置。
 
 ```sh
-node --test cloudbase/tests/expand-approved-methods.test.js cloudbase/tests/expand-strategies.test.js cloudbase/tests/expand-learning.test.js
+node --test cloudbase/tests/expand-approved-methods.test.js cloudbase/tests/expand-strategies.test.js cloudbase/tests/expand-learning.test.js cloudbase/tests/expand-soundtrack*.test.js
 ```
 
 调查返回的 `experience.methods` 记录选中的方法、理由、适用意图和停止条件。`investigation.appliedMethods` 记录调查中实际采用的方法。核对发现时仍须检查原页和可复核证据。只有整轮反馈明确指向一个实际采用的方法时，才会按当前成员、方法版本和任务意图影响后续排序。

@@ -2,8 +2,9 @@
 
 const {readFileSync} = require("node:fs");
 const {join} = require("node:path");
-const {classify} = require("./planning");
-const {selectMethods} = require("./strategies");
+const {classify, requestText, soundtrackSkills} = require("./planning");
+const {selectMethods, soundtrackName} = require("./strategies");
+const {musicDiscussion} = require("./work-routes");
 
 // These are closed, versioned procedures. A package can enable known IDs only.
 // No external prompts, examples, platform names or URLs enter the planner.
@@ -26,6 +27,11 @@ const templates = new Map([
     step:"先定位承载讨论的作品和对应评论区，再抽查少量有上下文的热门与近期回复。逐条核对实际读到的留言，区分正文、评论和回复，记录可复核的出处。",
     stop:"没有可读上下文时注明限制，已读回复不再带来新表达时停止抽样。"
   }],
+  ["soundtrack-comments-v1",{
+    intents:["explore"], actions:["soundtrack"], name:soundtrackName,
+    step:"从公开讨论和作品标题中提取已出现的配乐俗称与题材线索，结合用户指定的主题、曲风查找剪辑。优先核对有歌词或画面线索却没写歌名的作品。回到同一条作品原页，核实平台单曲标注或作者明确注明的配乐、作品时长和独立评论原话。已知曲目只作查找入口。",
+    stop:"访问受限时停止读取。缺少配乐归属或同页评论原话时不计新增，不用标题、歌词或转述补证。"
+  }],
   ["exact-covers-v1",{
     intents:["exact"], actions:["exact","covers","source"],
     name:"按原句查同款并核对封面和原帖",
@@ -47,13 +53,29 @@ function readPackage() {
 }
 const enabled = readPackage();
 
+function wantsSoundtrack(input) {
+  const text=requestText(input.text);
+  if (!musicDiscussion(text)) return false;
+  const otherSongs=/(?:哪些|哪几首|其他|其它|别的|更多|类似|同类|另外|不同|新)(?:(?!评论|留言|回复|跟帖)[^，。！？；,!?]){0,7}(?:歌曲|曲目|歌名|配乐|音乐|单曲|原声|背景乐|BGM|歌(?!手|词|单|迷))/iu;
+  // “分别提供链接和评论” requests evidence, while “别查评论” excludes it.
+  const denied=/(?:禁止|不许|不要|请勿|不必|无需|不用|不查|不找|不看|不搜|不读|不参考|不使用|跳过|排除|(?:^|[，。！？；,!?]|请|也)别(?!的)|忽略)[^，。！？；,!?]{0,7}(?:评论(?!者)|留言(?!者)|混剪|剪辑|短视频|短片|配乐|音乐卡片|曲目标签|技能|经验|skill)/iu;
+  return otherSongs.test(text) && !denied.test(text) &&
+    !/(?:只|仅)(?:看|听|搜|查|找|核实)(?:歌单|歌曲页|音乐页|歌词|歌曲本身)/u.test(text);
+}
+
+function packagedSkill(spec,skill) {
+  if (spec.actions.includes("soundtrack")) soundtrackSkills.add(skill);
+  return skill;
+}
+
 function supplementMethods(input,selected,team,entries,focus,overlap) {
   if (!enabled.length || !input.autoSearch || !input.web || team.skills.length >= 5) return team;
-  const {intent} = classify(input,selected);
+  const {intent,decision} = classify(input,selected);
   const allowed = new Map();
   for (const id of enabled) {
     const spec = templates.get(id);
     if (!spec.intents.includes(intent)) continue;
+    if (spec.actions.includes("soundtrack") && (decision || !wantsSoundtrack(input))) continue;
     if (spec.actions.includes("visuals") && (input.vision === false || !input.images?.length)) continue;
     if (spec.actions.includes("covers") && input.vision === false) continue;
     allowed.set(spec.name,spec);
@@ -63,7 +85,7 @@ function supplementMethods(input,selected,team,entries,focus,overlap) {
   // Use the same intent, permission, and revision-specific feedback filters
   // as published experience. Required actions must survive as a complete set.
   const candidates = Array.from(allowed.values(),spec =>
-    ({name:spec.name,description:spec.stop,markdown:spec.step}));
+    packagedSkill(spec,{name:spec.name,description:spec.stop,markdown:spec.step}));
   const {methods} = selectMethods(input,selected,candidates,entries,focus,overlap);
   const combined = {skills:[...team.skills],methods:[...team.methods]};
   const covered = new Set(team.methods.flatMap(m => m.actions));
@@ -73,7 +95,7 @@ function supplementMethods(input,selected,team,entries,focus,overlap) {
         spec.actions.every(action => covered.has(action)) ||
         combined.skills.some(skill => skill.name === spec.name)) continue;
     const strategy = {actions:[...spec.actions],reason:method.reason,stop:spec.stop};
-    combined.skills.push({name:spec.name,description:method.reason,markdown:spec.step,strategy});
+    combined.skills.push(packagedSkill(spec,{name:spec.name,description:method.reason,markdown:spec.step,strategy}));
     combined.methods.push({...method,...strategy});
     spec.actions.forEach(action => covered.add(action));
     if (combined.skills.length === 5) break;

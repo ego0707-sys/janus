@@ -2,7 +2,7 @@
 
 const {createHash} = require("node:crypto");
 const {methodSkill,offlineOnly} = require("./materials");
-const {classify,skipComments,scopeOf} = require("./planning");
+const {classify,skipComments,scopeOf,soundtrackSkills} = require("./planning");
 const {textOnly} = require("./browser");
 const {learnedGuidance} = require("./skill-loop");
 
@@ -42,7 +42,10 @@ const intents = {
   analysis:[],
   other:[]
 };
-const nameMatches = (text,actions) => actions.some(a => methods[a]?.cue.test(text));
+// A packaged action is never inferred by matching a member's published text.
+const soundtrackName="从公开混剪回查配乐和同页评论";
+const nameMatches = (text,actions) => actions.some(a => a==="soundtrack" ?
+  /配乐标注|音乐卡片|曲目标签|混剪回查/.test(text) : methods[a]?.cue.test(text));
 const platforms = text => String(text).match(/抖音|快手|小红书|微博|哔哩哔哩|B站|视频号|知乎|豆瓣|贴吧/g) || [];
 
 // Include a method vote only when a whole-run review identifies one method
@@ -142,17 +145,22 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
     const skill=methodSkill(raw);
     if (!skill) continue;
     const {name,description,markdown}=skill;
+    const soundtrack=name===soundtrackName;
+    if (soundtrack && (!soundtrackSkills.has(raw) || intent!=="explore" || !allowed.has("comments"))) continue;
     const sites=platforms(name);
     if (sites.length && target.length && !sites.some(s=>target.includes(s))) continue;
     // A validated sequence is indivisible. Removing a refused action could
     // turn a comment-to-image check into an unsupported body-only claim.
-    const learned=learnedGuidance(skill,allowed,intent,input);
-    if (learned===false) continue;
-    const {found,actions,cues}=learned || actionSet(skill,allowed);
+    const procedure=soundtrack ? {
+      found:new Set(["soundtrack"]),actions:["soundtrack"],markdown,stop:description,
+      reason:"查找其他歌曲，需要同时核对作品配乐和同页留言"
+    } : learnedGuidance(skill,allowed,intent,input);
+    if (procedure===false) continue;
+    const {found,actions,cues}=procedure || actionSet(skill,allowed);
     if (found.size && !actions.length) continue;
     const lexical=2*overlap(name)+overlap(description+" "+markdown);
     const named=name.length>=2 && focus.includes(name);
-    const transfer=actions.length && (learned || transferable(skill,actions,intent));
+    const transfer=actions.length && (procedure || transferable(skill,actions,intent));
     if (!transfer && !named && lexical<2) continue;
     let score=Math.min(lexical,8)+(named?10:0);
     if (!actions.length) {
@@ -161,14 +169,14 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
     }
     const revision=createHash("sha256").update(JSON.stringify(skill)).digest("hex").slice(0,20);
     const {kept,excluded}=reviewCounts(entries,revision,intent);
-    const reason=named ? "本轮材料提到了该方法" : transfer ?
+    const reason=procedure?.reason || (named ? "本轮材料提到了该方法" : transfer ?
       {explore:"可用于发现与原表达不同的说法",trace:"可用于从现有材料回查原帖",decision:"只核对影响收录判断的原始证据",exact:"已提供原话，适合直接查找同款"}[intent] :
-      "方法与这次线索中的具体特征相符";
-    const stop=learned?.stop || methods[actions[0]].stop;
+      "方法与这次线索中的具体特征相符");
+    const stop=procedure?.stop || methods[actions[0]].stop;
     const strategy={actions,reason,stop};
     // Send only the relevant procedure to the planner. In particular do not
     // use an example from the original skill as a lead in this investigation.
-    const guidance={name,description:learned?.description || reason,markdown:learned?.markdown || instructions(actions,cues),strategy};
+    const guidance={name,description:procedure?.description || reason,markdown:procedure?.markdown || instructions(actions,cues),strategy};
     const method={name,...strategy,intent,revision,...(kept||excluded ? {kept,excluded} : {})};
     score+=(transfer?6:2)+Math.max(-5,Math.min(5,3*(kept-excluded)));
     options.push({score,skill:guidance,method});
@@ -186,4 +194,4 @@ function selectMethods(input,selected,published,entries,focus,overlap) {
   const picked=first.concat(rest).slice(0,5);
   return {skills:picked.map(s=>s.skill),methods:picked.map(s=>s.method).filter(Boolean)};
 }
-module.exports={selectMethods,methodVote};
+module.exports={selectMethods,methodVote,soundtrackName};
