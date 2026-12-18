@@ -76,3 +76,40 @@ test("保留有疑问或感叹语气的连续原话，拒绝回复对象及署�
   const {run}=reader(["回复小青：青瓷产地在北方。","小青：青瓷产地在北方。","网友小青说青瓷产地在北方。","[疑惑]"+quote+"[笑哭]"].map(q=>comment(q)));
   assert.deepEqual((await run(sample())).quotes,[quote]);
 });
+
+test("平台单曲括号内的混音署名只用于核对原标注，同歌的不同版本不作为新歌",async()=>{
+  const {page}=sample(),{workId}=page.musicCard;
+  function withLabel(name) {
+    const evidence="发现《"+name+"》";
+    return {...page,text:"视频介绍 "+evidence,musicCard:{name,evidence,workId}};
+  }
+  const full="海潮 (DJ星光版)";
+  assert.deepEqual(primaryTrack(withLabel(full)),{name:"海潮",evidence:"发现《"+full+"》"});
+  assert.equal(primaryTrack(withLabel("海潮（DJ 水墨版）")).name,"海潮");
+  for (const label of ["海潮 (降速版)","海潮（升速版）"])
+    assert.deepEqual(primaryTrack(withLabel(label)),{name:"海潮",evidence:"发现《"+label+"》"});
+  assert.equal(primaryTrack(withLabel("海潮降速")).name,"海潮降速");
+  assert.equal(primaryTrack(withLabel("海潮 (降速版) / 云树")),undefined);
+  for(const mark of ["海潮 (DJ星光版)+山外山","海潮 (DJ星光版) 另一段","海潮（DJ歌单版）","海潮（DJ混音）","海潮 (DJ账号版)"])
+    assert.equal(primaryTrack(withLabel(mark)),undefined);
+  const {run,seen}=reader([]);
+  assert.equal(await run({...sample(),page:withLabel("山外山（DJ星光版）")}),undefined);
+  assert.equal(seen.length,0);
+});
+
+test("超时长只允许补一次作品预检，最多四个首屏，不重复看超长作品",async()=>{
+  for (const over of [1,4,9]) {
+    let previews=0,threads=0;
+    const run=publicComments({read:async url=>{
+      if (url.includes("/view?")) return success({aid:7654,state:0,bvid:url.split("=")[1],videos:1,
+        duration:++previews<=over?181:48});
+      threads++;
+      return success({replies:[comment("普通音乐讨论")]});
+    }});
+    assert.equal((await run(sample())).status,"skip");
+    assert.equal(await run(sample()),undefined);
+    for(let i=2;i<=8;i++) await run(sample(i));
+    assert.equal(previews,5);
+    assert.equal(threads,Math.max(0,5-over));
+  }
+});

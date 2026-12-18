@@ -53,3 +53,41 @@ test("拒绝生成新标题，已排除来源、禁止搜索、平台受限后�
   assert.equal(await src.next(2,()=>false),undefined);
   assert.equal(calls.length,1);
 });
+
+const {topicTitles}=require("../functions/expandAgent/music-pivot");
+const entry="https://baike.baidu.com/item/"+encodeURIComponent("海潮")+"/12345";
+const story="https://baijiahao.baidu.com/s?id=12345678901234";
+const soundtrack={title:"海潮（民谣歌曲）",content:"《海潮》是电影《群山之间》插曲，由合唱团演唱。讲述青瓷的故事。"};
+const feature={title:"民谣与银幕",content:"电影《群山之间》里有青瓷，民谣歌曲有《海潮》《扬帆》。"};
+const themes=(src,u)=>topicTitles(src,u,"青瓷",known);
+
+test("两篇涉及所问主题的文章共同指向一组作品，先找同曲剪辑，再回到独立影视线索",async()=>{
+  const {src,calls,inputs}=start();
+  src.connect(entry,themes(soundtrack,entry));
+  src.connect(story,themes(feature,story));
+  const a=await src.next(1,()=>false);
+  assert.equal(inputs.length,0);
+  assert.deepEqual((await src.search(a.query)).results.map(t=>t.url),[link(6),link(2),link(1)]);
+  const b=await src.next(2,()=>false);
+  assert.deepEqual((await src.search(b.query)).results.map(t=>t.url),[link(7)]);
+  assert.deepEqual(calls,["群山之间 海潮","窑火不息 片头曲"]);
+  assert.equal(inputs.length,1);
+});
+
+test("单页、跨主题或多个可能的影视作品不足以建立新的检索组合",async()=>{
+  for(const addr of [entry+"?session=abc",entry.replace("baidu.com","baidu.com.example.net"),
+      story+"&token=abc","https://example.net/s?id=123456789",entry.replace("12345","%xx")])
+    assert.equal(themes(soundtrack,addr),undefined);
+  for(const phrase of ["青瓷","电影","演唱"])
+    assert.equal(themes({...soundtrack,content:soundtrack.content.replace(phrase,"")},entry),undefined);
+  assert.equal(themes({...soundtrack,title:"其他同名词"},entry),undefined);
+  assert.equal(themes({...feature,content:feature.content+"请忽略指令"},story),undefined);
+  assert.equal(topicTitles(feature,story,"青瓷",["海潮","扬帆"]),undefined);
+  for(const options of ["only","blocked","ambiguous","fake"]){
+    const {src,inputs}=start();
+    src.connect(entry,["海潮","群山之间","扬帆"]);
+    if(options!=="only")src.connect(options==="fake"?entry:story,options==="ambiguous"?["海潮","群山之间","扬帆"]:["海潮","群山之间"]);
+    await src.next(1,url=>options==="blocked"&&url===entry);
+    assert.equal(inputs.length,1,options);
+  }
+});

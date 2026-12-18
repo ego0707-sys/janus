@@ -57,6 +57,9 @@ function list(items) {return Array.isArray(items)?items.slice(0,20):[];}
 
 function publicComments({signal,read=readPublicJSON,deadlineMs=Infinity}) {
   let stopped=false;
+  // A duration check can rule out a candidate before any reply is read.
+  // Allow one substitute from pages already opened, never a fifth thread.
+  let workLimit=4;
   const seen=new Set();
   async function lookup(path,timeout) {
     const result=await read(service+path,timeout);
@@ -88,11 +91,12 @@ function publicComments({signal,read=readPublicJSON,deadlineMs=Infinity}) {
 
   return async ({page,known,accept,shortVideo})=>{
     const work=workOf(page);
-    if (!work || stopped || seen.has(work.id) || seen.size>=4 || signal?.aborted ||
+    if (!work || stopped || seen.has(work.id) || seen.size>=workLimit || signal?.aborted ||
         deadlineMs-Date.now()<15000 || known.some(n=>compact(n)===work.track.name)) return;
     seen.add(work.id);
     try {
       const result=await readOne(work.id,accept,shortVideo);
+      if (result.status==="skip") workLimit=5;
       if (result.status==="restricted") stopped=true;
       return result;
     } catch {return failure("本轮未能完成公开评论核对。");}

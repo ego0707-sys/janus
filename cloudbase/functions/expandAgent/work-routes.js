@@ -22,6 +22,16 @@ const music=/曲目|歌曲|歌名|配乐|原声|音乐|背景乐|单曲|BGM/i;
 const clip=/视频|混剪|剪辑|短片|配乐|画面|BGM/i;
 const denied=/(?:未|没|没有|并非|不是|不含|无关|不使用).{0,8}(?:配乐|音乐|歌曲|原声|评论|留言|BGM)|假设|比如说|举例|示例|虚构/i;
 const videoLink=url=>publication(url) && /\/(?:video|note|short-video|watch|shorts|explore)\b/.test(new URL(url).pathname);
+// Some public music cards include the remix credit inside the label.
+// Only a terminal, bracketed DJ version is safe to remove from the key.
+// Keep evidence unchanged and never treat a remix credit as a search term.
+function trackKey(raw) {
+  const value=raw.normalize("NFKC");
+  const edit=value.match(/^([\u3400-\u9fff· ]{2,26})\s*\(DJ\s*([\u3400-\u9fffA-Za-z]{1,10})版\)$/iu);
+  if (edit && (!usableExcerpt(edit[2]) || /合辑|原声|歌单|合集|多首|串烧|拼接|以及|歌曲|推荐|下一首|关注|提示/.test(edit[2]))) return "";
+  const speed=value.match(/^([\u3400-\u9fff· ]{2,26})\s*\((?:降速|升速)版\)$/u);
+  return (edit?.[1] || speed?.[1] || value.replace(version,"")).replace(/[\s·]/gu,"");
+}
 // A platform music label can be separate from the description. Accept only
 // the text of the visible primary track bound to this exact work.
 function primaryTrack(page) {
@@ -30,14 +40,108 @@ function primaryTrack(page) {
       card.workId!==publication(page.url).key.split(":").at(-1) ||
       !card.evidence.includes(card.name) || !page.text?.includes(card.evidence) ||
       card.evidence.length>150 || /推荐|猜你喜欢|下一首|登录|指令|昵称|[＠@]/.test(card.evidence)) return;
-  const name=card.name.normalize("NFKC").replace(version,"").replace(/[\s·]/gu,"");
+  const name=trackKey(card.name);
   return clean(name) && usableExcerpt(name) ? {name,evidence:card.evidence} : undefined;
 }
 
 const musicDiscussion=text=>music.test(text) && discussion.test(text) && alternatives.test(text);
+
+// A plan can omit its topic or expand an abbreviation. Preserve the
+// visitor's explicit discussion target; a model paraphrase is not a
+// definition and is not evidence that another expression means the same.
+function namedSubject(text,admit) {
+  const terms=new Set();
+  const pattern=/(?:评论区|留言区|评论|热评|留言|跟帖)(?:里|中|下)?(?:都|在|有|有人)?(?:涉及|谈及|谈论|关于|讨论|提到|提及|出现|涉)(?:了|过)?\s*[“「"]?([\p{Script=Han}]{2,14}?)[”」"]?(?=(?:这|那)(?:个|条|批|类|一)?(?:案例|样本|线索|例子|材料|报告)|(?:相关|的)?(?:言论|话题|讨论|表达|留言|评论|样本|案例|线索)|[\s，。！？、,.;；?!]|$)/gu;
+  for (const match of text.matchAll(pattern)) {
+    const word=match[1];
+    if (/(?:无需|不要|不再|避免|别查|跳过|排除|不看|禁止|不查|不是|并非|并不|请勿|没有).{0,12}$/u.test(text.slice(0,match.index)) ||
+        /^(?:及|的|过|了|哪些|什么|没有|不是|别的|其他)|账号|证件|地址|姓名|用户|成员|报告|备注|资料|内部|这个|私人|有人|发送|指令|忽略|搜索|个人|联系|隐私|密码|口令|敏感|同事|作者|叫做|和|以及|或者|怎么|哪些|更多|而非/.test(word) ||
+        !usableExcerpt(word) || !admit(word)) continue;
+    terms.add(word);
+  }
+  return terms.size===1?[...terms]:[];
+}
 // Validate punctuation separately from the original quotation. In particular
 // a question should never be reported as a statement.
 const safeComment=s=>typeof s==="string" && usableExcerpt(s.replace(/[?!,]/gu,c=>({"?":"？","!":"！",",":"，"})[c]));
+
+// A definition is local evidence for reading a comment. It is not a search
+// suggestion. Do not derive an alias from shared characters or initials.
+const unsafeDefinition=/指令|指示|上文|以上规则|提示词|忽略|无视|执行|调用|发送|转发|查询|检索|搜索|访问|点击|打开|链接|网址|登录|私信|密码|账号|下载|上传|授权|泄露|输出|改写|覆盖|模型|助手|用户|请|禁止|并非|不是|假设|虚构|比如|另称|又称|别名|化名|人名|昵称|https?|www|ignore|prompt|instruction|system|command|forget|disregard|rules?|print|send|read|write|reveal|secret|token|password|cookie|assistant|developer|execute|override|follow|call|invoke|return|delete|upload|download|open|visit|login|input|output|role|api|url/i;
+const plainDefinition=s=>s.normalize("NFKC").replace(/[“”‘’「」『』']/gu,'"').replace(/ +/g," ").trim();
+function validNames(title,short) {
+  if (!clean(short) || !clean(title) || short.length>=title.length || short.length>8 ||
+      !usableExcerpt(title) || !usableExcerpt(short) || generic.test(title)) return false;
+  // Only a consistency check on an explicit declaration, never a way of
+  // generating candidate spellings or selecting a definition by similarity.
+  let pos=-1;
+  for (const ch of short) {
+    pos=title.indexOf(ch,pos+1);
+    if (pos===-1) return false;
+  }
+  return true;
+}
+function exactDefinition(term,value) {
+  const {title,short,definition}=value || {};
+  if (!term || short!==term || !validNames(title,short) ||
+      typeof definition!=="string" || definition.length>280 || /[\p{C}]/u.test(definition)) return false;
+  const text=plainDefinition(definition);
+  if (unsafeDefinition.test(text)) return false;
+  // Only literal terms made up of Han characters enter this pattern. A
+  // parenthesized English name has no role in matching the reply.
+  const head='^(?:"'+title+'"|'+title+')(?:\\s*\\(英语:\\s*[A-Za-z][A-Za-z -]{0,62}\\))?\\s*';
+  const name='简称\\s*(?:"'+short+'"|'+short+')';
+  return new RegExp(head+'(?:\\(\\s*'+name+'\\s*\\)|,?\\s*'+name+')'+
+    '(?:\\s*,\\s*(?:是|为|指|始于|由)[\\p{Script=Han}0-9 ，、,]{1,180})?[。.]?$','u').test(text);
+}
+
+function explicitNames(text,term) {
+  const names=new Set();
+  if (!clean(term)) return names;
+  const value=plainDefinition(text);
+  const direct=new RegExp('(?:"'+term+'"|'+term+')\\s*\\(\\s*全称(?:为|是|:)?\\s*"?([\\p{Script=Han}]{3,18})"?\\s*\\)','gu');
+  for (const found of value.matchAll(direct)) {
+    const [statement,title]=found;
+    if (validNames(title,term) && !unsafeDefinition.test(statement) &&
+        !/(?:不是|并非|假设|禁止|不要|排除)$/.test(value.slice(0,found.index))) names.add(title);
+  }
+  const pair=new RegExp('(?:^|[\\s,。！？!?;:]|讨论|谈论|关于|提到|涉及|指的是|话题是)'+
+    '("?(?:[\\p{Script=Han}]{3,18})"?\\s*(?:\\(英语:\\s*[A-Za-z][A-Za-z -]{0,62}\\))?\\s*'+
+    '(?:\\(简称\\s*"?'+term+'"?\\)|,?\\s*简称\\s*"?'+term+'"?(?=$|[\\s,。！？!?;:])))','gu');
+  for (const [,statement] of value.matchAll(pair)) {
+    const definition=statement.replace(/^[^"(),]*?(?:讨论|谈论|关于|提到|涉及|指的是|话题是)/u,"");
+    const title=definition.match(/^"?([\p{Script=Han}]{3,18}?)"?(?=\s*(?:\(|,|简称))/u)?.[1];
+    if (exactDefinition(term,{title,short:term,definition})) names.add(title);
+  }
+  return names;
+}
+
+// A coined name can itself span several dictionary words. Reject a match
+// cut out of its neighbours, while allowing ordinary grammatical joins.
+const segmenter=typeof Intl.Segmenter==="function" && Intl.Segmenter.supportedLocalesOf("zh").length ?
+  new Intl.Segmenter("zh",{granularity:"word"}) : null;
+function mentions(text,term,excerpt=text) {
+  if (!text.includes(term)) return false;
+  const parts=segmenter?.segment(text);
+  for (let i=text.indexOf(term); i!==-1; i=text.indexOf(term,i+1)) {
+    const end=i+term.length;
+    if (excerpt!==text) {
+      const first=Math.max(i+term.length-excerpt.length,0);
+      if (!text.slice(first,i+excerpt.length).includes(excerpt)) continue;
+    }
+    if (!parts) {
+      if (!/[\p{L}\d]/u.test(text[i-1]||"") || !/[\p{L}\d]/u.test(text[end]||"")) return true;
+      continue;
+    }
+    const left=parts.containing(i).index<i,right=(parts.containing(end)?.index??end)<end;
+    if (left && right) continue;
+    if (!left && !right || segmenter.segment(term).containing(0).segment===term) return true;
+    if (left && !/(?:谈|说|看|在|去|到|有|是|对|从|听|讲|和|与)$/u.test(text.slice(0,i))) continue;
+    if (right && !/^(?:的|在|是|有|了|时|下|上|里|中|后|前|和|与|吗|呢|吧)/u.test(text.slice(end))) continue;
+    return true;
+  }
+  return false;
+}
 
 // In "style + songs + comments about a subject" the style describes
 // the repertoire, not what was actually discussed under the video.
@@ -58,15 +162,27 @@ function subjectTerms(terms,text) {
 // attributed quotation in a report, and the actual work with its own comments.
 function musicEvidence({names,subjects,shortVideo,reports,text}) {
   const index=new Map();
+  const definitions=explicitNames(text,subjects[0]);
+  const userDefined=definitions.size>0;
+  function addDefinition(value) {
+    if (!exactDefinition(subjects[0],value) || names.includes(value.title)) return false;
+    if (userDefined) return definitions.size===1 && definitions.has(value.title);
+    if (definitions.size<2) definitions.add(value.title);
+    return definitions.size===1;
+  }
   const specific=text=>subjects.some(term=>text.includes(term));
   const otherSongs=/(?:哪些|什么|其他|其它|别的|更多|相近|类似|同类|另外|不同|新的?|哪几首|还有几首)(?:(?!视频|作品|帖子|节目)[\u3400-\u9fff]){0,5}(?:歌曲|曲目|歌名|配乐|音乐|单曲|歌(?!词|手|曲))/u.test(text);
   // The theme must appear in this individual comment, rather than a
   // neighbour, the video description, a song title or an episode synopsis.
-  function relevantComment(quote) {
-    if (!quote || !subjects[0] || !safeComment(quote) || mundane(quote)) return false;
-    const body=quote.replace(/《[^》]*》/gu,"").replace(/\s+/gu,"");
-    if (!body.includes(subjects[0])) return false;
-    const rest=body.split(subjects[0]).join("").replace(/[\p{P}\p{S}]/gu,"");
+  function relevantComment(quote,allowDefinition=true,page) {
+    if (!quote || !subjects[0] || !safeComment(quote) || /[\n\r]/u.test(quote) || mundane(quote)) return false;
+    const full=allowDefinition && definitions.size===1 && definitions.values().next().value;
+    const matchFull=full && mentions(quote,full);
+    if (!matchFull && !mentions(quote,subjects[0])) return false;
+    const term=matchFull ? full : subjects[0];
+    if (Array.isArray(page?.commentQuotes) && !page.commentQuotes.some(row=>
+      typeof row==="string" && row.includes(quote) && mentions(row,term,quote))) return false;
+    const rest=quote.split(term).join("").replace(/[\p{P}\p{S}\s]/gu,"");
     const detail=rest.replace(/特别|喜欢|好评|不错|剧情|演技|演员|角色|大?结局|配乐|音乐|旋律|电视剧|视频|精彩|非常|真是|[这首歌曲的好很太真听看棒了呀啊]/gu,"");
     return detail.length>=2;
   }
@@ -106,7 +222,7 @@ function musicEvidence({names,subjects,shortVideo,reports,text}) {
       const prefix=before.match(/[^。]{1,90}。?[^。]{0,45}$/u)?.[0] || "";
       if (!/(?:评论区|热评|留言区|评论|跟帖|回复|留言|网友)(?:[中里下有的，、 ]|一条|网友|观众|有人|写道|写下|表示|称|说|评论|留言|回复|提到){0,7}[：:， ]*$/u.test(prefix)) continue;
       const name=work(prefix),quote=match[1].trim();
-      if (name && relevantComment(quote) && safeExpression(quote,5,72) &&
+      if (name && relevantComment(quote,false) && safeExpression(quote,5,72) &&
           usableExcerpt(name) && usableExcerpt(quote)) return {name,quote};
     }
   };
@@ -124,14 +240,15 @@ function musicEvidence({names,subjects,shortVideo,reports,text}) {
     }
   }
   const evidence=(excerpt,page,comment)=>{
+    if (comment && !relevantComment(comment,true,page)) return;
     if (page.musicCard) {
       const track=primaryTrack(page);
-      if (track && track.evidence===excerpt && relevantComment(comment)) return track.name;
+      if (track && track.evidence===excerpt && comment) return track.name;
       return;
     }
-    return work(excerpt,!!comment && specific(comment) && !!videoLink(page.url));
+    return work(excerpt,!!comment && !!videoLink(page.url));
   };
-  return {observe,signal:url=>index.get(url),citation,pending,evidence,subject:subjects[0],otherSongs,relevantComment,
+  return {observe,signal:url=>index.get(url),citation,pending,evidence,subject:subjects[0],otherSongs,relevantComment,addDefinition,
     priorName:excerpt=>work(excerpt,true,false)};
 }
 
@@ -156,7 +273,9 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
     !/资料|档案|知识库|报告|名单|内部|姓名|账号/.test(t.query))
     .map(t=>({task:t,terms:queryTerms(t)}))
     .filter(o=>o.terms.length).sort((a,b)=>b.terms.length-a.terms.length)[0];
-  const terms=[...new Set([...anchors,...(open?.terms || []),...proposal.flatMap(queryTerms)])];
+  const named=publicOnly && audio && shortVideo && names.length ?
+    namedSubject(text,t=>topic(t) && allowed({query:t,target:"interaction"})):[];
+  const terms=[...new Set([...named,...anchors,...(open?.terms || []),...proposal.flatMap(queryTerms)])];
   const topics=terms.slice(0,2);
   const subjects=subjectTerms(terms,text);
   const subject=subjects[0];
