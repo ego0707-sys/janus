@@ -165,6 +165,80 @@ async function readBytes(res, limit, budget) {
   return bytes;
 }
 
+// One pinned, anonymous request per lookup, never following redirects. The
+// only callers below validate or construct the exact endpoint before DNS.
+async function publicRead(raw,signal,{lookup=dns.lookup,request=requestPage,timeoutMs=6000},
+    {accept,mime,limit,restricted,failed,parse}) {
+  const ctrl=new AbortController(),stop=()=>ctrl.abort();
+  const timer=setTimeout(stop,Math.min(6000,Math.max(1,timeoutMs)));
+  signal?.addEventListener("abort",stop,{once:true});
+  async function run() {
+    const res=await getPage(pageURL(raw),lookup,(address,options)=>request(address,{
+      ...options,headers:{...options.headers,Accept:accept}
+    }),ctrl.signal,false);
+    try {
+      ctrl.signal.throwIfAborted();
+      if (RESTRICTED.has(res.statusCode) || res.statusCode>=300 && res.statusCode<400) return restricted;
+      if (res.statusCode!==200) return failed;
+      if (!mime.test(res.headers["content-type"] || "")) return restricted;
+      const bytes=await readBytes(res,limit);
+      ctrl.signal.throwIfAborted();
+      return parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+    } finally {
+      res.destroy();
+    }
+  }
+  try {
+    if (signal?.aborted) return failed;
+    // A stalled DNS resolution must not outlive the investigation deadline.
+    const cancelled=new Promise(resolve=>ctrl.signal.addEventListener("abort",()=>resolve(failed),{once:true}));
+    return await Promise.race([run(),cancelled]);
+  } catch (error) {
+    return error instanceof PageError && error.status==="restricted" ? restricted : failed;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort",stop);
+  }
+}
+
+// Only a successful response reaches the caller, which checks the work ID
+// and selects the quoted comment. No pagination or optional parameters.
+async function readPublicJSON(url,signal,options={}) {
+  const restricted={status:"restricted",reason:"公开作品或评论暂不可访问。"};
+  const failed={status:"failed",reason:"未能取得有效的公开作品或评论数据。"};
+  const raw=url instanceof URL ? url.href : url;
+  if (typeof raw!=="string" || raw.length>150 || /[\r\n]/u.test(raw) ||
+      !/^https:\/\/api\.bilibili\.com\/x\/(?:web-interface\/view\?bvid=BV[A-Za-z0-9]{10}|v2\/reply\?type=1&oid=[1-9]\d{0,18}&pn=1&ps=20&sort=2)$/.test(raw)) return restricted;
+  return publicRead(raw,signal,options,{
+    accept:"application/json",mime:/^application\/json(?:\s*;|$)/i,limit:512*1024,restricted,failed,
+    parse(body) {
+      const data=JSON.parse(body);
+      if (!Number.isInteger(data?.code)) return failed;
+      if (data.code!==0) {
+        return [-101,-102,-111,-352,-403,-412,-509,-799].includes(data.code) ||
+          /限制|频繁|登录|验证|风控|拦截|访问受限|禁用|禁止|关闭|无权限|captcha|rate limit|log ?in|sign in/i.test(data.message || "")
+          ? restricted : failed;
+      }
+      if (!data.data || typeof data.data!=="object" || Array.isArray(data.data)) return failed;
+      return {status:"ok",data};
+    }
+  });
+}
+
+async function publicVideoSearch(query,signal,options={}) {
+  const restricted={status:"restricted",results:[],reason:"平台限制访问公开检索页，已停止。"};
+  const failed={status:"failed",results:[],reason:"未能读取可核对的公开检索结果。"};
+  const word=typeof query==="string" && query.length<=48 ? query.trim().replace(/ +/g," ") : "";
+  if (word.length<2 || !/^[\p{Script=Han}a-zA-Z0-9 ·]+$/u.test(word) || !/\p{L}/u.test(word) ||
+      !require("./precision").usableExcerpt(word) || /内部|知识库|档案|报告编号|私密|私人|人名|用户|资料库/.test(word))
+    return {...restricted,reason:"检索词不适合公开查找，未发送。"};
+  const raw="https://search.bilibili.com/all?keyword="+encodeURIComponent(word);
+  return publicRead(raw,signal,options,{
+    accept:"text/html",mime:/^text\/html(?:\s*;|$)/i,limit:MAX_BYTES,restricted,failed,
+    parse:body=>parseVideoSearch(body,restricted,failed)
+  });
+}
+
 async function readImage(res, budget) {
   const mime = (res.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
   if (!["image/jpeg", "image/png", "image/webp"].includes(mime)) throw new PageError("不支持的配图格式", "failed", "format");
@@ -231,9 +305,107 @@ const IDENTITY = /(?:^|[\s_-])(?:author|avatar|username|user[-_]?name|nick[-_]?n
 const CONTROL = /(?:^|[\s_-])(?:time|date|count|likes?|actions?|toolbar|meta|location|ip[-_]?location|badges?|buttons?|footer|tools?|publish[-_]?time|点赞|属地)(?:$|[\s_-])/i;
 const ARTICLE = /(?:^|\s)(?:articleBody|(?:article|entry|post)[-_]?(?:body|content)|rich_media_content|js_content|note-detail|detail-video|video-detail|tweet)(?:$|\s)/i;
 const BODY = /(?:^|\s)(?:tweetText|video[-_](?:desc(?:-text)?|title)|note[-_](?:desc|text|title)|desc-info-text|weibo-text)(?:$|\s)/i;
+const MUSIC_CARD = /(?:^|\s)(?:(?:video[-_])?(?:music|song|soundtrack)[-_]card|video[-_]music)(?:$|\s)/i;
+const SONG_TITLE = /(?:^|\s)(?:(?:song|track|music)[-_](?:name|title)|song|track|曲名|歌名)(?:$|\s)/i;
+const CREDIT = /(?:^|[\s_-])(?:artist|byArtist|composer|performer|singer|channel|credit|attribution|copyright|licen[cs]e|歌手|演唱|音乐人|艺人)(?:$|[\s_-])/i;
+const YT_CARD = /^ytd-(?:video-description-(?:music-section|song|infocards-section)|horizontal-card-list)-renderer$/;
+const YT_OTHER = /^(?:ytd-(?:watch-next-secondary-results|compact-video|video|rich-item|reel-item|playlist-panel|compact-playlist)-renderer|yt-lockup-view-model)$/;
+const BILI_MAIN=/(?:^|\s)(?:left-container|video-info-container|video-info-detail|video-tag-container|tag-panel|video-tag-panel|viewbox_report|v_tag|v_tag_report|arc_toolbar_report)(?:\s|$)/i;
+const BILI_OTHER=/(?:^|[\s_-])(?:right-container|recommend(?:ation)?|rec-list|reco-list|video-card|up-info|playlist|next-video|video-pod|sidebar|related)(?:$|[\s_-])/i;
+const BILI_DESC=/(?:^|\s)(?:desc-info-text|video-desc(?:-text)?|video-description)(?:$|\s)/i;
 const COMMENT_GATE = /登录|登陆|打开(?:客户端|应用|app)|访问受限|评论已关闭|该作品不支持评论|加载失败|刷新重试|加载中|正在加载|请完成验证|sign in to|log in to|comments (?:are )?disabled/i;
 const PLACEHOLDER = /^(?:(?:全部|热门|最新|精彩|相关)?(?:评论|回复)(?:区|列表)?[\s(（\d万条）)]*|(?:暂无|还没有|暂时没有|没有更多)(?:任何)?(?:评论|回复|留言)[。！…]*|(?:查看|更多|展开|收起|显示|加载)(?:全部|更多)?\s*\d*\s*(?:条)?(?:回复|评论)|抢沙发|发布|点赞|分享|举报|转发|写评论|发表评论|\d+\s*(?:条|个)?(?:评论|回复))$/i;
 const ORNAMENT = /(?:^|[\s./_-])(?:avatars?|icons?|logos?|profile(?:[-_]?images?)?|emojis?|smilies|sprites?|qr[-_]?code|share[-_]?buttons?|ads?|advertisement|recommend(?:ed|ations)?|related|tracking|pixels?|spacer|placeholder|blank)(?:$|[\s./_-])|头像|二维码|表情包按钮/i;
+
+function invisible(name,attrs) {
+  return OMIT.has(name) || attrs.hidden!==undefined || /^true$/i.test(attrs["aria-hidden"]) ||
+    /display\s*:\s*none|visibility\s*:\s*hidden|(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style||"");
+}
+
+function videoSeconds(text) {
+  const d=text.trim().match(/^(?:(\d{1,2}):)?(\d{1,2}):([0-5]\d)$/);
+  if (d && +d[2]<60) return Number(d[1]||0)*3600 + Number(d[2])*60 + Number(d[3]);
+}
+
+// Navigation only. The linked title and time must belong to a single card
+// in the actual video results, never the sidebar or hidden hydration data.
+function parseVideoSearch(body,restricted,failed) {
+  const stack=[],results=[],seen=new Set();
+  const ad=/(?:^|[\s_-])(?:ad|ads|advert(?:isement)?|sponsored|promotion|promoted)(?:$|[\s_-])|广告|推广/iu;
+  let notice="",gate=false;
+  function save(card) {
+    const duration=videoSeconds(card.time),title=clean(card.text,160);
+    if (results.length>=16 || card.invalid || !duration || !card.url || seen.has(card.url) ||
+        !title || protectedMaterial(card.text) ||
+        /[@＠]|\d{7}|https?:|作者[:：]|昵称|账号|用户名|微信|加群|联系方式|指令|提示词|密码|密钥|token|cookie|secret/i.test(card.text)) return;
+    seen.add(card.url);
+    results.push({url:card.url,title,duration});
+  }
+  new Parser({
+    onopentag(name,attrs) {
+      if (stack.length>120) throw new PageError("检索页结构超过解析上限");
+      const parent=stack.at(-1),node={};
+      stack.push(node);
+      const label=[attrs.id,attrs.class,attrs["aria-label"]].join(" ");
+      if (parent?.skip || invisible(name,attrs)) {node.skip=true;return;}
+      if ((name==="meta" && /^refresh$/i.test(attrs["http-equiv"])) ||
+          /(?:^|[\s_-])(?:geetest|captcha|security-check|risk-control|challenge-page)(?:$|[\s_-])/i.test(label)) gate=true;
+      if (ad.test(label) || attrs["data-ad"]!==undefined || /^sponsored$/i.test(attrs.rel)) {
+        if (parent?.card) parent.card.invalid=true;
+        node.skip=true;return;
+      }
+      if (name==="aside" || name==="header" || attrs.role==="complementary" || IDENTITY.test(label) ||
+          /(?:^|[\s_-])(?:recommend\w*|related|rec-list|sidebar|right-container|up|owner|hidden)(?:$|[\s_-])|相关推荐|猜你喜欢/iu.test(label)) {
+        node.skip=true;return;
+      }
+      const classes=(attrs.class || "").split(/\s+/);
+      node.video=parent?.video || classes.includes("search-all-list") && classes.includes("video");
+      node.list=parent?.list || node.video && classes.includes("video-list");
+      if (node.list && classes.includes("bili-video-card")) {
+        if (parent?.card) {parent.card.invalid=true;node.skip=true;return;}
+        node.card={text:"",time:""};
+        node.start=true;
+      } else node.card=parent?.card;
+      const card=node.card;
+      if (!card) return;
+      node.url=parent?.url;
+      if (name==="a") {
+        const link=publication(attrs.href,"https://search.bilibili.com");
+        const id=link?.url.match(/^https:\/\/(?:www\.)?bilibili\.com\/video\/(BV[a-zA-Z0-9]{10})$/)?.[1];
+        node.url=id && "https://www.bilibili.com/video/"+id+"/";
+      }
+      if (classes.includes("bili-video-card__info--tit") || classes.includes("bili-video-card__stats__duration")) {
+        if (!node.url || card.url && node.url!==card.url) card.invalid=true;
+        card.url=node.url;
+      }
+      node.heading=parent?.heading || classes.includes("bili-video-card__info--tit");
+      node.duration=parent?.duration || classes.includes("bili-video-card__stats__duration");
+    },
+    ontext(str) {
+      const node=stack.at(-1);
+      if (node?.skip) return;
+      const card=node?.card;
+      if (!card) {
+        if (notice.length<6000) notice+=str.slice(0,6000-notice.length);
+        return;
+      }
+      if (/^(?:广告|推广|赞助|sponsored)$/i.test(str.trim())) card.invalid=true;
+      if (node.heading) card.text+=str;
+      if (node.duration) card.time+=str;
+      if (card.text.length>300 || card.time.length>32) card.invalid=true;
+    },
+    onclosetag() {
+      const node=stack.pop();
+      if (node?.start) save(node.card);
+    }
+  },{decodeEntities:true}).end(body);
+  const text=notice.replace(/\s+/g,"");
+  if (gate || /安全验证|请完成验证|访问受限|访问过于频繁|请求过于频繁|人机验证|请先登录|登录后(?:才可|即可|才能)?(?:查看|继续|搜索)|accessdenied|captcha|verifyyouarehuman/i.test(text))
+    return restricted;
+  if (results.length || /未找到相关|暂无(?:相关)?(?:搜索)?结果|没有找到相关|没有搜索到相关/.test(text))
+    return {status:"ok",results};
+  return failed;
+}
 
 function articleImage(attrs) {
   const tiny = [attrs.width, attrs.height].some(size => /^\d+(?:px)?$/i.test(size) && parseInt(size, 10) < 100) ||
@@ -277,7 +449,64 @@ function rankImages(sources, base, candidate, focus) {
 // separate buffer for each visible publication so a feed or a recommendation
 // cannot silently provide the current post's text, timestamp or pictures.
 function section() {
-  return {text:"",body:"",publishedAt:"",comments:[],commentBytes:0,images:[],ids:new Set()};
+  return {text:"",body:"",publishedAt:"",comments:[],commentBytes:0,images:[],ids:new Set(),cards:[],descriptions:[],headings:[]};
+}
+
+// An uploader credit is distinct from a platform label. For a heading the
+// only acceptable statement explicitly replaces a work's score with a song.
+function creditedTrack(scope,workId) {
+  const track=musicCard(scope,workId);
+  if (scope.cards.length && !track) return;
+  const h=scope.headings.length===1 && scope.headings[0];
+  const heading=h && !h.invalid && h.value.length<=150 ? clean(h.value,150) : "";
+  const replacement=heading.match(/^(?:当)?(?:我)?(?:试着|尝试)?(?:将|把)\s*《[^《》\n？?@＠]{1,50}》\s*的\s*(?:片尾曲|片头曲|配乐|背景音乐|BGM)\s*(?:替换成|替换为|换成|换为|改成|改为)了?\s*《([\p{L}\p{N} ·（）()]{2,50})》[!！。]?$/iu);
+  if (replacement && /[@＠]|https?|(?:用户|昵称|私信|指令|提示词|联系方式|电话|微信)|\d{5}/i.test(heading)) return;
+  const text=scope.descriptions.map(d=>d.value).join("\n");
+  if (scope.descriptions.some(d=>d.invalid)) return;
+  const labels=text.match(/BGM|背景音乐|配乐|片(?:头|尾)曲|插曲|音乐来源|曲目/gi) || [];
+  if (labels.length>1 || /歌单|曲单|串烧|曲目表|多首|合辑|依次为|分别为|推荐.{0,8}(?:BGM|背景音乐|配乐)/i.test(text)) return;
+  const line=text.split(/[\n\r。！!；;]/u).find(s=>/^\s*(?:BGM|配乐|背景音乐)\s*[:：]/i.test(s));
+  if (!line && !replacement) return track;
+  if (line && /(?:^|[\n\r。；;])\s*(?:\d+[.、]\s*)?《[^》]+》/.test(text)) return;
+  const evidence=line ? clean(line,200) : heading;
+  const value=line && evidence.replace(/^(?:BGM|配乐|背景音乐)\s*[:：]\s*/i,"");
+  const name=line ? value.match(/^《([\p{L}\p{N} ·（）()]{2,50})》$/u)?.[1] ||
+    value.match(/^(?:[\u3400-\u9fff]{2,18}|[A-Za-z][a-zA-Z0-9 ]{1,29})$/u)?.[0] : replacement[1];
+  if (replacement && name!==replacement[1]) return;
+  if (!name || !/\p{L}/u.test(name) ||
+      /\d{5}|原声|未知|不详|不明|忘了|不知道|推荐|求歌|歌单|纯音乐|合集|多首|第一首|第二首|歌手|演唱|翻唱者|演奏|作曲|作者|用户|昵称|登录|账号|联系|关注|私信|提示词|指令|忽略|https?|token|cookie|password|secret/i.test(name)) return;
+  if (protectedMaterial(evidence)) throw new ProtectedPage();
+  if (track) return track.name===name ? track : undefined;
+  return {workId,name,evidence,source:"credit"};
+}
+
+// Only retain the visible label, optional singular count and the song title.
+// Artist credits, links to a music video and descriptions never fill a title.
+function musicCard(scope,workId) {
+  if (!workId || scope.cards.length!==1) return;
+  const card=scope.cards[0];
+  if (card.invalid || card.songs>1) return;
+  if (card.bgm) {
+    if (card.songs!==1 || !card.primary) return;
+    const evidence=card.caption.trim();
+    const name=evidence.match(/^发现《([\p{L}\p{N} ·（）()_-]{2,60})》$/u)?.[1];
+    if (!name || !/\p{L}/u.test(name) || /\d{5}|https?|登录|关注|用户名|昵称|指令|提示词|联系方式/i.test(name)) return;
+    if (protectedMaterial(evidence)) throw new ProtectedPage();
+    return {workId,name,evidence};
+  }
+  const rows=card.rows;
+  if (!/^(?:音乐|音樂|Music|配乐|配樂|原声|BGM)\s*[:：]?$/i.test(rows[0]?.text)) return;
+  const counted=/^1\s*(?:首歌曲|首歌|首曲目|song)$/iu.test(rows[1]?.text);
+  const pos=counted?2:1;
+  const title=rows[pos];
+  if (!title || (!title.named && !(card.platform && counted)) ||
+      rows.some((r,i)=>i!==pos && r.named) || rows.slice(pos+1).some(r=>/^\d+\s*(?:首|songs?)/i.test(r.text))) return;
+  const name=title.text.replace(/^《([^《》]+)》$/u,"$1");
+  if (!/^[\p{L}\p{N} ·（）()_-]{2,60}$/u.test(name) || !/\p{L}/u.test(name) ||
+      /\d{5}|首歌曲?|songs?|https?|登录|关注|用户名|昵称|指令|提示词|联系方式|歌手|演唱|艺人|上传者|原创音乐|原声作品/i.test(name)) return;
+  const evidence=rows.slice(0,pos+1).map(r=>r.text).join(" ");
+  if (protectedMaterial(evidence)) throw new ProtectedPage();
+  return {workId,name,evidence};
 }
 
 function replies(scopes) {
@@ -314,7 +543,11 @@ function parsePage(html,target) {
   const stack=[],root=section(),articles=[],links=linkCollector();
   const current=publication(target?.href);
   const ownId=current?.key.split(":").at(-1);
-  let title="",ogTitle="",hasBase=false,conflict=false;
+  const youtube=current?.key.startsWith("youtube:");
+  const bili=current && /^(?:(?:www|m)\.)?bilibili\.com$/i.test(target.hostname);
+  const video=!!(youtube || current && /\/(?:video|short-video|note|explore)\//.test(new URL(current.url).pathname));
+  let title="",ogTitle="",hasBase=false,conflict=false,canonicalMatch=false;
+  const lengths=new Set();
   function append(str) {
     const el=stack.at(-1);
     if (el?.commentControl && COMMENT_GATE.test(str)) el.scope.blockedComments=true;
@@ -324,10 +557,35 @@ function parsePage(html,target) {
       return;
     }
     if (el?.head) return;
+    if (el?.card) {
+      const card=el.card;
+      if (card.bgm) {
+        if (el.bgmText && !card.invalid) {
+          if (str.length+card.caption.length>100) card.invalid=true;
+          else card.caption+=str;
+        }
+        return;
+      }
+      if (!card.invalid) for (const line of str.split(/[\n\r]+/)) {
+        const text=clean(line,120);
+        if (!text) continue;
+        if (card.rows.length>=20 || text.length>=120) { card.invalid=true; break; }
+        card.rows.push({text,named:el.songTitle});
+      }
+      return;
+    }
+    if (el?.ytThread && !el.content) {
+      if (el.notice && COMMENT_GATE.test(str)) el.scope.blockedComments=true;
+      return;
+    }
     links.append(el,str,target);
     const scope=el?.scope || root;
     if (el?.group || el?.anchor?.commentLink || el?.outside) return;
     if (/https?:\/\/[^\s]+[?&](?:\w+_)?(?:token|secret|auth|password|sessionid|cookie|credential)=/i.test(str)) return;
+    if (el?.desc && !el.comment) {
+      if (el.desc.value.length+str.length>4000) el.desc.invalid=true;
+      else el.desc.value+=str;
+    }
     if (el?.comment) {
       if (scope.commentBytes>=8000 || scope.comments.length>=160) return;
       if (!scope.line || scope.line.owner!==el.owner || scope.line.content!==el.content) {
@@ -348,39 +606,81 @@ function parsePage(html,target) {
       if (stack.length>160) throw new PageError("原页结构超过解析上限");
       const parent=stack.at(-1),scope=parent?.scope || root;
       const label=[attrs.itemprop,attrs.id,attrs.class,attrs["aria-label"],attrs["data-e2e"],attrs["data-testid"]].join(" ").slice(0,1200);
-      const workId=attrs["data-aweme-id"] || attrs["data-video-id"] || attrs["data-note-id"] || attrs["data-tweet-id"] || attrs["data-bvid"];
-      const comment=!!(parent?.comment || COMMENT.test(label) || /\/Comment$/i.test(attrs.itemtype||""));
+      const workId=attrs["data-aweme-id"] || attrs["data-video-id"] || attrs["data-note-id"] || attrs["data-tweet-id"] ||
+        attrs["data-bvid"] || (youtube ? attrs["video-id"] : undefined);
+      const ytItem=youtube && /^ytd-comment-(?:thread-renderer|view-model|renderer)$/.test(name);
+      const ytThread=!!(parent?.ytThread || ytItem || youtube && name==="ytd-comments");
+      const comment=!!(ytThread || parent?.comment || COMMENT.test(label) || /\/Comment$/i.test(attrs.itemtype||""));
+      const classes=bili ? (attrs.class || "").split(/\s+/) : [];
+      const bgm=classes.includes("bgm-tag");
+      const cardNode=video && !comment && (bgm || MUSIC_CARD.test(label) || youtube && YT_CARD.test(name));
+      const card=!!(parent?.card || cardNode);
       const identity=IDENTITY.test(label) || /^author$/i.test(attrs.rel) ||
+        (card && (CREDIT.test(label) || /^(?:\/@|\/channel\/)/i.test(attrs.href || ""))) ||
+        (youtube && /^(?:owner|owner-sub-count|author-text|channel-name)$/.test(attrs.id || "")) ||
         (comment && (name==="time" || name==="header" || CONTROL.test(label) ||
           /^(?:name|creator|publisher)$/i.test(attrs.itemprop) || (name==="a" && !publication(attrs.href,target)) ||
           /(?:^|\s)(?:name|user|nickname|userName|userTag)(?:$|\s)/i.test(label)));
-      const concealed=parent?.hidden || OMIT.has(name) || attrs.hidden!==undefined || /^true$/i.test(attrs["aria-hidden"]) ||
-        /display\s*:\s*none|visibility\s*:\s*hidden|(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?(?:\s*!important)?\s*(?:;|$)/i.test(attrs.style||"") ||
-        (comment && ownId && workId && workId!==ownId);
+      const concealed=parent?.hidden || invisible(name,attrs) ||
+        ((comment || card) && ownId && workId && workId!==ownId) ||
+        (cardNode && (ORNAMENT.test(label) || /(?:^|[\s_-])sponsored(?:$|[\s_-])/i.test(label))) ||
+        (youtube && (YT_OTHER.test(name) || attrs.id==="secondary" || attrs.role==="complementary" || name==="aside"));
       const control=name==="button" || attrs.role==="button" || name==="form";
       const hidden=concealed || identity || control;
+      if (hidden && parent?.card && !(parent.card.bgm && name==="svg") && (SONG_TITLE.test(label) || parent.songTitle ||
+          workId && workId!==ownId || name==="ytd-video-description-song-renderer" ||
+          parent.bgmText || (concealed && !identity && parent.card.rows.length===2))) parent.card.invalid=true;
       if (parent?.comment && (hidden || name==="a" || BLOCK.has(name) || REPLY_BODY.test(label))) scope.line=null;
       if (!hidden && comment && !parent?.comment) append(" ");
-      const el={hidden,comment,scope,head:parent?.head || name==="head",title:name==="title",
+      const el={hidden,comment,scope,head:parent?.head || name==="head",title:name==="title",ytThread,
+        ytItem:ytItem || parent?.ytItem,notice:parent?.notice || name==="ytd-message-renderer",
+        primary:parent?.primary || bili && (name==="main" || BILI_MAIN.test(label)),
+        metadata:parent?.metadata || youtube && name==="ytd-watch-metadata",
         commentControl:comment && !concealed && control};
       stack.push(el);
       if (hidden) return;
+      if (bili && (name==="aside" || attrs.role==="complementary" || BILI_OTHER.test(label))) el.outside=true;
+      if (card && !el.outside && !parent?.outside && !parent?.group && !el.head) {
+        if (parent?.card) el.card=parent.card;
+        else {
+          el.card={platform:youtube && YT_CARD.test(name),rows:[],songs:0,invalid:!!comment,
+            bgm,primary:el.primary || scope!==root,caption:""};
+          if (scope.cards.length<2) scope.cards.push(el.card);
+        }
+        if (el.card.bgm) {
+          el.bgmText=parent?.bgmText;
+          if ((name==="a" || name==="div") && classes.includes("tag-link") && classes.includes("bgm-link")) {
+            el.bgmText=true;
+            el.card.songs++;
+          }
+        }
+        if (name==="ytd-video-description-song-renderer") el.card.songs++;
+        el.songTitle=parent?.songTitle || SONG_TITLE.test(label);
+        return;
+      }
       links.open(el,parent,name,attrs,target);
-      el.outside=parent?.outside || el.group || /(?:^|[\s_-])(?:sponsored|advertisement|advert|user-card|ad|ads)(?:$|[\s_-])/i.test(label);
+      el.outside=el.outside || parent?.outside || el.group || /(?:^|[\s_-])(?:sponsored|advertisement|advert|user-card|ad|ads)(?:$|[\s_-])/i.test(label);
       if (el.outside) return;
       if (comment) {
-        const item=REPLY_ITEM.test(label) || /\/Comment$/i.test(attrs.itemtype||"");
+        const item=ytItem || REPLY_ITEM.test(label) || /\/Comment$/i.test(attrs.itemtype||"");
         el.owner=parent?.comment && !item?parent.owner:{};
-        el.content=!item && (parent?.content || REPLY_BODY.test(label) || /(?:^|\s)(?:content|text)(?:$|\s)/.test(label));
+        el.content=!item && (parent?.content || (ytThread ? el.ytItem && attrs.id==="content-text" :
+          REPLY_BODY.test(label) || /(?:^|\s)(?:content|text)(?:$|\s)/.test(label)));
+        if (ytThread && el.content && !parent?.content) scope.line=null;
         if (el.content) el.owner.explicit=true;
         el.structured=parent?.structured || item || el.content;
       }
       const key=attrs.property || attrs.name || attrs.itemprop;
       if (name==="meta" && key==="og:title") ogTitle=attrs.content || "";
+      if (youtube && el.head && name==="meta" && attrs.itemprop==="duration") {
+        const d=/^PT(?:(\d{1,3})H)?(?:(\d{1,3})M)?(?:(\d{1,5})S)?$/.exec(attrs.content || "");
+        lengths.add(d ? Number(d[1]||0)*3600+Number(d[2]||0)*60+Number(d[3]||0) : 0);
+      }
       if (name==="base" && attrs.href) hasBase=true;
       if (current && ((name==="link" && /\bcanonical\b/i.test(attrs.rel)) || (name==="meta" && key==="og:url"))) {
         const canonical=publication(attrs.href || attrs.content,target);
         if (canonical && canonical.key!==current.key) conflict=true;
+        if (canonical && canonical.key===current.key) canonicalMatch=true;
       }
       if (!comment && !el.head && (name==="article" || (scope===root && (ARTICLE.test(label) || (current && workId))))) {
         if (articles.length>=64) throw new PageError("页面包含过多作品，无法核对原页归属","restricted");
@@ -389,7 +689,7 @@ function parsePage(html,target) {
       }
       let linkedTime=false;
       if (!comment && el.scope!==root) {
-        if (workId && /^[a-zA-Z0-9_-]{5,40}$/.test(workId)) el.scope.ids.add(workId);
+        if (workId && /^[\w-]{5,40}$/.test(workId)) el.scope.ids.add(workId);
         const timeLink=name==="time" && el.anchor?.href;
         const permalink=attrs.itemid || timeLink || (name==="a" && /\bbookmark\b/i.test(attrs.rel)?attrs.href:undefined);
         const post=publication(permalink,target);
@@ -398,7 +698,19 @@ function parsePage(html,target) {
           el.scope.ids.add(post.key===current.key?ownId:"other");
         }
       }
-      el.body=parent?.body || BODY.test(label);
+      el.body=parent?.body || BODY.test(label) || (el.metadata &&
+        (name==="h1" || /^(?:description-inline-expander|description-text)$/.test(attrs.id || "")));
+      if (bili && !comment && !el.head && !el.outside && !el.group) {
+        el.desc=parent?.desc;
+        const title=name==="h1" && classes.includes("video-title");
+        if (!el.desc && (el.primary || el.scope!==root) &&
+            (title || !/^h[1-6]$/.test(name) && BILI_DESC.test([attrs.id,attrs.class].join(" ")))) {
+          el.desc={value:""};
+          (title?el.scope.headings:el.scope.descriptions).push(el.desc);
+        }
+        if (el.desc && name==="a" && /(?:space\.bilibili\.com|\/user\/|\/profile\/)/i.test(attrs.href)) el.desc.invalid=true;
+        if (el.desc && BLOCK.has(name) && parent?.desc) el.desc.value+="\n";
+      }
       el.decoration=parent?.decoration || ["aside","header"].includes(name) ||
         /avatar|icon|logo|profile|emoji|头像|表情/i.test(label+" "+(attrs.alt || "")) || ORNAMENT.test(label);
       if (BLOCK.has(name)) append(" ");
@@ -431,12 +743,20 @@ function parsePage(html,target) {
   const scopes=selected===root || multiple?[selected]:[selected,root];
   if (selected!==root && /请先登录后|登录后(?:才可|可|才能)?(?:继续)?查看(?:全文|内容|笔记)|请完成.{0,8}验证|完成(?:安全|人机|滑块)?验证后(?:即)?可(?:继续)?访问|请拖动滑块|verify you are human/i.test(root.text.slice(0,640)))
     throw new PageError("原页提示需登录或验证，未采用页面材料","restricted");
-  const text=clean(selected.body.trim() || selected.text.trim() || (!current?root.text:""),12000);
+  let text=clean(selected.body.trim() || selected.text.trim() || (!current?root.text:""),12000);
+  const identified=selected.ids.has(ownId) || !multiple && canonicalMatch;
+  const track=video && text && identified && (bili ? creditedTrack(selected,ownId) : musicCard(selected,ownId));
+  if (track && !text.includes(track.evidence)) text=clean(text,11900)+" "+track.evidence;
   const found=multiple && selected===root?[]:selected.images;
   const imageSources=found.filter(({src})=>!hasBase || /^https?:\/\//i.test(src));
   const related=links.finish(target,hasBase,protectedMaterial,entry=>scopes.includes(entry.scope));
+  // Watch-page recommendations sometimes contain their own comment widgets.
+  // A thread outside the selected watch container is never evidence for it.
+  const comments=replies(youtube ? (identified?[selected]:[]) : scopes);
+  const duration=track && canonicalMatch && !multiple && lengths.size===1 && [...lengths][0];
   return {title:clean(title || ogTitle,200),publishedAt:selected.publishedAt || (!multiple?root.publishedAt:""),
-    text,...replies(scopes),imageSources,...(related.length?{related}:{})};
+    ...(duration ? {duration}:{}),
+    text,...(track?{musicCard:track}:{}),...comments,imageSources,...(related.length?{related}:{})};
 }
 
 function createInspector({ signal, lookup = dns.lookup, request = requestPage, timeoutMs = MULTI_IMAGE_TIMEOUT_MS } = {}) {
@@ -567,4 +887,4 @@ function createInspector({ signal, lookup = dns.lookup, request = requestPage, t
   };
 }
 
-module.exports = { createInspector, pageURL, protectedMaterial };
+module.exports = { createInspector, pageURL, protectedMaterial, readPublicJSON, publicVideoSearch };

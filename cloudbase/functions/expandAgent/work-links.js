@@ -10,7 +10,6 @@ const paths = [
   [/^(?:www\.)?kuaishou\.com$/, /^\/short-video\/([a-zA-Z0-9_-]{6,40})\/?$/],
   [/^(?:www\.)?toutiao\.com$/, /^\/(?:article|video)\/(\d{6,24})\/?$/],
   [/^(?:(?:www|mobile)\.)?(?:x|twitter)\.com$/, /^\/(?:[\w]{1,15}|i\/web)\/status\/(\d{5,24})\/?$/],
-  [/^(?:www\.|m\.)?youtube\.com$/, /^\/(?:shorts|live)\/([\w-]{11})\/?$/],
   [/^tieba\.baidu\.com$/, /^\/p\/(\d+)\/?$/],
   [/^(?:www\.)?douban\.com$/, /^\/(?:review|note|group\/topic)\/(\d+)\/?$/],
   [/^www\.zhihu\.com$/, /^\/question\/\d+\/answer\/(\d+)\/?$/],
@@ -36,9 +35,16 @@ function publication(href, base, section) {
   try { u=new URL(href, base); } catch { return; }
   if (u.protocol!=="https:" || u.username || u.password || u.port ||
       [...u.searchParams.keys()].some(k=>/token|secret|auth|passwd|password|session|signature|cookie|credential|^key$|^sign$|^sig$/i.test(k))) return;
-  if (/^(?:(?:www|m)\.)?youtube\.com$/.test(u.hostname) && u.pathname==="/watch") {
-    const id=u.searchParams.get("v");
-    if (/^[\w-]{11}$/.test(id||"")) return {url:u.origin+"/watch?v="+id,key:"youtube:"+id};
+  if (/^(?:(?:www|m)\.)?youtube\.com$/.test(u.hostname) || u.hostname==="youtu.be") {
+    // These paths contain the video ID itself. No redirects or extra
+    // requests are needed to identify alternate links to the same work.
+    const short=u.hostname==="youtu.be";
+    const watch=!short && u.pathname==="/watch";
+    const id=watch ? u.searchParams.get("v") : short ?
+      u.pathname.match(/^\/([\w-]{11})\/?$/)?.[1] :
+      u.pathname.match(/^\/(?:shorts|live)\/([\w-]{11})\/?$/)?.[1];
+    if (!/^[\w-]{11}$/.test(id||"") || u.searchParams.getAll("v").length!==(watch?1:0)) return;
+    return {url:"https://www.youtube.com/watch?v="+id,key:"youtube:"+id};
   }
   // Search engines also index localized copies of the same Bilibili work.
   // Canonicalize only known language routes on the publisher's own host.

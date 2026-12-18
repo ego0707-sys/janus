@@ -22,7 +22,22 @@ const music=/曲目|歌曲|歌名|配乐|原声|音乐|背景乐|单曲|BGM/i;
 const clip=/视频|混剪|剪辑|短片|配乐|画面|BGM/i;
 const denied=/(?:未|没|没有|并非|不是|不含|无关|不使用).{0,8}(?:配乐|音乐|歌曲|原声|评论|留言|BGM)|假设|比如说|举例|示例|虚构/i;
 const videoLink=url=>publication(url) && /\/(?:video|note|short-video|watch|shorts|explore)\b/.test(new URL(url).pathname);
+// A platform music label can be separate from the description. Accept only
+// the text of the visible primary track bound to this exact work.
+function primaryTrack(page) {
+  const card=page?.musicCard;
+  if (!card || !videoLink(page.url) || typeof card.name!=="string" || typeof card.evidence!=="string" ||
+      card.workId!==publication(page.url).key.split(":").at(-1) ||
+      !card.evidence.includes(card.name) || !page.text?.includes(card.evidence) ||
+      card.evidence.length>150 || /推荐|猜你喜欢|下一首|登录|指令|昵称|[＠@]/.test(card.evidence)) return;
+  const name=card.name.normalize("NFKC").replace(version,"").replace(/[\s·]/gu,"");
+  return clean(name) && usableExcerpt(name) ? {name,evidence:card.evidence} : undefined;
+}
+
 const musicDiscussion=text=>music.test(text) && discussion.test(text) && alternatives.test(text);
+// Validate punctuation separately from the original quotation. In particular
+// a question should never be reported as a statement.
+const safeComment=s=>typeof s==="string" && usableExcerpt(s.replace(/[?!,]/gu,c=>({"?":"？","!":"！",",":"，"})[c]));
 
 // In "style + songs + comments about a subject" the style describes
 // the repertoire, not what was actually discussed under the video.
@@ -48,7 +63,7 @@ function musicEvidence({names,subjects,shortVideo,reports,text}) {
   // The theme must appear in this individual comment, rather than a
   // neighbour, the video description, a song title or an episode synopsis.
   function relevantComment(quote) {
-    if (!quote || !subjects[0] || !usableExcerpt(quote) || mundane(quote)) return false;
+    if (!quote || !subjects[0] || !safeComment(quote) || mundane(quote)) return false;
     const body=quote.replace(/《[^》]*》/gu,"").replace(/\s+/gu,"");
     if (!body.includes(subjects[0])) return false;
     const rest=body.split(subjects[0]).join("").replace(/[\p{P}\p{S}]/gu,"");
@@ -108,7 +123,14 @@ function musicEvidence({names,subjects,shortVideo,reports,text}) {
         return {name,evidence:line.trim()};
     }
   }
-  const evidence=(excerpt,page,comment)=>work(excerpt,!!comment && specific(comment) && !!videoLink(page.url));
+  const evidence=(excerpt,page,comment)=>{
+    if (page.musicCard) {
+      const track=primaryTrack(page);
+      if (track && track.evidence===excerpt && relevantComment(comment)) return track.name;
+      return;
+    }
+    return work(excerpt,!!comment && specific(comment) && !!videoLink(page.url));
+  };
   return {observe,signal:url=>index.get(url),citation,pending,evidence,subject:subjects[0],otherSongs,relevantComment,
     priorName:excerpt=>work(excerpt,true,false)};
 }
@@ -166,12 +188,21 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
     if (category && category!==medium) broad.query=category+" "+suffix;
   }
   const ordered=[batches[0],broad,...batches.slice(1)].filter(t=>t && allowed(t));
+  // A remix or edit may be labelled by genre alone. Keep an independent
+  // route for that terminology without predicting a new song or user name.
+  const genre=style?.match(/^([\u3400-\u9fff]{2,5})(?:音乐|歌曲|曲目)$/u)?.[1];
+  const remix=publicOnly && audio && subject && shortVideo && genre && !scope.single && !scope.deny &&
+    !/别|其他|相关|样本|以往|以前|什么|相关|已有|哪些|这种|类型|查找|不要|禁止|配乐/.test(genre) &&
+    !/(?:不要|不含|别查|排除|禁止|不查).{0,8}(?:混音|变速|DJ|改编|剪辑)/iu.test(text) &&
+    {kind:"scene",target:"work",query:genre+"DJ 剪辑 BGM "+subject,
+     hypothesis:"按曲风及剪辑常用的配乐标签找作品，仍须核对同一作品的曲名和评论原文。"};
+  if (remix && allowed(remix)) ordered.splice(2,0,remix);
   const limit=publicOnly?7:5;
   if (audio && subject && ordered.length<limit) {
     const independent=sites.map(host=>({kind:"scene",target:"work",query:sitePrefix(host)+subject+
       (host==="youtube.com" || host==="bilibili.com" ? " BGM" : " 配乐"),
       hypothesis:"按主题定位公开作品，查找不同于已知曲目的配乐。"}));
-    if (reports) independent.splice(1,0,{kind:"scene",target:"report",route:"report",query:subject+" 配乐 网友",
+    if (reports && !remix) independent.splice(1,0,{kind:"scene",target:"report",route:"report",query:subject+" 配乐 网友",
       hypothesis:"核读公开报道中与作品直接关联的评论引文，再查原页。"});
     for (const t of independent) if (ordered.length<limit && allowed(t)) ordered.push(t);
   }
@@ -225,4 +256,4 @@ function pendingRoutes(ordered,checks,prior) {
   return distinct(ordered,[...past,...past.map(bare)],false);
 }
 
-module.exports={workRoutes,pictureRoutes,pendingRoutes,musicDiscussion};
+module.exports={workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,safeComment};

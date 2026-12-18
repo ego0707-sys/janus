@@ -1,10 +1,11 @@
 "use strict";
+const {screenSearch}=require("./music-pivot");
 const {publication,publicArticle}=require("./work-links");
 const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const execution = require("./execution");
-const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion}=require("./work-routes");
+const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack}=require("./work-routes");
 const {traversal} = require("./related");
 const {eventAnchor,redirect,publicationSurface,samePicture} = require("./adaptive");
 const {selectPageImage} = require("./visual-evidence");
@@ -54,7 +55,7 @@ function key(v) {
   if (/^(m\.)?weibo\.(com|cn)$/.test(host) && /^\/(\d+|status|detail)\/[a-zA-Z0-9]+$/.test(path)) return 'weibo:' + path.split('/').pop();
   if (/^(?:m\.)?(?:douyin|iesdouyin)\.com$/.test(host) && /^\/(?:share\/)?(?:video|note)\/\d+$/.test(path))
     return 'douyin:' + path.split('/').pop();
-  if (/^(?:m\.)?(?:bilibili|youtube)\.com$/.test(host)) {
+  if (host==="youtu.be" || /^(?:m\.)?(?:bilibili|youtube)\.com$/.test(host)) {
     const work=publication(v);
     if (work) return work.key;
   }
@@ -862,6 +863,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const coTitles=new Map();
   const indexedMusic=publicOnly && listening && grouped.names.length && !scope.single && !scope.deny &&
     scope.reports && !excludedSearchSite("mp.weixin.qq.com");
+  const screen=indexedMusic && grouped.shortVideo && !excludedSearchSite("bilibili.com") &&
+    lookupSites.includes("bilibili.com") && screenSearch({subject:listening.subject,known:grouped.names,
+      reader:typeof tools.searchClips==="function" && (args=>call("searchClips",args)),
+      choose:typeof tools.chooseScene==="function" && (args=>call("chooseScene",args)),allowed:allowedTask});
   let musicQueue=Promise.resolve();
   const pictured=canSchedule && !grouped && !input.continuation && pictureRoutes({text:input.text,
     original,anchor,proposal:safeProposal,queries,allowed:allowedTask,wording,visualSearch});
@@ -961,7 +966,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       if (trail) trails.push(trail);
       // Stagger bounded music lookups. A service failure cannot be counted
       // as a checked page. No retries, extra searches or new model calls.
-      const runSearch=()=>call('search',{query,round,focus,
+      const screenRoute=screen && screen.has(query);
+      const runSearch=()=>screenRoute ? screen.search(query) : call('search',{query,round,focus,
         ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names} : {})});
       const res = engine === 'image' ? await call('imageSearch',{image:input.images[seedIndex-1]}) :
         engine === 'x' ? await call('xSearch',{query,media,thread}) : publicOnly && listening ? await (musicQueue=musicQueue.then(runSearch)) : await runSearch();
@@ -1001,13 +1007,14 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         if (listening && !engine) listening.observe(href,cut(r.title,160),cut(r.snippet,240));
         if (indexedMusic && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) &&
             publicArticle(href)) {
+          if (screen) screen.add(href,r.screenTitles,r.relatedMusic);
           for (const name of rows(r.relatedMusic).slice(0,4)) {
             if (typeof name!=="string" || !/^[\u3400-\u9fff·]{2,16}$/u.test(name) ||
                 grouped.names.includes(name) || coTitles.has(name) || protectedMaterial(name)) continue;
             coTitles.set(name,href);
           }
         }
-        return [{url:href,title:cut(r.title,160),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
+        return [{url:href,title:cut(r.title,160),...(screenRoute?{screenRank:r.score}:{}),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
           ...(variants && !engine && targetPost(href) && (via==='related' || trail?.target==='work' ||
             platform(new URL(href).hostname)) ? {path:{via:'search',relation:'reference',depth:0,query}} : {}),
           ...(via ? {route:via} : {}),...(variants && trail ? {target:execution.targetOf(trail)} : {}),
@@ -1107,7 +1114,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       queue.unshift(...leading);
     }
     if (variants && site) queue.splice(0,queue.length,...execution.prioritize(queue,targetPost,commentTask));
-    if (grouped) queue.sort((a,b)=>grouped.rank(b)-grouped.rank(a));
+    if (grouped) queue.sort((a,b)=>(b.screenRank || 0)-(a.screenRank || 0) || grouped.rank(b)-grouped.rank(a));
     if (highlights && readImages && !reverseOnly && pictureBudget.verifyRemaining>0)
       preferPicture(queue,original,c=>!pagesSeen.has(key(c.url)) && !seeds.has(key(c.url)));
     if (linked.length) queue.unshift(...linked);
@@ -1230,6 +1237,42 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       return inspectedPage;
     });
     const pages = inspected.filter(p=>p && !protectedLinks.has(key(p.url)));
+    const settledMusic=new Set();
+    // Bind each comment sample to a verified public work before ranking it.
+    // Do not look up blocked works, approach another endpoint after denial,
+    // or send unrelated replies or author details to the model.
+    if (publicOnly && listening?.subject && !skipComments && typeof tools.readComments==="function") {
+      for (const page of pages) {
+        const track=primaryTrack(page);
+        if (page.comments?.trim() || page.commentStatus==="restricted" || !track ||
+            page.externalLead || !targetPost(page.url) || !inRange(page.url) || stopped(page.url) ||
+            [page.url,page.requestedUrl].some(u=>u && (seeds.has(key(u)) || rejected.has(key(u)) ||
+              protectedLinks.has(key(u)) || byUrl.has(key(u)) || pastUrls.has(key(u))))) continue;
+        const sample=await call("readComments",{page,known:grouped.names,accept:listening.relevantComment,
+          shortVideo:grouped.shortVideo});
+        if (!sample) continue;
+        const quotes=rows(sample.quotes).filter(v=>typeof v==="string" && listening.relevantComment(v) && !protectedMaterial(v)).slice(0,3);
+        if (sample.status==="hit" && quotes.length) {
+          page.comments=quotes.join("\n");
+          page.commentQuotes=quotes;
+          if (quotes.length===1) page.publicQuote=quotes[0];
+          page.commentStatus="visible";
+          page.duration=sample.duration;
+        } else if (sample.status==="restricted") page.commentStatus="restricted";
+        else if (sample.status==="empty") page.commentStatus="empty";
+        const state=["failed","restricted"].includes(sample.status) ? sample.status : quotes.length ? "hit" : "miss";
+        const proof=sample.duration && sample.status!=="skip" ?
+          (page.musicCard.source==="credit"?"作者注明":"平台标注")+"《"+track.name+"》，作品长 "+sample.duration+" 秒。" : "";
+        const reason=proof+(cut(sample.reason)||"本次未读到可核对的公开评论。");
+        check("comments",page.url,state,reason);
+        // Once a public sample has no usable reply a model cannot supply
+        // missing evidence. Keep the specific outcome in the audit record.
+        if (!quotes.length && listening.otherSongs && !requireImages && !page.image && !page.screenshot && !isDecision) {
+          settledMusic.add(page);
+          check("inspect",page.url,state,reason,page.engine);
+        }
+      }
+    }
     const observation=variants ? execution.observe({candidates:candidatesSeen,pages,checks,round}) : null;
     const traversed=selected.filter(c=>c.path?.fromUrl);
     if (traversed.length) {
@@ -1269,16 +1312,17 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     const blocked=variants && !pages.length && selected.length>0 && checks.filter(c=>c.round===round && c.stage==='inspect')
       .every(c=>c.status==='restricted');
     if (!blocked) await progress('assess',pages.length ? '正在比对原文和来源…' : '正在检查还有哪些查找方向…');
-    const clues = [hint,focus,...criteria,...pages.map(p => p.title + ' ' + cut(p.text,160))].join(' ');
-    const decision = blocked ? {findings:[],queries:[]} : await call('assess',{...context,focus,criteria,exclusions,targetPlatforms,requireImages,readImages,requireComments,commentTask,directions,
-      round,pages,checks,...(observation?{observation}:{}),catalog:relevant(catalog,ids,clues),previousFindings:[...previous,...results.map(r => r.f)]});
+    const toAssess=pages.filter(p=>!settledMusic.has(p));
+    const clues = [hint,focus,...criteria,...toAssess.map(p => p.title + ' ' + cut(p.text,160))].join(' ');
+    const decision = blocked || settledMusic.size && !toAssess.length ? {findings:[],queries:[]} : await call('assess',{...context,focus,criteria,exclusions,targetPlatforms,requireImages,readImages,requireComments,commentTask,directions,
+      round,pages:toAssess,checks,...(observation?{observation}:{}),catalog:relevant(catalog,ids,clues),previousFindings:[...previous,...results.map(r => r.f)]});
     if (!Array.isArray(decision?.findings)) check('assess','评估候选','failed',decision?.reason || '评估结果不完整');
     for (const item of rows(decision?.findings)) expressions.blockImageText(item);
     if (variants && readImages && !blocked && Array.isArray(decision?.findings))
       await reviewPictures({pages,decision,input,call,tools,deadlineMs,budget:pictureBudget,
         original:wording || visualSearch ? original : undefined,reserve:round<route.rounds});
     const leadPages = [], grounded = [], visualLeads=[], precise=[], observations=[], citations=[];
-    for (const rawPage of pages) {
+    for (const rawPage of toAssess) {
       const finding=rows(decision?.findings).find(item => item.url === rawPage.url);
       const f = {...finding};
       const p=selectPageImage(rawPage,f);
@@ -1332,10 +1376,18 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           if (allowedTask(lookup) && !citations.some(c=>c.query===lookup.query)) citations.push(lookup);
         }
       }
+      // A reading model can quote the caption in place of a separate music label.
+      // It cannot supply either an unseen comment or another video's audio.
+      const card=listening && relevant && !cited && !direct && !report && !unusable &&
+        !nonWork && !p.externalLead && targetPost(p.url) && primaryTrack(p);
+      if (card && listening.relevantComment(f.commentEvidence) && quotedComment(p,f.commentEvidence))
+        f.evidence=card.evidence;
       const song=listening && relevant && !cited && !direct && quoted(p.text,f.evidence) &&
         listening.evidence(f.evidence,p,f.commentEvidence);
       if (listening && relevant && !cited && !direct && !seeds.has(key(p.requestedUrl)) && !seeds.has(key(p.url))) {
-        if (report || !song || grouped.musicOnly(p.title,p.text) || !listening.relevantComment(f.commentEvidence)) {
+        const unconfirmedLength=grouped.shortVideo && p.musicCard &&
+          !(Number.isSafeInteger(p.duration) && p.duration>0 && p.duration<=180);
+        if (report || !song || unconfirmedLength || grouped.musicOnly(p.title,p.text) || !listening.relevantComment(f.commentEvidence)) {
           check('inspect',p.url,'miss','未核实具体配乐及同页切合主题的评论原话。',p.engine);
           continue;
         }
@@ -1488,6 +1540,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
             " "+listening.subject+" 剪辑",hypothesis:"核查公开文章中与已知歌曲一起出现的曲名，仅按同一作品的配乐与评论认定。"};
           if (allowedTask(lookup) && !priorQueries.has(queryKey(lookup.query))) scheduled.unshift(lookup);
         }
+        if (screen && !restricted && !onward && !stopped("https://www.bilibili.com/") &&
+            !dynamicSites.has("bilibili.com") && deadlineMs-Date.now()>26000 && round<route.rounds) {
+          const pick=await screen.next(round,u=>protectedLinks.has(key(u)) || rejected.has(key(u)));
+          if (pick && !priorQueries.has(queryKey(pick.query))) scheduled.unshift(pick);
+        }
         queries=[...supported.slice(0,1),...scheduled,...supported.slice(1),...other];
         if (scheduled.length) {
           alternative=true;
@@ -1562,7 +1619,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     for (const source of known) {
       if (!source.verified || !url(source.url)) continue;
       const body=cut(source.evidence,400).split('\n评论原文：')[0];
-      const name=body && listening.priorName(body);
+      const name=body && (listening.priorName(body) || (source.songName && body.replace(/[\s·]/gu,"").includes(source.songName) && source.songName));
       if (name) priorSongs.add(name);
     }
     for (const item of results) if (item.known && item.song) priorSongs.add(item.song);
@@ -1624,6 +1681,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       verified:false,kind:'pending'};
     if (f.matchKind) s.matchKind = cut(f.matchKind,20);
     if (comment && evidence) commentPages.add(p.url);
+    if (comment && evidence && song && listening?.otherSongs) {
+      s.songName=song;
+      if (Number.isSafeInteger(p.duration) && p.duration>0) s.duration=p.duration;
+      if (p.musicCard) s.musicSource=p.musicCard.source==="credit"?"credit":"platform";
+      if (!s.title.replace(/[\s·]/gu,"").includes(song)) s.title=song+" · "+s.title;
+    }
     if (surface) s.surface=cut(surface,20);
     if (p.engine) s.engine = p.engine;
     if (p.previewUrl && !p.image) s.previewUrl = p.previewUrl;

@@ -4,7 +4,8 @@ const { createStore } = require("./store");
 const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./materials");
 const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
-const { createInspector } = require("./inspect");
+const { createInspector,publicVideoSearch } = require("./inspect");
+const {publicComments}=require("./public-comments");
 const { selectExperience } = require("./learning");
 const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
@@ -153,6 +154,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
           images:provider.vision && !textOnly(input) ? materials.images : [], imageRefs:provider.vision && !textOnly(input) ? materials.imageRefs : [] },
         history, catalog:materials.catalog, skills:selected?.skills || confirmed.slice(0,5),
         tools:{ ...model, ...(prepared.publicWorks ? {plan:args=>model.plan({...args,publicWorks:prepared.publicWorks})} : {}),
+          readComments:publicComments({signal,deadlineMs}),
+          searchClips:({query})=>publicVideoSearch(query,signal),
           inspect:args => inspect({ ...args, requireImages:provider.vision && !textOnly(input) && args.requireImages }) }, deadlineMs,
         onProgress:({ message }) => message ? store.progress(job, message).catch(() => {}) : undefined
       });
