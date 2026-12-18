@@ -226,3 +226,76 @@ test("调查从题面提取原词，交叉定位曲目与影片，唯一释义�
   assert.ok(allQueries.every(q=>!q.includes(title) && !q.includes("展品") && !q.includes("五个城市")),
     JSON.stringify(allQueries));
 });
+
+test("公开史料引导下一轮，影片和史料本身都不算命中。只有目标作品的同页评论能核实",async()=>{
+  const {investigate}=require("../functions/expandAgent/investigate");
+  const events={url:"https://hprc.cssn.cn/gsyj/zhutiyj/gsg/tsjj/dsj/203504/t20350418_1234567.shtml#0",
+    content:"海洋博览节期间举行了六二三会议。不外发的历史资料。"};
+  const lead={url:"https://baike.baidu.com/item/"+encodeURIComponent("海上风车")+"/123",
+    title:"海上风车（民谣歌曲）",content:"海博剪辑的配乐《海上风车》是电影《彩灯入港》的插曲，合唱团演唱。"};
+  const lead2={url:"https://baijiahao.baidu.com/s?id=10000000000004",title:"从民谣看老电影",
+    content:"海博有人用了历史题材电影《彩灯入港》的剪辑，配乐是歌曲《海上风车》。"};
+  const videos=(start,title)=>Array.from({length:4},(_,n)=>({
+    url:page.url.replace("1234",String(start+n)),title:title+" "+(n+1),duration:77}));
+  for(const mode of ["hit","eventOnly","noHistory"]) {
+    const requests=[],clips=[];
+    const model=createModelTools({env:{DEEPSEEK_API_KEY:"fixture"},model:"deepseek",fetch:async(_,o)=>{
+      const {query,need_content}=JSON.parse(o.body);
+      requests.push(query);
+      return Response.json({results:query===definitionQuery(short)?[material]:
+        query===short+" 重大历史事件"?[events]:need_content?[lead,lead2]:[]});
+    }});
+    const r=await investigate({publicOnly:true,publicWorks:["星海蓝","春水灯笼","芦苇湾","帆船曲","夜雨天","怀乡曲"],
+      input:{text:"从民谣歌曲评论区涉海博那个样本出发，核实还有哪些歌曲用于短视频，查看同页留言。"+
+        (mode==="noHistory"?"不要查史料。":""),images:[],autoSearch:true,web:true,discovery:true},
+      tools:{plan:async()=>({needsSearch:true,requireComments:true,focus:mode==="hit"?"确认歌曲与同页留言":"历史事件相关歌曲",queries:["民谣歌曲 海博 评论区"]}),
+        search:model.search,defineTopic:model.defineTopic,findEvents:model.findEvents,chooseScene:async()=>({}),
+        searchClips:async({query})=>{clips.push(query);return {status:"ok",results:query==="六二三会议 混剪"?
+          [{url:page.url,title:"海洋博览节回顾",duration:49},...videos(3000,"六二三会议 混剪")]:
+          videos(2000,"彩灯入港 混剪")};},
+        inspect:async({url})=>url===page.url?page:{url,status:"ok",text:"公开资料"},
+        readComments:async()=>({status:"hit",quotes:[mode==="hit"?quote:"六二三会议的展品来自五个城市。"],duration:49}),
+        assess:async({pages})=>({findings:pages.map(p=>p.musicCard && p.comments?{
+          url:p.url,surface:"comment",relation:"same_method",matchKind:"scene",isOriginal:true,
+          evidence:p.musicCard.evidence,commentEvidence:p.comments,reason:"同页配乐和主题留言",eventKey:"ocean-demo"
+        }:{url:p.url,relation:"unrelated",reason:"未读到作品与留言"}),queries:[]})}});
+    if (mode==="noHistory") assert.ok(!clips.some(q=>q.includes("六二三会议")));
+    else {
+      assert.deepEqual(clips,["彩灯入港 海上风车","六二三会议 混剪"],JSON.stringify(r.checks));
+      const visits=r.checks.filter(c=>c.stage==="inspect");
+      assert.equal(visits.filter(c=>c.round===2).length,2);
+      assert.equal(visits.filter(c=>c.round===3).length,5);
+      assert.ok(visits.length<=12);
+    }
+    assert.equal(requests.includes(short+" 重大历史事件"),mode!=="noHistory");
+    assert.equal(r.stats.verified,mode==="hit"?1:0);
+    assert.ok(requests.length+clips.length<=8);
+    assert.doesNotMatch(JSON.stringify([...requests,...clips]),/海洋博览节|展品|不外发/);
+    assert.doesNotMatch(JSON.stringify(r),/不外发的历史资料/);
+  }
+});
+
+test("已允许核查的公开歌曲任务只能在首次计划传输中断时重取一次，重新判断能否联网",async()=>{
+  const {investigate}=require("../functions/expandAgent/investigate");
+  const text="请实际联网查证还有哪些歌曲的短视频评论区讨论海博。";
+  for (const [code,repeat,expected,options] of [
+    ["MODEL_TRANSPORT",false,2],["MODEL_TRANSPORT",true,2],
+    ["MODEL_TRANSPORT",false,1,{publicOnly:false}],["MODEL_TRANSPORT",false,1,{publicWorks:[]}],
+    ["MODEL_TRANSPORT",false,1,{deadlineMs:Date.now()+30000}],
+    ["MODEL_BUSY",false,1],["MODEL_HTTP",false,1],["MODEL_TIMEOUT",false,1]
+  ]) {
+    let calls=0,searches=0;
+    const result=await investigate({publicOnly:true,publicWorks:["月影笛","湖上雨"],
+      input:{text,images:[],autoSearch:true,web:true,discovery:true},...options,
+      tools:{plan:async args=>{
+        if(++calls===1||repeat) throw Object.assign(new Error("private raw error"),{code});
+        assert.equal(args.repairPlan,true);
+        return {needsSearch:false,focus:"核对原题",summary:"当前没有可查证的原页。",queries:["不得发出"]};
+      },search:async()=>{searches++}}});
+    assert.equal(calls,expected);
+    assert.equal(searches,0);
+    assert.doesNotMatch(JSON.stringify(result),/private raw error/);
+    if (expected===2) assert.ok(result.checks.some(t=>t.reason?.includes("重新请求一次")));
+    if (repeat) assert.equal(result.kind,"error");
+  }
+});

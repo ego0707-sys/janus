@@ -108,6 +108,14 @@ for (const [args, answer] of [[plan, { focus: "贴图求评价" }], [assess, { f
   });
 }
 
+test("bounded selection among existing titles keeps the output allowance for the selected names",async()=>{
+  await deepseek.structured({...plan,task:"screen_pair",images:[],tokens:1150,post:async (_,body)=>{
+    assert.equal(body.max_output_tokens,1150);
+    assert.equal(body.reasoning.effort,"none");
+    return completed(message('{"scene":"山海","track":"风铃","alternate":""}'));
+  }});
+});
+
 test("DeepSeek retains its text-only reasoning setting", async () => {
   await deepseek.structured({...plan,images:[],post:async (path, body) => {
     assert.deepEqual(body.reasoning,{effort:"low"});

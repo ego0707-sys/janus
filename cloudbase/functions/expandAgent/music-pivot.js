@@ -49,6 +49,9 @@ function definitionQuery(subject) {
   return safeTitle(subject) && subject.length<=4 && !subject.includes("·") ?
     "site:chlb.cishu.com.cn "+subject+" 简称" : "";
 }
+function historyQuery(subject) {
+  return safeTitle(subject) && !subject.includes("·") ? subject+" 重大历史事件" : "";
+}
 
 function dictionaryEntries(results,short) {
   if (!definitionQuery(short)) return [];
@@ -98,7 +101,7 @@ function screenTitles(source,link,seeds) {
 function screenSearch({subject,reader,choose,allowed,known}) {
   if (!safeTitle(subject) || !reader || !choose) return;
   const articles=[],requests=new Map(),thematic=[];
-  let selected,closed=false;
+  let selected,selectionFailed=false,closed=false;
   function connect(url,titles) {
     const kind=articleType(url);
     if (!kind || !Array.isArray(titles) || thematic.length>=8 || thematic.some(a=>a.url===url)) return;
@@ -124,6 +127,21 @@ function screenSearch({subject,reader,choose,allowed,known}) {
     const songs=Array.isArray(related)?related.filter(s=>safe.includes(s)):[];
     if (safe.length>=3) articles.push({url,titles:safe,songs});
   }
+  // An event from an indexed chronology is a search lead only. Never
+  // treat it as a synonym, a quoted reply, or a new music title.
+  function fromEvent(events,fullName) {
+    if (closed || !Array.isArray(events)) return;
+    for (const scene of events) {
+      if (typeof scene!=="string" || !/^(?:[〇零一二三四五六七八九十]·?){1,5}[〇零一二三四五六七八九十](?:事件|运动|会议)$/u.test(scene) ||
+          scene===subject || known.includes(scene)) continue;
+      const keyword=scene+" 混剪";
+      const item={kind:"scene",target:"work",query:"site:bilibili.com/video "+keyword,
+        hypothesis:"按公开史料中的事件找相关短片，核对作品配乐和同页留言。"};
+      if (!allowed(item) || requests.has(item.query)) continue;
+      requests.set(item.query,{keyword,scene,track:"",event:true,fullName});
+      return item;
+    }
+  }
   async function next(round,excluded) {
     if (closed || round>2) return;
     // Prefer a pair mentioned by two public pages that both discuss the
@@ -138,7 +156,7 @@ function screenSearch({subject,reader,choose,allowed,known}) {
         return item;
       }
     }
-    if (!articles.length) return;
+    if (!articles.length || selectionFailed) return;
     if (!selected) {
       const candidates=articles.filter(a=>!excluded(a.url)).sort((a,b)=>b.titles.length-a.titles.length);
       if (!candidates.length) return;
@@ -147,7 +165,9 @@ function screenSearch({subject,reader,choose,allowed,known}) {
       const choice=await choose({titles,subject,songs});
       const scene=choice?.scene,track=choice?.track;
       if (!titles.includes(scene) || !safeTitle(scene) || songs.includes(scene)) {
-        closed=true;return;
+        // A bad or truncated model selection cannot invalidate an
+        // independently verified event. Only the reader can close access.
+        selectionFailed=true;return;
       }
       const paired=track!==scene && safeTitle(track) &&
         candidates.some(a=>a.titles.includes(scene) && a.titles.includes(track));
@@ -168,7 +188,7 @@ function screenSearch({subject,reader,choose,allowed,known}) {
   }
   async function search(query) {
     if (closed || !requests.has(query)) return {status:"restricted",results:[],reason:"当前来源不可用。"};
-    const {keyword,scene,track,topic}=requests.get(query);
+    const {keyword,scene,track,topic,event,fullName}=requests.get(query);
     const result=await reader({query:keyword});
     if (result?.status!=="ok") {closed=true;return result;}
     const norm=s=>s.normalize("NFKC").replace(/[·\s《》]/gu,"");
@@ -178,17 +198,24 @@ function screenSearch({subject,reader,choose,allowed,known}) {
       if (!href?.startsWith("https://www.bilibili.com/video/") || typeof r.title!=="string" ||
           protectedMaterial(r) || /[＠@]|合集|歌单|盘点|连续播放|完整版|\d+首/u.test(r.title)) continue;
       const title=norm(r.title);
-      const anchored=title.includes(norm(scene)) || topic && title.includes(norm(track));
+      const explicit=title.includes(subject) || !!fullName && title.includes(fullName);
+      const namesScene=title.includes(norm(scene)),namesTrack=!!track && title.includes(norm(track));
+      const editing=/剪辑|混剪|片头曲|片尾曲|背景音乐|配乐|BGM|[×✖]|DJ|\bMV\b/iu.test(r.title);
+      // A name shared with a film or song is weak on its own. A film
+      // performance, dance or lyric video can otherwise consume the round.
+      const anchored=topic ? namesScene && (namesTrack || editing || explicit) || namesTrack && explicit :
+        namesScene || event && explicit;
       if (!anchored || known.some(n=>title.includes(norm(n)))) continue;
       if (Number.isFinite(r.duration) && (r.duration<=0 || r.duration>180)) continue;
-      const score=Number(!!topic && title.includes(norm(scene)) && title.includes(norm(track)))*8+
+      const score=Number(explicit)*14+Number(!!event)*5+
+        Number(!!topic && namesScene && namesTrack)*8+
         Number(/(?:片头曲|片尾曲|配乐|背景音乐|BGM).{0,4}(?:换成|换为|改成)/iu.test(r.title))*7+
-        Number(!!track && title.includes(norm(track)))*4+
-        Number(/剪辑|混剪|配乐|BGM|[×✖]|DJ|\bMV\b/iu.test(r.title))*3+Number(Number.isFinite(r.duration));
+        Number(namesTrack)*4+Number(editing)*3+Number(Number.isFinite(r.duration));
       ranked.push({url:href+"/",title:r.title,score});
     }
     return {status:"ok",results:ranked.sort((a,b)=>b.score-a.score).slice(0,6)};
   }
-  return {add,connect,next,search,has:q=>requests.has(q),paired:q=>!!requests.get(q)?.topic};
+  return {add,connect,next,fromEvent,search,has:q=>requests.has(q),paired:q=>!!requests.get(q)?.topic,
+    byEvent:q=>!!requests.get(q)?.event};
 }
-module.exports={screenTitles,screenSearch,topicTitles,definitionQuery,dictionaryEntries};
+module.exports={screenTitles,screenSearch,topicTitles,definitionQuery,dictionaryEntries,historyQuery};

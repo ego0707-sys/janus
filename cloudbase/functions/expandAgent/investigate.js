@@ -1,5 +1,5 @@
 "use strict";
-const {screenSearch,definitionQuery}=require("./music-pivot");
+const {screenSearch,definitionQuery,historyQuery}=require("./music-pivot");
 const {publication,publicArticle}=require("./work-links");
 const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
@@ -562,6 +562,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       return await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
     } catch (error) {
       // Only local, fixed messages may enter history. Never expose a raw API error.
+      // A dropped planning response has supplied no decision on web access.
+      // Allow one fresh plan, never a web request inferred from the error.
+      if (name==='plan' && error?.code==='MODEL_TRANSPORT' && !error.noFallback && !args.repairPlan &&
+          auto && discovery && publicOnly && input.web===true && !isDecision && !input.images?.length &&
+          Array.isArray(publicWorks) && publicWorks.length && musicDiscussion(input.text) && deadlineMs-Date.now()>=60000)
+        return {status:'failed',retryPlan:true,transport:true};
       if (name === 'plan' && error?.code === 'MODEL_FORMAT' && !error.noFallback && Date.now() < deadlineMs) {
         // Never carry a permission from the first failure into the second.
         // Rebuild using the original input only, before any public search.
@@ -605,7 +611,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const planArgs = {...context, catalog:relevant(catalog,ids,hint)};
   let plan = await call('plan',planArgs);
   if (plan?.status==='failed' && plan.retryPlan===true) {
-    check('plan','制定检索计划','failed','首次计划格式不完整，已重新请求一次。');
+    check('plan','制定检索计划','failed',plan.transport?'未收到完整的调查计划，已重新请求一次。':'首次计划格式不完整，已重新请求一次。');
     await progress('plan','正在重新核对调查计划…');
     plan=await call('plan',{...planArgs,repairPlan:true});
   }
@@ -870,7 +876,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     lookupSites.includes("bilibili.com") && screenSearch({subject:listening.subject,known:grouped.names,
       reader:typeof tools.searchClips==="function" && (args=>call("searchClips",args)),
       choose:typeof tools.chooseScene==="function" && (args=>call("chooseScene",args)),allowed:allowedTask});
-  let musicQueue=Promise.resolve(),definitionRoute="";
+  let musicQueue=Promise.resolve(),definitionRoute="",historyRoute="",confirmedName="",events=[];
+  const historicalContext=[input.text,plan.focus,plan.summary,...criteria,...strings(plan.queries),
+    ...rows(plan.directions).map(d=>cut(d.hypothesis,160))].join(" ");
+  let historicalTopic=/历史(?:上|事件|运动|人物|时期|背景|话题|主题|政治|相关|记忆|叙事|叙述|联想|语境|议题)|史实|史料|年代事件|历史.{0,3}指涉/u.test(historicalContext);
+  const allowHistory=screen && typeof tools.findEvents==="function" && !restrictedSites.length &&
+    !/(?:不要|不查|不用|禁止|跳过|排除|不看|别查).{0,8}(?:历史事件|历史资料|史料|历史背景|混剪)/u.test(input.text);
   const pictured=canSchedule && !grouped && !input.continuation && pictureRoutes({text:input.text,
     original,anchor,proposal:safeProposal,queries,allowed:allowedTask,wording,visualSearch});
   const schedule=grouped || pictured;
@@ -971,10 +982,21 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       // as a checked page. No retries, extra searches or new model calls.
       const screenRoute=screen && screen.has(query);
       const define=!!definitionRoute && query===definitionRoute;
-      const runSearch=()=>define ? call("defineTopic",{query,subject:listening.subject}) :
-        screenRoute ? screen.search(query) : call('search',{query,round,focus,
-        ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names,
-          ...(screen?{commentSubject:listening.subject}:{})} : {})});
+      const chronology=!!historyRoute && query===historyRoute;
+      const runSearch=async()=>{
+        if (define) {
+          const r=await call("defineTopic",{query,subject:listening.subject});
+          const entries=rows(r?.entries);
+          if (r?.status==="ok" && Array.isArray(r.results) && entries.length===1 && listening.addDefinition(entries[0]))
+            confirmedName=entries[0].title;
+          return r;
+        }
+        if (chronology) return call("findEvents",{query,subject:listening.subject,fullName:confirmedName});
+        if (screenRoute) return screen.search(query);
+        return call('search',{query,round,focus,
+          ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names,
+            ...(screen?{commentSubject:listening.subject}:{})} : {})});
+      };
       const res = engine === 'image' ? await call('imageSearch',{image:input.images[seedIndex-1]}) :
         engine === 'x' ? await call('xSearch',{query,media,thread}) : publicOnly && listening ? await (musicQueue=musicQueue.then(runSearch)) : await runSearch();
       if (res?.status !== 'ok' || !Array.isArray(res.results)) {
@@ -982,9 +1004,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         return [];
       }
       if (define) {
-        const entries=rows(res.entries);
-        const found=entries.length===1 && listening.addDefinition(entries[0]);
-        log(found?"hit":"miss",found?"已核对主题的全称，仅用于比对单条评论。":"没有唯一的对应释义，继续按提问原词核对。");
+        log(confirmedName?"hit":"miss",confirmedName?"已核对主题的全称，仅在本轮比对公开材料和评论。":"没有唯一的对应释义，继续按提问原词核对。");
+        return [];
+      }
+      if (chronology) {
+        events=rows(res.events).slice(0,4);
+        log(events.length?"hit":"miss",events.length?"从公开史料中找到相关事件名，仅供定位短片。":"未能确认同一历史主题下的具体事件。");
         return [];
       }
       let withheld=0, excludedByScope=0, aggregated=0, musicPages=0;
@@ -1017,8 +1042,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           candidatesSeen.set(key(href),targetPost(href)?'work':'other');
         }
         if (listening && !engine) listening.observe(href,cut(r.title,160),cut(r.snippet,240));
-        if (screen && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) && r.topicTitles)
+        if (screen && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) && r.topicTitles) {
           screen.connect(href,r.topicTitles);
+          if (r.historicalContext===true) historicalTopic=true;
+        }
         if (indexedMusic && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) &&
             publicArticle(href)) {
           if (screen) screen.add(href,r.screenTitles,r.relatedMusic);
@@ -1129,6 +1156,19 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     }
     if (variants && site) queue.splice(0,queue.length,...execution.prioritize(queue,targetPost,commentTask));
     if (grouped) queue.sort((a,b)=>(b.screenRank || 0)-(a.screenRank || 0) || grouped.rank(b)-grouped.rank(a));
+    const checkingEvent=screen && todo.some(t=>screen.byEvent(t.query));
+    if (checkingEvent) {
+      // Keep a representative from each live search ahead of lower-ranked
+      // variations. One event must not displace the soundtrack search.
+      const first=new Set(),heads=[];
+      for (const c of queue) {
+        const q=c.path?.query;
+        if (c.screenRank && screen.has(q) && !first.has(q) && !pagesSeen.has(key(c.url)) && !protectedLinks.has(key(c.url))) {
+          heads.push(c);first.add(q);
+        }
+      }
+      queue.unshift(...heads);
+    }
     if (highlights && readImages && !reverseOnly && pictureBudget.verifyRemaining>0)
       preferPicture(queue,original,c=>!pagesSeen.has(key(c.url)) && !seeds.has(key(c.url)));
     if (linked.length) queue.unshift(...linked);
@@ -1154,7 +1194,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       }
       if (revisit && seeds.has(key(revisit))) queue.unshift(seeds.get(key(revisit)));
     }
-    const pageLimit=Math.min(reverseOnly?2:route.window(round-1)[1],route.budget.pages-visits-Number(reserve));
+    const windowPages=reverseOnly ? 2 : route.window(round-1)[1];
+    // Transfer at most two visits from weak film matches to the evidence-
+    // led round. The overall visit cap and time limit stay unchanged.
+    const deferFilm=screen && events.length && round<route.rounds && !linked.length &&
+      todo.some(t=>screen.paired(t.query)) && !todo.some(t=>t.url);
+    const available=deferFilm ? Math.min(windowPages,2) : checkingEvent ? windowPages+2 : windowPages;
+    const pageLimit=Math.min(available,route.budget.pages-visits-Number(reserve));
     const queued = [], plannedAlternates=new Set(alternateUsed);
     for (const c of queue) {
       if (queued.length >= pageLimit) break;
@@ -1589,9 +1635,21 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
                 definitionRoute=query;
                 if (musicQuery && scheduled[0]?.query===musicQuery) scheduled.shift();
                 scheduled.unshift(lookup);
+                if (allowHistory && historicalTopic) {
+                  const query=historyQuery(listening.subject);
+                  const history={kind:"scene",target:"report",query,hypothesis:"从公开史料核对具体事件名，以便定位主题相关的短片。"};
+                  if (query && allowedTask(history) && !priorQueries.has(queryKey(query)) && !searched.has(queryKey(query))) {
+                    historyRoute=query;
+                    scheduled.splice(1,0,history);
+                  }
+                }
               }
             }
             scheduled.unshift(pick);
+          }
+          if (events.length) {
+            const fromEvent=screen.fromEvent(events,confirmedName);
+            if (fromEvent && !priorQueries.has(queryKey(fromEvent.query))) scheduled.unshift(fromEvent);
           }
         }
         queries=[...supported.slice(0,1),...scheduled,...supported.slice(1),...other];

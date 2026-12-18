@@ -12,7 +12,8 @@ async function structured({ post, model, task, instructions, data, images = [], 
   const response = await post("/responses", {
     // Reasoning shares the output cap. Multi-page assessments can otherwise
     // spend all 4800 tokens before emitting the first structured finding.
-    model, instructions, max_output_tokens: tokens, reasoning: { effort: images.length || task === "assess" ? "none" : "low" },
+    model, instructions, max_output_tokens: tokens,
+    reasoning: { effort: images.length || task === "assess" || task === "screen_pair" ? "none" : "low" },
     text: { format: { type: "json_schema", name: task, schema } },
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },

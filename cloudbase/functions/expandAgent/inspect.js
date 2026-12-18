@@ -12,6 +12,9 @@ const { imageSize } = require("image-size");
 const { linkCollector, publication } = require("./work-links");
 
 const MAX_BYTES = 2 * 1024 * 1024;
+// Only for complete, compressed HTML documents at canonical work URLs.
+// Keep the original transfer limit, parser limits and text extraction caps.
+const VIDEO_HTML_BYTES = 6 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 512 * 1024;
 const MAX_PAGE_IMAGE_BYTES = 2 * MAX_IMAGE_BYTES;
 const MAX_IMAGES = 3;
@@ -134,7 +137,7 @@ async function getPage(url, lookup, request, signal, image) {
   });
 }
 
-async function readBytes(res, limit, budget) {
+async function readBytes(res, limit, budget, expandedLimit=limit) {
   if (budget) limit = Math.min(limit, budget.remaining);
   if (Number(res.headers["content-length"]) > limit) throw new PageError("原页超过读取上限", "failed", "size");
   const chunks = [];
@@ -151,14 +154,14 @@ async function readBytes(res, limit, budget) {
     const unpack = new Map([["gzip", zlib.gunzipSync], ["deflate", zlib.inflateSync], ["br", zlib.brotliDecompressSync]]).get(encoding);
     if (!unpack) throw new PageError("原页压缩格式不支持", "failed", "format");
     try {
-      bytes = unpack(bytes, { maxOutputLength: limit });
+      bytes = unpack(bytes, { maxOutputLength: budget ? limit : expandedLimit });
     } catch (error) {
-      if (budget && error.code === "ERR_BUFFER_TOO_LARGE") {
-        budget.remaining -= limit - size;
-        throw new PageError("原页超过读取上限", "failed", "size");
+      if (error.code === "ERR_BUFFER_TOO_LARGE") {
+        if (budget) budget.remaining -= limit - size;
+        throw new PageError(budget ? "原页超过读取上限" : "原页解压后超过读取上限，未采用不完整的内容。", "failed", "size");
       }
       if (budget) throw new PageError("配图压缩数据无效", "failed", "format");
-      throw error;
+      throw new PageError("原页压缩数据无效", "failed", "format");
     }
     if (budget) budget.remaining -= Math.max(0, bytes.length - size);
   }
@@ -261,7 +264,9 @@ async function readBody(res, requireImages, target) {
   if (!/^(text\/(?:html|plain)|application\/xhtml\+xml)(?:\s*;|$)/i.test(type)) {
     throw new PageError("原页非可核查的文本网页", "restricted");
   }
-  const bytes = await readBytes(res, MAX_BYTES);
+  const compressedVideo=/^https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]{10}\/?$/.test(target.href) &&
+    /^text\/html(?:\s*;|$)/i.test(type);
+  const bytes = await readBytes(res, MAX_BYTES, undefined, compressedVideo ? VIDEO_HTML_BYTES : MAX_BYTES);
   const plain = /^text\/plain/i.test(type);
   const charset = /charset\s*=\s*["']?([\w.-]+)/i.exec(type)?.[1] ||
     (!plain && /<meta\s+[^>]*charset\s*=\s*["']?([\w.-]+)/i.exec(bytes.subarray(0, 2048).toString("latin1"))?.[1]) || "utf-8";

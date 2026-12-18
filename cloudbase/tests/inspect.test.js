@@ -578,3 +578,31 @@ test("可见文章容器内的延迟加载配图可复核，章节外的工具�
     assert.deepEqual(calls,["/item/7","/scene.png"]);
   }
 });
+
+test("仅规范作品页允许较大的完整解压内容，仍限制下载大小，脚本不作证据，不读取截断内容",async()=>{
+  const work="https://www.bilibili.com/video/BV1abcde1234/";
+  const read=(url,bytes,headers={})=>createInspector({lookup,request:async()=>response(bytes,200,
+    {"content-encoding":"gzip",...headers})})({url});
+  const script='<script>const title="不采信的配乐";'+"x".repeat(2*1024*1024)+'</script>';
+  const html=script+'<meta property="og:url" content="'+work+'"><div class="left-container">'+
+    '<h1 class="video-title">海边风车民谣短片</h1><div class="bgm-tag"><div class="tag-link bgm-link">'+
+    '<span class="tag-txt">发现《海上风车》</span></div></div></div>';
+  const body=gzipSync(html);
+  const page=await read(work,body);
+  assert.equal(page.status,"ok");
+  assert.equal(page.musicCard.name,"海上风车");
+  assert.doesNotMatch(page.text,/不采信的配乐/);
+  for(const address of [url,work+"?p=2",work.replace("www.","m."),work.replace(".com/",".com.test/"),
+    work.replace("https:","http:"),work.replace("video/","user/")]){
+    const r=await read(address,body);
+    assert.equal(r.status,"failed");
+    assert.match(r.reason,/解压后超过读取上限/);
+  }
+  for(const r of [await read(work,gzipSync(html+" ".repeat(5*1024*1024))),
+    await read(work,body,{"content-type":"text/plain"}),
+    await read(work,Buffer.from(html),{"content-encoding":"identity"}),
+    await read(work,body.subarray(0,body.length-8))]){
+    assert.equal(r.status,"failed");assert.equal(r.musicCard,undefined);
+    assert.match(r.reason,/超过读取上限|压缩数据无效/);
+  }
+});

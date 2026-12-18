@@ -13,7 +13,8 @@ const { classify, canInferExplore, strategy, skipComments } = require("./plannin
 const {normalizeWorkContext}=require("./work-context");
 const {publication,publicArticle}=require("./work-links");
 const {primaryTrack}=require("./work-routes");
-const {screenTitles,topicTitles,definitionQuery,dictionaryEntries}=require("./music-pivot");
+const {screenTitles,topicTitles,definitionQuery,dictionaryEntries,historyQuery}=require("./music-pivot");
+const {eventLinks}=require("./event-links");
 const intake = require("./intake-policy");
 const {instructions:guidanceInstructions}=require("./evidence-guidance");
 
@@ -558,7 +559,14 @@ function searchResults(data,musicSeeds,commentSubject) {
       const works=screenTitles(source,url,musicSeeds);
       if (works.length) byUrl.get(url.href).screenTitles=works;
       const themes=topicTitles(source,url,commentSubject,musicSeeds);
-      if (themes) byUrl.get(url.href).topicTitles=themes;
+      if (themes) {
+        const item=byUrl.get(url.href);
+        item.topicTitles=themes;
+        // A public article can establish a historical setting even if the
+        // plan only mentions the abbreviated topic. Do not copy the text.
+        if (/历史(?:事件|时期|背景|人物|题材)|大革命|战争时期|战役|起义|政变|事变|运动期间|动乱年代/u.test(source.content.slice(0,9000)))
+          item.historicalContext=true;
+      }
     }
     if (byUrl.size === 8) break;
   }
@@ -810,6 +818,16 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         const result=await adapter.search({post,model:modelId,query,discoverMusic:true});
         if (result?.status!=="ok") return {status:result?.status==="restricted"?"restricted":"failed",results:[]};
         return {status:"ok",results:[],entries:dictionaryEntries(result.results,subject)};
+      },
+      async findEvents({query,subject,fullName}) {
+        if (!query || query!==historyQuery(subject) || sensitiveQuery.test(query))
+          return {status:"restricted",results:[]};
+        // Only the original topic leaves the process. The spelling already
+        // confirmed by the dictionary is used locally to read headings.
+        const result=await adapter.search({post,model:modelId,query,discoverMusic:true});
+        if (result?.status!=="ok") return {status:result?.status==="restricted"?"restricted":"failed",results:[]};
+        const events=rows(result.results).slice(0,5).flatMap(s=>eventLinks(s,s?.url,subject,fullName));
+        return {status:"ok",results:[],events:[...new Set(events)].slice(0,4)};
       }
     }:{}),
     async search({ query,focus,musicSeeds,commentSubject }) {
