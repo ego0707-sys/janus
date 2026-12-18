@@ -1012,7 +1012,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         log(events.length?"hit":"miss",events.length?"从公开史料中找到相关事件名，仅供定位短片。":"未能确认同一历史主题下的具体事件。");
         return [];
       }
-      let withheld=0, excludedByScope=0, aggregated=0, musicPages=0;
+      let withheld=0, excludedByScope=0, aggregated=0, musicPages=0, unlabelled=0;
       const urls = res.results.slice(0,10).flatMap(r => {
         const href = engine || sourceOnly || variants ? publicCandidate(r?.url) : url(r?.url);
         if (!href || (engine === 'x' && (!key(href).startsWith('x:') || !postPage(href)))) return [];
@@ -1031,6 +1031,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         }
         if (skipMusic(href) || listening && !seeds.has(key(href)) && grouped.skip(href)) {
           musicPages++;
+          return [];
+        }
+        const labelRank=!engine && grouped ? grouped.labelRank(query,href,cut(r.title,160),cut(r.snippet,500)) : undefined;
+        if (labelRank===0) {
+          unlabelled++;
           return [];
         }
         if (variants && !seeds.has(key(href)) && !rejected.has(key(href)) && !pagesSeen.has(key(href))) {
@@ -1055,14 +1060,15 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
             coTitles.set(name,href);
           }
         }
-        return [{url:href,title:cut(r.title,160),...(screenRoute?{screenRank:r.score}:{}),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
+        return [{url:href,title:cut(r.title,160),...(screenRoute || labelRank?{screenRank:labelRank || r.score}:{}),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
           ...(variants && !engine && targetPost(href) && (via==='related' || trail?.target==='work' ||
             platform(new URL(href).hostname)) ? {path:{via:'search',relation:'reference',depth:0,query}} : {}),
           ...(via ? {route:via} : {}),...(variants && trail ? {target:execution.targetOf(trail)} : {}),
           ...(engine==='image' || variants ? {related:!!listening?.signal(href) || eventInfo.related(r)} : {})}];
       });
-      if (!urls.length && (withheld || excludedByScope || aggregated || musicPages)) {
+      if (!urls.length && (withheld || excludedByScope || aggregated || musicPages || unlabelled)) {
         log(withheld ? 'restricted' : 'miss',withheld ? '已跳过受保护的候选页面' :
+          unlabelled ? '摘要中没有同时符合所问主题和单曲标注的作品。' :
           musicPages ? '已跳过音乐页面，未取得可核对的作品链接。' :
           aggregated ? '仅有聚合或导航页，没有可核对的作品链接。' : '没有符合本轮范围的新候选');
         return [];
@@ -1323,8 +1329,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         const sample=await call("readComments",{page,known:grouped.names,accept:listening.relevantComment,
           shortVideo:grouped.shortVideo});
         if (!sample) continue;
-        const quotes=rows(sample.quotes).filter(v=>typeof v==="string" && listening.relevantComment(v) && !protectedMaterial(v)).slice(0,3);
-        if (sample.status==="hit" && quotes.length) {
+        const sampled=Number.isSafeInteger(sample.sampleSize) && sample.sampleSize>0;
+        const quotes=sample.status==="hit" && (sampled || sample.sampleSize===undefined) ?
+          rows(sample.quotes).filter(v=>typeof v==="string" && listening.relevantComment(v) && !protectedMaterial(v)).slice(0,3) : [];
+        if (quotes.length) {
           sampledWorks.add(key(page.url));
           page.comments=quotes.join("\n");
           page.commentQuotes=quotes;
@@ -1333,16 +1341,25 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           page.duration=sample.duration;
         } else if (sample.status==="restricted") page.commentStatus="restricted";
         else if (sample.status==="empty") page.commentStatus="empty";
-        const state=["failed","restricted"].includes(sample.status) ? sample.status : quotes.length ? "hit" : "miss";
-        const proof=sample.duration && sample.status!=="skip" ?
-          (page.musicCard.source==="credit"?"作者注明":"平台标注")+"《"+track.name+"》，作品长 "+sample.duration+" 秒。" : "";
-        const reason=proof+(cut(sample.reason)||"本次未读到可核对的公开评论。");
-        check("comments",page.url,state,reason);
+        // A duration/count check or an empty feed is not a comment sample.
+        const state=["failed","restricted"].includes(sample.status) ? sample.status : quotes.length ? "hit" :
+          sampled && ["hit","miss"].includes(sample.status) ? "miss" : "";
+        const proof=(page.musicCard.source==="credit"?"作者注明":"平台标注")+"《"+track.name+"》"+
+          (sample.duration ? "，作品长 "+sample.duration+" 秒。" : "。");
+        if (state) {
+          const detail=state==="miss" ? "首屏抽查 "+sample.sampleSize+" 条不同的公开留言，未见可引用的主题原话。" :
+            cut(sample.reason) || (state==="hit" ? "已核对同一作品下的公开评论。" : "本次未能核对公开评论。");
+          check("comments",page.url,state,proof+detail);
+        }
         // Once a public sample has no usable reply a model cannot supply
         // missing evidence. Keep the specific outcome in the audit record.
         if (!quotes.length && listening.otherSongs && !requireImages && !page.image && !page.screenshot && !isDecision) {
           settledMusic.add(page);
-          check("inspect",page.url,state,reason,page.engine);
+          const reason=sample.status==="skip" ? "作品超过三分钟，未抽查评论。" :
+            state ? "尚缺切合主题的同页留言证据。" :
+            sample.replyCount===0 ? "平台显示 0 条评论，未抽样。" :
+            (sample.duration ? "公开首屏未取得留言原文" : "未取得可核对的公开留言")+"，未抽样。";
+          check("inspect",page.url,"miss",proof+reason,page.engine);
         }
       }
     }

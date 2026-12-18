@@ -80,8 +80,9 @@ function publicComments({signal,read=readPublicJSON,deadlineMs=Infinity}) {
     if (v.rights?.pay || v.rights?.is_stein_gate || v.rights?.arc_pay || v.is_upower_exclusive ||
         v.is_upower_play || v.is_upower_preview) return unavailable();
     if (shortVideo && v.duration>180)
-      return {status:"skip",reason:"作品时长超过三分钟，未作为短视频抽查评论。"};
-    if (v.stat?.reply===0) return {status:"empty",reason:"平台当前未显示评论数量。"};
+      return {status:"skip",duration:v.duration,reason:"作品时长超过三分钟，未作为短视频抽查评论。"};
+    if (v.stat?.reply===0)
+      return {status:"empty",duration:v.duration,replyCount:0,reason:"平台显示 0 条评论，未抽样。"};
     const replies=await lookup("/x/v2/reply?type=1&oid="+v.aid+"&pn=1&ps=20&sort=2",timeout);
     if (replies.status!=="ok") return replies;
     const data=replies.data.data;

@@ -326,6 +326,35 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
     for (const t of independent) if (ordered.length<limit && allowed(t)) ordered.push(t);
   }
   if (!ordered.includes(broad) || ordered.length<3) return;
+  // Search for the platform's visible soundtrack label alongside the
+  // user's own topic. A known-title search stays available as a fallback.
+  // Neither a search hit nor its suggested title is evidence.
+  let labelQuery="";
+  if (remix && ordered.includes(remix) && ordered.includes(batches[0]) && ordered.length>=4 &&
+      listening.otherSongs && named.includes(subject) && sites.includes("bilibili.com") &&
+      !/(?:不要|不看|排除|跳过|不查|禁止).{0,8}(?:配乐标注|曲目标签|音乐卡片)/u.test(text)) {
+    const labels={kind:"scene",target:"work",query:'site:bilibili.com/video "'+subject+'" "发现《" 剪辑',
+      hypothesis:"先定位同时提及该话题和配乐标注的作品，再到原页核对曲目和评论。"};
+    if (allowed(labels)) {
+      labelQuery=labels.query;
+      ordered[0]=labels;
+      ordered.pop();
+      ordered.splice(3,0,batches[0]);
+    }
+  }
+  function labelRank(query,href,title,snippet) {
+    if (!labelQuery || query!==labelQuery) return;
+    const url=publication(href)?.url;
+    if (!/^https:\/\/www\.bilibili\.com\/video\/BV[0-9a-zA-Z]{10}$/u.test(url || "")) return 0;
+    const body=title+" "+snippet;
+    if (!body.includes(subject) || !mentions(body,subject) ||
+        /推荐|猜你喜欢|下一首|歌单|合集|多首|串烧|登录|指令|昵称|[＠@]/u.test(body)) return 0;
+    const cards=[...snippet.matchAll(/发现《([^《》\r\n]{2,50})》/gu)];
+    if (cards.length!==1) return 0;
+    const name=trackKey(cards[0][1]);
+    if (!clean(name) || !usableExcerpt(name) || names.includes(name)) return 0;
+    return 12+Number(discussion.test(body))*3+Number(body.includes(genre))*2;
+  }
   // A playlist title is not evidence that a specific video used the work.
   // Keep collections that actually describe the requested scene or replies.
   const musicOnly=(title,body="")=>{
@@ -347,7 +376,7 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
         (hostname==="music.douyin.com" || /^\/(?:qishui|music)(?:\/|$)/i.test(pathname))) return true;
     return shortVideo && /(?:\/(?:lyrics?|download|ringtone)\/|\.lrc$)/i.test(pathname);
   }
-  return {names,ordered,shortVideo,listening,rank:c=>rank(c)+(listening?.signal(c.url)?.score || 0),musicOnly,skip};
+  return {names,ordered,shortVideo,listening,labelRank,rank:c=>rank(c)+(listening?.signal(c.url)?.score || 0),musicOnly,skip};
 }
 
 // A variant must still be about the same scene. A fragment such as a
