@@ -1083,10 +1083,70 @@ def supplemented_at(prev: dict, image_count: int, sample_count: int, updated_at:
     return current
 
 
+# 2026-12-18: 39 domestic clues published under RAD ids are renumbered DOM-48..DOM-86.
+# Only these old ids may disappear, and only when the replacement DOM id is present.
+DOMESTIC_ID_RENAMES = {
+    "RAD-565": "DOM-48",
+    "RAD-566": "DOM-49",
+    "RAD-567": "DOM-50",
+    "RAD-568": "DOM-51",
+    "RAD-569": "DOM-52",
+    "RAD-570": "DOM-53",
+    "RAD-571": "DOM-54",
+    "RAD-572": "DOM-55",
+    "RAD-573": "DOM-56",
+    "RAD-574": "DOM-57",
+    "RAD-575": "DOM-58",
+    "RAD-576": "DOM-59",
+    "RAD-577": "DOM-60",
+    "RAD-578": "DOM-61",
+    "RAD-579": "DOM-62",
+    "RAD-580": "DOM-63",
+    "RAD-581": "DOM-64",
+    "RAD-582": "DOM-65",
+    "RAD-585": "DOM-66",
+    "RAD-586": "DOM-67",
+    "RAD-587": "DOM-68",
+    "RAD-588": "DOM-69",
+    "RAD-589": "DOM-70",
+    "RAD-590": "DOM-71",
+    "RAD-591": "DOM-72",
+    "RAD-592": "DOM-73",
+    "RAD-593": "DOM-74",
+    "RAD-594": "DOM-75",
+    "RAD-595": "DOM-76",
+    "RAD-596": "DOM-77",
+    "RAD-597": "DOM-78",
+    "RAD-598": "DOM-79",
+    "RAD-599": "DOM-80",
+    "RAD-608": "DOM-81",
+    "RAD-609": "DOM-82",
+    "RAD-610": "DOM-83",
+    "RAD-611": "DOM-84",
+    "RAD-612": "DOM-85",
+    "RAD-614": "DOM-86",
+}
+
+
+def previous_record(previous: dict, cid: str) -> dict:
+    """Published record for a clue, following a domestic renumber back to its old id."""
+    if cid in previous:
+        return previous[cid]
+    for old, new in DOMESTIC_ID_RENAMES.items():
+        if new == cid and old in previous:
+            return previous[old]
+    return {}
+
+
 def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
     """Never publish a site that drops an existing clue or a picture still on disk."""
     by_id = {c["id"]: c for c in clues}
-    missing_ids = sorted(set(previous) - set(by_id))
+    missing_ids = []
+    for cid in sorted(set(previous) - set(by_id)):
+        renamed = DOMESTIC_ID_RENAMES.get(cid)
+        if renamed and renamed in by_id:
+            continue
+        missing_ids.append(cid)
     if missing_ids:
         raise SystemExit("拒绝删除已发布线索: " + ", ".join(missing_ids))
     if previous:
@@ -1096,7 +1156,10 @@ def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
         if max(num(c["id"]) for c in clues) < max(num(i) for i in previous):
             raise SystemExit("拒绝回退线索编号")
     for cid, prev in previous.items():
-        have = set(by_id[cid].get("images") or [])
+        current = by_id.get(cid)
+        if current is None:
+            current = by_id[DOMESTIC_ID_RENAMES[cid]]
+        have = set(current.get("images") or [])
         for key in prev.get("images") or []:
             if (MEDIA / f"{key}.jpg").is_file() and key not in have:
                 raise SystemExit(f"拒绝撤下已发布配图 {key}")
@@ -1181,6 +1244,7 @@ DOMAIN_TAGS = [
     "性别对立",
     "“饭圈”乱象",
     "网络暴力",
+    "隐私开盒·PII",
     "AI应用乱象",
     "网络谣言和虚假信息",
     "淫秽色情和低俗信息",
@@ -1215,7 +1279,7 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
     if data.get("field") != "domainTags":
         raise SystemExit("risk-tags.json field must be domainTags")
     if list(data.get("values") or []) != DOMAIN_TAGS:
-        raise SystemExit("risk-tags.json values must match the locked 20 names in order")
+        raise SystemExit("risk-tags.json values must match the locked 21 names in order")
     if "人工复核" in DOMAIN_TAGS or "人工复核" in (data.get("values") or []):
         raise SystemExit("人工复核 is a filter/badge label, not a locked domain tag")
     if data.get("untaggedFilter") != "人工复核":
@@ -1324,7 +1388,7 @@ def main():
     for raw in raw_clues:
         notes = []
         keys = []
-        prev_keys = (previous.get(raw["id"]) or {}).get("images") or []
+        prev_keys = (previous_record(previous, raw["id"]) or {}).get("images") or []
         reuse_published = (
             not refresh_media_requested()
             and bool(prev_keys)
@@ -1768,7 +1832,7 @@ def main():
         clue["imageCount"] = len(keys)
         clue["sampleCount"] = sample_count
         supplemented = supplemented_at(
-            previous.get(raw["id"]) or {},
+            previous_record(previous, raw["id"]) or {},
             len(keys),
             sample_count,
             meta_in.get("updatedAt") or "",

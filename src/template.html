@@ -2709,7 +2709,7 @@
       return `<span class="plat">${p.svg}${text}</span>`;
     }
 
-    const DOMAIN_TAGS = ["涉政","涉军","涉警","历史虚无主义","未成年人网络保护","性别对立","“饭圈”乱象","网络暴力","AI应用乱象","网络谣言和虚假信息","淫秽色情和低俗信息","宣扬邪教和封建迷信","恶意挑动负面情绪","LGBT","涉稳","涉外","民族宗教","美化纳粹主义","不婚不育","反婚反育"];
+    const DOMAIN_TAGS = ["涉政","涉军","涉警","历史虚无主义","未成年人网络保护","性别对立","“饭圈”乱象","网络暴力","隐私开盒·PII","AI应用乱象","网络谣言和虚假信息","淫秽色情和低俗信息","宣扬邪教和封建迷信","恶意挑动负面情绪","LGBT","涉稳","涉外","民族宗教","美化纳粹主义","不婚不育","反婚反育"];
     const UNTAGGED_FILTER = "untagged";
     let riskFilter = "all";
 
@@ -2894,7 +2894,7 @@
       return m ? parseInt(m[1], 10) : 0;
     }
 
-    // Old public hashes for the seven remapped domestic clues; display and data use DOM-n.
+    // Old public hashes for the remapped domestic clues; display and data use DOM-n.
     const DOMESTIC_ID_REDIRECT = {
       "RAD-443": "DOM-1",
       "RAD-441": "DOM-2",
@@ -2902,7 +2902,46 @@
       "RAD-438": "DOM-4",
       "RAD-439": "DOM-5",
       "RAD-440": "DOM-6",
-      "RAD-442": "DOM-7"
+      "RAD-442": "DOM-7",
+      "RAD-565": "DOM-48",
+      "RAD-566": "DOM-49",
+      "RAD-567": "DOM-50",
+      "RAD-568": "DOM-51",
+      "RAD-569": "DOM-52",
+      "RAD-570": "DOM-53",
+      "RAD-571": "DOM-54",
+      "RAD-572": "DOM-55",
+      "RAD-573": "DOM-56",
+      "RAD-574": "DOM-57",
+      "RAD-575": "DOM-58",
+      "RAD-576": "DOM-59",
+      "RAD-577": "DOM-60",
+      "RAD-578": "DOM-61",
+      "RAD-579": "DOM-62",
+      "RAD-580": "DOM-63",
+      "RAD-581": "DOM-64",
+      "RAD-582": "DOM-65",
+      "RAD-585": "DOM-66",
+      "RAD-586": "DOM-67",
+      "RAD-587": "DOM-68",
+      "RAD-588": "DOM-69",
+      "RAD-589": "DOM-70",
+      "RAD-590": "DOM-71",
+      "RAD-591": "DOM-72",
+      "RAD-592": "DOM-73",
+      "RAD-593": "DOM-74",
+      "RAD-594": "DOM-75",
+      "RAD-595": "DOM-76",
+      "RAD-596": "DOM-77",
+      "RAD-597": "DOM-78",
+      "RAD-598": "DOM-79",
+      "RAD-599": "DOM-80",
+      "RAD-608": "DOM-81",
+      "RAD-609": "DOM-82",
+      "RAD-610": "DOM-83",
+      "RAD-611": "DOM-84",
+      "RAD-612": "DOM-85",
+      "RAD-614": "DOM-86"
     };
     function canonicalClueId(id) {
       const raw = decodeURIComponent(String(id || ""));
