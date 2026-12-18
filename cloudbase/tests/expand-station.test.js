@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {service}=require("../functions/expandAgent");
+const {service}=require("./archived-browser-fixture");
 const {database}=require("./memory-db");
 const fs=require("node:fs"),path=require("node:path");
 const images=["rad-075-01","rad-519-01","dom-36-01"].map(n=>"data:image/jpeg;base64,"+

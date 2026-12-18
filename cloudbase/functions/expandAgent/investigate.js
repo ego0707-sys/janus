@@ -1,9 +1,10 @@
 "use strict";
+const {publication,publicArticle}=require("./work-links");
 const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const execution = require("./execution");
-const {workRoutes,pictureRoutes,pendingRoutes}=require("./work-routes");
+const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion}=require("./work-routes");
 const {traversal} = require("./related");
 const {eventAnchor,redirect,publicationSurface,samePicture} = require("./adaptive");
 const {selectPageImage} = require("./visual-evidence");
@@ -53,6 +54,10 @@ function key(v) {
   if (/^(m\.)?weibo\.(com|cn)$/.test(host) && /^\/(\d+|status|detail)\/[a-zA-Z0-9]+$/.test(path)) return 'weibo:' + path.split('/').pop();
   if (/^(?:m\.)?(?:douyin|iesdouyin)\.com$/.test(host) && /^\/(?:share\/)?(?:video|note)\/\d+$/.test(path))
     return 'douyin:' + path.split('/').pop();
+  if (/^(?:m\.)?(?:bilibili|youtube)\.com$/.test(host)) {
+    const work=publication(v);
+    if (work) return work.key;
+  }
   for (const k of [...u.searchParams.keys()]) if (/^(utm_.+|spm|from|share_source|fbclid|gclid)$/i.test(k)) u.searchParams.delete(k);
   u.searchParams.sort();
   return host + path + u.search;
@@ -468,7 +473,7 @@ async function batch(items, fn) {
   return result;
 }
 
-async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], publicWorks = [], pictureGuidance, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
+async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
   const pictureBudget={remaining:3,verifyRemaining:1};
   const localHistory=history;
   // The server can cross-check approved leads against image references, but
@@ -636,6 +641,15 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   // Prefer a user-supplied link, the selected catalog entry or a saved
   // browser observation. Explicit destinations still win in targetCheck.
   const plannedSites=singlePlatform ? [] : strings(plan.targetPlatforms);
+  const publicVideoSites=publicOnly && exploring && !skipComments && musicDiscussion(input.text) &&
+    !singlePlatform && !requestedScope.deny && !seedLinks.length && !ids.size && !rows(prior.targetPlatforms).length &&
+    !domains(input.text).some(host=>!excludedHost(host))
+    ? ['bilibili.com','youtube.com','douyin.com'].filter(host=>!excludedHost(host) &&
+      (!(requestedScope.inland || plannedSites.some(t=>/境内|国内/.test(t))) || within(host,domesticDomains))) : [];
+  // A model-suggested platform is only a suggestion. Where no user,
+  // supplied link or catalog entry selected a site, keep open video sources.
+  if (publicVideoSites.length && domains(plannedSites.join(' ')).length)
+    plannedSites.push(...publicVideoSites);
   if (singlePlatform) {
     const sources=[...seedLinks,...rows(input.browserEvidence).map(p=>p.url),
       ...(input.useBrowserReport===true ? rows(input.browserCandidates).map(p=>p.url) : [])];
@@ -709,7 +723,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   if (investigateWeb && !sourceOnly && revisit) {
     seeds.set(key(revisit), {url:revisit, kind:'seed', title:'上轮核查过的原页', verified:false});
   }
-  const scopedQuery = q => site && q.split(/\s+/).some(t => /^site:/i.test(t) && belongs(t.slice(5).toLowerCase(), site));
+  const scopedQuery = q => site && q.split(/\s+/).some(t => /^site:/i.test(t) && belongs(t.slice(5).split('/')[0].toLowerCase(), site));
   let hasTargetResult = false;
   for (const m of rows(plan.matches)) match(m.id,m.relation,m.reason);
   let queries = sourceOnly ? sourceQueries : tasks(plan.queries, discovery && plan.directions);
@@ -730,7 +744,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     // A site may be requested by the user or inherited from a selected
     // case. A provider guessing a platform cannot force a device handoff.
     const intended = targetCheck(input.text,directory,[],strings(prior.targetPlatforms));
-    if (intended.site === 'douyin.com') {
+    if (!publicOnly && intended.site === 'douyin.com') {
       const task = browserTask({input,site,checks,skipComments,exactQuery,rejected:link=>rejected.has(key(link))});
       const reason = task ? '原话和平台已明确，等你启动一次站内检索。' : '未能准备安全的站内检索，未发送检索词。';
       Object.assign(route.budget,{searches:0,pages:0,rounds:0});
@@ -837,8 +851,18 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   if (variants) queries=execution.distinct(queries.filter(allowedTask),rows(prior.previousQueries).slice(-20),true);
   const canSchedule=variants && !snapshotOnly && !isDecision && !input.useBrowserReport &&
     !rows(input.browserEvidence).length && !protectedMaterial(input.text) && safeProposal.length;
+  const stationHosts=domains(targetPlatforms.join(' '));
+  const lookupSites=site ? [site] : namedSites.length ? namedSites : publicVideoSites.length ? publicVideoSites :
+    stationHosts.length ? platforms.map(([,host])=>host).filter(host=>stationHosts.includes(host)) :
+    !singlePlatform && !scope.deny && /短视频|视频配乐|视频原声/.test(input.text) ? ['bilibili.com','douyin.com'] : [];
   const grouped=canSchedule && workRoutes({publicWorks,text:input.text,proposal:safeProposal,plan,
-    skipComments,allowed:allowedTask});
+    skipComments,allowed:allowedTask,sites:lookupSites.filter(host=>!excludedSearchSite(host)),scope,publicOnly});
+  const listening=grouped?.listening;
+  const entrances=new Map();
+  const coTitles=new Map();
+  const indexedMusic=publicOnly && listening && grouped.names.length && !scope.single && !scope.deny &&
+    scope.reports && !excludedSearchSite("mp.weixin.qq.com");
+  let musicQueue=Promise.resolve();
   const pictured=canSchedule && !grouped && !input.continuation && pictureRoutes({text:input.text,
     original,anchor,proposal:safeProposal,queries,allowed:allowedTask,wording,visualSearch});
   const schedule=grouped || pictured;
@@ -881,15 +905,16 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     for (const item of queries) {
       if (todo.length >= queryLimit()) break;
       if (variants && !item.precision && trails.some(t=>t.precision && queryKey(item.query).includes(queryKey(t.evidence)))) continue;
+      if (listening && item.evidence && trails.some(t=>t.evidence && queryKey(t.evidence)===queryKey(item.evidence))) continue;
       if (protectedMaterial(item.query) || (enabled && intent!=='exact' && expressions.blocked(item))) continue;
       if (skipComments && /评论|留言|跟帖|热评|楼中楼|回复/.test(item.query)) continue;
       const domain=restrictedSites.length ? restrictedSites[todo.length % restrictedSites.length] :
         (item.fromHistory && (scope.single || scope.deny) && site);
       if (domain && excludedSearchSite(domain)) continue;
       if (domain && !scopedQuery(item.query) &&
-          !(restrictedSites.length>1 && item.query.split(/\s+/).some(t=>/^site:/i.test(t) && within(t.slice(5).toLowerCase(),restrictedSites)))) {
+          !(restrictedSites.length>1 && item.query.split(/\s+/).some(t=>/^site:/i.test(t) && within(t.slice(5).split('/')[0].toLowerCase(),restrictedSites)))) {
         if (/\bsite:/i.test(item.query) || priorQueries.has(queryKey(item.query))) continue;
-        const scoped='site:'+domain+' '+item.query;
+        const scoped='site:'+domain+(publicOnly && listening && ['bilibili.com','douyin.com'].includes(domain)?'/video':'')+' '+item.query;
         if (Array.from(scoped).length>128) continue;
         item.query=scoped;
       }
@@ -913,7 +938,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         !todo.some(t => scopedQuery(t.query)) && !checks.some(c => c.stage === 'search' && scopedQuery(c.query))) {
       const last = (variants && todo.find(t=>t.target==='work' && !t.route)) || todo.findLast(t=>!t.engine && !t.route);
       if (last) {
-        const scoped = 'site:' + site + ' ' + last.query;
+        const scoped = 'site:' + site + (publicOnly && listening && ['bilibili.com','douyin.com'].includes(site)?'/video':'') + ' ' + last.query;
         if (!/\bsite:/i.test(last.query) && !priorQueries.has(queryKey(scoped)) && Array.from(scoped).length <= 128) last.query = scoped;
       }
     }
@@ -934,8 +959,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       searched.add(engine ? 'native:'+engine : queryKey(query));
       const trail = !engine && directions.find(t => t.query === query);
       if (trail) trails.push(trail);
+      // Stagger bounded music lookups. A service failure cannot be counted
+      // as a checked page. No retries, extra searches or new model calls.
+      const runSearch=()=>call('search',{query,round,focus,
+        ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names} : {})});
       const res = engine === 'image' ? await call('imageSearch',{image:input.images[seedIndex-1]}) :
-        engine === 'x' ? await call('xSearch',{query,media,thread}) : await call('search',{query, round, focus});
+        engine === 'x' ? await call('xSearch',{query,media,thread}) : publicOnly && listening ? await (musicQueue=musicQueue.then(runSearch)) : await runSearch();
       if (res?.status !== 'ok' || !Array.isArray(res.results)) {
         log(res?.status === 'restricted' ? 'restricted' : 'failed',res?.reason || '未完成检索');
         return [];
@@ -957,7 +986,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           excludedByScope++;
           return [];
         }
-        if (skipMusic(href)) {
+        if (skipMusic(href) || listening && !seeds.has(key(href)) && grouped.skip(href)) {
           musicPages++;
           return [];
         }
@@ -969,11 +998,20 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           }
           candidatesSeen.set(key(href),targetPost(href)?'work':'other');
         }
+        if (listening && !engine) listening.observe(href,cut(r.title,160),cut(r.snippet,240));
+        if (indexedMusic && !engine && !rejected.has(key(href)) && !seeds.has(key(href)) &&
+            publicArticle(href)) {
+          for (const name of rows(r.relatedMusic).slice(0,4)) {
+            if (typeof name!=="string" || !/^[\u3400-\u9fff·]{2,16}$/u.test(name) ||
+                grouped.names.includes(name) || coTitles.has(name) || protectedMaterial(name)) continue;
+            coTitles.set(name,href);
+          }
+        }
         return [{url:href,title:cut(r.title,160),...(engine ? {engine} : {}),...(imageUrl ? {imageUrl} : {}),
           ...(variants && !engine && targetPost(href) && (via==='related' || trail?.target==='work' ||
             platform(new URL(href).hostname)) ? {path:{via:'search',relation:'reference',depth:0,query}} : {}),
           ...(via ? {route:via} : {}),...(variants && trail ? {target:execution.targetOf(trail)} : {}),
-          ...(engine==='image' || variants ? {related:eventInfo.related(r)} : {})}];
+          ...(engine==='image' || variants ? {related:!!listening?.signal(href) || eventInfo.related(r)} : {})}];
       });
       if (!urls.length && (withheld || excludedByScope || aggregated || musicPages)) {
         log(withheld ? 'restricted' : 'miss',withheld ? '已跳过受保护的候选页面' :
@@ -1125,7 +1163,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         (!hop || !!paths.work(link,hop.fromUrl || candidate.url));
       const redirects=new Set([candidate.url]);
       const allowRedirect=link=>{
-        if (redirects.has(link) || !safeDestination(link) || (!seeds.has(key(candidate.url)) && skipMusic(link)) ||
+        if (redirects.has(link) || !safeDestination(link) || (!seeds.has(key(candidate.url)) && (skipMusic(link) || listening && grouped.skip(link))) ||
             (hop && key(link)!==key(candidate.url) && (pagesSeen.has(key(link)) || seeds.has(key(link))))) return false;
         redirects.add(link);
         return true;
@@ -1154,7 +1192,11 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         else if (page?.status==='restricted') restrictedHosts.add(siteOf(candidate.url));
         check('inspect',candidate.url,page?.status === 'restricted' ? 'restricted' : 'failed',reason,candidate.engine);
         const s = seeds.get(key(candidate.url));
+        const entry=listening?.signal(candidate.url)?.entry;
         if (s) s.reason = reason;
+        else if (entry && page?.status==='restricted' && key(final)===key(candidate.url) &&
+            targetPost(final) && !rejected.has(key(final)) && !pastUrls.has(key(final)) && !byUrl.has(key(final)))
+          entrances.set(key(final),entry);
         // Keep a related native image preview. A link with no readable
         // content belongs in checks, never in the evidence queue.
         else if (!sourceOnly && candidate.engine && candidate.imageUrl &&
@@ -1235,7 +1277,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     if (variants && readImages && !blocked && Array.isArray(decision?.findings))
       await reviewPictures({pages,decision,input,call,tools,deadlineMs,budget:pictureBudget,
         original:wording || visualSearch ? original : undefined,reserve:round<route.rounds});
-    const leadPages = [], grounded = [], visualLeads=[], precise=[], observations=[];
+    const leadPages = [], grounded = [], visualLeads=[], precise=[], observations=[], citations=[];
     for (const rawPage of pages) {
       const finding=rows(decision?.findings).find(item => item.url === rawPage.url);
       const f = {...finding};
@@ -1265,8 +1307,41 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         observations.push({event,report,variant,useful,offTopic:offTopic || weakImage});
       }
       const report=!targetPost(p.url) || nonWork || f.relation === 'repost';
+      const relevant=!unusable && !excludedByUser && f.relation && f.relation!=='unrelated' && f.matchKind!=='topic_only';
+      const direct=listening && relevant && targetPost(p.url) && !p.externalLead &&
+        !['article','repost'].includes(surface) && f.relation!=='repost' && !seeds.has(key(p.requestedUrl)) &&
+        !seeds.has(key(p.url)) && listening.pending(p);
+      const cited=!direct && listening && relevant && report && listening.citation(p);
+      if (cited) {
+        // The report itself is readable. The embedded quote still needs a
+        // separate original with an independently readable comment thread.
+        Object.assign(f,{relation:'unknown',matchKind:'unknown',isOriginal:false,commentEvidence:'',
+          evidence:cited.quote,reason:'公开报道转述了该作品的留言，尚未核对到同页原话。'});
+        if (!/(?:不要|不用|禁止|别|不准|不许|无需|不).{0,8}(?:反查|原句|原话|原文|逐字|精确检索)/u.test([input.text,prior.seedText].join('，'))) {
+          const lookup={url:p.url,kind:'scene',target:'interaction',query:'"'+cited.name+'" "'+cited.quote+'"',
+            evidence:cited.quote,hypothesis:'按报道中的作品名和逐字引文定位发布页，另行核对同页评论。'};
+          if (allowedTask(lookup) && !citations.some(c=>c.query===lookup.query)) citations.push(lookup);
+        }
+      }
+      if (direct) {
+        Object.assign(f,{relation:'unknown',matchKind:'unknown',isOriginal:false,commentEvidence:'',
+          evidence:direct.evidence,reason:'作品正文明确提到曲名和主题，尚未读到同页评论。'});
+        if (!grouped.names.includes(direct.name)) {
+          const lookup={url:p.url,kind:'scene',target:'interaction',query:'"'+direct.name+'" '+listening.subject+' 评论区',
+            evidence:direct.name,hypothesis:'沿原页明确标出的配乐查同一主题下的互动。'};
+          if (allowedTask(lookup) && !citations.some(c=>c.query===lookup.query)) citations.push(lookup);
+        }
+      }
+      const song=listening && relevant && !cited && !direct && quoted(p.text,f.evidence) &&
+        listening.evidence(f.evidence,p,f.commentEvidence);
+      if (listening && relevant && !cited && !direct && !seeds.has(key(p.requestedUrl)) && !seeds.has(key(p.url))) {
+        if (report || !song || grouped.musicOnly(p.title,p.text) || !listening.relevantComment(f.commentEvidence)) {
+          check('inspect',p.url,'miss','未核实具体配乐及同页切合主题的评论原话。',p.engine);
+          continue;
+        }
+      }
       const attributed=[];
-      if (variants && !unusable && !f.captionCandidate && !excludedByUser && f.matchKind !== 'topic_only' && f.relation !== 'unrelated') {
+      if (variants && !cited && !direct && !unusable && !f.captionCandidate && !excludedByUser && f.matchKind !== 'topic_only' && f.relation !== 'unrelated') {
         const alreadyKnown = [key(p.url),key(p.requestedUrl)].some(k=>seeds.has(k) || byUrl.has(k) || pastUrls.has(k));
         const found=tracker.collect(p,f,report,decision?.leads,alreadyKnown);
         grounded.push(...found);
@@ -1281,7 +1356,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         const supported=quoted(p.text,f.evidence) && cut(f.reason) && cut(f.eventKey) &&
           ['original','same_method','variant','topic','repost'].includes(f.relation) && consistent(f,commentTask);
         const secondary=['article','repost'].includes(surface) || f.relation==='repost' || !targetPost(p.url);
-        if (start || supported) paths.expand(p,relatedByPage.get(p.url),norm(f.eventKey),secondary);
+        if (start || supported || cited) paths.expand(p,relatedByPage.get(p.url),norm(f.eventKey),secondary);
       }
       if (skip && !userSeeds.has(key(p.requestedUrl))) {
         if (!excludedByUser && f.matchKind === 'topic_only') topicOnly++;
@@ -1295,7 +1370,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
            (imageQuote(f.imageText) && phraseKey(f.imageText).length>=3 && cut(f.reason)));
         const article=['article','repost'].includes(surface) ||
           (variants && f.relation==='unknown' && ['other','unknown'].includes(surface));
-        if (!f.relation || (article && !picture && (!quote || !cut(f.reason) ||
+        if (!f.relation || (article && !picture && !direct && !cited && (!quote || !cut(f.reason) ||
             (f.relation==='unknown' && !expressions.sameEvent(p))))) {
           // A complete, independently grounded lead can still be checked
           // even if the provider omitted this page from its verdicts.
@@ -1321,8 +1396,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         for (const task of expressions.pictureTasks(p,images,report))
           if (!highlights || !highlights.knownText(phraseKey(task.evidence))) (task.precision?precise:visualLeads).push(task);
       }
-      if (!skip && !unusable && !f.captionCandidate) leadPages.push(p);
-      results.push({p,f,round,skip,comparison,surface,nonWork,extra:skip?[]:extra,report,attributed,images});
+      if (!skip && !unusable && !f.captionCandidate && !cited && !direct) leadPages.push(p);
+      results.push({p,f,round,skip,comparison,surface,nonWork,extra:skip?[]:extra,report,attributed,images,cited,direct,song});
     }
     const next = tasks(decision?.queries, discovery && decision?.leads, leadPages);
     if (sourceOnly) {
@@ -1348,7 +1423,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       // when the model responds with no further queries. Never repeat the
       // unscoped form of a query we just scoped to a specific site.
       const unused = queries.filter(t => !todo.includes(t));
-      queries = [...visualLeads,...next.filter(t => t.url).map(eventInfo.follow), ...grounded.map(eventInfo.follow), ...unused.filter(t => t.url),
+      queries = [...citations,...visualLeads,...next.filter(t => t.url).map(eventInfo.follow), ...grounded.map(eventInfo.follow), ...unused.filter(t => t.url),
         ...next.filter(t => !t.url), ...unused.filter(t => !t.url)];
       const readComments=leadPages.some(p=>targetPost(p.url) && cut(p.comments));
       const onward=paths.ready().some(c=>!stopped(c.url) && !alternateUsed.has(siteOf(c.url)));
@@ -1405,6 +1480,14 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         const scheduled=restricted || noCandidate || pictured && observations.some(o=>o.variant) ? [] : remaining();
         const other=pictured && !noCandidate && !restricted ? queries.filter(t=>!t.url && t.query.includes(pictured.scene) &&
           !schedule.ordered.includes(t) && (!t.route || t.route!=='related')) : [];
+        const candidateNames=restricted || !listening?.subject ? [] : [...coTitles].filter(([name,href])=>
+          !protectedLinks.has(key(href)) && !trails.some(t=>t.query.includes(name))).slice(0,2);
+        if (candidateNames.length) {
+          const titles=candidateNames.map(([name])=>'"'+name+'"');
+          const lookup={kind:"scene",target:"work",query:(titles.length>1?"("+titles.join(" OR ")+")":titles[0])+
+            " "+listening.subject+" 剪辑",hypothesis:"核查公开文章中与已知歌曲一起出现的曲名，仅按同一作品的配乐与评论认定。"};
+          if (allowedTask(lookup) && !priorQueries.has(queryKey(lookup.query))) scheduled.unshift(lookup);
+        }
         queries=[...supported.slice(0,1),...scheduled,...supported.slice(1),...other];
         if (scheduled.length) {
           alternative=true;
@@ -1471,12 +1554,25 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     for (const id of item.ids) match(id,'已收录',f.reason || '与目录链接相同');
   }
   const duplicate = new Set(), seenEvents = new Set(), emitted = new Set();
+  const priorSongs=new Set(),seenSongs=new Set();
+  if (listening?.otherSongs) {
+    // A new post using a familiar song is not another song. Only compare
+    // the work name in the original excerpt, never a search title.
+    for (const name of grouped.names) priorSongs.add(name);
+    for (const source of known) {
+      if (!source.verified || !url(source.url)) continue;
+      const body=cut(source.evidence,400).split('\n评论原文：')[0];
+      const name=body && listening.priorName(body);
+      if (name) priorSongs.add(name);
+    }
+    for (const item of results) if (item.known && item.song) priorSongs.add(item.song);
+  }
   const labels = {original:'溯源原帖', same_method:'同款手法', variant:'变体', repost:'转载', topic:'独立选题'};
   const supplied = [];
   const pictures = [];
   const commentPages=new Set();
   const seekingCaption=variants && (wording || /(?:新|其他|其它|别的|不同|换|改|重).{0,6}(?:配字|字幕|配文|文案|图文|说法|表达|话术)/u.test(input.text));
-  for (const {p,f,seed,known,round:step,skip,comparison,surface,nonWork,extra,images,report,attributed} of results) {
+  for (const {p,f,seed,known,round:step,skip,comparison,surface,nonWork,extra,images,report,attributed,cited,direct,song} of results) {
     const eventKey = cut(f.eventKey,150), event = norm(eventKey), identity = key(p.url);
     if (emitted.has(identity)) continue;
     emitted.add(identity);
@@ -1484,7 +1580,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     // A report may quote the seed in its headline and a distinct response
     // in the article. Present the actual source-bound response, never let
     // it establish original authorship or a first-party comment.
-    const response=report && !seed && !known && seekingCaption && scope.reports && scope.reposts &&
+    const response=cited?.quote || report && !seed && !known && seekingCaption && scope.reports && scope.reposts &&
       attributed.find(phrase=>p.text?.includes(phrase));
     const evidence=response || stated;
     const imageText = readImages && !skip && p.image && p.imageHash && url(p.imageUrl) &&
@@ -1501,7 +1597,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     const origin = url(f.originalUrl);
     const originUrl = origin && !protectedLinks.has(key(origin)) && key(origin) !== identity && (pagesSeen.has(key(origin)) || p.text?.includes(origin)) ? origin : '';
     const metadataOnly=/^(?:\d{4}[-年/.]\d{1,2}|发布时间|来源[：:]|转载自)/u.test(evidence) && evidence.length<64;
-    if (variants && !seed && !known && !skip && !comment && !attributed.length &&
+    if (variants && !cited && !direct && !seed && !known && !skip && !comment && !attributed.length &&
         comparison?.relation!=="variant" && !visual && (!originUrl || metadataOnly)) {
       const uncertain=f.relation==="unknown" || f.matchKind==="unknown";
       const onlyTitle=!evidence || phraseKey(p.title || f.title).includes(phraseKey(evidence));
@@ -1550,7 +1646,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         pictures.push({source:s,bytes:p.image,score,extra});
       }
     }
-    const needsComment = requireComments || surface==='comment' ||
+    const needsComment = !!listening || requireComments || surface==='comment' ||
       (f.matchKind === 'scene' && f.relation === 'same_method' && commentTask);
     const sameImage = samePicture(s,[...knownPictures,...sources]);
     let missing = '';
@@ -1596,6 +1692,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         s.reason='同站点移动版和桌面版文章路径与标题一致，仅计一次转载。';
         s.originUrl=mirror.url;
       } else s.kind = 'repost';
+    } else if (song && !missing && (priorSongs.has(song) || seenSongs.has(song))) {
+      s.kind='duplicate';
+      s.relation=priorSongs.has(song)?'已知曲目':'同一曲目';
+      s.reason='《'+song+'》'+(priorSongs.has(song)?'已在已有线索里出现':'本轮已核对过')+'，不同视频或版本不另计为新增歌曲。';
     } else if (sameImage) {
       s.kind='duplicate';
       s.relation='同图重复传播';
@@ -1619,6 +1719,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         s.kind = f.relation === 'original' ? 'trace' : 'original';
         s.verified = true;
       }
+      if (listening?.otherSongs && song && (s.verified || s.kind==='topic')) seenSongs.add(song);
     }
     if ((snapshotOnly && ['original','topic'].includes(f.relation)) ||
         (s.kind === 'pending' && (nonWork || f.matchKind) && missing)) s.relation = '待复核';
@@ -1630,14 +1731,31 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     if (p.externalLead && s.kind==='pending') s.relation='站外参考';
     if (response && ['pending','repost'].includes(s.kind))
       s.reason='报道转述了同一事件中的不同表达，尚未核实原帖。';
+    if (cited && s.kind==='pending') {
+      s.relation='报道旁证';
+      s.title='《'+cited.name+'》的评论转述';
+      s.reason=f.reason;
+      status='miss';
+    }
+    if (direct && s.kind==='pending') {
+      s.relation='作品可读，评论待核';
+      s.title='《'+direct.name+'》相关作品';
+      s.reason=f.reason;
+      status=p.commentStatus==='restricted' ? 'restricted' : 'miss';
+    }
     checks.push({stage:'inspect', round:step, query:p.url, status, reason:s.reason,...(p.engine ? {engine:p.engine}:{})});
     sources.push(s);
-    if (highlights && !skip && f.relation && cut(f.reason) && !['tool','chat','profile'].includes(surface) &&
+    if (highlights && !cited && !direct && !skip && f.relation && cut(f.reason) && !['tool','chat','profile'].includes(surface) &&
         !protectedLinks.has(identity) && !rejected.has(identity) && publicCandidate(s.url)) {
       const context=expressions.sameEvent(p) || f.captionCandidate ||
         (comparison?.relation==='variant' && !!event && !!evidence);
       highlights.add(s,{p,f,evidence,comment,context,images,report,attributed});
     }
+  }
+  for (const [identity,entry] of [...entrances].slice(0,2)) {
+    if (protectedLinks.has(identity) || emitted.has(identity) || sources.some(s=>key(s.url)===identity)) continue;
+    sources.push({kind:'pending',verified:false,url:entry.url,title:'《'+entry.name+'》相关作品入口',
+      relation:'公开索引待核',reason:'公开索引显示相关作品和评论线索，原页受限，未核实配乐或同页评论。',evidence:''});
   }
   allocatePictures(pictures,highlights?.imageScores);
   const featured=highlights ? highlights.finish(sources) : [];
@@ -1712,7 +1830,6 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   }
   if (snapshotOnly) lines.unshift('本次无法确认目录当前版本，仅参考发布时的目录快照，结果不计新增。');
   const discussionTitle=workTitle && needsDiscussion && site==='douyin.com' && !excludedHost(site);
-  const stationHosts=domains(targetPlatforms.join(' '));
   const station=variants && {
     works:grouped ? grouped.names.filter(n=>searches.some(c=>!c.engine && ['hit','miss'].includes(c.status) &&
       c.query.includes('"'+n+'"'))) : [],
@@ -1725,12 +1842,12 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const precisionQuery=site==='douyin.com' && trails.findLast(t=>t.precision &&
     !protectedLinks.has(key(t.url)) && !rejected.has(key(t.url)) &&
     searches.some(c=>c.query===t.query && (c.status==='hit' || c.status==='miss')))?.evidence;
-  const task = exactTask || investigateWeb && !sourceOnly && !excludedHost(site) && intent!=='exact' && browserTask({input,site,checks:checks.filter(c=>
+  const task = !publicOnly && (exactTask || investigateWeb && !sourceOnly && !excludedHost(site) && intent!=='exact' && browserTask({input,site,checks:checks.filter(c=>
     c.stage!=='search' || !c.engine && !['report','retelling'].includes(c.route) && (!grouped || ['hit','miss'].includes(c.status)) &&
       (!discussionTitle || trails.some(t=>t.query===c.query && t.url && t.evidence))),skipComments,
     ...(variants?{mode:'explore',precisionQuery,station}:{}),
     seed:grouped ? null : discussionTitle ? {platform:'抖音',scene:workTitle} : ids.size === 1 ? catalogWording(byId.get([...ids][0])) : null,
-    rejected:link=>rejected.has(key(link)) || protectedLinks.has(key(link))});
+    rejected:link=>rejected.has(key(link)) || protectedLinks.has(key(link))}));
   if (task && !preparedExact) {
     if (variants && !noImages) route.apply('covers');
     if (variants && !skipComments) route.apply('comments');

@@ -3,7 +3,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const {Readable}=require("node:stream");
 const {createInspector}=require("../functions/expandAgent/inspect");
-const {service}=require("../functions/expandAgent");
+const {service}=require("./archived-browser-fixture");
 const {followupText}=require("../functions/expandAgent/browser");
 const {database}=require("./memory-db");
 const url=n=>"https://www.douyin.com/video/"+(710000000000+n);
@@ -241,4 +241,26 @@ test("评论加载按钮与身份验证链接不能成为读到的回复，也�
   assert.equal(denied.status,"restricted");
   assert.equal(denied.url,"");
   assert.deepEqual(calls,[]);
+});
+
+test("同一作品的语言页与默认页按作品编号合并，只接受官方作品路径",()=>{
+  const {publication}=require("../functions/expandAgent/work-links");
+  const link="https://www.bilibili.com/video/BV1a2b3c4d5e";
+  const expected=publication(link);
+  assert.equal(expected.url,link);
+  for (const lang of ["zh-Hans","zh-Hant","vi","en"]) {
+    assert.deepEqual(publication(link.replace("/video/","/"+lang+"/video/")+"/?spm_id_from=nav"),expected);
+  }
+  assert.notEqual(publication(link+"a").key,expected.key);
+  for (const bad of [link.replace("/video/","/out/video/"),link.replace(".com/",".com.example/vi/"),link+"?token=abc"])
+    assert.equal(publication(bad),undefined);
+});
+
+test("公开文章长链接只保留正常文章编号，不能带会话标识或重定向参数",()=>{
+  const {publicArticle}=require("../functions/expandAgent/work-links");
+  const link="https://mp.weixin.qq.com/s?__biz=MzA1234abc%3D%3D&mid=12345678&idx=2&sn="+"abc9".repeat(8);
+  assert.ok(publicArticle(link));
+  assert.ok(publicArticle("https://mp.weixin.qq.com/s/aBc00000zzy-tt"));
+  for(const bad of [link+"&key=abc",link+"&idx=1",link+"&url=x",link.replace(".com",".com.example"),
+      link.replace("12345678","text"),link.replace("https://","https://a@"),link+"#x"]) assert.ok(!publicArticle(bad));
 });

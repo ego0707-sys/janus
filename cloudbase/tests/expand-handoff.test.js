@@ -2,7 +2,8 @@
 
 const assert=require("node:assert/strict");
 const test=require("node:test");
-const {handle,service}=require("../functions/expandAgent");
+const {handle}=require("../functions/expandAgent");
+const {service}=require("./archived-browser-fixture");
 const {hash}=require("../functions/expandAgent/store");
 const {database}=require("./memory-db");
 
@@ -125,7 +126,7 @@ test("只信任服务端成员身份，其他账号或错误的桌面标识无�
   assert.equal((await f.open({},stranger)).error,"not_found");
   const {handoff:{id}}=await f.open();
   const result=await handle(app({uid:stranger}),{action:"handoffPeek",uid:member,TCB_UUID:member},env);
-  assert.equal(result.handoff,null);
+  assert.deepEqual(result,{ok:false,error:'invalid'});
   for(const action of [f.decide(id,"skip",stranger),f.poll(id,desk,stranger),f.cancel(id,desk,stranger),
     f.poll(id,other),f.cancel(id,other)]) assert.equal((await action).error,"not_found");
   assert.equal((await f.open({desktopKey:other})).error,"busy");

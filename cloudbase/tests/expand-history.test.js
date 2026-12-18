@@ -2,7 +2,8 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const {handle,service} = require("../functions/expandAgent");
+const {handle}=require("../functions/expandAgent");
+const {service}=require("./archived-browser-fixture");
 const {hash,read} = require("../functions/expandAgent/store");
 const {database} = require("./memory-db");
 

@@ -3,7 +3,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 const {cleanReport,compactReport,followupText,reportByteLimit}=require("../functions/expandAgent/browser");
-const {service}=require("../functions/expandAgent");
+const {service}=require("./archived-browser-fixture");
 const {database}=require("./memory-db");
 
 const work=i=>"https://www.douyin.com/video/"+(710000000000+i);

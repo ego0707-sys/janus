@@ -4,5 +4,5 @@
   "version": "0.1.0",
   "engines": { "node": ">=20.19" },
   "scripts": { "start": "node server.js" },
-  "dependencies": { "playwright-core": "1.66.0" }
+  "devDependencies": { "playwright-core": "1.66.0" }
 }

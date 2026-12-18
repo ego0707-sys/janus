@@ -33,7 +33,7 @@ test("caller identity is server-only, anonymous and HTTP calls cannot read or su
   assert.equal((await handle(app({uid:ana}), { ...event, httpMethod:"GET" }, env)).error, "auth");
   assert.equal((await handle(app({uid:ana}), event, { ...env, EXPAND_ALLOWED_UIDS:bob })).error, "auth");
   const cap = await handle(app({uid:ana}), { action:"capabilities" }, {});
-  assert.deepEqual(cap, { ok:true, version:"expand-v1", browserFollowup:true, stationReview:true, models:[], web:false, searchMode:"auto",
+  assert.deepEqual(cap, { ok:true, version:"expand-v1", browserFollowup:false, stationReview:false, models:[], web:false, searchMode:"auto",
     modelOptions:["GPT","Grok","DeepSeek"].map(label => ({
       id:label.toLowerCase(), label, enabled:false, vision:true, web:true
     })) });
@@ -511,4 +511,22 @@ test("独立复核与图片摘要必须匹配附件，只有一致的原句能�
   await submit({threadId,text:"换个话题，查一下花展"});
   assert.ok(history.at(-1).every(row=>!row.expressionLeads));
   assert.deepEqual((await ask({action:"get",threadId})).messages[1].expressionLeads,[valid]);
+});
+
+test("旧版助手、通知和转交请求全部停用，客户端不能要求重启或修改历史回执",async()=>{
+  const {ask,db}=fixture({investigate:async({publicOnly})=>({
+    text:publicOnly?"已查公开页面":"非公开模式",sources:[],checks:[],browserTask:{query:"无效"}
+  })});
+  for (const action of ["saveBrowserReport","handoffOpen","handoffPeek","handoffTransfer","handoffTake",
+      "handoffDecide","handoffCancel","handoffPoll","pushInfo","pushSubscribe","pushUnsubscribe"]) {
+    assert.deepEqual(await ask({action,publicOnly:false,archiveFixture:true}),{ok:false,error:"invalid"});
+  }
+  for (const fields of [{stationReview:{}},{useBrowserReport:true}])
+    assert.deepEqual(await ask({...event,...fields}),{ok:false,error:"invalid"});
+  const {thread:{id:threadId}}=await ask({...event,publicOnly:false,browserTask:{query:"旧任务"}});
+  const reply=(await ask({action:"execute",threadId})).messages.at(-1);
+  assert.equal(reply.text,"已查公开页面");
+  assert.equal("browserTask" in reply,false);
+  const reopened=await service({db,env}).dispatch(ana,{action:"get",threadId});
+  assert.deepEqual(reopened.messages.at(-1),reply);
 });

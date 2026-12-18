@@ -158,17 +158,35 @@ test("混合查档时先说明本轮实际结果，历史摘要独立，长答�
     assert.deepEqual(p.copies,[text]);
   }
 });
-test("混合查档时保留受限、执行失败、原页尝试和站内核查入口",async()=>{
+test("混合查档保留受限、执行失败和原页尝试，忽略旧版站内任务",async()=>{
   const current={...reply,text:"独立回答。",sources:[],historical:{...historical,requested:true},searchUsed:true,
     checks:[{stage:"search",query:"开放时间",status:"restricted"},{stage:"search",query:"其他时段",status:"failed"}],
     browserTask:{mode:"explore",query:"海报开放时间",urls:[]}};
   const p=await open([q,current]);
-  assert.match(p.transcript(),/本轮未核查原页，暂无已核实的新增样本。.*访问受限 1.*检索失败 1.*历史报告.*打开抖音.*带回结果.*查看完整答复与调查依据.*独立回答。.*检索记录/s);
+  assert.match(p.transcript(),/本轮未核查原页，暂无已核实的新增样本。.*访问受限 1.*检索失败 1.*历史报告.*查看完整答复与调查依据.*独立回答。.*检索记录/s);
   assert.equal(p.transcript().split('class="ex-summary"').length,2);
-  assert.doesNotMatch(p.transcript(),/未联网检索|已查未命中/);
+  assert.doesNotMatch(p.transcript(),/未联网检索|已查未命中|打开抖音|带回结果|海报开放时间|data-ex="browser-/);
   const inspected=await open([q,{...current,checks:[{stage:"inspect",query:"测试页",status:"restricted"}]}]);
   assert.match(inspected.transcript(),/本轮暂无已核实的新增样本。.*访问受限 1/s);
   assert.doesNotMatch(inspected.transcript(),/未核查原页/);
+});
+test("旧版未执行的站内检索不再要求用户启动，复制和导出一致，保留用户原文",async()=>{
+  const notice="已准备在抖音直接搜「海报开放时间」。启动站内核查后才能确认结果。";
+  const m={...reply,text:"原有说明。\n\n"+notice,sources:[],browserTask:{mode:"exact",query:"海报开放时间",urls:[]},
+    investigation:{intent:"exact",steps:[{action:"browser",reason:"已准备站内核查，需由你启动。"}],
+      stopReason:"原话和平台已明确，等你启动一次站内检索。"}};
+  const p=await open([q,m]);
+  assert.match(p.transcript(),/原有说明。.*该轮未执行站内检索，结果未核实。/s);
+  p.copy(1);await tick();
+  assert.deepEqual(p.copies,["原有说明。\n\n该轮未执行站内检索，结果未核实。"]);
+  for (const body of [p.transcript(),await p.export()]) {
+    assert.doesNotMatch(body,/等你启动|启动站内核查|需由你启动|打开抖音|带回结果|data-ex="browser-/);
+  }
+  const old=await open([{...q,text:notice},{...m,text:"公开调查已结束。",browserTask:undefined,
+    investigation:{...m.investigation,intent:"explore",stopReason:"未发现更多可追查的公开线索，已准备站内核查。"}}]);
+  assert.ok(old.transcript().includes(notice));
+  assert.match(old.transcript(),/未发现更多可追查的公开线索。/);
+  assert.doesNotMatch(old.transcript(),/已准备站内核查/);
 });
 test("普通答复、核实过的来源、收录决定及未命中查档不改变原来排序",async()=>{
   const base={...reply,discovery:false,synthesized:true,sources:[],historical:{...historical,requested:true}};

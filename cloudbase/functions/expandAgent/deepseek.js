@@ -45,12 +45,16 @@ const failed = reason => ({ status: "failed", results: [], reason });
 
 // https://api-docs.deepseek.com/zh-cn/api/search/
 // Never send the seed, ori_question, images, user location or model prompt to the search endpoint.
-async function search({ post, query }) {
+async function search({ post, query, discoverMusic=false }) {
   const term = typeof query === "string" ? query.trim() : "";
   if (!term || Array.from(term).length > 128) return failed("DeepSeek 检索词须为 1 至 128 个字符，未发送");
   let response;
-  try { response = await post("/v1/tools/search", { query: term, count: 8, need_content: false }); }
-  catch { return failed("DeepSeek 网页检索请求未完成"); }
+  try { response = await post("/v1/tools/search", { query: term, count: discoverMusic ? 5 : 8, need_content: discoverMusic===true }); }
+  catch (err) {
+    if (err.status===429) return failed("检索服务暂时繁忙，未重复请求");
+    if ([401,403].includes(err.status)) return {status:"restricted",results:[],reason:"检索服务拒绝本次请求"};
+    return failed("DeepSeek 网页检索请求未完成");
+  }
   if (response?.error || !Array.isArray(response?.results)) return failed("未获得有效的 DeepSeek 检索记录");
   // The shared adapter layer normalizes candidates before inspect.js verifies original pages.
   return { status: "ok", results: response.results };

@@ -17,6 +17,19 @@ const paths = [
   [/^zhuanlan\.zhihu\.com$/, /^\/p\/(\d+)\/?$/],
   [/^mp\.weixin\.qq\.com$/, /^\/s\/([\w-]{12,48})\/?$/]
 ];
+// The public article index exposes both compact and full publisher permalinks.
+// Do not accept sharing/tracking parameters, fragments or signed session data.
+function publicArticle(link) {
+  let u;
+  try {u=new URL(link);} catch {return false;}
+  if (u.origin!=="https://mp.weixin.qq.com" || u.username || u.password || u.hash) return false;
+  if (/^\/s\/[\w-]{12,48}$/.test(u.pathname)) return !u.search;
+  if (u.pathname!=="/s") return false;
+  const fields={__biz:/^[A-Za-z\d_+= -]{6,32}$/,mid:/^\d{1,15}$/,idx:/^\d{1,3}$/,sn:/^[a-f\d]{16,40}$/i};
+  const keys=[...u.searchParams.keys()];
+  return keys.length>=3 && ["__biz","mid","idx"].every(k=>keys.includes(k)) &&
+    keys.every(k=>Object.hasOwn(fields,k) && u.searchParams.getAll(k).length===1 && fields[k].test(u.searchParams.get(k)));
+}
 function publication(href, base, section) {
   if (!href || href.length>1600 || /[\\\0-\x1f]/u.test(href)) return;
   let u;
@@ -27,6 +40,10 @@ function publication(href, base, section) {
     const id=u.searchParams.get("v");
     if (/^[\w-]{11}$/.test(id||"")) return {url:u.origin+"/watch?v="+id,key:"youtube:"+id};
   }
+  // Search engines also index localized copies of the same Bilibili work.
+  // Canonicalize only known language routes on the publisher's own host.
+  if (/^(?:(?:www|m)\.)?bilibili\.com$/.test(u.hostname))
+    u.pathname=u.pathname.replace(/^\/(?:zh-Hans|zh-Hant|vi|en|ja|ko|fr|es|de|pt|id|th|ru|ms)(?=\/video\/)/,"");
   for (const [site,path] of paths) {
     if (!site.test(u.hostname)) continue;
     const match=u.pathname.match(path);
@@ -109,4 +126,4 @@ function linkCollector() {
   return {open,append,close,finish};
 }
 
-module.exports={linkCollector,publication};
+module.exports={linkCollector,publication,publicArticle};

@@ -62,7 +62,7 @@ test("作品追查标清跳转来源与核查结果，不能把候选和关键�
   assert.doesNotMatch(t,/javascript:alert|<作品名>|不应显示|__proto__/);
 });
 
-test("history keeps proposed directions separate from observations, pivots and browser tasks", async () => {
+test("history keeps directions and observations separate and drops retired browser tasks", async () => {
   const investigation={intent:"explore",goal:"核查其他作品",plan:[
     {target:"work",hypothesis:"先找同一系列的作品"},
     {target:"interaction",hypothesis:"检查<回复>的上下文"},
@@ -75,8 +75,8 @@ test("history keeps proposed directions separate from observations, pivots and b
   ],stopReason:"未核实评论"};
   const p=await open([{...answer,sources:[],investigation,trails:[]}]);
   const t=p.transcript();
-  assert.match(t,/<details class="ex-focus"><summary>.*调查计划.*相关作品.*同一系列.*评论互动.*&lt;回复&gt;.*待调查的备用方向.*执行记录.*可读 1 页 · 读到评论 0 页 · 受限 2 项.*转向.*&lt;候选&gt;.*站内待办.*未核实评论/s);
-  assert.doesNotMatch(t,/已查方向|<回复>|<候选>|<svg>|__proto__/);
+  assert.match(t,/<details class="ex-focus"><summary>.*调查计划.*相关作品.*同一系列.*评论互动.*&lt;回复&gt;.*待调查的备用方向.*执行记录.*可读 1 页 · 读到评论 0 页 · 受限 2 项.*转向.*&lt;候选&gt;.*未核实评论/s);
+  assert.doesNotMatch(t,/已查方向|站内待办|需要启动站内核查|<回复>|<候选>|<svg>|__proto__/);
 });
 
 test("feedback targets the original source index, supports changing and clearing, and never upgrades evidence", async () => {

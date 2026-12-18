@@ -5,7 +5,7 @@ const {validWork,validQuery,validQueries,cleanReport,compactReport} = require(".
 const {createBudget,ceilings}=require("./budget");
 const {scan} = require("./douyin");
 const {readVisuals} = require("./vision");
-const PORT=17659;
+const retired="本机核查助手已停用。请直接使用线索扩线。";
 const ORIGIN="https://ego0707-sys.github.io";
 const HOST="127.0.0.1";
 const id = s => typeof s === "string" && /^[a-f0-9]{32}$/.test(s);
@@ -19,39 +19,9 @@ const safePage = value => {
   } catch { return false; }
 };
 
-// Each launch uses Chrome's disposable context. Never attach to a personal
-// profile. Only validated media crops go to local OCR. No login capture or profile export.
-async function launch() {
-  const { chromium } = require("playwright-core");
-  const browser = await chromium.launch({channel:"chrome",headless:false,chromiumSandbox:true,
-    args:["--mute-audio"],timeout:18000});
-  try {
-    const context = await browser.newContext({acceptDownloads:false,serviceWorkers:"block",viewport:null});
-    const page = await context.newPage();
-    // Keep at most one extra work tab. Do not navigate or inspect the DOM
-    // during the handoff. The reader rechecks its target on explicit resume.
-    let selected;
-    context.on("page",other=>{
-      if (other === page) return;
-      if (!safePage(other.url()) || (selected && !selected.isClosed())) {
-        void other.close().catch(()=>{});
-      } else selected=other;
-    });
-    await context.route("**/*",route=>{
-      const req = route.request();
-      // Keep navigation local to Douyin. Allow official login frames and CDN assets.
-      if (req.isNavigationRequest() && req.resourceType()==="document") {
-        let isFrame=false;
-        try {isFrame=!!req.frame().parentFrame();} catch { /* first navigation of a new tab */ }
-        if (!isFrame && !safePage(req.url())) return route.abort();
-      }
-      return route.continue();
-    });
-    return {page,resumePage:()=>selected && !selected.isClosed()?selected:page,close:()=>browser.close()};
-  } catch (e) { await browser.close(); throw e; }
-}
-
-function createReader({open=launch,read=scan,ttl}={}) {
+// Offline fixtures for the previous report format. There is no browser launcher.
+function createReader({open,read=scan,ttl}={}) {
+  if (typeof open !== "function") throw new Error(retired);
   let job;
   const cancelled = view("cancelled","已关闭独立窗口并清除本机记录。");
   function dropSession(j) {
@@ -223,14 +193,16 @@ function createReader({open=launch,read=scan,ttl}={}) {
   return {request,close:()=>stop(job)};
 }
 
-function createServer(reader, port=PORT) {
+function createServer(reader, port) {
+  // The protocol regression test supplies its own reader and an ephemeral port.
+  if (port !== 0 || typeof reader?.request !== "function") throw new Error(retired);
   return http.createServer({maxHeaderSize:8192,requestTimeout:6000,headersTimeout:5000}, async (req,res)=>{
     const send=(status,value)=>{res.writeHead(status); res.end(value?JSON.stringify(value):"");};
     res.setHeader("Content-Type","application/json; charset=utf-8");
     res.setHeader("Cache-Control","no-store");
     res.setHeader("X-Content-Type-Options","nosniff");
     const action = /^\/janus\/(start|status|resume|cancel)$/.exec(req.url)?.[1];
-    if (!action || req.headers.host!==HOST+":"+(port || req.socket.localPort) || req.headers.origin!==ORIGIN)
+    if (!action || req.headers.host!==HOST+":"+req.socket.localPort || req.headers.origin!==ORIGIN)
       return send(403,error("forbidden"));
     res.setHeader("Access-Control-Allow-Origin",ORIGIN);
     res.setHeader("Vary","Origin");
@@ -254,11 +226,7 @@ function createServer(reader, port=PORT) {
   });
 }
 if (require.main===module) {
-  const reader=createReader(), server=createServer(reader);
-  server.on("error",()=>{console.error("无法启动，请检查本机核查助手是否已运行。");process.exitCode=1;});
-  server.listen(PORT,HOST,()=>console.log("站内核查助手已就绪，仅本机可用。按 Ctrl+C 退出。"));
-  for (const name of ["SIGINT","SIGTERM","SIGHUP"]) process.once(name,async()=>{
-    server.close();await reader.close();
-  });
+  console.error(retired);
+  process.exitCode=1;
 }
-module.exports={ createServer,createReader,safePage,launch,ORIGIN };
+module.exports={ createServer,createReader,safePage,ORIGIN };

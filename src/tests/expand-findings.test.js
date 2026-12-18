@@ -162,7 +162,8 @@ test("三种判断和联网综合回答都直接展示一次，保留图证、�
       browserTask:{mode:"exact",query:"周末活动",urls:[]}};
     const p=await fixture({messages:[question,message],images:pictures});
     const body=p.transcript();
-    assert.match(body,/data-ex-final><p><strong>结论<\/strong>.*<strong>依据<\/strong>.*还缺主办方公告.*放大原页证据图.*页内附图 3.*带回结果.*活动转述.*查看调查依据.*阅读原件.*检索记录/s);
+    assert.match(body,/data-ex-final><p><strong>结论<\/strong>.*<strong>依据<\/strong>.*还缺主办方公告.*放大原页证据图.*页内附图 3.*活动转述.*查看调查依据.*阅读原件.*检索记录/s);
+    assert.doesNotMatch(body,/带回结果|换设备继续|用本机助手核查/);
     assert.equal(body.split("先核对时间").length,2);
     assert.equal(body.split("作品一").length,2);
     assert.equal(body.includes("为本轮判断补充证据"),!!fields.decision);
@@ -549,7 +550,7 @@ test("有联网综合答复时先看可核查原页，受限、同源和转载�
   assert.match(lead,/核实了 1 条新增样本.*转载 1.*已收录或重复 1.*访问受限 1.*原作者作品.*查看原帖.*灯光秀将于周末举办.*追查这条/s);
   assert.match(lead,/还缺当日截图。.*<details><summary>还需要什么证据？.*活动时间.*已有依据.*原始截图.*缺少证据/s);
   assert.equal(lead.split("还缺当日截图。").length,2);
-  assert.match(lead,/<details class="ex-douyin-options"><summary>更多核查方式<\/summary>.*站内专用检索词.*用本机助手核查/s);
+  assert.doesNotMatch(html,/ex-douyin-options|站内专用检索词|用本机助手核查/);
   assert.doesNotMatch(lead,/冗长答复|内部方向|内部检索内容|检索记录|<details[^>]* open/);
   assert.match(detail,/冗长答复.*内部方向.*内部检索内容/s);
 });

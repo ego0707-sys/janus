@@ -6,10 +6,9 @@ const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
 const { createInspector } = require("./inspect");
 const { selectExperience } = require("./learning");
-const { followupText, textOnly } = require("./browser");
+const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
 const {classify}=require("./planning");
-const {readStation,stationReply}=require("./station");
 const {createReferences}=require("./history-reference");
 
 const invalid = { ok:false, error:"invalid" };
@@ -47,14 +46,12 @@ function searchIndexes(input, materials, provider) {
 }
 
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
-  modelTools = createModelTools, inspector = createInspector, notifyHandoff, knowledge,
+  modelTools = createModelTools, inspector = createInspector, knowledge, archiveFixture,
   investigate = args => require("./investigate").investigate(args) }) {
   const limit = Number(env.EXPAND_DAILY_LIMIT);
-  let push;
-  const pushService = () => {
-    const {createPush}=require("./push");
-    return push ||= createPush({db,env,now});
-  };
+  // The deployed handler never supplies the offline fixture for pre-retirement records.
+  // No event, environment variable or historical task can opt back in.
+  const archive=archiveFixture?.({db,env,now});
   // Only service construction can inject a comparison corpus or holdout set.
   // Neither submit nor execute accepts these settings from an event.
   const references=createReferences(knowledge);
@@ -62,7 +59,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     historyScope:references.historyScope,
     historyOnly:(input,only)=>references.question(input,{only},classify(input)).only,
     dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,
-    notifyHandoff:notifyHandoff || ((uid,ticket)=>pushService().notify(uid,ticket)) });
+    notifyHandoff:archive?.notify });
 
   async function execute(uid, id) {
     const job = await store.claim(uid, id);
@@ -78,6 +75,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     let problem = "无法读取调查材料，请稍后重试。", lookup;
     try {
       const { input, history, rootId, imageWithheld, station, previousHistory } = await store.context(job);
+      if (!archive && (input.stationReview || input.useBrowserReport))
+        return await store.finish(job,failure("旧版核查已停用。可直接提交公开链接或图片。",input.model));
       const provider = resolveProvider(input.model, env);
       if (!allowed(uid, env) || unsupported(input, provider)) {
         problem = "所选模型已停用或配置已变更，未转交其他模型。请重新选择后提交。";
@@ -104,7 +103,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (input.stationReview) {
         problem = "站内截图核读未完成，请稍后重试。";
         await store.progress(job,"正在逐张核对截图与原话").catch(()=>{});
-        const reply=await stationReply(station,model,signal);
+        const reply=await archive.stationReply(station,model,signal);
         return await store.finish(job,{...reply,requestedModel:input.model,model:model.modelId,modelLabel:provider.label});
       }
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
@@ -144,6 +143,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       problem = "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
       const reply = await investigate({
+        publicOnly:!archive,
         ...(prepared.publicWorks ? {publicWorks:prepared.publicWorks} : {}),
         ...(prepared.guidance ? {guidance:prepared.guidance} : {}),
         ...(prepared.fromPicture ? {pictureGuidance:prepared.fromPicture} : {}),
@@ -166,6 +166,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       };
       // Only public checks and permitted public work names informed the investigation. Private references
       // stay separate from the model, public sources and decision evidence.
+      if (!archive) delete result.browserTask;
       delete result.historyOnly;
       delete result.historyRef;
       delete result.historical;
@@ -189,27 +190,30 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     }
   }
 
+  async function readThread(uid,id,before) {
+    const page=await store.get(uid,id,before);
+    if (archive || !page?.messages) return page;
+    // Legacy reports and their existing attachments remain readable.
+    return {...page,messages:page.messages.map(({browserTask,...message})=>message)};
+  }
+
   async function dispatch(uid, event) {
     if (!allowed(uid, env)) return authError;
     const { action, threadId, requestId, before } = event;
     if (before != null && (!Number.isSafeInteger(before) || before < 0)) return invalid;
     switch (action) {
       case "capabilities":
-        return { ok:true, version:"expand-v1", browserFollowup:true, stationReview:true, ...capabilities(env) };
+        return { ok:true, version:"expand-v1", browserFollowup:false, stationReview:false, ...capabilities(env) };
       case "list": return store.list(uid, before);
       case "legacyDelete": return require("./legacyHistory").deleteLegacyGroup(db,uid,event);
-      case "get": return store.get(uid, threadId, before);
+      case "get": return readThread(uid, threadId, before);
       case "renameThread": return store.renameThread(uid, event);
       case "deleteThread": return store.deleteThread(uid, event);
       case "attachments": return store.attachments(uid, event.runId, event.evidence === true);
       case "feedback": return store.feedback(uid, event);
-      case "saveBrowserReport": return store.saveBrowserReport(uid,event);
-      case "handoffOpen": case "handoffPeek": case "handoffDecide": case "handoffPoll": case "handoffCancel":
-      case "handoffTransfer": case "handoffTake":
-        return store.handoff(uid,event);
-      case "pushInfo": case "pushSubscribe": case "pushUnsubscribe":
-        return pushService().dispatch(uid,event);
       case "submit": {
+        if (!archive && (event.useBrowserReport!==undefined && event.useBrowserReport!==false ||
+            event.stationReview!==undefined)) return invalid;
         const input = readInput(event);
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||
             (threadId !== undefined && (typeof threadId !== "string" || !threadId))) return invalid;
@@ -229,16 +233,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
           input.continueRunId = event.continueRunId;
           input.sourceIndex = event.sourceIndex;
         }
-        if (event.useBrowserReport !== undefined && typeof event.useBrowserReport !== "boolean") return invalid;
-        if (event.useBrowserReport) {
-          if (!input.web || !input.autoSearch || !input.continueRunId || input.sourceIndex !== -1 ||
-              input.images.length || input.clueIds.length || input.text !== followupText) return invalid;
-          input.useBrowserReport = true;
-        }
-        if (event.stationReview!==undefined) {
-          input.stationReview=readStation(input,event.stationReview);
-          if (!input.stationReview) return invalid;
-        }
+        if (archive && !archive.prepare(input,event)) return invalid;
         return store.submit(uid, requestId, threadId, {
           ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,
           ...(provider.displayModel ? {displayModel:provider.displayModel} : {})
@@ -246,8 +241,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       case "execute":
         await execute(uid, threadId);
-        return store.get(uid, threadId);
-      default: return invalid;
+        return readThread(uid, threadId);
+      default: return archive?.dispatch(store,uid,event) || invalid;
     }
   }
 
