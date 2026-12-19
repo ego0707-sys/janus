@@ -4,6 +4,7 @@ const { createHash, randomUUID } = require("node:crypto");
 const {cleanReport,browserEvidence,reportByteLimit} = require("./browser");
 const {createHandoff} = require("./handoff");
 const {createSkillLoop}=require("./skill-loop");
+const {withFeedback,actionOf}=require("./debrief");
 const {stationContext}=require("./station");
 const { wantsFollowup, addsEvidence, continuation, lesson, staysOffline, seedIds } = require("./learning");
 const hash = (...parts) => createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 32);
@@ -44,7 +45,7 @@ function modelHistory(runs, next) {
     if (!next?.route || run.input.route !== next.route || run.input.model !== next.model) break;
     allowed.add(run.id);
   }
-  return messages(runs).map(({browserReport,expressionLeads,...message})=>{
+  return messages(runs).map(({browserReport,expressionLeads,debrief,...message})=>{
     if (allowed.has(message.runId) && Array.isArray(expressionLeads)) message.expressionLeads=expressionLeads;
     return message;
   });
@@ -145,6 +146,7 @@ function messages(runs, present, recover) {
     const view=present && (local || historyRef) ? present(r.uid,historyRef || retry,local,answer) : undefined;
     return [question, { modelLabel, requestedVersion,
       ...(displayModel && !answer.model ? {displayModel} : {}), ...answer,
+      ...(answer.debrief?{debrief:withFeedback(answer,r.feedback)}:{}),
       ...(local && present ? {historyOnly:true} : {}),
       ...view,
       ...(retry && view?.historical ? {text:"此前未能查阅，已按当前权限重新查询。"+view.text} : {}),
@@ -174,6 +176,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     catch { console.warn("expandAgent: skill observation deferred"); }
   }
   async function sweepSkills() {
+    if(Math.floor(now()/60000)%10===0) {
+      try { await require("./system-cards").syncSystemCards(db,read,now); }
+      catch { console.warn("expandAgent: method catalog update deferred"); }
+    }
     if(Math.floor(now()/60000)%60!==0)return;
     try { await loop.sweep(); }
     catch { console.warn("expandAgent: skill review deferred"); }
@@ -320,6 +326,20 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     return row.entries;
   }
 
+  // Read only a closed action on the latest matching investigation. Keeping
+  // this projection on its run makes deletion and feedback changes atomic.
+  async function correctionFor(job,reviewKey) {
+    if (!reviewKey) return;
+    const {data}=await db.collection("expand_runs").where({uid:job.uid,reviewKey})
+      .orderBy("createdAtMs","desc").field({uid:true,threadId:true,reviewKey:true,reviewAction:true,createdAtMs:true})
+      .limit(1).get();
+    const latest=data?.[0];
+    if (!latest || latest.uid!==job.uid || latest.reviewKey!==reviewKey || !isId(latest.threadId) ||
+        !Number.isSafeInteger(latest.createdAtMs) || latest.createdAtMs>=job.updatedAtMs ||
+        latest.createdAtMs<now()-30*86400000 || !actionOf(latest.reviewAction)) return;
+    if (visible(await read(doc(db,"threads",latest.threadId)),job.uid)) return latest.reviewAction;
+  }
+
   function checkVersion(t, {expectedTitle, expectedUpdatedAtMs}) {
     if ((expectedTitle !== undefined && typeof expectedTitle !== "string") ||
         (expectedUpdatedAtMs !== undefined && !Number.isSafeInteger(expectedUpdatedAtMs))) return invalid;
@@ -447,9 +467,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
         feedback.push(item);
         entries.unshift({...lesson(run,item),threadId});
       }
-      await ref.update({ feedback });
+      const debrief=withFeedback(run.reply,feedback);
+      await ref.update({feedback,...(debrief && run.reviewAction!==undefined?{reviewAction:debrief.next?.action || ""}:{})});
       await notebook(tx,uid).set({ uid, entries:entries.slice(0,50) });
-      return {ok:true, feedback};
+      return {ok:true,feedback,...(debrief?{debrief}:{})};
     });
     if(saved.ok)await observe(runId);
     return saved;
@@ -497,7 +518,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     await db.collection("expand_threads").where({ _id:id, uid, token, status:"running" })
       .update({ progress:String(message).slice(0, 140), preview:preview.slice(0,12000) });
   }
-  async function finish(job, reply) {
+  async function finish(job, reply, {remember,key}={}) {
     const evidence = [];
     const withheldText = new Set();
     const validPicture = data => typeof data==="string" && data.length<=700000 &&
@@ -564,6 +585,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       const run = doc(tx, "runs", t.runId);
       const evidenceParts = await putImages(tx, t.uid, hash("evidence", t.runId), evidence);
       const patch={reply:{ ...saved, createdAtMs:at }, evidenceParts};
+      if (remember && saved.debrief && saved.investigation?.intent==="explore") {
+        if (key) patch.reviewKey=key;
+        patch.reviewAction=actionOf(saved.debrief.next?.action)?.action || "";
+      }
       if (t.station) {
         // A timeout or an unreadable/login screen must never leave a
         // retrievable attachment. Compact all accepted images atomically,
@@ -631,6 +656,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     if (chain[0].id !== root.id) chain.unshift(root);
     result.history = modelHistory(chain,input);
     result.rootId = root.id;
+    if (!parent.historyOnly && !parent.reply.historyOnly && parent.input.model===input.model &&
+        parent.input.route===input.route && parent.input.requestedVersion===input.requestedVersion &&
+        parent.reply.investigation?.intent==="explore" && parent.createdAtMs>=now()-30*86400000)
+      result.previousCorrection=actionOf(parent.reviewAction)?.action;
     input.continuation = continuation(parent, root, source, chain, input.text);
     if (current.offline) input.web = false;
     if (input.useBrowserReport) {
@@ -664,7 +693,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
     }
     return null;
   }
-  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, saveBrowserReport,
+  return { list, get, attachments, submit, claim, context, progress, finish, next, feedback, lessons, correctionFor, saveBrowserReport,
     renameThread, deleteThread, resumeDeletion, sweepSkills,
     handoff:handoff.dispatch };
 }

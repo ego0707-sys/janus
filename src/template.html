@@ -5822,7 +5822,7 @@
         const directions = planDirections(plan);
         const outline = directions.length ? `<strong>调查计划</strong>${m.focus ? `<p>${esc(m.focus)}</p>` : ""}
           <ol>${directions.map(d=>`<li><b>${d.label}</b><span>${esc(d.purpose)}</span></li>`).join("")}</ol>` : "";
-        const actions = {exact:"精确搜索",covers:"查看主图",comments:"抽查评论",visuals:"识别图中文字",cross:"对照站外转帖",source:"核对原页"};
+        const actions = {soundtrack:"核对配乐及同页留言",exact:"精确搜索",covers:"查看主图",comments:"抽查评论",visuals:"识别图中文字",cross:"对照站外转帖",source:"核对原页"};
         const applied = new Set(words(plan.appliedMethods));
         const methods = rows(m.experience?.methods).filter(v=>applied.has(v.name)).map(v=>{
           const route = words(v.actions).filter(a=>Object.hasOwn(actions,a)).map(a=>actions[a]).join("、");
@@ -5844,7 +5844,12 @@
           ${h.from ? link(h.from,"来源页")+" → " : ""}${link(h.url,"核查页")}${h.finalUrl ? " → "+link(h.finalUrl,"跳转页") : ""} · ${h.outcome}
           ${h.query ? `<small>检索词 · ${esc(h.query)}</small>` : ""}
           ${h.reason ? `<small>${esc(h.reason)}</small>` : ""}</span></li>`).join("");
-        return `<div class="ex-plan">${outline}${methods}${steps ? `${outline ? "<strong>执行记录</strong>" : ""}<ol>${steps}</ol>` : ""}
+        const review = m.debrief;
+        const note = review && typeof review.summary === "string" && review.summary ?
+          `<div class="ex-method"><strong>本轮复盘</strong><p>${esc(review.summary)}</p>
+          ${review.applied?.reason ? `<small>本轮调整 · ${esc(review.applied.reason)}</small>` : ""}
+          ${review.next?.reason ? `<small>建议下次 · ${esc(review.next.reason)}</small>` : ""}</div>` : "";
+        return `<div class="ex-plan">${note}${outline}${methods}${steps ? `${outline ? "<strong>执行记录</strong>" : ""}<ol>${steps}</ol>` : ""}
           ${visits ? `<strong>作品追查</strong><ol>${visits}</ol>` : ""}
           ${plan.stopReason ? `<p><strong>本轮进度</strong>${esc(visibleReply(m,String(plan.stopReason)))}</p>` : ""}</div>`;
       }
@@ -6832,6 +6837,7 @@
           return;
         }
         m.feedback = data.feedback;
+        if (data.debrief) m.debrief = data.debrief;
         closeReview();
         transcript();
         $("ex-transcript").querySelector(`.ex-actions [data-value="${runId}:${index}"]`)?.focus({ preventScroll:true });
@@ -7494,6 +7500,9 @@
     }
 
     function skillSourceLabel(skill) {
+      if (skill?.authorName === "系统内置" && !skill.postId && typeof skill.id === "string" &&
+          /^system_method_[a-z0-9-]+-v[0-9]+$/.test(skill.id)) return "系统内置";
+      if (skill?.authorName === "系统内置" || String(skill?.sourceLabel || "").trim() === "系统内置") return "成员分享";
       if (skill?.authorName === "Agent 总结" && !skill.postId && typeof skill.id === "string" &&
           /^agent_loop_v1_[a-z]{3,16}$/.test(skill.id)) return "Agent 总结";
       if (skill?.authorName === "Agent 总结" || String(skill?.sourceLabel || "").trim() === "Agent 总结") return "成员分享";
@@ -7524,7 +7533,7 @@
       const onMine = tab !== "methods";
       const dek = onMine
         ? "把找到线索的过程写下来。阿兰会在这条记录下提问，并帮你整理成可以复用的方法。确认后，方法会出现在本页供同事查阅。"
-        : "确认后的方法会保存为可复用的 Skill。点开即可查看完整的 SKILL.md 文件，也可供团队中的不同 AI 加载。";
+        : "这里汇集成员分享、Agent 总结和系统内置的方法。扩线时会按任务选用。点开可查看或下载完整步骤。";
       let body = `<div class="empty">正在读取</div>`;
       if (shareCache.error) body = `<div class="empty">${esc(shareCache.error)}</div>`;
       else if (shareCache.loaded && onMine) {
@@ -7544,6 +7553,7 @@
             <div class="file-icon" aria-hidden="true"><span class="ext">MD</span></div>
             <div>
               <div class="row-title">${esc(s.name)}</div>
+              ${skillSourceLabel(s)==="系统内置" && s.description ? `<div class="row-meta">${esc(s.description)}</div>` : ""}
               <div class="row-meta">${esc(skillListMeta(s))}</div>
             </div>
             <span class="file-chip">SKILL.md</span>

@@ -76,3 +76,13 @@ test("经验分享仅给系统生成的总结显示指定来源标识，保留�
   assert.equal(label({authorName:"林"}),"根据林的经验整理");
   assert.equal(label({sourceLabel:"编辑整理"}),"编辑整理");
 });
+
+test("经验分享仅给无个人投稿的版本化内置技能显示系统标记",()=>{
+  const {html}=require("./expand-page");
+  const source=html.slice(html.indexOf("    function skillSourceLabel("),html.indexOf("    function skillListMeta("));
+  const label=require("node:vm").runInNewContext(source+"\nskillSourceLabel");
+  const item={authorName:"系统内置",id:"system_method_music-v2"};
+  assert.equal(label(item),"系统内置");
+  for(const patch of [{postId:"post"},{id:"sk_member"},{id:[item.id]},{authorName:"普通成员",sourceLabel:"系统内置"}])
+    assert.equal(label({...item,...patch}),"成员分享");
+});

@@ -194,3 +194,11 @@ test("覆盖数字与任务范围冲突或超过上限时不采用，旧报告�
   assert.match(page.transcript(),/本机查看 3 条作品。筛选后保留 1 条作品。/);
   assert.doesNotMatch(page.transcript(),/一条可见评论|0 条评论|画面文字/);
 });
+
+test("复盘仅在折叠的调查记录展示，实际调整和下次建议分开并转义",async()=>{
+  const message={...answer,discovery:true,needsSearch:true,investigation:{intent:"explore",goal:"找新作品"},
+    debrief:{summary:"没有可用候选<svg>",next:{reason:"考虑其他公开来源"},applied:{reason:"优先查公开原作"}}};
+  const p=await open({message});
+  assert.match(p.transcript(),/<details class="ex-focus">[^]*?本轮复盘.*没有可用候选&lt;svg&gt;.*本轮调整 · 优先查公开原作.*建议下次 · 考虑其他公开来源.*?<\/details>/s);
+  assert.doesNotMatch(p.transcript(),/没有可用候选<svg>/);
+});

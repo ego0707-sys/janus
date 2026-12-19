@@ -11,6 +11,7 @@ const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
 const {classify}=require("./planning");
 const {createReferences}=require("./history-reference");
+const {reviewKey,selectCorrection}=require("./debrief");
 
 const invalid = { ok:false, error:"invalid" };
 const authError = { ok:false, error:"auth" };
@@ -47,7 +48,7 @@ function searchIndexes(input, materials, provider) {
 }
 
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
-  modelTools = createModelTools, inspector = createInspector, knowledge, archiveFixture,
+  modelTools = createModelTools, inspector = createInspector, knowledge, archiveFixture, disableDebriefReuse=false,
   investigate = args => require("./investigate").investigate(args) }) {
   const limit = Number(env.EXPAND_DAILY_LIMIT);
   // The deployed handler never supplies the offline fixture for pre-retirement records.
@@ -56,6 +57,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
   // Only service construction can inject a comparison corpus or holdout set.
   // Neither submit nor execute accepts these settings from an event.
   const references=createReferences(knowledge);
+  const allowCorrections=!disableDebriefReuse && !archive && !knowledge?.disabled &&
+    !knowledge?.excludeGroups?.length && !knowledge?.excludeTopics?.length;
   const store = createStore(db, { now, presentHistory:references.present, recoverHistory:references.recover,
     historyScope:references.historyScope,
     historyOnly:(input,only)=>references.question(input,{only},classify(input)).only,
@@ -75,7 +78,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const signal = controller.signal;
     let problem = "无法读取调查材料，请稍后重试。", lookup;
     try {
-      const { input, history, rootId, imageWithheld, station, previousHistory } = await store.context(job);
+      const { input, history, rootId, imageWithheld, station, previousHistory, previousCorrection } = await store.context(job);
       if (!archive && (input.stationReview || input.useBrowserReport))
         return await store.finish(job,failure("旧版核查已停用。可直接提交公开链接或图片。",input.model));
       const provider = resolveProvider(input.model, env);
@@ -143,8 +146,17 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       problem = "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
+      let correction,key;
+      const remember=allowCorrections && !!selected && !historicalRequest.requested && !historicalRequest.blocked &&
+        !materials.catalogUnavailable && !materials.catalogSnapshotOnly;
+      if (remember) {
+        key=reviewKey(uid,input,objective);
+        const action=input.continuation ? previousCorrection : key && await store.correctionFor(job,key).catch(()=>undefined);
+        if (action) correction=selectCorrection({...input,vision:provider.vision},objective,action);
+      }
       const reply = await investigate({
         publicOnly:!archive,
+        ...(correction?{correction:correction.action}:{}),
         ...(prepared.publicWorks ? {publicWorks:prepared.publicWorks} : {}),
         ...(prepared.guidance ? {guidance:prepared.guidance} : {}),
         ...(prepared.fromPicture ? {pictureGuidance:prepared.fromPicture} : {}),
@@ -180,7 +192,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (ref) result.historyRef=ref;
       lookup=undefined;
       problem = "未能完整保存调查证据，本次没有计入新增，请稍后重试。";
-      await store.finish(job, result);
+      await store.finish(job,result,{remember,key});
     } catch {
       const message = signal.aborted ? "调查超过时间上限，未获得完整结果，请稍后重试。" : problem;
       const result=failure(message, job.model);

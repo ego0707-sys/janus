@@ -377,19 +377,36 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
   // Allocate one existing search slot to fan edits. Only the question's
   // explicit topic and genre leave the process. No name, lyric, article,
   // reply or video ID found in results becomes a new query.
-  let editQuery="";
+  let editQuery="",simplerEdit;
   if (useSkill && sites.includes("youtube.com") && !scope.inland && !scope.deny &&
       !/(?:不要|不含|别查|排除|禁止|不查|不看|跳过).{0,8}(?:混剪|小曲|混音|变速|DJ|改编|剪辑)/iu.test(text)) {
     const edit={kind:"scene",target:"work",
-      query:"site:youtube.com/watch "+subject+"の小曲 "+(remix?genre+"DJ":"BGM"),
+      query:"site:youtube.com "+subject+"の小曲 "+(remix?genre+"DJ":"BGM"),
       hypothesis:"从配乐俗称和题材相同的剪辑里找原片，保留标题只写歌词的候选。"};
     if (allowed(edit)) {
       editQuery=edit.query;
       ordered.splice(ordered.indexOf(broad)+1,0,edit);
+      // A site restriction includes indexes and channels. Both queries still
+      // require a concrete video link and the same original-page evidence.
+      const simpler={kind:"scene",target:"work",query:"site:youtube.com "+subject+" BGM",
+        hypothesis:"配乐俗称未返回候选，去掉俗称和曲风限制，按同一主题核对原片。"};
+      const duplicate=ordered.findIndex(t=>t.query===simpler.query);
+      if (duplicate>=0) ordered.splice(duplicate,1);
+      if (allowed(simpler)) simplerEdit=simpler;
     }
   }
   ordered.splice(limit);
   if (ordered.length<3 && !labelQuery && !editQuery) return;
+  const edits=query=>!!query && (query===editQuery || query===simplerEdit?.query && ordered.includes(simplerEdit));
+  // Only activate on an empty, completed lookup. The alternate uses an
+  // existing slot and never takes text from a result, author or comment.
+  function emptyEdit(query) {
+    if (!simplerEdit || query!==editQuery || ordered.includes(simplerEdit)) return;
+    const original=ordered.findIndex(t=>t.query===editQuery);
+    if (original<0) return;
+    ordered.splice(original+1,0,simplerEdit);
+    ordered.splice(limit);
+  }
   function labelRank(query,href,title,snippet) {
     if (!labelQuery || query!==labelQuery) return;
     const url=publication(href)?.url;
@@ -425,8 +442,8 @@ function workRoutes({publicWorks,text,proposal,plan,skipComments,allowed,sites=[
     return shortVideo && /(?:\/(?:lyrics?|download|ringtone)\/|\.lrc$)/i.test(pathname);
   }
   return {names,ordered,shortVideo,listening,labelRank,rank:c=>rank(c)+(listening?.signal(c.url)?.score || 0),musicOnly,skip,
-    usesSkill:q=>!!useSkill && !!q && (q===labelQuery || q===editQuery),
-    edits:q=>!!editQuery && editQuery===q};
+    usesSkill:q=>!!useSkill && !!q && (q===labelQuery || edits(q)),
+    edits,emptyEdit,simplerEdit};
 }
 
 // A variant must still be about the same scene. A fragment such as a

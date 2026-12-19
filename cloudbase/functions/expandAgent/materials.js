@@ -221,6 +221,9 @@ async function publishedSkills(db) {
     for (const row of data) {
       if(seen.has(row._id) || row.status!=="published") continue;
       seen.add(row._id);
+      // System cards describe the approved package. Never reinterpret their
+      // Markdown as a second, potentially stale, executable team method.
+      if (String(row._id).startsWith("system_method_")) continue;
       const method=methodSkill(row);
       if(method)methods.push(method);
     }

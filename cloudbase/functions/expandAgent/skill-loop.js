@@ -4,7 +4,9 @@
 // transcript, URL, attachment or assessment is interpolated into a skill.
 const {createHmac,randomBytes}=require("node:crypto");
 const {protectedMaterial,pageURL}=require("./inspect");
+const {publication:work}=require("./work-links");
 const {mentionedClues,methodSkill,offlineOnly}=require("./materials");
+const {validateSteps}=require("./method-validation");
 
 const DAY=86400000, WINDOW=90*DAY, REVIEW=DAY/4, LIMIT=24;
 const stateId="skill_loop_v1";
@@ -156,6 +158,9 @@ async function coveredMethods(db) {
     for (const raw of data) {
       if (seen.has(raw._id)) continue;
       seen.add(raw._id);
+      // The system cards mirror deploy-time recipes. They are not a
+      // contributor's competing publication and cannot retire a learned one.
+      if (raw._id?.startsWith("system_method_")) continue;
       for (const k of keys) if (raw._id!==ownId(k) && !found.has(k) && equivalent(raw,k)) found.add(k);
     }
     if (data.length<50 || seen.size===before || found.size===keys.length) return found;
@@ -167,8 +172,10 @@ function address(value) {
   try {
     const u=pageURL(value);
     const host=u.hostname.replace(/^(www|m|mobile)\./,"");
-    // Discard tracking and fragment variations. Collisions only reduce support.
-    return {path:host+u.pathname.replace(/\/+$/,""),domain:host.split(".").slice(-2).join(".")};
+    // A work ID may be in the query. Use the inspector's canonical ID for
+    // known works, while discarding tracking and fragments on other pages.
+    const legacy=host+u.pathname.replace(/\/+$/,"");
+    return {path:work(u.href)?.key || legacy,legacy,domain:host.split(".").slice(-2).join(".")};
   } catch { return {}; }
 }
 
@@ -280,12 +287,13 @@ function observations(run) {
   const {input,reply}=run;
   if (!input?.web || !input.autoSearch || run.offline || run.historyOnly || input.stationReview ||
       input.useBrowserReport || reply?.kind!=="reply" || reply.historyOnly || !reply.discovery ||
+      reply.debrief?.reused || reply.debrief?.applied ||
       !reply.needsSearch || !reply.searchUsed || reply.decision ||
       !["explore","trace","exact"].includes(reply.investigation?.intent) ||
       offlineOnly(text(input.text)) || protectedMaterial(input)) return [];
   const checks=rows(reply.checks);
   if (!checks.some(c=>c.stage==="search" && c.status==="hit") ||
-      checks.some(c=>c.status==="restricted" && /受保护|个人隐私|未成年人保护/.test(c.reason))) return [];
+      checks.some(c=>["restricted","failed"].includes(c.status))) return [];
   const feedback=rows(run.feedback).filter(f=>f.decision==="exclude" && text(f.reason));
   const methods=usedMethods(reply);
   const vote=feedback.find(f=>f.index===-1);
@@ -308,7 +316,6 @@ function observations(run) {
   const pages=checks.filter(c=>c.stage==="inspect");
   if (rows(reply.sources).length || !pages.length ||
       rows(reply.highlights).length || rows(reply.commentLeads).length || rows(reply.wordingLeads).length ||
-      checks.some(c=>["restricted","failed"].includes(c.status)) ||
       pages.some(c=>c.status!=="miss" || !text(c.reason) || !address(c.query).path)) return [];
   // Single-phrase lookups have an observable denominator from day one.
   // Other routes require one attributable method, never a guess by topic.
@@ -332,70 +339,55 @@ function update(row,observation,run,secret,at) {
     return true;
   }
   if (run.createdAtMs<=row.floor || run.createdAtMs<=at-WINDOW) return false;
-  const anchors=[["thread",run.threadId],["root",run.rootId||run.id],["url",address(source.url).path],
+  const anchors=[["thread",run.threadId],["root",run.rootId||run.id],
     ["event",normal(source.eventKey)],["content",text(source.contentHash)],["image",text(source.imageHash)]];
+  const legacy=new Set();
+  function anchorURL(value) {
+    const {path,legacy:old}=address(value);
+    anchors.push(["url",path]);
+    // Read old path-only marks for the remainder of their lifetime. Persist
+    // only the new work-level mark so two different works can be independent.
+    if (path!==old) legacy.add(digest(secret,"url",old));
+  }
+  anchorURL(source.url);
   if (observation.k==="exact") anchors.push(["phrase",exactPhrase(rows(run.reply.checks))]);
   if (observation.origin) {
     const s=observation.origin;
-    anchors.push(["url",address(s.url).path],["event",normal(s.eventKey)],["phrase",observation.phrase],
+    anchorURL(s.url);
+    anchors.push(["event",normal(s.eventKey)],["phrase",observation.phrase],
       ["image",text(s.imageHash)],["content",text(s.contentHash)]);
   }
-  for (const s of rows(run.reply.sources)) if (s.kind==="seed") anchors.push(["url",address(s.url).path]);
+  for (const s of rows(run.reply.sources)) if (s.kind==="seed") anchorURL(s.url);
   const ids=[...rows(run.seedIds),...rows(run.input.clueIds),...mentionedClues(text(run.input.text))];
   for (const clue of new Set(ids)) anchors.push(["clue",text(clue).toUpperCase()]);
-  const marks=anchors.filter(([,v])=>v).slice(0,16).map(([tag,v])=>digest(secret,tag,v));
-  if (row.events.some(e=>e.marks.some(mark=>marks.includes(mark)))) return false;
+  const marks=[...new Set(anchors.filter(([,v])=>v).map(([tag,v])=>digest(secret,tag,v)))];
+  // Do not let a long list push a known overlap past the truncation boundary.
+  if (marks.length>24) return false;
+  if (row.events.some(e=>e.marks.some(mark=>marks.includes(mark) || legacy.has(mark)))) return false;
   row.events.push({token,marks,pass,steps:ordered(observation.steps),started:run.createdAtMs,observed:Math.max(at,run.reply.createdAtMs)});
   if (row.events.length>LIMIT) row.floor=Math.max(row.floor,row.events.shift().started);
   return true;
-}
-
-// Up to 31 subsets per observation. Test the whole chain against later
-// investigations, including those that lack a step. Never splice individually
-// popular steps from unrelated paths. Legacy events carry no optional labels.
-function sharedSteps(cycle) {
-  const candidates=new Map();
-  for (const event of cycle) {
-    if (!event.pass) continue;
-    const steps=ordered(event.steps);
-    for (let mask=1;mask<(1<<steps.length);mask++) {
-      const subset=steps.filter((_,i)=>mask&(1<<i));
-      const key=subset.join(",");
-      if (!candidates.has(key)) candidates.set(key,{subset,hits:new Set()});
-      candidates.get(key).hits.add(event);
-    }
-  }
-  let best=[],support=0;
-  for (const {subset,hits} of candidates.values()) {
-    if (hits.size<4 || subset.length<best.length) continue;
-    const frozen=[...hits][1];
-    const held=cycle.slice(cycle.indexOf(frozen)+1).filter(e=>e.started>frozen.observed);
-    const won=held.filter(e=>hits.has(e)).length;
-    if (won<2 || won*4<held.length*3 || !hits.has(held.at(-1))) continue;
-    if (subset.length>best.length || won>support) {
-      best=subset;
-      support=won;
-    }
-  }
-  return best;
 }
 
 // The candidate is frozen after two independent successes. Only investigations
 // started later can validate it. A negative is reversible when feedback changes.
 function evaluate(row,at) {
   row.steps=[];
+  delete row.validation;
   const active=row.events.filter(e=>e.started>at-WINDOW);
   let start=0;
   for (let i=1;i<active.length;i++) if (!active[i].pass && !active[i-1].pass) start=i+1;
   const cycle=active.slice(start);
   const train=cycle.filter(e=>e.pass).slice(0,2);
   if (train.length<2) return start?"retired":"collecting";
+  const replay=validateSteps(cycle,ordered);
+  if (replay.validation) row.validation=replay.validation;
   const held=cycle.slice(cycle.indexOf(train[1])+1).filter(e=>e.started>train[1].observed);
   if (!held.length) return "candidate";
   const won=held.filter(e=>e.pass).length;
   if (!held.at(-1).pass || won*4<held.length*3) return "paused";
   if (won<2) return "candidate";
-  row.steps=sharedSteps(cycle);
+  row.steps=replay.steps;
   return "published";
 }
 
@@ -447,6 +439,7 @@ function createSkillLoop({db,now=Date.now,read}) {
             row.floor=at;
             row.events=[];
             row.steps=[];
+            delete row.validation;
           }
         }
         if (previous===row.stage && runId && !changedPath) continue;
@@ -462,6 +455,7 @@ function createSkillLoop({db,now=Date.now,read}) {
             row.floor=at;
             row.events=[];
             row.steps=[];
+            delete row.validation;
           } else if (saved?.status!=="published" || changedPath) {
             const publishedAt=saved?.status==="published"?saved.confirmedAtMs:at;
             writes.push(()=>ref.set(publication(k,publishedAt,row.steps)));

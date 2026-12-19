@@ -5,6 +5,7 @@ const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const execution = require("./execution");
+const {selectCorrection,prioritize,reviewRun}=require("./debrief");
 const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,rankEdits}=require("./work-routes");
 const {traversal} = require("./related");
 const {eventAnchor,redirect,publicationSurface,samePicture} = require("./adaptive");
@@ -474,12 +475,12 @@ async function batch(items, fn) {
   return result;
 }
 
-async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
+async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, correction, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
   const pictureBudget={remaining:3,verifyRemaining:1};
   const localHistory=history;
   // The server can cross-check approved leads against image references, but
   // the extra attachments and the stored lead list never enter model history.
-  history=history.map(({expressionLeads,highlights,guidance:priorGuidance,...m})=>Array.isArray(m.sources) ? {...m,
+  history=history.map(({expressionLeads,highlights,guidance:priorGuidance,debrief,...m})=>Array.isArray(m.sources) ? {...m,
     sources:rows(m.sources).map(({extraPictures,evidenceImage,highlight,highlightKind,highlightPictureIndex,...source})=>source)} : m);
   const noImages = textOnly(input);
   if (noImages) input = {...input, images:[], imageRefs:[],
@@ -608,7 +609,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     ...seedPages.map(p => p.title + ' ' + cut(p.text, 300))].join(' ');
   const reference = wording && !skipComments && ids.size === 1 && !input.catalogUnavailable ?
     wordingReference(byId.get([...ids][0]),catalog,rejected) : null;
-  const planArgs = {...context, catalog:relevant(catalog,ids,hint)};
+  const advice=selectCorrection(input,objective,correction);
+  const planArgs = {...context, catalog:relevant(catalog,ids,hint),...(advice?{correction:advice.action}:{})};
   let plan = await call('plan',planArgs);
   if (plan?.status==='failed' && plan.retryPlan===true) {
     check('plan','制定检索计划','failed',plan.transport?'未收到完整的调查计划，已重新请求一次。':'首次计划格式不完整，已重新请求一次。');
@@ -907,6 +909,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   // For open discovery, borrow one slot from round two only when the native
   // lookup would push an independent route out of round one. A blocked seed
   // page can end the investigation before a second round is possible.
+  const publicCandidates=new Set();
+  let emptySearches=0;
+  let moved,applied=false;
   const searchLimit = () => route.window(round)[0] + (!native || !variants ? 0 :
     round===0 ? 1 : round===1 && searched.size>route.window(0)[0] ? -1 : 0);
   while (investigateWeb && !preparedExact && (round < route.rounds || extraRound && round===3)) {
@@ -921,6 +926,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     if (variants) {
       queries=execution.distinct(queries.filter(allowedTask),
         checks.filter(c=>c.stage==='search' && !c.engine).map(c=>c.query),false);
+      if (!round && advice && !schedule && !isDecision)
+        moved=prioritize(queries,advice.action,execution.targetOf);
     }
     for (const item of queries) {
       if (todo.length >= queryLimit()) break;
@@ -970,6 +977,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
       '用已授权的参考图检索相似图片，搜索配图只作提示，需核对发布原页。' :
       '用公开关键词核查 X 帖子及转述，不能据此认定其他平台的原帖。',{query:native.query,engine:native.engine});
     const candidatesSeen=new Map();
+    let emptyEditQuery="";
     const groups = await batch(todo, async ({query,engine,seedIndex,thread,media,route:via}) => {
       const log = (status,reason) => check('search',query,status,reason,engine,via);
       if (Date.now() >= deadlineMs) {
@@ -1015,6 +1023,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         return [];
       }
       const editLookup=!engine && grouped && grouped.edits(query);
+      if (!res.results.length) emptySearches++;
+      if (editLookup && !res.results.length) emptyEditQuery=query;
       let withheld=0, excludedByScope=0, aggregated=0, musicPages=0, unlabelled=0;
       const urls = res.results.slice(0,10).flatMap(r => {
         const href = engine || sourceOnly || variants ? publicCandidate(r?.url) : url(r?.url);
@@ -1108,6 +1118,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         candidates.length ? '返回 ' + candidates.length + ' 个候选链接，须另核原页' : res.results.length ? '没有有效链接' : '已检索，未找到候选');
       return candidates;
     });
+    for (const group of groups) for (const candidate of group)
+      if (key(candidate.url)) publicCandidates.add(key(candidate.url));
+    if (moved && todo.includes(moved) && searched.has(queryKey(moved.query))) applied=true;
     const change = todo.find(t=>t.route && searched.has(queryKey(t.query)));
     const pivot = todo.find(t=>t.url && searched.has(queryKey(t.query)));
     const firstSearch=todo.find(t=>!t.engine && searched.has(queryKey(t.query)));
@@ -1647,6 +1660,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         const supported=queries.filter(t=>t.url);
         const restricted=blocked && !scope.allowCross || site && restrictedHosts.has(site) && (scope.single || scope.deny);
         const noCandidate=pictured?.single && attempted.length && attempted.every(c=>c.status==='miss');
+        if (emptyEditQuery && !restricted && !groups.some(group=>group.some(c=>key(c.url).startsWith("youtube:"))))
+          grouped.emptyEdit(emptyEditQuery);
         const scheduled=restricted || noCandidate || pictured && observations.some(o=>o.variant) ? [] : remaining();
         const other=pictured && !noCandidate && !restricted ? queries.filter(t=>!t.url && t.query.includes(pictured.scene) &&
           !schedule.ordered.includes(t) && (!t.route || t.route!=='related')) : [];
@@ -1692,6 +1707,16 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
           if (events.length) {
             const fromEvent=screen.fromEvent(events,confirmedName);
             if (fromEvent && !priorQueries.has(queryKey(fromEvent.query))) scheduled.unshift(fromEvent);
+          }
+        }
+        // Keep one grounded direction first. Do not let a chain of optional
+        // context lookups crowd out the alternate for a genuinely empty site.
+        const alternate=scheduled.indexOf(grouped?.simplerEdit);
+        if (alternate>=0) {
+          const [task]=scheduled.splice(alternate,1);
+          if (!onward && !stopped("https://www.youtube.com/") && !dynamicSites.has("youtube.com")) {
+            const historyEnd=scheduled.findIndex(t=>t.query===historyRoute)+1;
+            scheduled.splice(Math.max(historyEnd,supported.length ? 0 : 1),0,task);
           }
         }
         queries=[...supported.slice(0,1),...scheduled,...supported.slice(1),...other];
@@ -2099,7 +2124,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const hops=paths && paths.finish(checks,sources);
   const review=methods.length && (investigateWeb || isDecision || methods.includes("wording"))
     ? assessGuidance(methods,{decision:final?.decision,sources,checks,comments:commentPages}) : undefined;
-  return {role:'reply', kind:!final && (failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary))) ? 'error' : 'reply',
+  const reply={role:'reply', kind:!final && (failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary))) ? 'error' : 'reply',
     ...(review?{guidance:review}:{}),
     ...(wordingLeads.length ? {wordingLeads} : {}),
     ...(commentLeads.length ? {commentLeads} : {}),
@@ -2110,5 +2135,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     ...(task ? {browserTask:task} : {}),
     text:lines.join('\n\n'), ...final, needsSearch, searchUsed:searched.size > 0, focus:cut(focus), criteria, exclusions,
     discovery, targetPlatforms, trails, sources, checks, topics, matches:[...matches.values()], stats};
+  const debrief=reviewRun(reply,input,{candidates:publicCandidates.size,emptySearches,commentTask,requireImages,
+    correction:advice?.action,applied});
+  if (debrief) reply.debrief=debrief;
+  return reply;
 }
 module.exports = {investigate, links};

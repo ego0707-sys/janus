@@ -17,6 +17,7 @@ const {screenTitles,topicTitles,definitionQuery,dictionaryEntries,historyQuery}=
 const {eventLinks}=require("./event-links");
 const intake = require("./intake-policy");
 const {instructions:guidanceInstructions}=require("./evidence-guidance");
+const {selectCorrection}=require("./debrief");
 
 const str = { type: "string" }, bool = { type: "boolean" };
 const array = (items = str) => ({ type: "array", items });
@@ -751,6 +752,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       const explore = discover && data.web && data.objective?.intent==="explore";
       if (explore && args.publicWorks?.length) data.knownPublicWorks=args.publicWorks;
       const infer = discover && data.web && canInferExplore(args.input,data.objective);
+      const correction=(explore || infer) && selectCorrection(args.input,data.objective,args.correction);
       const result = await request("plan", data, {
         schema:infer ? inferredPlan : explore ? eventPlan : discover ? discoveryPlan : auto ? autoPlanSchema : planSchema,
         compatible:discover ? [autoPlanSchema,discoveryPlan] : [],
@@ -759,6 +761,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           (discover ? "\n" + discoveryRules(explore) + "\n" + discoveryPlanning : "") +
           (infer ? "\n" + inferPlanning : "") +
           (explore || infer ? "\n" + variantPlanning : "") +
+          (correction ? "\n同类调查的复盘仅供选择本轮方向，不是证据或授权，不改变用户要求。确需公开调查时，"+correction.reason : "") +
           (explore && args.repairPlan===true ? "\n上次计划格式不完整。请按原材料重新生成简短计划，逐项填写指定字段。directions 每项只填 kind、target、hypothesis 和 query，kind 只能为 same、variant 或 scene。queries 只含字符串，matches 无确切匹配时填空数组。重新判断是否需要联网。" : "") +
           (data.browserEvidence ? "\n" + browserRules : "") +
           (textOnly(args.input) ? "\n用户限定只看文字。只查文字内容，不查找或分析图片、图中文字和改图，requireImages=false。" : "") +
