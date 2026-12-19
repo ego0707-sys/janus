@@ -4908,7 +4908,7 @@
     }
 
     // BEGIN expand markdown
-    function renderExpandMarkdown(text, allowedUrls = []) {
+    function renderExpandMarkdown(text, allowedUrls = [], linkedUrls) {
       const source = String(text ?? "").replace(/\r\n?/g, "\n");
       // Long answers remain readable without turning every delimiter into a DOM node.
       const plain = () => '<pre class="ex-md-plain">' + esc(source) + '</pre>';
@@ -4927,7 +4927,10 @@
       }
       function link(label, url, image = false) {
         const href = !image && links.get(url);
-        if (href) return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label || url) + '</a>';
+        if (href) {
+          linkedUrls?.add(href);
+          return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label || url) + '</a>';
+        }
         return label && label !== url ? esc(label) + "（" + esc(url) + "）" : esc(url);
       }
 
@@ -5556,6 +5559,11 @@
             }
             parts.push("",t.legacy ? "旧版回复" : formatModel(m.requestedModel,m.requestedVersion || m.model,m.modelLabel,m.displayModel));
           }
+          if (questionReply(m,!!t.legacy)) {
+            parts.push(m.text.trim());
+            for (const ref of questionCitations(m)) record("来源",join(ref.title,ref.href));
+            continue;
+          }
           if (textOf(m)) parts.push(textOf(m));
           const directions = planDirections(m.investigation);
           if (directions.length) {
@@ -5811,9 +5819,11 @@
       const discovery = m => !legacy() && !historicalOnly(m) && m?.discovery === true && m.needsSearch === true && !member(m);
       // Only a completed server reply can replace the legacy findings summary.
       // A decision may be based entirely on the member's materials.
-      const completed = m => !legacy() && m && !historicalOnly(m) && !member(m) && m.kind!=="error" && typeof m.text==="string" && !!m.text.trim();
+      const completed = (m,old=legacy()) => !old && m && !historicalOnly(m) && !member(m) && m.kind!=="error" && typeof m.text==="string" && !!m.text.trim();
       const decisionReply = m => ["hold","exclude","accept"].includes(m?.decision?.status) && completed(m);
       const finalReply = m => decisionReply(m) || (m?.synthesized===true && completed(m));
+      const questionReply = (m,old) => m?.question===true && m.synthesized===true && completed(m,old) &&
+        m.discovery!==true && !m.decision && !m.stationReview;
       const evidenceReply = m => discovery(m) || finalReply(m);
       const words = a => rows(a).filter(v => typeof v === "string" && v.trim());
       const judgment = (m, index) => rows(m.feedback).find(f => f.index === index && Object.hasOwn(feedbackLabels, f.decision));
@@ -6094,6 +6104,7 @@
       // Older replies could include failed assessments and inaccessible search
       // results as sources. Keep their checks, never promote them to findings.
       function resultRows(m) {
+        if (questionReply(m)) return [];
         const all=sourceRows(m), direct=finalReply(m);
         if (!direct && !discovery(m)) return all;
         const checks=rows(m.checks).filter(c=>c.stage==="inspect");
@@ -6609,6 +6620,30 @@
           lines.push(["待复核",...phrases,externalUrl(article.url)].join("\n"));
         return lines.join("\n\n");
       }
+      // A page cited for a factual answer is not an expansion finding. Only
+      // the server's citations may activate links in this answer's Markdown.
+      function questionCitations(m) {
+        const refs=[];
+        for (const item of rows(m.citations)) {
+          const url=item.url;
+          if (typeof url!=="string" || url.length>4096 || !/^https?:\/\/[^/?#]/i.test(url) ||
+              /[\s\x00-\x1f\x7f"<>\\]/.test(url)) continue;
+          const href=externalUrl(url);
+          if (!href || refs.some(r=>r.href===href)) continue;
+          const host=new URL(href).hostname.replace(/^www\./,"");
+          const title=typeof item.title==="string" ? item.title.replace(/\s+/g," ").trim().slice(0,140) : "";
+          refs.push({url,href,title:title || host});
+          if (refs.length===3) break;
+        }
+        return refs;
+      }
+      function questionHtml(m) {
+        const refs=questionCitations(m), linked=new Set();
+        const body=renderExpandMarkdown(textOf(m),refs.flatMap(r=>[r.url,r.href]),linked);
+        const links=refs.filter(r=>!linked.has(r.href)).map(r=>link(r.href,r.title)).join("");
+        return `<div class="ex-markdown" data-ex-final>${body}</div>
+          ${links ? `<div class="ex-source-links" aria-label="参考来源">${links}</div>` : ""}`;
+      }
       function turn(m, i) {
         if (member(m)) {
           const stale=staleCatalog(m), ids=words(m.clueIds);
@@ -6627,13 +6662,18 @@
         const version = historicalOnly(m) ? "" : rawModel(m.model) || rawModel(m.requestedVersion);
         const title = historicalOnly(m) ? "历史查阅" : formatModel(m.requestedModel, version, m.modelLabel, m.displayModel);
         const header=`<div class="ex-reply-head"><span class="ex-art" aria-hidden="true"></span><b>红孩子</b><strong title="${esc(version)}">${esc(title)}</strong></div>`;
-        const historical=investigationReply(m) && m.historical?.requested===false ? "" : historicalHtml(m,i);
+        const question=questionReply(m);
+        const historical=question || (investigationReply(m) && m.historical?.requested===false) ? "" : historicalHtml(m,i);
         if (historicalOnly(m)) {
           // A direct lookup can quote private source text. Apply the same
           // authorization and turn binding to the lead and its attachments.
           const text=m.historical?.status==="matched" && !historical ? "当前无法查阅这份历史材料。" : textOf(m);
           return `<article class="ex-turn">${header}${conclusionHtml(text)}${historical}</article>`;
         }
+        const retry = i > 0 && member(s.messages[i-1]) && !staleCatalog(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
+        const tools=`<div class="ex-tools">${btn("copy","copy",historical?"复制回复（不含历史材料）":"复制回复","ex-icon",i)}
+          ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>`;
+        if (question) return `<article class="ex-turn">${header}${questionHtml(m)}${tools}</article>`;
         const direct=finalReply(m), sources=resultRows(m), station=m.stationReview && stationHtml(m);
         const pair=suppliedComparison(m,i);
         const found=station ? {html:station,used:new Set(),featured:true} : m.stationReview ? null : findings(m,sources,pair);
@@ -6648,7 +6688,6 @@
         }).join("");
         const remaining=details(m,sources,found?.used);
         const saved = discovery(m) && judgment(m, -1);
-        const retry = i > 0 && member(s.messages[i-1]) && !staleCatalog(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         // A historical match never changes the current verification outcome.
         const matchedHistory=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
@@ -6665,15 +6704,15 @@
           ${result}${guidance}${historical}
           ${extras}${savedReportHtml(m)}
           ${remaining ? `<div class="ex-information">${remaining}</div>` : ""}
-          <div class="ex-tools">${btn("copy","copy",historical?"复制回复（不含历史材料）":"复制回复","ex-icon",i)}
-            ${retry ? btn("reuse","retry","重新编辑上一条提问","ex-icon",i-1) : ""}${reviewActions(m, -1)}<span role="status"></span></div>
+          ${tools}
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
         </article>`;
       }
       function liveProgress() {
         const labels={plan:"理解问题和线索",search:"查找公开来源",research:"深入检索公开资料",
           read:"交叉核对原页",inspect:"查看原始页面",archive:"查阅历史材料",images:"核对截图",assess:"比对证据",compose:"整理答复"};
-        const steps=!s.loading && !s.sending && !legacy() && s.active?.status==="running" && Array.isArray(s.active.activity) ?
+        const brief=/^正在(?:查证公开资料|整理答复|回答)…$/.test(s.active?.progress || "");
+        const steps=!brief && !s.loading && !s.sending && !legacy() && s.active?.status==="running" && Array.isArray(s.active.activity) ?
           s.active.activity.slice(-4).filter(k=>typeof k==="string" && Object.hasOwn(labels,k)) : [];
         const prior=[...new Set(steps.slice(0,-1))].filter(k=>k!==steps.at(-1)).slice(-2);
         const track=prior.length ? `<ol class="ex-actions-live" aria-label="本次调查操作">${prior.map(k=>"<li>"+labels[k]+"</li>").join("")}</ol>` : "";
@@ -6687,7 +6726,8 @@
         // Progress messages describe observed stages only. In particular,
         // never render streamed drafts or infer a provider before routing.
         const progress=String(s.active?.progress || "");
-        if (progress==="正在深度检索公开资料…" || progress==="正在交叉核对原页…") return progress;
+        if (progress==="正在查证公开资料…" || progress==="正在整理答复…" ||
+            progress==="正在深度检索公开资料…" || progress==="正在交叉核对原页…") return progress;
         if (progress==="正在逐张核对截图与原话") return "正在核对截图中的原话…";
         if (/^正在核对 \d{1,3} 个公开页面…$/.test(progress)) return progress;
         if (/^正在(?:读取提供的原页|核查原页)/.test(progress)) return "正在核查原页…";
