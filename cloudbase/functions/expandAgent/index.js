@@ -20,6 +20,20 @@ const failure = (reason, model) => ({
   checks:[{ status:"failed", query:"本次调查", reason }]
 });
 
+// Only the original member view can show historical identifiers. An old
+// catalog number must not select a different item for the next model call.
+function matchingHistory(messages, revision) {
+  if (!revision || !/^[a-f0-9]{16}$/.test(revision)) return messages;
+  let keep=true;
+  return messages.filter(m=>{
+    if (m.role==="member") {
+      const bound=m.catalogBound || m.clueIds?.length || mentionedClues(m.text).length;
+      keep=!bound || m.catalogRevision===revision;
+    }
+    return keep;
+  });
+}
+
 function allowed(uid, env) {
   const members = (env.EXPAND_ALLOWED_UIDS || "").split(",").map(s => s.trim()).filter(Boolean);
   return !!uid && (!members.length || members.includes(uid));
@@ -78,7 +92,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const signal = controller.signal;
     let problem = "无法读取调查材料，请稍后重试。", lookup;
     try {
-      const { input, history, rootId, imageWithheld, station, previousHistory, previousCorrection } = await store.context(job);
+      const { input, history:priorTurns, rootId, imageWithheld, station, previousHistory, previousCorrection } = await store.context(job);
       if (!archive && (input.stationReview || input.useBrowserReport))
         return await store.finish(job,failure("旧版核查已停用。可直接提交公开链接或图片。",input.model));
       const provider = resolveProvider(input.model, env);
@@ -114,14 +128,24 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       try {
         materials = await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
       } catch (error) {
+        // Report a bounded cause only. Never log the request, catalog text,
+        // provider error body, identifiers or the member's question.
+        const category=error?.code==="CATALOG_REVISION_MISMATCH" ? "changed" :
+          ["TimeoutError","AbortError"].includes(error?.name) ? "timeout" :
+          error?.name==="SyntaxError" ? "json" :
+          ["invalid catalog","missing clue","catalog limit","catalog unavailable"].includes(error?.message)
+            ? error.message : "unavailable";
+        console.warn("expandAgent: catalog",category);
         // A direct answer can use the submitted material in isolation. Catalog
         // questions and any attempt to report new findings still require a valid snapshot.
-        if (signal.aborted || !input.autoSearch || input.clueIds.length ||
+        if (error?.code==="CATALOG_REVISION_MISMATCH" || signal.aborted || !input.autoSearch || input.clueIds.length ||
             mentionedClues(input.text).length || /目录|已收录/i.test(input.text)) throw error;
         materials = { catalog:[], images:input.images, imageRefs:input.images.map(() => "用户上传"),
           revision:"", catalogUnavailable:true,
           warnings:[{status:"failed",query:"线索目录",reason:"未能读取完整目录，本轮没有进行目录比对。"}] };
       }
+      const history=matchingHistory(priorTurns,materials.revision);
+      if (/^[a-f0-9]{16}$/.test(materials.revision || "")) input.catalogRevision=materials.revision;
       const warnings = [...materials.warnings];
       if (materials.resolvedClueIds) input.clueIds = materials.resolvedClueIds;
       const prepared=references.prepare(uid,{...input,vision:provider.vision,images:materials.images},historicalRequest,
@@ -200,7 +224,9 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       lookup=undefined;
       problem = "未能完整保存调查证据，本次没有计入新增，请稍后重试。";
       await store.finish(job,result,{remember,key});
-    } catch {
+    } catch (error) {
+      if (error?.code==="CATALOG_REVISION_MISMATCH")
+        return store.finish(job,{...failure("目录已更新，为避免查错线索，请刷新页面后重新选择。",job.model),code:"catalog_changed"});
       const message = signal.aborted ? "调查超过时间上限，未获得完整结果，请稍后重试。" : problem;
       const result=failure(message, job.model);
       const ref=lookup?.();

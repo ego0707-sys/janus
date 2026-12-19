@@ -37,6 +37,7 @@ function reviewKey(uid,input,objective) {
   if (!ids.length && (question.length<10 || distinctive.length<4)) return;
   const scope=ids.length ? ["clues",ids,skipComments(input),textOnly(input),
     /评论|回复|互动|跟帖|留言/.test(question),/图片|改图|配图|图文|配字|画面/.test(question)] : ["question",question];
+  if (ids.length && input.catalogRevision) scope.push(input.catalogRevision);
   return createHash("sha256").update(JSON.stringify(["debrief-v1",uid,input.model,input.route,input.requestedVersion,scope])).digest("hex");
 }
 

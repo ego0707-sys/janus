@@ -348,7 +348,7 @@ test("real local catalog and RAD-075 pictures are loaded with upload precedence 
   for (const id of ["DOM-4", "DOM-7", "RAD-075"]) assert.ok(data.catalog.some(c => c.id === id));
   requests.length = 0;
   const textOnly = await loadCatalog({ ...input, images:[], vision:false },AbortSignal.timeout(2000),local);
-  assert.deepEqual(requests,["update.json","src/clues.json"]);
+  assert.deepEqual(requests,["update.json"]); // same warm instance, freshly checked revision
   assert.deepEqual(textOnly.images, []);
   assert.deepEqual(textOnly.imageRefs, []);
   assert.equal(textOnly.warnings[0].status, "restricted");

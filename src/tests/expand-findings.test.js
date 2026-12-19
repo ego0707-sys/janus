@@ -8,6 +8,7 @@ const model={id:"deepseek",label:"DeepSeek",model:"deepseek-flash",web:true,visi
 const cap={ok:true,version:"expand-v1",web:true,searchMode:"auto",models:["deepseek","gpt"],
   modelOptions:[model,{id:"gpt",web:true,vision:true}]};
 const question={role:"member",runId,text:"找类似图"};
+const catalogRevision="a1b2c3d4e5f60789", oldRevision="f".repeat(16);
 const valid="data:image/jpeg;base64,b2s=", wrong="data:image/webp;base64,ZWQ=";
 const original={kind:"original",verified:true,title:"作品一",platform:"站点甲",url:"https://site.test/a",publishedAt:"2026-03-08",
   relation:"同款",engine:"image",imageComparison:{relation:"variant",seedIndex:1,reason:"文字位置不同"},
@@ -17,7 +18,7 @@ const reply={role:"reply",kind:"reply",runId,needsSearch:true,discovery:true,tex
   checks:[{stage:"search",engine:"x",status:"hit",query:"附近活动"},{stage:"inspect",status:"restricted",query:"候选页"}]};
 const requests=(p,name)=>p.calls.filter(v=>v.data.action===name).map(v=>v.data);
 
-async function fixture({messages=[question,reply],images=()=>({ok:true,images:[wrong,valid]}),options=cap,submit}={}){
+async function fixture({messages=[question,reply],images=()=>({ok:true,images:[wrong,valid]}),options=cap,submit,revision}={}){
   const p=page(async event=>{
     switch(event.action) {
       case "capabilities":return options;
@@ -29,6 +30,7 @@ async function fixture({messages=[question,reply],images=()=>({ok:true,images:[w
       default:return {ok:false};
     }
   });
+  if (revision!==undefined) p.ctx.META={revision};
   await p.mount();
   if(messages.length){p.act("open","v1-"+thread.id);await tick();}
   return p;
@@ -475,9 +477,94 @@ test("a stale evidence response is discarded on new conversation or member switc
 test("only catalog-owned local seed keys are eligible for visual comparison",async()=>{
   for(const [slot,id,key,allowed] of [[1,"RAD-075","rad-075-01",true],[1,"DOM-7","rad-075-01",false],
     [2,"RAD-075","rad-075-01",false],[1,"RAD-075","not-an-asset",false]]){
-    const p=await fixture({messages:[question,{...reply,seedImages:[{id,key,slot}]}]});
+    const p=await fixture({revision:catalogRevision,messages:[question,{...reply,catalogRevision,seedImages:[{id,key,slot}]}]});
     assert.equal(p.transcript().includes("放大目录参考图"),allowed);
     if(allowed)assert.match(p.transcript(),/目录参考 · RAD-075.*查看目录.*原页证据图/s);
+  }
+});
+
+test("提交选择、正文编号和接续时，目录版本取自页面并与模型版本分开，冲突保留草稿",async()=>{
+  const ask={...question,clueIds:["RAD-075"],catalogRevision};
+  for (const mode of ["picked","typed","follow"]) {
+    const p=await fixture({messages:mode==="follow"?[ask,reply]:[],revision:catalogRevision,
+      options:{...cap,catalogRevision:oldRevision},submit:()=>({ok:false,error:"catalog_changed"})});
+    if (mode==="picked") {p.act("pick");p.act("option","RAD-075");p.act("confirm");}
+    if (mode==="follow") p.act("continue",runId+":-1");
+    const draft=mode==="typed" ? "查看 ＲＡＤ—０７５" : "找相同画面";
+    p.draft(draft);p.act("send");await tick();
+    const [event]=requests(p,"submit");
+    assert.equal(event.catalogRevision,catalogRevision);
+    assert.notEqual(event.modelRevision,catalogRevision);
+    assert.equal(event.text,draft);
+    if (mode==="follow") assert.equal(event.continueRunId,runId);
+    if (mode==="picked") {
+      assert.deepEqual(event.clueIds,["RAD-075"]);
+      assert.match(p.el("ex-attachments").innerHTML,/RAD-075/);
+    }
+    assert.match(p.el("ex-status").innerHTML,/目录已更新.*刷新/);
+    assert.equal(p.el("expand-input").value,draft);
+  }
+  for (const revision of [undefined,null,0,[],[catalogRevision],"ABCDEF0123456789","1234",catalogRevision+" "]) {
+    const p=await fixture({messages:[],revision});
+    p.draft("请查 DOM-4");p.act("send");await tick();
+    assert.equal(Object.hasOwn(requests(p,"submit")[0],"catalogRevision"),false);
+  }
+});
+
+test("同号重排或版本不明时不拼当前目录的标题、链接和缩略图，也不能重用提问或接着查",async()=>{
+  const asked={...question,clueIds:["RAD-075"]};
+  const result={...reply,seedImages:[{id:"RAD-075",key:"rad-075-01",slot:1}]};
+  for (const [q,a] of [[{},{}],[{catalogRevision:oldRevision},{}],[{},{catalogRevision:oldRevision}],
+    [{catalogRevision:oldRevision},{catalogRevision}],[{catalogRevision},{catalogRevision:oldRevision}],
+    [{},{catalogRevision,runId:other}],[{catalogRevision},{kind:"error",code:"catalog_changed",text:"目录已更新，请重新选择。"}]]) {
+    const p=await fixture({revision:catalogRevision,messages:[{...asked,...q},{...result,...a}]});
+    const body=p.transcript();
+    assert.match(body,/历史编号 · RAD-075/);
+    assert.doesNotMatch(body,/小红书颜值打分|href="#RAD-075"|rad-075-01|目录参考|查看目录截图|data-ex="(?:reuse|continue)"/);
+    if (a.kind!=="error" && !a.runId) assert.match(body,/查看原帖.*反馈本轮/s);
+    p.act("reuse","0");p.act("continue",(a.runId || runId)+":-1");p.act("send");await tick();
+    assert.equal(p.el("expand-input").value,"");
+    assert.equal(p.el("ex-attachments").innerHTML,"");
+    assert.equal(requests(p,"submit").length,0);
+  }
+  for (const [q,a] of [[{catalogRevision},{}],[{},{catalogRevision}]]) {
+    const p=await fixture({revision:catalogRevision,messages:[{...asked,...q},{...result,...a}]});
+    assert.match(p.transcript(),/href="#RAD-075".*小红书颜值打分.*查看目录截图.*目录参考 · RAD-075.*接着查/s);
+    p.act("reuse","0");
+    assert.match(p.el("ex-attachments").innerHTML,/RAD-075/);
+    assert.equal(p.el("expand-input").value,asked.text);
+  }
+});
+
+test("若旧公开链接会跳转到其他条目，扩线仍按本版精确编号显示和提交，但不生成误导链接",async()=>{
+  const id="RAD-075", ask={...question,clueIds:[id],catalogRevision};
+  const result={...reply,seedImages:[{id,key:"rad-075-01",slot:1}]};
+  const p=await fixture({revision:catalogRevision,messages:[],submit:()=>({ok:true,thread,messages:[ask,result]})});
+  const resolve=p.ctx.findClue;
+  p.ctx.findClue=key=>resolve(key===id?"DOM-4":key);
+  p.act("pick");p.act("option",id);p.act("confirm");
+  assert.match(p.el("ex-attachments").innerHTML,/RAD-075 · 小红书颜值打分/);
+  p.act("send");await tick();
+  assert.deepEqual(requests(p,"submit")[0].clueIds,[id]);
+  assert.match(p.transcript(),/RAD-075 · 小红书颜值打分.*目录参考 · RAD-075/s);
+  assert.doesNotMatch(p.transcript(),/DOM-4|评论互动|href="#RAD-075"|>查看目录<|历史编号/);
+});
+
+test("只限制明确依赖历史编号的轮次，同对话的普通提问仍可用",async()=>{
+  for (const q of [{text:"复查 ｄｏｍ — ４ 的内容"},{text:"接着查",catalogBound:true},{text:"查看 RAD-075",catalogRevision:oldRevision}]) {
+    const p=await fixture({revision:catalogRevision,messages:[{...question,...q},reply]});
+    assert.match(p.transcript(),/历史编号可能已变更/);
+    assert.doesNotMatch(p.transcript(),/data-ex="(?:reuse|continue)"/);
+    p.act("reuse","0");p.act("continue",runId+":-1");
+    assert.equal(p.el("expand-input").value,"");
+  }
+  for (const text of ["看看原帖","请打开 https://site.test/DOM-4","联系 @RAD-075","不用查目录，单独解释 RAD-075"]) {
+    const p=await fixture({revision:catalogRevision,messages:[
+      {...question,runId:other,text:"复查 DOM-4"},{...reply,runId:other,catalogRevision:oldRevision},
+      {...question,text},{...reply,catalogRevision:oldRevision}]});
+    assert.match(p.transcript(),/data-ex="reuse"[^>]*data-value="2"/);
+    p.act("continue",runId+":-1");
+    assert.match(p.el("ex-attachments").innerHTML,/接着查/);
   }
 });
 
@@ -574,8 +661,8 @@ test("仅同一轮的单张上传图和目录对照图可以并排放大，不�
   const seed={id:"DEMO-1",key:"example-shot",slot:2};
   for (const [patch,shown] of [[{},true],[{runId:other},false],[{seedImages:[{...seed,slot:3}]},false],
       [{seedImages:[{...seed,key:"unrelated"}]},false],[{browserTask:{textOnly:true}},false]]) {
-    const asked={...question,hasImage:true,clueIds:[seed.id]};
-    const p=await fixture({messages:[],submit:()=>({ok:true,thread,
+    const asked={...question,hasImage:true,clueIds:[seed.id],catalogRevision};
+    const p=await fixture({revision:catalogRevision,messages:[],submit:()=>({ok:true,thread,
       messages:[asked,{...reply,sources:[],seedImages:[seed],...patch}]})});
     p.ctx.CLUES.push({id:seed.id,title:"本地示例",images:[seed.key]});
     p.ctx.IMAGES[seed.key]="media/example-shot.jpg";

@@ -15,6 +15,12 @@ const pageSize = 20;
 const expired = (t, now) => t.status === "running" && t.leaseUntil <= now;
 const denied = { ok:false, error:"not_found" };
 const invalid = { ok:false, error:"invalid" };
+const catalogVersion = run => {
+  const supplied=run.input.catalogRevision;
+  if (supplied && run.reply?.catalogRevision && supplied!==run.reply.catalogRevision) return;
+  const v=supplied || run.reply?.catalogRevision;
+  return typeof v==="string" && /^[a-f0-9]{16}$/.test(v) ? v : undefined;
+};
 const doc = (db, table, id) => db.collection("expand_" + table).doc(id);
 const notebook = (db, uid) => doc(db, "quota", hash("feedback",uid));
 const removed = (db, uid, id) => doc(db, "quota", hash("removed-thread",uid,id));
@@ -147,7 +153,10 @@ function view(t) {
 function messages(runs, present, recover) {
   return runs.flatMap(r => {
     const { text, clueIds, model, modelLabel, requestedVersion, displayModel } = r.input;
+    const revision=catalogVersion(r);
     const question = { role:"member", text, clueIds, model, modelLabel, requestedVersion,
+      ...(revision ? {catalogRevision:revision} : {}),
+      ...(r.seedIds?.length ? {catalogBound:true} : {}),
       hasImage:r.parts > 0 && (!r.input.stationReview || !!r.reply),
       ...(r.input.stationReview ? {stationReview:r.input.stationReview} : {}),
       ...(displayModel ? {displayModel} : {}), runId:r.id, createdAtMs:r.createdAtMs };
@@ -155,6 +164,7 @@ function messages(runs, present, recover) {
     // Both live reads and restored history pass this point. Only an authorized
     // member view may resolve private references. Model history has no presenter.
     const {historyRef,historyOnly,historical,...answer}=r.reply;
+    if (!revision && r.input.catalogRevision) delete answer.catalogRevision;
     const local=!!(r.historyOnly || historyOnly);
     const retry=local && !historyRef && recover?.(r);
     const view=present && (local || historyRef) ? present(r.uid,historyRef || retry,local,answer) : undefined;
@@ -308,6 +318,10 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
           link.parentId = parent.id;
           link.rootId = parent.rootId || parent.id;
           link.seedIds = parent.seedIds || seedIds(parent.input);
+          // Catalog numbers can be reused. Reject a mismatched continuation
+          // before quota accounting, regardless of the follow-up wording.
+          if (link.seedIds.length && input.catalogRevision && input.catalogRevision!==catalogVersion(parent))
+            return {ok:false,error:"catalog_changed"};
           if (input.sourceIndex >= 0) link.source = {runId:parent.id, index:input.sourceIndex};
           else if (parent.source) link.source = parent.source;
           link.offline = staysOffline(input, parent);
@@ -677,6 +691,13 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
         parent.input.route===input.route && parent.input.requestedVersion===input.requestedVersion &&
         parent.reply.investigation?.intent==="explore" && parent.createdAtMs>=now()-30*86400000)
       result.previousCorrection=actionOf(parent.reviewAction)?.action;
+    if (seedIds(root.input).length) {
+      const original=catalogVersion(root);
+      const expected=input.catalogRevision || catalogVersion(parent);
+      if (expected && original!==expected)
+        throw Object.assign(new Error("catalog changed"),{code:"CATALOG_REVISION_MISMATCH"});
+      if (original) input.catalogRevision=original;
+    }
     input.continuation = continuation(parent, root, source, chain, input.text);
     if (current.offline) input.web = false;
     if (input.useBrowserReport) {

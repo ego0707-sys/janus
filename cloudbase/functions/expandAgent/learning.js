@@ -65,6 +65,7 @@ function lesson(run, item) {
   const source = run.reply.sources?.[item.index];
   const method = methodVote(run.reply,item);
   return { ...item, ...(method ? {method} : {}), runId:run.id, rootId:run.rootId || run.id,
+    ...(run.reply.catalogRevision ? {catalogRevision:run.reply.catalogRevision} : {}),
     clueIds:run.seedIds || seedIds(run.input), focus:(run.reply.focus || "").slice(0,300),
     title:(source?.title || run.reply.focus || "整轮调查").slice(0,180), url:source?.url || "" };
 }
@@ -104,7 +105,8 @@ function selectExperience(input, catalog, published, entries, rootId, objective)
   const lessons = ranked(entries, l => {
     if (l.url && urls.has(l.url)) return 120;
     if (rootId && l.rootId === rootId) return 100;
-    if (l.clueIds.some(id => ids.includes(id))) return 80;
+    if (l.clueIds.some(id => ids.includes(id)))
+      return !input.catalogRevision || input.catalogRevision===l.catalogRevision ? 80 : 0;
     const score = overlap([l.title,l.focus].join(" "));
     return score >= 2 ? score : 0;
   },entries.length).filter(l => {

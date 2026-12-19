@@ -8,7 +8,12 @@ const { join } = require("node:path");
 const root = "https://ego0707-sys.github.io/janus/";
 const repository = "https://api.github.com/repos/ego0707-sys/janus/contents/";
 const maxImages = 2 * 1024 * 1024;
+const catalogTimeout=35000, imageTimeout=15000;
+// Keep the latest observed public manifest even if its body timed out.
+// Only add bytes after full validation. Never cache mutable rows or selections.
+const warmCatalog=new WeakMap();
 const clueId = /^[A-Z]{2,8}-\d{1,8}$/;
+const revisionId = /^[a-f0-9]{16}$/;
 // Keep the submitted wording intact. Only resolve whole catalogue identifiers,
 // never a URL path, tracking parameter or a number embedded in an account name.
 function mentionedClues(text) {
@@ -43,15 +48,17 @@ function offlineOnly(text) {
 }
 
 function readInput(event) {
-  const { text = "", images = [], clueIds = [], model, searchWeb = false } = event;
+  const { text = "", images = [], clueIds = [], model, searchWeb = false, catalogRevision } = event;
   const autoSearch = searchWeb === "auto";
   if (typeof text !== "string" || text.length > 4000 || (!autoSearch && typeof searchWeb !== "boolean") ||
       !Array.isArray(images) || images.length > 3 || !Array.isArray(clueIds) || clueIds.length > 3 ||
+      (catalogRevision !== undefined && (typeof catalogRevision !== "string" || !revisionId.test(catalogRevision))) ||
       clueIds.some(id => typeof id !== "string" || !clueId.test(id)) ||
       !(text.trim() || images.length || clueIds.length)) return null;
   const sizes = images.map(imageSize);
   if (sizes.includes(0) || sizes.reduce((n, size) => n + size, 0) > maxImages) return null;
   return { text: text.trim(), images, clueIds: [...new Set(clueIds)], model,
+    ...(catalogRevision ? {catalogRevision} : {}),
     web: !!searchWeb && !offlineOnly(text), ...(autoSearch ? {autoSearch:true} : {}) };
 }
 
@@ -84,52 +91,115 @@ function validateCatalog({meta, clues}, current) {
   return {meta, clues};
 }
 
-// Only static files are retried. Never repeat a model call or bill a member twice.
-async function retryRead(signal, read) {
-  signal.throwIfAborted();
-  try { return await read(false); }
-  catch {
-    signal.throwIfAborted();
-    return read(true);
-  }
+const mismatch = () => Object.assign(new Error("catalog revision mismatch"), {code:"CATALOG_REVISION_MISMATCH"});
+function sameRelease(a,b) {
+  return a.revision===b.revision && a.clueCount===b.clueCount && a.topId===b.topId;
+}
+// Catalogs can shrink and identifiers can be reassigned. Never order
+// releases by count, identifier or the lexicographic value of a hash.
+function laterRelease(a,b) {
+  const stamp=/^\d{4}-\d\d-\d\d \d\d:\d\d 北京时间$/;
+  return stamp.test(a.updatedAt) && stamp.test(b.updatedAt) && a.updatedAt>b.updatedAt;
 }
 
 const bundledFile = name => readFile(join(__dirname, "snapshot", name));
 async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) {
   // Always check the published revision. A code release must never pin the ledger
   // to an older version after a subsequent, independent Pages data update.
-  let current, snapshot, catalogSnapshotOnly = false;
+  const mentions=mentionedClues(input.text);
+  const pinned=(input.clueIds.length || mentions.length || input.continuation?.clueIds?.length)
+    ? input.catalogRevision : undefined;
+  if (pinned!==undefined && (typeof pinned!=="string" || !revisionId.test(pinned))) throw mismatch();
+  const channels=[false,true];
+  const manifests=new Map();
+  function requireCurrent(manifest) {
+    const known=warmCatalog.get(fetcher)?.manifest;
+    if (pinned && (pinned!==manifest.revision || (known && pinned!==known.revision))) throw mismatch();
+    if (known && !sameRelease(known,manifest)) throw Error("invalid catalog");
+  }
+  function readRelease(channel) {
+    if (!manifests.has(channel)) manifests.set(channel,
+      resource("update.json",64*1024,signal,fetcher,5500,channel).then(bytes=>{
+        const m=JSON.parse(bytes);
+        if (typeof m?.revision!=="string" || !m.revision || !clueId.test(m.topId) ||
+            !Number.isSafeInteger(m.clueCount) || m.clueCount<1) throw Error("invalid catalog");
+        signal.throwIfAborted();
+        const previous=warmCatalog.get(fetcher)?.manifest;
+        if (!previous || (!sameRelease(m,previous) && !laterRelease(previous,m)))
+          warmCatalog.set(fetcher,{manifest:m});
+        return m;
+      }));
+    return manifests.get(channel);
+  }
+  let current, release, active, bundled, fromBundle=false, catalogSnapshotOnly=false, failure;
   const warnings = [];
-  try {
-    current = await retryRead(signal, async backup => {
-      const manifest = JSON.parse(await resource("update.json", 64 * 1024, signal, fetcher, 5500, backup));
-      if (!manifest?.revision || !manifest.topId || !manifest.clueCount) throw Error("missing manifest");
-      return manifest;
-    });
-  } catch (error) {
+  // A Pages deployment may change between the two reads. Retry the *pair*
+  // through the next trusted channel, not a new catalog against an old
+  // manifest. The UI revision is a consistency check, never a lookup URL.
+  for (const channel of channels) {
     signal.throwIfAborted();
-    // Both trusted channels are unreachable. A deployment snapshot can still
-    // identify the original seed, but cannot establish novelty.
+    let manifest;
     try {
-      snapshot = validateCatalog(JSON.parse(await local("clues.json")), JSON.parse(await local("update.json")));
-    } catch { throw error; }
+      manifest=await readRelease(channel);
+      if (current && !sameRelease(manifest,current) && !laterRelease(manifest,current)) throw Error("invalid catalog");
+      current=manifest;
+      requireCurrent(current);
+      const cached=warmCatalog.get(fetcher);
+      const reuse=cached?.bytes && sameRelease(cached.manifest,current);
+      if (!reuse && bundled===undefined) {
+        try { bundled=JSON.parse(await local("clues.json")); } catch { bundled=null; }
+      }
+      signal.throwIfAborted();
+      let candidate;
+      if (bundled) {
+        try { candidate=validateCatalog(bundled,current); } catch { /* Try the live file below. */ }
+      }
+      if (!candidate) {
+        const bytes=reuse ? cached.bytes :
+          await resource("src/clues.json",10*1024*1024,signal,fetcher,catalogTimeout,channel);
+        signal.throwIfAborted();
+        candidate=validateCatalog(JSON.parse(bytes),current);
+        requireCurrent(current);
+        if (!reuse) warmCatalog.set(fetcher,{manifest:current,bytes});
+      }
+      if (input.clueIds.some(id=>!candidate.clues.some(c=>c.id===id))) throw Error("missing clue");
+      release=candidate;
+      fromBundle=candidate.clues===bundled?.clues;
+      active=channel;
+      break;
+    } catch (error) {
+      signal.throwIfAborted();
+      if (!failure || manifest===current) failure=error;
+    }
+  }
+  if (!release && current) {
+    if (pinned && pinned!==current.revision) throw mismatch();
+    throw failure;
+  }
+  if (!release) {
+    signal.throwIfAborted();
+    // Only a complete absence of trusted releases permits a deployment
+    // snapshot. A known update never falls back to old contents.
+    try {
+      const data=JSON.parse(await local("clues.json"));
+      const offline=JSON.parse(await local("update.json"));
+      release=validateCatalog(data,offline);
+      current=offline;
+    } catch { throw failure; }
+    fromBundle=true;
     catalogSnapshotOnly = true;
     warnings.push({status:"failed",query:"目录版本",reason:
-      "无法确认最新版本，使用发布时的目录（" + snapshot.meta.updatedAt + "），本轮不计新增。"});
+      "无法确认最新版本，使用发布时的目录（" + release.meta.updatedAt + "），本轮不计新增。"});
   }
-  if (!catalogSnapshotOnly) {
-    try { snapshot = validateCatalog(JSON.parse(await local("clues.json")), current); }
-    catch { /* A known mismatch requires the current catalog, never the older release. */ }
-  }
-  const {meta, clues} = snapshot || await retryRead(signal, async backup => validateCatalog(
-    JSON.parse(await resource("src/clues.json", 10 * 1024 * 1024, signal, fetcher, 18000, backup)), current));
+  const {meta, clues}=release;
   signal.throwIfAborted();
+  requireCurrent(current);
   const catalog = clues.map(({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }) =>
     ({ id, title, summary, quote, lookupPlatform, foundPlatform, postUrl, links, signal }));
   const byId = new Map(clues.map(c=>[c.id,c]));
   const selected = input.clueIds.map(id => byId.get(id));
   if (selected.some(c => !c)) throw new Error("missing clue");
-  for (const id of mentionedClues(input.text)) {
+  for (const id of mentions) {
     if (selected.length >= 3) break;
     if (byId.has(id) && !input.clueIds.includes(id)) selected.push(byId.get(id));
   }
@@ -151,13 +221,23 @@ async function loadCatalog(input, signal, fetcher = fetch, local = bundledFile) 
   const pictures = await Promise.all(keys.map(async ({key}) => {
     if (!/^[\w-]+$/.test(key)) return null;
     const file = "media/" + key + ".jpg";
-    if (snapshot) {
+    if (fromBundle) {
       try { return await local(file); } catch { /* Text-only packages omit media. */ }
     }
     if (catalogSnapshotOnly) return null;
-    return retryRead(signal, backup => resource(file, maxImages, signal, fetcher, 8000, backup)).catch(() => null);
+    for (const channel of [active,...channels.filter(c=>c!==active)]) {
+      signal.throwIfAborted();
+      try {
+        if (!sameRelease(await readRelease(channel),current)) continue;
+        return await resource(file,maxImages,signal,fetcher,imageTimeout,channel);
+      } catch { signal.throwIfAborted(); }
+    }
+    return null;
   }));
   signal.throwIfAborted();
+  // A backup picture request or a concurrent job may have observed a newer
+  // release. Do not continue with an identifier whose meaning could change.
+  requireCurrent(current);
   // Completion order must not affect image labels or the user's upload priority.
   for (const [i, {key, id}] of keys.entries()) {
     try {

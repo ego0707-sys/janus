@@ -36,9 +36,12 @@ function archiveBytes(file,dir) {
   return content;
 }
 
-function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), domains, knowledgePath) {
+function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), domains, knowledgePath, catalogRoot=root) {
   const archive=knowledgePath && archiveBytes(knowledgePath,dir);
-  const {meta, clues} = validateCatalog(json("src/clues.json"), json("update.json"));
+  // The product catalog may ship independently of this function branch.
+  // Stage the manifest, validated rows and media from one pinned checkout.
+  const manifest=fs.readFileSync(path.resolve(catalogRoot,"update.json"));
+  const {meta, clues} = validateCatalog(json(path.resolve(catalogRoot,"src/clues.json")),JSON.parse(manifest));
   const ids=approvedIds(methods);
   if (!Array.isArray(methods) || ids.length!==methods.length)
     throw Error("Expected an array of distinct, approved procedure IDs");
@@ -55,7 +58,7 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), 
   for (const file of files) fs.copyFileSync(path.join(fn, file), path.join(dir, file));
   const target = path.join(dir, "snapshot");
   fs.mkdirSync(target);
-  fs.copyFileSync(path.join(root,"update.json"), path.join(target,"update.json"));
+  fs.writeFileSync(path.join(target,"update.json"),manifest);
   const keys = new Set();
   const rows = clues.map(({id,title,summary,quote,lookupPlatform,foundPlatform,postUrl,links,signal,images}) => {
     const selected = (images || []).slice(0, 3);
@@ -68,7 +71,7 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), 
     for (const key of keys) {
       if (!/^[\w-]+$/.test(key)) throw Error("invalid image key");
       const file = path.join("media", key + ".jpg");
-      fs.copyFileSync(path.join(root, file), path.join(target, file));
+      fs.copyFileSync(path.join(catalogRoot, file), path.join(target, file));
     }
   }
   return {revision:meta.revision, count:rows.length, images:media ? keys.size : 0};
@@ -81,8 +84,9 @@ if (require.main === module) {
   const methods=options[0]==="--methods" && options[1] ? json(options.splice(0,2)[1]) : undefined;
   const domains=options[0]==="--domains" && options[1] ? json(options.splice(0,2)[1]) : undefined;
   const knowledge=options[0]==="--knowledge" && options[1] ? options.splice(0,2)[1] : undefined;
+  const catalog=options[0]==="--catalog-root" && options[1] ? options.splice(0,2)[1] : undefined;
   if (!dir || options.length)
-    throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media] [--methods FILE] [--domains FILE] [--knowledge FILE]");
-  console.log(stage(dir,media,methods,domains,knowledge));
+    throw Error("usage: node stage-expand.js NEW_DIRECTORY [--media] [--methods FILE] [--domains FILE] [--knowledge FILE] [--catalog-root CHECKOUT]");
+  console.log(stage(dir,media,methods,domains,knowledge,catalog));
 }
 module.exports = { stage };
