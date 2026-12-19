@@ -14,7 +14,7 @@ async function structured({ post, model, task, instructions, data, images = [], 
     // Reasoning shares the output cap. Multi-page assessments can otherwise
     // spend all 4800 tokens before emitting the first structured finding.
     model, instructions, max_output_tokens: tokens,
-    reasoning: { effort: images.length || task === "assess" || task === "screen_pair" || task === "answer_question" ? "none" : "low" },
+    reasoning: { effort: images.length || task === "assess" || task === "screen_pair" || task === "answer_question" || task === "route_conversation" ? "none" : "low" },
     text: { format: { type: "json_schema", name: task, schema } },
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },
@@ -31,8 +31,7 @@ async function structured({ post, model, task, instructions, data, images = [], 
       !message.content.length || message.content.some(p => p?.type !== "output_text" || typeof p.text !== "string")) {
     throw new Error("DeepSeek 未完成本次请求");
   }
-  const conversation=task==="answer_question" || (task==="plan" && schema.properties?.summary &&
-    schema.properties?.needsSearch && schema.properties?.queries && schema.required?.length===3);
+  const conversation=["route_conversation","compose_reply","answer_question"].includes(task);
   let result;
   const raw=message.content.map(p=>p.text).join("").trim();
   // Accept one complete JSON envelope, never arbitrary prose or a partial object.

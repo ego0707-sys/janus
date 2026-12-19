@@ -47,6 +47,43 @@ function unsupported(input, provider) {
   return "";
 }
 
+// This decision lives only for the current job. Neither a client hint nor an
+// earlier turn can authorize a lookup or steer the model into a business task.
+async function routeText(model,input,history,objective,blocked,signal) {
+  if (typeof model.answerQuestion!=="function" || !canQuestion(input,objective)) return;
+  if (blocked || !canQuestion(input,objective,history)) {
+    input.question=false;
+    return;
+  }
+  if (typeof model.routeConversation!=="function") {
+    if (isQuestion(input,history)) input.question=true;
+    return;
+  }
+  let route;
+  if (!input.web) route={intent:"answer"};
+  else {
+    try { route=await model.routeConversation({input:{...input},history}); }
+    catch (error) {
+      if (error?.code!=="MODEL_FORMAT" || error.noFallback || signal.aborted)
+        return error?.code==="MODEL_BUSY" ? "模型调用频率受限，请稍后重试。" : "这次没能完成回答，请稍后重试。";
+    }
+  }
+  if (signal.aborted) return "这次没能完成回答，已停止处理。";
+  if (route?.intent==="investigate") {
+    input.question=false;
+    return;
+  }
+  input.question=true;
+  const queries=Array.isArray(route?.queries) ? route.queries
+    .filter(q=>typeof q==="string" && q.trim() && q.length<=128).slice(0,2) : [];
+  if (input.web && route?.intent==="lookup" && queries.length)
+    input.chatRoute={intent:"lookup",queries};
+  else {
+    input.chatRoute={intent:"answer"};
+    if (route?.intent!=="answer") input.web=false;
+  }
+}
+
 // Image understanding and a network search using the image are separate actions.
 // The request may grant permission for new uploads only. Never accept indexes or
 // asset keys from a client, a model response, a prior turn or a browser report.
@@ -61,9 +98,13 @@ function searchIndexes(input, materials, provider) {
   return [...allowed].filter(i=>Number.isSafeInteger(i) && i>=0 && i<materials.images.length).sort((a,b)=>a-b);
 }
 
+const runInvestigation=args=>require("./investigate").investigate(args);
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
   modelTools = createModelTools, inspector = createInspector, knowledge, archiveFixture, disableDebriefReuse=false,
-  investigate = args => require("./investigate").investigate(args) }) {
+  investigate = runInvestigation }) {
+  // Replacing the whole engine also replaces its model boundary. An injected
+  // engine must explicitly supply model tools before any preflight model call.
+  const allowRouting=investigate===runInvestigation || modelTools!==createModelTools;
   const limit = Number(env.EXPAND_DAILY_LIMIT);
   // The deployed handler never supplies the offline fixture for pre-retirement records.
   // No event, environment variable or historical task can opt back in.
@@ -126,9 +167,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       // A web fact check can be a normal conversation. Only the service may
       // choose this fast path, after the offline and archive guards above.
-      if (historicalRequest.requested || historicalRequest.blocked) {
-        if (canQuestion(input,objective)) input.question=false;
-      } else if (typeof model.answerQuestion==="function" && isQuestion(input,priorTurns)) input.question=true;
+      const routeError=await routeText(allowRouting ? model : {answerQuestion:model.answerQuestion},
+        input,priorTurns,objective,historicalRequest.requested || historicalRequest.blocked,signal);
+      if (routeError) return await store.finish(job,{role:"reply",kind:"error",question:true,synthesized:true,
+        requestedModel:input.model,modelLabel:provider.label,text:routeError,checks:[],sources:[],citations:[]});
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
       try {
         materials = input.question ? {catalog:[],warnings:[],images:[],imageRefs:[]} :
@@ -224,6 +266,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         lookup=undefined;
       }
       if (!archive) delete result.browserTask;
+      delete result.chatRoute;
       delete result.historyOnly;
       delete result.historyRef;
       delete result.historical;

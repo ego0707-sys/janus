@@ -150,10 +150,9 @@ test("configuration alone adds a fourth provider, with saved attribution after r
   const env = { EXPAND_EXTRA_MODELS:JSON.stringify([config]), EXPAND_EXAMPLE_TEXT_API_KEY:"text-fixture" };
   const fetcher = async (url, req) => {
     calls.push({ url, body:JSON.parse(req.body) });
-    const plan = { needsSearch:false, focus:"核实贴图求评价", criteria:["贴图"], exclusions:[], summary:"分析已给材料",
-      queries:["贴图评价"], requireImages:false, requireComments:true, targetPlatforms:[], matches:[] };
+    const reply = {text:"分析已给材料"};
     return { ok:true, json:async () => ({ model:"vendor/test-2.1",
-      choices:[{finish_reason:"stop", message:{content:JSON.stringify(plan)}}] }) };
+      choices:[{finish_reason:"stop", message:{content:JSON.stringify(reply)}}] }) };
   };
   const api = service({ db, env, modelTools:args => createModelTools({ ...args, fetch:fetcher }),
     load:(input,signal) => loadCatalog(input,signal,async url => new Response(read(new URL(url).pathname.slice(7)))) });
@@ -181,7 +180,10 @@ test("configuration alone adds a fourth provider, with saved attribution after r
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, "https://vendor.example/v1/chat/completions");
   assert.equal(calls[0].body.model, config.model);
-  assert.equal(JSON.parse(calls[0].body.messages[1].content).web, false);
+  const sent = JSON.parse(calls[0].body.messages[1].content);
+  assert.deepEqual(sent, {text:"分析贴图求评价的互动",history:[]});
+  assert.equal(calls[0].body.tools, undefined);
+  assert.doesNotMatch(calls[0].body.messages[0].content,/needsSearch|queries|调查公开内容/);
   assert.equal(done.messages[1].model, "vendor/test-2.1");
   assert.match(p.transcript(),/分析已给材料/);
   assert.doesNotMatch(p.transcript(), /本次未联网|本次调查关注/);

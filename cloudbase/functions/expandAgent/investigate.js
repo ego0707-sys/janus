@@ -17,6 +17,7 @@ const {createHighlights,preferPicture,followupPictures,summary:highlightSummary}
 const {usableExcerpt,mundane} = require("./precision");
 const {expressionLeads,safeExpression} = require("./expression-leads");
 const {openVariants, publicPhrase, imageQuote, variantQueries, expressions, nativeLookup, compareImage, eventContext} = require("./discovery");
+const {nameChoices}=require("./conversation");
 const {pageURL,protectedMaterial} = require("./inspect");
 const {adjudicate,summarize,protectedDecision} = require("./conclusion");
 const {assessGuidance}=require("./evidence-guidance");
@@ -542,6 +543,7 @@ async function answerQuestion({input,history,plan,call,progress}) {
     sites.add(host);
   }
   const entries=first.concat(rest).slice(0,4);
+  const choices=nameChoices(input.text);
   if (entries.length) await progress("inspect","正在查证公开资料…");
   const found=await batch(entries,async candidate=>{
     const page=await call("inspect",{url:candidate.url,candidate,requireImages:false,allowRedirect:link=>!!safeLink(link)});
@@ -555,6 +557,12 @@ async function answerQuestion({input,history,plan,call,progress}) {
     if (page?.status==="ok" && text) {
       if (sensitiveQuery.test(title+" "+text)) return;
       checks.push({stage:"inspect",status:"hit",query:final});
+      // A result can quote an image caption omitted by the page parser.
+      // Keep the public excerpt as an index citation, never a body quote.
+      if (choices && final===candidate.url && !choices.some(s=>(title+" "+text).includes(s)) &&
+          choices.some(s=>candidate.snippet.includes(s)) &&
+          !/登录|验证码|验证失败|受限|拒绝访问|sign in|access denied/i.test(candidate.snippet))
+        return {...candidate,kind:"index",text:""};
       return {kind:"page",url:final,title:title||new URL(final).hostname,text};
     }
     checks.push({stage:"inspect",status:"failed",query:candidate.url});
@@ -613,7 +621,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     ...strings(prior.clueIds).slice(0,3)]);
   const objective=classify(input,[...ids].map(id=>byId.get(id)));
   const isDecision=objective.decision===true;
-  const canAnswer=typeof tools.answerQuestion==="function" && canQuestion(input,objective);
+  const canAnswer=typeof tools.answerQuestion==="function" && canQuestion(input,objective,history);
   const question=canAnswer && (input.question===true || isQuestion(input,history));
   if (question) input={...input,question:true};
   let methods=!question && Array.isArray(guidance) && (isDecision || objective.intent!=="exact") ? guidance : [];
@@ -752,8 +760,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     fallback = true;
     check('plan','制定检索计划','failed',reason + (isDecision?'，只根据已给材料判断。':'，改用目录中的场景和引文检索'));
   }
-  if (question || (canAnswer && !fallback && plan.question===true && plan.explore!==true))
-    return answerQuestion({input,history,plan,call,progress});
+  if (question || (canAnswer && !fallback && plan.question===true && plan.explore!==true)) {
+    // Only planning consumes the server's route. The writer sees evidence,
+    // never route metadata, and an answer decision cannot become a search.
+    const {chatRoute,...conversation}=input;
+    if (chatRoute?.intent==="answer") conversation.web=false;
+    return answerQuestion({input:conversation,history,plan,call,progress});
+  }
   if (!fallback) {
     const resolved=resolveObjective(input,objective,plan);
     if (resolved!==objective) {

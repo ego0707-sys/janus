@@ -24,8 +24,8 @@ test("普通问答从提交到恢复不依赖目录或经验，联网查证和�
     seen.push([task,data]);
     if (task==="answer_question")
       return output({text:"叫海湾书局，写作“湾”。",citations:[{ref:"1",quote:"海湾书局"}]});
-    return output(data.web?{needsSearch:true,summary:"",queries:["独立书店 新店开业"]}:
-      {needsSearch:false,summary:"海湾书局",queries:[]});
+    if (task==="route_conversation") return output({intent:"lookup",queries:["独立书店 新店开业"]});
+    return output({text:"海湾书局"});
   };
   const api=service({db:database(),env,load:async()=>{dependencies.push("catalog");throw Error()},
     skills:async()=>{dependencies.push("skills");throw Error()},modelTools:o=>createModelTools({...o,fetch}),
@@ -50,9 +50,10 @@ test("普通问答从提交到恢复不依赖目录或经验，联网查证和�
   }
   assert.equal((await api.dispatch("another",{action:"get",threadId})).ok,false);
   assert.deepEqual(dependencies,[]);
-  assert.deepEqual(seen.map(item=>item[0]),["plan","search","answer_question","plan"]);
+  assert.deepEqual(seen.map(item=>item[0]),["route_conversation","search","answer_question","compose_reply"]);
   assert.deepEqual(Object.keys(seen[0][1]).sort(),["history","text","web"]);
   assert.equal(seen[2][1].evidence[0].url,undefined);
+  assert.deepEqual(Object.keys(seen[3][1]).sort(),["history","text"]);
   assert.deepEqual(seen[3][1].history.map(m=>m.text),[name,"叫海湾书局，写作“湾”。"]);
 });
 
@@ -105,7 +106,7 @@ test("离线短答遵守上一轮上下文，格式错误后仍禁止搜索，�
   const t=createModelTools({model:"deepseek",env,fetch:async(_,options)=>{
     calls.push(JSON.parse(options.body));
     const text=calls.length===1?'{"needsSearch":true,"queries":["never search this"]':
-      '\x60\x60\x60json\n{"needsSearch":false,"summary":"湾","queries":[]}\n\x60\x60\x60';
+      '\x60\x60\x60json\n{"text":"湾"}\n\x60\x60\x60';
     return {ok:true,json:async()=>({status:"completed",output:[
       {type:"message",role:"assistant",content:[{type:"output_text",text}]}]})};
   }});
@@ -124,7 +125,8 @@ test("调整语气时保留原译文请求与前文，防止错译在后续改�
   let sent;
   const api=createModelTools({env,model:"deepseek",fetch:async(_,options)=>{
     sent=JSON.parse(options.body);
-    return output({needsSearch:false,summary:"I'll arrive a little early.",queries:[]});
+    if(sent.text.format.name==="route_conversation")return output({intent:"answer",queries:[]});
+    return output({text:"I'll arrive a little early."});
   }});
   const history=[{role:"member",text:"帮我把“我会早些到”译成自然的英文"},
     {role:"reply",text:"I'll get there soon.",question:true}];
@@ -152,5 +154,43 @@ test("二选一的名称核对只保留有出处的直接答案，求解释或�
     const api=createModelTools({env,model:"deepseek",fetch:async()=>output({text:answer,citations:[{ref:1,quote:"杨晓东"}]})});
     const r=await api.answerQuestion({input:{text:prompt,web:true},pages:[material]});
     assert.deepEqual(r,{text:expected,refs:[1]});
+  }
+});
+
+test("只移除完整的流程自述，不删除分类结论、翻译、约定首句或用户对工具的提问",()=>{
+  const {answerBody}=require("../functions/expandAgent/conversation");
+  const note="这是一个逻辑问题。无需检索。",answer="关键是排除冲突。";
+  assert.equal(answerBody(note+answer,"不用联网，帮我找出推理漏洞。"),answer);
+  assert.equal(answerBody("这是一个论证写作任务，不需要检索。下面给出一个严密的论证。"+answer,
+    "请从反面论证这个观点。"),answer);
+  for (const prompt of ["这道题考察的是逻辑还是记忆？","请把上一句译为中文。",
+    "请以第一句开始。","需要联网检索吗？","请把下文原样保留。"])
+    assert.equal(answerBody(note+answer,prompt),note+answer);
+  for(const text of ["这是一个逻辑问题。"+answer,"这是一个前提错误的推论。"+answer,"无需检索。"+answer,note])
+    assert.equal(answerBody(text,"请分析这段话"),text);
+});
+
+test("名称选择保留两种原字和顺序，不把普通二选一或要求论证的问题当作辨名",()=>{
+  const {nameChoices}=require("../functions/expandAgent/conversation");
+  for(const options of [["小桥书屋","晓桥书屋"],["晓桥书屋","小桥书屋"]]) {
+    assert.deepEqual(nameChoices("上次那间书店，是叫“"+options[0]+"”还是“"+options[1]+"”？"),options);
+  }
+  for (const prompt of ["这次是火山还是地震？","是叫小桥书屋还是晓桥书屋？请列出依据。","用作者的观点论证这段话。"])
+    assert.equal(nameChoices(prompt),undefined);
+});
+
+test("公开页面缺少名称但索引有引文时只保留摘要，拒绝登录墙和不相关跳转",async()=>{
+  const {investigate}=require("../functions/expandAgent/investigate");
+  for (const mode of ["excerpt","body","denied","moved"]) {
+    const snippet=mode==="denied"?"请登录后继续阅读海湾书局":"书店招牌写着海湾书局。";
+    const reply=await investigate({input:{text:name,web:true,autoSearch:true,images:[],clueIds:[]}, tools:{
+      plan:async()=>({needsSearch:true,queries:["书店 牌匾"]}),
+      search:async()=>({status:"ok",results:[{url,title:"独立书店",snippet}]}),
+      inspect:async()=>({status:"ok",url:mode==="moved"?url+"/news":url,text:mode==="body"?page.text:"开业照片",title:page.title}),
+      answerQuestion:async({pages})=>({text:"叫海湾书局。",refs:pages[0].snippet?.includes("海湾书局")||
+        pages[0].text.includes("海湾书局")?[1]:[]})
+    }});
+    assert.equal(reply.citations[0]?.kind, mode==="excerpt"?"index":mode==="body"?"page":undefined);
+    assert.equal(reply.text.includes("据公开摘要"),mode==="excerpt");
   }
 });
