@@ -1376,6 +1376,11 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
                 f"riskPoints must be exactly 1 for {cid} (got {len(points)}); "
                 "每条线索的风险点须严格固定为 1 条"
             )
+        if len(points[0]) > 30:
+            raise SystemExit(
+                f"riskPoints for {cid} exceeds 30 characters (got {len(points[0])}): {points[0]} "
+                "风险点不得超过 30 字"
+            )
         out_tags[cid] = cleaned
         out_points[cid] = points
     return out_tags, out_points, data
