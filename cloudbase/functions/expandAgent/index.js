@@ -9,7 +9,7 @@ const {publicComments}=require("./public-comments");
 const { selectExperience } = require("./learning");
 const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
-const {classify}=require("./planning");
+const {classify,isQuestion,canQuestion}=require("./planning");
 const {createReferences}=require("./history-reference");
 const {reviewKey,selectCorrection}=require("./debrief");
 
@@ -124,9 +124,15 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         const reply=await archive.stationReply(station,model,signal);
         return await store.finish(job,{...reply,requestedModel:input.model,model:model.modelId,modelLabel:provider.label});
       }
+      // A web fact check can be a normal conversation. Only the service may
+      // choose this fast path, after the offline and archive guards above.
+      if (historicalRequest.requested || historicalRequest.blocked) {
+        if (canQuestion(input,objective)) input.question=false;
+      } else if (typeof model.answerQuestion==="function" && isQuestion(input,priorTurns)) input.question=true;
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
       try {
-        materials = await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
+        materials = input.question ? {catalog:[],warnings:[],images:[],imageRefs:[]} :
+          await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
       } catch (error) {
         // Report a bounded cause only. Never log the request, catalog text,
         // provider error body, identifiers or the member's question.
@@ -148,17 +154,17 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (/^[a-f0-9]{16}$/.test(materials.revision || "")) input.catalogRevision=materials.revision;
       const warnings = [...materials.warnings];
       if (materials.resolvedClueIds) input.clueIds = materials.resolvedClueIds;
-      const prepared=references.prepare(uid,{...input,vision:provider.vision,images:materials.images},historicalRequest,
+      const prepared=input.question?{}:references.prepare(uid,{...input,vision:provider.vision,images:materials.images},historicalRequest,
         {catalog:materials.catalog,objective,previous:previousHistory});
       lookup=()=>prepared.ref;
       if (imageWithheld) warnings.push({status:"restricted",query:"上轮上传图片",
         reason:"模型已更换，本轮未将上次上传的图片发送给新模型。如需核对，请再次上传。"});
-      const confirmed = await skills(db).catch(() => {
+      const confirmed = input.question ? [] : await skills(db).catch(() => {
         warnings.push({ status:"failed", query:"团队经验", reason:"未取到已确认的团队经验。" });
         return [];
       });
       let selected, reselectSkills;
-      if (input.autoSearch) {
+      if (input.autoSearch && !input.question) {
         const entries = await store.lessons(uid).catch(() => {
           warnings.push({status:"failed", query:"个人反馈", reason:"未取到个人反馈，本轮未参考以往取舍。"});
           return [];
@@ -174,7 +180,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         reselectSkills();
         input.lessons = selected.lessons;
       }
-      problem = "调查未完成，请稍后重试。";
+      problem = input.question ? "这次没能完成回答，请重试。" : "调查未完成，请稍后重试。";
       const inspect = inspector({ signal });
       let correction,key;
       const remember=allowCorrections && !!selected && !historicalRequest.requested && !historicalRequest.blocked &&
@@ -206,12 +212,17 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
         ...(materials.seedImages?.length && provider.vision && !textOnly(input) ? {seedImages:materials.seedImages} : {}),
-        ...(selected && (reply.needsSearch || reply.decision) ? {discovery:true,experience:selected.experience} : {}),
+        ...(selected && !reply.question && (reply.needsSearch || reply.decision) ? {discovery:true,experience:selected.experience} : {}),
         ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
       // Only public checks and permitted public work names informed the investigation. Private references
       // stay separate from the model, public sources and decision evidence.
+      if (reply.question) {
+        delete result.catalogRevision;
+        delete result.browserTask;
+        lookup=undefined;
+      }
       if (!archive) delete result.browserTask;
       delete result.historyOnly;
       delete result.historyRef;
@@ -223,7 +234,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (ref) result.historyRef=ref;
       lookup=undefined;
       problem = "未能完整保存调查证据，本次没有计入新增，请稍后重试。";
-      await store.finish(job,result,{remember,key});
+      await store.finish(job,result,{remember:remember && !reply.question,key});
     } catch (error) {
       if (error?.code==="CATALOG_REVISION_MISMATCH")
         return store.finish(job,{...failure("目录已更新，为避免查错线索，请刷新页面后重新选择。",job.model),code:"catalog_changed"});

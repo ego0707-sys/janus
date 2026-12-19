@@ -1,6 +1,7 @@
 "use strict";
-const {offlineOnly} = require("./materials");
+const {offlineOnly,mentionedClues} = require("./materials");
 const {textOnly} = require("./browser");
+const {protectedMaterial}=require("./inspect");
 
 // Text classification does not grant permission to search. Routing happens
 // only after the normal web, user-choice, catalog and provider gates.
@@ -17,6 +18,7 @@ const trace = /溯源|出处|追溯|来源|原帖|原贴|原图|原视频|原作
 const proposedTerms = /(?:站内|平台内|站外)?(?:搜索词|搜词|检索词|查询词|关键词|检索式|搜索语句)(?=(?:应当|应该|该|要|可以|能|请|通常|一般|是|为)*(?:怎么|如何|怎样|哪些|什么|写法|建议|方案|示例))|(?:怎么|怎样|如何|给出|提供|拟定|推荐|建议|列出|设计|生成|写出|拟|写)(?:给我|一个|几个|一组|合适的|可用的|的|好|出|写|拟|选|用|搜|查|设计)*(?:站内|平台内|站外)?(?:搜索词|搜词|检索词|查询词|关键词|检索式|搜索语句)/gu;
 const missingOriginal = /(?:没有|未|不|缺少|缺失|无|没)(?:能|再|另|提供|带|附上?|上传|找到|看到|取得|拿到|给出|看到过|保存|给|贴出|贴|任何|该|这张|的)*(?:原图|原帖|原贴|原视频|原文链接)|(?:原图|原帖|原贴|原视频|原文链接)(?:暂时|尚)?(?:未附|未提供|缺失|没有|缺少|不可用|不详)/gu;
 const platformName = "X|twitter|推特|微博|小红书|抖音|快手|B站|哔哩哔哩|微信|公众号|知乎|豆瓣|贴吧|YouTube|Instagram|Reddit|Facebook";
+const siteLookup = new RegExp("(?:"+platformName+"|站内)(?:上)?(?:搜|检索)","i");
 const declaredPlatform = new RegExp("(?:发布平台|来源平台|原发平台|线索来源|发布于|首发于)(?:[：:]|是|为)?("+platformName+")(?![a-z])","i");
 const platformLabel = new RegExp("(?:平台|来源|来自)(?:[：:]|是|为)?("+platformName+")(?![a-z])","i");
 const publishing = new RegExp("("+platformName+")(?![a-z])(?:上|的|上发|公开)*(?:账号|用户|博主|发帖|发文|发布了|有人发|有人发布)","i");
@@ -120,6 +122,13 @@ function resolveObjective(input,objective,plan) {
   return objective;
 }
 
+// A quoted name in a spelling question is an option, not an instruction to
+// perform an exact search. A second, explicit investigation still wins.
+function nameQuestion(request) {
+  if (/(?:写|念|拼|读)(?:对了?吗|错了?吗|什么|的对吗)|哪个字|哪个是对的/.test(request)) return true;
+  return /(?:叫|名叫|名字|名称|原名|全称|称呼|写作|读作|写成|拼成|笔名|网名|用字|拼写|写法|读音).{0,32}(?:还是|是啥|什么|哪个|哪一|哪种|怎么|正确|对吗|对不对)|(?:哪个|哪种|怎么|如何).{0,10}(?:拼写|写法|写的|称呼|读音|名字|叫法)|(?:怎么|如何)(?:写|拼|念|读)[的呢啊吗么?。]*$/.test(request);
+}
+const explicitWork=/扩线|查新|追查|打捞|同款|变体|精准搜|精确搜|搜(?:索)?原(?:话|句)|逐字|完整原句|(?:查|找|搜|核实|核对|采集|提供|给出|定位|寻找).{0,22}(?:样本|原帖|案例|作品|帖子|线索|话术|评论|留言|视频|配图|传播|转载|证据|链接)|(?:还有|其他|同类|类似|相似|别的|新增).{0,6}(?:样本|案例|作品|帖子|线索|话术|评论|视频|表达|说法)|(?:传播|流传|跟风|仿效|复用).{0,12}(?:样本|情况|实例|作品|话术)/;
 function searchIntent(text,request,selected,input) {
   // A single quoted phrase plus an explicit question about *reuse* is a
   // lookup even without the verb 搜. Don't infer a target from the quotation
@@ -146,6 +155,8 @@ function searchIntent(text,request,selected,input) {
       (input?.useBrowserReport===true && input.browserCandidates?.length && contextualRequest(request) &&
         /继续|追查|扩线|接着/.test(request) && !directTrace.test(request)))
     return {intent:"explore"};
+  if (!reuse && !expanding && !trace.test(request) && !explicitWork.test(request) && nameQuestion(request))
+    return {intent:"other"};
   if ((lookup.test(request) || reuse) && !negative.test(request) &&
       !/https?:\/\/|(?:截图|图片|照片|链接).{0,8}(?:核对|溯源|查找|原帖)/i.test(text)) {
     const fromSeed = /(?:用|拿|按|根据|以|这条|所选).{0,25}(?:原话|原句|原文|文案|这句话)/u.test(request) &&
@@ -200,6 +211,33 @@ function classify(input,selected) {
   const result=searchIntent(text,request,selected,input);
   if (result.intent==="trace" && sourcePlatform) result.sourcePlatform=sourcePlatform;
   return result;
+}
+
+// Only plain conversation may bypass the catalog. Keep the off-line choice
+// separate: an ordinary question can ask for either local help or a web check.
+function canQuestion(input,objective=classify(input)) {
+  if (input.question===false || input.autoSearch!==true || !["other","analysis"].includes(objective?.intent) || objective.decision ||
+      input.continuation || input.continueRunId || input.stationReview || input.useBrowserReport ||
+      input.browserEvidence?.length || input.browserCandidates?.length || input.images?.length ||
+      input.clueIds?.length || mentionedClues(input.text).length || /https?:\/\//i.test(input.text) ||
+      protectedMaterial(input.text)) return false;
+  const request=requestText(input.text);
+  if (/(?:还是|是否|是不是|哪个|哪一|算不算)/.test(request) &&
+      (siteLookup.test(request) || /同源|(?:同一|相同|不同|独立)(?:个|条|的)?(?:事件|作品|样本)|原作|转载|转发|转帖|搬运|样本|截图|原文/.test(request))) return false;
+  return !!request && !explicitWork.test(request) && !directTrace.test(request) &&
+    !/知识库|内部(?:档案|材料|报告|资料)|档案库|案例库|查档|目录|收录|交回|建组|上报|报送|(?:以往|历史|过去|之前|以前).{0,14}(?:报告|样本|查过|报过|案例|记录|材料)/.test(request);
+}
+function isQuestion(input,history=[]) {
+  if (!canQuestion(input)) return false;
+  const request=requestText(input.text);
+  if (nameQuestion(request) || /(?:是|叫|写作|写成|用|念|读).{0,40}还是/.test(request) ||
+      (extractQuotes(input.text).length>=2 && /还是|哪个对|哪一个/.test(request))) return true;
+  if (/^(?:你好|您好|哈啰|哈喽|早上好|晚上好|在吗|谢谢|多谢|再见|hello|hi)[!。?呀啊]*$/i.test(request) ||
+      /谁是|是谁|叫什么|哪[个一]字|什么|哪一?年|何时|哪里人|哪天|多少|几[年月日点个]|拼音|拼写|错别字|读作|怎么(?:念|算|做)|缩写|英文名|全称|天气|为何|为什么/.test(request) ||
+      /^(?:请|麻烦|帮我|给我|能否|可以|你能|能不能|再|先|简单|详细)*(?:解释|翻译|改写|润色|写|拟|起草|介绍|计算|教我|推荐)|(?:翻译|翻|译|改|换|精简|缩减)(?:成|为)(?:更|自然|地道|正式|简洁|口语|化|的)*(?:中[文英]|英[文语]|日语|一句|一段|短文)/.test(request)) return true;
+  return Array.isArray(history) && history.at(-1)?.question===true &&
+    !/^(?:继续|接着|顺着).{0,8}(?:找|查|搜|挖)|追踪|其他平台/.test(request) &&
+    /[?？]|呢|吗|那|刚才|前者|后者|具体|为什么|确认|解释|再说|继续|接着|说下去|简短|精简|展开|重说|详细|简洁|说清楚|翻译|口语|书面|通俗|自然|正式|简练|简明|委婉|直白|短[点些一]|只保留|去掉第/.test(request);
 }
 
 const allowed = new Set(["exact","covers","comments","visuals","cross","source"]);
@@ -264,5 +302,5 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
+module.exports = {classify, canQuestion, isQuestion, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
   requestText, soundtrackSkills};

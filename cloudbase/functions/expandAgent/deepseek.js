@@ -14,7 +14,7 @@ async function structured({ post, model, task, instructions, data, images = [], 
     // Reasoning shares the output cap. Multi-page assessments can otherwise
     // spend all 4800 tokens before emitting the first structured finding.
     model, instructions, max_output_tokens: tokens,
-    reasoning: { effort: images.length || task === "assess" || task === "screen_pair" ? "none" : "low" },
+    reasoning: { effort: images.length || task === "assess" || task === "screen_pair" || task === "answer_question" ? "none" : "low" },
     text: { format: { type: "json_schema", name: task, schema } },
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },
@@ -31,13 +31,18 @@ async function structured({ post, model, task, instructions, data, images = [], 
       !message.content.length || message.content.some(p => p?.type !== "output_text" || typeof p.text !== "string")) {
     throw new Error("DeepSeek 未完成本次请求");
   }
+  const conversation=task==="answer_question" || (task==="plan" && schema.properties?.summary &&
+    schema.properties?.needsSearch && schema.properties?.queries && schema.required?.length===3);
   let result;
-  try { result = JSON.parse(message.content.map(p => p.text).join("")); } catch { /* No raw provider text in errors. */ }
+  const raw=message.content.map(p=>p.text).join("").trim();
+  // Accept one complete JSON envelope, never arbitrary prose or a partial object.
+  const wrapped=conversation && /^```(?:json)?\s*([{][\s\S]*[}])\s*```$/i.exec(raw);
+  try { result = JSON.parse(wrapped ? wrapped[1] : raw); } catch { /* No raw provider text in errors. */ }
   if (!result || typeof result !== "object" || Array.isArray(result)) {
     // Never use a refusal, an incomplete tool call or an untrusted message as
     // retry permission. A completed assessment with broken JSON can be split.
     const error=new Error("DeepSeek 返回格式无效");
-    if (task==="assess") error.code="MODEL_FORMAT";
+    if (task==="assess" || conversation) error.code="MODEL_FORMAT";
     throw error;
   }
   return result;

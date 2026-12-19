@@ -119,3 +119,19 @@ test("text export reads all pages and includes source status without fetching im
   assert.deepEqual(p.events("get").map(e=>e.before),[undefined,2]);
   assert.equal(p.events("attachments").length,0);
 });
+
+test("导出普通查证答复时保留正文与可核对的引用，忽略业务过程和无效链接",async()=>{
+  const p=await setup(e=>e.action==="get"?{ok:true,thread:a,messages:[
+    {role:"member",text:"展览开放到几点？"},
+    {role:"reply",question:true,synthesized:true,discovery:false,text:"下午五点闭馆。",
+      citations:[{title:"馆方公告",url:"https://museum.test/open"},{url:"javascript:alert(1)"}],
+      checks:[{stage:"search",query:"过程信息",status:"hit"}],sources:[],body:"旧版文本"}
+  ]}:null);
+  let file;
+  p.ctx.Blob=Blob;p.ctx.URL=class extends URL {static createObjectURL(v){file=v;return "blob:test";}};
+  p.ctx.document.createElement=()=>({click(){}});
+  p.manage("export",key(a));await tick();
+  const saved=await file.text();
+  assert.match(saved,/展览开放到几点？.*下午五点闭馆。.*来源.*馆方公告.*https:\/\/museum.test\/open/s);
+  assert.doesNotMatch(saved,/过程信息|javascript:|旧版文本|待复核/);
+});

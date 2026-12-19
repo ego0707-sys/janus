@@ -313,7 +313,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
         if (explicit && !reviewable(parent, input.sourceIndex)) return denied;
         if (input.stationReview && !stationContext(input,parent)) return {ok:false,error:"browser_unavailable"};
         if (input.useBrowserReport && !canUseReport(input,parent)) return {ok:false,error:"browser_unavailable"};
-        if (!local && !parent.historyOnly && !parent.reply.historyOnly && (parent.reply.decision || ((explicit || follow) &&
+        // A fact check may have used the web. It remains chat history, not
+        // a saved discovery task to inherit on “继续” or “换个说法”.
+        if (!local && !parent.historyOnly && !parent.reply.historyOnly && !parent.reply.question && (parent.reply.decision || ((explicit || follow) &&
             (parent.reply.needsSearch || parent.input.clueIds.length || parent.parts || parent.rootId)))) {
           link.parentId = parent.id;
           link.rootId = parent.rootId || parent.id;
@@ -537,7 +539,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       if (t?.uid !== uid || (t.status !== "queued" && !expired(t, now()))) return null;
       const stale = t.status === "running";
       const token = randomUUID();
-      await ref.update({ status:"running", progress:"正在读取线索和调查经验", activity:[], token, leaseUntil:now() + 260000 });
+      await ref.update({ status:"running", progress:"正在阅读你的问题…", activity:[], token, leaseUntil:now() + 260000 });
       return { ...t, token, stale, activity:[] };
     });
   }

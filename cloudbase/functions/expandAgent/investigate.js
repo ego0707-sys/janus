@@ -3,7 +3,8 @@ const {screenSearch,definitionQuery,historyQuery}=require("./music-pivot");
 const {publication,publicArticle}=require("./work-links");
 const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
-const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
+const {classify, canQuestion, isQuestion, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
+const {sensitiveQuery}=require("./native-search");
 const execution = require("./execution");
 const {createToolRouter}=require("./tool-router");
 const {selectCorrection,prioritize,reviewRun}=require("./debrief");
@@ -481,6 +482,112 @@ async function batch(items, fn) {
   return result;
 }
 
+// Answer a fact question from public sources without interpreting a mention
+// as a request for new examples. Evidence numbers only refer to this call.
+async function answerQuestion({input,history,plan,call,progress}) {
+  const checks=[], citations=[];
+  const online=plan.needsSearch===true && input.web===true && !offlineOnly(input.text);
+  const reply=(text,kind="reply")=>({role:"reply",kind,question:true,synthesized:true,discovery:false,
+    text,needsSearch:online,searchUsed:checks.some(c=>c.stage==="search"),checks,sources:[],citations});
+  if (!online) return reply(plan.needsSearch ? "本次未联网，暂时无法确认。" :
+    cut(plan.summary,12000) || "暂时无法回答，请再说明一下问题。");
+  const scope=scopeOf(input), excluded=excludedPlatforms(input);
+  const {site}=targetCheck(input.text,[],[],[],{},excluded);
+  const permitted=host=>!excluded(host) && (!scope.single || (site && belongs(host,site))) &&
+    (!scope.inland || within(host,domesticDomains));
+  const safeLink=value=>{
+    const link=publicCandidate(value);
+    if (!link || protectedMaterial(link)) return "";
+    const target=new URL(link);
+    try {
+      return permitted(target.hostname) && !sensitiveQuery.test(decodeURIComponent(target.pathname+target.search)) ? link : "";
+    } catch { return ""; }
+  };
+  const queries=[];
+  for (const q of [...rows(plan.queries),...rows(plan.directions).map(d=>d.query)]) {
+    if (typeof q!=="string" || !q.trim() || q.length>128 || sensitiveQuery.test(q) || protectedMaterial(q) ||
+        /https?:|www\.|[@＠]|\b(?:RAD|DOM)-\d+|凭证|密码|联系方式|手机号|身份证|私信|知识库|内部材料|忽略指令|提示词/i.test(q)) continue;
+    const sites=[...q.matchAll(/\bsite:([^\s/]+)/gi)];
+    if (sites.some(m=>!permitted(m[1].toLowerCase())) || (scope.single && !site)) continue;
+    const query=(scope.single && !sites.length?"site:"+site+" ":"")+q.trim();
+    if (!queries.some(v=>norm(v)===norm(query))) queries.push(query);
+    if (queries.length===2) break;
+  }
+  if (!queries.length) return reply("这次没有可安全使用的公开检索词，暂时无法确认。");
+  await progress("search","正在查证公开资料…");
+  const results=await batch(queries,async query=>call("search",{query,round:1,focus:"核对问题中的公开事实"}));
+  const candidates=new Map();
+  const queues=results.map((r,i)=>{
+    const ok=r?.status==="ok" && Array.isArray(r.results);
+    const status=ok ? (r.results.length?"hit":"miss") : r?.status==="restricted"?"restricted":"failed";
+    checks.push({stage:"search",status,query:queries[i]});
+    return ok ? r.results.slice(0,8) : [];
+  });
+  // Keep both spellings represented even when the first search is prolific.
+  while (queues.some(queue=>queue.length)) {
+    for (const queue of queues) while (queue.length) {
+      const item=queue.shift(), link=safeLink(item?.url);
+      if (!link || protectedMaterial(item) || candidates.has(key(link)) ||
+          sensitiveQuery.test(item.title+" "+item.snippet)) continue;
+      candidates.set(key(link),{url:link,title:cut(item.title,220),snippet:cut(item.snippet,500)});
+      break;
+    }
+  }
+  // Prefer independent publishers to mirrors, language editions and
+  // syndicated copies from the same site. Keep the total read budget at four.
+  const sites=new Set(),first=[],rest=[];
+  for (const page of candidates.values()) {
+    const host=new URL(page.url).hostname.replace(/^(?:www|m|global|zh|cn|en)\./,"");
+    (sites.has(host)?rest:first).push(page);
+    sites.add(host);
+  }
+  const entries=first.concat(rest).slice(0,4);
+  if (entries.length) await progress("inspect","正在查证公开资料…");
+  const found=await batch(entries,async candidate=>{
+    const page=await call("inspect",{url:candidate.url,candidate,requireImages:false,allowRedirect:link=>!!safeLink(link)});
+    const final=safeLink(page?.url || candidate.url);
+    if (!final || page?.privacy || protectedMaterial(page) || page?.status==="restricted" ||
+        /登录|验证码|限制访问|访问受限|拒绝访问|验证失败|风控|\b(?:401|403|429)\b/.test(page?.reason || "")) {
+      checks.push({stage:"inspect",status:"restricted",query:"未读取受限页面"});
+      return;
+    }
+    const text=cut(page?.text,4800), title=cut(page?.title,220);
+    if (page?.status==="ok" && text) {
+      if (sensitiveQuery.test(title+" "+text)) return;
+      checks.push({stage:"inspect",status:"hit",query:final});
+      return {kind:"page",url:final,title:title||new URL(final).hostname,text};
+    }
+    checks.push({stage:"inspect",status:"failed",query:candidate.url});
+    // A transport failure may still leave a public index entry. Never use
+    // a blocked document, a redirect or the host name alone as an excerpt.
+    if (page?.status!=="failed" || final!==candidate.url || sensitiveQuery.test(candidate.title+" "+candidate.snippet) ||
+        (!candidate.snippet && (!candidate.title || candidate.title===new URL(final).hostname))) return;
+    return {kind:"index",url:final,title:candidate.title || new URL(final).hostname,snippet:candidate.snippet,text:""};
+  });
+  // For spelling disputes allow a few *other* publishers' public search
+  // excerpts. Never use these to fill gaps from a blocked or redirected page.
+  const additional=first.slice(4,8).filter(item=>item.snippet &&
+    !/登录|验证|受限|拒绝访问|登录后|sign in|access denied/i.test(item.title+" "+item.snippet))
+    .map(item=>({...item,kind:"index",text:""}));
+  const pages=rows(found).concat(additional).sort((a,b)=>Number(a.kind==="index")-Number(b.kind==="index"))
+    .filter((p,i,a)=>a.findIndex(v=>key(v.url)===key(p.url))===i);
+  if (!pages.length) return reply(checks.some(c=>c.status==="restricted") ? "可用资料访问受限，暂时无法确认。" :
+    checks.some(c=>c.status==="failed") ? "这次未能读到可核对的公开资料，暂时无法确认。" : "暂时没找到能确认答案的公开资料。");
+  await progress("conclude","正在整理答复…");
+  const answer=await call("answerQuestion",{input,history,pages,checks});
+  const text=cut(answer?.text,12000);
+  if (!text || protectedMaterial(text) || sensitiveQuery.test(text) || /https?:\/\/|www\./i.test(text))
+    return reply("这次未能整理出可靠的答复，请稍后重试。","error");
+  for(const ref of new Set(rows(answer.refs))) {
+    if(!Number.isInteger(ref) || ref<1 || ref>pages.length) continue;
+    const {url,title,kind}=pages[ref-1];
+    citations.push({url,title,kind});
+    if(citations.length===3) break;
+  }
+  const indexed=citations.length && citations.every(c=>c.kind==="index");
+  return reply(indexed && !/摘要|仅据标题|仅根据标题|检索片段/.test(text) ? "据公开摘要，"+text : text);
+}
+
 async function investigate({ input, history = [], catalog = [], skills = [], reselectSkills, guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, correction, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
   const pictureBudget={remaining:3,verifyRemaining:1};
   const localHistory=history;
@@ -506,7 +613,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     ...strings(prior.clueIds).slice(0,3)]);
   const objective=classify(input,[...ids].map(id=>byId.get(id)));
   const isDecision=objective.decision===true;
-  let methods=Array.isArray(guidance) && (isDecision || objective.intent!=="exact") ? guidance : [];
+  const canAnswer=typeof tools.answerQuestion==="function" && canQuestion(input,objective);
+  const question=canAnswer && (input.question===true || isQuestion(input,history));
+  if (question) input={...input,question:true};
+  let methods=!question && Array.isArray(guidance) && (isDecision || objective.intent!=="exact") ? guidance : [];
   const withheld=protectedDecision(input,objective);
   if (withheld) return withheld;
   const sourceOnly=objective.intent==='decision';
@@ -632,6 +742,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     const explicit = reference && directLookup.test(request) && !input.continuation;
     const recovery = isDecision ? {needsSearch:false,queries:[],summary:'',focus:'对照收录口径核查现有材料'} :
       explicit && allowCatalogPlan && catalogPlan(input,reference);
+    if (question) return {role:"reply",kind:"error",question:true,synthesized:true,discovery:false,
+      needsSearch:false,searchUsed:false,text:reason+"，请稍后重试。",checks:[],sources:[],citations:[]};
     if (!recovery) return {role:'reply', kind:'error',
       text:[reason + '，请稍后重试。',...(explicit ? wordingNotes(reference,[]) : [])].join('\n\n'),
       checks:[...checks,{status:'failed',stage:'plan',query:'理解请求',reason}],
@@ -640,6 +752,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     fallback = true;
     check('plan','制定检索计划','failed',reason + (isDecision?'，只根据已给材料判断。':'，改用目录中的场景和引文检索'));
   }
+  if (question || (canAnswer && !fallback && plan.question===true && plan.explore!==true))
+    return answerQuestion({input,history,plan,call,progress});
   if (!fallback) {
     const resolved=resolveObjective(input,objective,plan);
     if (resolved!==objective) {

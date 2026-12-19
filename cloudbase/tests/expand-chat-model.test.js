@@ -1,0 +1,121 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {database}=require("./memory-db");
+const {service}=require("../functions/expandAgent");
+const {createModelTools}=require("../functions/expandAgent/models");
+const env={DEEPSEEK_API_KEY:"fixture",EXPAND_STREAM:"0"};
+const name="那家独立书店，是叫“海湾书局”还是“海弯书局”？";
+const url="https://example.org/report";
+const page={title:"新店开业",url,text:"独立书店海湾书局正式开业。"};
+const output=value=>({ok:true,json:async()=>({status:"completed",output:[
+  {type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}
+]})});
+
+test("普通问答从提交到恢复不依赖目录或经验，联网查证和离线追问共用上下文",async()=>{
+  const seen=[],dependencies=[];
+  const fetch=async (endpoint,options)=>{
+    const body=JSON.parse(options.body);
+    if (endpoint.endsWith("/tools/search")) {
+      seen.push(["search",body.query]);
+      return {ok:true,json:async()=>({results:[page]})};
+    }
+    const task=body.text.format.name,data=JSON.parse(body.input[0].content[0].text);
+    seen.push([task,data]);
+    if (task==="answer_question")
+      return output({text:"叫海湾书局，写作“湾”。",citations:[{ref:"1",quote:"海湾书局"}]});
+    return output(data.web?{needsSearch:true,summary:"",queries:["独立书店 新店开业"]}:
+      {needsSearch:false,summary:"海湾书局",queries:[]});
+  };
+  const api=service({db:database(),env,load:async()=>{dependencies.push("catalog");throw Error()},
+    skills:async()=>{dependencies.push("skills");throw Error()},modelTools:o=>createModelTools({...o,fetch}),
+    inspector:()=>async()=>({...page,status:"ok"})});
+  const send=e=>api.dispatch("owner",e);
+  let threadId;
+  for (const [i,text] of [name,"不用联网，再说一次刚才的全名。"].entries()){
+    const sub=await send({action:"submit",model:"deepseek",searchWeb:"auto",threadId,
+      requestId:"conversation-round-"+i,text});
+    assert.ok(sub.ok);threadId=sub.thread.id;
+    const run=await send({action:"execute",threadId});
+    const saved=await send({action:"get",threadId});
+    assert.deepEqual(run.messages,saved.messages);
+    const reply=saved.messages.at(-1);
+    assert.equal(reply.kind,"reply");
+    assert.equal(reply.question,true);
+    assert.equal(reply.discovery,false);
+    assert.match(reply.text,/海湾书局/);
+    assert.deepEqual(reply.citations,i?[]:[{url,title:page.title,kind:"page"}]);
+    assert.equal(reply.stats,undefined);
+    assert.equal(reply.historyRef,undefined);
+  }
+  assert.equal((await api.dispatch("another",{action:"get",threadId})).ok,false);
+  assert.deepEqual(dependencies,[]);
+  assert.deepEqual(seen.map(item=>item[0]),["plan","search","answer_question","plan"]);
+  assert.deepEqual(Object.keys(seen[0][1]).sort(),["history","text","web"]);
+  assert.equal(seen[2][1].evidence[0].url,undefined);
+  assert.deepEqual(seen[3][1].history.map(m=>m.text),[name,"叫海湾书局，写作“湾”。"]);
+});
+
+test("不从往轮调查带入上下文，不采纳伪造引用、错误编号或模型提供的网址",async()=>{
+  const pages=[page],input={text:name,web:true};
+  const history=[{role:"member",text:"旧问题"},{role:"reply",discovery:true,text:"上一轮调查"}];
+  for(const answer of [
+    {text:"叫海弯书局",citations:[{ref:1,quote:"海弯书局"}]},
+    {text:"叫海湾书局",citations:[{ref:"01",quote:"海湾书局"},{ref:3,quote:"海湾书局"}]},
+    {text:"https://example.net",citations:[{ref:1,quote:"海湾书局"}]}
+  ]) {
+    let payload;
+    const t=createModelTools({model:"deepseek",env,fetch:async(_,options)=>{
+      payload=JSON.parse(JSON.parse(options.body).input[0].content[0].text);
+      return output(answer);
+    }});
+    const result=await t.answerQuestion({pages,input,history});
+    assert.deepEqual(payload.history,[]);
+    assert.deepEqual(result.refs,[]);
+    assert.match(result.text,/不能确定/);
+  }
+});
+
+test("仅对已完成但格式无效的回答重试一次，不重搜、不携带错误正文，限流和拒答不重试",async()=>{
+  const input={text:name,web:true};
+  for (const mode of ["repair","broken","busy","refusal"]) {
+    const calls=[];
+    const t=createModelTools({model:"deepseek",env,fetch:async(_,options)=>{
+      const body=JSON.parse(options.body);
+      calls.push(body);
+      if (mode==="busy") return {ok:false,status:429};
+      if (mode==="refusal") return {ok:true,json:async()=>({status:"completed",output:[
+        {type:"message",role:"assistant",content:[{type:"refusal",refusal:"declined"}]}]})};
+      if (calls.length===1 || mode==="broken") return {ok:true,json:async()=>({status:"completed",output:[
+        {type:"message",role:"assistant",content:[{type:"output_text",text:'{"text":"broken-body"'}]}]})};
+      return output({text:"海湾书局",citations:[{ref:1,quote:"海湾书局"}]});
+    }});
+    const answer=t.answerQuestion({input,pages:[page]});
+    if (mode==="repair") assert.deepEqual(await answer,{text:"海湾书局",refs:[1]});
+    else await assert.rejects(answer);
+    assert.equal(calls.length,["repair","broken"].includes(mode)?2:1);
+    assert.ok(calls.every(c=>c.text.format.name==="answer_question"));
+    assert.doesNotMatch(JSON.stringify(calls),/broken-body/);
+    if (calls.length>1) assert.deepEqual(calls[0].input,calls[1].input);
+  }
+});
+
+test("离线短答遵守上一轮上下文，格式错误后仍禁止搜索，允许单个完整 JSON 代码块",async()=>{
+  const calls=[];
+  const t=createModelTools({model:"deepseek",env,fetch:async(_,options)=>{
+    calls.push(JSON.parse(options.body));
+    const text=calls.length===1?'{"needsSearch":true,"queries":["never search this"]':
+      '\x60\x60\x60json\n{"needsSearch":false,"summary":"湾","queries":[]}\n\x60\x60\x60';
+    return {ok:true,json:async()=>({status:"completed",output:[
+      {type:"message",role:"assistant",content:[{type:"output_text",text}]}]})};
+  }});
+  const r=await t.plan({input:{text:"只回答刚才名字的第二个字，不用联网。",web:false,
+      question:true,autoSearch:true,images:[],clueIds:[]},
+    history:[{role:"reply",question:true,text:"海湾书局"}]});
+  assert.equal(r.summary,"湾");
+  assert.equal(r.needsSearch,false);
+  assert.deepEqual(r.queries,[]);
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[1].input,calls[0].input);
+  assert.doesNotMatch(JSON.stringify(calls[1]),/never search this/);
+});
