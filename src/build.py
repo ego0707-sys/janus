@@ -11,6 +11,7 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 
 from PIL import Image
 
@@ -1386,6 +1387,85 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
     return out_tags, out_points, data
 
 
+# 口径：境外回查线索的【平台】(sourcePlatform) = 境外发现平台；【回查平台】(reviewPlatforms) = 境内待回查平台。
+OVERSEAS_PLATFORM_HOSTS: dict[str, tuple[str, ...]] = {
+    "X": ("x.com", "twitter.com"),
+    "Reddit": ("reddit.com", "redd.it", "safereddit.com"),
+    "Threads": ("threads.net", "threads.com"),
+    "Telegram": ("t.me", "telegram.me", "telegram.org"),
+    "YouTube": ("youtube.com", "youtu.be"),
+    "Facebook": ("facebook.com", "fb.com", "fb.watch"),
+    "Instagram": ("instagram.com",),
+    "Discord": ("discord.com", "discord.gg"),
+}
+
+
+def overseas_platform_for_url(url: str) -> str | None:
+    """Map an overseas post URL host to its platform name, or None if unknown."""
+    try:
+        host = (urlparse(str(url or "").strip()).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return None
+    if not host:
+        return None
+    for name, hosts in OVERSEAS_PLATFORM_HOSTS.items():
+        for h in hosts:
+            if host == h or host.endswith("." + h):
+                return name
+    return None
+
+
+def assert_overseas_source_platforms(raw_clues: list[dict]) -> None:
+    """校验 A：境外回查线索（path != domestic）的 sourcePlatform 必须是合法境外平台，且与原帖链接域名一致。"""
+    problems: list[str] = []
+    for raw in raw_clues:
+        if normalize_ledger_path(raw.get("path")) == "domestic":
+            continue
+        cid = raw.get("id")
+        sp = str(raw.get("sourcePlatform") or "").strip()
+        links = raw.get("links") or []
+        url = str((links[0] or {}).get("href") or "").strip() if links else ""
+        if sp not in OVERSEAS_PLATFORM_HOSTS:
+            problems.append(
+                f"{cid}: sourcePlatform={sp!r} 不是合法境外平台（不得为境内平台或「待核」）；原帖 {url or '(无链接)'}"
+            )
+            continue
+        if not url:
+            problems.append(f"{cid}: sourcePlatform={sp!r} 但缺少原帖链接，无法核对境外平台")
+            continue
+        expected = overseas_platform_for_url(url)
+        if expected is None:
+            problems.append(f"{cid}: sourcePlatform={sp!r}，原帖链接域名不是已知境外平台：{url}")
+        elif expected != sp:
+            problems.append(f"{cid}: sourcePlatform={sp!r} 与原帖链接域名不符（应为 {expected}）：{url}")
+    if problems:
+        raise SystemExit(
+            "境外线索【平台】字段校验失败（【平台】须为境外发现平台，并与原帖链接域名一致）：\n  "
+            + "\n  ".join(problems)
+        )
+
+
+def domestic_id_redirect_map(template_text: str) -> dict[str, str]:
+    m = re.search(r"const\s+DOMESTIC_ID_REDIRECT\s*=\s*\{(.*?)\}\s*;", template_text, re.S)
+    if not m:
+        raise SystemExit("src/template.html 中未找到 DOMESTIC_ID_REDIRECT 映射表")
+    body = re.sub(r"//[^\n]*", "", m.group(1))
+    pairs = re.findall(r'''["']([^"']+)["']\s*:\s*["']([^"']+)["']''', body)
+    return dict(pairs)
+
+
+def assert_no_redirect_collision(raw_clues: list[dict], template_text: str) -> None:
+    """校验 B：DOMESTIC_ID_REDIRECT 的旧号键不得与当前任何活跃线索 id 重合。"""
+    redirect = domestic_id_redirect_map(template_text)
+    active = {str(c.get("id")) for c in raw_clues}
+    clash = sorted(k for k in redirect if k in active)
+    if clash:
+        detail = ", ".join(f"{k}->{redirect[k]}" for k in clash)
+        raise SystemExit(
+            f"DOMESTIC_ID_REDIRECT 与活跃线索编号撞号 {len(clash)} 个：{detail}"
+        )
+
+
 def keep_update_requested() -> bool:
     if "--keep-update" in sys.argv:
         return True
@@ -1430,6 +1510,8 @@ def main():
     raw_data = json.loads(RAW.read_text(encoding="utf-8"))
     raw_clues = raw_data["clues"]
     meta_in = raw_data["meta"]
+    assert_overseas_source_platforms(raw_clues)
+    assert_no_redirect_collision(raw_clues, TEMPLATE.read_text(encoding="utf-8"))
     previous = load_previous_clues()
     risk_tags, risk_points, _risk_meta = load_risk_tags()
     raw_ids = {c["id"] for c in raw_clues}
