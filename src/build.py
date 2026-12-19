@@ -1273,6 +1273,60 @@ def sort_domain_tags(tags: list[str]) -> list[str]:
     return [name for name in DOMAIN_TAGS if name in tags]
 
 
+RISK_POINT_HEAT_RE = re.compile(
+    r"\d[\d.,]*\s*[万千]?\s*(?:个|条|次|人)?\s*\+?\s*"
+    r"(?:赞|点赞|评论|条评|评(?![论估价测分])|回答|答(?![案复])|关注|阅读|浏览|播放|转发|收藏|粉|人付款|付款)"
+    r"|(?:万赞|千赞|点赞数|评论数|阅读量|浏览量|播放量|转发量|收藏量|付款人数|万粉|千粉)"
+    r"|热搜(?:榜)?第?\s*\d+"
+    r"|(?:热度|指数)\s*(?:超|达|破)?\s*\d"
+    r"|\d[\d.,]*\s*[万千]?\s*(?:热度|指数)"
+)
+RISK_POINT_TITLE_OVERLAP = 0.80
+
+
+def _rp_norm(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text or "")
+
+
+def _rp_bigrams(text: str) -> set[str]:
+    return {text[i : i + 2] for i in range(len(text) - 1)} if len(text) > 1 else {text}
+
+
+def warn_risk_points(clues: list[dict]) -> int:
+    """Soft checks for the single risk point: title overlap and heat numbers.
+
+    Warnings go to stderr and never stop the build.
+    """
+    warned = 0
+    for clue in clues:
+        cid = clue.get("id", "")
+        title = clue.get("title") or ""
+        for point in clue.get("riskPoints") or []:
+            heat = RISK_POINT_HEAT_RE.search(point)
+            if heat:
+                warned += 1
+                print(
+                    f"warning: riskPoints for {cid} contains heat figure {heat.group()!r}: {point}",
+                    file=sys.stderr,
+                )
+            a, b = _rp_norm(point), _rp_norm(title)
+            if not a or not b:
+                continue
+            ga = _rp_bigrams(a)
+            ratio = len(ga & _rp_bigrams(b)) / len(ga)
+            contained = (len(a) >= 6 and a in b) or (len(b) >= 6 and b in a)
+            if contained or ratio >= RISK_POINT_TITLE_OVERLAP:
+                warned += 1
+                why = "substring" if contained else f"bigram overlap {ratio:.2f} >= {RISK_POINT_TITLE_OVERLAP:.2f}"
+                print(
+                    f"warning: riskPoints for {cid} closely overlaps title ({why}): "
+                    f"title={title!r} point={point!r}",
+                    file=sys.stderr,
+                )
+    print(f"riskPoints soft checks: {warned} warning(s) across {len(clues)} clues", file=sys.stderr)
+    return warned
+
+
 def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
     """Public fields: domainTags (0–n locked names) and riskPoints."""
     data = json.loads(RISK_TAGS.read_text(encoding="utf-8"))
@@ -1317,8 +1371,11 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
         for bad in FORBIDDEN_TAG_TERMS:
             if bad in blob:
                 raise SystemExit(f"forbidden term {bad!r} in tags/points for {cid}")
-        if len(points) > 6:
-            raise SystemExit(f"riskPoints too many for {cid}")
+        if len(points) != 1:
+            raise SystemExit(
+                f"riskPoints must be exactly 1 for {cid} (got {len(points)}); "
+                "每条线索的风险点须严格固定为 1 条"
+            )
         out_tags[cid] = cleaned
         out_points[cid] = points
     return out_tags, out_points, data
@@ -1867,6 +1924,7 @@ def main():
         return int(m.group(1)) if m else 0
 
     clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)
+    warn_risk_points(clues)
     assert_ledger_extends(previous, clues)
 
     # meta
