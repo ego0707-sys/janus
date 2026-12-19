@@ -125,9 +125,23 @@ async function read(ref) {
   return rest;
 }
 
+// An ephemeral activity trail is made only from server operation names.
+// Never echo prompts, links, model drafts or model reasoning into this list.
+function operation(message) {
+  if (/^正在(?:阅读|理解|读取线索|重新核对调查计划)/.test(message)) return "plan";
+  if (/^正在(?:搜索|换一组|按首轮|沿原页|检查还有)/.test(message)) return "search";
+  if (/^正在深度检索/.test(message)) return "research";
+  if (/^正在交叉核对/.test(message)) return "read";
+  if (/^正在(?:读取提供的原页|核查原页|核对 \d+ 个公开页面)/.test(message)) return "inspect";
+  if (/^正在查阅历史/.test(message)) return "archive";
+  if (/^正在逐张/.test(message)) return "images";
+  if (/^正在(?:比对|核对材料)/.test(message)) return "assess";
+  if (/^正在(?:回答|根据核实)/.test(message)) return "compose";
+}
 function view(t) {
   const { id, title, status, model, progress, updatedAtMs } = t;
-  return { id, title, status, model, progress, updatedAtMs };
+  return { id, title, status, model, progress, updatedAtMs,
+    ...(status==="running" && Array.isArray(t.activity) && t.activity.length ? {activity:t.activity.slice(-4)} : {}) };
 }
 
 function messages(runs, present, recover) {
@@ -509,14 +523,17 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       if (t?.uid !== uid || (t.status !== "queued" && !expired(t, now()))) return null;
       const stale = t.status === "running";
       const token = randomUUID();
-      await ref.update({ status:"running", progress:"正在读取线索和调查经验", token, leaseUntil:now() + 260000 });
-      return { ...t, token, stale };
+      await ref.update({ status:"running", progress:"正在读取线索和调查经验", activity:[], token, leaseUntil:now() + 260000 });
+      return { ...t, token, stale, activity:[] };
     });
   }
   async function progress(job, message, preview = "") {
     const { id, uid, token } = job;
+    const step=operation(message);
+    if (step && job.activity?.at(-1)!==step)
+      job.activity=[...(job.activity || []).slice(-3),step];
     await db.collection("expand_threads").where({ _id:id, uid, token, status:"running" })
-      .update({ progress:String(message).slice(0, 140), preview:preview.slice(0,12000) });
+      .update({ progress:String(message).slice(0, 140), activity:job.activity || [], preview:preview.slice(0,12000) });
   }
   async function finish(job, reply, {remember,key}={}) {
     const evidence = [];
@@ -612,7 +629,7 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       }
       await run.update(patch);
       await ref.update({ status:reply.kind === "error" ? "failed" : "done", updatedAtMs:at,
-        progress:"", preview:"", token:"", leaseUntil:0 });
+        progress:"", activity:[], preview:"", token:"", leaseUntil:0 });
       return true;
     });
     if(committed && !job.historyOnly && !reply.historyOnly && reply.kind==="reply" && reply.discovery)

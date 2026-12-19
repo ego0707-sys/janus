@@ -89,9 +89,9 @@ function packagedSkill(spec,skill) {
   return skill;
 }
 
-function supplementMethods(input,selected,team,entries,focus,overlap) {
+function supplementMethods(input,selected,team,entries,focus,overlap,objective) {
   if (!enabled.length || !input.autoSearch || !input.web || team.skills.length >= 5) return team;
-  const {intent,decision} = classify(input,selected);
+  const {intent,decision} = objective || classify(input,selected);
   const allowed = new Map();
   for (const id of enabled) {
     const spec = templates.get(id);
@@ -107,7 +107,7 @@ function supplementMethods(input,selected,team,entries,focus,overlap) {
   // as published experience. Required actions must survive as a complete set.
   const candidates = Array.from(allowed.values(),spec =>
     packagedSkill(spec,{name:spec.name,description:spec.stop,markdown:spec.step}));
-  const {methods} = selectMethods(input,selected,candidates,entries,focus,overlap);
+  const {methods} = selectMethods(input,selected,candidates,entries,focus,overlap,objective);
   const combined = {skills:[...team.skills],methods:[...team.methods]};
   const covered = new Set(team.methods.flatMap(m => m.actions));
   for (const method of methods) {

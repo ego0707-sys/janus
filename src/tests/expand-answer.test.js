@@ -51,7 +51,8 @@ test("only verified pages can render clickable citations in the answer, without 
   assert.doesNotMatch(main,/href="https:\/\/guess\.example/);
   assert.match(main,/<blockquote>.*引文.*<\/blockquote>/s);
   assert.match(main,/核实来源/);
-  assert.match(details,/待复核.*检索记录/s);
+  assert.match(details,/待复核.*待核实/s);
+  assert.doesNotMatch(p.transcript(),/检索记录|调查依据/);
 });
 
 test("未知进度文本和预览均不向对话输出内部计划，已知阶段只报告实际核查量",async()=>{

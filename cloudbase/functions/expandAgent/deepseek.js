@@ -1,6 +1,7 @@
 "use strict";
 
 const {imageSearch} = require("./native-search");
+const {deepResearch,readPublicUrl} = require("./deepseek-web");
 
 // https://api-docs.deepseek.com/zh-cn/api/create-response/
 // Planning and assessment are stateless. Only the separate search request can go online.
@@ -61,5 +62,5 @@ async function search({ post, query, discoverMusic=false }) {
   return { status: "ok", results: response.results };
 }
 
-const deepseek = { structured, search, imageSearch };
+const deepseek = { structured, search, imageSearch, deepResearch, readPublicUrl };
 module.exports = { deepseek };

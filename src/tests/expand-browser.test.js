@@ -150,7 +150,7 @@ test("public page image text remains a single pending excerpt with a reviewable 
   assert.doesNotMatch(p.transcript(),/核实来源|已核实原帖|抖音站内核查/);
 });
 
-test("the selected search mode, comment excerpts and decision history are scoped and escaped",async()=>{
+test("保留可复查的评论摘录，隐藏所选方法、方向和历史反馈",async()=>{
   const message={...answer,needsSearch:true,discovery:true,browserTask:{...task,mode:"explore"},
     investigation:{intent:"explore",goal:"不同表达",steps:[{action:"sample",reason:"不同来源的评论"},
       {action:"pivot",reason:"发现新表达",query:"<svg>",url,evidence:"评论摘录"}],
@@ -159,7 +159,8 @@ test("the selected search mode, comment excerpts and decision history are scoped
       {name:"未采用的做法",actions:["cross"],reason:"无效说明"}]},
     commentLeads:[{url,phrases:["<script>评论摘录"]}]};
   const p=await open({message});
-  assert.match(p.transcript(),/探索变体.*采用的方法.*先看回复.*抽查评论.*采纳了 1 次.*不同来源的评论.*转向.*&lt;svg&gt;.*未发现新信息/s);
+  assert.match(p.transcript(),/暂无已核实的新增样本/);
+  assert.doesNotMatch(p.transcript(),/探索变体|采用的方法|先看回复|抽查评论|采纳了 1 次|不同来源的评论|转向|&lt;svg&gt;|未发现新信息/);
   assert.match(p.transcript(),/原页评论摘录 · 关联待复核，不计新增.*&lt;script&gt;评论摘录/s);
   assert.doesNotMatch(p.transcript(),/无效说明|<script>评论摘录/);
   assert.equal(p.local.length,0);
@@ -195,10 +196,11 @@ test("覆盖数字与任务范围冲突或超过上限时不采用，旧报告�
   assert.doesNotMatch(page.transcript(),/一条可见评论|0 条评论|画面文字/);
 });
 
-test("复盘仅在折叠的调查记录展示，实际调整和下次建议分开并转义",async()=>{
+test("调查复盘和调整建议均不进入结果页",async()=>{
   const message={...answer,discovery:true,needsSearch:true,investigation:{intent:"explore",goal:"找新作品"},
     debrief:{summary:"没有可用候选<svg>",next:{reason:"考虑其他公开来源"},applied:{reason:"优先查公开原作"}}};
   const p=await open({message});
-  assert.match(p.transcript(),/<details class="ex-focus">[^]*?本轮复盘.*没有可用候选&lt;svg&gt;.*本轮调整 · 优先查公开原作.*建议下次 · 考虑其他公开来源.*?<\/details>/s);
+  assert.match(p.transcript(),/暂无已核实的新增样本/);
+  assert.doesNotMatch(p.transcript(),/ex-focus|本轮复盘|没有可用候选|本轮调整|优先查公开原作|建议下次|考虑其他公开来源/);
   assert.doesNotMatch(p.transcript(),/没有可用候选<svg>/);
 });

@@ -106,7 +106,13 @@ function canInferExplore(input,objective) {
       input.discovery!==true || input.web!==true || input.catalogUnavailable) return false;
   const text=String(input.text || "");
   const request=requestText(text);
-  return !offlineOnly(text) && hasSeed(input,text) && contextualRequest(request) && inquiry.test(request);
+  if (offlineOnly(text) || !hasSeed(input,text) || !contextualRequest(request)) return false;
+  // Conversational requests for evidence need not contain a search verb.
+  // This only asks the existing planner to distinguish a new investigation
+  // from a question about the supplied example. It never grants web access.
+  const evidenceQuestion=/(?:看|了解|知道|想问|确认|是否|有无|没有|哪里|哪儿|哪些|谁|多少|多不多)/.test(request) &&
+    /样本|案例|实例|例子|传播|流传|扩散|跟风|转发|复用|出现过|在用|仿效|模仿|其他地方|别处/.test(request);
+  return inquiry.test(request) || evidenceQuestion;
 }
 function resolveObjective(input,objective,plan) {
   if (plan?.needsSearch===true && plan.explore===true && canInferExplore(input,objective))

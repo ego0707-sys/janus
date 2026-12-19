@@ -133,15 +133,21 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         warnings.push({ status:"failed", query:"团队经验", reason:"未取到已确认的团队经验。" });
         return [];
       });
-      let selected;
+      let selected, reselectSkills;
       if (input.autoSearch) {
         const entries = await store.lessons(uid).catch(() => {
           warnings.push({status:"failed", query:"个人反馈", reason:"未取到个人反馈，本轮未参考以往取舍。"});
           return [];
         });
-        selected = selectExperience({...input,vision:provider.vision && !textOnly(input),images:materials.images},
-          materials.catalog, confirmed, entries, rootId);
         input.discovery = true;
+        const selectionInput={...input,vision:provider.vision && !textOnly(input),images:materials.images};
+        // An inferred objective is internal to the validated planning call.
+        // Rerank the same loaded methods and feedback, never client-supplied IDs.
+        reselectSkills=resolved=>{
+          selected=selectExperience(selectionInput,materials.catalog,confirmed,entries,rootId,resolved);
+          return selected.skills;
+        };
+        reselectSkills();
         input.lessons = selected.lessons;
       }
       problem = "调查未完成，请稍后重试。";
@@ -156,6 +162,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       const reply = await investigate({
         publicOnly:!archive,
+        reselectSkills,
         ...(correction?{correction:correction.action}:{}),
         ...(prepared.publicWorks ? {publicWorks:prepared.publicWorks} : {}),
         ...(prepared.guidance ? {guidance:prepared.guidance} : {}),

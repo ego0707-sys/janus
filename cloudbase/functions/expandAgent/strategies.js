@@ -132,11 +132,11 @@ function instructions(actions,cues) {
   }).join("。");
 }
 
-function selectMethods(input,selected,published,entries,focus,overlap) {
+function selectMethods(input,selected,published,entries,focus,overlap,objective) {
   const text=input.text || "";
   if (input.web===false || offlineOnly(text) || /(?:不用|不要|不|忽略|跳过)(?:看|参考|采用|使用|调用)?(?:团队|成员|已有|已发布的?)?(?:经验|技能|skills?)/i.test(text))
     return {skills:[],methods:[]};
-  const {intent}=classify(input,selected);
+  const {intent}=objective || classify(input,selected);
   const allowed=constraints(input,intent);
   const specified=platforms(text);
   const target=specified.length ? specified : selected.flatMap(s=>platforms(s.lookupPlatform));

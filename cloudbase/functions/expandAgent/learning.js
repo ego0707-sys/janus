@@ -85,7 +85,7 @@ function ranked(items, score, limit) {
   return items.map(item => ({item, score:score(item)})).filter(x => x.score > 0)
     .sort((a,b) => b.score - a.score).slice(0,limit).map(x => x.item);
 }
-function selectExperience(input, catalog, published, entries, rootId) {
+function selectExperience(input, catalog, published, entries, rootId, objective) {
   const c = input.continuation, ids = seedIds(input);
   const selected = catalog.filter(x => ids.includes(x.id));
   const focus = [input.text,c?.focus,c?.seedText,c?.sourceTitle,
@@ -96,8 +96,8 @@ function selectExperience(input, catalog, published, entries, rootId) {
     for (const word of terms(text)) if (tokens.has(word)) n++;
     return n;
   }
-  const team = selectMethods(input,selected,published,entries,focus,overlap);
-  const {skills,methods} = supplementMethods(input,selected,team,entries,focus,overlap);
+  const team = selectMethods(input,selected,published,entries,focus,overlap,objective);
+  const {skills,methods} = supplementMethods(input,selected,team,entries,focus,overlap,objective);
   const urls = new Set([...links(input.text), ...(c?.urls || [])]);
   // For a repeated evaluation of one page the latest relevant choice wins.
   const seen = new Set();

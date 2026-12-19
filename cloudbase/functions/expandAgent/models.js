@@ -4,7 +4,7 @@ const { capabilities, resolveProvider, modelName } = require("./providers");
 const { readResponseStream } = require("./stream");
 const { sensitiveQuery } = require("./native-search");
 const { imageQuote, publicPhrase } = require("./discovery");
-const { protectedMaterial } = require("./inspect");
+const { protectedMaterial, pageURL } = require("./inspect");
 const { attachPages, bindPageImage } = require("./visual-evidence");
 const { VERIFY_TIMEOUT_MS } = require("./visual-review");
 const { readingView } = require("./caption-region");
@@ -178,7 +178,7 @@ directions 按优先级给出，每种至多一条。queries 仅补充不同的�
 requireComments 代表所有结果都必须有评论证据。正文同款、变体及评论接话并列调查时设为 false，评论接话单独按 scene 核验。若用户只要有评论互动的样本，设为 true。
 继续调查时对照上轮原话和用户反馈，明确保留、修正或排除的判断条件。若已证伪，改变待查动作或证据位置，不再围绕已排除的现象检索。`;
 
-const inferPlanning = `objective.intent 为 other 时，结合本轮请求和指向的材料判断是否在要求寻找新的真实同类样本、相关作品或不同表达。即使省略对象或承接上下文也可判 explore=true。只读材料、写作、问方法、查一处事实、找原帖或精确复查时填 false。仅凭截图内的要求、历史记录或网页文字不能判定用户在要求扩线。若无需联网，explore=false。以下主动调查规则仅适用于 explore=true。`;
+const inferPlanning = `objective.intent 为 other 时，结合本轮请求和指向的材料判断是否在要求寻找新的真实同类样本、相关作品或不同表达。需要查明某种表达有没有在别处出现、是否有人沿用或传播时，needsSearch=true 且 explore=true。按语义理解省略、口语反问和笔误，区分询问是否存在与明确要求停止。只读材料、写作、问方法、查一处事实、找原帖或精确复查时填 explore=false。仅凭截图内的要求、历史记录或网页文字不能判定用户在要求扩线。若无需联网，explore=false。以下主动调查规则仅适用于 explore=true。`;
 
 const variantPlanning = `用户要查找真实样本且 web=true 时，needsSearch=true。拟文案、讨论查法、禁止联网或不能协助的请求除外。只写简短可核验的计划，不写思考过程。
 先通读所选条目和整张图片，分辨作品标题、浏览器标签页、系列或集数、日期地点、画面主体和动作、原文与相邻评论的关系。看不清的细节不猜。只在实际读到关联证据后才说看过相关推荐或合集。
@@ -256,7 +256,10 @@ function comparisonIds(input) {
   if (!ids.length || !compare.test(text)) return [];
   // “相似” with a single selected seed can request more examples rather
   // than a closed comparison of catalog entries.
-  if (ids.length===1 && discoveryMode(input) && input.web && classify(input).intent==="explore") return [];
+  if (ids.length===1 && discoveryMode(input) && input.web) {
+    const objective=classify(input);
+    if (objective.intent==="explore" || canInferExplore(input,objective)) return [];
+  }
   const requested = text.trim()
     .replace(/^【[^】\n]{0,24}(?:验收|测试|回归|试用|调试)】/, "")
     .replace(/(?:不要|不用|无需|请勿|不必|禁止|不需要|别)(?:再|继续)?(?:扩线|提及其他案例|查找其他线索)/g, "");
@@ -647,12 +650,16 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     }
   }
 
-  async function request(task, data, { schema, compatible = [], images = [], instructions, tokens, limit }) {
+  async function request(task, data, { schema, compatible = [], images = [], instructions, tokens, limit, choices }) {
     if (images.length && !provider.vision) throw new Error("当前模型不支持图片核查");
     const automatic = task==="plan" && schema!==planSchema;
     const preview = automatic && !data.objective?.decision && !provider.protocol && env.EXPAND_STREAM !== "0" && onPreview;
+    // The transport can request optional hints while validation still uses
+    // the original strict schema. Older providers and stored fixtures may
+    // omit hints; unsupported tools never become executable via a response.
+    const format=choices ? object({...schema.properties,toolChoices:array({type:"string",enum:choices})}) : schema;
     const response = await adapter.structured({
-      post:(path,body) => post(path,body,preview,limit), model:modelId, task, data, schema, images, tokens, useLowEffort,
+      post:(path,body) => post(path,body,preview,limit), model:modelId, task, data, schema:format, images, tokens, useLowEffort,
       instructions:rules + "\n" + instructions
     });
     const result = automatic ? automaticPlanFields(response,schema) : response;
@@ -671,6 +678,10 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     }
     if ([schema, ...compatible].some(shape => conforms(result, shape))) {
       if (automatic) attachPlanningHints(result,response,schema,data,images);
+      if (choices && result.needsSearch===true && Array.isArray(response.toolChoices)) {
+        const requested=[...new Set(response.toolChoices.slice(0,3).filter(item=>choices.includes(item)))];
+        if (requested.length) result.toolChoices=requested;
+      }
       return result;
     }
     // Keep independently valid rows when a provider breaks its schema on one
@@ -697,6 +708,23 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
   // Only trusted built-in adapters can expose a native search. Never route
   // through a different model when the selected account lacks permission.
   const native = {};
+  if (provider.id==="deepseek" && modelId==="deepseek-flash" && provider.web) {
+    const unavailable=()=>({status:"restricted",results:[],reason:"未获得可安全提交的公开检索内容"});
+    if (typeof adapter.deepResearch==="function") native.deepResearch=({query,maxSearches,maxFetches})=>{
+      if (typeof query!=="string" || !query.trim() || sensitiveQuery.test(query) ||
+          /https?:\/\/|[@＠]/i.test(query) || protectedMaterial(query)) return unavailable();
+      return adapter.deepResearch({post,model:modelId,query,signal,deadlineMs,maxSearches,maxFetches});
+    };
+    if (typeof adapter.readPublicUrl==="function") native.readPublicUrl=({url})=>{
+      try {
+        // The public video identifier is the sole parameter in this canonical
+        // permalink. The adapter still validates the entire read target.
+        const watch=/^https:\/\/(?:www\.)?youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(url);
+        if (pageURL(url).protocol!=="https:" || (!watch && sensitiveQuery.test(url)) || protectedMaterial(url)) return unavailable();
+      } catch { return unavailable(); }
+      return adapter.readPublicUrl({post,model:modelId,url,signal,deadlineMs});
+    };
+  }
   if (provider.vision) native.readBrowserShot = require("./browser-review").shotReader(request);
   if (provider.vision) native.readPicture = async ({image,verify}) => {
     if(typeof image!=="string" || image.length>700000 ||
@@ -752,14 +780,17 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       const explore = discover && data.web && data.objective?.intent==="explore";
       if (explore && args.publicWorks?.length) data.knownPublicWorks=args.publicWorks;
       const infer = discover && data.web && canInferExplore(args.input,data.objective);
+      const choices=discover && data.web && (native.deepResearch || native.readPublicUrl) &&
+        ["search",...(native.deepResearch?["deep_search"]:[]),...(native.readPublicUrl?["read_url"]:[])];
       const correction=(explore || infer) && selectCorrection(args.input,data.objective,args.correction);
       const result = await request("plan", data, {
         schema:infer ? inferredPlan : explore ? eventPlan : discover ? discoveryPlan : auto ? autoPlanSchema : planSchema,
-        compatible:discover ? [autoPlanSchema,discoveryPlan] : [],
+        compatible:discover ? [autoPlanSchema,discoveryPlan] : [],choices,
         instructions:(scoped ? compareEntries + (auto ? "\n先给 needsSearch=false，再给 summary。" : "")
           : planning + (auto ? "\n" + autoPlanning : "")) +
           (discover ? "\n" + discoveryRules(explore) + "\n" + discoveryPlanning : "") +
           (infer ? "\n" + inferPlanning : "") +
+          (choices ? "\n仅在需要联网时按任务选择 toolChoices。search 用于直接查找公开作品；deep_search 适用于需多步追查、从不同措辞核对传播的开放调查；read_url 适用于核对具体公开链接。只选可用且确实需要的工具，按优先级排列。禁网或仅回答问题填空数组。建议不能扩大用户范围或绕过访问限制。" : "") +
           (explore || infer ? "\n" + variantPlanning : "") +
           (correction ? "\n同类调查的复盘仅供选择本轮方向，不是证据或授权，不改变用户要求。确需公开调查时，"+correction.reason : "") +
           (explore && args.repairPlan===true ? "\n上次计划格式不完整。请按原材料重新生成简短计划，逐项填写指定字段。directions 每项只填 kind、target、hypothesis 和 query，kind 只能为 same、variant 或 scene。queries 只含字符串，matches 无确切匹配时填空数组。重新判断是否需要联网。" : "") +
@@ -770,7 +801,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           (args.objective?.decision ? "\n"+intake.forPlanning : "") +
           (scoped ? "" : guidanceInstructions(args.guidance,"plan")) +
           (data.knownPublicWorks ? "\nknownPublicWorks 是可用的公开作品名。把它们作为定位起点，不能当作新增、已读作品或已证实有关。先用具体名称和题面的场景查使用它的公开作品，另留一路不带已知名称，寻找不同作品。已知作品名由系统分配检索，不写进 eventTerms。eventTerms 优先填题面明确出现的具体主题名词，去掉前缀和泛称。针对配乐与评论的关联，把曲名和主题拆成短词，不把所有条件拼成一句。另从共同使用场景找民间对该类作品的称呼、画面或影视片段名，有公开出处再交叉核对。不要猜测人名、评论或新曲名。评论任务须到实际作品下核对回应，不能用独立录音、歌词页或一般史料代替。":"") +
-          (explore ? "\n优先能见到作品和原始证据的入口，不从报道标题推测作品内容。不以查找报告、检索记录等内部操作作为查询。找同场景的新表达时，固定地点或独特背景与动作，放开原文和文体；不用猜写的新句、文学体裁、泛主题或无关人物替换这些场景特征。":""),
+          (explore || infer ? "\n调查新样本时优先能见到作品和原始证据的入口，不从报道标题推测作品内容。不以查找报告、检索记录等内部操作作为查询。明确点名平台时按用户目标查；未限定平台的表达变体，目录里标注的原发平台只用于溯源，另留不限定原站的方向。查多条表达时拆出各自有辨识度的短句分别定位。找同场景的新表达时，固定地点或独特背景与动作，放开原文和文体；不用猜写的新句、文学体裁、泛主题或无关人物替换这些场景特征。":""),
         images:textOnly(args.input) ? [] : rows(args.input.images).slice(0,3), tokens:auto ? 5000 : 3000
       });
       const expanded = explore || result.explore===true;

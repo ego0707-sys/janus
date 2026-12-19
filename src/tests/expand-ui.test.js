@@ -121,7 +121,8 @@ test("v1 runs one queued task, rejects duplicate submit, keeps model attribution
   assert.equal(p.calls.filter(r=>r.data.action === "execute").length,1);
   assert.match(p.el("ex-model").innerHTML,/Grok/);
   assert.match(p.transcript(),/>GPT-Xyz</);
-  assert.match(p.transcript(),/命中.*已查未命中.*访问受限.*执行失败/s);
+  assert.match(p.transcript(),/核实 0 条/);
+  assert.doesNotMatch(p.transcript(),/命中|已查未命中|访问受限|执行失败/);
   assert.match(p.transcript(),/https:\/\/example.org\/post/);
   assert.doesNotMatch(p.transcript(),/javascript:alert/);
   assert.equal(p.timers.size,0);
@@ -137,7 +138,7 @@ function modern(reply) {
   });
 }
 
-test("v1 distinguishes trace, duplicate and topic from new samples and safely shows checks by stage", async () => {
+test("v1 retains source types but omits every stage of the query log", async () => {
   const p = modern(() => ({
     ok:true, thread, messages:[{
       role:"reply", text:"核查结果",
@@ -158,10 +159,7 @@ test("v1 distinguishes trace, duplicate and topic from new samples and safely sh
   p.act("open","v1-active"); await tick();
   const log = p.transcript();
   assert.match(log,/已核实溯源.*已收录或重复.*独立选题.*待复核.*转载.*已提供.*已核实原帖/s);
-  assert.match(log,/第 1 轮 · 检索 · 量表 &lt;b&gt;/);
-  assert.match(log,/第 2 轮 · 原页核查 · <a href="https:\/\/example.org\/a\?x=1&amp;y=2".*rel="noopener noreferrer"/);
-  assert.match(log,/第 2 轮 · 判断 · 评估候选 · &lt;img/);
-  assert.match(log,/未分类<\/strong>兼容旧记录/);
+  assert.doesNotMatch(log,/第 1 轮|第 2 轮|量表|检索记录|原页核查|评估候选|兼容旧记录|请登录|example\.org/);
   assert.doesNotMatch(log,/第 0 轮|<img onerror|<svg>|href="javascript:|\[object Object\]/);
 });
 

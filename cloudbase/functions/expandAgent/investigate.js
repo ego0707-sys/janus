@@ -5,6 +5,7 @@ const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const execution = require("./execution");
+const {createToolRouter}=require("./tool-router");
 const {selectCorrection,prioritize,reviewRun}=require("./debrief");
 const {workRoutes,pictureRoutes,pendingRoutes,musicDiscussion,primaryTrack,rankEdits}=require("./work-routes");
 const {traversal} = require("./related");
@@ -181,7 +182,7 @@ function postPage(link) {
   return true;
 }
 
-function targetCheck(text, directory, planned, inherited, objective={},excludedHost=()=>false) {
+function targetCheck(text, directory, planned, inherited, objective={},excludedHost=()=>false, openExpressions=false) {
   // Avoid treating quoted titles, source hosts and mentions of a repost as destinations.
   const request = cut(text,4000).replace(/https?:\/\/[^\s<>"「」【】、，。！？；（）]+/gi,' ')
     .replace(/“[^”]*”|‘[^’]*’|「[^」]*」|《[^》]*》|"[^"]*"/g,' ');
@@ -215,6 +216,10 @@ function targetCheck(text, directory, planned, inherited, objective={},excludedH
   if (decision && !actions.length) planned=[];
   const trace = lookup.flatMap(s => domains(s, domestic));
   const model = planned.join(' '), inferred = domains(model);
+  // Keep the suggested site as a search route and for tracing the seed.
+  // Open wording questions also admit distinct, identifiable publications
+  // elsewhere. An article, search hit or collection alone is not a work.
+  const independent=openExpressions && !cross && !named.length && !carried.length && !inland;
   const targets = explicit.length ? explicit : trace.length ? trace : inland ? [] : inferred;
   const sites = platforms.filter(([,host]) => targets.includes(host));
   const site = !cross && sites.length === 1 ? sites[0][1] : '';
@@ -222,6 +227,7 @@ function targetCheck(text, directory, planned, inherited, objective={},excludedH
     const host = new URL(link).hostname;
     if (!postPage(link) || (inland && !within(host,domesticDomains))) return false;
     if (explicit.length) return within(host, explicit);
+    if (independent && ['same_method','variant'].includes(relation) && publication(link)) return true;
     // The catalog's requested lookup site outranks a model guess at the repost site.
     // An explicit cross-platform expansion widens variants, never the seed's origin.
     if (trace.length && (!cross || relation === 'original')) return within(host,trace);
@@ -229,7 +235,7 @@ function targetCheck(text, directory, planned, inherited, objective={},excludedH
     if (!inferred.length && /境内|国内/.test(model)) return within(host,domesticDomains);
     return within(host, inferred);
   };
-  const targetPlatforms = cross ? (inland ? ['境内','跨平台'] : ['跨平台']) : named.length ? named.map(([pattern]) => pattern.exec(scope)[0]) :
+  const targetPlatforms = cross || independent ? (inland ? ['境内','跨平台'] : ['跨平台']) : named.length ? named.map(([pattern]) => pattern.exec(scope)[0]) :
     carried.length ? carried : trace.length ? lookup : inland ? ['境内'] : planned;
   return {target, site, targetPlatforms,explicitX:explicit.includes('x.com'),namedSites:named.map(([,host])=>host)};
 }
@@ -475,7 +481,7 @@ async function batch(items, fn) {
   return result;
 }
 
-async function investigate({ input, history = [], catalog = [], skills = [], guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, correction, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
+async function investigate({ input, history = [], catalog = [], skills = [], reselectSkills, guidance = [], publicWorks = [], publicOnly = false, pictureGuidance, correction, tools, onProgress = () => {}, deadlineMs = Date.now()+205000 }) {
   const pictureBudget={remaining:3,verifyRemaining:1};
   const localHistory=history;
   // The server can cross-check approved leads against image references, but
@@ -634,7 +640,13 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     fallback = true;
     check('plan','制定检索计划','failed',reason + (isDecision?'，只根据已给材料判断。':'，改用目录中的场景和引文检索'));
   }
-  if (!fallback) Object.assign(objective,resolveObjective(input,objective,plan));
+  if (!fallback) {
+    const resolved=resolveObjective(input,objective,plan);
+    if (resolved!==objective) {
+      Object.assign(objective,resolved);
+      if (reselectSkills) context.skills=skills=reselectSkills(objective);
+    }
+  }
   if (!methods.length && !fallback && !noImages && input.images?.length && (isDecision || plan.needsSearch) &&
       typeof pictureGuidance==="function") {
     methods=rows(pictureGuidance(plan.focus,objective));
@@ -674,14 +686,16 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     const origin=domestic.find(([, ...hosts])=>within(new URL(seedLinks[0]).hostname,hosts));
     if (origin && !excludedHost(origin[1])) plannedSites.push(origin[0].source.split('|')[0]);
   }
+  const openExpressions=exploring && !isDecision && !singlePlatform && requestedScope.allowCross &&
+    phraseRequest.test(input.text) && !/(?:原平台|同一平台|同平台|本站|原站|原帖|溯源|出处|首发)/.test(input.text);
   const {target, site, targetPlatforms,explicitX,namedSites} = targetCheck(input.text, directory, [...new Set(plannedSites)],
-    strings(prior.targetPlatforms),objective,excludedHost);
+    strings(prior.targetPlatforms),objective,excludedHost,openExpressions);
   const scope=scopeOf(input,targetPlatforms);
   const unresolvedSite=singlePlatform && !site && namedSites.length<2;
   const lookup=sourceOnly && !seeds.size && !seedLinks.length && !excludedHost(site)
     ? sourceLookup(input,objective,site) : {};
   const targetPost = link => {
-    if (!target(link,'original')) return false;
+    if (!target(link,'original') && !(openExpressions && target(link,'same_method'))) return false;
     if (!sourceOnly) return true;
     const {hostname,pathname}=new URL(link);
     if (excludedHost(hostname)) return false;
@@ -739,6 +753,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const enabled = investigateWeb && auto && discovery;
   const {intent,exactQuery} = enabled || sourceOnly ? objective : {intent:'other'};
   const route = createInvestigation(intent,enabled ? skills : []);
+  const router=createToolRouter({tools,input,objective,plan,publicOnly,deadlineMs,progress});
   const variants = intent === 'explore' && !fallback;
   if (variants && unresolvedSite) {
     const reason='无法确定你限定的平台，本轮未访问外部来源。请指定平台或提供该平台的作品链接。';
@@ -1003,7 +1018,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         if (chronology) return call("findEvents",{query,subject:listening.subject,fullName:confirmedName});
         if (screenRoute) return screen.search(query);
         if (grouped && grouped.usesSkill(query)) route.apply("soundtrack");
-        return call('search',{query,round,focus,
+        return router.search(call,{query,round,focus,
           ...(indexedMusic && round===1 && !/\bsite:/i.test(query) ? {musicSeeds:grouped.names,
             ...(screen?{commentSubject:listening.subject}:{})} : {})});
       };
@@ -1275,7 +1290,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
         return true;
       };
       const page = prefetched.get(key(candidate.url)) ||
-        await call('inspect',{url:candidate.url, candidate, focus, requireImages:readImages,
+        await router.inspect(call,{url:candidate.url, candidate, focus, requireImages:readImages,
           ...(variants ? {allowRedirect} : {}),
           ...(variants && readImages ? {multiImage:true} : {})});
       if (withhold(candidate,page)) return null;
@@ -1905,7 +1920,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
     else if (f.isOriginal !== true || (origin && key(origin) !== identity)) missing = '原发身份尚未核实';
     if (seed) {
       s.kind = 'seed';
-      s.originalSeed = !snapshotOnly && !missing && f.relation !== 'repost';
+      // The broader admission test for variants cannot authenticate an
+      // off-platform repost as the catalog seed's missing original.
+      s.originalSeed = !snapshotOnly && !missing && f.relation !== 'repost' &&
+        target(p.url,'original',userSeeds.has(key(p.requestedUrl)));
       const revisited = revisit && key(revisit) === key(p.requestedUrl);
       if (revisited || userSeeds.has(key(p.requestedUrl)) || userSeeds.has(identity)) {
         // A supplied page can answer a factual question even when it is a repost.
@@ -2124,7 +2142,9 @@ async function investigate({ input, history = [], catalog = [], skills = [], gui
   const hops=paths && paths.finish(checks,sources);
   const review=methods.length && (investigateWeb || isDecision || methods.includes("wording"))
     ? assessGuidance(methods,{decision:final?.decision,sources,checks,comments:commentPages}) : undefined;
+  const toolUse=router.report();
   const reply={role:'reply', kind:!final && (failed || (!investigateWeb && auto && !needsSearch && !cut(plan.summary))) ? 'error' : 'reply',
+    ...(toolUse ? {toolUse} : {}),
     ...(review?{guidance:review}:{}),
     ...(wordingLeads.length ? {wordingLeads} : {}),
     ...(commentLeads.length ? {commentLeads} : {}),

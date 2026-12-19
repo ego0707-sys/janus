@@ -126,7 +126,8 @@ test("迟到的旧分页响应不能恢复已撤回卡片，执行返回撤权�
 test("独立展示历史交回、不收、补证及各自依据，保留真实原帖计数和索引",async()=>{
   const p=await open([q,{...reply,historical}]);
   const body=p.transcript();
-  assert.match(body,/核实了 1 条新增样本.*集市海报.*aria-label="历史材料".*不计入本轮新发现.*查看完整答复与调查依据.*本轮公开作品/s);
+  assert.match(body,/核实了 1 条新增样本.*集市海报.*aria-label="历史材料".*不计入本轮新发现/s);
+  assert.doesNotMatch(body,/查看完整答复与调查依据|本轮公开作品/);
   const card=body.match(/<section class="ex-historical".*?<\/section>/s)[0];
   assert.match(card,/历史报告.*记录里的海报.*留存材料 · 2026-03-01 · 第 1–3 页.*事实依据.*原文中的日期.*另一项旁证.*证据局限.*缺少原始图片.*研判参考/s);
   assert.match(card,/不收反例.*第 6 页.*不收理由.*无法核对原发布者.*待补证.*补证要求.*需要完整日期/s);
@@ -142,32 +143,29 @@ test("独立展示历史交回、不收、补证及各自依据，保留真实�
   assert.equal(p.store.size,0);
 });
 
-test("混合查档时先说明本轮实际结果，历史摘要独立，长答与依据只折叠一次",async()=>{
+test("混合查档先说明本轮结果，历史摘要独立，省去冗长过程",async()=>{
   const text="仅凭现有信息无法确认。"+"还缺少材料。".repeat(220);
   for (const synthesized of [false,true]) {
     const mixed={...reply,text,synthesized,discovery:false,needsSearch:false,searchUsed:false,
       sources:[],historical:{...historical,requested:true}};
     const p=await open([q,mixed]);
-    const body=p.transcript(), parts=body.split('<details class="ex-summary"><summary>查看完整答复与调查依据</summary>');
-    assert.equal(parts.length,2);
-    assert.match(parts[0],/本轮未联网检索，也未核查原页，暂无已核实的新增样本。.*历史报告.*曾有二次转载。/s);
-    assert.doesNotMatch(body,/未使用历史材料的模型答复/);
-    assert.doesNotMatch(parts[0],/仅凭现有信息|补充材料|已查未命中|交回依据|历史交回参考/);
-    assert.equal(body.split(text).length,2);
+    const body=p.transcript();
+    assert.match(body,/暂无已核实的新增样本。.*历史报告.*曾有二次转载。/s);
+    assert.doesNotMatch(body,/未使用历史材料的模型答复|仅凭现有信息|补充材料|已查未命中|交回依据|历史交回参考|查看完整答复|ex-summary/);
     p.copy(1);await tick();
     assert.deepEqual(p.copies,[text]);
   }
 });
-test("混合查档保留受限、执行失败和原页尝试，忽略旧版站内任务",async()=>{
+test("混合查档保留真实档案，去除状态计数和旧版站内任务",async()=>{
   const current={...reply,text:"独立回答。",sources:[],historical:{...historical,requested:true},searchUsed:true,
     checks:[{stage:"search",query:"开放时间",status:"restricted"},{stage:"search",query:"其他时段",status:"failed"}],
     browserTask:{mode:"explore",query:"海报开放时间",urls:[]}};
   const p=await open([q,current]);
-  assert.match(p.transcript(),/本轮未核查原页，暂无已核实的新增样本。.*访问受限 1.*检索失败 1.*历史报告.*查看完整答复与调查依据.*独立回答。.*检索记录/s);
-  assert.equal(p.transcript().split('class="ex-summary"').length,2);
-  assert.doesNotMatch(p.transcript(),/未联网检索|已查未命中|打开抖音|带回结果|海报开放时间|data-ex="browser-/);
+  assert.match(p.transcript(),/暂无已核实的新增样本。.*历史报告/s);
+  assert.doesNotMatch(p.transcript(),/访问受限|检索失败|ex-summary|查看完整答复|独立回答|检索记录|未联网检索|已查未命中|打开抖音|带回结果|海报开放时间|data-ex="browser-/);
   const inspected=await open([q,{...current,checks:[{stage:"inspect",query:"测试页",status:"restricted"}]}]);
-  assert.match(inspected.transcript(),/本轮暂无已核实的新增样本。.*访问受限 1/s);
+  assert.match(inspected.transcript(),/暂无已核实的新增样本。/);
+  assert.doesNotMatch(inspected.transcript(),/访问受限/);
   assert.doesNotMatch(inspected.transcript(),/未核查原页/);
 });
 test("旧版未执行的站内检索不再要求用户启动，复制和导出一致，保留用户原文",async()=>{
@@ -185,7 +183,8 @@ test("旧版未执行的站内检索不再要求用户启动，复制和导出�
   const old=await open([{...q,text:notice},{...m,text:"公开调查已结束。",browserTask:undefined,
     investigation:{...m.investigation,intent:"explore",stopReason:"未发现更多可追查的公开线索，已准备站内核查。"}}]);
   assert.ok(old.transcript().includes(notice));
-  assert.match(old.transcript(),/未发现更多可追查的公开线索。/);
+  assert.match(old.transcript(),/公开调查已结束。/);
+  assert.doesNotMatch(old.transcript(),/未发现更多可追查的公开线索。/);
   assert.doesNotMatch(old.transcript(),/已准备站内核查/);
 });
 test("普通答复、核实过的来源、收录决定及未命中查档不改变原来排序",async()=>{
@@ -199,11 +198,12 @@ test("普通答复、核实过的来源、收录决定及未命中查档不改�
   }
 });
 
-test("联网调查报错时独立查档仍可阅读，保留错误、检查状态及原有权限边界",async()=>{
+test("联网调查报错时独立查档仍可阅读，保留错误及原有权限边界",async()=>{
   const error={...reply,kind:"error",text:"本轮模型未能完成核查。",sources:[],historical:{...historical,requested:true},
     checks:[{stage:"inspect",query:"测试页",status:"restricted"},{stage:"search",query:"备用检索",status:"failed"}]};
   const p=await open([q,error]);
-  assert.match(p.transcript(),/ex-error.*本轮模型未能完成核查。.*访问受限 1.*检索失败 1.*历史材料.*历史报告.*事实依据.*查看调查依据/s);
+  assert.match(p.transcript(),/ex-error.*本轮模型未能完成核查。.*历史材料.*历史报告.*事实依据/s);
+  assert.doesNotMatch(p.transcript(),/访问受限|检索失败|调查依据/);
   assert.doesNotMatch(p.transcript(),/新增样本|已核实原帖|已查未命中/);
   p.copy(1);await tick();
   assert.deepEqual(p.copies,[error.text]);
@@ -214,7 +214,9 @@ test("联网调查报错时独立查档仍可阅读，保留错误、检查状�
 test("混合任务复制、导出和接续只用正常答复，历史材料不能变成来源",async()=>{
   const p=await open([q,{...reply,historical}]);
   p.copy(1);await tick();
-  assert.deepEqual(p.copies,[reply.text]);
+  assert.equal(p.copies.length,1);
+  assert.match(p.copies[0],/核实了 1 条新增样本.*集市海报.*花市开幕时刻.*https:\/\/site\.test\/post\/2/s);
+  assert.doesNotMatch(p.copies[0],privateDetails);
   const exported=await p.export();
   assert.match(exported,/本轮公开作品.*集市海报/s);
   assert.doesNotMatch(exported,privateDetails);
@@ -298,17 +300,16 @@ test("纯历史风险原话突出正文，授权风险页码与普通页码分�
   }
 });
 
-test("重复查同一原页只计一次，评估失败不并入原页数量，历史材料不能充当核实结果",async()=>{
+test("重复核查和评估失败不显示过程统计，历史材料不能充当核实结果",async()=>{
   const first={stage:"inspect",query:"https://site.test/a",status:"failed"};
   const current={...reply,sources:[],text:"普通答复",synthesized:true,sourceRefs:[],searchUsed:true,
     historical:{...historical,requested:true},checks:[first,first,{...first,query:"https://site.test/b"},
       {stage:"assess",query:"评估两条材料",status:"failed"}]};
   const p=await open([q,current]);
-  const [main,details]=p.transcript().split('<details class="ex-summary">');
-  assert.match(main,/本轮暂无已核实的新增样本。.*原页核查失败 2 · 评估失败 1.*历史报告.*曾有二次转载/s);
-  assert.doesNotMatch(main,/失败 [34]|普通答复|检索记录|已查未命中/);
-  assert.match(details,/查看完整答复与调查依据.*普通答复.*检索记录/s);
+  const main=p.transcript();
+  assert.match(main,/暂无已核实的新增样本。.*历史报告.*曾有二次转载/s);
+  assert.doesNotMatch(main,/核查失败|评估失败|普通答复|检索记录|已查未命中|查看完整答复|ex-summary/);
   const found=await open([q,{...current,sources:[{kind:"pending",url:first.query+"1",title:"候选原页",evidence:"作品摘录"}]}]);
-  assert.match(found.transcript(),/1 条线索待复核.*候选原页.*历史报告/s);
-  assert.equal(found.transcript().split("评估失败 1").length,2);
+  assert.match(found.transcript(),/暂无已核实的新增样本.*待复核.*候选原页.*历史报告/s);
+  assert.doesNotMatch(found.transcript(),/评估失败 1/);
 });

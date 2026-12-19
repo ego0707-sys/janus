@@ -233,7 +233,7 @@ test("SSE direct answer keeps the owner draft out of the conversation until comp
     assert.equal(owner.thread.status,"running");
     assert.equal(owner.thread.progress,"正在回答…");
     assert.equal(owner.thread.preview,part);
-    assert.match(p.transcript(),/data-ex-pending.*role="status">正在整理答复…/s);
+    assert.match(p.transcript(),/data-ex-pending.*role="status"><span class="ex-operation">正在整理答复…/s);
     assert.doesNotMatch(p.transcript(),/data-ex-preview|互动|private-data|needsSearch/);
     const list = await api.dispatch(user,{action:"list"});
     assert.equal("preview" in list.threads[0],false);
