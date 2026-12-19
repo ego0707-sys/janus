@@ -1405,14 +1405,15 @@ def main():
                 m = re.fullmatch(rf"{re.escape(raw['id'].lower())}-(\d+)", key)
                 if m:
                     nums.append(int(m.group(1)))
-            n = (max(nums) + 1) if nums else 1
-            while True:
-                key = f"{raw['id'].lower()}-{n:02d}"
-                if not (MEDIA / f"{key}.jpg").is_file():
-                    break
-                images[key] = media_url(key)
-                keys.append(key)
-                n += 1
+            if nums:
+                n = max(nums) + 1
+                while True:
+                    key = f"{raw['id'].lower()}-{n:02d}"
+                    if not (MEDIA / f"{key}.jpg").is_file():
+                        break
+                    images[key] = media_url(key)
+                    keys.append(key)
+                    n += 1
         else:
             paths, notes = collect_images(raw)
             if paths:
