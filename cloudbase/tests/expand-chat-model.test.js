@@ -136,3 +136,21 @@ test("调整语气时保留原译文请求与前文，防止错译在后续改�
   assert.match(sent.instructions,/用户原句/);
   assert.match(sent.instructions,/时间关系/);
 });
+
+test("二选一的名称核对只保留有出处的直接答案，求解释或无法判断时不截断",async()=>{
+  const material={url,title:"书讯",text:"散文集《听风》作者杨晓东。"};
+  const question="《听风》的作者是杨小东还是杨晓东？请核实一下。";
+  const long="《听风》的作者是杨晓东，出版于十年前。还有其他作品。";
+  const ambiguous="可能是杨晓东。暂时无法确认。";
+  for (const [prompt,answer,expected] of [
+    [question,long,"《听风》的作者是杨晓东。"],
+    [question+"请解释依据。",long,long],
+    [question,ambiguous,ambiguous],
+    ["该作家是叫“杨小东”还是“杨晓东”？","据公开摘要，通常写作“杨晓东”。此外还有其他同音人名。","据公开摘要，通常写作“杨晓东”。"],
+    ["《听风》的作者是杨晓东还是杨小东？",long,"《听风》的作者是杨晓东。"]
+  ]) {
+    const api=createModelTools({env,model:"deepseek",fetch:async()=>output({text:answer,citations:[{ref:1,quote:"杨晓东"}]})});
+    const r=await api.answerQuestion({input:{text:prompt,web:true},pages:[material]});
+    assert.deepEqual(r,{text:expected,refs:[1]});
+  }
+});

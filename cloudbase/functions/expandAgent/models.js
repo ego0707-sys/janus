@@ -55,6 +55,28 @@ function conversationContext(input, history) {
   return {text:cut(input.text,4000),web:input.web===true,history:turns};
 }
 
+// Keep the model's opening answer to a simple either/or name check when it
+// already stands on its own. Do not choose an option, strip uncertainty or
+// shorten requests for explanation, source comparison or other detail.
+function briefNameAnswer(question, text, refs, evidence) {
+  if (!refs.length || !question || /为什么|怎么|为何|区别|比较|解释|依据|证据|详细|说说|简介|介绍|理由|分析|分别|列出|背景|展开|例子|官方|实名|注册名|署名|翻译|改写/.test(question)) return;
+  const pair=question.replace(/[“”‘’「」"'\s]/gu,"")
+    .match(/(?:叫|是|写作|写成|读作)([\p{L}\d·]{2,20})还是([\p{L}\d·]{2,20})[吗呢呀啊？?。！!，,]*(?:请?(?:查证|核实|确认)(?:一下)?[。！!]*)?$/u);
+  if (!pair || pair[1]===pair[2]) return;
+  const lead=text.split(/[。！!\n]/u,1)[0];
+  if (/无法|不确定|可能|大概|也许|疑似|似乎|未能|存疑|不足|推测|不一定|不叫|不是|并非|不能|不对|常被误|错误|不准确|尚无/.test(lead) ||
+      /但(?:是)?(?:实际|真正|这里|此处)|不过|其实|然而|无法确认|不能确定|暂不能|未能确认|不确定/.test(text)) return;
+  const clause=lead.split(/[，,；;]/u).slice(0,/^据公开摘要[，,]/u.test(lead)?2:1).join("，").trim();
+  if (clause.length>64 || (clause.match(/\*\*/g)||[]).length%2) return;
+  const simple=clause.replace(/[“”‘’「」"'\s*]/gu,"");
+  const choices=pair.slice(1).filter(option=>simple.endsWith(option));
+  if (choices.length!==1) return;
+  const chosen=choices[0],prefix=simple.slice(0,-chosen.length);
+  if (prefix && !/(?:是|叫|为|写作|写成|读作|作|：|:)$/u.test(prefix)) return;
+  const cited=refs.filter(ref=>evidence.some(p=>p.ref===ref && (p.title.includes(chosen) || p.text.includes(chosen))));
+  if (cited.length) return {text:clause+"。",refs:cited};
+}
+
 const autoPlanSchema = object({ needsSearch:bool, summary:str, ...planSchema.properties });
 const assessmentSchema = object({
   findings: array(object({
@@ -838,7 +860,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       const text=response.text.trim();
       if (!text || /(?:https?:\/\/|www\.)/iu.test(text) || protectedMaterial(text) || sensitiveQuery.test(text)) return safe;
       if (!refs.length && !/(?:无法|未能|尚不能|还不能|不能确定|不确定|不足以|没有找到|未找到|没查到|没法|不能确认)/u.test(text)) return safe;
-      return {text,refs};
+      return briefNameAnswer(input.text,text,refs,evidence) || {text,refs};
     },
     async plan(args) {
       if (args.input.question===true && canQuestion(args.input,args.objective)) {
