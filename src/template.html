@@ -5096,6 +5096,7 @@
         vision_unavailable: "当前模型不支持截图，请选择支持图片的模型或移除截图。",
         web_unavailable: "当前模型不支持搜索，请选择支持网页检索的模型。",
         model_changed: "模型配置已变更，草稿已保留。请重新选择模型。",
+        catalog_changed: "目录已更新，草稿已保留。请先复制提问，刷新页面后重新选择线索或核对编号。",
         unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
       };
       const path = {
@@ -5161,9 +5162,39 @@
       const locked = () => s.sending || s.reading || openingHistory();
       const canSend = () => s.ready && !locked() && !s.pending &&
         (legacy() || (!!selectedModel() && !needsChoice())) && (!draft().images.length || canAttach());
-      const clue = id => {
-        try { return typeof id === "string" && findClue(id) || null; } catch (_) { return null; }
-      };
+      // The picker and server use exact IDs. A legacy public hash can redirect
+      // to another item even when its old number exists in this release.
+      const clue=id=>typeof id==="string" && CLUES.find(c=>c.id===id) || null;
+      function catalogHref(c) {
+        return c && findClue(c.id)?.id===c.id ? "#"+esc(encodeURIComponent(c.id)) : "";
+      }
+      // The page revision identifies the actual CLUES and IMAGES the member saw.
+      // A newer update.json cannot vouch for identifiers from this page or an old turn.
+      function pageCatalogRevision() {
+        const revision=typeof META==="undefined" ? null : META?.revision;
+        return typeof revision==="string" && /^[a-f0-9]{16}$/.test(revision) ? revision : "";
+      }
+      function mentionsCatalogId(text) {
+        const plain=String(text || "").normalize("NFKC").replace(/https?:\/\/[^\s，。！？]+/gi," ");
+        if (/(?:不|别|禁止|不要|不用|忽略|排除|跳过|无需|不许)(?:再|要|用|读|看|查|参考|读取|使用|对照|关联|搜索|考虑|加载|附带)*(?:目录|已收录|(?:RAD|DOM)\s*[-‐‑–—−])/i.test(plain.replace(/\s+/g,""))) return false;
+        return /(?<![A-Z0-9_@/.-])(?:RAD|DOM)[ \t]*[-‐‑–—−][ \t]*\d{1,8}(?![A-Z0-9_-])/i.test(plain);
+      }
+      const reselectClue="历史编号可能已变更，请从当前目录重新选择线索。";
+      function staleCatalog(m,messages=s.messages,lookup=false) {
+        const i=messages.indexOf(m), question=member(m) ? m : messages[i-1], answer=member(m) ? messages[i+1] : m;
+        const q=question && member(question) ? question : null;
+        const a=answer && !member(answer) ? answer : null;
+        if (a?.code==="catalog_changed") return true;
+        const ids=words(q?.clueIds);
+        if (!lookup && !q?.catalogBound && !ids.length && !rows(a?.seedImages).length &&
+            !mentionsCatalogId(q?.body || q?.text)) return false;
+        if (q?.runId && a?.runId && q.runId!==a.runId) return true;
+        // Older records may store the version only on the reply from this turn.
+        // A matching number or image filename alone cannot establish identity.
+        const revision=pageCatalogRevision();
+        const versions=[q?.catalogRevision,a?.catalogRevision].filter(v=>v!==undefined);
+        return !revision || !versions.length || versions.some(v=>v!==revision) || ids.some(id=>clue(id)?.id!==id);
+      }
       function clearPreview() {
         s.preview = null;
         s.evidence = null;
@@ -5515,7 +5546,8 @@
             const time=Number.isSafeInteger(m.createdAtMs) && m.createdAtMs>0 ?
               new Date(m.createdAtMs).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai",hour12:false}) : "";
             parts.push("",join("第 "+(++number)+" 轮",time),"我的提问");
-            for (const id of words(m.clueIds)) record("所选线索",join(id,clue(id)?.title));
+            const stale=staleCatalog(m,messages);
+            for (const id of words(m.clueIds)) record(stale ? "历史编号" : "所选线索",stale ? id : join(id,clue(id)?.title));
             if (m.hasImage || rows(m.images).length) parts.push("〔附有图片〕");
           } else {
             if (historicalOnly(m)) {
@@ -5734,8 +5766,9 @@
       }
       const thumb = (k, index) => IMAGES[k] ? `<button type="button" class="ex-thumb" data-full="${esc(k)}" aria-label="查看截图 ${index+1}"><img loading="lazy" src="${esc(IMAGES[k])}" alt="截图 ${index+1}" /></button>` : "";
       function ref(id) {
-        const c = clue(id);
-        return c ? `<a href="#${esc(encodeURIComponent(c.id))}">${esc(c.id)} · ${esc(c.title)}</a>` : esc(id);
+        const c=clue(id), href=catalogHref(c);
+        const label=c ? esc(c.id)+" · "+esc(c.title) : esc(id);
+        return href ? `<a href="${href}">${label}</a>` : label;
       }
       function showPhoto(src) {
         if (!src) return;
@@ -5830,7 +5863,9 @@
         const review = saved ? button("review", "已" + feedbackLabels[saved.decision] + " · 修改", "修改或撤回反馈") :
           whole ? button("review", "反馈本轮", "反馈整轮调查结果") :
           button("keep", "采纳", "采纳这条来源，值得继续关注") + button("exclude", "排除", "排除这条来源");
-        const follow = supplement ? button("continue",icon("follow")+"补充证据","为本轮判断补充证据") :
+        const stale=staleCatalog(m);
+        if (stale && supplement) return "";
+        const follow = stale ? "" : supplement ? button("continue",icon("follow")+"补充证据","为本轮判断补充证据") :
           button("continue",icon("follow")+(whole ? "接着查" : "追查这条"),whole ? "沿本轮发现接着查" : "沿这条来源接着查");
         return `<div class="ex-actions">${discovery(m)?review:""}${follow}</div>`;
       }
@@ -6214,6 +6249,7 @@
         return pictures ? `<div class="ex-page-pictures">${pictures}</div>` : "";
       }
       function catalogComparison(m,item) {
+        if (staleCatalog(m)) return "";
         const slot=item.imageComparison?.seedIndex;
         const seeds=rows(m.seedImages);
         const matching=slot ? seeds.filter(v=>v.slot===slot) : seeds;
@@ -6221,12 +6257,12 @@
         const c=clue(seed?.id);
         if (!seed || !Number.isSafeInteger(seed.slot) || seed.slot<1 || seed.slot>3 ||
             !c || c.id!==seed.id || typeof seed.key!=="string" || !rows(c.images).includes(seed.key)) return "";
-        const src=IMAGES[seed.key];
+        const src=IMAGES[seed.key], href=catalogHref(c);
         if (typeof src!=="string" || !/^media\/[\w-]+\.(?:jpe?g|png|webp)$/i.test(src)) return "";
         return `<figure><button type="button" class="ex-shot" data-full="${esc(seed.key)}" aria-label="放大目录参考图">
           <img alt="目录参考图" src="${esc(src)}"></button><figcaption>
           <div class="ex-relation">目录参考 · ${esc(seed.id)}</div><strong>${esc(c.title)}</strong>
-          <div class="ex-links"><a href="#${esc(encodeURIComponent(c.id))}">查看目录</a></div>
+          ${href ? `<div class="ex-links"><a href="${href}">查看目录</a></div>` : ""}
           </figcaption></figure>`;
       }
       // Input slots precede the catalog slots. Never pair a picture from a
@@ -6468,13 +6504,14 @@
         const related=block("独立选题",topics,t=>`<div class="ex-source">${link(t.url,t.title || "查看原页")}</div>`);
         const catalog=legacy() ? block("目录比对，不计入新增",rows(m.matches),item=>{
           const id=item.id || item.clueId;
-          return `<div class="ex-source">${clue(id) ? ref(id) : esc([id,item.title].filter(Boolean).join(" · "))}</div>`;
+          return `<div class="ex-source">${id && !staleCatalog(m,s.messages,true) && clue(id)?.id===id ? ref(id) : esc([id,item.title].filter(Boolean).join(" · "))}</div>`;
         }) : "";
         return remaining+related+catalog;
       }
       const member = m => m.role === "member" || m.role === "user";
       // Replace only the legacy service's pending-task notices. Never rewrite user input or saved evidence.
       function visibleReply(m,text) {
+        if (m?.code==="catalog_changed" && !member(m)) return text || "目录已更新，请刷新页面，重新选择线索或核对编号。";
         if (!m || member(m) || !(m.browserTask || rows(m.investigation?.steps).some(x=>x.action==="browser"))) return text;
         return text
           .replace(/^已准备在抖音直接搜「[^\n]*」。启动站内核查后才能确认结果。$/m,"该轮未执行站内检索，结果未核实。")
@@ -6574,11 +6611,14 @@
       }
       function turn(m, i) {
         if (member(m)) {
-          const keys = rows(m.clueIds).map(clue).filter(Boolean);
+          const stale=staleCatalog(m), ids=words(m.clueIds);
+          const keys = stale ? [] : ids.map(clue).filter(Boolean);
           const thumbs = keys.flatMap(c => rows(c.images).slice(0, 3));
           return `<article class="ex-turn ex-member">
+            ${stale && ids.length ? `<div class="ex-ref">${icon("folder")}历史编号 · ${esc(ids.join("、"))}</div>` : ""}
             ${keys.map(c => `<div class="ex-ref">${icon("folder")}${ref(c.id)}</div>`).join("")}
             <div class="ex-preserve">${esc(textOf(m))}</div>
+            ${stale && s.messages[i+1]?.code!=="catalog_changed" ? `<small>${reselectClue}</small>` : ""}
             ${thumbs.length ? `<details><summary>查看目录截图</summary>${thumbs.map(thumb).join("")}</details>` : ""}
             ${m.stationReview ? "" : !legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
           </article>`;
@@ -6608,7 +6648,7 @@
         }).join("");
         const remaining=details(m,sources,found?.used);
         const saved = discovery(m) && judgment(m, -1);
-        const retry = i > 0 && member(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
+        const retry = i > 0 && member(s.messages[i-1]) && !staleCatalog(s.messages[i-1]) && (textOf(s.messages[i-1]) || rows(s.messages[i-1].clueIds).length);
         const error = m.kind === "error";
         // A historical match never changes the current verification outcome.
         const matchedHistory=!!historical && m.historical.requested===true && m.historical.status==="matched" &&
@@ -6738,6 +6778,7 @@
         const title = whole ? m.focus || (supplement?"本轮判断":"整轮调查") : item.title || item.platform || item.url || "来源 " + (index + 1);
         const threadId = s.active.id;
         if (action === "continue") {
+          if (staleCatalog(m)) return notice(reselectClue);
           const d = draft(), prompt = supplement ? "" : whole ? "沿这轮发现继续查。" : "沿这条来源继续查。";
           if (!d.text.trim() || d.text === d.continuation?.prompt) d.text = prompt;
           d.continuation = { threadId, runId, index, title, prompt, supplement };
@@ -7122,6 +7163,8 @@
         if (currentId) payload.threadId = currentId;
         if (d.continuation) {
           if (old || !currentId || currentId !== d.continuation.threadId) return notice("请先取消与其他对话关联的调查。");
+          const source=s.messages.find(m=>!member(m) && m.runId===d.continuation.runId);
+          if (source && staleCatalog(source)) return notice(reselectClue);
           payload.continueRunId = d.continuation.runId;
           payload.sourceIndex = d.continuation.index;
         }
@@ -7136,11 +7179,13 @@
           Object.assign(payload, { requestId:d.requestId, clueIds:d.ids, searchWeb, model:s.model });
           if (searchWeb && d.searchUploadedImages && canSearchUploads(d)) payload.searchUploadedImages = true;
           if (d.revision) payload.modelRevision = d.revision;
+          const revision=pageCatalogRevision();
+          if (revision) payload.catalogRevision=revision;
         }
         delete d.searchUploadedImages;
         notice();
         s.sending = true;
-        s.messages.push({role:"member", text, hasImage:!!d.images.length, clueIds:d.ids});
+        s.messages.push({role:"member", text, hasImage:!!d.images.length, clueIds:d.ids, catalogRevision:payload.catalogRevision});
         transcript(true);
         const data = await call("submit", payload, old);
         if (!valid(n)) return;
@@ -7305,6 +7350,7 @@
           if (d.text || d.ids.length || d.images.length || d.continuation) return notice("请先处理输入框中的草稿。"), true;
           const previous = s.messages[Number(v)];
           if (!previous || !member(previous)) return true;
+          if (staleCatalog(previous)) return notice(reselectClue), true;
           d.text = textOf(previous);
           d.ids = rows(previous.clueIds).filter(clue);
           d.requestId = "";
