@@ -9,7 +9,7 @@ const {selectExperience}=require("../functions/expandAgent/learning");
 const all=["cross-source-v1","cross-visual-v1","sample-comments-v1","exact-covers-v1","soundtrack-comments-v1"];
 const tab=db=>db.collection("experience_skills");
 const rows=async db=>(await tab(db).where({status:"published"}).get()).data;
-const card=systemCards()[0];
+const card=systemCards().find(c=>c.id==="system_method_soundtrack-comments-v1");
 
 test("每个内置版本来自同一份受审流程，可供经验分享查看或下载，找歌方法标明待验证",()=>{
   const defs=systemCards(all.concat(["unknown",all[0]]));

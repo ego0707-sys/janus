@@ -126,10 +126,13 @@ test("有方法名也不能把受限、检索失败、仅候选算成失败，�
   const {db,complete}=fixture();
   for(let i=1;i<=4;i++) await complete(i);
   const {experience}=selectExperience(input,[],await publishedSkills(db),[]);
+  const learned=(await skills(db))[0].name;
+  assert(experience.methods.some(m=>m.name===learned));
   const miss=n=>{
     const r=example(n);
     r.experience=experience;
-    r.investigation.appliedMethods=experience.methods.map(m=>m.name);
+    // Deployment may offer other methods. Only the learned method ran.
+    r.investigation.appliedMethods=[learned];
     r.sources=[];
     Object.assign(r.checks[1],{status:"miss",reason:"逐条核对后没有对应内容"});
     return r;
@@ -140,11 +143,15 @@ test("有方法名也不能把受限、检索失败、仅候选算成失败，�
     await complete(5+i,r);
   }
   await complete(8,{...miss(8),sources:[{url:src(8),kind:"pending"}]});
+  const mixed=miss(9);
+  mixed.experience={...experience,methods:[...experience.methods,{name:"核对另一方向",actions:["source"],revision:"b".repeat(20)}]};
+  mixed.investigation.appliedMethods.push("核对另一方向");
+  await complete(9,mixed);
   assert.equal((await state(db)).methods.comments.events.length,4);
   assert.equal((await skills(db)).length,1);
-  await complete(9,miss(9));
-  assert.deepEqual(await skills(db),[]);
   await complete(10,miss(10));
+  assert.deepEqual(await skills(db),[]);
+  await complete(11,miss(11));
   assert.equal((await state(db)).methods.comments.stage,"retired");
 });
 
@@ -406,7 +413,10 @@ test("从已读回复转向检索并找到重新排版的作品，需要引文�
   assert.match(skill.markdown,/先在回复上下文核准短语.*逐张比对主体.*逐块对齐/s);
   const [selected]=selectExperience(input,[],[skill],[]).skills;
   assert.deepEqual(selected.strategy.actions,["comments","visuals","source"]);
-  assert.equal(selectExperience({...input,browserBodyOnly:true},[],[skill],[]).skills.length,0);
+  const bodyOnly={...input,browserBodyOnly:true};
+  // The whole comments-to-picture chain must be absent. Independent
+  // permitted package methods should be exactly the same as without it.
+  assert.deepEqual(selectExperience(bodyOnly,[],[skill],[]),selectExperience(bodyOnly,[],[],[]));
   assert.doesNotMatch(JSON.stringify([selected,skill,await state(db)]),/现场留言|私有海报文字|festival.example/);
   await feedback(target,"exclude",1);
   assert.equal(await method(),undefined,"否定引文所在的来源也会暂停依赖它的方法");
