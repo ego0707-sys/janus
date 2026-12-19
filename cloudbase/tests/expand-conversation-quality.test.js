@@ -10,7 +10,7 @@ const {page,tick}=require("../../src/tests/expand-page");
 // Recreate both the page and worker on each turn. Only the database survives.
 const env={DEEPSEEK_API_KEY:"fixture",EXPAND_STREAM:"0"};
 const output=value=>({ok:true,json:async()=>({status:"completed",output:[{
-  type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]
+  type:"message",role:"assistant",content:[{type:"output_text",text:typeof value==="string"?value:JSON.stringify(value)}]
 }]})});
 function conversation() {
   const db=database();
@@ -18,12 +18,12 @@ function conversation() {
   return async function send(text,{answer,lookup,plan}) {
     const calls=[],searches=[];
     const fetch=async(_,options)=>{
-      const body=JSON.parse(options.body), task=body.text.format.name;
+      const body=JSON.parse(options.body), task=body.text?.format?.name || "compose_reply";
       const data=JSON.parse(body.input[0].content[0].text);
       calls.push({task,data});
       if (task==="route_conversation") return output(lookup ?
         {intent:"lookup",queries:[lookup.query]} : {intent:"answer",queries:[]});
-      if (task==="compose_reply") return output({text:answer});
+      if (task==="compose_reply") return output(answer);
       if (task==="answer_question" && lookup)
         return output({text:answer,citations:[{ref:1,quote:lookup.quote}]});
       if (task==="plan" && plan) return output(plan);

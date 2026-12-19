@@ -5,7 +5,7 @@ const {deepResearch,readPublicUrl} = require("./deepseek-web");
 
 // https://api-docs.deepseek.com/zh-cn/api/create-response/
 // Planning and assessment are stateless. Only the separate search request can go online.
-async function structured({ post, model, task, instructions, data, images = [], schema, tokens }) {
+async function completed({ post, model, task, instructions, data, images = [], schema, tokens }) {
   if (images.length && model !== "deepseek-flash") throw new Error("当前 DeepSeek 模型不支持图片核查");
   if (images.some(src => typeof src !== "string" || !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src))) {
     throw new Error("DeepSeek 仅接收已读取的图片");
@@ -15,7 +15,7 @@ async function structured({ post, model, task, instructions, data, images = [], 
     // spend all 4800 tokens before emitting the first structured finding.
     model, instructions, max_output_tokens: tokens,
     reasoning: { effort: images.length || task === "assess" || task === "screen_pair" || task === "answer_question" || task === "route_conversation" ? "none" : "low" },
-    text: { format: { type: "json_schema", name: task, schema } },
+    ...(schema ? { text: { format: { type: "json_schema", name: task, schema } } } : {}),
     input: [{ role: "user", content: [
       { type: "input_text", text: JSON.stringify(data) },
       ...images.map(image_url => ({ type: "input_image", image_url, detail: "high" }))
@@ -31,9 +31,22 @@ async function structured({ post, model, task, instructions, data, images = [], 
       !message.content.length || message.content.some(p => p?.type !== "output_text" || typeof p.text !== "string")) {
     throw new Error("DeepSeek 未完成本次请求");
   }
-  const conversation=["route_conversation","compose_reply","answer_question"].includes(task);
-  let result;
   const raw=message.content.map(p=>p.text).join("").trim();
+  if (!raw && task==="compose_reply") throw new Error("DeepSeek 未完成本次请求");
+  return raw;
+}
+
+// Free-form prose need not be escaped inside a model-generated JSON string.
+// Reuse the same completion, message-type and refusal checks as structured calls.
+async function compose({post,model,instructions,data,tokens}) {
+  return completed({post,model,instructions,data,tokens,task:"compose_reply"});
+}
+
+async function structured(args) {
+  const {task}=args;
+  const raw=await completed(args);
+  const conversation=["route_conversation","answer_question"].includes(task);
+  let result;
   // Accept one complete JSON envelope, never arbitrary prose or a partial object.
   const wrapped=conversation && /^```(?:json)?\s*([{][\s\S]*[}])\s*```$/i.exec(raw);
   try { result = JSON.parse(wrapped ? wrapped[1] : raw); } catch { /* No raw provider text in errors. */ }
@@ -66,5 +79,5 @@ async function search({ post, query, discoverMusic=false }) {
   return { status: "ok", results: response.results };
 }
 
-const deepseek = { structured, search, imageSearch, deepResearch, readPublicUrl };
+const deepseek = { compose, structured, search, imageSearch, deepResearch, readPublicUrl };
 module.exports = { deepseek };

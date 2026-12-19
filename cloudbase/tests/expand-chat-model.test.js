@@ -9,7 +9,7 @@ const name="那家独立书店，是叫“海湾书局”还是“海弯书局�
 const url="https://example.org/report";
 const page={title:"新店开业",url,text:"独立书店海湾书局正式开业。"};
 const output=value=>({ok:true,json:async()=>({status:"completed",output:[
-  {type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}
+  {type:"message",role:"assistant",content:[{type:"output_text",text:typeof value==="string"?value:JSON.stringify(value)}]}
 ]})});
 
 test("普通问答从提交到恢复不依赖目录或经验，联网查证和离线追问共用上下文",async()=>{
@@ -20,12 +20,12 @@ test("普通问答从提交到恢复不依赖目录或经验，联网查证和�
       seen.push(["search",body.query]);
       return {ok:true,json:async()=>({results:[page]})};
     }
-    const task=body.text.format.name,data=JSON.parse(body.input[0].content[0].text);
+    const task=body.text?.format?.name || "compose_reply",data=JSON.parse(body.input[0].content[0].text);
     seen.push([task,data]);
     if (task==="answer_question")
       return output({text:"叫海湾书局，写作“湾”。",citations:[{ref:"1",quote:"海湾书局"}]});
     if (task==="route_conversation") return output({intent:"lookup",queries:["独立书店 新店开业"]});
-    return output({text:"海湾书局"});
+    return output("海湾书局");
   };
   const api=service({db:database(),env,load:async()=>{dependencies.push("catalog");throw Error()},
     skills:async()=>{dependencies.push("skills");throw Error()},modelTools:o=>createModelTools({...o,fetch}),
@@ -101,32 +101,40 @@ test("仅对已完成但格式无效的回答重试一次，不重搜、不携�
   }
 });
 
-test("离线短答遵守上一轮上下文，格式错误后仍禁止搜索，允许单个完整 JSON 代码块",async()=>{
+test("离线长文直接保留换行、引号和代码块，不要求模型生成包裹正文的 JSON",async()=>{
   const calls=[];
+  const text='原句中的 "好" 表示同意。\n\n```json\n{"ok":true}\n```';
   const t=createModelTools({model:"deepseek",env,fetch:async(_,options)=>{
     calls.push(JSON.parse(options.body));
-    const text=calls.length===1?'{"needsSearch":true,"queries":["never search this"]':
-      '\x60\x60\x60json\n{"text":"湾"}\n\x60\x60\x60';
-    return {ok:true,json:async()=>({status:"completed",output:[
-      {type:"message",role:"assistant",content:[{type:"output_text",text}]}]})};
+    return output(text);
   }});
-  const r=await t.plan({input:{text:"只回答刚才名字的第二个字，不用联网。",web:false,
+  const r=await t.plan({input:{text:"不用联网，解释刚才的内容并用代码举例。",web:false,
       question:true,autoSearch:true,images:[],clueIds:[]},
-    history:[{role:"reply",question:true,text:"海湾书局"}]});
-  assert.equal(r.summary,"湾");
+    history:[{role:"reply",question:true,text:"好"}]});
+  assert.equal(r.summary,text);
   assert.equal(r.needsSearch,false);
   assert.deepEqual(r.queries,[]);
-  assert.equal(calls.length,2);
-  assert.deepEqual(calls[1].input,calls[0].input);
-  assert.doesNotMatch(JSON.stringify(calls[1]),/never search this/);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].text,undefined);
+  assert.equal(calls[0].tools,undefined);
+  assert.doesNotMatch(calls[0].instructions,/JSON|needsSearch/);
+});
+
+test("普通正文也拒绝残缺消息、拒答、工具内容和非答复字段",async()=>{
+  for(const status of ["incomplete","refusal","tool_call","reasoning"]){
+    const m={type:"message",role:"assistant",content:[{type:status==="incomplete"?"output_text":status,text:"不可显示"}]};
+    const t=createModelTools({model:"deepseek",env,fetch:async()=>({ok:true,json:async()=>({
+      status:status==="incomplete"?"incomplete":"completed",output:[m]})})});
+    await assert.rejects(t.plan({input:{text:"说个故事",web:false,question:true,autoSearch:true}}));
+  }
 });
 
 test("调整语气时保留原译文请求与前文，防止错译在后续改写中沿用",async()=>{
   let sent;
   const api=createModelTools({env,model:"deepseek",fetch:async(_,options)=>{
     sent=JSON.parse(options.body);
-    if(sent.text.format.name==="route_conversation")return output({intent:"answer",queries:[]});
-    return output({text:"I'll arrive a little early."});
+    if(sent.text?.format?.name==="route_conversation")return output({intent:"answer",queries:[]});
+    return output("I'll arrive a little early.");
   }});
   const history=[{role:"member",text:"帮我把“我会早些到”译成自然的英文"},
     {role:"reply",text:"I'll get there soon.",question:true}];
@@ -193,4 +201,26 @@ test("公开页面缺少名称但索引有引文时只保留摘要，拒绝登�
     assert.equal(reply.citations[0]?.kind, mode==="excerpt"?"index":mode==="body"?"page":undefined);
     assert.equal(reply.text.includes("据公开摘要"),mode==="excerpt");
   }
+});
+
+test("相近的笔名只报告可核对的用字，交换选项不改变结果，同站镜像、无关材料和纠错不能投票",()=>{
+  const {reportedSpelling,nameChoices}=require("../functions/expandAgent/conversation");
+  const q="写过《晚风吹过河岸》的作者，是叫“何冬林”还是“何东林”？";
+  const pages=[
+    {ref:1,publisher:"a.example.org",title:"晚风吹过河岸",text:"作者何东林谈短篇小说创作"},
+    {ref:2,publisher:"b.example.org",title:"阅读分享",text:"专访作家何东林，代表作《晚风吹过河岸》。"},
+    {ref:3,publisher:"c.example.org",title:"读者随笔",text:"作者何冬林的文字细腻"}
+  ];
+  for (const question of [q,q.replace("何冬林”还是“何东林","何东林”还是“何冬林")]){
+    const usage=reportedSpelling(question,nameChoices(question),pages);
+    assert.match(usage.text,/较常见的写法是“何东林”/);
+    assert.deepEqual(usage.refs,[1,2,3]);
+    assert.doesNotMatch(usage.text,/真实|一定|官方|本人/);
+  }
+  const row=pages[1];
+  for(const extra of [{...row,publisher:"global.a.example.org"},
+    {...row,text:"何东林与何冬林是同名吗？"},{...row,text:"纠正误写，何东林"},
+    {...row,text:"运动员何东林在外地比赛"},{...row,text:"晚风吹过河岸，何冬林"}])
+    assert.equal(reportedSpelling(q,nameChoices(q),[pages[0],extra,pages[2]]),undefined);
+  assert.equal(reportedSpelling(q,nameChoices(q),[{...row,text:"作者何东林"},pages[2]]),undefined);
 });
