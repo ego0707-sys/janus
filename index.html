@@ -6047,7 +6047,12 @@
       // Retain the audit trail for export. Ordinary Q&A and intake decisions
       // still use their full answer rather than a discovery count.
       const investigationReply = m => discovery(m) && !decisionReply(m) && !m.stationReview &&
-        m.kind!=="error" && !["analysis","decision","other"].includes(m.investigation?.intent);
+        m.kind!=="error" && !["analysis","decision"].includes(m.investigation?.intent) &&
+        // Earlier conversational searches were stored as "other". Recognize
+        // only the server's empty-result fallback, preserving regular answers.
+        (m.investigation?.intent!=="other" || (!m.synthesized && m.stats?.searches>0 &&
+          !m.stats.verified && !m.stats.traced && rows(m.sources).every(v=>v?.kind==="seed") &&
+          /^(?:暂未核实新的原帖或独立样本。|已核对你提供的原页，暂未核实新的独立样本。|公开网页搜索未找到 [a-z0-9.-]+ 的作品链接，无法据此判断平台内是否存在原帖。)/i.test(textOf(m))));
       const suppliedSource = item => item.kind==="seed" || item.originalSeed===true;
       const sourceRows = m => Array.isArray(m.sources) ?
         m.sources.map((item,index)=>({item,index})).filter(row=>row.item && typeof row.item==="object") : [];
