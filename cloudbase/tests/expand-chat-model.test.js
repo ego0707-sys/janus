@@ -119,3 +119,20 @@ test("离线短答遵守上一轮上下文，格式错误后仍禁止搜索，�
   assert.deepEqual(calls[1].input,calls[0].input);
   assert.doesNotMatch(JSON.stringify(calls[1]),/never search this/);
 });
+
+test("调整语气时保留原译文请求与前文，防止错译在后续改写中沿用",async()=>{
+  let sent;
+  const api=createModelTools({env,model:"deepseek",fetch:async(_,options)=>{
+    sent=JSON.parse(options.body);
+    return output({needsSearch:false,summary:"I'll arrive a little early.",queries:[]});
+  }});
+  const history=[{role:"member",text:"帮我把“我会早些到”译成自然的英文"},
+    {role:"reply",text:"I'll get there soon.",question:true}];
+  const r=await api.plan({input:{text:"再口语一点",autoSearch:true,question:true,web:true},history});
+  assert.equal(r.question,true);
+  assert.equal(r.needsSearch,false);
+  const packet=JSON.parse(sent.input[0].content[0].text);
+  assert.deepEqual(packet.history,[{role:"user",text:history[0].text},{role:"assistant",text:history[1].text}]);
+  assert.match(sent.instructions,/用户原句/);
+  assert.match(sent.instructions,/时间关系/);
+});
