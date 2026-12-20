@@ -8,7 +8,7 @@ const { page, tick, html } = require("./expand-page");
 test("guest sees the real empty composer; no history query or send before login", async () => {
   const p = page(()=>({ok:false}), "");
   await p.mount();
-  assert.match(p.el("app").innerHTML,/这次想查什么/);
+  assert.match(p.el("app").innerHTML,/有什么可以帮你/);
   assert.match(p.el("app").innerHTML,/ex-art/);
   assert.match(p.el("ex-menu").innerHTML,/登录后查看可用模型/);
   assert.doesNotMatch(p.el("ex-menu").innerHTML,/GPT|Grok|data-ex="choose"/);
@@ -121,7 +121,8 @@ test("v1 runs one queued task, rejects duplicate submit, keeps model attribution
   assert.equal(p.calls.filter(r=>r.data.action === "execute").length,1);
   assert.match(p.el("ex-model").innerHTML,/Grok/);
   assert.match(p.transcript(),/>GPT-Xyz</);
-  assert.match(p.transcript(),/命中.*已查未命中.*访问受限.*执行失败/s);
+  assert.match(p.transcript(),/核实 0 条/);
+  assert.doesNotMatch(p.transcript(),/命中|已查未命中|访问受限|执行失败/);
   assert.match(p.transcript(),/https:\/\/example.org\/post/);
   assert.doesNotMatch(p.transcript(),/javascript:alert/);
   assert.equal(p.timers.size,0);
@@ -137,7 +138,7 @@ function modern(reply) {
   });
 }
 
-test("v1 distinguishes trace, duplicate and topic from new samples and safely shows checks by stage", async () => {
+test("v1 retains source types but omits every stage of the query log", async () => {
   const p = modern(() => ({
     ok:true, thread, messages:[{
       role:"reply", text:"核查结果",
@@ -158,10 +159,7 @@ test("v1 distinguishes trace, duplicate and topic from new samples and safely sh
   p.act("open","v1-active"); await tick();
   const log = p.transcript();
   assert.match(log,/已核实溯源.*已收录或重复.*独立选题.*待复核.*转载.*已提供.*已核实原帖/s);
-  assert.match(log,/第 1 轮 · 检索 · 量表 &lt;b&gt;/);
-  assert.match(log,/第 2 轮 · 原页核查 · <a href="https:\/\/example.org\/a\?x=1&amp;y=2".*rel="noopener noreferrer"/);
-  assert.match(log,/第 2 轮 · 判断 · 评估候选 · &lt;img/);
-  assert.match(log,/未分类<\/strong>兼容旧记录/);
+  assert.doesNotMatch(log,/第 1 轮|第 2 轮|量表|检索记录|原页核查|评估候选|兼容旧记录|请登录|example\.org/);
   assert.doesNotMatch(log,/第 0 轮|<img onerror|<svg>|href="javascript:|\[object Object\]/);
 });
 
@@ -181,7 +179,8 @@ test("v1 loads earlier threads once, keeps both services, and preserves earlier 
   assert.match(p.history(), /加载更早对话/);
   p.act("more-list"); p.act("more-list"); await tick();
   assert.match(p.history(), /当前调查.*早期任务.*旧版记录/s);
-  assert.equal(p.history().split('data-value="v1-active"').length,2);
+  assert.equal(p.history().split('data-ex="open" data-value="v1-active"').length,2);
+  assert.equal(p.history().split('data-ex="thread-menu" data-value="v1-active"').length,2);
   assert.doesNotMatch(p.history(), /加载更早对话/);
   assert.deepEqual(p.calls.filter(c => c.data.before).map(c => c.data.before),[200]);
   p.act("open","v1-active"); await tick();
@@ -203,7 +202,7 @@ test("v1 loads only the requested member images and exact evidence index, reject
   } : {ok:true, images:data.evidence ? [first,good] : ["data:image/svg+xml;base64,YQ==","https://bad.example","data:image/jpg;base64,YQ=="]});
   await p.mount();
   p.act("open","v1-active"); await tick();
-  assert.match(p.transcript(),/查看所附截图.*查看证据原图/s);
+  assert.match(p.transcript(),/查看所附图片.*查看证据原图/s);
   assert.equal(p.calls.filter(c=>c.data.action === "attachments").length,0);
   p.act("photos","question:-1"); await tick();
   assert.match(p.transcript(),/data:image\/jpg/);
@@ -241,13 +240,14 @@ test("v1 drops stale images and older messages when the user changes", async () 
 
 test("v1 submission failures display specific messages and retain the draft", async () => {
   for (const [error,hint] of Object.entries({
-    quota:/次数已用完/, busy:/调查正在进行/, conflict:/先前记录不一致/, invalid:/检查线索编号/, unavailable:/暂不可用/,
-    vision_unavailable:/不支持截图/, web_unavailable:/不支持搜索/
+    quota:/次数已用完/, busy:/消息正在处理/, conflict:/先前记录不一致/, invalid:/检查消息内容/, unavailable:/暂不可用/,
+    vision_unavailable:/不支持图片/, web_unavailable:/不支持搜索/
   })) {
     const p = modern(() => ({ok:false,error}));
     await p.mount();
     p.draft("先保留材料"); p.act("send"); await tick();
     assert.match(p.el("ex-status").innerHTML,hint);
+    assert.doesNotMatch(p.el("ex-status").innerHTML,/调查|扩线|线索/);
     assert.equal(p.el("expand-input").value,"先保留材料");
     assert.equal(p.transcript(),"");
   }
@@ -322,7 +322,8 @@ test("product versions follow each turn while the picker updates independently a
   assert.equal(p.el("ex-model").title,raw);
   assert.match(p.el("ex-menu").innerHTML,/title="deepseek-flash">\s*<span>DeepSeek V4\.1 Flash<\/span>/);
   p.draft("请分析"); p.act("send");
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*正在提交/s);
+  assert.match(p.transcript(),/data-ex-pending.*正在提交/s);
+  assert.doesNotMatch(p.transcript(),/DeepSeek|deepseek-flash/);
   await tick();
   const {data} = submissions(p)[0];
   assert.equal(data.model,option.id);
@@ -332,7 +333,8 @@ test("product versions follow each turn while the picker updates independently a
   option.displayModel = "新产品版本";
   p.act("model"); await tick();
   assert.match(p.el("ex-model").innerHTML,/新产品版本/);
-  assert.match(p.transcript(),/title="deepseek-flash">DeepSeek V4\.1 Flash<.*等待回复/s);
+  assert.match(p.transcript(),/data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript(),/DeepSeek|deepseek-flash|新产品版本/);
   await p.poll();
   assert.match(p.transcript(),/title="deepseek-flash">DeepSeek Flash<.*旧版回答.*title="deepseek-flash">DeepSeek V4\.1 Flash<.*本轮回答/s);
   assert.doesNotMatch(p.transcript(),/新产品版本|1214/);
@@ -354,7 +356,8 @@ test("reopened DeepSeek history hides release dates, keeps other labels and neve
   assert.match(p.el("ex-model").innerHTML,/>DeepSeek V4 Pro</);
   assert.match(p.el("ex-menu").innerHTML,/title="deepseek-v4-pro">\s*<span>DeepSeek V4 Pro<\/span>/);
   assert.match(p.transcript(),/title="deepseek-v4-pro">DeepSeek V4 Pro<.*title="deepseek-flash">DeepSeek V4\.1 Flash</s);
-  assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*title="deepseek-flash">DeepSeek Flash</s);
+  assert.match(p.transcript(),/>自选模型 · 0813<.*>DeepSeek Flash · 2026<.*data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript().split("data-ex-pending")[1],/DeepSeek|deepseek-flash/);
 });
 
 test("display names are bounded and escaped, and historical turns do not borrow today's version", async () => {
@@ -372,7 +375,8 @@ test("display names are bounded and escaped, and historical turns do not borrow 
     assert.match(html,/&lt;img src=x&gt; &amp; &quot;型号&quot;/);
     assert.doesNotMatch(html,/<img|超长尾部|\[object Object\]/);
   }
-  assert.match(p.transcript(),/>DeepSeek V3<.*data-ex-pending.*title="deepseek-v2">DeepSeek V2</s);
+  assert.match(p.transcript(),/>DeepSeek V3<.*data-ex-pending.*正在处理/s);
+  assert.doesNotMatch(p.transcript().split("data-ex-pending")[1],/DeepSeek|deepseek-v2/);
 });
 
 test("auto mode delegates to the server, old APIs honor explicit offline instructions", async () => {
@@ -438,7 +442,7 @@ test("switching to a text-only model keeps images, blocks paste and submission, 
   p.ui.attach({files:[upload]}); await tick();
   p.draft("截图补充说明");
   p.act("choose","deepseek");
-  assert.match(p.el("ex-mode").textContent,/不支持截图/);
+  assert.match(p.el("ex-mode").textContent,/不支持图片/);
   assert.equal(p.el('[data-ex="attach"]').disabled,true);
   assert.doesNotMatch(p.el("app").innerHTML,/data-ex="web"/);
   assert.equal(p.el("[data-expand-send]").disabled,true);
@@ -462,7 +466,7 @@ test("text-only models can use the catalog without images and cannot enable web 
   await p.mount();
   p.act("choose","deepseek");
   p.ui.attach({files:[{type:"image/jpeg",size:100}]}); await tick();
-  assert.match(p.el("ex-status").innerHTML,/不支持截图/);
+  assert.match(p.el("ex-status").innerHTML,/不支持图片/);
   p.act("pick");
   assert.match(p.el("ex-pick-note").textContent,/仅引用目录文字/);
   p.act("option","RAD-075"); p.act("confirm");

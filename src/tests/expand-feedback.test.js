@@ -33,11 +33,10 @@ async function open(messages, request = () => ({ok:false})) {
   return p;
 }
 
-test("discovery renders actual directions, prior feedback and lead quotes only on investigation replies", async () => {
+test("调查结果保留逐条反馈并省去计划、经验、关键词和方向", async () => {
   const p = await open([answer]);
-  assert.match(p.transcript(),/本轮关注.*评论里贴图求评价.*第一次发现.*判断依据.*评论原话.*排除条件.*仅讨论打分/s);
-  assert.match(p.transcript(),/参考 1 条团队经验、1 条个人反馈.*同款比对.*排除 · 旧页 · 只有话题相似/s);
-  assert.match(p.transcript(),/已查方向 · 同款、风险新表现、传播与互动场景.*第 2 轮.*追查依据.*&lt;回图&gt;.*评论区回图/s);
+  assert.match(p.transcript(),/核实了 1 条新增样本/);
+  assert.doesNotMatch(p.transcript(),/本轮关注|评论里贴图求评价|第一次发现|判断依据|排除条件|仅讨论打分|团队经验|个人反馈|同款比对|只有话题相似|已查方向|追查依据|评论区回图/);
   assert.match(p.transcript(),/原帖.*采纳.*排除.*接着查.*待复核.*反馈本轮/s);
   assert.doesNotMatch(p.transcript(),/已采纳|已排除|<回图>/);
   const plain = await open([{...answer, needsSearch:false}, {...answer, discovery:undefined}]);
@@ -45,6 +44,40 @@ test("discovery renders actual directions, prior feedback and lead quotes only o
   plain.act("keep",key(0)); plain.act("continue",key(-1));
   assert.ok(!plain.el("ex-review").open);
   assert.equal(plain.el("expand-input").value,"");
+});
+
+test("作品追查过程不在最终回复生成链接，关键词和内部线索不外显",async()=>{
+  const hops=[
+    {via:"page",relation:"series",fromUrl:"https://site.test/a",url:"https://site.test/b",status:"hit",reason:"核实不同原文"},
+    {via:"browser",relation:"comment",fromUrl:"https://site.test/b",url:"https://site.test/c",status:"restricted",reason:"需登录"},
+    {via:"search",query:"<作品名>",url:"https://site.test/d",status:"miss",reason:"仅题材相似"},
+    {via:"page",relation:"__proto__",fromUrl:"https://site.test/a",url:"https://site.test/b",status:"hit",reason:"不应显示"},
+    {via:"search",query:"隐藏",url:"javascript:alert(1)",status:"hit"},
+    {via:"browser",url:"https://site.test/d",status:"<script>",reason:"隐藏"}
+  ];
+  const p=await open([{...answer,sources:[],investigation:{intent:"explore",hops},trails:[]}]);
+  const t=p.transcript();
+  assert.match(t,/暂无已核实的新增样本/);
+  assert.doesNotMatch(t,/作品追查|来源页|核查页|访问受限|已查未命中|作品名|site\.test|检索定位/);
+  assert.doesNotMatch(t,/javascript:alert|<作品名>|不应显示|__proto__/);
+});
+
+test("history hides planning and observations and drops retired browser tasks", async () => {
+  const investigation={intent:"explore",goal:"核查其他作品",plan:[
+    {target:"work",hypothesis:"先找同一系列的作品"},
+    {target:"interaction",hypothesis:"检查<回复>的上下文"},
+    {target:"__proto__",query:"待调查的备用方向"}
+  ],steps:[
+    {action:"inspect",reason:"检查起点",observation:{readable:1,comments:0,restricted:2,failed:"<svg>"}},
+    {action:"pivot",round:2,reason:"改查作品",query:"<候选>"},
+    {action:"browser",reason:"需要启动站内核查"},
+    {action:"stop",reason:"结束"}
+  ],stopReason:"未核实评论"};
+  const p=await open([{...answer,sources:[],investigation,trails:[]}]);
+  const t=p.transcript();
+  assert.match(t,/暂无已核实的新增样本/);
+  assert.doesNotMatch(t,/ex-focus|调查计划|相关作品|同一系列|评论互动|回复&gt;|备用方向|执行记录|可读 1 页|受限 2 项|候选&gt;|未核实评论/);
+  assert.doesNotMatch(t,/已查方向|站内待办|需要启动站内核查|<回复>|<候选>|<svg>|__proto__/);
 });
 
 test("feedback targets the original source index, supports changing and clearing, and never upgrades evidence", async () => {
@@ -67,7 +100,7 @@ test("feedback targets the original source index, supports changing and clearing
   assert.deepEqual(actions(p,"feedback"),[{action:"feedback", threadId:thread.id, runId, index:2, decision:"exclude", reason:"<仅转载>"}]);
   assert.equal(p.el("ex-review").open,false);
   assert.equal(p.transcript().split("已排除").length,2);
-  assert.match(p.transcript(),/已反馈 1 条/);
+  assert.doesNotMatch(p.transcript(),/已反馈 1 条/);
   assert.match(p.transcript(),/待复核.*已排除.*&lt;仅转载&gt;.*整轮原因/s);
   p.act("review",key(2));
   assert.equal(p.el("ex-reason").value,"<仅转载>");
