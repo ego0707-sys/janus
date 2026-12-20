@@ -5081,15 +5081,15 @@
       const feedbackLabels = { keep:"采纳", exclude:"排除" };
       const submitErrors = {
         auth: "登录已失效，请重新登录。",
-        quota: "今日扩线次数已用完，草稿已保留，请明天再试。",
-        busy: "这段对话还有调查正在进行，请先读取最新进度。",
+        quota: "今日可用次数已用完，草稿已保留，请明天再试。",
+        busy: "上一条消息正在处理，请先读取最新进度。",
         conflict: "这次提交与先前记录不一致，请先核对历史，再编辑后发送。",
-        invalid: "请检查线索编号、提问和图片格式，图片合计不能超过 2 MB。",
-        vision_unavailable: "当前模型不支持截图，请选择支持图片的模型或移除截图。",
+        invalid: "请检查消息内容和图片格式，图片合计不能超过 2 MB。",
+        vision_unavailable: "当前模型不支持图片，请更换模型或移除图片。",
         web_unavailable: "当前模型不支持搜索，请选择支持网页检索的模型。",
         model_changed: "模型配置已变更，草稿已保留。请重新选择模型。",
         catalog_changed: "目录已更新，草稿已保留。请先复制提问，刷新页面后重新选择线索或核对编号。",
-        unavailable: "所选调查服务暂不可用，草稿已保留，请稍后重试。"
+        unavailable: "服务暂不可用，草稿已保留，请稍后重试。"
       };
       const path = {
         fold: "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM8 3v18m8-12-3 3 3 3",
@@ -5244,8 +5244,8 @@
             </dialog>
             <main class="ex-main is-empty" id="ex-main">
               <div class="ex-side-top">${open}<span class="ex-clip" id="ex-title"></span>${create}</div>
-              <div class="ex-welcome"><span class="ex-art" aria-hidden="true"></span><h1>这次想查什么？</h1></div>
-              <div class="ex-thread" id="expand-thread" aria-label="扩线对话" tabindex="0">
+              <div class="ex-welcome"><span class="ex-art" aria-hidden="true"></span><h1>有什么可以帮你？</h1></div>
+              <div class="ex-thread" id="expand-thread" aria-label="对话内容" tabindex="0">
                 <div class="ex-transcript" id="ex-transcript"></div>
               </div>
               <div class="ex-dock">
@@ -5254,11 +5254,11 @@
                   <div class="ex-attachments" id="ex-attachments"></div>
                   <label id="ex-image-consent" hidden>
                     <input type="checkbox" id="ex-image-search" autocomplete="off">
-                    用上传图搜同款<small id="ex-image-scope"></small>
+                    允许以图搜图<small id="ex-image-scope"></small>
                   </label>
-                  <textarea rows="2" autocomplete="off" maxlength="4000" class="expand-input" id="expand-input" aria-label="发送线索或追问" placeholder="粘贴链接、上传截图，或描述你想查的线索"></textarea>
+                  <textarea rows="2" autocomplete="off" maxlength="4000" class="expand-input" id="expand-input" aria-label="输入消息" placeholder="输入问题、粘贴链接或上传图片"></textarea>
                   <div class="ex-controls">
-                    ${btn("attach", "plus", "上传截图")}
+                    ${btn("attach", "plus", "上传图片")}
                     <input type="file" id="expand-file" accept="image/jpeg,image/png,image/webp" multiple hidden />
                     ${btn("pick", "folder", "选取线索", "ex-picker")}
                     <div class="ex-model">
@@ -5349,7 +5349,7 @@
         const waiting=t.legacy && s.threads.some(a=>a.legacy && threadBusy(a));
         const locked=busy || waiting;
         menu.innerHTML=(t.legacy ? "" : item("rename","pencil","重命名"))+
-          item("export","download","导出调查记录",busy)+"<hr />"+item("delete","trash","删除对话",locked)+
+          item("export","download","导出对话记录",busy)+"<hr />"+item("delete","trash","删除对话",locked)+
           (locked?'<small>请等待当前任务完成后再操作。</small>':"");
         menu.hidden=false;
         button.setAttribute("aria-expanded","true");
@@ -5402,7 +5402,7 @@
         if (mode==="delete" && t.legacy && s.threads.some(a=>a.legacy && threadBusy(a))) return;
         const job=s.manage={key,mode,thread:t,epoch};
         const name=t.title || "未命名对话", input=$("ex-rename");
-        $("ex-manage-title").textContent=rename ? "重命名对话" : exporting ? "导出调查记录" : "删除这段对话？";
+        $("ex-manage-title").textContent=rename ? "重命名对话" : exporting ? "导出对话记录" : "删除这段对话？";
         $("ex-manage-name").textContent=rename ? "" : name;
         $("ex-manage-name").hidden=rename;
         const d=s.drafts.get(key);
@@ -5504,7 +5504,7 @@
         if (job!==s.manage || !valid(job.epoch)) return;
         if (!data.ok) {
           const reason={
-            busy:"调查仍在进行，请等回复完成后再试。",
+            busy:"正在生成回复，请稍后再试。",
             conflict:"对话已在其他地方更新。请刷新页面，核对内容后再操作。",
             not_found:"未找到这段对话，请刷新列表。",
             auth:"登录已失效，请重新登录。",
@@ -5615,7 +5615,7 @@
           try {
             const anchor=document.createElement("a");
             anchor.href=url;
-            const name=String(t.title || "调查记录").replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,"_");
+            const name=String(t.title || "对话记录").replace(/[\\/:*?"<>|\x00-\x1f\u202a-\u202e\u2066-\u2069]/g,"_");
             anchor.download="线索扩线-"+[...name].slice(0,60).join("")+".txt";
             anchor.click();
           } finally { setTimeout(()=>URL.revokeObjectURL(url),30000); }
@@ -5727,17 +5727,17 @@
         $("ex-image-consent").hidden = !allowSearch;
         consent.checked = allowSearch && d.searchUploadedImages === true;
         consent.disabled = !allowSearch || locked() || s.pending;
-        $("ex-image-scope").textContent = allowSearch ? "允许 " + selected + " 使用本次上传的图片联网搜图" : "";
+        $("ex-image-scope").textContent = allowSearch ? "仅读图无需勾选。勾选后允许 " + selected + " 使用本次上传的图片联网搜图" : "";
         shell.querySelector('[data-ex="pick"]').disabled = !s.ready || locked() || !(old || current);
         const attach = shell.querySelector('[data-ex="attach"]');
         attach.disabled = !s.ready || locked() || !canAttach() || !!d.continuation?.textOnly;
-        attach.title = d.continuation?.textOnly ? "本轮只查文字" : canAttach() ? "上传截图" : "请选择支持截图的模型";
+        attach.title = d.continuation?.textOnly ? "本轮只查文字" : canAttach() ? "上传图片" : "请选择支持图片的模型";
         $("expand-file").disabled = attach.disabled;
         $("expand-file").multiple = !old;
         $("expand-file").accept = "image/jpeg,image/png,image/webp" + (old ? ",image/gif" : "");
         input.disabled = s.sending || openingHistory() || (s.ready && !old && !s.models.length);
         input.placeholder = d.continuation?.supplement ? (canAttach() ? "补充说明、链接或截图" : "补充说明或链接") :
-          canAttach() ? "粘贴链接、上传截图，或描述你想查的线索" : "粘贴链接，或描述你想查的线索";
+          canAttach() ? "输入问题、粘贴链接或上传图片" : "输入问题或粘贴链接";
         const sendButton = shell.querySelector("[data-expand-send]");
         sendButton.disabled = !canSend() || !(d.text.trim() || d.images.length || d.ids.length);
         $("ex-mode").textContent = old ? (s.memoryOnly ? "对话仅在本次访问分组，原服务仍沿用连续上下文。" : "对话在本机分组，原服务仍沿用连续上下文。") :
@@ -5745,7 +5745,7 @@
           !current ? "原模型不可用，请选择模型后继续。" :
           needsChoice() ? "请重新选择模型，确认草稿的接收方。" :
           !current.vision && draft().images.length ? submitErrors.vision_unavailable :
-          !current.vision ? "当前模型仅处理文字，目录线索不会附带配图。" : "";
+          !current.vision && d.ids.length ? "当前模型仅处理文字，目录线索不会附带配图。" : "";
         $("ex-mode").hidden = !$("ex-mode").textContent;
         $("ex-title").textContent = s.active?.title || "新对话";
       }
@@ -5774,7 +5774,7 @@
         box.setAttribute("data-ex-local","");
         box.classList.add("show");
       }
-      function attachment(runId, index = -1, label = index < 0 ? "查看所附截图" : "查看证据原图") {
+      function attachment(runId, index = -1, label = index < 0 ? "查看所附图片" : "查看证据原图") {
         const key = runId + ":" + index, preview = s.preview?.key === key ? s.preview : null;
         if (index>=0 && s.evidence?.runId===runId && s.evidence.images[index]) {
           return `<button type="button" data-ex="evidence" data-value="${esc(key)}">${label}</button>`;
@@ -6644,7 +6644,7 @@
             <div class="ex-preserve">${esc(textOf(m))}</div>
             ${stale && s.messages[i+1]?.code!=="catalog_changed" ? `<small>${reselectClue}</small>` : ""}
             ${thumbs.length ? `<details><summary>查看目录截图</summary>${thumbs.map(thumb).join("")}</details>` : ""}
-            ${m.stationReview ? "" : !legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附截图</small>" : ""}
+            ${m.stationReview ? "" : !legacy() && m.hasImage && m.runId ? attachment(m.runId) : m.hasImage || rows(m.images).length ? "<small>已附图片</small>" : ""}
           </article>`;
         }
         // Past replies keep their own returned model, even after an alias changes.
@@ -6697,14 +6697,15 @@
           ${saved ? `<div class="ex-feedback-note">我的本轮反馈 · ${esc(saved.reason)}</div>` : ""}
         </article>`;
       }
+      const answerStages=new Set(["正在阅读你的问题…","正在阅读你提供的网页…","正在查证公开资料…","正在整理答复…"]);
       function liveProgress() {
-        const labels={plan:"理解问题和线索",search:"查找公开来源",research:"深入检索公开资料",
+        const labels={plan:"理解问题",search:"查找公开来源",research:"深入检索公开资料",
           read:"交叉核对原页",inspect:"查看原始页面",archive:"查阅历史材料",images:"核对截图",assess:"比对证据",compose:"整理答复"};
-        const brief=/^正在(?:查证公开资料|整理答复|回答)…$/.test(s.active?.progress || "");
+        const brief=answerStages.has(s.active?.progress) || s.active?.progress==="正在回答…";
         const steps=!brief && !s.loading && !s.sending && !legacy() && s.active?.status==="running" && Array.isArray(s.active.activity) ?
           s.active.activity.slice(-4).filter(k=>typeof k==="string" && Object.hasOwn(labels,k)) : [];
         const prior=[...new Set(steps.slice(0,-1))].filter(k=>k!==steps.at(-1)).slice(-2);
-        const track=prior.length ? `<ol class="ex-actions-live" aria-label="本次调查操作">${prior.map(k=>"<li>"+labels[k]+"</li>").join("")}</ol>` : "";
+        const track=prior.length ? `<ol class="ex-actions-live" aria-label="当前进度">${prior.map(k=>"<li>"+labels[k]+"</li>").join("")}</ol>` : "";
         return `<div class="ex-activity">${track}<span class="ex-progress" role="status"><span class="ex-operation">${esc(currentProgress())}</span></span></div>`;
       }
       function currentProgress() {
@@ -6715,13 +6716,12 @@
         // Progress messages describe observed stages only. In particular,
         // never render streamed drafts or infer a provider before routing.
         const progress=String(s.active?.progress || "");
-        if (progress==="正在查证公开资料…" || progress==="正在整理答复…" ||
-            progress==="正在深度检索公开资料…" || progress==="正在交叉核对原页…") return progress;
+        if (answerStages.has(progress) || progress==="正在深度检索公开资料…" || progress==="正在交叉核对原页…") return progress;
         if (progress==="正在逐张核对截图与原话") return "正在核对截图中的原话…";
         if (/^正在核对 \d{1,3} 个公开页面…$/.test(progress)) return progress;
         if (/^正在(?:读取提供的原页|核查原页)/.test(progress)) return "正在核查原页…";
         if (/^正在(?:阅读|理解|读取线索|重新核对调查计划)/.test(progress)) return "正在阅读你的问题…";
-        if (/^正在(?:搜索|换一组|按首轮|沿原页|检查还有)/.test(progress)) return "正在查找相关线索…";
+        if (/^正在(?:搜索|换一组|按首轮|沿原页|检查还有)/.test(progress)) return "正在查找相关资料…";
         if (/^正在(?:逐张|比对|核对材料)/.test(progress)) return "正在核对证据…";
         if (/^正在(?:回答|根据核实)/.test(progress)) return "正在整理答复…";
         if (/^正在查阅历史/.test(progress)) return "正在查阅历史材料…";
@@ -6869,7 +6869,7 @@
       }
       function imageIssue(files,existing,old) {
         const limit = old ? 1 : 3;
-        if (files.length + existing.length > limit) return "每轮最多可附 " + limit + " 张截图。";
+        if (files.length + existing.length > limit) return "每轮最多可附 " + limit + " 张图片。";
         if (files.some(f => !/^image\/(jpeg|png|webp)$/i.test(f.type) && !(old && f.type === "image/gif"))) return old ? "请使用 JPEG、PNG、WebP 或 GIF 图片。" : "请使用 JPEG、PNG 或 WebP 图片。";
         if (files.concat(existing).reduce((a, f) => a + f.size, 0) > (old ? 1.5 : 2) * 1024 * 1024) return "所选图片合计不能超过 " + (old ? "1.5" : "2") + " MB。";
       }
@@ -7226,6 +7226,7 @@
           transcript(true);
           const known = Object.hasOwn(submitErrors, data.error) && (!old || data.error === "auth");
           const message = d.continuation && ["invalid","not_found"].includes(data.error) ? "无法接续这条记录，请重新打开对话或取消接续。" :
+            known && data.error==="invalid" && d.ids.length ? "请检查线索编号、提问和图片格式，图片合计不能超过 2 MB。" :
             known ? submitErrors[data.error] : old ? "提交结果未确认，请先重新读取对话，防止重复提交。" : "提交未成功，内容已保留。";
           const retry = old || ["busy","conflict"].includes(data.error) ? "load" :
             data.error === "not_found" ? "" : !known || data.error === "unavailable" ? "submit" : "";

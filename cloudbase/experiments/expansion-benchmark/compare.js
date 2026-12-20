@@ -103,31 +103,43 @@ async function runAgent({seed,model,env,fetcher,inspector,mode}){
   const profile=[],pages=[],withheld=new Set();
   let identicalInput=false;
   const user=randomUUID(),db=database();
-  const api=service({db,env,skills:async()=>[],
-    load:async(input,signal)=>{
-      if(blind){
-        if(input.clueIds.length || input.text!==seed.info.question ||
-            JSON.stringify(input.images)!==JSON.stringify(seed.images)) throw Error("non-identical blind input");
-        identicalInput=true;
-        return {catalog:[],images:input.images,imageRefs:input.images.map(()=>"用户上传"),
-          revision:seed.info.revision,warnings:[]};
-      }
-      const m=await loadCatalog(input,signal,seed.fetcher,async()=>{throw Error("use pinned manifest")});
-      if(m.catalogSnapshotOnly || m.revision!==seed.info.revision || m.images.length!==1 || m.images[0]!==seed.image)
-        throw Error("non-identical image input");
+  // A routing or direct-composition request can precede (or replace) loading
+  // the catalog. Validate the same material at each boundary. Never pass the
+  // checked catalog to the conversation router.
+  async function verifyMaterial(input,signal){
+    identicalInput=false;
+    if(input.text!==seed.info.question || !Array.isArray(input.images) ||
+       JSON.stringify(input.clueIds)!==JSON.stringify(selected?[seed.info.id]:[]) ||
+       JSON.stringify(input.images)!==JSON.stringify(blind?seed.images:selected?[]:[seed.image]) ||
+       Boolean(input.searchUploadedImages)!==(blind?seed.info.searchUploadedImages:!selected && model==="deepseek"))
+      throw Error("non-identical input");
+    if(blind){
       identicalInput=true;
-      // Other catalogue entries remain available for automatic deduplication
-      // only. Never let other titles supply a query or the answer to a model.
-      m.catalog=m.catalog.map(c=>selected && c.id===seed.info.id ? c :
-        {id:c.id,postUrl:c.postUrl,links:c.links?.map?.(v=>typeof v==="string"?v:{href:v.href})});
-      return m;
-    },
+      return {catalog:[],images:input.images,imageRefs:input.images.map(()=>"用户上传"),
+        revision:seed.info.revision,warnings:[]};
+    }
+    const m=await loadCatalog(input,signal,seed.fetcher,async()=>{throw Error("use pinned manifest")});
+    if(m.catalogSnapshotOnly || m.revision!==seed.info.revision || m.images.length!==1 || m.images[0]!==seed.image)
+      throw Error("non-identical image input");
+    identicalInput=true;
+    // Other catalogue entries remain available for automatic deduplication
+    // only. Never let other titles supply a query or the answer to a model.
+    m.catalog=m.catalog.map(c=>selected && c.id===seed.info.id ? c :
+      {id:c.id,postUrl:c.postUrl,links:c.links?.map?.(v=>typeof v==="string"?v:{href:v.href})});
+    return m;
+  }
+  const api=service({db,env,skills:async()=>[],knowledge:{disabled:true},load:verifyMaterial,
     modelTools:args=>{
       const tools=createModelTools({...args,fetch:fetcher});
-      for (const name of ["plan","assess","search","xSearch","imageSearch","readPicture","finalize","checkSurface"]){
+      for (const name of ["routeConversation","plan","answerQuestion","assess","search","xSearch","imageSearch","readPicture","finalize","checkSurface"]){
         const run=tools[name];
         if(!run)continue;
         tools[name]=async data=>{
+          if(name==="routeConversation" || (name==="plan" && !identicalInput && data.input?.question)) {
+            if(selected || data.history?.length || data.catalog?.length) throw Error("non-isolated conversation");
+            await verifyMaterial(data.input,args.signal);
+          }
+          if(!identicalInput)throw Error("seed material not verified");
           const entry={tool:name};
           profile.push(entry);
           if(data.catalog)data={...data,catalog:data.catalog.filter(c=>selected && c.id===seed.info.id)};

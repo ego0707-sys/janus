@@ -17,7 +17,7 @@ const {createHighlights,preferPicture,followupPictures,summary:highlightSummary}
 const {usableExcerpt,mundane} = require("./precision");
 const {expressionLeads,safeExpression} = require("./expression-leads");
 const {openVariants, publicPhrase, imageQuote, variantQueries, expressions, nativeLookup, compareImage, eventContext} = require("./discovery");
-const {nameChoices}=require("./conversation");
+const {nameChoices,publicLink,publicLinks}=require("./conversation");
 const {pageURL,protectedMaterial} = require("./inspect");
 const {adjudicate,summarize,protectedDecision} = require("./conclusion");
 const {assessGuidance}=require("./evidence-guidance");
@@ -485,11 +485,11 @@ async function batch(items, fn) {
 
 // Answer a fact question from public sources without interpreting a mention
 // as a request for new examples. Evidence numbers only refer to this call.
-async function answerQuestion({input,history,plan,call,progress}) {
+async function answerQuestion({input,history,plan,readLinks,call,progress}) {
   const checks=[], citations=[];
   const online=plan.needsSearch===true && input.web===true && !offlineOnly(input.text);
   const reply=(text,kind="reply")=>({role:"reply",kind,question:true,synthesized:true,discovery:false,
-    text,needsSearch:online,searchUsed:checks.some(c=>c.stage==="search"),checks,sources:[],citations});
+    text,needsSearch:online,searchUsed:checks.some(c=>c.stage==="search" || c.stage==="inspect"),checks,sources:[],citations});
   if (!online) return reply(plan.needsSearch ? "本次未联网，暂时无法确认。" :
     cut(plan.summary,12000) || "暂时无法回答，请再说明一下问题。");
   const scope=scopeOf(input), excluded=excludedPlatforms(input);
@@ -497,13 +497,18 @@ async function answerQuestion({input,history,plan,call,progress}) {
   const permitted=host=>!excluded(host) && (!scope.single || (site && belongs(host,site))) &&
     (!scope.inland || within(host,domesticDomains));
   const safeLink=value=>{
-    const link=publicCandidate(value);
-    if (!link || protectedMaterial(link)) return "";
-    const target=new URL(link);
-    try {
-      return permitted(target.hostname) && !sensitiveQuery.test(decodeURIComponent(target.pathname+target.search)) ? link : "";
-    } catch { return ""; }
+    const link=publicLink(value);
+    return link && permitted(new URL(link).hostname) ? link : "";
   };
+  // Only the current user turn can supply URLs. The router may request a
+  // read, but it cannot invent a URL, or authorize a link found in an image.
+  const supplied=new Map();
+  if (readLinks) for (const value of publicLinks(input.text).links) {
+    const link=safeLink(value);
+    if (!link) continue;
+    supplied.set(key(link),{url:link,title:"",snippet:"",supplied:true});
+    if (supplied.size===3) break;
+  }
   const queries=[];
   for (const q of [...rows(plan.queries),...rows(plan.directions).map(d=>d.query)]) {
     if (typeof q!=="string" || !q.trim() || q.length>128 || sensitiveQuery.test(q) || protectedMaterial(q) ||
@@ -514,8 +519,9 @@ async function answerQuestion({input,history,plan,call,progress}) {
     if (!queries.some(v=>norm(v)===norm(query))) queries.push(query);
     if (queries.length===2) break;
   }
-  if (!queries.length) return reply("这次没有可安全使用的公开检索词，暂时无法确认。");
-  await progress("search","正在查证公开资料…");
+  if (!queries.length && !supplied.size && !input.images?.length)
+    return reply(readLinks ? "这个链接无法直接读取。可以把文章正文贴过来。" : "这次没有可安全使用的公开检索词，暂时无法确认。");
+  if (queries.length) await progress("search","正在查证公开资料…");
   const results=await batch(queries,async query=>call("search",{query,round:1,focus:"核对问题中的公开事实"}));
   const candidates=new Map();
   const queues=results.map((r,i)=>{
@@ -528,7 +534,7 @@ async function answerQuestion({input,history,plan,call,progress}) {
   while (queues.some(queue=>queue.length)) {
     for (const queue of queues) while (queue.length) {
       const item=queue.shift(), link=safeLink(item?.url);
-      if (!link || protectedMaterial(item) || candidates.has(key(link)) ||
+      if (!link || protectedMaterial(item) || supplied.has(key(link)) || candidates.has(key(link)) ||
           sensitiveQuery.test(item.title+" "+item.snippet)) continue;
       candidates.set(key(link),{url:link,title:cut(item.title,220),snippet:cut(item.snippet,500)});
       break;
@@ -542,9 +548,9 @@ async function answerQuestion({input,history,plan,call,progress}) {
     (sites.has(host)?rest:first).push(page);
     sites.add(host);
   }
-  const entries=first.concat(rest).slice(0,4);
+  const entries=[...supplied.values(),...first,...rest].slice(0,4);
   const choices=nameChoices(input.text);
-  if (entries.length) await progress("inspect","正在查证公开资料…");
+  if (entries.length) await progress("inspect",supplied.size ? "正在阅读你提供的网页…" : "正在查证公开资料…");
   const found=await batch(entries,async candidate=>{
     const page=await call("inspect",{url:candidate.url,candidate,requireImages:false,allowRedirect:link=>!!safeLink(link)});
     const final=safeLink(page?.url || candidate.url);
@@ -563,7 +569,10 @@ async function answerQuestion({input,history,plan,call,progress}) {
           choices.some(s=>candidate.snippet.includes(s)) &&
           !/登录|验证码|验证失败|受限|拒绝访问|sign in|access denied/i.test(candidate.snippet))
         return {...candidate,kind:"index",text:""};
-      return {kind:"page",url:final,title:title||new URL(final).hostname,text};
+      const publishedAt=cut(page.publishedAt,40);
+      return {kind:"page",url:final,title:title||new URL(final).hostname,text,
+        ...(candidate.supplied ? {supplied:true} : {}),
+        ...(/^\d{4}-\d\d-\d\d/.test(publishedAt) && Number.isFinite(Date.parse(publishedAt)) ? {publishedAt} : {})};
     }
     checks.push({stage:"inspect",status:"failed",query:candidate.url});
     // A transport failure may still leave a public index entry. Never use
@@ -574,12 +583,16 @@ async function answerQuestion({input,history,plan,call,progress}) {
   });
   // For spelling disputes allow a few *other* publishers' public search
   // excerpts. Never use these to fill gaps from a blocked or redirected page.
-  const additional=first.slice(4,8).filter(item=>item.snippet &&
+  const additional=first.slice(4-supplied.size,8-supplied.size).filter(item=>item.snippet &&
     !/登录|验证|受限|拒绝访问|登录后|sign in|access denied/i.test(item.title+" "+item.snippet))
     .map(item=>({...item,kind:"index",text:""}));
   const pages=rows(found).concat(additional).sort((a,b)=>Number(a.kind==="index")-Number(b.kind==="index"))
     .filter((p,i,a)=>a.findIndex(v=>key(v.url)===key(p.url))===i);
-  if (!pages.length) return reply(checks.some(c=>c.status==="restricted") ? "可用资料访问受限，暂时无法确认。" :
+  // A screenshot can still identify a headline when no readable copy was
+  // found. Let the writer distinguish what is visible from what was verified.
+  if (!pages.length && !input.images?.length) return reply(supplied.size && !queries.length ?
+    "没能读到链接里的正文。你可以贴出文字或发一张清晰的截图。" :
+    checks.some(c=>c.status==="restricted") ? "可用资料访问受限，暂时无法确认。" :
     checks.some(c=>c.status==="failed") ? "这次未能读到可核对的公开资料，暂时无法确认。" : "暂时没找到能确认答案的公开资料。");
   await progress("conclude","正在整理答复…");
   const answer=await call("answerQuestion",{input,history,pages,checks});
@@ -765,7 +778,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     // never route metadata, and an answer decision cannot become a search.
     const {chatRoute,...conversation}=input;
     if (chatRoute?.intent==="answer") conversation.web=false;
-    return answerQuestion({input:conversation,history,plan,call,progress});
+    const readLinks=chatRoute?.intent==="lookup" && chatRoute.readLinks===true && plan.readLinks===true;
+    return answerQuestion({input:conversation,history,plan,readLinks,call,progress});
   }
   if (!fallback) {
     const resolved=resolveObjective(input,objective,plan);

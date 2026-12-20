@@ -98,7 +98,9 @@ test("独立盲测只认起点，拒绝提示和答案字段，上传图默认�
   const meta=await trial({});
   assert.equal(calls.length,1);
   const data=JSON.parse(calls[0].input[0].content[0].text);
-  assert.deepEqual(data.catalog,[]);
+  assert.equal(calls[0].text.format.name,"route_conversation");
+  assert.equal(Object.hasOwn(data,"catalog"),false);
+  assert.equal(Object.hasOwn(data,"answer"),false);
   assert.equal(data.text,start.question);
   assert.deepEqual(data.history,[]);
   assert.equal(calls[0].input[0].content[1].image_url,seed.image);
@@ -110,6 +112,45 @@ test("独立盲测只认起点，拒绝提示和答案字段，上传图默认�
   assert.equal(archived.result.historyRestored,true);
   await assert.rejects(trial({}),/EEXIST/);
   assert.equal(calls.length,1);
+});
+
+test("盲测先判断意图，再按空目录调查，两个边界的原题和原图完全相同",async t=>{
+  const output=dir(t),calls=[];
+  const start={question:"看看这幅图还有哪些相关用法",images:[seed.image]};
+  await run({mode:"blind",seed:start,env,output,fetcher:async(_,opts)=>{
+    const request=JSON.parse(opts.body);
+    calls.push(request);
+    if (request.text?.format?.name!=="route_conversation")return new Response(null,{status:400});
+    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",
+      text:JSON.stringify({intent:"investigate",queries:[],readLinks:false})}]}]});
+  }});
+  assert.deepEqual(calls.map(c=>c.text.format.name),["route_conversation","plan"]);
+  for (const [i,call] of calls.entries()){
+    const [text,picture]=call.input[0].content;
+    assert.equal(picture.image_url,seed.image);
+    const data=JSON.parse(text.text);
+    assert.equal(data.text,start.question);
+    assert.deepEqual(data.history,[]);
+    assert.equal("answer" in data,false);
+    if(i===0)assert.equal("catalog" in data,false);
+    else assert.deepEqual(data.catalog,[]);
+  }
+});
+
+test("分流前校验过起点不能替代后续目录读取校验",async t=>{
+  const output=dir(t);
+  let requests=0;
+  const pinned={...seed,fetcher:async url=>{
+    if(requests)throw Error("fixture changed");
+    return seed.fetcher(url);
+  }};
+  await assert.rejects(run({mode:"upload",seed:pinned,env,output,fetcher:async()=>{
+    requests++;
+    return Response.json({status:"completed",output:[{type:"message",content:[{type:"output_text",
+      text:JSON.stringify({intent:"investigate",queries:[],readLinks:false})}]}]});
+  }}),/seed material not verified/);
+  assert.equal(requests,1);
+  assert.equal(fs.existsSync(path.join(output,"deepseek-upload.json")),false);
 });
 
 test("空白目录下的纯文字起点也能提交、执行和封存，不回退到默认案例",async t=>{

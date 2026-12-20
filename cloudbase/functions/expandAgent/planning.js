@@ -227,16 +227,39 @@ function followsInvestigation(request,history) {
     /(?:继续|接着|顺着|沿着|再|换个|换组).{0,8}(?:追|挖|搜|找|查|核|补证|平台|关键词)|(?:这|那|该|上|下|另|第)[一二三四五六七八九十\d]*[条项篇张组]|(?:上轮|刚才|前面|之前|上面|这些|那些|这一|那一).{0,14}(?:证据|查到|搜到|结果|来源|原话|链接|判断|结论|可信)|(?:缺|补|算|命中|受限|遗漏).{0,8}(?:证据|样本|条件|原因)|(?:凭什么|为什么|怎么).{0,8}(?:不算|算作|没找到|没查到|没搜到|重复|未核实)/.test(request);
 }
 
-// Only plain conversation may bypass the catalog. Keep the off-line choice
-// separate: an ordinary question can ask for either local help or a web check.
-function canQuestion(input,objective=classify(input),history=[]) {
-  if (input.question===false || input.autoSearch!==true || !["other","analysis"].includes(objective?.intent) || objective.decision ||
+// Keep narrow, affirmative commands for the dedicated workflow. A bare
+// mention of a post, screenshot, source or platform is not such a command.
+const platformAction = new RegExp("(?:"+platformName+"|站内|原平台)(?:上|里|内|中)?(?:再|继续)?(?:查|找|搜|追|核)","i");
+function dedicatedTask(request,objective) {
+  if (objective?.intent==="analysis" || editorial.test(request) || negative.test(request) ||
+      /什么是|为什么|能否教|讲解|示例|如何|怎么|(?:写|说)一段|请勿|不必|不用|不要/.test(request)) return false;
+  if (objective?.intent==="exact" && /(?:逐字|原句|精准|精确)(?:查|找|搜|检索)/.test(request)) return true;
+  return /^(?:请|帮我|请你|麻烦|现在|继续|做|进行|开始|执行)*(?:线索)?扩线(?:$|[，,。:!])/.test(request) ||
+    /(?:查|搜|找|追查|扩线).{0,18}(?:同款|同类|独立|更多|相似|新增)(?:的)?(?:样本|线索|原帖|帖子|发布者)|(?:查|搜|找).{0,12}(?:传播链|同源转载)/.test(request) ||
+    (platformAction.test(request) && /原帖|同款话术|变体|同一原话/.test(request));
+}
+
+// Whether a request can be routed is separate from how the investigative
+// planner would process it. An attachment or a reference to a source is
+// evidence for the router, not in itself a request for a new investigation.
+function canRouteConversation(input,objective=classify(input),history=[]) {
+  if (input.question===false || input.autoSearch!==true || objective?.decision ||
       input.continuation || input.continueRunId || input.stationReview || input.useBrowserReport ||
-      input.browserEvidence?.length || input.browserCandidates?.length || input.images?.length ||
-      input.clueIds?.length || mentionedClues(input.text).length || /https?:\/\//i.test(input.text) ||
+      input.browserEvidence?.length || input.browserCandidates?.length ||
+      input.clueIds?.length || mentionedClues(input.text).length ||
       protectedMaterial(input.text)) return false;
   const request=requestText(input.text);
-  if (followsInvestigation(request,history)) return false;
+  if (!input.images?.length && !/https?:\/\//i.test(input.text) && followsInvestigation(request,history)) return false;
+  return !dedicatedTask(request,objective);
+}
+
+// Older model tools have no semantic router. Retain their conservative
+// behavior, while an affirmative server-side route can answer across media.
+function canQuestion(input,objective=classify(input),history=[]) {
+  if (!canRouteConversation(input,objective,history)) return false;
+  if (input.question===true && ["answer","lookup"].includes(input.chatRoute?.intent)) return true;
+  if (!["other","analysis"].includes(objective?.intent) || input.images?.length || /https?:\/\//i.test(input.text)) return false;
+  const request=requestText(input.text);
   if (/(?:还是|是否|是不是|哪个|哪一|算不算)/.test(request) &&
       (siteLookup.test(request) || /同源|(?:同一|相同|不同|独立)(?:个|条|的)?(?:事件|作品|样本)|原作|转载|转发|转帖|搬运|样本|截图|原文/.test(request))) return false;
   return !!request && !explicitWork.test(request) && !directTrace.test(request) &&
@@ -317,5 +340,5 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, canQuestion, isQuestion, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
+module.exports = {classify, canRouteConversation, canQuestion, isQuestion, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
   requestText, soundtrackSkills};

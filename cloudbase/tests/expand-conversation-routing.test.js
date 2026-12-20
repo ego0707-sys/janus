@@ -87,15 +87,25 @@ test("调查后自带新材料的改写与翻译可切换任务，追问上一�
   assert.equal(eligible("帮我改写这条通知：今天不开门。"),true);
   assert.equal(eligible("上轮第二条为什么不算？"),false);
 });
-test("目录、明确扩线、来源与查档硬约束不交给聊天路由",async()=>{
-  for (const text of ["在微博搜同款话术","逐字查找“今天适合吹泡泡”","请核查这段话的最早出处","这个是否应收录？",
-    "用DOM-1作对比","请检查 https://example.org/story","查一查知识库里的纸鸢报告"]) {
+test("目录、明确扩线与查档硬约束不交给聊天路由",async()=>{
+  for (const text of ["在微博搜同款话术","逐字查找“今天适合吹泡泡”","这个是否应收录？",
+    "用DOM-1作对比","查一查知识库里的纸鸢报告"]) {
     const {ask,actions}=fixture(()=>({intent:"answer"}));
     await ask(text);
     assert.ok(!actions.includes("route"),text);
   }
   for(const extra of [{continuation:{seedText:"前一题"}},{clueIds:["DOM-1"]},{images:["img"]},{question:false}])
     assert.equal(canQuestion({text:prompt,autoSearch:true,...extra}),false);
+});
+test("问报道最早出处或提供链接可以直接走语义选择，保留旧工具的保守限制",async()=>{
+  for(const text of ["请核查这段话的最早出处","请检查 https://example.org/story"]) {
+    const {ask,actions}=fixture(()=>({intent:"lookup",queries:["纸鸢展 开展时间"]}));
+    assert.equal((await ask(text)).question,true);
+    assert.deepEqual(actions,["route","plan","search","answer"]);
+    const legacy=fixture(null,{legacy:true});
+    await legacy.ask(text);
+    assert.deepEqual(legacy.actions,["catalog","skills","plan"]);
+  }
 });
 test("限流、拒绝、取消和未知错误不重试或重新申请查证",async()=>{
   for(const code of ["MODEL_BUSY","MODEL_HTTP","MODEL_REFUSAL","MODEL_TIMEOUT","AbortError",undefined]) {

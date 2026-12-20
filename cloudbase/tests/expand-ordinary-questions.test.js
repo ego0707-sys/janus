@@ -126,3 +126,69 @@ test("辨名优先多家来源，额外摘要明确标记，不把同站镜像�
   assert.ok(evidence.every(p=>p.kind==="index" && p.text===""));
   assert.equal(reply.text,"据公开摘要，常见写法为纸鸢工坊。");
 });
+
+test("普通查证优先读本轮链接，去重后只核对四页，正文和发布时间按原链接绑定",async()=>{
+  const a="https://example.org/report", b="https://example.org/second";
+  const calls=[];
+  let evidence,redirect;
+  const result=await investigate({
+    input:ask("对照以下两篇报道和其他公开报道，哪一篇明确写了时间？ "+a+" "+a+" "+b+
+      " https://example.org/private/info https://example.org/page?token=fictional",
+      {question:true,chatRoute:{intent:"lookup",readLinks:true,queries:["开幕日"]}}),
+    history:[{role:"member",text:"先前的链接 https://example.org/old"}],
+    tools:{
+      plan:async()=>({readLinks:true,needsSearch:true,queries:["开幕日"]}),
+      search:async()=>({status:"ok",results:[{url:a},...["a","b","c","d"].map(name=>({
+        url:"https://"+name+".example.org/report",snippet:"公开新闻摘要"
+      }))]}),
+      inspect:async({url,allowRedirect})=>{
+        calls.push(url);
+        redirect=allowRedirect;
+        return {url,status:"ok",title:"年度书展",text:"四月八日开幕。",publishedAt:url===a?"2026-04-01":"无日期"};
+      },
+      answerQuestion:async({pages})=>{evidence=pages;return {text:"首篇报道提到四月八日开幕。",refs:[1]};}
+    }
+  });
+  clean(result);
+  assert.deepEqual(calls,[a,b,"https://a.example.org/report","https://b.example.org/report"]);
+  assert.deepEqual(evidence.slice(0,2).map(p=>[p.url,p.publishedAt,p.supplied]),[[a,"2026-04-01",true],[b,undefined,true]]);
+  assert.ok(evidence.slice(2).every(p=>!p.supplied));
+  assert.deepEqual(result.citations,[{url:a,title:"年度书展",kind:"page"}]);
+  assert.equal(redirect("https://example.org/redirect?code=fictional"),false);
+  assert.equal(redirect("https://example.org/login"),false);
+  assert.equal(redirect("https://example.org/ordinary"),true);
+});
+
+test("普通查证没有可读的外部报道时，模型仍能解释图中的内容和证据缺口",async()=>{
+  let received;
+  const result=await investigate({
+    input:ask("找下这个新闻的出处",{images:["fixture"],question:true,chatRoute:{intent:"lookup",queries:["开幕日"]}}),
+    tools:{
+      plan:async()=>({needsSearch:true,queries:["开幕日"]}),
+      search:async()=>({status:"ok",results:[{url:"https://example.org/report",snippet:"需登录"}]}),
+      inspect:async()=>({status:"restricted"}),
+      answerQuestion:async({pages,input})=>{received={pages,images:input.images};return {text:"图中提到书展，无法确认发布媒体。",refs:[1]};}
+    }
+  });
+  clean(result);
+  assert.deepEqual(received,{pages:[],images:["fixture"]});
+  assert.equal(result.text,"图中提到书展，无法确认发布媒体。");
+  assert.deepEqual(result.citations,[]);
+});
+
+test("用户示例里的链接和历史网址不会因计划误带读链接标记而自动打开",async()=>{
+  let visited=0;
+  for (const chatRoute of [{intent:"answer"},{intent:"lookup",queries:["活动"]}]) {
+    const result=await investigate({
+      input:ask("改写这个标题 https://example.org/report",{question:true,chatRoute}),
+      tools:{
+        plan:async()=>({needsSearch:true,readLinks:true,queries:[]}),
+        inspect:async()=>{visited++;},
+        answerQuestion:async()=>{throw Error("unexpected writer");}
+      }
+    });
+    clean(result);
+    assert.equal(result.searchUsed,false);
+  }
+  assert.equal(visited,0);
+});

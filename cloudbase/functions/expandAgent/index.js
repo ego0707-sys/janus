@@ -9,7 +9,7 @@ const {publicComments}=require("./public-comments");
 const { selectExperience } = require("./learning");
 const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
-const {classify,isQuestion,canQuestion}=require("./planning");
+const {classify,isQuestion,canRouteConversation}=require("./planning");
 const {createReferences}=require("./history-reference");
 const {reviewKey,selectCorrection}=require("./debrief");
 
@@ -49,9 +49,9 @@ function unsupported(input, provider) {
 
 // This decision lives only for the current job. Neither a client hint nor an
 // earlier turn can authorize a lookup or steer the model into a business task.
-async function routeText(model,input,history,objective,blocked,signal) {
-  if (typeof model.answerQuestion!=="function" || !canQuestion(input,objective)) return;
-  if (blocked || !canQuestion(input,objective,history)) {
+async function routeMessage(model,input,history,objective,blocked,signal) {
+  if (typeof model.answerQuestion!=="function" || !canRouteConversation(input,objective)) return;
+  if (blocked || !canRouteConversation(input,objective,history)) {
     input.question=false;
     return;
   }
@@ -62,7 +62,7 @@ async function routeText(model,input,history,objective,blocked,signal) {
   let route;
   if (!input.web) route={intent:"answer"};
   else {
-    try { route=await model.routeConversation({input:{...input},history}); }
+    try { route=await model.routeConversation({input:{...input,images:textOnly(input)?[]:input.images},history}); }
     catch (error) {
       if (error?.code!=="MODEL_FORMAT" || error.noFallback || signal.aborted)
         return error?.code==="MODEL_BUSY" ? "模型调用频率受限，请稍后重试。" : "这次没能完成回答，请稍后重试。";
@@ -76,8 +76,9 @@ async function routeText(model,input,history,objective,blocked,signal) {
   input.question=true;
   const queries=Array.isArray(route?.queries) ? route.queries
     .filter(q=>typeof q==="string" && q.trim() && q.length<=128).slice(0,2) : [];
-  if (input.web && route?.intent==="lookup" && queries.length)
-    input.chatRoute={intent:"lookup",queries};
+  const readLinks=route?.readLinks===true && /https?:\/\//i.test(input.text);
+  if (input.web && route?.intent==="lookup" && (queries.length || readLinks))
+    input.chatRoute={intent:"lookup",queries,...(readLinks?{readLinks:true}:{})};
   else {
     input.chatRoute={intent:"answer"};
     if (route?.intent!=="answer") input.web=false;
@@ -88,7 +89,7 @@ async function routeText(model,input,history,objective,blocked,signal) {
 // The request may grant permission for new uploads only. Never accept indexes or
 // asset keys from a client, a model response, a prior turn or a browser report.
 function searchIndexes(input, materials, provider) {
-  if (!input.web || !input.autoSearch || !provider.web || !provider.vision || !provider.adapter.imageSearch ||
+  if (input.question || !input.web || !input.autoSearch || !provider.web || !provider.vision || !provider.adapter.imageSearch ||
       textOnly(input) || materials.catalogSnapshotOnly || materials.catalogUnavailable ||
       /(?:不要|不用|禁止|别|无需|不得|不允许|不)(?:再|用|把|将|拿|发|传|我的|这张|上传的)*(?:以图搜图|图片搜索|搜图|图搜|图片搜|配图搜|截图搜|上传图|外传)|(?:仅|只)(?:用|按|查|搜)?(?:关键词|文字|文本)(?:搜|查|检索)/.test(input.text.replace(/\s+/g,""))) return [];
   const allowed = new Set((materials.seedImages || []).map(p=>p.slot-1));
@@ -167,13 +168,13 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       }
       // A web fact check can be a normal conversation. Only the service may
       // choose this fast path, after the offline and archive guards above.
-      const routeError=await routeText(allowRouting ? model : {answerQuestion:model.answerQuestion},
+      const routeError=await routeMessage(allowRouting ? model : {answerQuestion:model.answerQuestion},
         input,priorTurns,objective,historicalRequest.requested || historicalRequest.blocked,signal);
       if (routeError) return await store.finish(job,{role:"reply",kind:"error",question:true,synthesized:true,
         requestedModel:input.model,modelLabel:provider.label,text:routeError,checks:[],sources:[],citations:[]});
       problem = "未能读取完整线索目录，本次无法核对新增样本，请稍后重试。";
       try {
-        materials = input.question ? {catalog:[],warnings:[],images:[],imageRefs:[]} :
+        materials = input.question ? {catalog:[],warnings:[],images:input.images,imageRefs:input.images.map(()=>"用户上传")} :
           await load({ ...input, vision:provider.vision && !textOnly(input) }, signal);
       } catch (error) {
         // Report a bounded cause only. Never log the request, catalog text,

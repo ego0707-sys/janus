@@ -8,7 +8,7 @@ const { page, tick, html } = require("./expand-page");
 test("guest sees the real empty composer; no history query or send before login", async () => {
   const p = page(()=>({ok:false}), "");
   await p.mount();
-  assert.match(p.el("app").innerHTML,/这次想查什么/);
+  assert.match(p.el("app").innerHTML,/有什么可以帮你/);
   assert.match(p.el("app").innerHTML,/ex-art/);
   assert.match(p.el("ex-menu").innerHTML,/登录后查看可用模型/);
   assert.doesNotMatch(p.el("ex-menu").innerHTML,/GPT|Grok|data-ex="choose"/);
@@ -202,7 +202,7 @@ test("v1 loads only the requested member images and exact evidence index, reject
   } : {ok:true, images:data.evidence ? [first,good] : ["data:image/svg+xml;base64,YQ==","https://bad.example","data:image/jpg;base64,YQ=="]});
   await p.mount();
   p.act("open","v1-active"); await tick();
-  assert.match(p.transcript(),/查看所附截图.*查看证据原图/s);
+  assert.match(p.transcript(),/查看所附图片.*查看证据原图/s);
   assert.equal(p.calls.filter(c=>c.data.action === "attachments").length,0);
   p.act("photos","question:-1"); await tick();
   assert.match(p.transcript(),/data:image\/jpg/);
@@ -240,13 +240,14 @@ test("v1 drops stale images and older messages when the user changes", async () 
 
 test("v1 submission failures display specific messages and retain the draft", async () => {
   for (const [error,hint] of Object.entries({
-    quota:/次数已用完/, busy:/调查正在进行/, conflict:/先前记录不一致/, invalid:/检查线索编号/, unavailable:/暂不可用/,
-    vision_unavailable:/不支持截图/, web_unavailable:/不支持搜索/
+    quota:/次数已用完/, busy:/消息正在处理/, conflict:/先前记录不一致/, invalid:/检查消息内容/, unavailable:/暂不可用/,
+    vision_unavailable:/不支持图片/, web_unavailable:/不支持搜索/
   })) {
     const p = modern(() => ({ok:false,error}));
     await p.mount();
     p.draft("先保留材料"); p.act("send"); await tick();
     assert.match(p.el("ex-status").innerHTML,hint);
+    assert.doesNotMatch(p.el("ex-status").innerHTML,/调查|扩线|线索/);
     assert.equal(p.el("expand-input").value,"先保留材料");
     assert.equal(p.transcript(),"");
   }
@@ -441,7 +442,7 @@ test("switching to a text-only model keeps images, blocks paste and submission, 
   p.ui.attach({files:[upload]}); await tick();
   p.draft("截图补充说明");
   p.act("choose","deepseek");
-  assert.match(p.el("ex-mode").textContent,/不支持截图/);
+  assert.match(p.el("ex-mode").textContent,/不支持图片/);
   assert.equal(p.el('[data-ex="attach"]').disabled,true);
   assert.doesNotMatch(p.el("app").innerHTML,/data-ex="web"/);
   assert.equal(p.el("[data-expand-send]").disabled,true);
@@ -465,7 +466,7 @@ test("text-only models can use the catalog without images and cannot enable web 
   await p.mount();
   p.act("choose","deepseek");
   p.ui.attach({files:[{type:"image/jpeg",size:100}]}); await tick();
-  assert.match(p.el("ex-status").innerHTML,/不支持截图/);
+  assert.match(p.el("ex-status").innerHTML,/不支持图片/);
   p.act("pick");
   assert.match(p.el("ex-pick-note").textContent,/仅引用目录文字/);
   p.act("option","RAD-075"); p.act("confirm");

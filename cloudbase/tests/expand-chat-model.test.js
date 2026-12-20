@@ -213,9 +213,9 @@ test("相近的笔名只报告可核对的用字，交换选项不改变结果�
   ];
   for (const question of [q,q.replace("何冬林”还是“何东林","何东林”还是“何冬林")]){
     const usage=reportedSpelling(question,nameChoices(question),pages);
-    assert.match(usage.text,/较常见的写法是“何东林”/);
+    assert.equal(usage.spelling,"何东林");
     assert.deepEqual(usage.refs,[1,2,3]);
-    assert.doesNotMatch(usage.text,/真实|一定|官方|本人/);
+    assert.equal(usage.text,undefined);
   }
   const row=pages[1];
   for(const extra of [{...row,publisher:"global.a.example.org"},
@@ -223,4 +223,21 @@ test("相近的笔名只报告可核对的用字，交换选项不改变结果�
     {...row,text:"运动员何东林在外地比赛"},{...row,text:"晚风吹过河岸，何冬林"}])
     assert.equal(reportedSpelling(q,nameChoices(q),[pages[0],extra,pages[2]]),undefined);
   assert.equal(reportedSpelling(q,nameChoices(q),[{...row,text:"作者何东林"},pages[2]]),undefined);
+});
+
+test("相近名字的原文提示交给答复模型，保留有依据的原话",async()=>{
+  const text="写过《晚风吹过河岸》的作者，是叫“何冬林”还是“何东林”？";
+  const pages=[
+    {url:"https://a.example.org/report",title:"晚风吹过河岸",text:"作者何东林谈短篇小说创作"},
+    {url:"https://b.example.org/story",title:"阅读分享",text:"专访作家何东林，代表作《晚风吹过河岸》。"}
+  ];
+  const body="这篇专访把作者的名字写作“何东林”。";
+  let packet;
+  const api=createModelTools({env,model:"deepseek",fetch:async(_,options)=>{
+    packet=JSON.parse(JSON.parse(options.body).input[0].content[0].text);
+    return output({text:body,citations:[{ref:2,quote:"专访作家何东林"}]});
+  }});
+  const result=await api.answerQuestion({input:{text,web:true},pages});
+  assert.deepEqual(packet.bylineRefs,[1,2]);
+  assert.deepEqual(result,{text:body,refs:[2]});
 });

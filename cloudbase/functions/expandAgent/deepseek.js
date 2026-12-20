@@ -38,8 +38,8 @@ async function completed({ post, model, task, instructions, data, images = [], s
 
 // Free-form prose need not be escaped inside a model-generated JSON string.
 // Reuse the same completion, message-type and refusal checks as structured calls.
-async function compose({post,model,instructions,data,tokens}) {
-  return completed({post,model,instructions,data,tokens,task:"compose_reply"});
+async function compose({post,model,instructions,data,tokens,images}) {
+  return completed({post,model,instructions,data,tokens,images,task:"compose_reply"});
 }
 
 async function structured(args) {

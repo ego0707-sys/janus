@@ -139,6 +139,87 @@ test("普通答复复制正文、重编问题，后续追问沿用原会话，�
   assert.doesNotMatch(last,/ex-source-links|books.test|已核实|补充证据|接着查/);
 });
 
+test("图片与报道一起提问，发送、等待、正式答复、恢复和复制都不需要切换模式",async()=>{
+  const article="https://news.test/local/park", image="data:image/jpeg;base64,b2s=";
+  const message={...ask,text:"对比图片和这篇报道，公园哪天重新开放？ "+article,hasImage:true};
+  const result={...answer,text:"定于**周六**重新开放，海报和报道一致。",citations:[{url:article,title:"公园开放时间调整"}]};
+  const t={...thread,id:"f".repeat(32),title:"开放时间"};
+  const progress=["正在阅读你的问题…","正在查证公开资料…","正在阅读你提供的网页…","正在回答…"];
+  let phase=0;
+  const reply=event=>{
+    switch(event.action) {
+      case "capabilities": return {...cap,modelOptions:[{...cap.modelOptions[0],imageSearch:true}]};
+      case "expand_list": return {ok:true,messages:[]};
+      case "list": return {ok:true,threads:phase===progress.length?[{...t,status:"done"}]:[]};
+      case "submit": return {ok:true,thread:{...t,status:"queued"},messages:[message]};
+      case "execute": return {ok:true,thread:t,messages:[message]};
+      case "get": return phase===progress.length ? {ok:true,thread:{...t,status:"done"},messages:[message,result]} :
+        {ok:true,thread:{...t,progress:progress[phase],activity:["plan","inspect","compose"],
+          preview:'{"summary":"未确认的草稿","queries":["内部计划"]}'},messages:[message]};
+      case "attachments": return {ok:true,images:[image]};
+      default: return {ok:false};
+    }
+  };
+  const p=page(reply);
+  await p.mount();
+  assert.equal(p.el("expand-input").placeholder,"输入问题、粘贴链接或上传图片");
+  p.ui.attach({files:[{type:"image/jpeg",data:image,size:40}]});await tick();
+  p.draft(message.text);
+  assert.match(p.el("ex-image-scope").textContent,/读图无需勾选/);
+  assert.equal(p.el("ex-image-search").checked,false);
+  p.act("send");await tick();
+  const sent=p.calls.find(c=>c.data.action==="submit").data;
+  assert.equal(sent.text,message.text);
+  assert.deepEqual(sent.images,[image]);
+  assert.equal(sent.searchWeb,"auto");
+  assert.equal(sent.searchUploadedImages,undefined);
+  assert.match(p.transcript(),/等待处理/);
+  const noReport=/调查|新增样本|复核|采纳|排除|追查|线索|内部计划|未确认的草稿|queries|summary/;
+  for (;phase<progress.length;phase++) {
+    await p.poll();
+    assert.doesNotMatch(p.transcript(),noReport);
+    assert.match(p.transcript(),/data-ex-pending/);
+    assert.ok(p.transcript().includes(progress[phase]==="正在回答…"?"正在整理答复…":progress[phase]));
+  }
+  await p.poll();
+  const body=view=>view.transcript().split('<article class="ex-turn">').at(-1);
+  assert.doesNotMatch(p.transcript(),noReport);
+  assert.match(body(p),/定于<strong>周六<\/strong>重新开放.*href="https:\/\/news.test\/local\/park".*公园开放时间调整/s);
+  const restored=page(reply);
+  await restored.mount();restored.act("open","v1-"+t.id);await tick();
+  assert.equal(body(restored),body(p));
+  assert.match(restored.transcript(),/查看所附图片/);
+  assert.equal(restored.calls.some(c=>c.data.action==="attachments"),false);
+  restored.act("photos",message.runId+":-1");await tick();
+  assert.equal(restored.el("img").src,image);
+  let copied;
+  restored.ctx.navigator={clipboard:{writeText:async value=>{copied=value;}}};
+  const button={dataset:{ex:"copy",value:"1"},parentElement:{querySelector:()=>({})}};
+  restored.ui.action({preventDefault(){},target:{closest:selector=>selector==="[data-ex]"?button:null}});
+  await tick();
+  assert.equal(copied,result.text);
+});
+
+test("同一对话恢复时逐轮区分调查和普通答复，旧证据及其点击位置不变",async()=>{
+  const previous="3".repeat(32);
+  const messages=[
+    {role:"member",text:"找其他绘本",runId:previous},
+    {role:"reply",kind:"reply",runId:previous,discovery:true,needsSearch:true,text:"旧轮次",
+      investigation:{intent:"explore"},sources:[null,{kind:"original",verified:true,title:"另一部绘本",
+        url:"https://books.test/other",evidence:"山谷里有一盏灯。"}]},
+    ask,answer
+  ];
+  const p=fixture(()=>({ok:true,thread:{...thread,status:"done"},messages}));
+  await p.mount();p.act("open","v1-one");await tick();
+  const [,past,last]=p.transcript().split('<article class="ex-turn">');
+  assert.match(past,/核实了 1 条新增样本.*另一部绘本.*href="https:\/\/books.test\/other".*山谷里有一盏灯。/s);
+  assert.ok(past.includes('data-ex="keep" data-value="'+previous+':1"'));
+  assert.match(last,/用的是<strong>晴<\/strong>字。.*出版社书目/s);
+  assert.doesNotMatch(last,/另一部绘本|反馈|追查|核实了|新增|采纳|排除/);
+  p.act("continue",previous+":1");
+  assert.match(p.el("ex-attachments").innerHTML,/另一部绘本/);
+});
+
 test("经验分享仅给系统生成的总结显示指定来源标识，保留普通成员的来源",()=>{
   const {html}=require("./expand-page");
   const source=html.slice(html.indexOf("    function skillSourceLabel("),html.indexOf("    function skillListMeta("));

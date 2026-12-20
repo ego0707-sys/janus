@@ -21,6 +21,7 @@ function conversation() {
       const body=JSON.parse(options.body), task=body.text?.format?.name || "compose_reply";
       const data=JSON.parse(body.input[0].content[0].text);
       calls.push({task,data});
+      if (task==="route_conversation" && plan) return output({intent:"investigate",queries:[],readLinks:false});
       if (task==="route_conversation") return output(lookup ?
         {intent:"lookup",queries:[lookup.query]} : {intent:"answer",queries:[]});
       if (task==="compose_reply") return output(answer);

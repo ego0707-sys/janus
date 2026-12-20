@@ -45,7 +45,8 @@ for (const [id,label,base,env] of [
     const kind = body.text?.format?.name || (body.tools?.[0]?.type === "x_search" ? "x" : "search");
     calls.push({ kind, body, url });
     const output = [];
-    if (kind === "plan") output.push(completion({
+    if (kind === "route_conversation") output.push(completion({intent:"investigate",queries:[],readLinks:false}));
+    else if (kind === "plan") output.push(completion({
       needsSearch:true, focus:"核实量表和评论区贴图求评价", criteria:["量表","贴图求评价"], exclusions:["境外转帖"],
       summary:"根据截图查量表、评论与原帖", queries:["十分制量表 贴图求评价"],
       targetPlatforms:["小红书"], matches:[], requireImages:true, requireComments:true
@@ -227,7 +228,7 @@ test("SSE direct answer keeps the owner draft out of the conversation until comp
     if (event.action === "execute") {execution = task; threadId = event.threadId;}
     return task;
   },user);
-  await p.mount(); p.draft("不要联网，只解释这段文字 "+original); p.act("send"); await tick();
+  await p.mount(); p.draft("对照 DOM-7 和 DOM-4，不要联网，只解释这段文字 "+original); p.act("send"); await tick();
   await Promise.race([previewReady,execution.then(() => {throw Error("ended before streaming");})]);
   try {
     await p.poll();

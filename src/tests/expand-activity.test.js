@@ -13,7 +13,7 @@ test("只在调查中展示真实操作，不透出查询词、草稿、模型�
       {role:"member",text:"找一找",model:"deepseek"},...(done?[{role:"reply",kind:"reply",text:"已完成"}]:[])]};
   });
   await p.mount();p.act("open","v1-one");await tick();
-  assert.match(p.transcript(),/理解问题和线索.*查找公开来源.*正在深度检索公开资料/s);
+  assert.match(p.transcript(),/理解问题.*查找公开来源.*正在深度检索公开资料/s);
   assert.doesNotMatch(p.transcript(),/onerror|模型草稿及内部推理/);
   done=true;await p.poll();assert.match(p.transcript(),/已完成/);assert.doesNotMatch(p.transcript(),/ex-activity|深度检索公开资料/);
 });
