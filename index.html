@@ -5145,6 +5145,10 @@
       const needsChoice = () => !!draft().rejected || (draft().revision !== undefined && draft().revision !== selectedModel()?.revision);
       function rejectedModel(id) {
         const { model, rejected } = draft(), option = s.options.get(id);
+        // Keep needsChoice() true until a deliberate selection. A temporary
+        // region denial does not invalidate a subsequently re-enabled route.
+        if (id === "gpt" && rejected?.regionBlocked && s.models.includes(id) &&
+            option?.model === rejected.model && option.revision === rejected.revision) return false;
         return rejected && model === id && (rejected === option || rejected.revision && rejected.revision === option?.revision);
       }
       const canAttach = () => legacy() || !!selectedModel()?.vision;
@@ -5698,6 +5702,12 @@
         s.autoSearch = cap.searchMode === "auto";
         s.models = [...new Set(rows(cap.models).filter(modelId))];
         s.gptLimit = Array.isArray(cap.models) && !s.models.includes("gpt") ? gptLimit(cap.gptAvailability || {}) : "";
+        if (s.gptLimit) {
+          for (const d of s.drafts.values()) {
+            if (d.model === "gpt" && d.rejected?.revision && d.rejected.model === cap.gptAvailability.model)
+              d.rejected = {...d.rejected,regionBlocked:true};
+          }
+        }
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
           if (modelId(option.id) && !options.has(option.id)) options.set(option.id, option);
@@ -7511,6 +7521,16 @@
         syncDraft();
         connect();
       }
+      // A suspended tab can return on a different network. Refresh only
+      // visible choices or an existing GPT draft, never submit a message.
+      function resumeModels() {
+        if (document.hidden || !s.ready || !valid(epoch) || s.sending ||
+            (s.model !== "gpt" && $("ex-menu").hidden)) return;
+        void refreshModels();
+      }
+      document.addEventListener?.("visibilitychange", resumeModels);
+      window.addEventListener?.("online", resumeModels);
+      window.addEventListener?.("pageshow", e => { if (e.persisted) resumeModels(); });
       return { mount, leave, setUser, action, attach };
     })();
 

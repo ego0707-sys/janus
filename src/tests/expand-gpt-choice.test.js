@@ -143,6 +143,83 @@ test("the GPT region notice never selects a model, and reopening the menu checks
   assert.deepEqual(f.requests,[]);
 });
 
+for (const blocked of ["CN",undefined]) test("a rejected GPT draft can reselect the same route after "+(blocked?"a regional block":"an unknown location"),async()=>{
+  let country="SG";
+  const f=fixture(()=>country),p=f.open();
+  await p.mount();
+  p.act("choose","gpt"); p.draft(question);
+  // The server observes a move before the open page refreshes its model list.
+  country=blocked;
+  p.act("send"); await tick();
+  const first=sends(p)[0].data;
+  assert.equal(first.model,"gpt");
+  assert.match(p.el("ex-menu").innerHTML,/ex-model-limit/);
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/data-value="gpt"/);
+  p.act("choose","gpt"); p.act("send"); await tick();
+  assert.equal(sends(p).length,1);
+  assert.deepEqual(f.requests,[]);
+
+  country="SG";
+  p.act("model"); await tick();
+  assert.match(p.el("ex-menu").innerHTML,/data-value="gpt" aria-pressed="false"/);
+  assert.match(p.el("ex-model").innerHTML,/选择模型/);
+  assert.equal(p.el("expand-input").value,question);
+  p.act("send"); await tick();
+  assert.equal(sends(p).length,1);
+  p.act("choose","gpt"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/>GPT-6\.3 Astra</);
+  assert.equal(sends(p).length,1);
+  assert.deepEqual(f.requests,[]);
+  p.act("send"); await tick();
+  const second=sends(p)[1].data;
+  assert.equal(second.modelRevision,first.modelRevision);
+  assert.equal(second.text,first.text);
+  assert.notEqual(second.requestId,first.requestId);
+  assert.equal((await f.done()).thread.status,"done");
+  assert.equal(f.requests.length,1);
+});
+
+test("reopening a rejected follow-up keeps its thread, draft and manual choice requirement",async()=>{
+  let country="SG";
+  const f=fixture(()=>country),p=f.open();
+  await p.mount();
+  p.act("choose","gpt"); p.draft(question); p.act("send"); await tick();
+  const first=await f.done();
+  await p.poll();
+  const next="稍微改得口语化一点。";
+  p.draft(next);
+  country="CN";
+  p.act("send"); await tick();
+  assert.match(p.el("ex-menu").innerHTML,/ex-model-limit/);
+  p.act("new"); await tick();
+  country="SG";
+  p.act("model"); await tick();
+  p.act("open","v1-"+first.thread.id); await tick();
+  assert.equal(p.el("expand-input").value,next);
+  assert.match(p.el("ex-menu").innerHTML,/data-value="gpt" aria-pressed="false"/);
+  p.act("send"); await tick();
+  assert.equal(sends(p).length,2);
+  assert.equal(f.requests.length,1);
+  p.act("choose","gpt"); p.act("send"); await tick();
+  assert.equal(sends(p)[2].data.threadId,first.thread.id);
+  assert.equal(sends(p)[2].data.text,next);
+  assert.equal((await f.done()).thread.status,"done");
+  assert.equal(f.requests.length,2);
+});
+
+test("a normal GPT route rejection alone does not enable the same rejected revision",async()=>{
+  const option={id:"gpt",model:"gpt-6.3-astra",revision:"a".repeat(64),enabled:true};
+  const cap={ok:true,version:"expand-v1",models:["gpt"],modelOptions:[option]};
+  const p=page(data=>data.action==="capabilities"?cap:data.action==="submit"?{ok:false,error:"model_changed"}:
+    {ok:true,threads:[],messages:[]});
+  await p.mount(); p.draft(question); p.act("send"); await tick();
+  p.act("model"); await tick();
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/data-value="gpt"/);
+  p.act("choose","gpt"); p.act("send"); await tick();
+  assert.equal(sends(p).length,1);
+  assert.equal(p.el("expand-input").value,question);
+});
+
 test("only explicit region issues produce a notice, with a localized place inside the explanation only", async () => {
   const blocked = {model:"gpt-6.3-astra",reason:"region_unsupported"};
   const cap = {ok:true,version:"expand-v1",models:["deepseek"],modelOptions:[{id:"deepseek",label:"DeepSeek"}]};

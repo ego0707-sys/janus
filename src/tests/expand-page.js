@@ -36,8 +36,8 @@ function page(reply, uid = "member-a", store = new Map()) {
   }
   const clues = [{id:"RAD-075",title:"小红书颜值打分",images:["rad-075-01"]},{id:"DOM-4",title:"评论互动"},{id:"DOM-7",title:"另一事件"}];
   const ctx = vm.createContext({
-    currentUser: uid ? {uid} : null, location:{hash:"#expand"}, window:{scrollTo(){}},
-    document:{getElementById:id => id === "ex-shell" && !element("app").innerHTML.includes('id="ex-shell"') ? null : element(id)},
+    currentUser: uid ? {uid} : null, location:{hash:"#expand"}, window:Object.assign(new EventTarget(),{scrollTo(){}}),
+    document:Object.assign(new EventTarget(),{getElementById:id => id === "ex-shell" && !element("app").innerHTML.includes('id="ex-shell"') ? null : element(id)}),
     CLUES:clues, IMAGES:{"rad-075-01":"media/rad-075-01.jpg"}, findClue:id=>clues.find(c=>c.id === id),
     brandHtml:()=>"brand", accountHtml:()=>"account", siteNavHtml:()=>"nav", syncOverlays(){},
     displayNameOf:()=>"test", openLogin(){ logins++; }, crypto:{randomUUID}, URL,
