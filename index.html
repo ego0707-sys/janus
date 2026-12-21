@@ -1947,8 +1947,6 @@
     .ex-side-top, .ex-shell .ex-rail { display: none; }
     .ex-shell.ex-fold .ex-aside { display: none; }
     .ex-shell.ex-fold .ex-rail { display: flex; align-items: center; flex-direction: column; gap: 8px; padding: 13px 8px; border-right: 1px solid var(--rule); }
-    .ex-shell .ex-geo-credit { flex: none; margin: auto 10px 0; padding-top: 12px; color: var(--muted); font-size: 11px; }
-    .ex-shell .ex-geo-credit a { color: inherit; text-underline-offset: 2px; }
     .ex-history { overflow-y: auto; margin: 14px -5px 0; padding: 0 5px; overscroll-behavior: contain; }
     .ex-history h3, .ex-note { color: var(--muted); font-weight: 400; font-size: 13px; margin: 14px 10px 6px; }
     .ex-history h3:first-child { margin-top: 5px; }
@@ -2240,16 +2238,6 @@
     .ex-menu .ex-choice span { overflow-wrap: anywhere; font-weight: 550; }
     .ex-menu .ex-choice svg { width: 17px; color: var(--accent); }
     .ex-menu .ex-hint { padding: 9px 12px; }
-    .ex-menu .ex-model-limit summary {
-      align-items: center; gap: 8px; color: var(--muted); cursor: pointer;
-      border-radius: 9px; list-style: none; line-height: 1.45;
-    }
-    .ex-model-limit summary::-webkit-details-marker { display: none; }
-    .ex-model-limit summary:hover { background: var(--hover); }
-    .ex-model-limit small { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; }
-    .ex-menu .ex-model-limit svg { width: 14px; color: inherit; }
-    .ex-model-limit[open] svg { transform: rotate(180deg); }
-    .ex-menu .ex-model-limit .ex-hint { padding-top: 0; margin: 0; }
     .ex-shell .ex-send { border-radius: 50%; width: 42px; height: 42px; background: #292827; color: white; font-size: 20px; margin-left: 6px; }
     .ex-shell .ex-send:enabled:hover { background: #0c0b0a; }
     .ex-shell .ex-attachments { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 2px 12px; }
@@ -5111,10 +5099,6 @@
       const needsChoice = () => !!draft().rejected || (draft().revision !== undefined && draft().revision !== selectedModel()?.revision);
       function rejectedModel(id) {
         const { model, rejected } = draft(), option = s.options.get(id);
-        // Keep needsChoice() true until a deliberate selection. A temporary
-        // region denial does not invalidate a subsequently re-enabled route.
-        if (id === "gpt" && rejected?.regionBlocked && s.models.includes(id) &&
-            option?.model === rejected.model && option.revision === rejected.revision) return false;
         return rejected && model === id && (rejected === option || rejected.revision && rejected.revision === option?.revision);
       }
       const canAttach = () => legacy() || !!selectedModel()?.vision;
@@ -5210,7 +5194,6 @@
               ${btn("search", "search", "搜索对话", "ex-wide")}
               <input id="ex-search" type="search" class="ex-search" aria-label="按对话标题搜索" placeholder="搜索已加载的对话" hidden />
               <div id="ex-history" class="ex-history"><p class="ex-note">正在读取个人历史…</p></div>
-              <small class="ex-geo-credit">地区数据 · <a href="https://db-ip.com" title="IP Geolocation by DB-IP · 已转换为本地索引" target="_blank" rel="noopener noreferrer">DB-IP</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
             </aside>
             <div class="ex-rail">${open}${create}</div>
             <div class="ex-thread-menu" id="ex-thread-menu" role="menu" aria-label="对话操作" hidden></div>
@@ -5639,41 +5622,10 @@
         }
         return !name || raw.toLowerCase().startsWith(name.toLowerCase()) ? raw : name + " · " + raw;
       }
-      function connectionRegion(region) {
-        if (typeof region !== "string" || !/^[a-z]{2}$/i.test(region)) return "";
-        const code = region.toUpperCase();
-        // DisplayNames also accepts reserved groups and deprecated country aliases.
-        if (/^(AC|AN|BU|CP|CQ|CS|DD|DG|DY|EA|EU|EZ|FX|HV|IC|NH|QO|RH|SU|TA|TP|UK|UN|VD|XA|XB|XK|YD|YU|ZR|ZZ)$/.test(code)) return "";
-        const local = {CN:"中国大陆", HK:"中国香港", MO:"中国澳门"};
-        if (local[code]) return local[code];
-        try {
-          return new Intl.DisplayNames("zh-CN",{type:"region",fallback:"none"}).of(code) || "";
-        } catch { return ""; }
-      }
-      function gptLimit({model,reason,region}) {
-        if (typeof model !== "string" || !/^gpt-[a-z0-9][a-z0-9._-]{0,63}$/i.test(model)) return "";
-        if (reason !== "region_unknown" && reason !== "region_unsupported") return "";
-        const unknown = reason === "region_unknown";
-        const status = unknown ? "地区未识别" : "当前地区不可用";
-        const place = !unknown && connectionRegion(region);
-        const message = unknown ? "暂时无法确认使用地区。重新打开模型菜单可再次检查。" :
-          place ? "红孩子识别到本次连接来自" + esc(place) + "，该地区暂未开放 GPT。" : "当前地区暂未开放 GPT。";
-        const name = esc(formatModel("gpt",model,"GPT"));
-        // Native disclosure works on touch and keyboard, without a selection action.
-        return `<details class="ex-model-limit"><summary class="ex-choice" title="${message}" aria-label="${name}，${status}，查看原因">
-          <span>${name}</span><small>${status}${icon("down")}</small></summary><p class="ex-hint">${message}</p></details>`;
-      }
       function configureModels(cap, initial = true) {
         // Only the enabled ID list authorizes a submission. Extra options are display-only.
         s.autoSearch = cap.searchMode === "auto";
         s.models = [...new Set(rows(cap.models).filter(modelId))];
-        s.gptLimit = Array.isArray(cap.models) && !s.models.includes("gpt") ? gptLimit(cap.gptAvailability || {}) : "";
-        if (s.gptLimit) {
-          for (const d of s.drafts.values()) {
-            if (d.model === "gpt" && d.rejected?.revision && d.rejected.model === cap.gptAvailability.model)
-              d.rejected = {...d.rejected,regionBlocked:true};
-          }
-        }
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
           if (modelId(option.id) && !options.has(option.id)) options.set(option.id, option);
@@ -5711,7 +5663,7 @@
           const title = formatModel(id, option.model, option.label, option.displayModel);
           return `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" title="${esc(option.model || title)}">
             <span>${esc(title)}</span>${selected ? icon("tick") : ""}</button>`;
-        }).join("") + (s.gptLimit || "") || '<small class="ex-hint">暂无可用模型</small>';
+        }).join("") || '<small class="ex-hint">暂无可用模型</small>';
       }
       function updateControls() {
         const shell = $("ex-shell"), input = $("expand-input"), old = legacy();
@@ -5727,11 +5679,7 @@
         $("ex-model").title = current && !needsChoice() && current.model || selected;
         $("ex-model").disabled = !s.ready || locked();
         const menu = $("ex-menu"), content = modelMenu(old);
-        // Retain the disclosure and keyboard focus when an asynchronous refresh changes nothing.
-        if (s.menu?.node !== menu || s.menu.content !== content) {
-          menu.innerHTML = content;
-          s.menu = {node:menu,content};
-        }
+        if (menu.innerHTML !== content) menu.innerHTML = content;
         const newOK = s.ready;
         shell.querySelectorAll('[data-ex="new"]').forEach(b => {
           b.disabled = !newOK || s.sending || s.reading;
@@ -7377,11 +7325,7 @@
           const menu = $("ex-menu");
           menu.hidden = !menu.hidden;
           $("ex-model").setAttribute("aria-expanded", String(!menu.hidden));
-          if (!menu.hidden) {
-            const limit = menu.querySelector(".ex-model-limit");
-            if (limit) limit.open = false;
-            void refreshModels();
-          }
+          if (!menu.hidden) void refreshModels();
         } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && !rejectedModel(v)) {
           s.model = d.model = v;
           delete d.searchUploadedImages;
@@ -7487,16 +7431,6 @@
         syncDraft();
         connect();
       }
-      // A suspended tab can return on a different network. Refresh only
-      // visible choices or an existing GPT draft, never submit a message.
-      function resumeModels() {
-        if (document.hidden || !s.ready || !valid(epoch) || s.sending ||
-            (s.model !== "gpt" && $("ex-menu").hidden)) return;
-        void refreshModels();
-      }
-      document.addEventListener?.("visibilitychange", resumeModels);
-      window.addEventListener?.("online", resumeModels);
-      window.addEventListener?.("pageshow", e => { if (e.persisted) resumeModels(); });
       return { mount, leave, setUser, action, attach };
     })();
 
