@@ -76,7 +76,9 @@ function providers(env) {
     const allowed = key => env[p.prefix+"_"+key]!=="0" && (p.id!=="kimi" || env["KIMI_"+key]!=="0");
     const model = p.protocol ? p.model : get("MODEL") || p.model;
     const secret = get("API_KEY");
-    const enabled = !!secret && modelName(model) && allowed("ENABLED");
+    const worker = p.id==="gpt" && env.OPENAI_SCF_NAME!==undefined;
+    const enabled = (worker ? !secret && model===p.model && require("./gpt-scf").activeWorker(env) : !!secret) &&
+      modelName(model) && allowed("ENABLED");
     const vision = (p.vision ?? p.supportsImages?.(model) ?? true) && allowed("VISION");
     const web = !!p.adapter.search && p.web !== false && env.EXPAND_WEB !== "0" && allowed("WEB");
     const adapter = {...p.adapter};
@@ -84,9 +86,10 @@ function providers(env) {
     if (!web) delete adapter.xSearch;
     else if (!vision && adapter.xSearch) adapter.xSearch = args => xSearch({...args,media:false});
     // A queued request must not be rerouted after a configuration change.
-    const route = createHash("sha256").update(JSON.stringify([p.id, p.base, p.protocol, model, vision])).digest("hex");
+    const route = createHash("sha256").update(JSON.stringify([p.id, p.base, p.protocol, model, vision,
+      ...(worker?[env.OPENAI_SCF_NAME]:[])])).digest("hex");
     const displayModel = enabled && (p.id==="kimi" ? kimiName(model) : p.id==="deepseek" && releases.get(model));
-    return { ...p, adapter, model, ...(displayModel ? {displayModel} : {}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
+    return { ...p, adapter, model, ...(displayModel ? {displayModel} : {}), ...(worker?{worker:true}:{}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
   });
 }
 

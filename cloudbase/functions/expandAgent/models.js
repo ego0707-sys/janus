@@ -685,7 +685,7 @@ function orderPublications(results,query,focus) {
   results.sort((a,b)=>scores.get(b)-scores.get(a));
 }
 
-function createModelTools({ model, env = process.env, signal, fetch = globalThis.fetch, onPreview, deadlineMs=Infinity }) {
+function createModelTools({ model, env = process.env, signal, fetch = globalThis.fetch, onPreview, deadlineMs=Infinity, db, credentials, invokeGPT }) {
   const provider = resolveProvider(model, env);
   if (!provider) throw new Error("模型尚未配置");
   const { adapter, model:modelId, secret:key, useLowEffort } = provider;
@@ -720,7 +720,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     const end = Math.min(start+limit,officialGPT ? deadlineMs : Infinity,
       structured ? stageDeadlines.get(task) : prose ? Math.min(deadlineMs,start+120000) : start+timeout);
     const idle = (prose || structured) && stream;
-    let expires = prose && !stream && !(Number(env.EXPAND_MODEL_TIMEOUT_MS)>0) ? end : Math.min(end,start+timeout);
+    let expires = provider.worker || (prose && !stream && !(Number(env.EXPAND_MODEL_TIMEOUT_MS)>0)) ? end : Math.min(end,start+timeout);
     const timedOut = () => Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT",...(officialGPT?{provider:"gpt"}:{})});
     if (expires<=start) throw timedOut();
     signal?.addEventListener("abort", abort, { once: true });
@@ -735,20 +735,26 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     try {
       let res, response;
       try {
-        res = await fetch(provider.base + path, {
-          method: "POST", redirect: "error", signal: controller.signal,
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-          body: JSON.stringify(stream ? { ...body, stream:true } : body)
-        });
-        if (res.ok && stream && /^text\/event-stream\b/i.test(res.headers?.get?.("content-type"))) {
-          response = await (adapter.readStream || readResponseStream)(res, preview, body, progress, officialGPT);
-        } else if (res.ok) response = await res.json();
-        else if (officialGPT) {
-          let metadata;
-          try { metadata=(await res.json())?.error; } catch { /* Non-JSON error pages convey HTTP status only. */ }
-          throw openAIError(res.status,metadata);
+        if (provider.worker) {
+          if(path!=="/responses") throw openAIError(400,{});
+          response=await require("./gpt-scf").requestGPT({env,db,body,credentials,signal:controller.signal,call:invokeGPT});
+          res={ok:true,status:200};
+        } else {
+          res = await fetch(provider.base + path, {
+            method: "POST", redirect: "error", signal: controller.signal,
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+            body: JSON.stringify(stream ? { ...body, stream:true } : body)
+          });
+          if (res.ok && stream && /^text\/event-stream\b/i.test(res.headers?.get?.("content-type"))) {
+            response = await (adapter.readStream || readResponseStream)(res, preview, body, progress, officialGPT);
+          } else if (res.ok) response = await res.json();
+          else if (officialGPT) {
+            let metadata;
+            try { metadata=(await res.json())?.error; } catch { /* Non-JSON error pages convey HTTP status only. */ }
+            throw openAIError(res.status,metadata);
+          }
+          else await res.body?.cancel();
         }
-        else await res.body?.cancel();
       } catch (error) {
         if (controller.signal.aborted) throw timedOut();
         if (officialGPT && openAIErrorMessage(error)) throw error;
@@ -764,7 +770,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         if (rows(response?.output).some(m=>rows(m?.content).some(p=>p?.type==="refusal")))
           throw openAIError(res.status,{code:"refusal"});
       }
-      if (body.model && modelName(response?.model) && !response.model.includes(key)) {
+      if (body.model && modelName(response?.model) && (!key || !response.model.includes(key))) {
         actualModel = response.model;
       }
       return response;

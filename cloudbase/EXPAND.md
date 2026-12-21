@@ -197,6 +197,18 @@ node cloudbase/scripts/stage-gpt-pilot.js /tmp/janus-gpt-pilot
 
 上线前需另行检查身份验证、实际服务地区和持久化存储。独立验收仅覆盖固定的单轮文本问答。
 
+### 正式站的海外 GPT 选项
+
+正式站沿用原会话、成员身份与历史记录。选择 GPT 的本轮请求由 `expandAgent` 通过腾讯云 [SCF 同步调用](https://cloud.tencent.com/document/api/583/17243) 送至独立事件函数。只发送完成本次任务需要的模型输入，包括必要上下文、图片和检索词。不批量复制数据库。跨区调用返回完整结果，等待期间显示阶段进度。
+
+1. 在新加坡部署 `functions/gptSingapore/index.js`，用 Nodejs20.19、入口 `index.main`、256 MB、120 秒，无公开地址或触发器。名称为 `janusGptService` 加 12 位小写十六进制随机后缀。只在这个服务端配置 `OPENAI_API_KEY` 和单独随机生成的 32 字节十六进制 `OPENAI_SCF_HMAC`。独立验收函数不能充当正式服务。
+2. 在现有 `expandAgent` 服务端保留全部已有配置。设置 `OPENAI_SCF_NAME`、相同的 `OPENAI_SCF_HMAC`、`EXPAND_GPT_REGION_GATE=1`、`EXPAND_DEFAULT_PROVIDER=deepseek` 和 `OPENAI_TRIAL_MICRO_USD`。此路径不得同时配置本地 `OPENAI_API_KEY`。使用运行角色的临时凭据，仅允许所需的调用，严禁在代码或网页存放登录凭据。发布代码、检查离线数据、完成验收后设置 `OPENAI_ENABLED=1`。停止新增调用时设为 `0`。所有环境变量都要合并写入并回读检查，避免覆盖其他模型。
+3. 从 [DB-IP Country Lite](https://db-ip.com/db/download/ip-to-country-lite) 获取当月 CSV 压缩包，在站点目录外执行 `python3 cloudbase/scripts/build-ip-country.py <原名.csv.gz> --sha1 <解压后校验值> --records <记录数>`。将生成的 `ip-country.bin.gz` 和 `ip-country.metadata.json` 放在正式部署包的 `ip-country.js` 旁。按月更新并复测，超过发行月首日 120 天自动关闭 GPT。保留 [DB-IP](https://db-ip.com) 署名、索引转换说明和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 链接。不要向第三方发送用户 IP 做位置查询。
+4. 复查 [API 支持地区](https://developers.openai.com/api/docs/supported-countries) 与 `openai-countries.js`。按云开发运行时提供的客户端 IP 离线估计地区，未知、冲突、未列入及仅凭国家无法判断的例外地区均不提供 GPT。只在排队记录附加服务端判定通过的布尔值。IP 定位有误差，不能独立确认运营方或成员资格。
+5. `OPENAI_TRIAL_MICRO_USD` 表示所有人合计的累计试用预算，单位为百万分之一美元，不每天重置。使用现有 `expand_quota` 的独立事务记录。发送前预留，完成后按模型报告用量结算。未知消耗保留预扣。实际查价和账单以 OpenAI 为准，网页搜索上下文、缓存和汇率可能影响费用，腾讯云另计。更换预算或模型前复核价格和测试。不得直接清空账目。
+
+发布时分别验证地区可用和不可用的菜单、任务提交及恢复、图片、搜索引用、超额拦截与关停。先回读云端旧包，保留当前正式目录、方法、知识库和依赖，禁止用开发分支的旧站点数据覆盖正式站。回滚时先关闭 GPT，再恢复原代码和配置。
+
 ## 启用 Kimi
 
 在 `expandAgent` 云函数中配置国内平台的 `MOONSHOT_API_KEY`。无需设置 `EXPAND_EXTRA_MODELS`。启用后 `capabilities` 增加 `kimi`，保留其他内置模型顺序。菜单和历史使用产品名 `Kimi K3.1 Pro`，请求和历史仍保留具体型号。若不需要搜索，设置 `MOONSHOT_WEB=0`。配置和实测均无需向前端传密钥。
