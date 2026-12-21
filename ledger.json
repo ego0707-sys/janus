@@ -1,11 +1,80 @@
 {
   "schema": 1,
-  "revision": "e3d303cc8f46d289",
-  "updatedAt": "2026-12-22 01:15 北京时间",
-  "updatedLabel": "12月22日 01:15",
-  "clueCount": 753,
-  "topId": "DOM-141",
+  "revision": "73a7822a17285396",
+  "updatedAt": "2026-12-22 02:15 北京时间",
+  "updatedLabel": "12月22日 02:15",
+  "clueCount": 758,
+  "topId": "DOM-146",
   "clues": [
+    {
+      "id": "DOM-146",
+      "title": "抖音多账号借AI工具批量生成「山区留守儿童哭泣／送别支教」悲情视频骗流带货",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借AI生成留守儿童悲情视频骗流带货，不当使用未成年人形象"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:15 北京时间"
+    },
+    {
+      "id": "DOM-145",
+      "title": "抖音多账号以「无审查／无敏无撤回」为卖点宣介无审核AI模型与聊天工具并导流下载",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "宣介无审查AI模型及无审核聊天工具，规避内容安全监管"
+      ],
+      "imageCount": 3,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:15 北京时间"
+    },
+    {
+      "id": "DOM-144",
+      "title": "抖音多账号借「中医／主任」身份及AI口播批量套用「丝瓜瓤煮水消肺结节」同质脚本引流",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借AI生成医生口播批量散布偏方消结节谣言，误导就医"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:15 北京时间"
+    },
+    {
+      "id": "DOM-143",
+      "title": "岁末年初抖音多账号实名点名承建方与包工头、@官媒并号召转发，集中发布工地欠薪维权视频",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "实名点名并号召转发扩散岁末欠薪争议，易引发涉稳聚集"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:15 北京时间"
+    },
+    {
+      "id": "DOM-142",
+      "title": "抖音多账号以免费「塔罗大众占卜／宇宙传讯」作饵，明留微信号与课程入口导流私域付费算命",
+      "domainTags": [
+        "AI应用乱象",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借免费塔罗占卜与疗愈话术引流私域，开展迷信付费收割"
+      ],
+      "imageCount": 6,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:15 北京时间"
+    },
     {
       "id": "DOM-141",
       "title": "抖音多账号批量翻搬「暴富令／暴富咒」道系喊麦，配AI财神神像画面诱导刷屏接财",
