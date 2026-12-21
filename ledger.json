@@ -1,11 +1,49 @@
 {
   "schema": 1,
-  "revision": "0b6d9cd70418f09f",
-  "updatedAt": "2026-12-21 23:40 北京时间",
-  "updatedLabel": "12月21日 23:40",
-  "clueCount": 750,
-  "topId": "DOM-138",
+  "revision": "e3d303cc8f46d289",
+  "updatedAt": "2026-12-22 01:15 北京时间",
+  "updatedLabel": "12月22日 01:15",
+  "clueCount": 753,
+  "topId": "DOM-141",
   "clues": [
+    {
+      "id": "DOM-141",
+      "title": "抖音多账号批量翻搬「暴富令／暴富咒」道系喊麦，配AI财神神像画面诱导刷屏接财",
+      "domainTags": [
+        "AI应用乱象",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借AI神像与道系咒语模板诱导刷屏求财，宣扬封建迷信"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-140",
+      "title": "抖音多账号以「不婚不育」「恐婚」系列文案及开放搬运音频批量渲染恐婚、否定生育",
+      "domainTags": [
+        "不婚不育",
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "批量借系列文案与开放搬运音频否定婚育价值，宣扬恐婚反育"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-139",
+      "title": "抖音多账号借AI生成工具批量魔改《甄嬛传》经典角色并按「第N集」连载",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借AI批量魔改经典影视形象并连载传播，扰乱内容生态"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-138",
       "title": "百度贴吧同性恋吧多账号以「找1／要0／求开发／hk聊天的↓dd」等圈层暗语高频招揽同城约见与私聊",
