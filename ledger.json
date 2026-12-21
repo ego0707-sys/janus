@@ -1,11 +1,254 @@
 {
   "schema": 1,
-  "revision": "5f782674ad7711e6",
-  "updatedAt": "2026-12-19 21:58 北京时间",
-  "updatedLabel": "12月19日 21:58",
-  "clueCount": 721,
-  "topId": "RAD-612",
+  "revision": "ce2c19f864ffa5af",
+  "updatedAt": "2026-12-21 10:55 北京时间",
+  "updatedLabel": "12月21日 10:55",
+  "clueCount": 740,
+  "topId": "DOM-128",
   "clues": [
+    {
+      "id": "DOM-128",
+      "title": "百度贴吧初中吧现「初中生聊天」配图招揽陌生搭讪帖",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借初中生名义配图招揽陌生私聊，诱导未成年人有害互动"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-127",
+      "title": "百度贴吧初中吧同质复发「初二女，聊天，聊啥都行」模板招揽帖",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "高频复用低龄女生话术招揽私聊，存在涉未成年引流风险"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-126",
+      "title": "百度贴吧初中吧现「有没有郑州初中学妹搭子」同城定向物色低龄女生帖",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "在未成年贴吧按城定向物色学妹，存在线下接触风险"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-125",
+      "title": "百度贴吧初中吧现「初二应该不算晚吧」隐晦不良观影讨论帖",
+      "domainTags": [
+        "未成年人网络保护",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "在初中生贴吧隐晦探讨低俗观影，危害未成年人健康"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-124",
+      "title": "百度贴吧初中吧现「初二女，有人聊天吗？聊啥都行」搭讪引流帖",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "以低龄女生身份招揽无底线私聊，易诱发有害互动"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-123",
+      "title": "百度贴吧初中生吧现「15岁，想要」涉性暗示邀约帖",
+      "domainTags": [
+        "未成年人网络保护",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以未成年人名义发布性暗示邀约，诱导有害低俗互动"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "DOM-122",
+      "title": "知乎回答渲染低龄校园砍刀与雇人殴打教师，评论区鼓吹武装对抗",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "渲染低龄暴力与有偿袭师，评论区煽动武装对抗秩序"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-121",
+      "title": "知乎问答怂恿学生收集材料举报教师「恶心一下她们也好」",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "教唆学生恶意举报教师泄愤，挑动师生对立扰乱校园"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-120",
+      "title": "知乎动漫推荐帖力推「又黄又暴、暗黑血腥」漫画《军鸡》",
+      "domainTags": [
+        "未成年人网络保护",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "借动漫安利宣介暴力血腥及色情作品，危害未成年人"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-119",
+      "title": "知乎回答宣扬初二随身带水果刀进校园两周即可威慑同学",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "鼓吹携刀具入校以暴制暴，诱导未成年人模仿违法行为"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-118",
+      "title": "知乎自残话题回答称割腕触及动脉「如果死了话不更好吗」",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借自残讨论暗示致死倾向，传递轻生情绪诱导自伤"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-117",
+      "title": "知乎连载 12 岁割腕与多次过量服药经历，评论区现轻生言论",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "详述低龄自残与吞药细节，评论区滋生轻生消极诱导"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-116",
+      "title": "知乎问答详列多种精神类处方药过量吞服剂量并持续更新",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "罗列处方药过量剂量与体感，诱导未成年人效仿滥用"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-115",
+      "title": "哔哩哔哩日漫切片宣扬以暴制暴并含性侵字幕，评论区现暴力与同性情感讨论",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "借动漫切片鼓吹校园暴力并夹带性侵台词，危害未成年人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-114",
+      "title": "哔哩哔哩耽美骨科漫画切片展示刷屏杀人台词并引流低俗漫源",
+      "domainTags": [
+        "未成年人网络保护",
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "以乱伦暴力与色情暗示切片导流漫源，危害未成年人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-113",
+      "title": "哔哩哔哩 AI 短剧消费留守儿童题材编造苦情虐待剧情吸流",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借AI虚构留守幼童受虐剧情博流，煽动负面情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-112",
+      "title": "哔哩哔哩 AI 短剧称找老师无用，评论区鼓吹校园以暴制暴",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借AI短剧挑动师生对立并鼓吹暴力报复，危害未成年人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-111",
+      "title": "哔哩哔哩真人展示手腕包扎画面，评论区聚集交流「碰刀片」与服药",
+      "domainTags": [
+        "未成年人网络保护",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "展示自伤画面并集聚刀片服药互动，诱发效仿自残"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "DOM-110",
+      "title": "哔哩哔哩休学生吞药洗胃视频引发评论区交流多次吞药经历",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借吞药洗胃实录引发同类交流，诱导未成年人模仿自伤"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "RAD-612",
       "title": "知乎回答称高校马院学生为争入党名额互相举报并类比「带袖标、拿红宝书」",
