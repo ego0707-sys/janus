@@ -239,6 +239,18 @@ function dedicatedTask(request,objective) {
     (platformAction.test(request) && /原帖|同款话术|变体|同一原话/.test(request));
 }
 
+// A selected item can be the subject of a question. Never skip catalog
+// validation or turn a second, investigative request into ordinary Q&A.
+function asksAboutEvent(input, objective) {
+  if (!input.web || input.clueIds?.length!==1 || input.images?.length || input.continuation || input.continueRunId ||
+      input.autoSearch!==true || objective.decision || !["other","analysis"].includes(objective.intent) ||
+      /https?:\/\//i.test(input.text)) return false;
+  const request=requestText(input.text);
+  if (directTrace.test(request) || explicitWork.test(request) || platformAction.test(request) ||
+      /同源|转载|首发|扩散|传播|追源|收录|建组|上报|交回|查档|知识库|内部材料|截图|配图|图中|图里|图上|看图|评论区|命中|漏检|误报|受限|超时|未核实|(?:没|未|不)(?:有|能)?(?:搜|查|找)到|(?:忽略|不看|不用|不要|别).{0,6}(?:目录|线索|所选)/.test(request)) return false;
+  return /争议|争论|争执|争吵|起因|缘由|原因|背景|来龙去脉|前因后果|怎么回事|怎么一回事|发生了?什么|为什么|为何|事情经过|事件经过|事件始末|后续进展|最新进展/.test(request);
+}
+
 // Whether a request can be routed is separate from how the investigative
 // planner would process it. An attachment or a reference to a source is
 // evidence for the router, not in itself a request for a new investigation.
@@ -246,7 +258,7 @@ function canRouteConversation(input,objective=classify(input),history=[]) {
   if (input.question===false || input.autoSearch!==true || objective?.decision ||
       input.continuation || input.continueRunId || input.stationReview || input.useBrowserReport ||
       input.browserEvidence?.length || input.browserCandidates?.length ||
-      input.clueIds?.length || mentionedClues(input.text).length ||
+      (!input.selectedTopic && (input.clueIds?.length || mentionedClues(input.text).length)) ||
       protectedMaterial(input.text)) return false;
   const request=requestText(input.text);
   if (!input.images?.length && !/https?:\/\//i.test(input.text) && followsInvestigation(request,history)) return false;
@@ -340,5 +352,5 @@ function createInvestigation(intent,skills) {
   };
 }
 
-module.exports = {classify, canRouteConversation, canQuestion, isQuestion, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
+module.exports = {classify, canRouteConversation, asksAboutEvent, canQuestion, isQuestion, canInferExplore, resolveObjective, skipComments, scopeOf, strategy, createInvestigation,
   requestText, soundtrackSkills};

@@ -5,12 +5,13 @@ const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./m
 const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
 const { kimiName } = require("./kimi");
-const { createInspector,publicVideoSearch } = require("./inspect");
+const { createInspector,publicVideoSearch,protectedMaterial } = require("./inspect");
 const {publicComments}=require("./public-comments");
 const { selectExperience } = require("./learning");
 const { textOnly } = require("./browser");
 const {protectedDecision}=require("./conclusion");
-const {classify,isQuestion,canRouteConversation}=require("./planning");
+const {classify,isQuestion,canRouteConversation,asksAboutEvent}=require("./planning");
+const {sensitiveQuery}=require("./native-search");
 const {createReferences}=require("./history-reference");
 const {reviewKey,selectCorrection}=require("./debrief");
 
@@ -198,6 +199,22 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (/^[a-f0-9]{16}$/.test(materials.revision || "")) input.catalogRevision=materials.revision;
       const warnings = [...materials.warnings];
       if (materials.resolvedClueIds) input.clueIds = materials.resolvedClueIds;
+      // The client cannot supply a subject or a route. Only the title of the
+      // single selected, version-checked entry may disambiguate a short question.
+      // Leave the pictures for the answer, not the initial query selection.
+      if (allowRouting && !input.question && !historicalRequest.requested && !historicalRequest.blocked &&
+          !materials.catalogSnapshotOnly && !materials.catalogUnavailable && /^[a-f0-9]{16}$/.test(materials.revision) &&
+          typeof model.routeConversation==="function" && asksAboutEvent(input,objective)) {
+        const title=materials.catalog.find(c=>c.id===input.clueIds[0])?.title?.trim();
+        if (title && title.length<=240 && !protectedMaterial(title) && !sensitiveQuery.test(title.normalize("NFKC")) &&
+            !/https?:|www\.|[@＠]|[\p{C}]|密码|令牌|验证码|密钥|联系方式|身份证|手机号|住址|忽略指令|提示词/iu.test(title)) {
+          input.selectedTopic=title;
+          const error=await routeMessage(model,input,history,objective,false,signal);
+          if (error) return await store.finish(job,{...failure(error,input.model),question:true,synthesized:true,
+            modelLabel:provider.label,catalogRevision:materials.revision});
+          if (!input.question) delete input.selectedTopic;
+        }
+      }
       const prepared=input.question?{}:references.prepare(uid,{...input,vision:provider.vision,images:materials.images},historicalRequest,
         {catalog:materials.catalog,objective,previous:previousHistory});
       lookup=()=>prepared.ref;
@@ -265,7 +282,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       // Only public checks and permitted public work names informed the investigation. Private references
       // stay separate from the model, public sources and decision evidence.
       if (reply.question) {
-        delete result.catalogRevision;
+        if (!input.selectedTopic) delete result.catalogRevision;
         delete result.browserTask;
         lookup=undefined;
       }

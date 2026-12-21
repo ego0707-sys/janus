@@ -295,8 +295,50 @@ test("Kimi nonstream direct answers allow 120s by default, without extending con
   await assert.rejects(over.tools.plan({input:prose}),{code:"MODEL_TIMEOUT"});
   const route=timed(t,[[12001]],{reply:{intent:"answer",queries:[],readLinks:false}});
   await assert.rejects(route.tools.routeConversation({input:{...prose,web:true}}),{code:"MODEL_TIMEOUT"});
-  const planning=timed(t,[[25000,thinking],[13000,output(JSON.stringify(plan),"stop")],finish]);
+  const planning=timed(t,[[38000]],{config,reply:plan});
   await assert.rejects(planning.tools.plan({input}),{code:"MODEL_TIMEOUT"});
+});
+
+const selected={input:{...input,text:"帮我查清这个话题的背景",discovery:true,images:[image],clueIds:["RAD-91001"]},
+  catalog:[{id:"RAD-91001",title:"海边书展改期",summary:"读者询问改期原因。"}]};
+test("Kimi catalog plans use real SSE progress, including private reasoning, without previewing searches",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  for(const needsSearch of [true,false]) {
+    const data=JSON.stringify({...plan,needsSearch,queries:needsSearch?["书展 改期"]:[]});
+    const run=timed(t,[[28000,thinking],[28000,output(data.slice(0,42))],[28000,output(data.slice(42),"stop")],finish]);
+    const result=await run.tools.plan(selected);
+    assert.equal(result.needsSearch,needsSearch);
+    assert.equal(run.calls.length,1);
+    const body=JSON.parse(run.calls[0].body);
+    assert.equal(body.response_format.json_schema.name,"plan");
+    assert.equal(body.reasoning_effort,"low");
+    assert.equal(body.stream,true);
+    assert.deepEqual(body.messages[1].content[1].image_url,{url:image});
+    assert.equal(run.previews.at(-1),needsSearch?undefined:plan.summary);
+    assert.doesNotMatch(JSON.stringify(run.previews),/not-for-preview|书展 改期/);
+  }
+});
+test("Kimi plan progress cannot consume the remaining answer budget or ignore a user cancellation",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const stop=new AbortController(),complete=output(JSON.stringify(plan),"stop");
+  for(const [steps,options] of [
+    [[[24000,": heartbeat"],[12000,complete]]],
+    [[[15000,thinking],[25000,": heartbeat"],[12000,complete]]],
+    [[[30000,thinking],[30000,thinking],[30000,complete]]],
+    [[[25000,thinking],[24000,thinking],[8000,complete]],{remaining:100000}],
+    [[[17000,thinking],[16000,complete]],{remaining:64000}],
+    [[[100,thinking],[2000,complete]],{config:{EXPAND_MODEL_TIMEOUT_MS:"1500"}}],
+    [[[100,thinking],[10,()=>stop.abort()],[200,complete]],{signal:stop.signal}]
+  ]) {
+    const run=timed(t,[...steps,finish],options);
+    await assert.rejects(run.tools.plan(selected),{code:"MODEL_TIMEOUT"});
+    assert.equal(run.calls.length,1);
+    assert.equal(run.calls[0].signal.aborted,true);
+    assert.deepEqual(run.previews,[]);
+  }
+  const decision=timed(t,[[20000,thinking],[21000,complete],finish]);
+  await decision.tools.plan({...selected,objective:{intent:"analysis",decision:true}});
+  assert.deepEqual(decision.previews,[]);
 });
 
 const source={kind:"page",url:"https://news.example/notice",title:"海岸站夏季开放安排",
@@ -364,4 +406,29 @@ test("Kimi corrects an attempted citation for an affirmative match even if first
   const repeated=fixture([completion({...invalid,text}),completion({...invalid,text})]);
   assert.notEqual((await repeated.tools.answerQuestion(photoQuestion)).text,text);
   assert.equal(repeated.calls.length,2);
+});
+
+test("Kimi streams the verified answer privately and still validates citations before display",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const raw=JSON.stringify(valid);
+  const run=timed(t,[[20000,thinking],[23000,output(raw.slice(0,20))],[20000,output(raw.slice(20),"stop")],finish]);
+  assert.deepEqual(await run.tools.answerQuestion(photoQuestion),{text:valid.text,refs:[1]});
+  assert.equal(run.calls.length,1);
+  assert.equal(JSON.parse(run.calls[0].body).stream,true);
+  assert.deepEqual(run.previews,[]);
+  const nearEnd=timed(t,[[18000,thinking],[15000,output(raw,"stop")],finish],{remaining:34000});
+  await assert.rejects(nearEnd.tools.answerQuestion(photoQuestion),{code:"MODEL_TIMEOUT"});
+  assert.deepEqual(nearEnd.previews,[]);
+});
+test("Kimi second passes cannot reset the 90 second planning or citation window",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const run=timed(t,[[24000,thinking],[25000,output(JSON.stringify(invalid),"stop")],finish]);
+  await assert.rejects(run.tools.answerQuestion(photoQuestion),{code:"MODEL_TIMEOUT"});
+  assert.equal(run.calls.length,2);
+  assert.deepEqual(run.previews,[]);
+  const retry=timed(t,[[26000,thinking],[24000,output("{}","stop")],finish]);
+  await assert.rejects(retry.tools.plan(selected),{code:"MODEL_FORMAT"});
+  await assert.rejects(retry.tools.plan({...selected,repairPlan:true}),{code:"MODEL_TIMEOUT"});
+  assert.equal(retry.calls.length,2);
+  assert.deepEqual(retry.previews,[]);
 });

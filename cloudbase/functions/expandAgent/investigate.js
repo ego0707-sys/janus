@@ -483,6 +483,16 @@ async function batch(items, fn) {
   return result;
 }
 
+// A broken model response carries no usable claims. Preserve only page links
+// whose title and inspected body both name the selected work or topic.
+function eventPages(topic,pages) {
+  const anchors=Array.from(topic.matchAll(/《([^《》]{2,42})》|#([^#]{3,48})#/gu),m=>norm(m[1] || m[2]));
+  if (topic.length>=6 && topic.length<=60) anchors.push(norm(topic));
+  return pages.filter(p=>p.kind==="page" && !p.supplied &&
+    anchors.some(a=>a.length>=2 && norm(p.title).includes(a) && norm(p.text).includes(a)))
+    .slice(0,2).map(({url,title,kind})=>({url,title,kind}));
+}
+
 // Answer a fact question from public sources without interpreting a mention
 // as a request for new examples. Evidence numbers only refer to this call.
 async function answerQuestion({input,history,plan,readLinks,call,progress}) {
@@ -596,6 +606,13 @@ async function answerQuestion({input,history,plan,readLinks,call,progress}) {
     checks.some(c=>c.status==="failed") ? "这次未能读到可核对的公开资料，暂时无法确认。" : "暂时没找到能确认答案的公开资料。");
   await progress("conclude","正在整理答复…");
   const answer=await call("answerQuestion",{input,history,pages,checks});
+  if (input.selectedTopic && answer?.interrupted) {
+    citations.push(...eventPages(input.selectedTopic,pages));
+    if (citations.length) {
+      checks.push({stage:"conclude",status:"failed",query:"整理答复",reason:"模型未返回完整答复"});
+      return {...reply("本次回答未完成。你可以先查看已读到的相关原文。"),partial:true};
+    }
+  }
   const text=cut(answer?.text,12000);
   if (!text || protectedMaterial(text) || sensitiveQuery.test(text) || /https?:\/\/|www\./i.test(text))
     return reply("这次未能整理出可靠的答复，请稍后重试。","error");
@@ -719,6 +736,8 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
         error?.code === 'MODEL_OUTPUT_LIMIT' ? '模型输出达到上限，未返回完整结果' :
         error?.code === 'MODEL_FORMAT' ? '模型未返回可核对的完整格式' :
         error?.code === 'MODEL_HTTP' ? '模型服务未接受请求' : '';
+      if (name==="answerQuestion" && ["MODEL_TIMEOUT","MODEL_TRANSPORT"].includes(error?.code))
+        return {status:"failed",interrupted:true};
       return {status:'failed', reason:Date.now() >= deadlineMs ? '已达到调查时限' : failure || '工具执行失败'};
     }
     finally { clearTimeout(timer); }
