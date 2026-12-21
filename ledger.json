@@ -1,11 +1,80 @@
 {
   "schema": 1,
-  "revision": "73a7822a17285396",
-  "updatedAt": "2026-12-22 02:15 北京时间",
-  "updatedLabel": "12月22日 02:15",
-  "clueCount": 758,
-  "topId": "DOM-146",
+  "revision": "69801dc97eeec0d8",
+  "updatedAt": "2026-12-22 02:35 北京时间",
+  "updatedLabel": "12月22日 02:35",
+  "clueCount": 763,
+  "topId": "DOM-151",
   "clues": [
+    {
+      "id": "DOM-151",
+      "title": "抖音多账号借AI医生与同质脚本散布「一块钱降糖汤／白发养黑」偏方谣言并夹带微信号引流",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借AI同质脚本散布降糖与乌发偏方谣言，误导中老年就医"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:35 北京时间"
+    },
+    {
+      "id": "DOM-150",
+      "title": "岁末抖音多账号围绕「逾期协商／个性化分期／反催收」批量引流，导流私域付费债务代办",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借逾期协商与反催收虚假话术贩卖焦虑导流，涉金融黑灰产"
+      ],
+      "imageCount": 4,
+      "sampleCount": 3,
+      "supplementedAt": "2026-12-22 02:35 北京时间"
+    },
+    {
+      "id": "DOM-149",
+      "title": "岁末抖音多账号借AI批量复读「2027丁未红羊年／犯太岁穿红」统一迷信脚本引流带货",
+      "domainTags": [
+        "AI应用乱象",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借AI批量套用2027红羊犯太岁脚本制造焦虑，迷信引流"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:35 北京时间"
+    },
+    {
+      "id": "DOM-148",
+      "title": "抖音多账号借即梦AI与AI漫剧批量魔改《亮剑》及抗战历史，架空连载娱乐化严肃军史",
+      "domainTags": [
+        "历史虚无主义",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借AI漫剧批量魔改抗战经典与严肃军史，娱乐架空历史叙事"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:35 北京时间"
+    },
+    {
+      "id": "DOM-147",
+      "title": "抖音多账号以道教「和合术／迷合／修缘复合」法事为名，借先付款话术与评论互动引流私域代办",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借和合迷合与修缘复合法事话术引流私域，涉嫌迷信敛财"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "supplementedAt": "2026-12-22 02:35 北京时间"
+    },
     {
       "id": "DOM-146",
       "title": "抖音多账号借AI工具批量生成「山区留守儿童哭泣／送别支教」悲情视频骗流带货",
