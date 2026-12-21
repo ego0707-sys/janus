@@ -72,8 +72,12 @@ test("GPT maps documented API errors safely and stops further requests on persis
   for(const [status,code,expected] of [
     [401,"invalid_api_key","AUTH"],[403,"insufficient_permissions","PERMISSION"],
     [403,"unsupported_country_region_territory","REGION"],[404,"model_not_found","UNAVAILABLE"],
-    [429,"insufficient_quota","QUOTA"],[429,"credit_balance_exhausted","QUOTA"],
-    [429,"project_spend_limit_exceeded","QUOTA"],[429,"rate_limit_exceeded","BUSY"],
+    [429,"insufficient_quota","QUOTA"],[429,"credit_balance_exhausted","BALANCE"],
+    [429,"billing_hard_limit_reached","USAGE_LIMIT"],[429,"project_spend_limit_exceeded","USAGE_LIMIT"],
+    [429,"organization_spend_limit_exceeded","USAGE_LIMIT"],[429,"api_key_spend_limit_exceeded","USAGE_LIMIT"],
+    [429,"organization_usage_limit_exceeded","USAGE_LIMIT"],[429,"rate_limit_exceeded","BUSY"],
+    [429,"slow_down","BUSY"],[429,undefined,"REQUEST_LIMIT"],
+    [500,"server_error","HTTP"],[503,"server_is_overloaded","HTTP"],[408,undefined,"TIMEOUT"],[504,undefined,"TIMEOUT"],
     [400,"invalid_request_error","PARAMETERS"]]) {
     const {tools,calls}=setup(()=>rejected(status,code));
     await assert.rejects(tools.routeConversation({input:question}),e=>{
@@ -86,7 +90,7 @@ test("GPT maps documented API errors safely and stops further requests on persis
     if(status!==400) {
       const next=await tools.search({query:"展览公告"});
       assert.equal(next.code,"MODEL_"+expected);
-      assert.equal(next.status,expected==="BUSY"?"failed":"restricted");
+      assert.equal(next.status,["BUSY","REQUEST_LIMIT","TIMEOUT","HTTP"].includes(expected)?"failed":"restricted");
       assert.equal(calls.length,1);
     }
   }
@@ -95,12 +99,87 @@ test("GPT maps documented API errors safely and stops further requests on persis
   assert.equal(openAIErrorMessage({code:"MODEL_REGION"}),"");
 });
 
+test("direct and private GPT routes preserve the precise error, never billing on the basis of HTTP 429 alone",async()=>{
+  const {handler}=require("../functions/gptSingapore");
+  const env={OPENAI_ENABLED:"1",EXPAND_GPT_REGION_GATE:"1",OPENAI_SCF_HMAC:"a".repeat(64),
+    OPENAI_SCF_NAME:"janusGptService"+"b".repeat(12)};
+  const runtime={TENCENTCLOUD_REGION:"ap-singapore",OPENAI_API_KEY:"fixture-key",OPENAI_SCF_HMAC:env.OPENAI_SCF_HMAC};
+  for(const [code,type,category,pattern,absent] of [
+    ["credit_balance_exhausted","insufficient_quota","BALANCE",/余额已耗尽/,/上限/],
+    ["project_spend_limit_exceeded","insufficient_quota","USAGE_LIMIT",/上限/,/余额|充值/],
+    ["organization_usage_limit_exceeded","insufficient_quota","USAGE_LIMIT",/上限/,/余额|充值/],
+    ["insufficient_quota","insufficient_quota","QUOTA",/额度不足/,/余额|充值|上限/],
+    ["unknown_private","insufficient_quota","QUOTA",/额度不足/,/余额|充值|上限/],
+    ["slow_down","rate_limit_error","BUSY",/频率受限/,/额度|余额/],
+    [undefined,undefined,"REQUEST_LIMIT",/限制了本次请求/,/额度|余额|频率/]
+  ]) {
+    const error={code,type,message:"private credit_balance_exhausted",request_id:"private"};
+    let upstream=0;
+    const fail=async()=>{upstream++;return json({error},429);};
+    const worker=handler(runtime,fail);
+    const direct=setup(fail).tools;
+    const remote=createModelTools({model:"gpt",env,invokeGPT:(_,event)=>worker(event),
+      fetch:async()=>assert.fail("must not switch to direct access")});
+    for(const tools of [direct,remote]) {
+      await assert.rejects(tools.routeConversation({input:question}),err=>{
+        assert.equal(err.code,"MODEL_"+category);
+        assert.equal(err.noFallback,true);
+        assert.match(openAIErrorMessage(err),pattern);
+        assert.doesNotMatch(err.message,absent);
+        assert.doesNotMatch(err.stack+JSON.stringify(err),/private|fixture-key|credit_balance_exhausted/);
+        return true;
+      });
+      assert.equal((await tools.search({query:"展览公告"})).code,"MODEL_"+category);
+    }
+    assert.equal(upstream,2);
+  }
+});
+
+test("GPT distinguishes an unreachable private gateway, provider failures and network timeouts without retries",async()=>{
+  const {handler}=require("../functions/gptSingapore");
+  const env={OPENAI_ENABLED:"1",EXPAND_GPT_REGION_GATE:"1",OPENAI_SCF_HMAC:"a".repeat(64),
+    OPENAI_SCF_NAME:"janusGptService"+"b".repeat(12)};
+  const runtime={TENCENTCLOUD_REGION:"ap-singapore",OPENAI_API_KEY:"fixture-key",OPENAI_SCF_HMAC:env.OPENAI_SCF_HMAC};
+  const timeout=()=>{throw Object.assign(Error("private"),{name:"TimeoutError"});};
+  for(const [fail,expected,pattern] of [
+    [null,"GATEWAY",/网关/],
+    [()=>rejected(503,"server_is_overloaded"),"HTTP",/服务暂时不可用/],
+    [()=>rejected(502,"gateway_failure"),"HTTP",/服务暂时不可用/],
+    [timeout,"TIMEOUT",/超时/],
+    [()=>({ok:true,status:200,json:timeout}),"TIMEOUT",/超时/],
+    [()=>({ok:true,status:200,json:()=>{throw new DOMException("private","AbortError");}}),"TIMEOUT",/超时/],
+    [()=>{throw Object.assign(Error("private"),{cause:{code:"UND_ERR_CONNECT_TIMEOUT"}});},"TIMEOUT",/超时/]
+  ]) {
+    let calls=0;
+    const worker=handler(runtime,fail);
+    const tools=createModelTools({model:"gpt",env,invokeGPT:(_,event)=>{
+      calls++;
+      return fail?worker(event):{failure:"call"};
+    },fetch:async()=>assert.fail("unexpected fallback")});
+    await assert.rejects(tools.routeConversation({input:question}),err=>{
+      assert.equal(err.code,"MODEL_"+expected);
+      assert.equal(err.noFallback,true);
+      assert.match(openAIErrorMessage(err),pattern);
+      assert.doesNotMatch(err.stack+JSON.stringify(err),/private|fixture-key|余额|额度|充值/);
+      return true;
+    });
+    assert.equal((await tools.search({query:"展览公告"})).code,"MODEL_"+expected);
+    assert.equal(calls,1);
+  }
+  const {tools,calls}=setup(timeout);
+  await assert.rejects(tools.routeConversation({input:question}),{code:"MODEL_TIMEOUT",noFallback:true});
+  assert.equal((await tools.search({query:"展览公告"})).code,"MODEL_TIMEOUT");
+  assert.equal(calls.length,1);
+});
+
 test("GPT incomplete, blocked or failed responses never become a partial answer or a format retry",async()=>{
   const failed={status:"incomplete",incomplete_details:{reason:"max_output_tokens"},output:completed({text:"partial"}).output};
   for(const [response,code] of [
     [json(failed),"MODEL_OUTPUT_LIMIT"],
     [sse([packet({type:"response.incomplete",response:failed})]),"MODEL_OUTPUT_LIMIT"],
     [sse([packet({type:"response.failed",response:{error:{code:"insufficient_quota",message:"sensitive diagnostic"}}})]),"MODEL_QUOTA"],
+    [sse([packet({type:"response.failed",response:{error:{code:"credit_balance_exhausted",type:"insufficient_quota"}}})]),"MODEL_BALANCE"],
+    [sse([packet({type:"response.failed",response:{error:{code:"organization_usage_limit_exceeded",type:"insufficient_quota"}}})]),"MODEL_USAGE_LIMIT"],
     [sse([packet({type:"response.refusal.delta",delta:"sensitive diagnostic"})]),"MODEL_REFUSAL"]]) {
     const {tools,calls}=setup(()=>response);
     await assert.rejects(tools.plan({input:question}),e=>e.code===code&&!e.message.includes("sensitive"));

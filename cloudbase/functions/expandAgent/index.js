@@ -4,7 +4,6 @@ const { createStore } = require("./store");
 const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./materials");
 const { capabilities, createModelTools, openAIErrorMessage } = require("./models");
 const { resolveProvider } = require("./providers");
-const {callerAddress,supportedCaller,regionIssue}=require("./geo-access");
 const { kimiName } = require("./kimi");
 const { createInspector,publicVideoSearch,protectedMaterial } = require("./inspect");
 const {publicComments}=require("./public-comments");
@@ -45,15 +44,10 @@ function allowed(uid, env) {
 // Scope trial models to authenticated members. An explicitly empty list
 // closes the trial. An absent setting keeps existing deployments unchanged.
 // Re-evaluate on execution too, including jobs picked up by the timer.
-function regionGate(env) {
-  return env.EXPAND_GPT_REGION_GATE!==undefined && env.EXPAND_GPT_REGION_GATE!=="0";
-}
-function memberModels(uid,env,checkRegion) {
-  const member=env.OPENAI_ALLOWED_UIDS===undefined ||
-    String(env.OPENAI_ALLOWED_UIDS || "").split(",").some(s=>s.trim()===uid);
-  if (member && (!regionGate(env) || (env.EXPAND_GPT_REGION_GATE==="1" && checkRegion())))
-    return env;
-  return {...env,OPENAI_API_KEY:"",OPENAI_ENABLED:"0"};
+function memberModels(uid,env) {
+  if (env.OPENAI_ALLOWED_UIDS===undefined) return env;
+  const members=String(env.OPENAI_ALLOWED_UIDS || "").split(",").map(s=>s.trim()).filter(Boolean);
+  return members.includes(uid) ? env : {...env,OPENAI_API_KEY:"",OPENAI_ENABLED:"0"};
 }
 
 function unsupported(input, provider) {
@@ -121,8 +115,7 @@ function searchIndexes(input, materials, provider) {
 const runInvestigation=args=>require("./investigate").investigate(args);
 function service({ db, env = process.env, now = Date.now, load = loadCatalog, skills = publishedSkills,
   modelTools = createModelTools, inspector = createInspector, knowledge, archiveFixture, disableDebriefReuse=false,
-  investigate = runInvestigation, getClientIP, countryOf, credentials }) {
-  const currentRegion=()=>supportedCaller(getClientIP,countryOf);
+  investigate = runInvestigation, credentials }) {
   // Replacing the whole engine also replaces its model boundary. An injected
   // engine must explicitly supply model tools before any preflight model call.
   const allowRouting=investigate===runInvestigation || modelTools!==createModelTools;
@@ -141,7 +134,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     dailyLimit:Number.isSafeInteger(limit) && limit >= 1 ? limit : 20,
     notifyHandoff:archive?.notify });
 
-  async function execute(uid, id, timer=false) {
+  async function execute(uid, id) {
     const job = await store.claim(uid, id);
     if (!job) return;
     if (job.stale) {
@@ -157,12 +150,10 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       const { input, history:priorTurns, rootId, imageWithheld, station, previousHistory, previousCorrection } = await store.context(job);
       if (!archive && (input.stationReview || input.useBrowserReport))
         return await store.finish(job,failure("旧版核查已停用。可直接提交公开链接或图片。",input.model));
-      // Only a server-approved submission can run on the timer. A client
-      // execution must also pass a fresh location check. Never pass this
-      // service-only marker to a model or let it override membership.
-      const approved=input.gptRegionApproved===true;
+      // Jobs queued while the former region check was active may still carry
+      // its service-only marker. Drop it so it never reaches a model.
       delete input.gptRegionApproved;
-      const modelEnv=memberModels(uid,env,()=>input.model==="gpt" && approved && (timer || currentRegion()));
+      const modelEnv=memberModels(uid,env);
       const provider = resolveProvider(input.model, modelEnv);
       if (!allowed(uid, env) || unsupported(input, provider)) {
         problem = "所选模型已停用或配置已变更，未转交其他模型。请重新选择后提交。";
@@ -181,7 +172,19 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
       if (!input.stationReview && !input.useBrowserReport && !historicalRequest.blocked)
         lookup=()=>references.select(uid,input,historicalRequest,{catalog:materials?.catalog,previous:previousHistory});
       let nextUpdate = 0;
-      const model = modelTools({ model:input.model, env:modelEnv, ...(provider.worker ? {db,credentials} : {}), signal, deadlineMs, onPreview:async text => {
+      // Only this execution can add observations to its run. No user-supplied
+      // totals, shared counters, transactions or pre-authorizations.
+      function onGPTUsage(sample) {
+        const totals = {};
+        for (const k of ["calls","measured","inputTokens","outputTokens","cachedTokens","webSearches","estimatedMicroUsd"]) {
+          if (!Number.isSafeInteger(sample?.[k]) || sample[k]<0) return;
+          totals[k]=(job.gptUsage?.[k] || 0)+sample[k];
+          if (!Number.isSafeInteger(totals[k])) return;
+        }
+        if (sample.calls===1 && sample.measured<=1 && sample.cachedTokens<=sample.inputTokens) job.gptUsage=totals;
+      }
+      const model = modelTools({ model:input.model, env:modelEnv, ...(provider.worker ? {credentials} : {}),
+        ...(provider.id==="gpt" ? {onGPTUsage} : {}), signal, deadlineMs, onPreview:async text => {
         if (!input.autoSearch || signal.aborted || now() < nextUpdate) return;
         nextUpdate = now() + 850;
         await store.progress(job, "正在回答…", text).catch(() => {});
@@ -349,22 +352,8 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const { action, threadId, requestId, before } = event;
     if (before != null && (!Number.isSafeInteger(before) || before < 0)) return invalid;
     switch (action) {
-      case "capabilities": {
-        let gptAvailability;
-        const cap=capabilities(memberModels(uid,env,()=>{
-          // memberModels runs this only for an eligible member with the
-          // region gate on. Do not advertise an absent or disabled provider.
-          const configured=resolveProvider("gpt",env);
-          if (!configured) return false;
-          const issue=regionIssue(getClientIP,countryOf);
-          if (issue) gptAvailability={model:configured.model,...issue};
-          return issue===null;
-        }));
-        if (regionGate(env) && !cap.models.includes("gpt"))
-          cap.modelOptions=cap.modelOptions.filter(option=>option.id!=="gpt");
-        if (gptAvailability) cap.gptAvailability=gptAvailability;
-        return { ok:true, version:"expand-v1", browserFollowup:false, stationReview:false, ...cap };
-      }
+      case "capabilities":
+        return { ok:true, version:"expand-v1", browserFollowup:false, stationReview:false, ...capabilities(memberModels(uid,env)) };
       case "list": return store.list(uid, before);
       case "legacyDelete": return require("./legacyHistory").deleteLegacyGroup(db,uid,event);
       case "get": return readThread(uid, threadId, before);
@@ -378,7 +367,7 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         const input = readInput(event);
         if (!input || typeof requestId !== "string" || !/^[a-zA-Z0-9_-]{8,80}$/.test(requestId) ||
             (threadId !== undefined && (typeof threadId !== "string" || !threadId))) return invalid;
-        const provider = resolveProvider(input.model, memberModels(uid,env,()=>input.model==="gpt" && currentRegion()));
+        const provider = resolveProvider(input.model, memberModels(uid,env));
         if (event.searchUploadedImages !== undefined && typeof event.searchUploadedImages !== "boolean") return invalid;
         if (event.searchUploadedImages) {
           if (!input.images.length || !input.autoSearch || !input.web || textOnly(input)) return invalid;
@@ -397,7 +386,6 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         if (archive && !archive.prepare(input,event)) return invalid;
         return store.submit(uid, requestId, threadId, {
           ...input, route:provider.route, modelLabel:provider.label, requestedVersion:provider.model,
-          ...(regionGate(env) && input.model==="gpt" ? {gptRegionApproved:true} : {}),
           ...(provider.displayModel ? {displayModel:provider.displayModel} : {})
         });
       }
@@ -413,23 +401,17 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     const [next] = await Promise.all([store.next(), store.resumeDeletion().catch(() => {
       console.error("expandAgent: pending history cleanup");
     })]);
-    if (next) await execute(next.uid, next.id, true);
+    if (next) await execute(next.uid, next.id);
     else await store.sweepSkills();
     return { ok:true };
   }
   return { dispatch, tick };
 }
 
-async function handle(app, event = {}, env = process.env, runtime = {}, {countryOf}={}) {
+async function handle(app, event = {}, env = process.env, runtime = {}) {
   // Identity must come exclusively from the CloudBase runtime, never the caller's payload.
   if (!event || event.httpMethod || event.requestContext) return authError;
-  const sdk=app.auth();
-  // Snapshot the invocation's official source before the first asynchronous
-  // operation. No IP is persisted or read from the member's request.
-  const needsAddress=env.EXPAND_GPT_REGION_GATE==="1" && (event.action==="capabilities" ||
-    event.action==="execute" || (event.action==="submit" && event.model==="gpt"));
-  const clientIP=needsAddress ? callerAddress(runtime,sdk,env) : undefined;
-  const auth = await sdk.getUserInfo();
+  const auth = await app.auth().getUserInfo();
   const uids = [auth?.uid, runtime.TCB_UUID, env.TCB_UUID].filter(Boolean);
   const anonymous = [auth?.isAnonymous, runtime.TCB_ISANONYMOUS_USER, env.TCB_ISANONYMOUS_USER]
     .some(flag => flag === true || flag === "true");
@@ -443,7 +425,7 @@ async function handle(app, event = {}, env = process.env, runtime = {}, {country
     return service({ db:app.database(), env, credentials }).tick();
   }
   if (typeof uid !== "string" || !uid.trim()) return authError;
-  return service({db:app.database(),env,credentials,countryOf,getClientIP:()=>clientIP}).dispatch(uid,event);
+  return service({ db:app.database(), env, credentials }).dispatch(uid, event);
 }
 
 exports.main = async (event, context) => {

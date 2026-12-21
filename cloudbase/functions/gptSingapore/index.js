@@ -45,10 +45,18 @@ const errors=new Set([
   "project_spend_limit_exceeded","api_key_spend_limit_exceeded","organization_usage_limit_exceeded",
   "model_not_found","model_not_available","model_access_denied","unsupported_model","permission_denied",
   "insufficient_permissions","ip_not_authorized","invalid_api_key","authentication_error","rate_limit_exceeded",
-  "rate_limit_error","max_output_tokens","content_filter","content_policy_violation","refusal","invalid_request_error"
+  "rate_limit_error","slow_down","request_timeout","max_output_tokens","content_filter","content_policy_violation",
+  "refusal","invalid_request_error"
 ]);
 const failed=(status,code)=>({ok:false,status:Number.isInteger(status) && status>=400 && status<=599?status:502,
   code:errors.has(code)?code:"provider_error"});
+function transportFailure(error,status=502) {
+  // The only local abort source is our request deadline. A timeout while
+  // reading a response body may surface as AbortError instead of TimeoutError.
+  const timeout=error?.name==="TimeoutError" || error?.name==="AbortError" ||
+    ["ETIMEDOUT","UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"].includes(error?.cause?.code || error?.code);
+  return timeout?failed(504,"request_timeout"):failed(status);
+}
 const rows=v=>Array.isArray(v)?v:[];
 function sources(items,annotation=false) {
   return rows(items).flatMap(item=>{
@@ -114,8 +122,11 @@ function handler(env,send,now=Date.now) {
         signal:AbortSignal.timeout(86000),headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
         body:JSON.stringify(body)});
       let data;
-      try {data=await r.json();} catch {return failed(r.ok?502:r.status);}
-      if(!r.ok || data?.error)return failed(r.status,data?.error?.code || data?.error?.type);
+      try {data=await r.json();} catch (error) {return transportFailure(error,r.ok?502:r.status);}
+      if(!r.ok || data?.error) {
+        const {code,type}=data?.error || {};
+        return failed(r.status,errors.has(code)?code:type);
+      }
       if(!Array.isArray(data?.output) || !["completed","incomplete"].includes(data.status))return failed(502);
       // Keep the answer, search provenance and usage only. Don't return
       // provider metadata, instructions, internal reasoning, or request IDs.
@@ -130,7 +141,7 @@ function handler(env,send,now=Date.now) {
       const json=JSON.stringify(result);
       if(json.includes(key) || json.includes(secret) || Buffer.byteLength(json)>3000000)return failed(502);
       return result;
-    } catch {return failed(502);}
+    } catch (error) {return transportFailure(error);}
   };
 }
 exports.main=handler(process.env,globalThis.fetch);

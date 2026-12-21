@@ -1,7 +1,6 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {database}=require("./memory-db");
 const {handler}=require("../functions/gptSingapore");
 const {requestGPT,activeWorker,dispatchEnvelope}=require("../functions/expandAgent/gpt-scf");
 const {invoke}=require("../functions/expandAgent/scf-invoke");
@@ -10,7 +9,7 @@ const {responses}=require("../functions/expandAgent/protocols");
 // Neither endpoint is contacted. All identity, credential and provider data
 // in these fixtures are synthetic, including the TC3 interoperability vector.
 const env={OPENAI_SCF_NAME:"janusGptService0123456789ab",OPENAI_SCF_HMAC:"a".repeat(64),
-  EXPAND_GPT_REGION_GATE:"1",OPENAI_ENABLED:"1",OPENAI_TRIAL_MICRO_USD:"1000000"};
+  OPENAI_ENABLED:"1"};
 const runtime={TENCENTCLOUD_REGION:"ap-singapore",OPENAI_API_KEY:"fixture-only-model-key",
   OPENAI_SCF_HMAC:env.OPENAI_SCF_HMAC};
 const role={TENCENTCLOUD_SECRETID:"fixture-role-id",TENCENTCLOUD_SECRETKEY:"fixture-role-key",
@@ -84,7 +83,7 @@ test("even signed input cannot change the model, destination, image source, tool
 });
 
 test("requestGPT delivers validated images to the official endpoint and strips all nested diagnostics",async()=>{
-  const db=database(),sent=[],events=[];
+  const sent=[],events=[],usageEvents=[];
   const signal=new AbortController().signal;
   const usage={...answer.usage,input_tokens_details:{cached_tokens:9,cache_write_tokens:2}};
   const main=handler(runtime,async(url,options)=>{
@@ -98,13 +97,15 @@ test("requestGPT delivers validated images to the official endpoint and strips a
   const jpeg="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2Q==";
   const webp="data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA";
   const images=input(...[png,jpeg,webp].map(picture));
-  const data=await requestGPT({env,db,credentials:role,signal,
+  const data=await requestGPT({env,credentials:role,signal,onGPTUsage:record=>usageEvents.push(record),
     body:{...body,input:images,stream:true,max_output_tokens:8000},
     call:async(name,event,identity,controller)=>{
       events.push({name,event,identity,controller});
       return main(event);
     }});
   assert.deepEqual(data,{...answer,usage});
+  assert.deepEqual(usageEvents,[{calls:1,measured:1,inputTokens:21,outputTokens:9,cachedTokens:9,
+    webSearches:0,estimatedMicroUsd:10*8+4+2*10+9*40}]);
   assert.equal(events.length,1);
   assert.equal(events[0].identity,role);
   assert.equal(events[0].controller,signal);
@@ -135,7 +136,7 @@ test("mocked hosted search retains matching sources and annotations without gene
   });
   const adapter=responses({tool_choice:"required",include:web.include,max_tool_calls:2});
   const search=await adapter.search({model,tokens:512,instructions:"查公开信息",query:"天气",useLowEffort:true,
-    post:(_,payload)=>requestGPT({db:database(),env,body:payload,credentials:role,call:async(_,event)=>{
+    post:(_,payload)=>requestGPT({env,body:payload,credentials:role,call:async(_,event)=>{
       const reply=await main(event);results.push(reply);return reply;
     }})});
   assert.equal(requests.length,1);
@@ -170,25 +171,71 @@ test("provider failures, echoed secrets and oversized output never escape or ret
 });
 
 test("service settings, cancellation, size and remote denials stop dispatch without switching providers",async()=>{
-  const db=database();
+  const records=[];
   let count=0;
-  const args={db,env,body,credentials:role,call:async()=>{
+  const args={env,body,credentials:role,onGPTUsage:r=>records.push(r),call:async()=>{
     count++;return {ok:false,status:403,code:"unsupported_country_region_territory",message:"private"};
   }};
   assert.equal(activeWorker(env),true);
-  for(const patch of [{OPENAI_SCF_NAME:"external"},{OPENAI_SCF_HMAC:"bad"},{OPENAI_ENABLED:"0"},
-    {EXPAND_GPT_REGION_GATE:"0"},{OPENAI_TRIAL_MICRO_USD:"0"}]) {
+  for(const patch of [{OPENAI_SCF_NAME:"external"},{OPENAI_SCF_HMAC:"bad"},{OPENAI_ENABLED:"0"}]) {
     const config={...env,...patch};
     assert.equal(activeWorker(config),false);
     await assert.rejects(requestGPT({...args,env:config}),{code:"MODEL_PERMISSION",noFallback:true});
   }
-  for(const patch of [{db:null},{body:{...body,model:"other"}},{body:{...body,store:true}}])
+  for(const patch of [{body:{...body,model:"other"}},{body:{...body,store:true}}])
     await assert.rejects(requestGPT({...args,...patch}),{code:"MODEL_PERMISSION",noFallback:true});
   await assert.rejects(requestGPT({...args,signal:AbortSignal.abort()}),{name:"AbortError"});
   await assert.rejects(requestGPT({...args,body:{...body,instructions:"大".repeat(1900001)}}),{code:"MODEL_PARAMETERS"});
   assert.equal(count,0);
+  assert.deepEqual(records,[]);
   await assert.rejects(requestGPT(args),{code:"MODEL_REGION",noFallback:true});
   assert.equal(count,1);
+  assert.deepEqual(records,[unknown]);
+});
+
+const unknown={calls:1,measured:0,inputTokens:0,outputTokens:0,cachedTokens:0,webSearches:0,estimatedMicroUsd:0};
+test("legacy settings and unavailable accounting storage cannot stop signed calls",async()=>{
+  let requests=0,reads=0;
+  const db=new Proxy({},{get(){reads++;throw Error("old ledger unavailable");}});
+  for(const old of [undefined,"0","1","invalid"]) {
+    const config={...env,OPENAI_TRIAL_MICRO_USD:old};
+    assert.equal(activeWorker(config),true);
+    const records=[];
+    const data=await requestGPT({env:config,db,body,onGPTUsage:r=>records.push(r),
+      call:async()=>{requests++;return {ok:true,data:{...answer,usage:undefined}};}});
+    assert.deepEqual(records,[unknown]);
+    assert.deepEqual(data.output,answer.output);
+  }
+  assert.equal(requests,4);
+  assert.equal(reads,0);
+});
+
+test("one safe usage observation per failed dispatch, preserving upstream errors and gateway failures separately",async()=>{
+  for(const [result,code] of [
+    [null,"MODEL_GATEWAY"],[{failure:"call"},"MODEL_GATEWAY"],[{failure:"noRole"},"MODEL_GATEWAY"],
+    [{ok:true,data:"private"},"MODEL_GATEWAY"],[{ok:false},"MODEL_GATEWAY"],
+    [new Error("private"),"MODEL_GATEWAY"],[Object.assign(new Error("private"),{code:"ETIMEDOUT"}),"MODEL_TIMEOUT"],
+    [{ok:false,status:429,code:"credit_balance_exhausted"},"MODEL_BALANCE"],
+    [{ok:false,status:429,code:"insufficient_quota"},"MODEL_QUOTA"],
+    [{ok:false,status:429,code:"project_spend_limit_exceeded"},"MODEL_USAGE_LIMIT"],
+    [{ok:false,status:429,code:"rate_limit_exceeded"},"MODEL_BUSY"]
+  ]) {
+    let calls=0;
+    const records=[];
+    await assert.rejects(requestGPT({env,body,onGPTUsage:r=>{records.push(r);throw Error("observer");},
+      call:async()=>{calls++;if(result instanceof Error)throw result;return result;}}),{code,noFallback:true});
+    assert.equal(calls,1);
+    assert.deepEqual(records,[unknown]);
+  }
+});
+
+test("usage callback exceptions, rejections and missing acknowledgements never affect the response",async()=>{
+  for(const onGPTUsage of [undefined,()=>{throw Error("private");},async()=>{throw Error("private");},()=>new Promise(()=>{})]) {
+    let calls=0;
+    const data=await requestGPT({env,body,onGPTUsage,call:async()=>{calls++;return {ok:true,data:answer};}});
+    assert.equal(data,answer);
+    assert.equal(calls,1);
+  }
 });
 
 const event={payload:"fixture",signature:"test-only"};

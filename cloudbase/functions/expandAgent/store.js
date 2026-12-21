@@ -163,7 +163,7 @@ function messages(runs, present, recover) {
     if (!r.reply) return [question];
     // Both live reads and restored history pass this point. Only an authorized
     // member view may resolve private references. Model history has no presenter.
-    const {historyRef,historyOnly,historical,...answer}=r.reply;
+    const {historyRef,historyOnly,historical,gptUsage:ignoredUsage,...answer}=r.reply;
     if (!revision && r.input.catalogRevision) delete answer.catalogRevision;
     const local=!!(r.historyOnly || historyOnly);
     const retry=local && !historyRef && recover?.(r);
@@ -618,6 +618,9 @@ function createStore(db, { now = Date.now, dailyLimit = 20, notifyHandoff, prese
       const run = doc(tx, "runs", t.runId);
       const evidenceParts = await putImages(tx, t.uid, hash("evidence", t.runId), evidence);
       const patch={reply:{ ...saved, createdAtMs:at }, evidenceParts};
+      // Save only trusted observations beside the reply in its existing
+      // owner-checked transaction, outside model history and reply size limits.
+      if (job.model==="gpt" && job.gptUsage) patch.gptUsage=job.gptUsage;
       if (remember && saved.debrief && saved.investigation?.intent==="explore") {
         if (key) patch.reviewKey=key;
         patch.reviewAction=actionOf(saved.debrief.next?.action)?.action || "";

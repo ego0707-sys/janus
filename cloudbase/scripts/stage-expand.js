@@ -89,7 +89,7 @@ function runtimeFiles() {
     "kimi.js","legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
     "intake-policy.js","conclusion.js","execution.js","related.js","work-context.js","work-links.js","work-routes.js","public-comments.js","music-pivot.js",
     "highlights.js","precision.js","browser-review.js","station.js","knowledge.js","history-reference.js",
-    "geo-access.js","openai-countries.js","ip-country.js","gpt-scf.js","scf-invoke.js","gpt-budget.js",
+    "gpt-scf.js","scf-invoke.js","gpt-budget.js",
     "evidence-guidance.js","skill-loop.js","system-cards.js","tool-router.js","deepseek-web.js","debrief.js","method-validation.js","event-links.js"];
   return files;
 }

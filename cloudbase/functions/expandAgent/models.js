@@ -685,7 +685,7 @@ function orderPublications(results,query,focus) {
   results.sort((a,b)=>scores.get(b)-scores.get(a));
 }
 
-function createModelTools({ model, env = process.env, signal, fetch = globalThis.fetch, onPreview, deadlineMs=Infinity, db, credentials, invokeGPT }) {
+function createModelTools({ model, env = process.env, signal, fetch = globalThis.fetch, onPreview, deadlineMs=Infinity, credentials, invokeGPT, onGPTUsage }) {
   const provider = resolveProvider(model, env);
   if (!provider) throw new Error("模型尚未配置");
   const { adapter, model:modelId, secret:key, useLowEffort } = provider;
@@ -721,7 +721,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       structured ? stageDeadlines.get(task) : prose ? Math.min(deadlineMs,start+120000) : start+timeout);
     const idle = (prose || structured) && stream;
     let expires = provider.worker || (prose && !stream && !(Number(env.EXPAND_MODEL_TIMEOUT_MS)>0)) ? end : Math.min(end,start+timeout);
-    const timedOut = () => Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT",...(officialGPT?{provider:"gpt"}:{})});
+    const timedOut = () => officialGPT ? openAIError(504,{code:"request_timeout"}) :
+      Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT"});
     if (expires<=start) throw timedOut();
     signal?.addEventListener("abort", abort, { once: true });
     let timer = setTimeout(abort, expires-start);
@@ -737,7 +738,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       try {
         if (provider.worker) {
           if(path!=="/responses") throw openAIError(400,{});
-          response=await require("./gpt-scf").requestGPT({env,db,body,credentials,signal:controller.signal,call:invokeGPT});
+          response=await require("./gpt-scf").requestGPT({env,body,credentials,signal:controller.signal,call:invokeGPT,onGPTUsage});
           res={ok:true,status:200};
         } else {
           res = await fetch(provider.base + path, {
@@ -756,9 +757,20 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           else await res.body?.cancel();
         }
       } catch (error) {
-        if (controller.signal.aborted) throw timedOut();
+        if (controller.signal.aborted || (officialGPT && (error?.name==="TimeoutError" ||
+          ["ETIMEDOUT","UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"].includes(error?.cause?.code || error?.code)))) throw timedOut();
         if (officialGPT && openAIErrorMessage(error)) throw error;
         throw Object.assign(new Error("无法读取模型响应"), {code:"MODEL_TRANSPORT",...(officialGPT?{provider:"gpt",noFallback:true}:{})});
+      } finally {
+        // The private worker reports its own calls. The direct Responses
+        // adapter observes the decoded response once, including failures.
+        if (officialGPT && !provider.worker && typeof onGPTUsage==="function") {
+          try {
+            const {gptUsage}=require("./gpt-budget");
+            const sample=gptUsage(modelId==="gpt-6.3-astra" ? response : undefined);
+            Promise.resolve(onGPTUsage(sample)).catch(()=>{});
+          } catch {}
+        }
       }
       if (controller.signal.aborted || ((prose || structured) && Date.now()>=expires)) throw timedOut();
       if (!res.ok) throw Object.assign(new Error("模型服务请求失败（" + res.status + "）"), {
@@ -775,9 +787,9 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       }
       return response;
     } catch (error) {
-      // Don't continue launching provider calls after a hard account error.
-      if (officialGPT && ["MODEL_AUTH","MODEL_PERMISSION","MODEL_QUOTA","MODEL_UNAVAILABLE","MODEL_REGION","MODEL_BUSY"].includes(error?.code))
-        stopped=error;
+      // Stop on billing, access and availability failures. A bad parameter
+      // is specific to the current request, not a provider-wide failure.
+      if (officialGPT && error?.code!=="MODEL_PARAMETERS" && openAIErrorMessage(error)) stopped=error;
       throw error;
     } finally {
       clearTimeout(timer);
@@ -1177,7 +1189,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         return output;
       } catch (error) {
         const message=officialGPT && openAIErrorMessage(error);
-        if (message) return {status:["MODEL_AUTH","MODEL_PERMISSION","MODEL_REGION","MODEL_UNAVAILABLE","MODEL_QUOTA"].includes(error.code)
+        if (message) return {status:["MODEL_AUTH","MODEL_PERMISSION","MODEL_REGION","MODEL_UNAVAILABLE",
+          "MODEL_BALANCE","MODEL_USAGE_LIMIT","MODEL_QUOTA"].includes(error.code)
           ? "restricted" : "failed",results:[],reason:message,provider:"gpt",code:error.code};
         return { status:"failed", results:[], reason:"联网检索请求未完成" };
       }
@@ -1192,7 +1205,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
       } catch (error) {
         const recoverable=["MODEL_FORMAT","MODEL_OUTPUT_LIMIT","MODEL_TRANSPORT","MODEL_TIMEOUT"].includes(error?.code) ||
           (error?.code==="MODEL_HTTP" && [502,503,504].includes(error.status));
-        if (!recoverable || !mayRecover()) throw error;
+        if ((officialGPT && error?.noFallback) || !recoverable || !mayRecover()) throw error;
         splitUsed=true;
         // Re-evaluate only these already fetched pages, each with its own image
         // indices. Neither model answers nor extra network searches are inputs.

@@ -9,13 +9,17 @@ const openAIMessages = new Map([
   ["MODEL_REGION","OpenAI 不支持当前服务请求所在的地区。"],
   ["MODEL_AUTH","OpenAI 身份验证失败，请检查 API 密钥和所属项目。"],
   ["MODEL_PERMISSION","OpenAI 拒绝访问，请检查项目权限和访问限制。"],
-  ["MODEL_QUOTA","OpenAI 可用额度不足或已达用量上限，请检查余额和预算。"],
+  ["MODEL_BALANCE","本次请求使用的 OpenAI 余额已耗尽。"],
+  ["MODEL_USAGE_LIMIT","本次请求已达到 OpenAI 的用量或支出上限。"],
+  ["MODEL_QUOTA","OpenAI 返回额度不足，未说明具体原因。"],
   ["MODEL_UNAVAILABLE","所选 OpenAI 模型不可用或当前项目无权使用，请检查型号和权限。"],
   ["MODEL_BUSY","OpenAI 请求频率受限，请稍后重试。"],
+  ["MODEL_REQUEST_LIMIT","OpenAI 限制了本次请求，未说明具体原因。"],
   ["MODEL_PARAMETERS","OpenAI 未接受本次请求参数，请检查所选模型支持的功能。"],
   ["MODEL_OUTPUT_LIMIT","OpenAI 输出达到上限，未返回完整结果。"],
   ["MODEL_TIMEOUT","OpenAI 响应超时或已取消。"],
   ["MODEL_TRANSPORT","无法读取 OpenAI 的完整响应，请稍后重试。"],
+  ["MODEL_GATEWAY","GPT 网关调用失败，请稍后重试。"],
   ["MODEL_REFUSAL","OpenAI 未完成本次请求。"],
   ["MODEL_HTTP","OpenAI 服务暂时不可用，请稍后重试。"]
 ]);
@@ -28,21 +32,29 @@ function openAIError(status, error) {
   const {code,type}=error || {};
   const is=(...keys)=>keys.includes(code) || keys.includes(type);
   let category="MODEL_HTTP";
-  if (is("unsupported_country_region_territory","unsupported_region","country_not_supported") ||
+  // Infrastructure failures do not establish a provider or billing failure.
+  if (code==="gateway_failure") category="MODEL_GATEWAY";
+  else if (is("request_timeout") || status===408 || status===504) category="MODEL_TIMEOUT";
+  else if (is("unsupported_country_region_territory","unsupported_region","country_not_supported") ||
       (status===403 && !code && /^country, region, or territory not supported\.?$/i.test(error?.message)))
     category="MODEL_REGION";
-  else if (is("credit_balance_exhausted","insufficient_quota","billing_hard_limit_reached",
-    "organization_spend_limit_exceeded","project_spend_limit_exceeded","api_key_spend_limit_exceeded",
-    "organization_usage_limit_exceeded")) category="MODEL_QUOTA";
+  // https://developers.openai.com/api/docs/guides/error-codes
+  // error.type may be insufficient_quota even with a more precise error.code.
+  else if (is("credit_balance_exhausted")) category="MODEL_BALANCE";
+  else if (is("billing_hard_limit_reached","organization_spend_limit_exceeded",
+    "project_spend_limit_exceeded","api_key_spend_limit_exceeded","organization_usage_limit_exceeded"))
+    category="MODEL_USAGE_LIMIT";
+  else if (is("rate_limit_exceeded","rate_limit_error","slow_down")) category="MODEL_BUSY";
+  else if (is("insufficient_quota")) category="MODEL_QUOTA";
   else if (is("model_not_found","model_not_available","model_access_denied","unsupported_model"))
     category="MODEL_UNAVAILABLE";
   else if (is("permission_denied","insufficient_permissions","ip_not_authorized") || status===403)
     category="MODEL_PERMISSION";
   else if (is("invalid_api_key","authentication_error") || status===401) category="MODEL_AUTH";
-  else if (is("rate_limit_exceeded","rate_limit_error") || status===429) category="MODEL_BUSY";
+  else if (status===429) category="MODEL_REQUEST_LIMIT";
   else if (is("max_output_tokens")) category="MODEL_OUTPUT_LIMIT";
   else if (is("content_filter","content_policy_violation","refusal")) category="MODEL_REFUSAL";
-  else if (status===400 || is("invalid_request_error")) category="MODEL_PARAMETERS";
+  else if (status===400 || (status<500 && is("invalid_request_error"))) category="MODEL_PARAMETERS";
   return Object.assign(new Error(openAIMessages.get(category)),{provider:"gpt",code:category,status,noFallback:true});
 }
 
