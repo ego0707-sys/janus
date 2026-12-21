@@ -138,6 +138,7 @@ RAD-519 回归使用目录原图和“找找还有没有其他话术”。模型
 | `MOONSHOT_API_KEY` / `MOONSHOT_MODEL` | 启用国内 Kimi，默认使用 `kimi-k3.1-pro`。也接受 `KIMI_API_KEY` 和 `KIMI_MODEL`，优先使用非空的 `MOONSHOT_*` 配置 |
 | `<前缀>_ENABLED` / `<前缀>_VISION` / `<前缀>_WEB` | 单项设为 `0` 依次可停用该模型、关闭识图、关闭检索。前缀为 `OPENAI`、`XAI`、`DEEPSEEK`、`MOONSHOT` 或自定义模型的 `EXPAND_大写ID`。Kimi 的两个前缀任意一个关闭即生效。开关不可强制启用未实现的能力 |
 | `EXPAND_EXTRA_MODELS` | 可选的 JSON 数组。接入兼容协议的模型见下文 |
+| `EXPAND_DEFAULT_PROVIDER` | 可选，填写已启用的模型选项 ID。设置 `deepseek` 可在开通 GPT 后继续默认选中 DeepSeek。仅将该 ID 提到 `models` 首位，供首次进入且没有已有选择的页面使用。未设置、ID 不匹配或该选项停用时保持原顺序。不会切换草稿、历史会话或已排队任务的模型 |
 | `EXPAND_ALLOWED_UIDS` | 逗号分隔的账号 UID。留空时开放给所有非匿名登录成员 |
 | `EXPAND_DAILY_LIMIT` | 每名成员每天最多 20 个新请求，按北京时间跨日归零，可设置正整数覆盖。相同请求重试不重复扣次数 |
 | `EXPAND_WEB` | 设为 `0` 关闭公开网络检索。关闭检索时仍调用所选模型，并读取本站目录。仅识图模型读取配图 |
@@ -166,6 +167,14 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 ```
 
 参考 [CloudBase 事务操作](https://docs.cloudbase.net/database/transaction)、[定时触发](https://docs.cloudbase.net/recipes/schedule-cloud-function-cron-job)、[运行时变量](https://docs.cloudbase.net/cloud-function/function-configuration/env)、[OpenAI 搜索](https://developers.openai.com/api/docs/guides/tools-web-search) 与 [Grok 搜索](https://docs.grok.com/developers/tools/web-search)。
+
+## 试用 OpenAI 官方 API
+
+先核对实际使用地和部署地是否在 [OpenAI 支持范围](https://developers.openai.com/api/docs/supported-countries) 内。在拟部署的运行环境中检查能否直连 `api.openai.com`。未带密钥的请求收到 HTTP 401 只说明接口可达，不能证明账号已获授权。连接超时、被拒绝或地区不受支持时先不要在该环境配置密钥。
+
+在符合条件的隔离环境内，按 [OpenAI 快速入门](https://developers.openai.com/api/docs/quickstart) 将项目密钥配置到服务端的 `OPENAI_API_KEY`，根据项目权限选择 `OPENAI_MODEL`。如需保持 DeepSeek 为默认选项，设置 `EXPAND_DEFAULT_PROVIDER=deepseek`。内置 `gpt` 只调用官方 Responses 接口，使用 `store:false`。切勿将密钥写入前端、日志或仓库。
+
+模型菜单仅反映配置状态。发布前用一条非敏感短问题检查实际返回型号、答复与重新打开的历史记录，按需单独验证图片与网页搜索。API 用量由对应的 OpenAI 项目计费。
 
 ## 启用 Kimi
 

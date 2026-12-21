@@ -65,6 +65,22 @@ test("only explicit server entries become selectable and metadata is safe for th
   assert.deepEqual(capabilities({...env,DEEPSEEK_ENABLED:"0"}).models, ["gpt","lab"]);
 });
 
+test("enabling GPT can preserve DeepSeek as the default without changing provider routes", () => {
+  const env = {...config(entry), MOONSHOT_API_KEY:"test-kimi"};
+  const original = capabilities(env);
+  assert.deepEqual(original.models, ["gpt","deepseek","kimi","lab"]);
+  const preferred = {...env, EXPAND_DEFAULT_PROVIDER:"deepseek"};
+  assert.deepEqual(capabilities(preferred), {...original, models:["deepseek","gpt","kimi","lab"]});
+  assert.deepEqual(capabilities({...preferred, OPENAI_ENABLED:"0"}).models, ["deepseek","kimi","lab"]);
+  for (const id of original.models)
+    assert.equal(resolveProvider(id,preferred).route,resolveProvider(id,env).route);
+  assert.deepEqual(capabilities({...env, EXPAND_DEFAULT_PROVIDER:"lab"}).models, ["lab","gpt","deepseek","kimi"]);
+  for (const id of ["", "gpt", "grok", "unknown", "deepseek-flash", "__proto__", 7])
+    assert.deepEqual(capabilities({...env, EXPAND_DEFAULT_PROVIDER:id}),original);
+  assert.deepEqual(capabilities({...preferred,DEEPSEEK_ENABLED:"0"}),capabilities({...env,DEEPSEEK_ENABLED:"0"}));
+  assert.deepEqual(capabilities({EXPAND_DEFAULT_PROVIDER:"deepseek"}),capabilities({}));
+});
+
 test("malformed registrations and collisions are ignored without overriding working providers", () => {
   for (const patch of [
     {id:"gpt"}, {id:"__proto__"}, {id:"constructor"}, {id:"lab-key"}, {id:"LAB"}, {model:""},

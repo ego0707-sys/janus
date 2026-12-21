@@ -99,7 +99,12 @@ function capabilities(env = process.env) {
     ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}), ...(displayModel ? {displayModel} : {}),
       ...(enabled && adapter.imageSearch ? {imageSearch:true} : {}) }));
   const active = modelOptions.filter(p => p.enabled);
-  return { models:active.map(p => p.id), web:active.some(p => p.web), searchMode:"auto", modelOptions };
+  const models = active.map(p => p.id);
+  // The first ID initializes a blank conversation. Existing selections and
+  // queued jobs continue to resolve their own ID and revision.
+  const preferred = models.indexOf(env.EXPAND_DEFAULT_PROVIDER);
+  if (preferred > 0) models.unshift(...models.splice(preferred, 1));
+  return { models, web:active.some(p => p.web), searchMode:"auto", modelOptions };
 }
 
 module.exports = { capabilities, resolveProvider, modelName };
