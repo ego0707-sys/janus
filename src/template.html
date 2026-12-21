@@ -2240,6 +2240,16 @@
     .ex-menu .ex-choice span { overflow-wrap: anywhere; font-weight: 550; }
     .ex-menu .ex-choice svg { width: 17px; color: var(--accent); }
     .ex-menu .ex-hint { padding: 9px 12px; }
+    .ex-menu .ex-model-limit summary {
+      align-items: center; gap: 8px; color: var(--muted); cursor: pointer;
+      border-radius: 9px; list-style: none; line-height: 1.45;
+    }
+    .ex-model-limit summary::-webkit-details-marker { display: none; }
+    .ex-model-limit summary:hover { background: var(--hover); }
+    .ex-model-limit small { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; }
+    .ex-menu .ex-model-limit svg { width: 14px; color: inherit; }
+    .ex-model-limit[open] svg { transform: rotate(180deg); }
+    .ex-menu .ex-model-limit .ex-hint { padding-top: 0; margin: 0; }
     .ex-shell .ex-send { border-radius: 50%; width: 42px; height: 42px; background: #292827; color: white; font-size: 20px; margin-left: 6px; }
     .ex-shell .ex-send:enabled:hover { background: #0c0b0a; }
     .ex-shell .ex-attachments { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 2px 12px; }
@@ -5625,10 +5635,35 @@
         }
         return !name || raw.toLowerCase().startsWith(name.toLowerCase()) ? raw : name + " · " + raw;
       }
+      function connectionRegion(region) {
+        if (typeof region !== "string" || !/^[a-z]{2}$/i.test(region)) return "";
+        const code = region.toUpperCase();
+        // DisplayNames also accepts reserved groups and deprecated country aliases.
+        if (/^(AC|AN|BU|CP|CQ|CS|DD|DG|DY|EA|EU|EZ|FX|HV|IC|NH|QO|RH|SU|TA|TP|UK|UN|VD|XA|XB|XK|YD|YU|ZR|ZZ)$/.test(code)) return "";
+        const local = {CN:"中国大陆", HK:"中国香港", MO:"中国澳门"};
+        if (local[code]) return local[code];
+        try {
+          return new Intl.DisplayNames("zh-CN",{type:"region",fallback:"none"}).of(code) || "";
+        } catch { return ""; }
+      }
+      function gptLimit({model,reason,region}) {
+        if (typeof model !== "string" || !/^gpt-[a-z0-9][a-z0-9._-]{0,63}$/i.test(model)) return "";
+        if (reason !== "region_unknown" && reason !== "region_unsupported") return "";
+        const unknown = reason === "region_unknown";
+        const status = unknown ? "地区未识别" : "当前地区不可用";
+        const place = !unknown && connectionRegion(region);
+        const message = unknown ? "暂时无法确认使用地区。重新打开模型菜单可再次检查。" :
+          place ? "红孩子识别到本次连接来自" + esc(place) + "，该地区暂未开放 GPT。" : "当前地区暂未开放 GPT。";
+        const name = esc(formatModel("gpt",model,"GPT"));
+        // Native disclosure works on touch and keyboard, without a selection action.
+        return `<details class="ex-model-limit"><summary class="ex-choice" title="${message}" aria-label="${name}，${status}，查看原因">
+          <span>${name}</span><small>${status}${icon("down")}</small></summary><p class="ex-hint">${message}</p></details>`;
+      }
       function configureModels(cap, initial = true) {
         // Only the enabled ID list authorizes a submission. Extra options are display-only.
         s.autoSearch = cap.searchMode === "auto";
         s.models = [...new Set(rows(cap.models).filter(modelId))];
+        s.gptLimit = Array.isArray(cap.models) && !s.models.includes("gpt") ? gptLimit(cap.gptAvailability || {}) : "";
         const options = new Map();
         for (const option of rows(cap.modelOptions)) {
           if (modelId(option.id) && !options.has(option.id)) options.set(option.id, option);
@@ -5666,7 +5701,7 @@
           const title = formatModel(id, option.model, option.label, option.displayModel);
           return `<button type="button" class="ex-choice" data-ex="choose" data-value="${esc(id)}" aria-pressed="${selected}" title="${esc(option.model || title)}">
             <span>${esc(title)}</span>${selected ? icon("tick") : ""}</button>`;
-        }).join("") || '<small class="ex-hint">暂无可用模型</small>';
+        }).join("") + (s.gptLimit || "") || '<small class="ex-hint">暂无可用模型</small>';
       }
       function updateControls() {
         const shell = $("ex-shell"), input = $("expand-input"), old = legacy();
@@ -5682,7 +5717,11 @@
         $("ex-model").title = current && !needsChoice() && current.model || selected;
         $("ex-model").disabled = !s.ready || locked();
         const menu = $("ex-menu"), content = modelMenu(old);
-        if (menu.innerHTML !== content) menu.innerHTML = content;
+        // Retain the disclosure and keyboard focus when an asynchronous refresh changes nothing.
+        if (s.menu?.node !== menu || s.menu.content !== content) {
+          menu.innerHTML = content;
+          s.menu = {node:menu,content};
+        }
         const newOK = s.ready;
         shell.querySelectorAll('[data-ex="new"]').forEach(b => {
           b.disabled = !newOK || s.sending || s.reading;
@@ -7328,7 +7367,11 @@
           const menu = $("ex-menu");
           menu.hidden = !menu.hidden;
           $("ex-model").setAttribute("aria-expanded", String(!menu.hidden));
-          if (!menu.hidden) void refreshModels();
+          if (!menu.hidden) {
+            const limit = menu.querySelector(".ex-model-limit");
+            if (limit) limit.open = false;
+            void refreshModels();
+          }
         } else if (a === "choose" && s.ready && !locked() && !legacy() && s.models.includes(v) && !rejectedModel(v)) {
           s.model = d.model = v;
           delete d.searchUploadedImages;
