@@ -1,11 +1,73 @@
 {
   "schema": 1,
-  "revision": "69801dc97eeec0d8",
-  "updatedAt": "2026-12-22 02:35 北京时间",
-  "updatedLabel": "12月22日 02:35",
-  "clueCount": 763,
-  "topId": "DOM-151",
+  "revision": "ea0a4132e45d40c0",
+  "updatedAt": "2026-12-22 03:10 北京时间",
+  "updatedLabel": "12月22日 03:10",
+  "clueCount": 768,
+  "topId": "DOM-156",
   "clues": [
+    {
+      "id": "DOM-156",
+      "title": "抖音多账号借「捞女像埃博拉病毒／打击捞女」群体污名话术与切片矩阵，蓄意挑动性别对立",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借去人化污名与切片矩阵批产脚本，蓄意挑动性别对立"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-155",
+      "title": "抖音多账号借AI批量伪造高仿真监控「灵异事件／喜宴凭空消失」假录像博流，引发弹幕恐慌刷屏",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借AI伪造逼真监控灵异录像，编造虚假奇闻制造恐慌"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-154",
+      "title": "抖音多账号以「广州站西／VS厂／一比一复刻」暗语展示仿冒奢侈品名表，昵称直挂「点击交流」引流售假",
+      "domainTags": [
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借暗语测评展示高仿名表并导流私域，涉嫌非法售假"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-153",
+      "title": "抖音多账号传播「灵气调频／SRT清理／显化邪修大法」伪科学灵修话术，诱导连做打卡与私域转化",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借伪科学灵修与能量调频诱导打卡，涉嫌迷信引流转化"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-152",
+      "title": "抖音多账号借走私果味电子烟「巴博三代/四代」测评教程，评论区现「水果店」暗语私域拉客",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借暗语测评与评论拉客引流私域，诱导交易违禁果味电子烟"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-151",
       "title": "抖音多账号借AI医生与同质脚本散布「一块钱降糖汤／白发养黑」偏方谣言并夹带微信号引流",
