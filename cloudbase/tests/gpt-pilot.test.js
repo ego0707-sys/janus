@@ -68,3 +68,52 @@ test("isolated package omits catalog, production configuration, private sources,
   const run=require(path.join(dest,"experiments/gpt-pilot")).handler(sg,async()=>assert.fail());
   assert.equal((await run({action:"selftest"})).status,"simulation_passed");
 });
+
+function events(records) {
+  const wire=Buffer.from(records.map(r=>"event: "+r.type+"\r\ndata: "+JSON.stringify(r)+"\r\n\r\n").join(""));
+  // Deliberately split SSE framing and Chinese UTF-8 sequences.
+  const body=new ReadableStream({start(controller){
+    for(let i=0;i<wire.length;i+=7)controller.enqueue(wire.subarray(i,i+7));
+    controller.close();
+  }});
+  return new Response(body,{headers:{"Content-Type":"text/event-stream; charset=utf-8"}});
+}
+test("a complete Responses stream and an ordinary JSON response produce the same stored answer",async()=>{
+  const text="不能。应核实片方与院线的公映安排。";
+  const response=await complete(text).json();
+  response.output.unshift({type:"reasoning",summary:[]});
+  const delta=response.output[1].content[0].text;
+  for (const reply of [Response.json(response),events([
+    {type:"response.created",response:{status:"in_progress"}},
+    {type:"response.output_text.delta",delta:delta.slice(0,14)},
+    {type:"response.output_text.delta",delta:delta.slice(14)},
+    {type:"response.output_text.done",text:delta},{type:"response.completed",response}
+  ])]) {
+    const calls=[];
+    const result=await handler(configured,async(_,opts)=>{calls.push(JSON.parse(opts.body));return reply;})({action:"acceptance"});
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].stream,true);
+    assert.equal(calls[0].max_output_tokens,1024);
+    assert.equal(calls[0].text.format.strict,true);
+    assert.deepEqual(result,{ok:true,status:"completed",live:true,model:"gpt-fixture",answer:text,history:true});
+  }
+});
+test("empty, overlong, invalid and truncated replies cannot pass with a fallback, leak a partial secret or issue a second request",async()=>{
+  const delta={type:"response.output_text.delta",delta:"未完整输出的内容"};
+  for(const [response,reason] of [
+    [complete("  ")],[complete("a".repeat(592)+configured.OPENAI_API_KEY)],
+    [Response.json({...await complete("坏格式").json(),output:[{type:"message",content:[{type:"output_text",text:"{}"}]}]})],
+    [events([delta]),/完整响应/],
+    [events([delta,{type:"response.incomplete",response:{incomplete_details:{reason:"max_output_tokens"}}}]),/输出达到上限/],
+    [events([{type:"response.failed",response:{error:{code:"insufficient_quota",message:"private diagnostic"}}}]),/额度/],
+    [Response.json({error:{code:"unsupported_country_region_territory",message:"private diagnostic"}},{status:403}),/地区/]
+  ]) {
+    let calls=0;
+    const result=await handler(configured,async()=>{calls++;return response;})({action:"acceptance"});
+    assert.equal(calls,1);
+    assert.equal(result.ok,false);
+    assert.equal(result.answer,undefined);
+    assert.doesNotMatch(JSON.stringify(result),/not-a-real|未完整输出的内容|private diagnostic/);
+    if(reason)assert.match(result.reason,reason);
+  }
+});
