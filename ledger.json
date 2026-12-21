@@ -1,11 +1,141 @@
 {
   "schema": 1,
-  "revision": "ce2c19f864ffa5af",
-  "updatedAt": "2026-12-21 10:55 北京时间",
-  "updatedLabel": "12月21日 10:55",
-  "clueCount": 740,
-  "topId": "DOM-128",
+  "revision": "6ecdffe76bfc0348",
+  "updatedAt": "2026-12-21 23:40 北京时间",
+  "updatedLabel": "12月21日 23:40",
+  "clueCount": 750,
+  "topId": "DOM-138",
   "clues": [
+    {
+      "id": "DOM-138",
+      "title": "百度贴吧同性恋吧多账号以「找1／要0／求开发／hk聊天的↓dd」等圈层暗语高频招揽同城约见与私聊",
+      "domainTags": [
+        "淫秽色情和低俗信息",
+        "LGBT"
+      ],
+      "riskPoints": [
+        "用圈层性暗示暗语高频招揽同城约见，助长低俗色情私聊引流"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-137",
+      "title": "百度贴吧丝袜吧多账号借「眼缘➗／诚信➗／定制」谐音暗语成片兜售原味低俗商品并私聊引流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "用除号谐音暗语规避审核，聚集兜售原味低俗商品并私域引流"
+      ],
+      "imageCount": 3,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-136",
+      "title": "知乎「显化／吸引力法则」伪科学疗愈内容借AI批量发文并导流私域",
+      "domainTags": [
+        "AI应用乱象",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "借AI生成显化伪科学疗愈文案，导流私域有偿咨询与付费专栏"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-135",
+      "title": "知乎「厌童」标签泛化贬低儿童并宣扬无孩反育",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "不婚不育",
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "借厌童标签泛化贬低儿童并宣扬无孩反育，恶意挑动负面情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 3
+    },
+    {
+      "id": "DOM-134",
+      "title": "知乎「赛博藤壶」贬损标签泛化攻击女性用户",
+      "domainTags": [
+        "性别对立",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借赛博藤壶等贬损标签泛化攻击女性用户，挑动性别对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 3
+    },
+    {
+      "id": "DOM-133",
+      "title": "知乎「长指甲离婚定律」标签化污名女性，并见抖音跨站回流",
+      "domainTags": [
+        "性别对立"
+      ],
+      "riskPoints": [
+        "借长指甲离婚定律标签污名化女性群体，挑动性别对立"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-132",
+      "title": "哔哩哔哩多账号借虚构演绎与免责贴片批量炮制「捞女」群体污名视频",
+      "domainTags": [
+        "性别对立",
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借虚构演绎与免责贴片对女性作群体污名化攻击，挑动性别对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-131",
+      "title": "哔哩哔哩多账号以「三连关注免费看盘」话术模板批量开展八字算命私域引流",
+      "domainTags": [
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "以统一免费看盘话术与私域加微模板开展封建迷信引流"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-130",
+      "title": "哔哩哔哩多账号以「西史辨伪」系列合集与AI画面批量炮制西方伪史论",
+      "domainTags": [
+        "历史虚无主义",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以系列合集与AI素材批量炮制历史伪史，散布历史虚无主义"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-129",
+      "title": "哔哩哔哩多账号同题搬运「断子绝孙」反婚反育切片，将不育包装为代际认同",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "不婚不育",
+        "反婚反育"
+      ],
+      "riskPoints": [
+        "以同题搬运与统一配音模板整体否定生育价值，宣扬反婚反育"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
     {
       "id": "DOM-128",
       "title": "百度贴吧初中吧现「初中生聊天」配图招揽陌生搭讪帖",
