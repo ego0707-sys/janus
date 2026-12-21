@@ -1,5 +1,7 @@
 "use strict";
 
+const {openAIError,openAIErrorMessage}=require("./protocols");
+
 const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_PREVIEW = 12000;
 
@@ -72,7 +74,7 @@ async function* lines(body) {
   if (partial) throw new Error();
 }
 
-async function readResponseStream(response, onPreview) {
+async function readResponseStream(response, onPreview, body, onProgress, officialGPT=false) {
   const preview = directAnswer(onPreview);
   let completed, name = "", data = [];
   try {
@@ -91,12 +93,21 @@ async function readResponseStream(response, onPreview) {
       if (completed) throw new Error();
       const record = JSON.parse(payload);
       const type = record.type || event;
+      if (officialGPT) {
+        if (type==="response.incomplete")
+          throw openAIError(200,{code:record.response?.incomplete_details?.reason});
+        if (type==="error" || type==="response.failed" || record.error)
+          throw openAIError(200,record.response?.error || record.error || record);
+        if (type==="response.refusal.delta" || type==="response.refusal.done")
+          throw openAIError(200,{code:"refusal"});
+      }
       if (!type || (event && event !== "message" && type !== event) || record.error ||
           ["error", "response.failed", "response.incomplete", "response.cancelled", "response.refusal.delta", "response.refusal.done"].includes(type)) {
         throw new Error();
       }
       if (type === "response.output_text.delta") {
         if (typeof record.delta !== "string") throw new Error();
+        if (record.delta.trim()) onProgress?.();
         await preview(record.delta);
       } else if (type === "response.completed") {
         completed = record.response;
@@ -105,7 +116,8 @@ async function readResponseStream(response, onPreview) {
     }
     if (!completed || data.length || name) throw new Error();
     return completed;
-  } catch {
+  } catch (error) {
+    if (officialGPT && openAIErrorMessage(error)) throw error;
     // Provider errors, partial JSON, reasoning text and callback errors are private.
     throw new Error("模型流式响应未完整结束");
   }

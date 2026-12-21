@@ -5,6 +5,7 @@ const {browserTask, textOnly} = require("./browser");
 const {offlineOnly} = require("./materials");
 const {classify, canQuestion, isQuestion, resolveObjective, skipComments:omitComments, scopeOf, createInvestigation} = require("./planning");
 const {sensitiveQuery}=require("./native-search");
+const {openAIErrorMessage}=require("./protocols");
 const execution = require("./execution");
 const {createToolRouter}=require("./tool-router");
 const {selectCorrection,prioritize,reviewRun}=require("./debrief");
@@ -537,7 +538,8 @@ async function answerQuestion({input,history,plan,readLinks,call,progress}) {
   const queues=results.map((r,i)=>{
     const ok=r?.status==="ok" && Array.isArray(r.results);
     const status=ok ? (r.results.length?"hit":"miss") : r?.status==="restricted"?"restricted":"failed";
-    checks.push({stage:"search",status,query:queries[i]});
+    const reason=openAIErrorMessage(r);
+    checks.push({stage:"search",status,query:queries[i],...(reason?{reason}:{})});
     return ok ? r.results.slice(0,8) : [];
   });
   // Keep both spellings represented even when the first search is prolific.
@@ -600,6 +602,8 @@ async function answerQuestion({input,history,plan,readLinks,call,progress}) {
     .filter((p,i,a)=>a.findIndex(v=>key(v.url)===key(p.url))===i);
   // A screenshot can still identify a headline when no readable copy was
   // found. Let the writer distinguish what is visible from what was verified.
+  const searchProblem=results.map(openAIErrorMessage).find(Boolean);
+  if (!pages.length && searchProblem) return reply(searchProblem,"error");
   if (!pages.length && !input.images?.length) return reply(supplied.size && !queries.length ?
     "没能读到链接里的正文。你可以贴出文字或发一张清晰的截图。" :
     checks.some(c=>c.status==="restricted") ? "可用资料访问受限，暂时无法确认。" :
@@ -613,6 +617,7 @@ async function answerQuestion({input,history,plan,readLinks,call,progress}) {
       return {...reply("本次回答未完成。你可以先查看已读到的相关原文。"),partial:true};
     }
   }
+  if (openAIErrorMessage(answer)) return reply(openAIErrorMessage(answer),"error");
   const text=cut(answer?.text,12000);
   if (!text || protectedMaterial(text) || sensitiveQuery.test(text) || /https?:\/\/|www\./i.test(text))
     return reply("这次未能整理出可靠的答复，请稍后重试。","error");
@@ -708,15 +713,24 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     return true;
   }
   const progress = (stage,message) => onProgress({stage,round,message});
+  let modelWarning="";
   async function call(name, args) {
     let timer;
     try {
       const remaining = deadlineMs - Date.now();
       if (remaining <= 0) throw Error();
       if (methods.length && ["plan","assess","finalize"].includes(name)) args={...args,guidance:methods};
-      return await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
+      const result=await Promise.race([tools[name](args),new Promise((_,reject) => {timer = setTimeout(reject,remaining);})]);
+      if (name==="search") modelWarning ||= openAIErrorMessage(result);
+      return result;
     } catch (error) {
       // Only local, fixed messages may enter history. Never expose a raw API error.
+      const notice=openAIErrorMessage(error);
+      if (notice) {
+        modelWarning ||= notice;
+        return {status:"failed",provider:"gpt",code:error.code,reason:notice,
+          interrupted:["MODEL_TIMEOUT","MODEL_TRANSPORT"].includes(error.code)};
+      }
       // A dropped planning response has supplied no decision on web access.
       // Allow one fresh plan, never a web request inferred from the error.
       if (name==='plan' && error?.code==='MODEL_TRANSPORT' && !error.noFallback && !args.repairPlan &&
@@ -775,6 +789,10 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
   }
   let fallback = false;
   if (!Array.isArray(plan?.queries) || (auto ? typeof plan.needsSearch !== 'boolean' : !plan.focus)) {
+    const notice=openAIErrorMessage(plan);
+    if (notice) return {role:"reply",kind:"error",text:notice,
+      ...(question?{question:true,synthesized:true,discovery:false,needsSearch:false,searchUsed:false,citations:[]}:{}),
+      checks:[...checks,{status:"failed",stage:"plan",query:"理解请求",reason:notice}],sources:[],topics,matches:[...matches.values()]};
     const reason = ['模型响应超时','模型调用频率受限','模型服务未接受请求','已达到调查时限',
       '模型输出达到上限，未返回完整结果','模型未返回可核对的完整格式'].includes(plan?.reason)
       ? plan.reason : '这次没能取得完整的模型回复';
@@ -2235,6 +2253,7 @@ async function investigate({ input, history = [], catalog = [], skills = [], res
     if (limited && !attempted.every(c => c.status === 'restricted')) lines.push('部分来源访问受限，未能核完。');
     if (incomplete) lines.push('部分检索或核查执行失败，详情见检索记录。');
   }
+  if (investigateWeb && modelWarning) lines.unshift(modelWarning);
   if (investigateWeb && wording) {
     if (fallback) lines.push('模型未能给出完整检索计划，本轮使用目录中的场景和引文作为检索依据。');
     const terms = stats.verified ? [] : [...plannedTerms,...searches.filter(c => !c.engine && c.status !== 'restricted').map(c => c.query)];

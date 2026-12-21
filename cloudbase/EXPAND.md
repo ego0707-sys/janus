@@ -176,6 +176,27 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 
 模型菜单仅反映配置状态。发布前用一条非敏感短问题检查实际返回型号、答复与重新打开的历史记录，按需单独验证图片与网页搜索。API 用量由对应的 OpenAI 项目计费。
 
+### 小范围启用
+
+正式应用可以单独设置 `OPENAI_ALLOWED_UIDS`，只列出获准试用内置 GPT 的成员 UID，用英文逗号分隔。设为空字符串则全员禁用该模型。未设置时沿用原有可见范围。全局 `EXPAND_ALLOWED_UIDS` 仍然生效。查看模型、提交问题和执行排队任务时都会核对权限。成员名单不能验证实际使用地区。
+
+### 独立云函数验收
+
+在干净的工作区根目录执行以下命令。输出目录必须尚未创建。
+
+```sh
+npm ci --prefix cloudbase/functions/expandAgent --ignore-scripts
+node cloudbase/scripts/stage-gpt-pilot.js /tmp/janus-gpt-pilot
+```
+
+将输出目录内的文件打包，确保压缩包根目录有 `index.js`。部署到独立的腾讯云 SCF 事件函数，使用 Nodejs20.19、`index.main`、256 MB、110 秒，关闭在线安装依赖。仅允许有权限的人员从控制台或 SDK 调用。不要配置触发器或公开访问地址。该函数只使用本次调用的内存数据，不需要正式站的数据库、目录、历史资料或其他模型凭据。
+
+- `{"action":"status"}` 仅检查是否已配置密钥，不验证有效性。
+- `{"action":"selftest"}` 模拟模型返回，检查提交、执行、重开记录和跨账号隔离。结果中的 `live:false` 表示没有付费模型调用。
+- `{"action":"acceptance"}` 仅供符合服务条件的实际试用。在独立函数服务端配置 `OPENAI_API_KEY` 后手动调用一次，使用默认型号和固定的公开短问题。每次最多发出一次模型请求，输出上限 1024 token，不联网搜索，不重试。重复调用可能产生额外费用，验收后移除密钥。不要传入问题、密钥或其他字段。
+
+上线前需另行检查身份验证、实际服务地区和持久化存储。独立验收仅覆盖固定的单轮文本问答。
+
 ## 启用 Kimi
 
 在 `expandAgent` 云函数中配置国内平台的 `MOONSHOT_API_KEY`。无需设置 `EXPAND_EXTRA_MODELS`。启用后 `capabilities` 增加 `kimi`，保留其他内置模型顺序。菜单和历史使用产品名 `Kimi K3.1 Pro`，请求和历史仍保留具体型号。若不需要搜索，设置 `MOONSHOT_WEB=0`。配置和实测均无需向前端传密钥。

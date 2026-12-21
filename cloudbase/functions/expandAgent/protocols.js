@@ -3,6 +3,49 @@
 const rows = value => Array.isArray(value) ? value : [];
 const parts = data => rows(data?.output).filter(item => item?.type === "message").flatMap(item => rows(item.content));
 
+// Only fixed categories cross the provider boundary. In particular, never
+// echo error.message, param, request IDs or fragments of a rejected key.
+const openAIMessages = new Map([
+  ["MODEL_REGION","OpenAI 不支持当前服务请求所在的地区。"],
+  ["MODEL_AUTH","OpenAI 身份验证失败，请检查 API 密钥和所属项目。"],
+  ["MODEL_PERMISSION","OpenAI 拒绝访问，请检查项目权限和访问限制。"],
+  ["MODEL_QUOTA","OpenAI 可用额度不足或已达用量上限，请检查余额和预算。"],
+  ["MODEL_UNAVAILABLE","所选 OpenAI 模型不可用或当前项目无权使用，请检查型号和权限。"],
+  ["MODEL_BUSY","OpenAI 请求频率受限，请稍后重试。"],
+  ["MODEL_PARAMETERS","OpenAI 未接受本次请求参数，请检查所选模型支持的功能。"],
+  ["MODEL_OUTPUT_LIMIT","OpenAI 输出达到上限，未返回完整结果。"],
+  ["MODEL_TIMEOUT","OpenAI 响应超时或已取消。"],
+  ["MODEL_TRANSPORT","无法读取 OpenAI 的完整响应，请稍后重试。"],
+  ["MODEL_REFUSAL","OpenAI 未完成本次请求。"],
+  ["MODEL_HTTP","OpenAI 服务暂时不可用，请稍后重试。"]
+]);
+
+function openAIErrorMessage(error) {
+  return error?.provider==="gpt" ? openAIMessages.get(error.code) || "" : "";
+}
+
+function openAIError(status, error) {
+  const {code,type}=error || {};
+  const is=(...keys)=>keys.includes(code) || keys.includes(type);
+  let category="MODEL_HTTP";
+  if (is("unsupported_country_region_territory","unsupported_region","country_not_supported") ||
+      (status===403 && !code && /^country, region, or territory not supported\.?$/i.test(error?.message)))
+    category="MODEL_REGION";
+  else if (is("credit_balance_exhausted","insufficient_quota","billing_hard_limit_reached",
+    "organization_spend_limit_exceeded","project_spend_limit_exceeded","api_key_spend_limit_exceeded",
+    "organization_usage_limit_exceeded")) category="MODEL_QUOTA";
+  else if (is("model_not_found","model_not_available","model_access_denied","unsupported_model"))
+    category="MODEL_UNAVAILABLE";
+  else if (is("permission_denied","insufficient_permissions","ip_not_authorized") || status===403)
+    category="MODEL_PERMISSION";
+  else if (is("invalid_api_key","authentication_error") || status===401) category="MODEL_AUTH";
+  else if (is("rate_limit_exceeded","rate_limit_error") || status===429) category="MODEL_BUSY";
+  else if (is("max_output_tokens")) category="MODEL_OUTPUT_LIMIT";
+  else if (is("content_filter","content_policy_violation","refusal")) category="MODEL_REFUSAL";
+  else if (status===400 || is("invalid_request_error")) category="MODEL_PARAMETERS";
+  return Object.assign(new Error(openAIMessages.get(category)),{provider:"gpt",code:category,status,noFallback:true});
+}
+
 function json(text) {
   try { return JSON.parse(text); }
   catch { throw new Error("模型返回格式无效"); }
@@ -74,4 +117,4 @@ const chatCompletions = {
   }
 };
 
-module.exports = { responses, chatCompletions, chat };
+module.exports = { responses, chatCompletions, chat, openAIError, openAIErrorMessage };
