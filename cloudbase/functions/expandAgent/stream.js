@@ -111,4 +111,43 @@ async function readResponseStream(response, onPreview) {
   }
 }
 
-module.exports = { readResponseStream };
+// Kimi emits Chat Completions chunks. Forward only content deltas, never
+// reasoning_content, tool arguments, usage chunks or raw transport errors.
+async function readChatStream(response,onPreview,body) {
+  let model,content="",stopped=false,done=false;
+  const preview=body.response_format ? directAnswer(onPreview) : async () => {
+    if (content.length<=MAX_PREVIEW) await onPreview(content);
+  };
+  try {
+    for await (const line of lines(response.body)) {
+      if (!line || line.startsWith(":") || line==="event: message") continue;
+      if (done || !line.startsWith("data:")) throw new Error();
+      const data=line.slice(5).trim();
+      if (data==="[DONE]") { done=true; continue; }
+      const chunk=JSON.parse(data);
+      if (chunk.error || !Array.isArray(chunk.choices) || chunk.choices.length>1) throw new Error();
+      if (chunk.model) {
+        if (model && model!==chunk.model) throw new Error();
+        model=chunk.model;
+      }
+      const choice=chunk.choices[0];
+      if (!choice && !chunk.choices.length && chunk.usage) continue;
+      if (stopped || !choice || (choice.index ?? 0)!==0) throw new Error();
+      const {delta,finish_reason:finish}=choice;
+      if (!delta || delta.refusal || delta.tool_calls?.length || delta.function_call ||
+          (delta.role && delta.role!=="assistant") || (finish!=null && finish!=="stop")) throw new Error();
+      if (delta.content!=null && typeof delta.content!=="string") throw new Error();
+      if (delta.content) {
+        content+=delta.content;
+        await preview(delta.content);
+      }
+      stopped=finish==="stop";
+    }
+    if (!done || !stopped || !content.trim()) throw new Error();
+    return {model,choices:[{finish_reason:"stop",message:{role:"assistant",content}}]};
+  } catch {
+    throw new Error("模型流式响应未完整结束");
+  }
+}
+
+module.exports = { readResponseStream, readChatStream };

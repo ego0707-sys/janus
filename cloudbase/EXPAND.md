@@ -112,7 +112,7 @@ RAD-519 回归使用目录原图和“找找还有没有其他话术”。模型
 
 - 新页面向支持自动判断的服务提交 `searchWeb: "auto"`。服务端先根据模型能力、云端配置和明确的不联网指令确定权限，再根据本轮问题决定是否搜索。解释、改写、翻译与分析现有材料可直接回答。查找原帖、补充同款、核对公开证据时可按需访问外部来源。手动开关已移除。未开通搜索时仍可进行材料分析，若任务依赖搜索则说明限制。禁网指令约束公开网页抓取和搜索，云端模型推理与站内目录仍照常使用。
 - 旧服务没有 `searchMode` 时，前端仍传布尔值，按能力兼容旧检索流程。仅更新前端无法获得新版自动判断、配置型号和回答预览。旧历史仍由原接口读取。
-- 内置模型的自动规划请求使用 Responses 流式接口。参考 [OpenAI](https://developers.openai.com/api/docs/guides/streaming-responses/)、[Grok](https://docs.grok.com/developers/model-capabilities/text/streaming) 与 [DeepSeek](https://api-docs.deepseek.com/zh-cn/guides/responses_api/)。仅当返回以 `needsSearch=false` 和 `summary` 开头时展示直答片段。不展示推理内容、工具参数或未核实的调查摘要。任务所有者通过 `get` 周期性读取临时预览，任务完成或失败时清除预览。完整答复通过结构校验后记入历史。短答、兼容模型及字段顺序不同的返回可能直接显示完整内容。
+- [OpenAI](https://developers.openai.com/api/docs/guides/streaming-responses/)、[Grok](https://docs.grok.com/developers/model-capabilities/text/streaming) 与 [DeepSeek](https://api-docs.deepseek.com/zh-cn/guides/responses_api/) 的自动规划请求使用 Responses 流式接口。[Kimi](https://platform.kimi.com/docs/guide/utilize-the-streaming-output-feature-of-kimi-api) 使用 Chat Completions 流式接口。规划只有以 `needsSearch=false` 和 `summary` 开头时才预览直答片段。Kimi 日常直答也可直接预览正文。不展示推理内容、工具参数或未核实的调查摘要。任务所有者通过 `get` 周期性读取临时预览，任务完成或失败时清除预览。完整答复通过校验后记入历史。短答、兼容模型及字段顺序不同的返回可能直接显示完整内容。
 - 需联网核实的任务显示实际执行阶段。核实后先呈现结论、引文和可点击的来源，具体的来源记录、独立选题、目录比对及检索记录可按需展开。正文中的 Markdown 只允许已核实的来源变成可点击链接，不自动载入远程图片。
 
 ## 首次接入
@@ -135,7 +135,8 @@ RAD-519 回归使用目录原图和“找找还有没有其他话术”。模型
 |---|---|
 | `OPENAI_API_KEY` / `XAI_API_KEY` / `DEEPSEEK_API_KEY` | 各自单独启用 GPT、Grok、DeepSeek，按需配置，可只启用一家 |
 | `OPENAI_MODEL` / `XAI_MODEL` / `DEEPSEEK_MODEL` | 默认依次为 `gpt-6.3-astra`、`grok-4.7`、`deepseek-flash`。实际可用性以该账号联调为准 |
-| `<前缀>_ENABLED` / `<前缀>_VISION` / `<前缀>_WEB` | 单项设为 `0` 依次可停用该模型、关闭识图、关闭检索。前缀为 `OPENAI`、`XAI`、`DEEPSEEK` 或自定义模型的 `EXPAND_大写ID`。开关不可强制启用未实现的能力 |
+| `MOONSHOT_API_KEY` / `MOONSHOT_MODEL` | 启用国内 Kimi，默认使用 `kimi-k3.1-pro`。也接受 `KIMI_API_KEY` 和 `KIMI_MODEL`，优先使用非空的 `MOONSHOT_*` 配置 |
+| `<前缀>_ENABLED` / `<前缀>_VISION` / `<前缀>_WEB` | 单项设为 `0` 依次可停用该模型、关闭识图、关闭检索。前缀为 `OPENAI`、`XAI`、`DEEPSEEK`、`MOONSHOT` 或自定义模型的 `EXPAND_大写ID`。Kimi 的两个前缀任意一个关闭即生效。开关不可强制启用未实现的能力 |
 | `EXPAND_EXTRA_MODELS` | 可选的 JSON 数组。接入兼容协议的模型见下文 |
 | `EXPAND_ALLOWED_UIDS` | 逗号分隔的账号 UID。留空时开放给所有非匿名登录成员 |
 | `EXPAND_DAILY_LIMIT` | 每名成员每天最多 20 个新请求，按北京时间跨日归零，可设置正整数覆盖。相同请求重试不重复扣次数 |
@@ -165,6 +166,14 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 ```
 
 参考 [CloudBase 事务操作](https://docs.cloudbase.net/database/transaction)、[定时触发](https://docs.cloudbase.net/recipes/schedule-cloud-function-cron-job)、[运行时变量](https://docs.cloudbase.net/cloud-function/function-configuration/env)、[OpenAI 搜索](https://developers.openai.com/api/docs/guides/tools-web-search) 与 [Grok 搜索](https://docs.grok.com/developers/tools/web-search)。
+
+## 启用 Kimi
+
+在 `expandAgent` 云函数中配置国内平台的 `MOONSHOT_API_KEY`。无需设置 `EXPAND_EXTRA_MODELS`。启用后 `capabilities` 增加 `kimi`，保留其他内置模型顺序。菜单和历史使用产品名 `Kimi K3.1 Pro`，请求和历史仍保留具体型号。若不需要搜索，设置 `MOONSHOT_WEB=0`。配置和实测均无需向前端传密钥。
+
+服务只向国内 API 的 `https://api.moonshot.cn/v1/chat/completions` 提交模型请求。K3 系列使用 [低推理强度](https://platform.kimi.com/docs/api/models-overview) 并为推理预留输出额度。分流、规划、评估与引用校验使用 [严格 JSON Schema](https://platform.kimi.com/docs/guide/response_format)。旧型号采用 JSON 对象模式，所有结构化结果仍须通过本地校验。识图仅发送经过校验的内嵌图片。流式请求异常结束时不将残缺内容保存为答复。
+
+公开搜索按需单独调用 [联网搜索 Basic](https://platform.kimi.com/docs/api/tools-search)。仅将通过检查的检索词发给 `/v1/tools/search`，不附带对话、图片或历史材料。最多接收八个候选，摘要仅作导航或注明出处的低置信参考，扩线结果仍须独立核查原页。Kimi 不使用其他厂商的搜图或深度检索。接入后实测一次不联网的读图问答、一次公开资料查证和一次扩线调查，检查重新打开后型号、原页证据与检索状态是否一致。
 
 ## 启用 DeepSeek
 

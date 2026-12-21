@@ -51,7 +51,7 @@ function stage(dir, media, methods=json(path.join(fn,"approved-methods.json")), 
   if (domains!==undefined) fs.writeFileSync(path.join(dir,"approved-domains.json"),JSON.stringify(domains)+"\n");
   fs.writeFileSync(path.join(dir,"approved-methods.json"),JSON.stringify(ids)+"\n");
   const files = ["adaptive.js","approved-methods.js","caption-region.js","expression-leads.js","visual-evidence.js","visual-review.js","browser.js","conversation.js","deepseek.js","discovery.js","handoff.js","push.js","index.js","inspect.js","investigate.js","learning.js","materials.js","models.js",
-    "legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
+    "kimi.js","legacyHistory.js","native-search.js","planning.js","protocols.js","providers.js","store.js","strategies.js","stream.js","package.json","package-lock.json",
     "intake-policy.js","conclusion.js","execution.js","related.js","work-context.js","work-links.js","work-routes.js","public-comments.js","music-pivot.js",
     "highlights.js","precision.js","browser-review.js","station.js","knowledge.js","history-reference.js",
     "evidence-guidance.js","skill-loop.js","system-cards.js","tool-router.js","deepseek-web.js","debrief.js","method-validation.js","event-links.js"];

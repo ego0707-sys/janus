@@ -700,7 +700,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           body: JSON.stringify(preview ? { ...body, stream:true } : body)
         });
         if (res.ok && preview && /^text\/event-stream\b/i.test(res.headers?.get?.("content-type"))) {
-          response = await readResponseStream(res, preview);
+          response = await (adapter.readStream || readResponseStream)(res, preview, body);
         } else if (res.ok) response = await res.json();
         else await res.body?.cancel();
       } catch {
@@ -890,7 +890,8 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     if (needsSearch) return plan;
     const prompt=conversationText.compose+(images.length || linkCount?"\n"+conversationText.confined:"");
     if (adapter.compose) {
-      const body=await adapter.compose({post,model:modelId,tokens:5000,data:{text,history:turns},images,
+      const preview=adapter.readStream && env.EXPAND_STREAM!=="0" && onPreview;
+      const body=await adapter.compose({post:(path,body)=>post(path,body,preview),model:modelId,tokens:5000,data:{text,history:turns},images,
         instructions:conversationRules+"\n"+prompt});
       plan.summary=conversationText.answerBody(body,text);
       return plan;

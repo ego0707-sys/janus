@@ -302,6 +302,45 @@ test("model picker shows only model names and a single checkmark across enabled 
   assert.doesNotMatch(old.el("ex-model").innerHTML + old.el("ex-menu").innerHTML,/6\.3|4\.7|Astra|<small|文字|网页检索/);
 });
 
+test("enabling Kimi on an open page preserves the default until selected and keeps its image reply on reopen", async () => {
+  const kimi = {id:"kimi",label:"Kimi",model:"kimi-k3.1-pro",displayModel:"Kimi K3.1 Pro",
+    enabled:true,revision:"c".repeat(64),vision:true,web:true};
+  const cap = {...capabilities(),searchMode:"auto",models:[textOnly.id],
+    modelOptions:[textOnly,{id:kimi.id,label:kimi.label,enabled:false}]};
+  const active = {...thread,model:kimi.id};
+  const question = {role:"member",text:"图中写了什么？",model:kimi.id,hasImage:true};
+  const answer = {role:"reply",requestedModel:kimi.id,model:kimi.model,displayModel:kimi.displayModel,text:"春天"};
+  const p = page(data => {
+    if (data.action === "capabilities") return cap;
+    if (data.action === "submit") return {ok:true,thread:{...active,status:"queued"},messages:[question]};
+    if (data.action === "get") return {ok:true,thread:active,messages:[question,answer]};
+    return {ok:true,threads:[],messages:[]};
+  });
+  await p.mount();
+  assert.doesNotMatch(p.el("ex-menu").innerHTML,/kimi/i);
+  cap.models.push(kimi.id);
+  cap.modelOptions[1] = kimi;
+  p.act("model"); await tick();
+  assert.match(p.el("ex-model").innerHTML,/>DeepSeek</);
+  assert.match(p.el("ex-menu").innerHTML,/<span>Kimi K3\.1 Pro<\/span>/);
+  p.act("choose",kimi.id);
+  p.ui.attach({files:[{type:"image/png",size:10}]}); await tick();
+  p.draft(question.text);
+  p.act("send"); await tick();
+  const [{data}] = submissions(p);
+  assert.equal(data.model,kimi.id);
+  assert.equal(data.modelRevision,kimi.revision);
+  assert.equal(data.searchWeb,"auto");
+  assert.equal(data.images.length,1);
+  assert.ok(p.calls.some(c=>c.data.action === "execute"));
+  await p.poll();
+  assert.match(p.transcript(),/>Kimi K3\.1 Pro<.*春天/s);
+  p.act("new"); p.act("choose",textOnly.id);
+  p.act("open","v1-" + active.id); await tick();
+  assert.match(p.el("ex-model").innerHTML,/>Kimi K3\.1 Pro</);
+  assert.match(p.transcript(),/>Kimi K3\.1 Pro<.*春天/s);
+});
+
 test("product versions follow each turn while the picker updates independently and submits the provider ID", async () => {
   const raw = "deepseek-flash", displayModel = "DeepSeek V4.1 Flash · 1214", revision = "d".repeat(64);
   const option = {...textOnly,model:raw,displayModel,revision};

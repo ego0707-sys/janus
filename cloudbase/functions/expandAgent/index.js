@@ -4,6 +4,7 @@ const { createStore } = require("./store");
 const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./materials");
 const { capabilities, createModelTools } = require("./models");
 const { resolveProvider } = require("./providers");
+const { kimiName } = require("./kimi");
 const { createInspector,publicVideoSearch } = require("./inspect");
 const {publicComments}=require("./public-comments");
 const { selectExperience } = require("./learning");
@@ -252,11 +253,13 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
         onProgress:({ message }) => message ? store.progress(job, message).catch(() => {}) : undefined
       });
       if (!reply || !reply.text) throw new Error();
+      const displayModel=provider.id==="kimi" ? kimiName(model.modelId)
+        : model.modelId===provider.model && provider.displayModel;
       const result = {
         ...reply, role:"reply", requestedModel:input.model, model:model.modelId, modelLabel:provider.label,
         ...(materials.seedImages?.length && provider.vision && !textOnly(input) ? {seedImages:materials.seedImages} : {}),
         ...(selected && !reply.question && (reply.needsSearch || reply.decision) ? {discovery:true,experience:selected.experience} : {}),
-        ...(provider.displayModel && model.modelId === provider.model ? {displayModel:provider.displayModel} : {}),
+        ...(displayModel ? {displayModel} : {}),
         checks:[...warnings, ...(reply.checks || [])], catalogRevision:materials.revision
       };
       // Only public checks and permitted public work names informed the investigation. Private references

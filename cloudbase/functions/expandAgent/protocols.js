@@ -46,25 +46,32 @@ function responses(webOptions) {
   };
 }
 
+async function chat({ post, model, instructions, data, images = [], tokens }, options) {
+  const text = JSON.stringify(data);
+  const content = images.length ? [{ type:"text", text },
+    ...images.map(url => ({ type:"image_url", image_url:{ url } }))] : text;
+  const response = await post("/chat/completions", {
+    model, max_tokens:tokens, ...options,
+    messages:[{ role:"system", content:instructions }, { role:"user", content }]
+  });
+  const answer = response?.choices?.[0];
+  if (answer?.finish_reason==="length" && !response.error)
+    throw Object.assign(new Error("模型回答超出长度限制"),{code:"MODEL_OUTPUT_LIMIT"});
+  if (response?.error || !Array.isArray(response?.choices) || response.choices.length!==1 ||
+      answer?.finish_reason !== "stop" || answer.message?.refusal ||
+      (answer.message?.role && answer.message.role!=="assistant") || answer.message?.function_call ||
+      answer.message?.tool_calls?.length || typeof answer.message?.content !== "string" || !answer.message.content.trim())
+    throw new Error("模型未完成本次请求");
+  return answer.message.content;
+}
+
 // Basic compatibility mode: JSON object generation, optional vision, no
 // hosted search. Output must still pass the same strict local schema checks.
 const chatCompletions = {
-  async structured({ post, model, instructions, data, images = [], schema, tokens }) {
-    const text = JSON.stringify(data);
-    const content = images.length ? [{ type:"text", text },
-      ...images.map(url => ({ type:"image_url", image_url:{ url } }))] : text;
-    const response = await post("/chat/completions", {
-      model, max_tokens:tokens, response_format:{ type:"json_object" },
-      messages:[
-        { role:"system", content:instructions + "\n只返回满足下列 JSON Schema 的 JSON 对象。\n" + JSON.stringify(schema) },
-        { role:"user", content }
-      ]
-    });
-    const answer = response?.choices?.[0];
-    if (response?.error || answer?.finish_reason !== "stop" || answer.message?.refusal ||
-        typeof answer.message?.content !== "string") throw new Error("模型未完成本次请求");
-    return json(answer.message.content);
+  async structured(args) {
+    const instructions=args.instructions + "\n只返回满足下列 JSON Schema 的 JSON 对象。\n" + JSON.stringify(args.schema);
+    return json(await chat({...args,instructions},{response_format:{type:"json_object"}}));
   }
 };
 
-module.exports = { responses, chatCompletions };
+module.exports = { responses, chatCompletions, chat };

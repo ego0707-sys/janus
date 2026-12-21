@@ -4,6 +4,7 @@ const { createHash } = require("node:crypto");
 const { isIP } = require("node:net");
 const { responses, chatCompletions } = require("./protocols");
 const { deepseek } = require("./deepseek");
+const { kimi, kimiName } = require("./kimi");
 const { xSearch } = require("./native-search");
 
 // API aliases are stable across vendor releases. Verified 2026-12-15 at
@@ -22,7 +23,9 @@ const builtins = [
   { id:"grok", label:"Grok", prefix:"XAI", model:"grok-4.7", base:"https://api.x.ai/v1",
     adapter:{...responses({ max_turns:2 }),xSearch} },
   { id:"deepseek", label:"DeepSeek", prefix:"DEEPSEEK", model:"deepseek-flash", base:"https://api.deepseek.com",
-    adapter:deepseek, supportsImages:model => model === "deepseek-flash" }
+    adapter:deepseek, supportsImages:model => model === "deepseek-flash" },
+  { id:"kimi", label:"Kimi", prefix:"MOONSHOT", model:"kimi-k3.1-pro", base:"https://api.moonshot.cn/v1",
+    adapter:kimi, supportsImages:model => !!kimiName(model) }
 ];
 
 const modelName = value => typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,159}$/.test(value);
@@ -69,18 +72,20 @@ function extraModels(raw) {
 
 function providers(env) {
   return [...builtins, ...extraModels(env.EXPAND_EXTRA_MODELS)].map(p => {
-    const model = p.protocol ? p.model : env[p.prefix + "_MODEL"]?.trim() || p.model;
-    const secret = env[p.prefix + "_API_KEY"]?.trim();
-    const enabled = !!secret && modelName(model) && env[p.prefix + "_ENABLED"] !== "0";
-    const vision = (p.vision ?? p.supportsImages?.(model) ?? true) && env[p.prefix + "_VISION"] !== "0";
-    const web = !!p.adapter.search && p.web !== false && env.EXPAND_WEB !== "0" && env[p.prefix + "_WEB"] !== "0";
+    const get = key => env[p.prefix+"_"+key]?.trim() || (p.id==="kimi" ? env["KIMI_"+key]?.trim() : undefined);
+    const allowed = key => env[p.prefix+"_"+key]!=="0" && (p.id!=="kimi" || env["KIMI_"+key]!=="0");
+    const model = p.protocol ? p.model : get("MODEL") || p.model;
+    const secret = get("API_KEY");
+    const enabled = !!secret && modelName(model) && allowed("ENABLED");
+    const vision = (p.vision ?? p.supportsImages?.(model) ?? true) && allowed("VISION");
+    const web = !!p.adapter.search && p.web !== false && env.EXPAND_WEB !== "0" && allowed("WEB");
     const adapter = {...p.adapter};
     if (!web || !vision) delete adapter.imageSearch;
     if (!web) delete adapter.xSearch;
     else if (!vision && adapter.xSearch) adapter.xSearch = args => xSearch({...args,media:false});
     // A queued request must not be rerouted after a configuration change.
     const route = createHash("sha256").update(JSON.stringify([p.id, p.base, p.protocol, model, vision])).digest("hex");
-    const displayModel = p.id === "deepseek" && enabled && releases.get(model);
+    const displayModel = enabled && (p.id==="kimi" ? kimiName(model) : p.id==="deepseek" && releases.get(model));
     return { ...p, adapter, model, ...(displayModel ? {displayModel} : {}), secret, enabled, vision, web, route, useLowEffort:!p.protocol && model === p.model };
   });
 }
@@ -90,7 +95,7 @@ function resolveProvider(id, env = process.env) {
 }
 
 function capabilities(env = process.env) {
-  const modelOptions = providers(env).map(({ id, label, model, displayModel, enabled, vision, web, route, adapter }) =>
+  const modelOptions = providers(env).filter(p=>p.id!=="kimi" || p.enabled).map(({ id, label, model, displayModel, enabled, vision, web, route, adapter }) =>
     ({ id, label, enabled, vision, web, ...(enabled ? {model,revision:route} : {}), ...(displayModel ? {displayModel} : {}),
       ...(enabled && adapter.imageSearch ? {imageSearch:true} : {}) }));
   const active = modelOptions.filter(p => p.enabled);
