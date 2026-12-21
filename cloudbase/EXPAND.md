@@ -142,7 +142,7 @@ RAD-519 回归使用目录原图和“找找还有没有其他话术”。模型
 | `EXPAND_DAILY_LIMIT` | 每名成员每天最多 20 个新请求，按北京时间跨日归零，可设置正整数覆盖。相同请求重试不重复扣次数 |
 | `EXPAND_WEB` | 设为 `0` 关闭公开网络检索。关闭检索时仍调用所选模型，并读取本站目录。仅识图模型读取配图 |
 | `EXPAND_STREAM` | 内置模型默认请求流式输出。设为 `0` 关闭预览，使用完整 JSON 应答。若网关不支持流式接口可用此项回退 |
-| `EXPAND_MODEL_TIMEOUT_MS` | 每次模型请求默认 35000 毫秒，允许范围 1000 至 45000 |
+| `EXPAND_MODEL_TIMEOUT_MS` | 每次模型请求默认 35000 毫秒，允许范围 1000 至 45000。Kimi 日常流式直答将此值作为首段与后续空闲上限，单次回答最多 120 秒 |
 
 已有函数升级时，先确认 CLI 当前登录账号和目标环境，在仓库根目录执行以下命令。备份包含函数代码与依赖，放在仓库外。更新后核对运行状态、环境变量、触发器和下载的代码，恢复时可将更新命令的 `--dir` 指向备份目录。详见 [CloudBase 代码更新](https://docs.cloudbase.net/cli-v1/functions/code-update)。
 
@@ -172,6 +172,8 @@ tcb fn deploy expandAgent -e janus-d7gifeeqt48ea7361
 在 `expandAgent` 云函数中配置国内平台的 `MOONSHOT_API_KEY`。无需设置 `EXPAND_EXTRA_MODELS`。启用后 `capabilities` 增加 `kimi`，保留其他内置模型顺序。菜单和历史使用产品名 `Kimi K3.1 Pro`，请求和历史仍保留具体型号。若不需要搜索，设置 `MOONSHOT_WEB=0`。配置和实测均无需向前端传密钥。
 
 服务只向国内 API 的 `https://api.moonshot.cn/v1/chat/completions` 提交模型请求。K3 系列使用 [低推理强度](https://platform.kimi.com/docs/api/models-overview) 并为推理预留输出额度。分流、规划、评估与引用校验使用 [严格 JSON Schema](https://platform.kimi.com/docs/guide/response_format)。旧型号采用 JSON 对象模式，所有结构化结果仍须通过本地校验。识图仅发送经过校验的内嵌图片。流式请求异常结束时不将残缺内容保存为答复。
+
+日常流式直答仅在收到非空正文或推理片段后重置空闲计时。心跳和响应头不会延长等待时间，推理片段不展示、不保存。关闭流式时，日常直答默认最多等待 120 秒，显式设置 `EXPAND_MODEL_TIMEOUT_MS` 后按配置执行。两种模式均遵守整轮剩余时间和主动取消。路由、搜索和调查步骤保留原有时限。
 
 公开搜索按需单独调用 [联网搜索 Basic](https://platform.kimi.com/docs/api/tools-search)。仅将通过检查的检索词发给 `/v1/tools/search`，不附带对话、图片或历史材料。最多接收八个候选，摘要仅作导航或注明出处的低置信参考，扩线结果仍须独立核查原页。Kimi 不使用其他厂商的搜图或深度检索。接入后实测一次不联网的读图问答、一次公开资料查证和一次扩线调查，检查重新打开后型号、原页证据与检索状态是否一致。
 

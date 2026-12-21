@@ -113,7 +113,7 @@ async function readResponseStream(response, onPreview) {
 
 // Kimi emits Chat Completions chunks. Forward only content deltas, never
 // reasoning_content, tool arguments, usage chunks or raw transport errors.
-async function readChatStream(response,onPreview,body) {
+async function readChatStream(response,onPreview,body,onProgress) {
   let model,content="",stopped=false,done=false;
   const preview=body.response_format ? directAnswer(onPreview) : async () => {
     if (content.length<=MAX_PREVIEW) await onPreview(content);
@@ -137,6 +137,10 @@ async function readChatStream(response,onPreview,body) {
       if (!delta || delta.refusal || delta.tool_calls?.length || delta.function_call ||
           (delta.role && delta.role!=="assistant") || (finish!=null && finish!=="stop")) throw new Error();
       if (delta.content!=null && typeof delta.content!=="string") throw new Error();
+      // Reasoning is progress for the idle clock only. Never send it to the
+      // preview callback or store it in the assembled message.
+      if (delta.content?.trim() || (typeof delta.reasoning_content==="string" && delta.reasoning_content.trim()))
+        onProgress?.();
       if (delta.content) {
         content+=delta.content;
         await preview(delta.content);

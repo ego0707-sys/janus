@@ -684,13 +684,29 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
   let splitUsed=false;
 
   // Endpoints and credentials are selected together in the server registry.
-  async function post(path, body, preview, limit = timeout) {
+  async function post(path, body, preview, limit = Infinity, task) {
     if (!/^\/[a-z0-9_/-]+$/.test(path) || path.includes("//")) throw new Error("模型接口路径无效");
     const controller = new AbortController();
     const abort = () => controller.abort();
     if (signal?.aborted) throw new Error("调查已停止");
+    // Kimi may spend much longer than a single idle window on direct prose.
+    // A role, heartbeat or HTTP headers alone never extend this budget.
+    const prose = provider.id==="kimi" && task==="compose_reply";
+    const start = Date.now();
+    const end = prose ? Math.min(deadlineMs,start+120000,start+limit) : start+Math.min(timeout,limit);
+    const idle = prose && preview;
+    let expires = idle || (prose && Number(env.EXPAND_MODEL_TIMEOUT_MS)>0) ? Math.min(end,start+timeout) : end;
+    const timedOut = () => Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT"});
+    if (expires<=start) throw timedOut();
     signal?.addEventListener("abort", abort, { once: true });
-    const timer = setTimeout(abort, Math.min(timeout, limit));
+    let timer = setTimeout(abort, expires-start);
+    const progress = idle ? () => {
+      const now=Date.now();
+      if (controller.signal.aborted || now>=expires) { abort(); throw timedOut(); }
+      clearTimeout(timer);
+      expires=Math.min(end,now+timeout);
+      timer=setTimeout(abort,expires-now);
+    } : undefined;
     try {
       let res, response;
       try {
@@ -700,14 +716,14 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
           body: JSON.stringify(preview ? { ...body, stream:true } : body)
         });
         if (res.ok && preview && /^text\/event-stream\b/i.test(res.headers?.get?.("content-type"))) {
-          response = await (adapter.readStream || readResponseStream)(res, preview, body);
+          response = await (adapter.readStream || readResponseStream)(res, preview, body, progress);
         } else if (res.ok) response = await res.json();
         else await res.body?.cancel();
       } catch {
-        if (controller.signal.aborted) throw Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT"});
+        if (controller.signal.aborted) throw timedOut();
         throw Object.assign(new Error("无法读取模型响应"), {code:"MODEL_TRANSPORT"});
       }
-      if (controller.signal.aborted) throw Object.assign(new Error("模型请求超时或已取消"), {code:"MODEL_TIMEOUT"});
+      if (controller.signal.aborted || (prose && Date.now()>=expires)) throw timedOut();
       if (!res.ok) throw Object.assign(new Error("模型服务请求失败（" + res.status + "）"), {
         code:res.status === 429 ? "MODEL_BUSY" : "MODEL_HTTP", status:res.status
       });
@@ -891,7 +907,7 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
     const prompt=conversationText.compose+(images.length || linkCount?"\n"+conversationText.confined:"");
     if (adapter.compose) {
       const preview=adapter.readStream && env.EXPAND_STREAM!=="0" && onPreview;
-      const body=await adapter.compose({post:(path,body)=>post(path,body,preview),model:modelId,tokens:5000,data:{text,history:turns},images,
+      const body=await adapter.compose({post:(path,body)=>post(path,body,preview,undefined,"compose_reply"),model:modelId,tokens:5000,data:{text,history:turns},images,
         instructions:conversationRules+"\n"+prompt});
       plan.summary=conversationText.answerBody(body,text);
       return plan;

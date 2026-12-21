@@ -223,3 +223,78 @@ test("Kimi assessments keep the original image and page distinct and reject inve
   assert.equal(schema.schema.properties.findings.items.properties.commentEvidence.type,"string");
   assert.equal(calls[1].body.stream,undefined);
 });
+
+// Advance simulated wall time while reading complete SSE frames, with no sleep
+// or network access. A stale timer also aborts the in-flight fetch signal.
+const prose={...prompt,images:[],web:false,text:"请写一篇说明文",chatRoute:{intent:"answer"}};
+function timed(t,frames,{config={},remaining=205000,signal,reply}={}) {
+  const calls=[],previews=[];
+  function advance(ms,request) {
+    t.mock.timers.tick(ms);
+    if (request.signal.aborted) throw new Error("cancelled");
+  }
+  const tools=createModelTools({model:"kimi",env:{...env,...config},deadlineMs:Date.now()+remaining,signal,
+    onPreview:value=>previews.push(value),fetch:async(_,req)=>{
+      calls.push(req);
+      if (!JSON.parse(req.body).stream) {
+        advance(frames[0][0],req);
+        return completion(reply||"完成。");
+      }
+      const body=(async function*() {
+        for(const [ms,frame] of frames) {
+          advance(ms,req);
+          if(typeof frame==="function"){frame();continue;}
+          const payload=typeof frame==="string"?frame:"data: "+JSON.stringify(frame);
+          yield Buffer.from(payload+"\n\n");
+        }
+      })();
+      return {ok:true,body,headers:new Headers({"content-type":"text/event-stream"})};
+    }});
+  return {tools,calls,previews};
+}
+const thinking={choices:[{index:0,delta:{reasoning_content:"not-for-preview"}}]};
+const finish=[0,"data: [DONE]"];
+test("Kimi direct answers keep streaming past 35s on actual progress only",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const {tools,calls,previews}=timed(t,[[30000,thinking],[30000,output("开头。")],[30000,output("结尾。","stop")],finish]);
+  assert.equal((await tools.plan({input:prose})).summary,"开头。结尾。");
+  assert.deepEqual(previews,["开头。","开头。结尾。"]);
+  assert.equal(calls.length,1);
+  t.mock.timers.tick(120001);
+  assert.equal(calls[0].signal.aborted,false);
+});
+test("Kimi first content, idle, absolute, run deadline and cancellation limits cannot be renewed by heartbeats",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const cancel=new AbortController();
+  const role={choices:[{delta:{role:"assistant"}}]};
+  for(const [steps,options] of [
+    [[[20000,": heartbeat"],[12500,role],[3000,output("迟到","stop")]]],
+    [[[30000,thinking],[10000,output("前半段")],[30000,": heartbeat"],[5000,output("迟到","stop")]]],
+    [[[30000,thinking],[30000,thinking],[30000,thinking],[30000,output("超总时长","stop")]]],
+    [[[20000,thinking],[10001,output("迟到","stop")]],{remaining:30000}],
+    [[[500,thinking],[1001,output("超配置","stop")]],{config:{EXPAND_MODEL_TIMEOUT_MS:"1000"}}],
+    [[[5,thinking],[10,()=>cancel.abort()],[1,output("已取消","stop")]],{signal:cancel.signal}]
+  ]) {
+    const {tools,calls}=timed(t,[...steps,finish],options);
+    await assert.rejects(tools.plan({input:prose}),{code:"MODEL_TIMEOUT"});
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].signal.aborted,true);
+  }
+  const expired=timed(t,[],{remaining:0});
+  await assert.rejects(expired.tools.plan({input:prose}),{code:"MODEL_TIMEOUT"});
+  assert.equal(expired.calls.length,0);
+});
+test("Kimi nonstream direct answers allow 120s by default, without extending configured or routing limits",async t=>{
+  t.mock.timers.enable({apis:["Date","setTimeout"]});
+  const config={EXPAND_STREAM:"0"};
+  const plain=timed(t,[[50000]],{config});
+  assert.equal((await plain.tools.plan({input:prose})).summary,"完成。");
+  const short=timed(t,[[9000]],{config:{...config,EXPAND_MODEL_TIMEOUT_MS:"8500"}});
+  await assert.rejects(short.tools.plan({input:prose}),{code:"MODEL_TIMEOUT"});
+  const over=timed(t,[[120001]],{config});
+  await assert.rejects(over.tools.plan({input:prose}),{code:"MODEL_TIMEOUT"});
+  const route=timed(t,[[12001]],{reply:{intent:"answer",queries:[],readLinks:false}});
+  await assert.rejects(route.tools.routeConversation({input:{...prose,web:true}}),{code:"MODEL_TIMEOUT"});
+  const planning=timed(t,[[25000,thinking],[13000,output(JSON.stringify(plan),"stop")],finish]);
+  await assert.rejects(planning.tools.plan({input}),{code:"MODEL_TIMEOUT"});
+});
