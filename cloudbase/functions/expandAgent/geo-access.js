@@ -29,24 +29,38 @@ function publicAddress(value) {
   if (net.isIPv4(ip) && !blocked.check(ip,"ipv4")) return ip;
 }
 
-// CloudBase supplies TCB_SOURCE_IP via the invocation context and getClientIP().
-// Both can be absent. Never infer location from an event, header or SCF region.
-function callerAddress(runtime,auth) {
-  const sdk=auth.getClientIP?.();
-  const ips=[runtime.TCB_SOURCE_IP,sdk].filter(ip=>ip!=null && ip!=="").map(publicAddress);
-  return ips.length && ips.every(ip=>ip && ip===ips[0]) ? ips[0] : undefined;
+// getClientIP() reads TCB_SOURCE_IP synchronously. The 4.2.2 SDK calls
+// getCloudbaseContext() without this invocation's context, and can omit the
+// variable if TCB_CONTEXT_KEYS does not list it. Compare the official field
+// in both trusted environments. Never accept forwarded headers or event data.
+function callerAddress(runtime,auth,env) {
+  try {
+    const ips=[runtime?.TCB_SOURCE_IP,env?.TCB_SOURCE_IP,auth.getClientIP?.()]
+      .filter(ip=>ip!=null && ip!=="").map(publicAddress);
+    return ips.length && ips.every(ip=>ip && ip===ips[0]) ? ips[0] : undefined;
+  } catch { return undefined; }
 }
 
-function supportedCaller(getClientIP,countryOf) {
+// ISO alpha-2 entries outside the current country-level support list,
+// cross-checked against https://unstats.un.org/unsd/methodology/m49/overview/
+// These codes only qualify the diagnostic. They never determine eligibility.
+const identifiable=new Set(("AI AQ AS BQ BV BY CC CK CN CU CW CX EH FK GG GI GS GU HK HM IM IO IR "+
+  "JE KP MO MP MS NF NU PN PR RU SX SY TC TK UA UM VE VG VI").split(" "));
+const unknown=Object.freeze({reason:"region_unknown"});
+
+function regionIssue(getClientIP,countryOf) {
   try {
     const ip=publicAddress(getClientIP?.());
-    if (!ip) return false;
+    if (!ip) return unknown;
     const code=(countryOf || require("./ip-country").countryOf)(ip);
-    return require("./openai-countries").isSupportedCountry(code);
+    if (require("./openai-countries").isSupportedCountry(code)) return null;
+    const region=typeof code==="string" && /^[A-Za-z]{2}$/.test(code) && code.toUpperCase();
+    return identifiable.has(region) ? {reason:"region_unsupported",region} : unknown;
   } catch {
     // A missing database, invalid address or SDK failure disables GPT only.
-    return false;
+    return unknown;
   }
 }
 
-module.exports={callerAddress,supportedCaller};
+const supportedCaller=(getClientIP,countryOf)=>regionIssue(getClientIP,countryOf)===null;
+module.exports={callerAddress,supportedCaller,regionIssue};

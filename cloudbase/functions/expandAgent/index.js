@@ -4,7 +4,7 @@ const { createStore } = require("./store");
 const { readInput, loadCatalog, publishedSkills, mentionedClues } = require("./materials");
 const { capabilities, createModelTools, openAIErrorMessage } = require("./models");
 const { resolveProvider } = require("./providers");
-const {callerAddress,supportedCaller}=require("./geo-access");
+const {callerAddress,supportedCaller,regionIssue}=require("./geo-access");
 const { kimiName } = require("./kimi");
 const { createInspector,publicVideoSearch,protectedMaterial } = require("./inspect");
 const {publicComments}=require("./public-comments");
@@ -350,9 +350,19 @@ function service({ db, env = process.env, now = Date.now, load = loadCatalog, sk
     if (before != null && (!Number.isSafeInteger(before) || before < 0)) return invalid;
     switch (action) {
       case "capabilities": {
-        const cap=capabilities(memberModels(uid,env,currentRegion));
+        let gptAvailability;
+        const cap=capabilities(memberModels(uid,env,()=>{
+          // memberModels runs this only for an eligible member with the
+          // region gate on. Do not advertise an absent or disabled provider.
+          const configured=resolveProvider("gpt",env);
+          if (!configured) return false;
+          const issue=regionIssue(getClientIP,countryOf);
+          if (issue) gptAvailability={model:configured.model,...issue};
+          return issue===null;
+        }));
         if (regionGate(env) && !cap.models.includes("gpt"))
           cap.modelOptions=cap.modelOptions.filter(option=>option.id!=="gpt");
+        if (gptAvailability) cap.gptAvailability=gptAvailability;
         return { ok:true, version:"expand-v1", browserFollowup:false, stationReview:false, ...cap };
       }
       case "list": return store.list(uid, before);
@@ -414,6 +424,11 @@ async function handle(app, event = {}, env = process.env, runtime = {}, {country
   // Identity must come exclusively from the CloudBase runtime, never the caller's payload.
   if (!event || event.httpMethod || event.requestContext) return authError;
   const sdk=app.auth();
+  // Snapshot the invocation's official source before the first asynchronous
+  // operation. No IP is persisted or read from the member's request.
+  const needsAddress=env.EXPAND_GPT_REGION_GATE==="1" && (event.action==="capabilities" ||
+    event.action==="execute" || (event.action==="submit" && event.model==="gpt"));
+  const clientIP=needsAddress ? callerAddress(runtime,sdk,env) : undefined;
   const auth = await sdk.getUserInfo();
   const uids = [auth?.uid, runtime.TCB_UUID, env.TCB_UUID].filter(Boolean);
   const anonymous = [auth?.isAnonymous, runtime.TCB_ISANONYMOUS_USER, env.TCB_ISANONYMOUS_USER]
@@ -428,7 +443,7 @@ async function handle(app, event = {}, env = process.env, runtime = {}, {country
     return service({ db:app.database(), env, credentials }).tick();
   }
   if (typeof uid !== "string" || !uid.trim()) return authError;
-  return service({db:app.database(),env,credentials,countryOf,getClientIP:()=>callerAddress(runtime,sdk)}).dispatch(uid,event);
+  return service({db:app.database(),env,credentials,countryOf,getClientIP:()=>clientIP}).dispatch(uid,event);
 }
 
 exports.main = async (event, context) => {

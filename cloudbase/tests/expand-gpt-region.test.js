@@ -132,3 +132,83 @@ test("the timer rejects legacy or revoked jobs, including forged prior approval,
     assert.deepEqual(calls,[]);
   }
 });
+
+test("only a configured GPT member sees a diagnostic, with an ISO code only for an identified unsupported region",async()=>{
+  const config={...env,OPENAI_API_KEY:undefined,OPENAI_ENABLED:"1",OPENAI_SCF_NAME:"janusGptService"+"a".repeat(12),
+    OPENAI_SCF_HMAC:"b".repeat(64),OPENAI_TRIAL_MICRO_USD:"900000"};
+  const db=database();
+  const check=(ip,ctx,lookup=countryOf,settings=config,who=uid)=>
+    handle(app(db,ip,who),{...cap,...forged},settings,{TCB_SOURCE_IP:ctx},{countryOf:lookup});
+  const unknown={model:"gpt-6.3-astra",reason:"region_unknown"};
+  const unsupported=region=>({...unknown,reason:"region_unsupported",region});
+  for(const [ip,ctx,lookup,expected] of [
+    [undefined,undefined,undefined,unknown],[address,excluded,undefined,unknown],
+    [address,undefined,()=>"XX",unknown],[address,undefined,()=>"ZZ",unknown],
+    [address,undefined,()=>undefined,unknown],[address,undefined,()=>{throw Error(address);},unknown],
+    [address,undefined,()=>({country:"SG"}),unknown],[[address],undefined,undefined,unknown],
+    [address,undefined,()=>"EU",unknown],[address,undefined,()=>"CN,SG",unknown],
+    [address+","+excluded,undefined,undefined,unknown],[excluded,undefined,undefined,unsupported("CN")],
+    [address,undefined,()=>"HK",unsupported("HK")],[address,undefined,()=>"mo",unsupported("MO")]
+  ]) {
+    const result=await check(ip,ctx,lookup);
+    hidden(result);
+    assert.deepEqual(result.gptAvailability,expected);
+    const data=JSON.stringify(result);
+    assert.ok(!data.includes(address) && !data.includes(excluded));
+    assert.doesNotMatch(data,/"SG"|TCB_SOURCE_IP|janusGptService|bbbbbbbb/);
+  }
+  const supported=await check(address);
+  assert.equal(supported.gptAvailability,undefined);
+  assert.deepEqual(supported.models,["deepseek","gpt","kimi"]);
+  for(const settings of [{...config,OPENAI_ENABLED:"0"},{...config,OPENAI_ALLOWED_UIDS:"other"},
+    {...config,OPENAI_SCF_HMAC:undefined},{...config,OPENAI_TRIAL_MICRO_USD:"0"},
+    {...env,OPENAI_API_KEY:undefined},{...env,EXPAND_GPT_REGION_GATE:"invalid"}]){
+    let lookups=0;
+    const result=await check(excluded,undefined,()=>{lookups++;return "CN";},settings);
+    hidden(result);
+    assert.equal(result.gptAvailability,undefined);
+    assert.equal(lookups,0);
+  }
+  assert.equal((await check(excluded,undefined,countryOf,config,"other")).gptAvailability,undefined);
+  assert.equal((await check(excluded,undefined,countryOf,{...env,EXPAND_GPT_REGION_GATE:"0"})).gptAvailability,undefined);
+});
+
+test("trusted invocation and process source values must agree, and getClientIP is read before yielding",async()=>{
+  const db=database(),settings={...env,TCB_SOURCE_IP:address};
+  const result=await handle(app(db,""),cap,settings,{},{countryOf});
+  assert.ok(result.models.includes("gpt"));
+  for(const ip of [excluded,"127.0.0.1",[address]]) {
+    const blocked=await handle(app(db,ip),cap,settings,{},{countryOf});
+    hidden(blocked);
+    assert.equal(blocked.gptAvailability.reason,"region_unknown");
+  }
+  let source=address;
+  const sdk={getClientIP:()=>source,getUserInfo:async()=>{await Promise.resolve();source=excluded;return {uid};}};
+  const snapshot=await handle({auth:()=>sdk,database:()=>db},cap,env,{},{countryOf});
+  assert.ok(snapshot.models.includes("gpt"));
+  const blocked=await handle({auth:()=>sdk,database:()=>db},cap,env,{},{countryOf});
+  assert.equal(blocked.gptAvailability.reason,"region_unsupported");
+  const denied=await handle(app(db,""),{...submit,...forged},{...env,TCB_SOURCE_IP:excluded},{},{countryOf});
+  assert.equal(denied.error,"unavailable");
+  assert.equal(denied.gptAvailability,undefined);
+});
+
+test("installed CloudBase SDK can omit a runtime source key; the function still compares the trusted raw field",()=>{
+  const {execFileSync}=require("node:child_process");
+  const {join}=require("node:path");
+  // No credentials, network activity or real caller data. Exit before SDK timers start.
+  const probe=[
+    'const sdk=require("@cloudbase/node-sdk"), {callerAddress}=require("./geo-access");',
+    'const app=sdk.init({env:"fixture"}),auth=app.auth();',
+    'const parse=o=>sdk.getCloudbaseContext({environment:JSON.stringify(o)});',
+    'const empty=parse({TCB_CONTEXT_KEYS:["TCB_SOURCE_IP"]});',
+    'const current=parse({TCB_SOURCE_IP:"1.1.1.1"});',
+    'const result=[typeof auth.getClientIP()==="string",!auth.getClientIP(),!empty.TCB_SOURCE_IP,',
+    'callerAddress(empty,auth,process.env)==="8.8.8.8",current.TCB_SOURCE_IP==="1.1.1.1",',
+    'callerAddress(current,auth,process.env)===undefined];',
+    'process.stdout.write(JSON.stringify(result),()=>process.exit(0));'
+  ].join("\n");
+  const output=execFileSync(process.execPath,["-e",probe],{cwd:join(__dirname,"../functions/expandAgent"),encoding:"utf8",timeout:8000,
+    env:{TCB_ENV:"fixture",TCB_CONTEXT_KEYS:"TCB_ENV",SCF_NAMESPACE:"fixture",TCB_SOURCE_IP:address}});
+  assert.deepEqual(JSON.parse(output),[true,true,true,true,true,true]);
+});
