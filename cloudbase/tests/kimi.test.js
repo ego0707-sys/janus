@@ -298,3 +298,70 @@ test("Kimi nonstream direct answers allow 120s by default, without extending con
   const planning=timed(t,[[25000,thinking],[13000,output(JSON.stringify(plan),"stop")],finish]);
   await assert.rejects(planning.tools.plan({input}),{code:"MODEL_TIMEOUT"});
 });
+
+const source={kind:"page",url:"https://news.example/notice",title:"海岸站夏季开放安排",
+  text:"海岸站夏季开放安排已经公布，周三开放至十点。"};
+const photoQuestion={input:{...prompt,text:"这张图的新闻出处在哪？"},pages:[source]};
+const valid={text:"图片标题与海岸站公告吻合。",citations:[{ref:1,quote:source.title}]};
+const invalid={text:"草稿独有字样",citations:[{ref:1,quote:"海岸站周三开放至十点"}]};
+test("Kimi repairs a discarded photo citation once using original evidence, without replaying the draft or searching",async()=>{
+  for (const first of [invalid,{...invalid,citations:[]},{...invalid,citations:[{ref:2,quote:source.title}]},
+    {...valid,text:"草稿独有字样 https://discarded.example/path"}]) {
+    const {tools,calls}=fixture([completion(first),completion(valid)]);
+    assert.deepEqual(await tools.answerQuestion(photoQuestion),{text:valid.text,refs:[1]});
+    assert.equal(calls.length,2);
+    assert.deepEqual(calls[1].body.messages[1],calls[0].body.messages[1]);
+    assert.match(calls[0].body.messages[0].content,/连续短原文.*不拼接.*URL.*域名/);
+    assert.match(calls[1].body.messages[0].content,/重新核对/);
+    assert.doesNotMatch(JSON.stringify(calls[1]),/草稿独有字样|discarded\.example|海岸站周三开放至十点/);
+    assert.ok(calls.every(c=>c.body.response_format.json_schema.name==="answer_question"));
+  }
+});
+test("Kimi valid or inconclusive photo answers, no original pages and text-only questions have no citation retry",async()=>{
+  for (const [first,params] of [[valid,photoQuestion],[{text:"未能核对图片。",citations:[]},photoQuestion],
+    [{text:"目前没有足够的证据。",citations:[]},photoQuestion],[invalid,{...photoQuestion,pages:[]}],
+    [invalid,{...photoQuestion,pages:[{...source,status:"restricted"}]}],
+    [invalid,{...photoQuestion,pages:[{...source,kind:"index",snippet:source.text}]}],
+    [invalid,{...photoQuestion,pages:[{...source,text:""}]}],
+    [invalid,{...photoQuestion,input:{...prompt,web:false}}],
+    [invalid,{...photoQuestion,input:{...prompt,images:[]}}]]) {
+    const {tools,calls}=fixture([completion(first)]);
+    const response=await tools.answerQuestion(params);
+    assert.deepEqual(response.refs,first===valid?[1]:[]);
+    assert.equal(calls.length,1);
+  }
+});
+test("Kimi format repair and invalid photo citation share a single retry, never loosen quotation checks",async()=>{
+  for(const first of [invalid,{}, "not-json"]) {
+    const {tools,calls}=fixture([completion(first),completion(invalid),completion(valid)]);
+    const response=await tools.answerQuestion(photoQuestion);
+    assert.deepEqual(response.refs,[]);
+    assert.doesNotMatch(response.text,/草稿独有字样/);
+    assert.equal(calls.length,2);
+  }
+  const failed=fixture([{ok:false,status:503}]);
+  await assert.rejects(failed.tools.answerQuestion(photoQuestion),{code:"MODEL_HTTP"});
+  assert.equal(failed.calls.length,1);
+  const {fetch,calls}=fixture([completion(invalid)]);
+  const nearDeadline=createModelTools({model:"kimi",env,fetch,deadlineMs:Date.now()+11000});
+  assert.deepEqual((await nearDeadline.answerQuestion(photoQuestion)).refs,[]);
+  assert.equal(calls.length,1);
+});
+test("Kimi corrects an attempted citation for an affirmative match even if first publication is uncertain",async()=>{
+  const text="图中文字与《海岸站夏季开放安排》吻合，但仅凭此图无法确认首发。";
+  const good=completion({...valid,text});
+  const {tools,calls}=fixture([completion({...invalid,text}),good]);
+  assert.deepEqual(await tools.answerQuestion(photoQuestion),{text,refs:[1]});
+  assert.equal(calls.length,2);
+  for (const first of [
+    {...invalid,text:text.replace("吻合","不吻合")},{...invalid,text:"目前无法核实图中报道。"},
+    {...invalid,text:"图片与这篇报道不一致。"},{text,citations:[]},{...valid,text}
+  ]) {
+    const next=fixture([completion(first)]);
+    await next.tools.answerQuestion(photoQuestion);
+    assert.equal(next.calls.length,1);
+  }
+  const repeated=fixture([completion({...invalid,text}),completion({...invalid,text})]);
+  assert.notEqual((await repeated.tools.answerQuestion(photoQuestion)).text,text);
+  assert.equal(repeated.calls.length,2);
+});

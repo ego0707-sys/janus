@@ -100,6 +100,15 @@ function briefNameAnswer(question, text, refs, evidence) {
   if (cited.length) return {text:clause+"。",refs:cited};
 }
 
+function matchWithCaveat(text) {
+  const clauses=text.split(/[，,。；;]/u).map(s=>s.trim()).filter(Boolean);
+  if (clauses.length!==2) return false;
+  const [match,limit]=clauses;
+  if (!/(?:图中|截图|图片).{0,24}[与和同].{1,100}(?:吻合|一致|相符|相同)$/u.test(match) ||
+      /不|没|未|无法|并非|疑似|或许|可能|难以|似乎|存疑/u.test(match)) return false;
+  return /^(?:但(?:是)?|不过)?(?:仅凭(?:此图|该图|图片|截图|这张图|这张截图))?(?:目前|暂时|暂|仍|尚|还)?(?:无法|未能|尚不能|还不能|不能)(?:确认|确定|判断|证明|核实|认定)(?:是否|其为|这是|它是)?(?:首发(?:平台|出处|页面|媒体|来源|时间)?|唯一(?:来源|出处|原页))[.]?$/u.test(limit);
+}
+
 const autoPlanSchema = object({ needsSearch:bool, summary:str, ...planSchema.properties });
 const assessmentSchema = object({
   findings: array(object({
@@ -961,30 +970,48 @@ function createModelTools({ model, env = process.env, signal, fetch = globalThis
         data.unavailable=rows(checks).some(c=>c?.status==="restricted")?"restricted":"unconfirmed";
         instructions+="\n本轮没有能引用的网页。简短说明图片中能辨认的内容及其局限，明确未能核实公开出处，不提供猜测的媒体、日期或链接。citations 返回空数组。";
       }
-      const answer=instructions=>request("answer_question",data,{
-        schema:conversationAnswer,images,instructions,conversation:true,tokens:3000
+      const kimiPage=provider.id==="kimi" && images.length && context.web && provider.web && evidence.some(item=>{
+        const p=pages[item.ref-1];
+        return item.kind==="page" && item.text.trim() && (p.kind==="page" || p.status==="ok") &&
+          (!p.status || p.status==="ok");
       });
-      let response;
-      try { response=await answer(instructions); }
-      catch (error) {
-        // Reformat only a completed malformed answer, using the same public
-        // material. No fresh search, continuation or raw response on retry.
-        if (error.code!=="MODEL_FORMAT" || signal?.aborted || deadlineMs-Date.now()<12000) throw error;
-        response=await answer(instructions+"\n请精简答复。只返回一个合法 JSON 对象，字段为 text 和 citations，后者为包含 ref 数字与 quote 短引文的对象数组。");
-      }
+      if (kimiPage) instructions+="\n如有吻合的原页，只引用一条支持答复的连续短原文。ref 照抄该页编号，quote 逐字摘自该页 title 或 text 中的一处，不拼接、不加省略号。正文和引用均不写 URL 或域名。无法核实时直接说明，不猜测引文。";
       const compact=s=>s.normalize("NFKC").replace(/\s+/gu,"");
-      const refs=[];
-      for(const citation of response.citations) {
-        const source=evidence.find(x=>x.ref===citation.ref),quote=compact(citation.quote);
-        if (source && quote.length>=2 && quote.length<=120 && [source.title,source.text].some(s=>compact(s).includes(quote))
-          && !refs.includes(citation.ref)) refs.push(citation.ref);
-        if (refs.length===3) break;
+      // A format repair and an unusable citation share one optional retry.
+      // Reuse the original images and evidence only. Never replay a draft.
+      let correction="";
+      for (let attempt=0;attempt<2;attempt++) {
+        let response;
+        try {
+          response=await request("answer_question",data,{
+            schema:conversationAnswer,images,instructions:instructions+correction,conversation:true,tokens:3000,
+            ...(attempt && kimiPage ? {limit:deadlineMs-Date.now()-1000} : {})
+          });
+        } catch (error) {
+          if (attempt || error.code!=="MODEL_FORMAT" || signal?.aborted || deadlineMs-Date.now()<12000) throw error;
+          correction="\n请精简答复。只返回一个合法 JSON 对象，字段为 text 和 citations，后者为包含 ref 数字与 quote 短引文的对象数组。";
+          continue;
+        }
+        const refs=[];
+        for(const citation of response.citations) {
+          const source=evidence.find(x=>x.ref===citation.ref),quote=compact(citation.quote);
+          if (source && quote.length>=2 && quote.length<=120 && [source.title,source.text].some(s=>compact(s).includes(quote))
+            && !refs.includes(citation.ref)) refs.push(citation.ref);
+          if (refs.length===3) break;
+        }
+        const text=conversationText.answerBody(response.text,input.text);
+        const uncertain=/(?:无法|未能|尚不能|还不能|不能确定|不确定|不足以|没法|不能确认|(?:没(?:有)?|未)(?:找到|查到|核实|确认|查证))/u.test(text);
+        const unsafe=!text || /(?:https?:\/\/|www\.)/iu.test(text) || protectedMaterial(text) || sensitiveQuery.test(text);
+        // A positive comparison still needs its attempted citation even when
+        // the author separately declines to infer first publication.
+        const qualifiedMatch=kimiPage && !refs.length && response.citations.length && uncertain && matchWithCaveat(text);
+        if (!unsafe && !qualifiedMatch && (refs.length || (!choices && uncertain)))
+          return choices && briefNameAnswer(input.text,text,refs,evidence) || {text,refs};
+        if (!kimiPage || attempt || !text || signal?.aborted || deadlineMs-Date.now()<12000 ||
+            (!qualifiedMatch && (uncertain || /(?:未|不能|没能|没有|难以|不足以)(?:直接|完全|可靠|准确)?(?:核对|证实|确定|核实|查证|确认|判断|找到|匹配)|(?:缺乏|没有|未见)(?:足够|匹配|对应|可靠|可核对)?的?(?:证据|依据|来源|原文)|证据不足|不(?:吻合|一致|相符|匹配)/u.test(text)))) return safe;
+        correction="\n请仅依据本次原图和已读到的原页重新核对。只写简短结论，按上述规则附上可直接核对的一条原文；若不吻合，不要勉强引用。";
       }
-      const text=conversationText.answerBody(response.text,input.text);
-      if (!text || /(?:https?:\/\/|www\.)/iu.test(text) || protectedMaterial(text) || sensitiveQuery.test(text)) return safe;
-      if (choices && !refs.length) return safe;
-      if (!refs.length && !/(?:无法|未能|尚不能|还不能|不能确定|不确定|不足以|没法|不能确认|(?:没(?:有)?|未)(?:找到|查到|核实|确认|查证))/u.test(text)) return safe;
-      return choices && briefNameAnswer(input.text,text,refs,evidence) || {text,refs};
+      return safe;
     },
     async plan(args) {
       if (args.input.question===true && canQuestion(args.input,args.objective)) return conversationPlan(args);
