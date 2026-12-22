@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "730268e521f4ea2f",
-  "updatedAt": "2026-12-22 11:34 北京时间",
-  "updatedLabel": "12月22日 11:34",
-  "clueCount": 774,
-  "topId": "DOM-162",
+  "revision": "848fe513577c00e9",
+  "updatedAt": "2026-12-22 13:29 北京时间",
+  "updatedLabel": "12月22日 13:29",
+  "clueCount": 775,
+  "topId": "DOM-163",
   "clues": [
+    {
+      "id": "DOM-163",
+      "title": "抖音多账号复刻「好岗位／好单位就像艾滋病，传播途径只有三种」隐喻图文，渲染就业不公与阶层固化",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借疾病传播隐喻模板挑动就业焦虑与阶层对立"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-162",
       "title": "抖音多账号复刻退休后「三失一偏」报复性投诉备忘录图文，鼓动退群删号并恶意滥用投诉渠道",
