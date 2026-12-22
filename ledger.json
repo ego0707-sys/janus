@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "0fb648d2b240f120",
-  "updatedAt": "2026-12-22 03:30 北京时间",
-  "updatedLabel": "12月22日 03:30",
-  "clueCount": 773,
-  "topId": "DOM-161",
+  "revision": "730268e521f4ea2f",
+  "updatedAt": "2026-12-22 11:34 北京时间",
+  "updatedLabel": "12月22日 11:34",
+  "clueCount": 774,
+  "topId": "DOM-162",
   "clues": [
+    {
+      "id": "DOM-162",
+      "title": "抖音多账号复刻退休后「三失一偏」报复性投诉备忘录图文，鼓动退群删号并恶意滥用投诉渠道",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "以退休复仇备忘录模板鼓动三失一偏恶意滥用投诉渠道"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-161",
       "title": "岁末抖音网约车垂类账号集中宣扬「特惠／一口价」无服务并抵制派单，放大群体不满情绪",
