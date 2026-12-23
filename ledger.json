@@ -1,11 +1,35 @@
 {
   "schema": 1,
-  "revision": "f73410f7b1aedd35",
-  "updatedAt": "2026-12-23 17:30 北京时间",
-  "updatedLabel": "12月23日 17:30",
-  "clueCount": 802,
-  "topId": "DOM-173",
+  "revision": "4b25e8f907dbda2f",
+  "updatedAt": "2026-12-23 18:11 北京时间",
+  "updatedLabel": "12月23日 18:11",
+  "clueCount": 804,
+  "topId": "DOM-175",
   "clues": [
+    {
+      "id": "DOM-175",
+      "title": "抖音低龄沙盒平台 Roblox 惊悚突脸／扭曲规则恐怖服务器（含「扎啤小镇」等）密集扩散并伴生国际服下载与绕阻引流簇",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借沙盒平台恐怖服务器扩散惊悚画面，危害未成年人身心"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-174",
+      "title": "抖音低龄手游《蛋仔派对》惊悚／突脸／霸凌主题玩家自制恐怖地图挂「免下载立即玩」与地图码扩散簇",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借低龄手游恐怖地图扩散惊悚画面，危害未成年人身心"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
     {
       "id": "DOM-173",
       "title": "抖音伪装儿童早教互动动画的「邪典死亡指令」恐怖游戏《Suzy Says》（《苏西说／不要听苏西的话》）向低龄玩家渗透簇",
