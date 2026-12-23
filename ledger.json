@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "ad007780341d7c00",
-  "updatedAt": "2026-12-23 17:21 北京时间",
-  "updatedLabel": "12月23日 17:21",
-  "clueCount": 801,
-  "topId": "DOM-172",
+  "revision": "f73410f7b1aedd35",
+  "updatedAt": "2026-12-23 17:30 北京时间",
+  "updatedLabel": "12月23日 17:30",
+  "clueCount": 802,
+  "topId": "DOM-173",
   "clues": [
+    {
+      "id": "DOM-173",
+      "title": "抖音伪装儿童早教互动动画的「邪典死亡指令」恐怖游戏《Suzy Says》（《苏西说／不要听苏西的话》）向低龄玩家渗透簇",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借儿童动画外衣包装恐怖指令游戏，危害未成年人身心"
+      ],
+      "imageCount": 6,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-172",
       "title": "抖音「豆包模拟恐怖／豆包自制医院太平间恐怖网页游戏与绕审生成教程」向青少年扩散簇",
