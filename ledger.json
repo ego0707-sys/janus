@@ -1,11 +1,36 @@
 {
   "schema": 1,
-  "revision": "2857d7067edd7f86",
-  "updatedAt": "2026-12-23 17:06 北京时间",
-  "updatedLabel": "12月23日 17:06",
-  "clueCount": 799,
-  "topId": "DOM-170",
+  "revision": "ad007780341d7c00",
+  "updatedAt": "2026-12-23 17:21 北京时间",
+  "updatedLabel": "12月23日 17:21",
+  "clueCount": 801,
+  "topId": "DOM-172",
   "clues": [
+    {
+      "id": "DOM-172",
+      "title": "抖音「豆包模拟恐怖／豆包自制医院太平间恐怖网页游戏与绕审生成教程」向青少年扩散簇",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借AI生成模拟恐怖内容与绕审教程，向青少年扩散惊悚画面"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-171",
+      "title": "抖音《伪人超市／仅限人类顾客》（Humans Only）免审网页恐怖规则怪谈小游戏扩散簇",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借免审网页恐怖游戏实录与直链引流，向未成年人扩散惊悚画面"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-170",
       "title": "抖音「男厕女用／找男厕」地域涉黄暗语纯文字卡图文簇（评论区全国省市接龙招揽）",
