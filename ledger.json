@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "848fe513577c00e9",
-  "updatedAt": "2026-12-22 13:29 北京时间",
-  "updatedLabel": "12月22日 13:29",
-  "clueCount": 775,
-  "topId": "DOM-163",
+  "revision": "51772db8369a05ad",
+  "updatedAt": "2026-12-23 10:14 北京时间",
+  "updatedLabel": "12月23日 10:14",
+  "clueCount": 776,
+  "topId": "DOM-164",
   "clues": [
+    {
+      "id": "DOM-164",
+      "title": "抖音多个普通小号扎堆分享青少年「吞／喝碘伏」自伤经历，相关搜索被带偏出自伤诱导联想词",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借吞服碘伏经历分享与污染联想词诱导未成年人模仿自伤"
+      ],
+      "imageCount": 4,
+      "sampleCount": 3
+    },
     {
       "id": "DOM-163",
       "title": "抖音多账号复刻「好岗位／好单位就像艾滋病，传播途径只有三种」隐喻图文，渲染就业不公与阶层固化",
