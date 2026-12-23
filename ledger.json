@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "ea33badfd5e3dee0",
-  "updatedAt": "2026-12-23 12:10 北京时间",
-  "updatedLabel": "12月23日 12:10",
-  "clueCount": 794,
-  "topId": "DOM-165",
+  "revision": "45a1c44ff315ab09",
+  "updatedAt": "2026-12-23 14:59 北京时间",
+  "updatedLabel": "12月23日 14:59",
+  "clueCount": 795,
+  "topId": "DOM-166",
   "clues": [
+    {
+      "id": "DOM-166",
+      "title": "抖音多个普通账号借童趣小游戏「养一个自己」传播「教训自己」「殴打」及「解剖版」自虐猎奇互动，并用豆包AI改代码二创、经私信微信分发代码",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借童趣小游戏与AI改代码传播自虐猎奇，危害未成年人身心健康"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
     {
       "id": "DOM-165",
       "title": "抖音多个普通小号以「暴力招生」名义公开招揽加入QQ「喷系」骂人群，评论区成为公开拉人入口",
