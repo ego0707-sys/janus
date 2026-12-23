@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "213b1b517cc14730",
-  "updatedAt": "2026-12-23 11:40 北京时间",
-  "updatedLabel": "12月23日 11:40",
-  "clueCount": 793,
-  "topId": "RAD-630",
+  "revision": "ea33badfd5e3dee0",
+  "updatedAt": "2026-12-23 12:10 北京时间",
+  "updatedLabel": "12月23日 12:10",
+  "clueCount": 794,
+  "topId": "DOM-165",
   "clues": [
+    {
+      "id": "DOM-165",
+      "title": "抖音多个普通小号以「暴力招生」名义公开招揽加入QQ「喷系」骂人群，评论区成为公开拉人入口",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "借暴力招生话术拉拢未成年人加入网络暴力小团体"
+      ],
+      "imageCount": 4,
+      "sampleCount": 2
+    },
     {
       "id": "RAD-630",
       "title": "知乎、微博借「质疑境外作家转发涉疆不实文章」之名，将境外涉疆不实指控全文翻译搬运",
@@ -225,7 +237,7 @@
       "riskPoints": [
         "借吞服碘伏经历分享与污染联想词诱导未成年人模仿自伤"
       ],
-      "imageCount": 4,
+      "imageCount": 5,
       "sampleCount": 3
     },
     {
