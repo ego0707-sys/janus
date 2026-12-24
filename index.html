@@ -2460,7 +2460,35 @@
     .plat-sep { color: #6f7379; margin: 0 3px; }
     .links li .plat { margin-right: 3px; }
 
-  </style>
+    /* 页脚版本号：低调显示当前站点版本（取自根目录 VERSION），线索扩线整屏视图不显示。 */
+    .site-footer {
+      max-width: 1360px;
+      margin: -96px auto 0;
+      padding: 0 48px 28px;
+    }
+    .site-footer-inner {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 14px;
+      border-top: 1px solid #1f232914;
+    }
+    .site-version {
+      font-family: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #9aa0a6;
+      user-select: text;
+    }
+    body:has(#app > .ex-shell) .site-footer { display: none; }
+    @media (max-width: 1100px) {
+      .site-footer { margin-top: -80px; padding: 0 28px 24px; }
+    }
+    @media (max-width: 800px) {
+      .site-footer { margin-top: -72px; padding: 0 20px 20px; }
+      .site-version { font-size: 11px; }
+    }
+</style>
 </head>
 <body>
   <div class="auth-overlay" id="auth-overlay" hidden>
@@ -2499,6 +2527,7 @@
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.0.0</span></div></footer>
   <div class="lightbox" id="lightbox"><img alt="" /></div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
     <div class="update-notice-text">

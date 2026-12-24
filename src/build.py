@@ -28,6 +28,7 @@ RAW = ROOT / "clues-raw.json"
 OUT = SITE / "index.html"
 ARCHIVE_OUT = SITE / "archive.html"
 TEMPLATE = ROOT / "template.html"
+VERSION_FILE = SITE / "VERSION"
 ARCHIVE_TEMPLATE = ROOT / "archive-template.html"
 LEDGER = SITE / "ledger.json"
 
@@ -1574,6 +1575,17 @@ def assert_no_redirect_collision(raw_clues: list[dict], template_text: str) -> N
         )
 
 
+def read_site_version() -> str:
+    """读取仓库根目录 VERSION（语义化版本号，如 2.0.0），供公开站页脚显示。"""
+    try:
+        text = VERSION_FILE.read_text(encoding="utf-8").strip()
+    except OSError:
+        raise SystemExit("未找到仓库根目录 VERSION 文件")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", text):
+        raise SystemExit(f"VERSION 格式应为 主版本.次版本.修订号，当前为 {text!r}")
+    return text
+
+
 def keep_update_requested() -> bool:
     if "--keep-update" in sys.argv:
         return True
@@ -2176,6 +2188,9 @@ def main():
     platforms = ensure_missing_platform_marks(platforms)
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
     html = html.replace("__META__", json.dumps(public_meta, ensure_ascii=False))
+    if "__SITE_VERSION__" not in html:
+        raise SystemExit("src/template.html 中未找到页脚版本号占位符 __SITE_VERSION__")
+    html = html.replace("__SITE_VERSION__", read_site_version())
 
     archive_clues = [
         {
@@ -2217,7 +2232,7 @@ def main():
     leftover = [t for t in (
         "__SEAL_URI__",
         "__CLOUDBASE_CONFIG__",
-        "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__",
+        "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__", "__SITE_VERSION__",
     ) if t in html]
     if leftover:
         raise SystemExit(f"unreplaced placeholders: {leftover}")
