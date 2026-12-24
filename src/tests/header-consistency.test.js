@@ -1,0 +1,91 @@
+"use strict";
+
+// v2.1.2 全站顶栏与容器尺寸一致性回归：主站模板与历史存档页（含存档模板）必须使用同一套双层顶栏与同一容器宽度。
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..", "..");
+const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const main = read("src/template.html");
+const archives = { "archive.html": read("archive.html"), "src/archive-template.html": read("src/archive-template.html") };
+
+function cssRules(css, selector) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const out = [];
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let m;
+  while ((m = re.exec(css))) {
+    const sels = m[1].split(",").map((s) => s.trim().replace(/\s+/g, " "));
+    if (sels.includes(selector)) out.push(m[2]);
+  }
+  return out;
+}
+function lastValue(html, selector, prop) {
+  // Only top-level (desktop) rules: drop @media blocks, whose overrides apply to narrow screens only.
+  let top = "";
+  let depth = 0;
+  let i = 0;
+  while (i < html.length) {
+    const ch = html[i];
+    if (ch === "@" && depth === 0) {
+      const open = html.indexOf("{", i);
+      let d = 1;
+      let j = open + 1;
+      while (j < html.length && d > 0) { if (html[j] === "{") d++; else if (html[j] === "}") d--; j++; }
+      i = j;
+      continue;
+    }
+    top += ch;
+    i++;
+  }
+  const rules = cssRules(top, selector);
+  // .wrap: the effective desktop value is the last declared one (archive keeps its legacy rule first, overridden later).
+  if (selector === ".wrap") rules.reverse();
+  for (const body of rules) {
+    const m = body.match(new RegExp("(?:^|;)\\s*" + prop.replace(/[-]/g, "\\-") + "\\s*:\\s*([^;!]+)"));
+    if (m) return m[1].trim(); // first (desktop) declaration; later ones are narrow-screen overrides
+  }
+  return null;
+}
+
+const CHECKS = [
+  [".site-top-a .util-inner", "height", "36px"],
+  [".site-top-a .main-inner", "height", "86px"],
+  [".site-top-a .main-inner > .brand .seal", "height", "58px"],
+  [".site-top-a .main-inner > .brand .wordmark", "font-size", "24px"],
+  [".site-top-a .main-inner > .brand .brand-sub", "font-size", "14px"],
+  [".site-top-a .main-inner > .site-nav a", "font-size", "15.5px"],
+  [".site-top .hdr-inner", "max-width", "1360px"],
+  [".site-top .hdr-inner", "padding", "0 48px"],
+  [".wrap", "max-width", "1360px"],
+  [".site-footer", "max-width", "1360px"],
+];
+
+test("v2.1.2 main template carries the confirmed taller masthead", () => {
+  for (const [sel, prop, want] of CHECKS) {
+    assert.equal(lastValue(main, sel, prop), want, sel + " " + prop);
+  }
+});
+
+for (const [name, html] of Object.entries(archives)) {
+  test("v2.1.2 " + name + " masthead and container match the main site", () => {
+    for (const [sel, prop, want] of CHECKS) {
+      assert.equal(lastValue(html, sel, prop), want, name + ": " + sel + " " + prop);
+    }
+    assert.equal(lastValue(html, ".wrap", "padding"), "48px 48px 128px", name + ": .wrap padding");
+    assert.match(html, /class="site-top site-top-a"/, name + ": dual-layer masthead markup");
+    assert.match(html, /class="archive-link is-current"/, name + ": archive entry marked current");
+    assert.doesNotMatch(html, /<header class="mast">' \+/, name + ": legacy single masthead removed");
+    const version = read("VERSION").trim();
+    assert.ok(html.includes('<span class="site-version">v' + version + "</span>"), name + ": footer version v" + version);
+  });
+
+  test("v2.1.2 " + name + " keeps the frozen 814 archive entries", () => {
+    const m = name === "archive.html" ? html.match(/const ARCHIVE_CLUES = (\[[\s\S]*?\]);\n/) : [1];
+    assert.ok(m, name + ": ARCHIVE_CLUES present");
+    if (name === "archive.html") assert.equal(JSON.parse(m[1]).length, 814);
+    else assert.match(html, /const ARCHIVE_CLUES = __ARCHIVE_CLUES__;/);
+  });
+}

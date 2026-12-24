@@ -141,6 +141,182 @@
       .thumb-wrap, .thumb { width: 100%; height: 220px; }
       .row-title { font-size: 19px; }
     }
+    /* ===== CRA-52 方案 A：情报机构双层顶栏 ===== */
+    .wrap { padding-top: 0 !important; }
+    .wrap > .site-top {
+      position: relative; left: 50%; width: 100vw; margin-left: -50vw; margin-right: -50vw;
+      margin-bottom: 28px;
+    }
+    .site-top .hdr-inner {
+      max-width: 1360px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center;
+    }
+    /* 上层状态眉栏 */
+    .site-top-a .util-bar { background: #1c232d; color: #c3cad3; border-bottom: 1px solid #141a22; }
+    .site-top-a .util-inner { height: 36px; justify-content: space-between; gap: 24px; }
+    .site-top-a .util-status {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px;
+      font-size: 12.5px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .site-top-a .hdr-live {
+      width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex: 0 0 6px;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16); margin-right: 2px;
+    }
+    .site-top-a .status-count { color: #f3f5f7; font-weight: 600; }
+    .site-top-a .status-sep { color: #5d6875; padding: 0 1px; }
+    .site-top-a .status-time { color: #a7b0bb; font-weight: 400; }
+    .site-top-a .util-end { display: inline-flex; align-items: center; height: 36px; gap: 0; }
+    .site-top-a .hdr-vdiv { width: 1px; height: 14px; background: rgba(255,255,255,0.16); margin: 0 14px; flex: 0 0 1px; }
+    .site-top-a .archive-link {
+      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; margin: 0 -8px;
+      border-radius: 5px; font-size: 12.5px; line-height: 1; color: #c3cad3; text-decoration: none;
+      white-space: nowrap; transition: background .15s ease, color .15s ease;
+    }
+    .site-top-a .archive-link .hdr-ico { display: block; flex: 0 0 14px; color: #98a2ae; }
+    .site-top-a .archive-link:hover { color: #ffffff; background: rgba(255,255,255,0.07); text-decoration: none; }
+    .site-top-a .archive-link:hover .hdr-ico { color: #d5dbe2; }
+    .site-top-a .archive-count {
+      display: inline-flex; align-items: center; justify-content: center; height: 18px; padding: 0 6px; margin-left: 1px;
+      border-radius: 4px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.08);
+      color: #e3e7ec; font-size: 11.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .site-top-a #account-slot { display: inline-flex; align-items: center; height: 36px; }
+    .site-top-a .account { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0; }
+    .site-top-a .account-avatar {
+      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px;
+      border-radius: 50%; background: #34404f; border: 1px solid rgba(255,255,255,0.14);
+      color: #f1f4f7; font-size: 11px; font-weight: 600; line-height: 1;
+    }
+    .site-top-a .account-name { font-size: 12.5px; line-height: 1; color: #e6eaee; font-weight: 500; white-space: nowrap; margin-right: 6px; }
+    .site-top-a .logout-link, .site-top-a .login-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 24px; padding: 0 10px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.22); background: transparent;
+      color: #d5dbe2; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.02em;
+      cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .site-top-a .login-link { padding: 0 11px 0 9px; }
+    .site-top-a .login-link .hdr-ico { display: block; }
+    .site-top-a .logout-link:hover, .site-top-a .login-link:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.38); color: #ffffff; text-decoration: none; }
+    .site-top-a .logout-link:focus-visible, .site-top-a .login-link:focus-visible, .site-top-a .archive-link:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+
+    /* 下层主导航栏 */
+    .site-top-a .main-bar {
+      display: block; padding: 0; border-bottom: 1px solid #dce1e8; background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .site-top-a .main-inner { height: 86px; gap: 0; }
+    .site-top-a .main-inner > .brand { gap: 14px; align-items: center; flex: 0 0 auto; margin-right: 48px; }
+    .site-top-a .main-inner > .brand .seal { width: 58px !important; height: 58px !important; flex: 0 0 58px !important; }
+    .site-top-a .main-inner > .brand .lockup { gap: 6px; }
+    .site-top-a .main-inner > .brand .wordmark { font-size: 24px !important; line-height: 0.9; letter-spacing: 0.06em; }
+    .site-top-a .main-inner > .brand .brand-sub { font-size: 14px !important; margin: 0; letter-spacing: 0.12em; }
+    .site-top-a .main-inner > .site-nav {
+      display: flex; align-items: stretch; align-self: stretch; gap: 4px; margin: 0 !important; height: auto;
+    }
+    .site-top-a .main-inner > .site-nav a {
+      position: relative; display: inline-flex; align-items: center; height: auto; padding: 2px 14px 0;
+      font-size: 15.5px; font-weight: 500; line-height: 1; letter-spacing: 0.02em; color: #4b5563;
+      border-bottom: 0; transition: color .15s ease;
+    }
+    .site-top-a .main-inner > .site-nav a::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
+      background: transparent; transition: background .15s ease;
+    }
+    .site-top-a .main-inner > .site-nav a:hover { color: #12141a; text-decoration: none; }
+    .site-top-a .main-inner > .site-nav a:hover::after { background: #c9d0d9; }
+    .site-top-a .main-inner > .site-nav a.is-on { color: #12141a; font-weight: 600; border-bottom-color: transparent; }
+    .site-top-a .main-inner > .site-nav a.is-on::after { background: #c81e1e; }
+    .site-top-a .main-end { margin-left: auto; display: inline-flex; align-items: center; }
+    .site-top-a .main-end .back {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px;
+      border: 1px solid #d5dbe3; border-radius: 6px; background: #ffffff; color: #374151;
+      font-size: 13.5px; line-height: 1; text-decoration: none;
+    }
+    .site-top-a .main-end .back svg { width: 8px; height: 13px; display: block; }
+    .site-top-a .main-end .back:hover { background: #f3f5f7; color: #111827; text-decoration: none; }
+
+    @media (max-width: 1100px) {
+      .site-top .hdr-inner { padding: 0 28px; }
+      .site-top-a .main-inner > .brand { margin-right: 24px; }
+    }
+    @media (max-width: 800px) {
+      .wrap > .site-top { margin-bottom: 20px; }
+      .site-top .hdr-inner { padding: 0 20px; }
+      .site-top-a .util-inner { height: 34px; gap: 12px; }
+      .site-top-a .util-status, .site-top-a .util-end, .site-top-a #account-slot, .site-top-a .account { height: 34px; }
+      .site-top-a .hdr-vdiv { margin: 0 10px; }
+      .site-top-a .account-name { display: none; }
+      .site-top-a .main-inner { height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 10px; }
+      .site-top-a .main-inner > .brand { margin-right: 0; }
+      .site-top-a .main-inner > .brand .seal { width: 38px !important; height: 38px !important; flex-basis: 38px !important; }
+      .site-top-a .main-inner > .brand .wordmark { font-size: 18px !important; }
+      .site-top-a .main-inner > .brand .brand-sub { font-size: 11px !important; }
+      .site-top-a .main-end { margin-left: auto; }
+      .site-top-a .main-inner > .site-nav {
+        flex-basis: 100%; order: 3; height: 44px; gap: 0; margin: 6px -14px 0 !important; justify-content: flex-start;
+        overflow-x: auto;
+      }
+      .site-top-a .main-inner > .site-nav a { padding: 0 14px; font-size: 14.5px; white-space: nowrap; }
+    }
+    @media (max-width: 800px) {
+      .site-top-a .archive-label { display: none; }
+      .site-top-a .archive-link { margin: 0; padding: 0 2px; gap: 5px; }
+      .site-top-a .hdr-vdiv { margin: 0 8px; }
+      .site-top-a .account { gap: 6px; }
+      .site-top-a .util-inner { gap: 8px; }
+      .site-top-a .main-inner > .site-nav { justify-content: space-between; overflow-x: visible; }
+      .site-top-a .main-inner > .site-nav a { padding: 0 10px; }
+    }
+    @media (max-width: 520px) {
+      .site-top-a .status-time-pre { display: none; }
+      .site-top-a .util-status { gap: 6px; }
+    }
+    @media (max-width: 374px) {
+      .site-top-a .util-inner { padding: 0 12px; }
+      .site-top-a .util-status { gap: 5px; }
+      .site-top-a .hdr-live { margin-right: 0; }
+      .site-top-a .util-status, .site-top-a .archive-link, .site-top-a .logout-link, .site-top-a .login-link { font-size: 12px; }
+      .site-top-a .hdr-vdiv { margin: 0 6px; }
+      .site-top-a .main-inner > .site-nav a { padding: 0 6px; font-size: 14px; }
+    }
+    @media (max-width: 339px) {
+      .site-top-a .hdr-vdiv { display: none; }
+      .site-top-a .util-end { gap: 10px; }
+      .site-top-a .util-inner { padding: 0 10px; }
+      .site-top-a .logout-link, .site-top-a .login-link { padding: 0 8px; }
+      .site-top-a .util-status { gap: 4px; }
+    }
+
+
+    /* ===== v2.1.2：历史存档页与主站顶栏、容器、页脚完全统一 ===== */
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 48px 48px 128px; }
+    .site-top .brand { display: flex; align-items: center; min-width: 0; color: inherit; text-decoration: none; }
+    .site-top .lockup { display: flex; flex-direction: column; justify-content: center; width: max-content; align-items: stretch; min-width: 0; }
+    .site-top .wordmark { height: auto; width: auto; font-weight: 400; letter-spacing: 0.02em; text-align: center; display: block; }
+    .site-top .brand-sub { font-family: "ZCOOL XiaoWei", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", sans-serif; font-weight: 400; text-align: center; width: 100%; display: block; line-height: 1; }
+    .site-top .seal { display: block; }
+    .site-top-a .archive-link.is-current { color: #ffffff; background: rgba(255,255,255,0.10); }
+    .site-top-a .archive-link.is-current .hdr-ico { color: #d5dbe2; }
+    .site-footer { max-width: 1360px; margin: -96px auto 0; padding: 0 48px 28px; }
+    .site-footer-inner { display: flex; justify-content: flex-end; padding-top: 14px; border-top: 1px solid #1f232914; }
+    .site-version { font-family: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1; letter-spacing: 0.06em; color: #9aa0a6; user-select: text; }
+    @media (max-width: 1100px) {
+      .wrap { padding: 40px 28px 108px; }
+      .site-footer { margin-top: -80px; padding: 0 28px 24px; }
+    }
+    @media (max-width: 960px) {
+      .wrap { padding: 40px 28px 108px; }
+    }
+    @media (max-width: 800px) {
+      .wrap { padding: 28px 20px 96px; }
+      .site-footer { margin-top: -72px; padding: 0 20px 20px; }
+      .site-version { font-size: 11px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 28px 20px 96px; }
+    }
   </style>
 </head>
 <body>
@@ -283,23 +459,31 @@
       ]).join("");
 
       document.getElementById("app").innerHTML =
-        '<header class="mast">' +
-          '<a class="brand" href="index.html" aria-label="红孩子">' +
-            '<img class="seal" src="media/logo-twin-gaze.svg" alt="" />' +
-            '<span class="brand-lockup"><span class="wordmark">JANUS</span><span class="brand-sub">红孩子</span></span>' +
-          '</a>' +
-          '<div class="mast-end">' +
-            '<div class="updated"><b id="archive-shown-count">共 ' + ARCHIVE_CLUES.length + ' 条历史线索</b>只读历史存档</div>' +
-            '<span class="archive-pill">历史存档 (' + ARCHIVE_CLUES.length + ')</span>' +
-            '<a class="back-home" href="index.html">返回首页</a>' +
-          '</div>' +
-        '</header>' +
-        '<nav class="site-nav" aria-label="栏目">' +
-          '<a href="index.html">线索目录</a>' +
-          '<a href="index.html#share">经验分享</a>' +
-          '<a href="index.html#expand">线索扩线</a>' +
-          '<a href="index.html#topics">专题监测</a>' +
-        '</nav>' +
+        '<div class="site-top site-top-a">' +
+          '<div class="util-bar"><div class="hdr-inner util-inner">' +
+            '<div class="util-status status-info">' +
+              '<span class="hdr-live" aria-hidden="true"></span>' +
+              '<span class="status-count">共 ' + ARCHIVE_CLUES.length + ' 条历史线索</span>' +
+              '<span class="status-sep" aria-hidden="true">·</span>' +
+              '<span class="status-time">只读历史存档</span>' +
+            '</div>' +
+            '<div class="util-end">' +
+              '<a class="archive-link is-current" href="archive.html" aria-current="page" aria-label="历史存档（' + ARCHIVE_CLUES.length + '）"><svg class="hdr-ico hdr-ico-archive" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.25h12v2.5H2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 5.75v6.5c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-6.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.25 8.5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="archive-label">历史存档</span><span class="archive-count">' + ARCHIVE_CLUES.length + '</span></a>' +
+            '</div>' +
+          '</div></div>' +
+          '<header class="mast main-bar"><div class="hdr-inner main-inner">' +
+            '<a class="brand" href="index.html" aria-label="JANUS 红孩子">' +
+              '<img class="seal" src="media/logo-twin-gaze.svg" alt="" />' +
+              '<span class="lockup"><span class="wordmark">JANUS</span><span class="brand-sub">红孩子</span></span>' +
+            '</a>' +
+            '<nav class="site-nav" aria-label="栏目">' +
+              '<a href="index.html">线索目录</a>' +
+              '<a href="index.html#share">经验分享</a>' +
+              '<a href="index.html#expand">线索扩线</a>' +
+              '<a href="index.html#topics">专题监测</a>' +
+            '</nav>' +
+          '</div></header>' +
+        '</div>' +
         '<section class="archive-head">' +
           '<p class="archive-kicker">只读存档</p>' +
           '<h1 class="archive-title">历史存档</h1>' +
@@ -346,5 +530,6 @@
 
     renderChrome();
   </script>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.1.2</span></div></footer>
 </body>
 </html>
