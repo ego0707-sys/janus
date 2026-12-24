@@ -2460,6 +2460,111 @@
     .plat-sep { color: #6f7379; margin: 0 3px; }
     .links li .plat { margin-right: 3px; }
 
+    /* v2.1.0 平台 LOGO 同行排版：平台文字严格继承所在容器字号/字重/行高/颜色；图标按 em 锁定并与文字中线对齐。 */
+    .plat {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32em;
+      line-height: inherit;
+      vertical-align: middle;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+    }
+    .plat svg {
+      width: 1.05em;
+      height: 1.05em;
+      flex: 0 0 auto;
+      display: block;
+      shape-rendering: geometricPrecision;
+    }
+    /* 字标高度按字标墨迹与同行汉字墨迹等高设定：viewBox 高 9.3 中墨迹高约 8.574，1.05em 时墨迹约 0.97em。 */
+    .plat svg.mark-xhs {
+      height: 1.05em;
+      width: calc(1.05em * 24.6 / 9.3);
+      flex: 0 0 auto;
+    }
+    .plat svg.mark-wordmark {
+      position: relative;
+      top: -0.03em;
+    }
+    .plat .plat-name.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .plat .plat-name {
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+    }
+    .plat-inline {
+      display: inline-flex;
+      align-items: center;
+      line-height: inherit;
+      vertical-align: middle;
+      position: relative;
+      top: -0.07em;
+    }
+    .links li .plat { margin-right: 0.32em; vertical-align: middle; position: relative; top: -0.1em; }
+    .row-line .lbl { font-size: inherit; line-height: inherit; }
+    .detail-summary {
+      margin-top: 22px;
+      width: 100%;
+      max-width: 100%;
+      background: #F8F9FA;
+      border: 1px solid rgba(78, 91, 104, 0.16);
+      border-radius: 10px;
+      padding: 18px 24px 6px;
+    }
+    .detail-summary-head {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #4E5B68;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+    }
+    .detail-summary-list { margin: 0; }
+    .detail-summary-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(18, 20, 26, 0.06);
+      align-items: baseline;
+    }
+    .detail-summary-row:last-child { border-bottom: 0; padding-bottom: 12px; }
+    .detail-summary-k {
+      font-size: 13px;
+      font-weight: 600;
+      color: #4E5B68;
+      letter-spacing: 0.04em;
+      line-height: 1.65;
+      white-space: nowrap;
+    }
+    .detail-summary-v {
+      margin: 0;
+      font-size: 15px;
+      color: #1f2329;
+      line-height: 1.7;
+      word-break: keep-all;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    @media (max-width: 640px) {
+      .detail-summary { padding: 14px 16px 4px; }
+      .detail-summary-row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
+    }
+
     /* 页脚版本号：低调显示当前站点版本（取自根目录 VERSION），线索扩线整屏视图不显示。 */
     .site-footer {
       max-width: 1360px;
@@ -2628,9 +2733,17 @@
       return best;
     }
 
+    // 纯文字字标平台（如小红书红色「小红书」字标）：字标本身已拼出平台名，右侧不再重复输出平台名黑字；
+    // 平台名仅保留给读屏软件（.sr-only），视觉上只出现一次。
+    function isWordmark(svg) {
+      return /class="[^"]*\bmark-wordmark\b/.test(String(svg || ""));
+    }
     function platOne(name) {
       const p = matchPlatform(name);
       if (!p) return esc(name);
+      if (isWordmark(p.svg)) {
+        return `<span class="plat plat-wordmark">${p.svg}<span class="plat-name sr-only">${esc(name)}</span></span>`;
+      }
       return `<span class="plat">${p.svg}<span class="plat-name">${esc(name)}</span></span>`;
     }
 
@@ -2681,10 +2794,11 @@
           const prevCh = beforeIdx >= 0 ? full[beforeIdx] : "";
           const nextCh = afterIdx < full.length ? full[afterIdx] : "";
           const cls = ["plat", "plat-inline"];
+          if (isWordmark(svg)) cls.push("plat-wordmark");
           if (isCjkOrPunct(prevCh)) cls.push("sp-l");
           if (isCjkOrPunct(nextCh)) cls.push("sp-r");
           const token = "\u0000" + slots.length + "\u0000";
-          slots.push('<span class="' + cls.join(" ") + '">' + svg + '<span class="plat-name">' + m + "</span></span>");
+          slots.push('<span class="' + cls.join(" ") + '">' + svg + '<span class="plat-name' + (isWordmark(svg) ? " sr-only" : "") + '">' + m + "</span></span>");
           return prefix + token;
         });
       }
@@ -2710,9 +2824,19 @@
         }
       }
       const p = matchPlatform(label);
+      if (p) {
+        // 图标已表明平台，去掉链接文字开头重复的平台名（如「抖音视频页」→「视频页」、「X · 境外原帖」→「境外原帖」）。
+        const keys = (p.keys || []).map((k) => String(k)).filter((k) => k.length > 1 || /^[a-z]$/i.test(k))
+          .sort((a, b) => b.length - a.length);
+        for (const k of keys) {
+          const re = new RegExp("^" + escapeRegExp(k) + "(?:\\s*·\\s*|\\s*)", "i");
+          const stripped = clean.replace(re, "").trim();
+          if (stripped && stripped !== clean) { clean = stripped; break; }
+        }
+      }
       const text = `<a href="${esc(telegramPreviewUrl(href))}" target="_blank" rel="noopener">${esc(clean)}</a>`;
       if (!p) return text;
-      return `<span class="plat">${p.svg}</span> ${text}`;
+      return `<span class="plat" aria-hidden="true">${p.svg}</span>${text}`;
     }
 
     const DOMAIN_TAGS = ["涉政","涉军","涉警","历史虚无主义","未成年人网络保护","性别对立","“饭圈”乱象","网络暴力","隐私开盒·PII","AI应用乱象","网络谣言和虚假信息","淫秽色情和低俗信息","宣扬邪教和封建迷信","恶意挑动负面情绪","LGBT","涉稳","涉外","民族宗教","美化纳粹主义","不婚不育","反婚反育"];
@@ -2767,7 +2891,8 @@
       if (!needle) return true;
       const tags = domainTagsOf(c);
       /* 检索字段须与改动前 filteredClues 中的 blob 一致。若当前模板已另有字段，保留那些字段。 */
-      const blob = [c.id].concat(previousIdsOf(c)).concat([c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.foundPlace, c.signal, tags.length ? "" : "人工复核"]).concat(tags).concat(c.riskPoints || []).join(" ").toLowerCase();
+      const summaryBlob = (c.summaryBlocks || []).map((b) => [b.label || "", b.text || ""].join(" "));
+      const blob = [c.id].concat(previousIdsOf(c)).concat([c.title, c.quote, c.account, c.foundPlatform, c.lookupPlatform, c.domestic, c.summary, c.status, c.foundAt, c.foundPlace, c.signal, tags.length ? "" : "人工复核"]).concat(tags).concat(c.riskPoints || []).concat(summaryBlob).join(" ").toLowerCase();
       return blob.includes(needle);
     }
     function matchesRisk(c, filter) {
@@ -3759,6 +3884,16 @@
         : esc(c.postLabel || "—");
       const domestic = isDomesticClue(c);
       const isArchived = clueModule(c) === MOD_ARCHIVE;
+      const summaryBlocks = (!isArchived && Array.isArray(c.summaryBlocks))
+        ? c.summaryBlocks.filter((b) => b && b.label && b.text)
+        : [];
+      const hasSummaryBlocks = summaryBlocks.length > 0;
+      const summarySection = hasSummaryBlocks
+        ? `<section class="detail-summary" aria-label="概要">
+              <div class="detail-summary-head">概要</div>
+              <dl class="detail-summary-list">${summaryBlocks.map((b) => `<div class="detail-summary-row"><dt class="detail-summary-k">${esc(b.label)}</dt><dd class="detail-summary-v">${formatVisibleText(c, b.text, false)}</dd></div>`).join("")}</dl>
+            </section>`
+        : "";
       const linksSection = links
         ? `<section class="section prose">
               <h2 class="section-label">${domestic ? "样本链接" : "境外入口"}</h2>
@@ -3842,10 +3977,11 @@
             ${riskBadgeHtml(c)}
           </div>
           <h1 class="detail-title">${titleHtml(c.title)}</h1>
-          ${leadHtml(c, dekText)}
+          ${hasSummaryBlocks ? "" : leadHtml(c, dekText)}
         </header>
         ${meta}
         <div class="detail-risk"><span class="k">风险点</span>${riskPointsHtml(c)}</div>
+        ${summarySection}
         ${exhibitsHtml(c)}
         ${isArchived ? quotesHtml(c, dekText) : ""}
         ${linksSection}
