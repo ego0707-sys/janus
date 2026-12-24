@@ -2484,7 +2484,7 @@
         通过 Google 登录
       </button>
       <p class="auth-error" id="auth-error" hidden></p>
-      <p class="auth-copy-muted">登录后可在「消息通知」中查看新线索和新样本。<br>未登录也可浏览全部线索。</p>
+      <p class="auth-copy-muted"><span class="auth-copy-notices">登录后可在「消息通知」中查看新线索和新样本。<br></span>未登录也可浏览全部线索。</p>
       <button type="button" class="auth-back" data-close-auth>返回列表</button>
     </div>
   </div>
@@ -4144,6 +4144,11 @@
       openClue(open.getAttribute("data-open"));
     });
 
+    // 功能开关：消息通知（登录后的「消息通知」入口、通知面板、listNotices / markNoticeRead / ensureUser 调用）
+    // 与网站更新弹窗（update.json 轮询）。false = 暂时关闭；改回 true 即恢复原有行为。
+    const NOTIFICATIONS_ENABLED = false;
+    const UPDATE_NOTICE_ENABLED = false;
+
     let currentUser = null;
     let loginOpen = false;
     let inboxOpen = false;
@@ -4212,14 +4217,14 @@
       if (!currentUser) {
         return `<button type="button" class="login-link" data-open-login>登录</button>`;
       }
-      const n = notices.filter((item) => item.unread).length;
+      const n = NOTIFICATIONS_ENABLED ? notices.filter((item) => item.unread).length : 0;
       const badge = n > 0 ? `<span class="notice-count">${n}</span>` : "";
       const name = displayNameOf(currentUser);
       return `<div class="account">
         <span class="account-name" title="${esc(name)}">${esc(name)}</span>
-        <button type="button" class="notice-btn" data-open-inbox aria-expanded="${inboxOpen ? "true" : "false"}" aria-controls="inbox-panel">
+        ${NOTIFICATIONS_ENABLED ? `<button type="button" class="notice-btn" data-open-inbox aria-expanded="${inboxOpen ? "true" : "false"}" aria-controls="inbox-panel">
           消息通知${badge}
-        </button>
+        </button>` : ""}
         <button type="button" class="logout-link" data-logout>退出</button>
       </div>`;
     }
@@ -4276,7 +4281,7 @@
       const overlay = document.getElementById("inbox-overlay");
       const panel = document.getElementById("inbox-panel");
       const list = document.getElementById("inbox-list");
-      const open = !!(currentUser && inboxOpen);
+      const open = !!(NOTIFICATIONS_ENABLED && currentUser && inboxOpen);
       if (list) list.innerHTML = inboxItemsHtml();
       if (overlay) {
         overlay.classList.toggle("is-open", open);
@@ -4311,6 +4316,7 @@
     }
 
     function openInbox() {
+      if (!NOTIFICATIONS_ENABLED) return;
       if (!currentUser) {
         openLogin();
         return;
@@ -4346,6 +4352,7 @@
     }
 
     function markRead(item) {
+      if (!NOTIFICATIONS_ENABLED) return;
       if (!item || !item.unread) return;
       item.unread = false;
       pendingReads.add(item.id);
@@ -4477,6 +4484,7 @@
     }
 
     function listenNotices(uid) {
+      if (!NOTIFICATIONS_ENABLED) return;
       const pull = () => {
         fetchNotices().then((rows) => {
           if (profileUid !== uid) return;
@@ -4494,6 +4502,7 @@
     }
 
     async function ensureUser(user) {
+      if (!NOTIFICATIONS_ENABLED) return;
       await callFn("ensureUser", {
         displayName: clipText(displayNameOf(user), 80),
         email: clipText(user.email || "", 160)
@@ -4513,7 +4522,7 @@
         else syncOverlays();
         return;
       }
-      if (profileUid === user.uid && unsubNotices) {
+      if (profileUid === user.uid && (unsubNotices || !NOTIFICATIONS_ENABLED)) {
         currentUser = user;
         syncOverlays();
         return;
@@ -8311,6 +8320,7 @@
     render();
 
     (function setupUpdateNotice() {
+      if (!UPDATE_NOTICE_ENABLED) return;
       const notice = document.getElementById("update-notice");
       const opt = document.getElementById("notify-opt");
       const reloadBtn = document.getElementById("update-reload");
@@ -8388,6 +8398,11 @@
         if (!document.hidden) checkUpdate();
       });
     })();
+
+    if (!NOTIFICATIONS_ENABLED) {
+      // 消息通知关闭时，登录框不再提及「消息通知」。
+      document.querySelectorAll(".auth-copy-notices").forEach((el) => el.remove());
+    }
 
     initAuth();
   </script>
