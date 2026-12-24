@@ -2593,6 +2593,154 @@
       .site-footer { margin-top: -72px; padding: 0 20px 20px; }
       .site-version { font-size: 11px; }
     }
+
+    /* ===== CRA-52 方案 A：情报机构双层顶栏 ===== */
+    .wrap { padding-top: 0 !important; }
+    .wrap > .site-top {
+      position: relative; left: 50%; width: 100vw; margin-left: -50vw; margin-right: -50vw;
+      margin-bottom: 28px;
+    }
+    .site-top .hdr-inner {
+      max-width: 1360px; margin: 0 auto; padding: 0 48px;
+      display: flex; align-items: center;
+    }
+    /* 上层状态眉栏 */
+    .site-top-a .util-bar { background: #1c232d; color: #c3cad3; border-bottom: 1px solid #141a22; }
+    .site-top-a .util-inner { height: 36px; justify-content: space-between; gap: 24px; }
+    .site-top-a .util-status {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px;
+      font-size: 12.5px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .site-top-a .hdr-live {
+      width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex: 0 0 6px;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16); margin-right: 2px;
+    }
+    .site-top-a .status-count { color: #f3f5f7; font-weight: 600; }
+    .site-top-a .status-sep { color: #5d6875; padding: 0 1px; }
+    .site-top-a .status-time { color: #a7b0bb; font-weight: 400; }
+    .site-top-a .util-end { display: inline-flex; align-items: center; height: 36px; gap: 0; }
+    .site-top-a .hdr-vdiv { width: 1px; height: 14px; background: rgba(255,255,255,0.16); margin: 0 14px; flex: 0 0 1px; }
+    .site-top-a .archive-link {
+      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; margin: 0 -8px;
+      border-radius: 5px; font-size: 12.5px; line-height: 1; color: #c3cad3; text-decoration: none;
+      white-space: nowrap; transition: background .15s ease, color .15s ease;
+    }
+    .site-top-a .archive-link .hdr-ico { display: block; flex: 0 0 14px; color: #98a2ae; }
+    .site-top-a .archive-link:hover { color: #ffffff; background: rgba(255,255,255,0.07); text-decoration: none; }
+    .site-top-a .archive-link:hover .hdr-ico { color: #d5dbe2; }
+    .site-top-a .archive-count {
+      display: inline-flex; align-items: center; justify-content: center; height: 18px; padding: 0 6px; margin-left: 1px;
+      border-radius: 4px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.08);
+      color: #e3e7ec; font-size: 11.5px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .site-top-a #account-slot { display: inline-flex; align-items: center; height: 36px; }
+    .site-top-a .account { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0; }
+    .site-top-a .account-avatar {
+      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px;
+      border-radius: 50%; background: #34404f; border: 1px solid rgba(255,255,255,0.14);
+      color: #f1f4f7; font-size: 11px; font-weight: 600; line-height: 1;
+    }
+    .site-top-a .account-name { font-size: 12.5px; line-height: 1; color: #e6eaee; font-weight: 500; white-space: nowrap; margin-right: 6px; }
+    .site-top-a .logout-link, .site-top-a .login-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 24px; padding: 0 10px; border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.22); background: transparent;
+      color: #d5dbe2; font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: 0.02em;
+      cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .site-top-a .login-link { padding: 0 11px 0 9px; }
+    .site-top-a .login-link .hdr-ico { display: block; }
+    .site-top-a .logout-link:hover, .site-top-a .login-link:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.38); color: #ffffff; text-decoration: none; }
+    .site-top-a .logout-link:focus-visible, .site-top-a .login-link:focus-visible, .site-top-a .archive-link:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+
+    /* 下层主导航栏 */
+    .site-top-a .main-bar {
+      display: block; padding: 0; border-bottom: 1px solid #dce1e8; background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .site-top-a .main-inner { height: 68px; gap: 0; }
+    .site-top-a .main-inner > .brand { gap: 10px; align-items: center; flex: 0 0 auto; margin-right: 40px; }
+    .site-top-a .main-inner > .brand .seal { width: 44px !important; height: 44px !important; flex: 0 0 44px !important; }
+    .site-top-a .main-inner > .brand .lockup { gap: 4px; }
+    .site-top-a .main-inner > .brand .wordmark { font-size: 21px !important; line-height: 0.9; }
+    .site-top-a .main-inner > .brand .brand-sub { font-size: 12px !important; margin: 0; letter-spacing: 0.1em; }
+    .site-top-a .main-inner > .site-nav {
+      display: flex; align-items: stretch; align-self: stretch; gap: 4px; margin: 0 !important; height: auto;
+    }
+    .site-top-a .main-inner > .site-nav a {
+      position: relative; display: inline-flex; align-items: center; height: auto; padding: 2px 14px 0;
+      font-size: 15px; font-weight: 500; line-height: 1; letter-spacing: 0.02em; color: #4b5563;
+      border-bottom: 0; transition: color .15s ease;
+    }
+    .site-top-a .main-inner > .site-nav a::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
+      background: transparent; transition: background .15s ease;
+    }
+    .site-top-a .main-inner > .site-nav a:hover { color: #12141a; text-decoration: none; }
+    .site-top-a .main-inner > .site-nav a:hover::after { background: #c9d0d9; }
+    .site-top-a .main-inner > .site-nav a.is-on { color: #12141a; font-weight: 600; border-bottom-color: transparent; }
+    .site-top-a .main-inner > .site-nav a.is-on::after { background: #c81e1e; }
+    .site-top-a .main-end { margin-left: auto; display: inline-flex; align-items: center; }
+    .site-top-a .main-end .back {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px;
+      border: 1px solid #d5dbe3; border-radius: 6px; background: #ffffff; color: #374151;
+      font-size: 13.5px; line-height: 1; text-decoration: none;
+    }
+    .site-top-a .main-end .back svg { width: 8px; height: 13px; display: block; }
+    .site-top-a .main-end .back:hover { background: #f3f5f7; color: #111827; text-decoration: none; }
+
+    @media (max-width: 1100px) {
+      .site-top .hdr-inner { padding: 0 28px; }
+      .site-top-a .main-inner > .brand { margin-right: 24px; }
+    }
+    @media (max-width: 800px) {
+      .wrap > .site-top { margin-bottom: 20px; }
+      .site-top .hdr-inner { padding: 0 20px; }
+      .site-top-a .util-inner { height: 34px; gap: 12px; }
+      .site-top-a .util-status, .site-top-a .util-end, .site-top-a #account-slot, .site-top-a .account { height: 34px; }
+      .site-top-a .hdr-vdiv { margin: 0 10px; }
+      .site-top-a .account-name { display: none; }
+      .site-top-a .main-inner { height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 10px; }
+      .site-top-a .main-inner > .brand { margin-right: 0; }
+      .site-top-a .main-inner > .brand .seal { width: 38px !important; height: 38px !important; flex-basis: 38px !important; }
+      .site-top-a .main-inner > .brand .wordmark { font-size: 18px !important; }
+      .site-top-a .main-inner > .brand .brand-sub { font-size: 11px !important; }
+      .site-top-a .main-end { margin-left: auto; }
+      .site-top-a .main-inner > .site-nav {
+        flex-basis: 100%; order: 3; height: 44px; gap: 0; margin: 6px -14px 0 !important; justify-content: flex-start;
+        overflow-x: auto;
+      }
+      .site-top-a .main-inner > .site-nav a { padding: 0 14px; font-size: 14.5px; white-space: nowrap; }
+    }
+    @media (max-width: 800px) {
+      .site-top-a .archive-label { display: none; }
+      .site-top-a .archive-link { margin: 0; padding: 0 2px; gap: 5px; }
+      .site-top-a .hdr-vdiv { margin: 0 8px; }
+      .site-top-a .account { gap: 6px; }
+      .site-top-a .util-inner { gap: 8px; }
+      .site-top-a .main-inner > .site-nav { justify-content: space-between; overflow-x: visible; }
+      .site-top-a .main-inner > .site-nav a { padding: 0 10px; }
+    }
+    @media (max-width: 520px) {
+      .site-top-a .status-time-pre { display: none; }
+      .site-top-a .util-status { gap: 6px; }
+    }
+    @media (max-width: 374px) {
+      .site-top-a .util-inner { padding: 0 12px; }
+      .site-top-a .util-status { gap: 5px; }
+      .site-top-a .hdr-live { margin-right: 0; }
+      .site-top-a .util-status, .site-top-a .archive-link, .site-top-a .logout-link, .site-top-a .login-link { font-size: 12px; }
+      .site-top-a .hdr-vdiv { margin: 0 6px; }
+      .site-top-a .main-inner > .site-nav a { padding: 0 6px; font-size: 14px; }
+    }
+    @media (max-width: 339px) {
+      .site-top-a .hdr-vdiv { display: none; }
+      .site-top-a .util-end { gap: 10px; }
+      .site-top-a .util-inner { padding: 0 10px; }
+      .site-top-a .logout-link, .site-top-a .login-link { padding: 0 8px; }
+      .site-top-a .util-status { gap: 4px; }
+    }
 </style>
 </head>
 <body>
@@ -8567,6 +8715,149 @@
       // 消息通知关闭时，登录框不再提及「消息通知」。
       document.querySelectorAll(".auth-copy-notices").forEach((el) => el.remove());
     }
+
+
+    /* CRA-52 顶栏成品化：把原页头、栏目导航与状态区重组为通栏顶栏（仅调整结构与样式，不改数据与功能） */
+    (function () {
+      const HDR_VARIANT = "a";
+      const app = document.getElementById("app");
+      if (!app) return;
+      const ARCHIVE_ICON = '<svg class="hdr-ico hdr-ico-archive" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.25h12v2.5H2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 5.75v6.5c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-6.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.25 8.5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+      const LOGOUT_ICON = '<svg class="hdr-ico hdr-ico-logout" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 2.5H3.75c-.69 0-1.25.56-1.25 1.25v8.5c0 .69.56 1.25 1.25 1.25H6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10.25 5.25 13 8l-2.75 2.75M12.75 8H6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const LOGIN_ICON = '<svg class="hdr-ico hdr-ico-login" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M3.2 13.2c.7-2.3 2.5-3.5 4.8-3.5s4.1 1.2 4.8 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+
+      function statusHtml() {
+        let n = 0;
+        try { n = pathCount(catalogPath); } catch (e) { n = 0; }
+        const label = (typeof META !== "undefined" && META && META.updatedLabel) ? META.updatedLabel : "";
+        return '<span class="hdr-live" aria-hidden="true"></span>'
+          + '<span class="status-count">共 ' + n + ' 组线索</span>'
+          + '<span class="status-sep" aria-hidden="true">·</span>'
+          + '<span class="status-time"><span class="status-time-pre">更新于 </span>' + esc(label) + '</span>';
+      }
+
+      function decorateArchive(a) {
+        if (!a || a.dataset.hdrDone) return;
+        const m = (a.textContent || "").match(/(\d+)/);
+        const total = m ? m[1] : "";
+        a.innerHTML = ARCHIVE_ICON + '<span class="archive-label">历史存档</span><span class="archive-count">' + total + '</span>';
+        a.setAttribute("aria-label", "历史存档（" + total + "）");
+        a.dataset.hdrDone = "1";
+      }
+
+      function decorateAccount(slot) {
+        if (!slot) return;
+        const acc = slot.querySelector(".account");
+        if (acc && !acc.querySelector(".account-avatar")) {
+          const name = acc.querySelector(".account-name");
+          const txt = name ? (name.textContent || "").trim() : "";
+          const av = document.createElement("span");
+          av.className = "account-avatar";
+          av.setAttribute("aria-hidden", "true");
+          av.textContent = (txt.charAt(0) || "·").toUpperCase();
+          acc.insertBefore(av, acc.firstChild);
+        }
+        const out = slot.querySelector(".logout-link");
+        if (out && !out.querySelector("svg") && HDR_VARIANT === "b") {
+          out.insertAdjacentHTML("afterbegin", LOGOUT_ICON);
+          out.setAttribute("aria-label", "退出");
+          out.setAttribute("title", "退出");
+          const t = document.createElement("span");
+          t.className = "logout-text";
+          while (out.childNodes.length > 1) t.appendChild(out.childNodes[1]);
+          out.appendChild(t);
+        }
+        const login = slot.querySelector(".login-link");
+        if (login && !login.querySelector("svg")) {
+          login.insertAdjacentHTML("afterbegin", LOGIN_ICON);
+        }
+      }
+
+      function build() {
+        const mast = app.querySelector(":scope > header.mast");
+        if (!mast) {
+          const slot0 = app.querySelector("#account-slot");
+          decorateAccount(slot0);
+          return;
+        }
+        const nav = app.querySelector(":scope > nav.site-nav");
+        const end = mast.querySelector(":scope > .mast-end");
+        const brand = mast.querySelector(":scope > .brand");
+        if (!end || !brand) return;
+
+        const top = document.createElement("div");
+        top.className = "site-top site-top-" + HDR_VARIANT;
+        const updated = end.querySelector(":scope > .updated");
+        const archive = end.querySelector(":scope > .archive-link");
+        const slot = end.querySelector(":scope > #account-slot");
+        const back = end.querySelector(":scope > .back");
+
+        if (HDR_VARIANT === "a") {
+          const util = document.createElement("div");
+          util.className = "util-bar";
+          const ui = document.createElement("div");
+          ui.className = "hdr-inner util-inner";
+          const left = document.createElement("div");
+          left.className = "util-status status-info";
+          left.innerHTML = statusHtml();
+          if (updated) updated.remove();
+          const right = document.createElement("div");
+          right.className = "util-end";
+          if (archive) right.appendChild(archive);
+          if (archive && slot) { const d = document.createElement("span"); d.className = "hdr-vdiv"; d.setAttribute("aria-hidden", "true"); right.appendChild(d); }
+          if (slot) right.appendChild(slot);
+          ui.appendChild(left); ui.appendChild(right);
+          util.appendChild(ui);
+
+          const main = document.createElement("header");
+          main.className = "mast main-bar";
+          const mi = document.createElement("div");
+          mi.className = "hdr-inner main-inner";
+          mi.appendChild(brand);
+          if (nav) mi.appendChild(nav);
+          if (back) { const be = document.createElement("div"); be.className = "main-end"; be.appendChild(back); mi.appendChild(be); }
+          main.appendChild(mi);
+          top.appendChild(util); top.appendChild(main);
+        } else {
+          const main = document.createElement("header");
+          main.className = "mast main-bar";
+          const mi = document.createElement("div");
+          mi.className = "hdr-inner main-inner";
+          mi.appendChild(brand);
+          if (nav) {
+            const d = document.createElement("span"); d.className = "hdr-brand-div"; d.setAttribute("aria-hidden", "true");
+            mi.appendChild(d); mi.appendChild(nav);
+          }
+          const right = document.createElement("div");
+          right.className = "mast-end";
+          const st = document.createElement("div");
+          st.className = "status-info";
+          st.innerHTML = statusHtml();
+          mi.appendChild(st);
+          if (updated) updated.remove();
+          if (archive) right.appendChild(archive);
+          if (slot) right.appendChild(slot);
+          if (back) right.appendChild(back);
+          mi.appendChild(right);
+          main.appendChild(mi);
+          top.appendChild(main);
+        }
+        mast.replaceWith(top);
+        if (nav && nav.parentNode === app) nav.remove();
+        end.remove();
+        decorateArchive(top.querySelector(".archive-link"));
+        decorateAccount(top.querySelector("#account-slot"));
+      }
+
+      let busy = false;
+      const mo = new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        try { build(); } finally { busy = false; }
+      });
+      mo.observe(app, { childList: true, subtree: true });
+      build();
+    })();
 
     initAuth();
   </script>
