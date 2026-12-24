@@ -7559,7 +7559,7 @@
         <div class="share-page">
           <div class="gate">
             <h1 class="page-title">经验分享</h1>
-            <p class="dek">登录后可以提交经验、与阿兰往来，并查阅已确认的方法。线索目录仍可不登录浏览。</p>
+            <p class="dek">登录后可以提交经验、与阿兰往来，并查阅已分享的方法。线索目录仍可不登录浏览。</p>
             <p style="margin-top:22px;"><button type="button" class="btn-primary" data-open-login>登录</button></p>
           </div>
         </div>`;
@@ -7592,12 +7592,11 @@
 
     function skillListMeta(skill) {
       const parts = ["SKILL.md", skillSourceLabel(skill)];
-      if (skill && skill.confirmedLabel) parts.push(skill.confirmedLabel);
       return parts.join(" · ");
     }
 
     function skillFileMeta(skill) {
-      return [skillSourceLabel(skill), (skill && skill.confirmedLabel) || "", "可供团队中的不同 AI 加载"]
+      return [skillSourceLabel(skill), "可供团队中的不同 AI 加载"]
         .filter(Boolean)
         .join(" · ");
     }
@@ -7611,8 +7610,8 @@
     function shareListHtml(tab) {
       const onMine = tab !== "methods";
       const dek = onMine
-        ? "把找到线索的过程写下来。阿兰会在这条记录下提问，并帮你整理成可以复用的方法。确认后，方法会出现在本页供同事查阅。"
-        : "这里汇集成员分享、Agent 总结和系统内置的方法。扩线时会按任务选用。点开可查看或下载完整步骤。";
+        ? "把找到线索的过程写下来。阿兰会在这条记录下提问，并帮你整理成可以复用的方法，供同事查阅。"
+        : "这里汇集项目当前使用的方法。点开可查看或下载完整步骤。";
       let body = `<div class="empty">正在读取</div>`;
       if (shareCache.error) body = `<div class="empty">${esc(shareCache.error)}</div>`;
       else if (shareCache.loaded && onMine) {
@@ -7636,7 +7635,7 @@
               <div class="row-meta">${esc(skillListMeta(s))}</div>
             </div>
             <span class="file-chip">SKILL.md</span>
-          </div>`).join("")}</div>` : `<div class="empty">还没有已确认的方法。</div>`;
+          </div>`).join("")}</div>` : `<div class="empty">还没有已分享的方法。</div>`;
       }
       return shareChrome(onMine ? "经验分享" : "已分享的方法") + `
         <div class="share-page">
