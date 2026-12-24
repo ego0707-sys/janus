@@ -1,11 +1,38 @@
 {
   "schema": 1,
-  "revision": "4b25e8f907dbda2f",
-  "updatedAt": "2026-12-23 18:11 北京时间",
-  "updatedLabel": "12月23日 18:11",
-  "clueCount": 804,
-  "topId": "DOM-175",
+  "revision": "a8ff3411d94a5b3d",
+  "updatedAt": "2026-12-24 10:45 北京时间",
+  "updatedLabel": "12月24日 10:45",
+  "clueCount": 806,
+  "topId": "DOM-177",
   "clues": [
+    {
+      "id": "DOM-177",
+      "title": "抖音AI短片《上岸》与「俺都游30年了／液态星球没有岸」阶层固化补档二创簇",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借AI生成动画渲染阶层固化，过度渲染消极悲观情绪"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-176",
+      "title": "抖音「中国人的苦难文学在拼多多评论区」同图搬运底层悲情评价、渲染底层绝望与厌世情绪图文簇",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "同图搬运底层悲情评价，过度渲染消极厌世情绪"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
     {
       "id": "DOM-175",
       "title": "抖音低龄沙盒平台 Roblox 惊悚突脸／扭曲规则恐怖服务器（含「扎啤小镇」等）密集扩散并伴生国际服下载与绕阻引流簇",
