@@ -1,11 +1,61 @@
 {
   "schema": 1,
-  "revision": "ba147d6acd7df759",
-  "updatedAt": "2026-12-24 11:44 北京时间",
-  "updatedLabel": "12月24日 11:44",
-  "clueCount": 810,
-  "topId": "DOM-181",
+  "revision": "16d14f5706c743b2",
+  "updatedAt": "2026-12-24 12:10 北京时间",
+  "updatedLabel": "12月24日 12:10",
+  "clueCount": 814,
+  "topId": "DOM-185",
   "clues": [
+    {
+      "id": "DOM-185",
+      "title": "哔哩哔哩「【分配TV】」固定前缀标签批量搬运炫富切片及评论区刷屏反讽「侵吞国有资产」煽动阶层对立簇",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "用统一前缀标签搬运炫富切片，煽动阶层对立与制度不满"
+      ],
+      "imageCount": 5,
+      "sampleCount": 5
+    },
+    {
+      "id": "DOM-184",
+      "title": "抖音与小红书理财平台「大象国际」爆雷提现困难、投资者发帖互询与报案维权簇",
+      "domainTags": [
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借理财平台爆雷扩散投资者恐慌，渲染群体性维权情绪"
+      ],
+      "imageCount": 6,
+      "sampleCount": 3
+    },
+    {
+      "id": "DOM-183",
+      "title": "抖音苹果收紧大陆账户90天跨区新规热评「闭关锁国／第二次大清／他们到底在怕什么」泛政治化影射簇",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借商业新规评论刷屏泛政治化影射，攻击国家开放政策"
+      ],
+      "imageCount": 6,
+      "sampleCount": 3
+    },
+    {
+      "id": "DOM-182",
+      "title": "抖音仿情况通报《北极节日安全办公室》及「圣诞老人未获UOM批准黑飞／被击落」反讽管控簇",
+      "domainTags": [
+        "涉政",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "仿冒官方文件样式散布虚假管控信息，借节日梗反讽管控"
+      ],
+      "imageCount": 6,
+      "sampleCount": 4
+    },
     {
       "id": "DOM-181",
       "title": "抖音与哔哩哔哩「双输好过单赢」＋「强制对等」极端对抗与掀桌报复情绪传播簇",
