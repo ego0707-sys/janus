@@ -26,8 +26,116 @@ from professionalize import professionalize  # noqa: E402
 PATROL = Path(os.environ.get("JANUS_PATROL", "/workspace/radar-patrol"))
 RAW = ROOT / "clues-raw.json"
 OUT = SITE / "index.html"
+ARCHIVE_OUT = SITE / "archive.html"
 TEMPLATE = ROOT / "template.html"
+ARCHIVE_TEMPLATE = ROOT / "archive-template.html"
 LEDGER = SITE / "ledger.json"
+
+# 双模块顶层分层：
+# - 红孩子新增线索只需在 src/clues-raw.json 条目中显式写入
+#   "module": "risk_main"（风险主库）或 "module": "overseas"（境外态势）即可自动上站，无需改前端代码。
+# - 未显式标明 module 的存量历史线索默认归入只读历史存档（archive.html），原有 #<ID> 直链全部保留。
+MODULE_RISK_MAIN = "risk_main"
+MODULE_OVERSEAS = "overseas"
+MODULE_ARCHIVE = "archive"
+VALID_MODULES = {MODULE_RISK_MAIN, MODULE_OVERSEAS, MODULE_ARCHIVE}
+
+INITIAL_RISK_MAIN_IDS = ("DOM-185", "DOM-177", "DOM-176")
+INITIAL_OVERSEAS_IDS = ("RAD-625", "RAD-624", "RAD-619", "RAD-590")
+
+INITIAL_SCALE_BRIEFS = {
+    "DOM-185": (
+        "3 个 UP 主 · 5 作品 · 评论区刷屏反讽",
+        "3 个 UP 主 · 5 条作品 · 评论区刷屏反讽",
+    ),
+    "DOM-177": (
+        "5 账号 · 5 作品 · 搜索综合页满屏同款动画 · 搜索联想外溢",
+        "5 个账号 · 5 条作品 · 搜索联想外溢",
+    ),
+    "DOM-176": (
+        "5 账号 · 5 作品 · 搜索综合页满屏同图复用 · 搜索联想外溢",
+        "5 个账号 · 5 条作品 · 搜索联想外溢",
+    ),
+}
+
+INITIAL_DEK_BRIEFS = {
+    "DOM-176": "抖音多个普通账号同图搬运拼多多底层悲情商品评价截图，套用固定文案「中国人的苦难文学不在庙堂之上，在拼多多的购物评价区」，渲染底层绝望与厌世情绪。",
+    "RAD-625": "Telegram频道转发的小红书笔记拼图：多篇笔记复用同款粉紫色引用卡版式，集中炒作西安赛格事件「水军洗白」说法。",
+}
+
+
+def resolve_clue_module(raw: dict) -> str:
+    explicit = str(raw.get("module") or "").strip()
+    if explicit in VALID_MODULES:
+        return explicit
+    cid = str(raw.get("id") or "").strip()
+    if cid in INITIAL_RISK_MAIN_IDS:
+        return MODULE_RISK_MAIN
+    if cid in INITIAL_OVERSEAS_IDS:
+        return MODULE_OVERSEAS
+    return MODULE_ARCHIVE
+
+
+def derive_scale_brief(raw: dict, clue: dict) -> tuple[str, str]:
+    explicit = str(raw.get("scaleBrief") or "").strip()
+    if explicit:
+        detail = str(raw.get("scaleDetail") or explicit).strip()
+        return explicit, detail
+    cid = str(clue.get("id") or "").strip()
+    if cid in INITIAL_SCALE_BRIEFS:
+        return INITIAL_SCALE_BRIEFS[cid]
+    if resolve_clue_module(raw) != MODULE_RISK_MAIN:
+        return "", ""
+    n_links = len(clue.get("links") or [])
+    n_imgs = len(clue.get("images") or [])
+    parts = []
+    if n_links:
+        parts.append(f"{n_links} 条样本")
+    if n_imgs:
+        parts.append(f"{n_imgs} 张配图")
+    brief = " · ".join(parts)
+    return brief, brief
+
+
+def strip_pending_status_text(text: str) -> str:
+    t = str(text or "")
+    if not t:
+        return ""
+    t = re.sub(r"[，,；;。]?\s*(?:状态保持|状态为|列为)?待站内回查[。；，]?", "。", t)
+    t = re.sub(r"\s*discoveredAt\s+[^。；]+。?", "", t)
+    t = re.sub(r"^[。，；;\s]+", "", t)
+    t = re.sub(r"[，；;]+。", "。", t)
+    t = re.sub(r"。{2,}", "。", t)
+    return t.strip()
+
+
+def build_public_clue(raw: dict, clue: dict) -> dict:
+    pub = {
+        k: v
+        for k, v in clue.items()
+        if k not in ("status", "domestic", "nature", "domesticDetail")
+    }
+    pub["module"] = resolve_clue_module(raw)
+    sb, sd = derive_scale_brief(raw, clue)
+    if sb:
+        pub["scaleBrief"] = sb
+    if sd:
+        pub["scaleDetail"] = sd
+    explicit_dek = str(raw.get("dekBrief") or "").strip()
+    if explicit_dek:
+        pub["dekBrief"] = explicit_dek
+    elif clue.get("id") in INITIAL_DEK_BRIEFS:
+        pub["dekBrief"] = INITIAL_DEK_BRIEFS[clue["id"]]
+    if pub.get("summary"):
+        pub["summary"] = strip_pending_status_text(pub["summary"])
+    if pub.get("history"):
+        cleaned_hist = []
+        for h in pub["history"]:
+            ht = strip_pending_status_text(h.get("text") or "")
+            if ht:
+                cleaned_hist.append({"time": h.get("time") or "", "text": ht})
+        pub["history"] = cleaned_hist
+    return pub
 RISK_TAGS = ROOT / "risk-tags.json"
 CLOUDBASE_CONFIG = ROOT / "cloudbase-config.json"
 PUBLIC_CLOUDBASE_KEYS = {"envId", "region", "accessKey"}
@@ -2055,14 +2163,42 @@ def main():
 
     cloudbase_web = load_cloudbase_web_config()
 
+    raw_by_id = {c["id"]: c for c in raw_clues}
+    public_clues = [build_public_clue(raw_by_id.get(c["id"], {}), c) for c in clues]
+    public_meta = dict(meta)
+    public_meta["archiveCount"] = len(clues)
+
     html = TEMPLATE.read_text(encoding="utf-8")
     html = html.replace("__SEAL_URI__", "media/logo-twin-gaze.svg")
     html = html.replace("__CLOUDBASE_CONFIG__", cloudbase_config_js(cloudbase_web))
     html = html.replace("__IMAGES__", json.dumps(images, ensure_ascii=False))
-    html = html.replace("__CLUES__", json.dumps(clues, ensure_ascii=False))
+    html = html.replace("__CLUES__", json.dumps(public_clues, ensure_ascii=False))
     platforms = ensure_missing_platform_marks(platforms)
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
-    html = html.replace("__META__", json.dumps(meta, ensure_ascii=False))
+    html = html.replace("__META__", json.dumps(public_meta, ensure_ascii=False))
+
+    archive_clues = [
+        {
+            "id": c["id"],
+            "title": c.get("title") or "",
+            "path": c.get("path") or "outbound",
+            "foundPlatform": c.get("foundPlatform") or "",
+            "lookupPlatform": c.get("lookupPlatform") or "",
+            "foundAt": c.get("foundAt") or "",
+            "account": c.get("account") or "",
+            "quote": c.get("quote") or "",
+            "domainTags": list(c.get("domainTags") or []),
+            "riskPoints": list(c.get("riskPoints") or []),
+            "thumb": images.get((c.get("images") or [""])[0], "") if c.get("images") else "",
+            "imageCount": len(c.get("images") or []),
+        }
+        for c in public_clues
+    ]
+    archive_html = ARCHIVE_TEMPLATE.read_text(encoding="utf-8")
+    archive_html = archive_html.replace("__SEAL_URI__", "media/logo-twin-gaze.svg")
+    archive_html = archive_html.replace("__ARCHIVE_CLUES__", json.dumps(archive_clues, ensure_ascii=False))
+    archive_html = archive_html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
+    archive_html = archive_html.replace("__META__", json.dumps(public_meta, ensure_ascii=False))
 
     for bad in FORBIDDEN:
         if bad in html:
@@ -2162,7 +2298,16 @@ def main():
     if "risk-filter-note" in html:
         raise SystemExit("构建产物不应再含 risk-filter-note")
 
+    for forbidden_ui in ("待站内回查", "观察位"):
+        if forbidden_ui in html:
+            raise SystemExit(f"index.html 不得再出现「{forbidden_ui}」")
+        if forbidden_ui in archive_html:
+            raise SystemExit(f"archive.html 不得再出现「{forbidden_ui}」")
+    if "档案" in tpl or "档案" in ARCHIVE_TEMPLATE.read_text(encoding="utf-8"):
+        raise SystemExit("模板文案不得出现「档案」")
+
     OUT.write_text(html, encoding="utf-8")
+    ARCHIVE_OUT.write_text(archive_html, encoding="utf-8")
 
     manifest = {
         "revision": revision,
@@ -2219,6 +2364,7 @@ def main():
     media_bytes = sum(f.stat().st_size for f in MEDIA.glob("*") if f.is_file())
     lines = [
         f"wrote {OUT} ({html_kb:.1f} KB)",
+        f"wrote {ARCHIVE_OUT} ({ARCHIVE_OUT.stat().st_size / 1024:.1f} KB, {len(archive_clues)} clues)",
         f"wrote {manifest_path} (revision {revision})",
         f"wrote {LEDGER} ({len(clues)} clues, supplements {sum(1 for c in clues if c.get('supplementedAt'))})",
         f"preserved published pictures without source archive: {preserved_from_published}",

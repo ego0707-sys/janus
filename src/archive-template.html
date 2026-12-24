@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>历史存档 — 红孩子</title>
+  <link rel="icon" href="__SEAL_URI__" type="image/svg+xml" />
+  <link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
+  <style>
+    @font-face { font-family: "Black Ops One"; src: url("fonts/BlackOpsOne-Regular.woff2") format("woff2"); font-display: block; }
+    @font-face { font-family: "ZCOOL XiaoWei"; src: url("fonts/ZCOOLXiaoWei-Regular.woff2") format("woff2"); font-display: block; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #EEF0F2;
+      color: #12141A;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #1A3A5C; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 88px 120px; }
+    header.mast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 0 28px;
+      border-bottom: 1px solid rgba(78, 91, 104, 0.48);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 18px; color: #12141A; text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .seal { width: 72px; height: 72px; flex: 0 0 72px; display: block; }
+    .brand-lockup { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .wordmark { font-family: "Black Ops One", sans-serif; font-size: 32px; line-height: 1; letter-spacing: 0.08em; color: #141414; }
+    .brand-sub { font-family: "ZCOOL XiaoWei", "PingFang SC", serif; font-size: 20px; line-height: 1.1; letter-spacing: 0.14em; color: #E11D2E; padding-left: 0.14em; }
+    .mast-end { display: flex; align-items: center; gap: 24px; flex: 0 0 auto; }
+    .updated { font-size: 13px; color: #6f7379; text-align: right; line-height: 1.45; }
+    .updated b { display: block; font-weight: 600; color: #12141A; font-size: 14px; }
+    .archive-pill { font-size: 13px; color: #4E5B68; font-weight: 600; white-space: nowrap; }
+    .back-home { font-size: 15px; color: #1A3A5C; white-space: nowrap; }
+    nav.site-nav { display: flex; align-items: center; gap: 28px; padding: 18px 0 0; }
+    nav.site-nav a { font-size: 15px; color: #6f7379; padding: 6px 0 10px; border-bottom: 1px solid transparent; transition: color 0.15s ease; }
+    nav.site-nav a:hover { color: #12141A; text-decoration: none; }
+    .archive-head { margin-top: 32px; padding-bottom: 20px; border-bottom: 1px solid rgba(18, 20, 26, 0.10); }
+    .archive-kicker { font-size: 12px; letter-spacing: 0.12em; color: #4E5B68; font-weight: 600; }
+    .archive-title { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #12141A; }
+    .archive-note { margin-top: 10px; font-size: 14px; color: #52565c; line-height: 1.6; }
+    .toolbar { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .search {
+      width: 100%; height: 48px; padding: 0 18px;
+      border: 1px solid rgba(18, 20, 26, 0.08); border-radius: 10px;
+      background: #F8F9FA; color: #12141A; font-size: 15px; outline: none;
+    }
+    .search:focus { border-color: rgba(78, 91, 104, 0.45); }
+    .type-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13px; color: #6f7379; }
+    .type-btn {
+      border: 0; background: none; color: #52565c; font-size: 13px; cursor: pointer;
+      padding: 4px 0; border-bottom: 1px solid transparent;
+    }
+    .type-btn.is-on { color: #12141A; font-weight: 600; border-bottom-color: #4E5B68; }
+    .type-btn .cnt { margin-left: 4px; color: #8f9399; font-weight: 400; }
+    .risk-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .risk-filter {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(18, 20, 26, 0.10); border-radius: 980px;
+      background: #F8F9FA; color: #52565c; font-size: 12px; padding: 6px 12px;
+      cursor: pointer; line-height: 1;
+    }
+    .risk-filter.is-on { background: #12141A; border-color: #12141A; color: #F8F9FA; }
+    .risk-filter.is-on .cnt { color: rgba(248, 249, 250, 0.72); }
+    .risk-filter .cnt { color: #8f9399; }
+    .list { margin-top: 20px; border-top: 1px solid rgba(18, 20, 26, 0.08); }
+    .row {
+      display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px;
+      padding: 32px 0; border-bottom: 1px solid rgba(18, 20, 26, 0.08);
+      color: inherit; text-decoration: none;
+    }
+    .row:hover { text-decoration: none; }
+    .row:hover .row-title { color: #1A3A5C; }
+    .thumb-wrap { position: relative; width: 220px; }
+    .thumb {
+      width: 220px; height: 220px; object-fit: cover; object-position: top;
+      border-radius: 12px; background: #e1e5e9; display: block;
+      border: 1px solid rgba(18, 20, 26, 0.06);
+    }
+    .thumb-empty { display: flex; align-items: center; justify-content: center; background: #e1e5e9; }
+    .thumb-ph { width: 64px; height: 64px; opacity: 0.45; }
+    .more {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(11, 26, 43, 0.78); color: #F8F9FA;
+      font-size: 12px; border-radius: 980px; padding: 3px 8px;
+    }
+    .row-idline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-id { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; color: #6f7379; letter-spacing: 0.04em; }
+    .risk-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    .risk-badge {
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.04em; line-height: 1; padding: 4px 8px; border-radius: 4px;
+      color: #1A3A5C; background: #EEF2F6; border: 1px solid rgba(26, 58, 92, 0.18);
+    }
+    .risk-badge-review { color: #46525e; background: #e4e6e9; border-color: rgba(78, 91, 104, 0.28); }
+    .row-title { margin-top: 10px; font-size: 22px; font-weight: 600; line-height: 1.38; color: #12141A; }
+    .row-line { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; font-size: 15px; color: #32363c; line-height: 1.5; }
+    .row-line .sep { color: #acb0b5; margin: 0 12px; }
+    .row-line .lbl { color: #6f7379; font-size: 13px; margin-right: 6px; }
+    .row-line .arrow { color: #8f9399; margin: 0 10px; }
+    .plat { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+    .plat svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; overflow: visible; }
+    .plat svg.mark-xhs { width: 20px; height: 20px; flex-basis: 20px; }
+    .plat-sep { color: #6f7379; margin: 0 3px; }
+    .row-risk { margin-top: 12px; display: flex; align-items: baseline; gap: 10px; }
+    .row-risk .k { font-size: 12px; color: #6f7379; letter-spacing: 0.04em; flex: 0 0 auto; }
+    .risk-point {
+      display: inline-flex; align-items: center; font-size: 12px; letter-spacing: 0.04em;
+      line-height: 1.35; padding: 3px 8px; border-radius: 4px;
+      color: #1A3A5C; background: #F8F9FA; border: 1px solid rgba(26, 58, 92, 0.20);
+    }
+    .empty { padding: 64px 0; text-align: center; color: #6f7379; font-size: 15px; }
+    .pager { margin-top: 32px; display: flex; justify-content: center; }
+    .load-more {
+      border: 1px solid rgba(78, 91, 104, 0.35); background: #F8F9FA; color: #32363c;
+      font-size: 14px; padding: 10px 28px; border-radius: 980px; cursor: pointer;
+    }
+    .load-more:hover { border-color: #4E5B68; color: #12141A; }
+    @media (max-width: 960px) {
+      .wrap { padding: 0 32px 80px; }
+      .row { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; }
+      .thumb-wrap, .thumb { width: 160px; height: 160px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 18px 64px; }
+      header.mast { flex-wrap: wrap; padding: 24px 0 18px; }
+      .seal { width: 52px; height: 52px; flex-basis: 52px; }
+      .wordmark { font-size: 24px; }
+      .brand-sub { font-size: 16px; }
+      nav.site-nav { gap: 18px; overflow-x: auto; }
+      .row { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+      .thumb-wrap, .thumb { width: 100%; height: 220px; }
+      .row-title { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <script>
+    const ARCHIVE_CLUES = __ARCHIVE_CLUES__;
+    const PLATFORMS = __PLATFORMS__;
+    const META = __META__;
+    const DOMAIN_TAGS = ["涉政","涉军","涉警","历史虚无主义","未成年人网络保护","性别对立","“饭圈”乱象","网络暴力","隐私开盒·PII","AI应用乱象","网络谣言和虚假信息","淫秽色情和低俗信息","宣扬邪教和封建迷信","恶意挑动负面情绪","LGBT","涉稳","涉外","民族宗教","美化纳粹主义","不婚不育","反婚反育"];
+    const UNTAGGED = "untagged";
+    const PAGE_SIZE = 40;
+
+    let query = "";
+    let composing = false;
+    let typeFilter = "all";
+    let riskFilter = "all";
+    let shownLimit = PAGE_SIZE;
+
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function matchPlatform(name) {
+      const lower = String(name || "").toLowerCase();
+      let best = null, bestLen = -1;
+      for (const p of PLATFORMS) {
+        for (const k of p.keys) {
+          const key = k.toLowerCase();
+          const hit = key.length <= 1
+            ? (lower === key || lower.startsWith(key + " ") || lower.startsWith(key + "·") || lower.startsWith(key + " ·"))
+            : (lower === key || lower.includes(key));
+          if (hit && key.length > bestLen) { best = p; bestLen = key.length; }
+        }
+      }
+      return best;
+    }
+
+    function platOne(name) {
+      const p = matchPlatform(name);
+      if (!p) return esc(name);
+      return '<span class="plat">' + p.svg + '<span class="plat-name">' + esc(name) + '</span></span>';
+    }
+
+    function plat(name) {
+      const parts = String(name || "").split(/[、,，/]/).map((s) => s.trim()).filter(Boolean);
+      if (parts.length > 1) return parts.map(platOne).join('<span class="plat-sep">、</span>');
+      return platOne(name);
+    }
+
+    function matchesType(c) {
+      if (typeFilter === "all") return true;
+      const isDom = c.path === "domestic";
+      return typeFilter === "domestic" ? isDom : !isDom;
+    }
+
+    function matchesRisk(c) {
+      if (riskFilter === "all") return true;
+      const tags = c.domainTags || [];
+      if (riskFilter === UNTAGGED) return tags.length === 0;
+      return tags.includes(riskFilter);
+    }
+
+    function matchesQuery(c) {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      const blob = [c.id, c.title, c.foundPlatform, c.lookupPlatform, c.foundAt, c.account, c.quote]
+        .concat(c.domainTags || []).concat(c.riskPoints || []).join(" ").toLowerCase();
+      return q.split(/\s+/).every((w) => blob.includes(w));
+    }
+
+    function filtered() {
+      return ARCHIVE_CLUES.filter((c) => matchesType(c) && matchesRisk(c) && matchesQuery(c));
+    }
+
+    function riskBadges(c) {
+      const tags = c.domainTags || [];
+      if (!tags.length) return '<div class="risk-badges"><span class="risk-badge risk-badge-review">人工复核</span></div>';
+      return '<div class="risk-badges">' + tags.map((t) => '<span class="risk-badge">' + esc(t) + '</span>').join("") + '</div>';
+    }
+
+    function renderRows() {
+      const rows = filtered();
+      const total = rows.length;
+      const slice = rows.slice(0, shownLimit);
+      const countEl = document.getElementById("archive-shown-count");
+      if (countEl) countEl.textContent = "共 " + total + " 条历史线索";
+      const listEl = document.getElementById("archive-list");
+      const pagerEl = document.getElementById("archive-pager");
+      if (!slice.length) {
+        listEl.innerHTML = '<div class="empty">没有匹配的历史线索</div>';
+        pagerEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = slice.map((c) => {
+        const isDom = c.path === "domestic";
+        const thumb = c.thumb
+          ? '<img class="thumb" src="' + esc(c.thumb) + '" alt="' + esc(c.title) + '" loading="lazy" decoding="async" />'
+          : '<div class="thumb thumb-empty" aria-hidden="true"><img class="thumb-ph" src="media/list-placeholder.png" alt="" loading="lazy" decoding="async" /></div>';
+        const more = c.imageCount > 1 ? '<span class="more">+' + (c.imageCount - 1) + '</span>' : "";
+        const line = isDom
+          ? plat(c.foundPlatform) + '<span class="sep">·</span><span>' + esc(c.foundAt) + '</span>'
+          : '<span class="lbl">境外来源</span>' + plat(c.foundPlatform) + '<span class="arrow">→</span><span class="lbl">境内痕迹</span>' + plat(c.lookupPlatform) + '<span class="sep">·</span><span>' + esc(c.foundAt) + '</span>';
+        const rp = (c.riskPoints || []).map((p) => '<span class="risk-point">' + esc(p) + '</span>').join("");
+        return '<a class="row" href="index.html#' + encodeURIComponent(c.id) + '">' +
+          '<div class="thumb-wrap">' + thumb + more + '</div>' +
+          '<div>' +
+            '<div class="row-idline"><div class="row-id">' + esc(c.id) + '</div>' + riskBadges(c) + '</div>' +
+            '<div class="row-title">' + esc(c.title) + '</div>' +
+            '<div class="row-line">' + line + '</div>' +
+            '<div class="row-risk"><span class="k">风险点</span>' + rp + '</div>' +
+          '</div></a>';
+      }).join("");
+      if (total > shownLimit) {
+        pagerEl.innerHTML = '<button type="button" class="load-more" id="load-more-btn">加载更多（已显示 ' + slice.length + ' / ' + total + ' 条）</button>';
+        document.getElementById("load-more-btn").addEventListener("click", () => {
+          shownLimit += PAGE_SIZE;
+          renderRows();
+        });
+      } else {
+        pagerEl.innerHTML = "";
+      }
+    }
+
+    function renderChrome() {
+      const domN = ARCHIVE_CLUES.filter((c) => c.path === "domestic").length;
+      const outN = ARCHIVE_CLUES.length - domN;
+      const rCounts = { all: ARCHIVE_CLUES.length, untagged: 0 };
+      for (const t of DOMAIN_TAGS) rCounts[t] = 0;
+      for (const c of ARCHIVE_CLUES) {
+        const tags = c.domainTags || [];
+        if (!tags.length) rCounts.untagged++;
+        for (const t of tags) if (t in rCounts) rCounts[t]++;
+      }
+      const filterButtons = [
+        '<button type="button" class="risk-filter is-on" data-risk="all">全部<span class="cnt">' + rCounts.all + '</span></button>'
+      ].concat(DOMAIN_TAGS.map((t) =>
+        '<button type="button" class="risk-filter" data-risk="' + esc(t) + '">' + esc(t) + '<span class="cnt">' + rCounts[t] + '</span></button>'
+      )).concat([
+        '<button type="button" class="risk-filter" data-risk="untagged">人工复核<span class="cnt">' + rCounts.untagged + '</span></button>'
+      ]).join("");
+
+      document.getElementById("app").innerHTML =
+        '<header class="mast">' +
+          '<a class="brand" href="index.html" aria-label="红孩子">' +
+            '<img class="seal" src="__SEAL_URI__" alt="" />' +
+            '<span class="brand-lockup"><span class="wordmark">JANUS</span><span class="brand-sub">红孩子</span></span>' +
+          '</a>' +
+          '<div class="mast-end">' +
+            '<div class="updated"><b id="archive-shown-count">共 ' + ARCHIVE_CLUES.length + ' 条历史线索</b>只读历史存档</div>' +
+            '<span class="archive-pill">历史存档 (' + ARCHIVE_CLUES.length + ')</span>' +
+            '<a class="back-home" href="index.html">返回首页</a>' +
+          '</div>' +
+        '</header>' +
+        '<nav class="site-nav" aria-label="栏目">' +
+          '<a href="index.html">线索目录</a>' +
+          '<a href="index.html#share">经验分享</a>' +
+          '<a href="index.html#expand">线索扩线</a>' +
+          '<a href="index.html#topics">专题监测</a>' +
+        '</nav>' +
+        '<section class="archive-head">' +
+          '<p class="archive-kicker">只读存档</p>' +
+          '<h1 class="archive-title">历史存档</h1>' +
+          '<p class="archive-note">此处为 2026 年 12 月 24 日前冻结的历史线索只读存档，共 ' + ARCHIVE_CLUES.length + ' 条，原有链接均保持有效。</p>' +
+        '</section>' +
+        '<div class="toolbar">' +
+          '<input class="search" id="archive-search" type="search" placeholder="搜索历史编号、标题、原句、账号或标签" autocomplete="off" />' +
+          '<div class="type-filters" id="type-filters">' +
+            '<span>来源类型</span>' +
+            '<button type="button" class="type-btn is-on" data-type="all">全部<span class="cnt">' + ARCHIVE_CLUES.length + '</span></button>' +
+            '<button type="button" class="type-btn" data-type="outbound">境外<span class="cnt">' + outN + '</span></button>' +
+            '<button type="button" class="type-btn" data-type="domestic">境内<span class="cnt">' + domN + '</span></button>' +
+          '</div>' +
+          '<div class="risk-filters" id="risk-filters">' + filterButtons + '</div>' +
+        '</div>' +
+        '<div class="list" id="archive-list"></div>' +
+        '<div class="pager" id="archive-pager"></div>';
+
+      const input = document.getElementById("archive-search");
+      input.addEventListener("compositionstart", () => { composing = true; });
+      input.addEventListener("compositionend", (e) => { composing = false; query = e.target.value; shownLimit = PAGE_SIZE; renderRows(); });
+      input.addEventListener("input", (e) => { if (composing || e.isComposing) return; query = e.target.value; shownLimit = PAGE_SIZE; renderRows(); });
+
+      document.getElementById("type-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-type]");
+        if (!btn) return;
+        typeFilter = btn.getAttribute("data-type");
+        shownLimit = PAGE_SIZE;
+        document.querySelectorAll("#type-filters .type-btn").forEach((b) => b.classList.toggle("is-on", b === btn));
+        renderRows();
+      });
+
+      document.getElementById("risk-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-risk]");
+        if (!btn) return;
+        riskFilter = btn.getAttribute("data-risk");
+        shownLimit = PAGE_SIZE;
+        document.querySelectorAll("#risk-filters .risk-filter").forEach((b) => b.classList.toggle("is-on", b === btn));
+        renderRows();
+      });
+
+      renderRows();
+    }
+
+    renderChrome();
+  </script>
+</body>
+</html>
