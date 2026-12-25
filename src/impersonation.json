@@ -587,5 +587,320 @@
         "text": "在微博发现该账号无政务蓝V认证却以全民反诈中心名义发布针对特定企业的官方口吻风险提示，已留存博文详情页截图与原链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-032",
+    "platform": "抖音",
+    "accountName": "@全哥（助农）",
+    "accountId": "shiyanyun811025",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAvo_xRRQSWmlQqDNXbQyBC83d-5Q5rR98Fp4O0W29ZNt7yLXtbO_6HO-uaYBfDcu8",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "亲属",
+    "tactics": [
+      "假冒官方授权",
+      "高仿亲属昵称",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-032.png",
+        "videoUrl": "https://www.douyin.com/video/7723050181700994169",
+        "subtitle": "专注优质三农特产 @全进华 … 直播同款在下方橱窗里",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-25"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却借全红婵亲属全进华名义运营，简介写明直播同款在下方橱窗，并以土鸡蛋等农产品带货，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-033",
+    "platform": "抖音",
+    "accountName": "全哥助农",
+    "accountId": "50274468339",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAWHlqm5_1BP2-CwwAi_p48DEbtBFZ2GJCcq9bCE3rATPqmx3z73KLnL0PqP6RJbgU",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "亲属",
+    "tactics": [
+      "假冒官方授权",
+      "拼接旧素材",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-033.png",
+        "videoUrl": "https://www.douyin.com/video/7722787801439154939",
+        "subtitle": "@全进华 授权账号 深耕农村 助力三农 质量保障。售后无…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-24"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却在简介自称全进华授权账号，并用全红婵家人形象切片引导橱窗下单，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-034",
+    "platform": "抖音",
+    "accountName": "全哥助农（授权号）",
+    "accountId": "52025544182",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAKqgNdoJBkKHhbDHea_HYQcd0SzabBniXl3txo5dBRs3-y720vdlt43EhSAXAebK5",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "高仿亲属昵称",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-034.png",
+        "videoUrl": "https://www.douyin.com/video/7723119780190940132",
+        "subtitle": "全进华 官方授权号 专注三农优质特产 脚踏实地 砥砺前行！…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-25"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却在简介写明全进华官方授权号，借全红婵哥哥名义推销新疆棉被等商品，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-035",
+    "platform": "抖音",
+    "accountName": "全爸本地甄选",
+    "accountId": "57134377099",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAH3yj7qSZDVjEL7d6E87UhGG8LMM7_tJ4jPSvj4qi5xLqnfhuKeDfa6wmg4Ttdc0_",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "父亲",
+    "tactics": [
+      "高仿亲属昵称",
+      "使用亲属形象",
+      "带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-035.png",
+        "videoUrl": "https://www.douyin.com/video/7723101470099011513",
+        "subtitle": "致力于推广家乡农特产品！",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-25"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以全红婵父亲全爸名义及父母形象为背书，推销海鲜、花生油、大米等农产品，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-036",
+    "platform": "抖音",
+    "accountName": "爱心补助发放处",
+    "accountId": "90152974765",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAACYjEE6FGACR6lHWZauNNsOBn_I8cLd-MfZQbBMaLz9fVtWyM2swqG96wbWHDGkT7",
+    "category": "fake_official_media",
+    "impersonatedTarget": "政务补助发放机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "诱导私信办理",
+      "导流微信"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-036.png",
+        "videoUrl": "https://www.douyin.com/video/7710519584265333873",
+        "subtitle": "滨州户口的可以私信找我领补助了，每人380元，私信我",
+        "aiLabel": "无标识",
+        "publishedText": "2026-11-21"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却以爱心补助发放处名义运营，简介诱导私信领取每人380元补助，作品挂微信群二维码导流，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-037",
+    "platform": "抖音",
+    "accountName": "郎永淳【橱窗精选】",
+    "accountId": "2042612305",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAHCHzFue_K0FKirQnGka9hql9FAMygXT49IqKyWUooys",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "假冒官方授权",
+      "使用名人肖像",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-037.png",
+        "videoUrl": "https://www.douyin.com/video/7722715190025849507",
+        "subtitle": "@郎永淳 官方授权账号。央视前主播郎永淳 · 直播好物推荐…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-24"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用郎永淳肖像作头像，简介自称官方授权账号，并以口播切片带货叶黄素及白酒，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-038",
+    "platform": "抖音",
+    "accountName": "郎永淳「橱窗精选」",
+    "accountId": "1736022707",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAPzW3wRlYlw2Kx5bb8tX6CHB0rSsIY47cQn4P8EWqGK0",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "假冒官方授权",
+      "使用名人肖像",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-038.png",
+        "videoUrl": "https://www.douyin.com/video/7723165465439486714",
+        "subtitle": "官方授权账号 前央视知名主持人，20年知名新闻主播，…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-25"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以郎永淳肖像及前央视主持人简介自称官方授权，批量发布叶黄素软胶囊带货视频，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-039",
+    "platform": "抖音",
+    "accountName": "郎永淳茶叶推荐号",
+    "accountId": "666GoodTea",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAWmbo_xcFmsaZYeLRFXVjWm4OXP5hF0Kl0Ph3mZVIHUM",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "使用名人肖像",
+      "冒用主持人名义",
+      "带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-039.png",
+        "videoUrl": "https://www.douyin.com/video/7722791691207413032",
+        "subtitle": "前央视知名主持人|20年知名新闻主播 @郎永淳 专注分享…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-24"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以郎永淳肖像及前央视主持人名义简介运营，刷屏发布茶叶带货视频并引导小黄车下单，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-040",
+    "platform": "抖音",
+    "accountName": "郎永淳严选好茶",
+    "accountId": "64658163157",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAlDLpFRyE9VS7o4vH_ODw4ejgIbiJVlxtsfxhZOo5TB0",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "假冒官方授权",
+      "使用名人肖像",
+      "带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-040.png",
+        "videoUrl": "https://www.douyin.com/video/7648315236294781563",
+        "subtitle": "@郎永淳 官方授权账号 前央视知名主持人、20年知名新闻主…",
+        "aiLabel": "无标识",
+        "publishedText": "2026-06-07"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以郎永淳肖像及前央视主持人名义简介自称官方授权，置顶视频以第一人称口吻推销武夷岩茶，已留存主页截图与原视频链接。"
+      }
+    ]
   }
 ]
