@@ -2662,9 +2662,9 @@
     .site-top-a .main-inner { height: 86px; gap: 0; }
     .site-top-a .main-inner > .brand { gap: 14px; align-items: center; flex: 0 0 auto; margin-right: 48px; }
     .site-top-a .main-inner > .brand .seal { width: 58px !important; height: 58px !important; flex: 0 0 58px !important; }
-    .site-top-a .main-inner > .brand .lockup { gap: 6px; }
-    .site-top-a .main-inner > .brand .wordmark { font-size: 24px !important; line-height: 0.9; letter-spacing: 0.06em; }
-    .site-top-a .main-inner > .brand .brand-sub { font-size: 14px !important; margin: 0; letter-spacing: 0.12em; }
+    .site-top-a .main-inner > .brand .lockup { gap: 0; border-left: 1px solid #b4bdc8; padding: 0 0 0 16px; }
+    .site-top-a .main-inner > .brand .wordmark { font-size: 26px !important; line-height: 0.84; letter-spacing: 0.065em; padding-left: 0.065em; color: #1b2430; }
+    .site-top-a .main-inner > .brand .brand-sub { font-family: "Ma Shan Zheng", serif; font-weight: 400; font-size: 21px !important; line-height: 1; letter-spacing: 0.18em; padding-left: 0.18em; color: #9E1B1B; margin: 4px 0 0; border-top: 1px solid #c8d0d9; padding-top: 4px; }
     .site-top-a .main-inner > .site-nav {
       display: flex; align-items: stretch; align-self: stretch; gap: 4px; margin: 0 !important; height: auto;
     }
@@ -2741,6 +2741,33 @@
       .site-top-a .logout-link, .site-top-a .login-link { padding: 0 8px; }
       .site-top-a .util-status { gap: 4px; }
     }
+
+    /* v2.1.3：方案 B 铭牌分栏锁标，「红孩子」改用内嵌马善政毛笔楷书三字子集。 */
+    @font-face {
+      font-family: "Ma Shan Zheng";
+      src: url("data:font/woff2;base64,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") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @media (max-width: 800px) {
+      .site-top-a .main-inner > .brand { gap: 10px !important; }
+      .site-top-a .main-inner > .brand .lockup { padding-left: 10px; }
+      .site-top-a .main-inner > .brand .wordmark {
+        font-size: 18px !important;
+        line-height: 0.84 !important;
+        letter-spacing: 0.065em !important;
+        padding-left: 0.065em;
+      }
+      .site-top-a .main-inner > .brand .brand-sub {
+        font-size: 15px !important;
+        letter-spacing: 0.16em !important;
+        padding-left: 0.16em;
+        margin-top: 3px !important;
+        padding-top: 3px;
+      }
+    }
+
 </style>
 </head>
 <body>

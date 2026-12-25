@@ -54,8 +54,8 @@ const CHECKS = [
   [".site-top-a .util-inner", "height", "36px"],
   [".site-top-a .main-inner", "height", "86px"],
   [".site-top-a .main-inner > .brand .seal", "height", "58px"],
-  [".site-top-a .main-inner > .brand .wordmark", "font-size", "24px"],
-  [".site-top-a .main-inner > .brand .brand-sub", "font-size", "14px"],
+  [".site-top-a .main-inner > .brand .wordmark", "font-size", "26px"],
+  [".site-top-a .main-inner > .brand .brand-sub", "font-size", "21px"],
   [".site-top-a .main-inner > .site-nav a", "font-size", "15.5px"],
   [".site-top .hdr-inner", "max-width", "1360px"],
   [".site-top .hdr-inner", "padding", "0 48px"],
@@ -89,3 +89,33 @@ for (const [name, html] of Object.entries(archives)) {
     else assert.match(html, /const ARCHIVE_CLUES = __ARCHIVE_CLUES__;/);
   });
 }
+
+
+function embeddedMashan(html) {
+  const m = html.match(/@font-face\s*\{\s*font-family:\s*"Ma Shan Zheng";\s*src:\s*url\("data:font\/woff2;base64,([A-Za-z0-9+/=]+)"\)/);
+  return m ? m[1] : null;
+}
+
+test("v2.1.3 B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned", () => {
+  const version = read("VERSION").trim();
+  assert.equal(version, "2.1.3");
+  const pages = { "src/template.html": main, "index.html": read("index.html"), ...archives };
+  const faces = [];
+  for (const [name, html] of Object.entries(pages)) {
+    assert.match(html, /border-left:\s*1px solid #b4bdc8/, name + ": plaque vertical rule");
+    assert.match(html, /border-top:\s*1px solid #c8d0d9/, name + ": plaque horizontal rule");
+    assert.match(html, /\.site-top-a \.main-inner > \.brand \.brand-sub \{[^}]*font-family:\s*"Ma Shan Zheng"/, name + ": brush subtitle family");
+    assert.match(html, /\.site-top-a \.main-inner > \.brand \.wordmark \{[^}]*color:\s*#1b2430/, name + ": JANUS color");
+    assert.match(html, /\.site-top-a \.main-inner > \.brand \.brand-sub \{[^}]*color:\s*#9E1B1B/, name + ": subtitle color");
+    assert.match(html, /\.site-top-a \.main-inner > \.brand \.brand-sub \{[^}]*letter-spacing:\s*0\.18em/, name + ": subtitle tracking");
+    const face = embeddedMashan(html);
+    assert.ok(face, name + ": embedded Ma Shan Zheng woff2");
+    assert.ok(face.length < 8000, name + ": subset stays small");
+    faces.push(face);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, name + ": no external font request");
+    const footer = name === "src/template.html" ? '<span class="site-version">v__SITE_VERSION__</span>' : '<span class="site-version">v' + version + '</span>';
+    assert.ok(html.includes(footer), name + ": footer version");
+    assert.match(html, /<span class="wordmark">JANUS<\/span>\s*<span class="brand-sub">红孩子<\/span>/, name + ": lockup keeps JANUS above 红孩子");
+  }
+  assert.ok(faces.every((f) => f === faces[0]), "embedded subset is identical across main site and archive");
+});
