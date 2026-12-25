@@ -378,5 +378,355 @@
         "text": "在抖音发现该账号发布AI 冒用全红婵本人画面吸粉引流视频，已留存播放页截图与原视频链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-012",
+    "platform": "抖音",
+    "accountName": "全哥（助农之路）",
+    "accountId": "1782410336",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAvne0oyqRFxsVxiyfkhrGUwJ863dIzwNKEPx0bBA8nqs",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "亲属",
+    "tactics": [
+      "拼接旧素材",
+      "假冒官方授权",
+      "使用亲属头像"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-012.png",
+        "videoUrl": "https://www.douyin.com/video/7573623683072972212",
+        "subtitle": "全妈成了全村最幸福的女人！蝉妈推荐果园散养五谷土鸡蛋",
+        "aiLabel": "无标识",
+        "publishedText": "2025-11-17"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却自称全进华官方授权号，拼接全红婵父母与哥哥画面推销土鸡蛋，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-013",
+    "platform": "抖音",
+    "accountName": "全爸全妈（甄选三农好物)",
+    "accountId": "60526737431",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAx5hYcYD-DfaZo18mX16FYzbqitwrZwqGSlK2zaaaTOk",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "父母",
+    "tactics": [
+      "高仿亲属昵称",
+      "拼接旧素材",
+      "使用亲属头像"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-013.png",
+        "videoUrl": "https://www.douyin.com/video/7689668791248516970",
+        "subtitle": "全爸一大早就来巡鸡场，给小鸡添上饲料，顺手捡拾新鲜的土鸡蛋。",
+        "aiLabel": "无标识",
+        "publishedText": "2026-09-26"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号直接以全爸全妈名义及头像运营三农带货号，拼接全红婵父亲喂鸡画面引流卖货，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-014",
+    "platform": "抖音",
+    "accountName": "全哥优选🐢🐢",
+    "accountId": "cy563379",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAaSrNPsws2Z6Vj6JpGyBsKkzoIceqM3-fMXz1t3s8IaLWvX-uPMDRjaIS37JK5WeW",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "拼接旧素材",
+      "使用亲属头像"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-014.png",
+        "videoUrl": "https://www.douyin.com/video/7467400537357552935",
+        "subtitle": "婵宝：还是自家养的鸡好吃，香！尝遍天下美食也不如妈妈的味道！",
+        "aiLabel": "无标识",
+        "publishedText": "2025-02-04"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却在简介自称全进华授权账号，拼接全红婵母亲画面并以婵宝口吻推销土鸡，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-015",
+    "platform": "抖音",
+    "accountName": "傻坏蛋于东来",
+    "accountId": "76101714692",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAExXurePKzDBx0rNKerHw77s0vrRGRzCtdtvIl2Hic9hA_lX_MFDWq0XcAPtLAEqe",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "于东来",
+    "impersonatedRelation": "本人",
+    "tactics": [
+      "高仿名人昵称",
+      "复制简介风格",
+      "无认证冒充本人"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-015.png",
+        "videoUrl": "https://www.douyin.com/video/7140896615363071239",
+        "subtitle": "分享一下抖音式美篇！……会议记录！🌹",
+        "aiLabel": "无标识",
+        "publishedText": "2022-09-08"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却与胖东来创始人于东来蓝V号同名，以第一人称发布企业理念与会议记录吸引粉丝12.8万，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-016",
+    "platform": "抖音",
+    "accountName": "惠民补贴",
+    "accountId": "63448481378",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA6SzgI-zXr3qISlggucEoc8b4hBcesppjgz7cWb4o5jI",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "使用官方风格徽标",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-016.png",
+        "videoUrl": "https://www.douyin.com/video/7501226706301488436",
+        "subtitle": "只要你有残疾证 无论一到四级 都可以领取 3000～4000元 的补助",
+        "aiLabel": "无标识",
+        "publishedText": "2025-05-06"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无政务认证却以惠民补贴名义及公益徽标头像运营，发布一至四级残疾证可领三四千元补助视频并在简介诱导私信办理，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-017",
+    "platform": "抖音",
+    "accountName": "惠民补贴领取",
+    "accountId": "57247787551",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAARRDUKX_EcnZklaTgW5-vDDSqf4oUMedqn_RAEC0DY2U",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "使用官方风格徽标",
+      "诱导私信联系"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-017.png",
+        "videoUrl": "https://www.douyin.com/video/7508031292325350694",
+        "subtitle": "有残疾证的注意了 无论一到四级 都可以领取 每月3000～4000元",
+        "aiLabel": "无标识",
+        "publishedText": "2025-05-24"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以惠民补贴领取名义发布虚假残疾证高额月度补助信息并诱导联系，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-018",
+    "platform": "抖音",
+    "accountName": "胡老东方智慧",
+    "accountId": "45513190484",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAQ-kwSBDa0__vj7fZGPJX7vmK2uFVzPovJz-aDKhzbTTsx-dQfTBOIp5zmwMnVH5X",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "胡维勤",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "简介自称专家本人",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-018.png",
+        "videoUrl": "https://www.douyin.com/video/7554356309101907238",
+        "subtitle": "养生四句话，轻松活百岁。基本吃素 胡维勤 专注健康生活方式",
+        "aiLabel": "视频内容由AI生成，请理性对待 甄别真伪",
+        "publishedText": "2025-09-27"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无医师认证却在简介自称胡维勤，发布 AI 合成胡维勤养生口播视频吸粉引流，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-019",
+    "platform": "哔哩哔哩",
+    "accountName": "师父倪海厦",
+    "accountId": "3493128180861721",
+    "homepageUrl": "https://space.bilibili.com/3493128180861721",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人",
+    "tactics": [
+      "高仿已故名医昵称",
+      "使用本人头像",
+      "包月充电与私信引流"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-019.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1RqCNzeEW5",
+        "subtitle": "倪海厦：血管硬化不用慌！它是厨房里的“天然阿司匹林”！每天两勺，软化血管，血栓见你绕道走！",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-06"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号无官方认证却以师父倪海厦名义及本人头像运营，持续发布冒充已故中医倪海厦的养生视频并开通包月充电及私信引流（粉丝35.5万），已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-020",
+    "platform": "哔哩哔哩",
+    "accountName": "倪海厦真传养生",
+    "accountId": "3706989578291496",
+    "homepageUrl": "https://space.bilibili.com/3706989578291496",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "高仿名医昵称与头像",
+      "包月充电与私信引流"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-020.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1sjUszEE12",
+        "subtitle": "倪海厦：明朝152岁采花大盗的“锁阳术”，不吃药、不花钱，只靠这4个「不雅」动作强壮五脏！",
+        "aiLabel": "可能含AI生成内容",
+        "publishedText": "2026-12-22"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号无官方认证却使用倪海厦头像与名义，发布带平台AI提示的冒充倪海厦口吻低俗养生视频并开通充电与私信引流，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-021",
+    "platform": "哔哩哔哩",
+    "accountName": "锦颐正能量",
+    "accountId": "40423689",
+    "homepageUrl": "https://space.bilibili.com/40423689",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人拟声",
+    "tactics": [
+      "AI 合成拟声",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-021.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1oLiKBAEbM",
+        "subtitle": "倪海廈：辦法很土，但「補氣血」是真的快，冬天再也沒有凍手凍腳了！",
+        "aiLabel": "作者声明：该视频使用人工智能合成技术",
+        "publishedText": "2025-12-31"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号使用人工智能合成技术冒充已故中医倪海厦发布系列养生视频吸粉并开通充电变现，已留存播放页截图与原视频链接。"
+      }
+    ]
   }
 ]

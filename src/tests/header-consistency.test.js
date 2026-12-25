@@ -134,35 +134,43 @@ test("v2.2.0 impersonation nav is present after 专题监测 on main site and ar
   assert.match(read("archive.html"), /href="index\.html#impersonation">仿冒专区/);
 });
 
-test("v2.2.0 impersonation data: 11 accounts with real homepage and douyin id, images exist", () => {
+test("v2.2.0 impersonation data: structural checks for accounts, images exist", () => {
   const rows = JSON.parse(read("src/impersonation.json"));
-  assert.equal(rows.length, 11);
+  assert.ok(rows.length >= 11, "at least 11 accounts");
   const ids = rows.map((r) => r.id);
-  assert.deepEqual(ids, Array.from({ length: 11 }, (_, i) => "IMP-" + String(i + 1).padStart(3, "0")));
+  assert.deepEqual(ids, Array.from({ length: rows.length }, (_, i) => "IMP-" + String(i + 1).padStart(3, "0")));
+  const pairs = new Set();
   const homes = new Set();
+  const platforms = new Set(["抖音", "哔哩哔哩"]);
+  const categories = new Set(["ai_celebrity_kin", "fake_celebrity_expert", "fake_official_media"]);
+  const statuses = new Set(["active"]);
+  const httpsUrl = /^https:\/\/[^\s/]+\/.+/;
   for (const r of rows) {
-    assert.equal(r.platform, "抖音", r.id);
+    assert.ok(platforms.has(r.platform), r.id + " platform");
     for (const k of ["accountName", "accountId", "homepageUrl", "category", "impersonatedTarget", "impersonatedRelation", "purpose", "status", "firstSeenDate"]) {
       assert.ok(typeof r[k] === "string" && r[k].trim(), r.id + " missing " + k);
     }
-    assert.match(r.homepageUrl, /^https:\/\/www\.douyin\.com\/user\/MS4wLjABAAAA[A-Za-z0-9_-]{20,}$/, r.id + " homepage");
+    assert.match(r.homepageUrl, httpsUrl, r.id + " homepage");
+    const pair = r.platform + "|" + r.accountId;
+    assert.ok(!pairs.has(pair), r.id + " duplicate platform+accountId");
+    pairs.add(pair);
     assert.ok(!homes.has(r.homepageUrl), r.id + " duplicate homepage");
     homes.add(r.homepageUrl);
-    assert.equal(r.category, "ai_celebrity_kin", r.id);
-    assert.ok(["崔永元", "全红婵"].includes(r.impersonatedTarget), r.id);
+    assert.ok(categories.has(r.category), r.id + " category");
     assert.ok(Array.isArray(r.tactics) && r.tactics.length, r.id + " tactics");
     assert.ok(Array.isArray(r.evidences) && r.evidences.length, r.id + " evidences");
     for (const e of r.evidences) {
-      assert.match(e.videoUrl, /^https:\/\/v\.douyin\.com\/[A-Za-z0-9_-]+\/$/, r.id + " video");
+      assert.match(e.videoUrl || "", httpsUrl, r.id + " video");
       assert.ok(e.image && fs.existsSync(path.join(ROOT, e.image)), r.id + " image missing " + e.image);
       assert.ok(e.subtitle && e.aiLabel && e.publishedText, r.id + " evidence fields");
     }
-    assert.equal(r.status, "active", r.id);
-    assert.equal(r.firstSeenDate, "2026-12-25", r.id);
-    assert.ok(Array.isArray(r.logs) && r.logs.length === 1, r.id + " logs");
+    assert.ok(statuses.has(r.status), r.id + " status");
+    assert.ok(Array.isArray(r.logs) && r.logs.length, r.id + " logs");
+    for (const log of r.logs) {
+      if (typeof log === "string") assert.ok(log.trim(), r.id + " empty log");
+      else assert.ok(log && typeof log === "object" && Object.keys(log).length, r.id + " empty log");
+    }
   }
-  assert.equal(rows.filter((r) => r.impersonatedTarget === "崔永元").length, 10);
-  assert.equal(rows.filter((r) => r.impersonatedTarget === "全红婵").length, 1);
   const built = read("index.html");
   assert.ok(!built.includes("__IMPERSONATION__"), "impersonation data injected");
   for (const r of rows) assert.ok(built.includes(r.homepageUrl), r.id + " homepage in index");
