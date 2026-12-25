@@ -728,5 +728,354 @@
         "text": "在哔哩哔哩发现该账号使用人工智能合成技术冒充已故中医倪海厦发布系列养生视频吸粉并开通充电变现，已留存播放页截图与原视频链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-022",
+    "platform": "微博",
+    "accountName": "国医大师李佃贵",
+    "accountId": "7530507955",
+    "homepageUrl": "https://weibo.com/u/7530507955",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "李佃贵",
+    "impersonatedRelation": "本人",
+    "tactics": [
+      "高仿名医昵称",
+      "使用本人头像",
+      "假借工作室线上问诊引流"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-022.png",
+        "videoUrl": "https://weibo.com/7530507955/K2c4EuDi7",
+        "subtitle": "国医大师李佃贵成立国医工作室，开启中医线上问诊新方式",
+        "aiLabel": "无标识",
+        "publishedText": "2021-02-16"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在微博发现该账号无官方个人认证却直接使用国医大师李佃贵姓名与本人头像，发布成立国医工作室线上问诊引流文章，已留存博文详情页截图与原链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-023",
+    "platform": "微博",
+    "accountName": "反诈大数据中心",
+    "accountId": "2711714337",
+    "homepageUrl": "https://weibo.com/u/2711714337",
+    "category": "fake_official_media",
+    "impersonatedTarget": "国家反诈中心",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿警务反诈名称",
+      "使用盾牌徽标头像",
+      "导流私域公众号"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-023.png",
+        "videoUrl": "https://weibo.com/2711714337/Q9KyF4LZ2",
+        "subtitle": "骗子上门安装“反诈设备”？遇到这些情况，请立即报警",
+        "aiLabel": "无标识",
+        "publishedText": "2025-10-18"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在微博发现该账号无政务蓝V认证却以反诈大数据中心名义及警盾徽标头像运营，借助警务形象发博并在简介导流第三方公众号，已留存博文详情页截图与原链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-024",
+    "platform": "微博",
+    "accountName": "全民反诈中心",
+    "accountId": "7505757194",
+    "homepageUrl": "https://weibo.com/u/7505757194",
+    "category": "fake_official_media",
+    "impersonatedTarget": "国家反诈中心",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿警务反诈名称",
+      "无蓝V认证冒充官方发声"
+    ],
+    "purpose": "冒充发声",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-024.png",
+        "videoUrl": "https://weibo.com/7505757194/QpmJToafl",
+        "subtitle": "风险提示！“我店”疑资金链断裂引发商家和投资者维权…这种模式实际就是借新还旧的旁氏骗局。",
+        "aiLabel": "无标识",
+        "publishedText": "2026-01-29"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在微博发现该账号无政务蓝V认证却以全民反诈中心名义发布针对特定企业的官方口吻风险提示，已留存博文详情页截图与原链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-025",
+    "platform": "微博",
+    "accountName": "倪海厦汉唐经方工作室",
+    "accountId": "7948692715",
+    "homepageUrl": "https://weibo.com/u/7948692715",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "官方工作室",
+    "tactics": [
+      "假冒已故名医工作室",
+      "简介留联系方式引流",
+      "发布方剂服药指引"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-025.png",
+        "videoUrl": "https://weibo.com/7948692715/P9A34yzwI",
+        "subtitle": "倪海厦先生汉唐81号鼻炎头痛 解读（附HT-81服药剂量说明）",
+        "aiLabel": "无标识",
+        "publishedText": "2025-01-14"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在微博发现该账号无官方认证却冒用已故中医倪海厦名义开设汉唐经方工作室，发布具体方剂服药指引并在简介留私域联系方式引流，已留存博文详情页截图与原链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-026",
+    "platform": "哔哩哔哩",
+    "accountName": "倪海厦倪师大传承",
+    "accountId": "1830096999",
+    "homepageUrl": "https://space.bilibili.com/1830096999",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "高仿名医昵称",
+      "包月充电与私信引流"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-026.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1owrYBsEfp",
+        "subtitle": "倪海廈：脾虚者，此處必有凹陷！一個方法健脾祛濕最有效！#倪海廈 #中醫養生 #養脾護胃 #中醫智慧 #脾虛調理 #健脾祛濕 #足三...",
+        "aiLabel": "无标识",
+        "publishedText": "2026-01-12"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号使用人工智能合成的已故中医倪海厦形象与声音出镜讲养生，并开通充电吸粉变现，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-027",
+    "platform": "哔哩哔哩",
+    "accountName": "倪师说养生",
+    "accountId": "20092462",
+    "homepageUrl": "https://space.bilibili.com/20092462",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人拟声",
+    "tactics": [
+      "AI 合成拟声",
+      "高仿名医昵称",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-027.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1vWZdB4EuL",
+        "subtitle": "倪海廈：銀行卡裡存款數字有玄機！尾數是這3個數的人，2026年必定破財漏財！趕緊換卡！#倪海廈 #倪師 #易經智慧 #國學文化 #...",
+        "aiLabel": "作者声明：该视频使用人工智能合成技术",
+        "publishedText": "2026-02-22"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号借已故中医倪海厦名义发布人工智能合成视频，编造银行卡存款尾数必定破财漏财等伪科普内容，页面已标明使用人工智能合成技术，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-028",
+    "platform": "哔哩哔哩",
+    "accountName": "易经乾元堂",
+    "accountId": "49792675",
+    "homepageUrl": "https://space.bilibili.com/49792675",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "包月充电引流"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-028.png",
+        "videoUrl": "https://www.bilibili.com/video/BV14xvzBrEPA",
+        "subtitle": "尋找東方聖人！倪海廈《天紀》生前終極預言：離火大運已啟，认准这个「无根而生」的奇人命格！",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-08"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号使用人工智能生成的已故中医倪海厦形象与合成语音，假借生前预言编造玄学内容并开通充电引流，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-029",
+    "platform": "哔哩哔哩",
+    "accountName": "倪师-经典传承",
+    "accountId": "3546956420877125",
+    "homepageUrl": "https://space.bilibili.com/3546956420877125",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人拟声",
+    "tactics": [
+      "AI 合成拟声",
+      "高仿名医昵称与头像",
+      "充电专属合集变现"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-029.png",
+        "videoUrl": "https://www.bilibili.com/video/BV164t9zrEBX",
+        "subtitle": "倪海廈：晚上總是失眠多夢，半夜容易醒，這樣治療又快有準，每天最養生的兩個小時你在幹什麼？難怪你一生病#倪海廈#傷寒論#...",
+        "aiLabel": "无标识",
+        "publishedText": "2026-08-13"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号使用已故中医倪海厦头像，并以人工智能合成语音批量发布中医养生视频，同时设置充电专属合集变现，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-030",
+    "platform": "哔哩哔哩",
+    "accountName": "传医授道",
+    "accountId": "3546823583075238",
+    "homepageUrl": "https://space.bilibili.com/3546823583075238",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "南怀瑾",
+    "impersonatedRelation": "本人拟声",
+    "tactics": [
+      "AI 生成画面",
+      "AI 合成拟声",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-030.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1gMojB3EoW",
+        "subtitle": "「南怀瑾」无名指比食指长的人，是天上的金仙转世，今生注定经历这几种结局 #南懷瑾 #人生感悟 #修行 #情感 #因果 #正能量 #佛法...",
+        "aiLabel": "无标识",
+        "publishedText": "2026-04-25"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号以第一人称配合人工智能动画南怀瑾形象发布玄学命理视频并开通充电，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-031",
+    "platform": "哔哩哔哩",
+    "accountName": "如是生心",
+    "accountId": "497180487",
+    "homepageUrl": "https://space.bilibili.com/497180487",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "倪海厦",
+    "impersonatedRelation": "本人拟声",
+    "tactics": [
+      "AI 合成拟声",
+      "普通昵称隐蔽",
+      "包月充电引流"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-031.png",
+        "videoUrl": "https://www.bilibili.com/video/BV1zACfBqEVZ",
+        "subtitle": "【倪师语录】倪海厦临终预言：2025-2027三年是人生改命关键期，错过难翻身",
+        "aiLabel": "无标识",
+        "publishedText": "2025-11-20"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在哔哩哔哩发现该账号假借已故中医倪海厦名义，以人工智能合成配音发布临终预言类虚构内容并开通充电引流，已留存播放页截图与原视频链接。"
+      }
+    ]
   }
 ]

@@ -141,7 +141,7 @@ test("v2.2.0 impersonation data: structural checks for accounts, images exist", 
   assert.deepEqual(ids, Array.from({ length: rows.length }, (_, i) => "IMP-" + String(i + 1).padStart(3, "0")));
   const pairs = new Set();
   const homes = new Set();
-  const platforms = new Set(["抖音", "哔哩哔哩"]);
+  const platforms = new Set(["抖音", "快手", "小红书", "微博", "哔哩哔哩", "微信视频号", "百度贴吧", "知乎"]);
   const categories = new Set(["ai_celebrity_kin", "fake_celebrity_expert", "fake_official_media"]);
   const statuses = new Set(["active"]);
   const httpsUrl = /^https:\/\/[^\s/]+\/.+/;
