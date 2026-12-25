@@ -1,11 +1,49 @@
 {
   "schema": 1,
-  "revision": "95786411e827bd4a",
-  "updatedAt": "2026-12-25 13:30 北京时间",
-  "updatedLabel": "12月25日 13:30",
-  "clueCount": 828,
-  "topId": "DOM-191",
+  "revision": "0011dad88aaeab1f",
+  "updatedAt": "2026-12-25 14:53 北京时间",
+  "updatedLabel": "12月25日 14:53",
+  "clueCount": 831,
+  "topId": "DOM-193",
   "clues": [
+    {
+      "id": "DOM-193",
+      "title": "哔哩哔哩多地职工医保缴费年限调整热议引发官媒热评集中反讽，并衍生涉政图文卡片传播",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借政策调整在热评集中反讽制度，并以图文卡片影射体制"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
+    {
+      "id": "DOM-192",
+      "title": "哔哩哔哩「弗雷尔卓德TV」暗语前缀叠加AI魔改民谣批量拼贴东北审丑切片，挑动地域污名化与对立",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借游戏暗语与AI二创丑化特定区域，挑动地域对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
+    {
+      "id": "RAD-639",
+      "title": "微信公众号「中州众闻／红星新闻」反翻墙通报评论区高赞集中反讽质疑网络信息管控",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "境外集中搬运官方通报高赞跟评，影射质疑信息管控体制"
+      ],
+      "imageCount": 5,
+      "sampleCount": 6
+    },
     {
       "id": "DOM-191",
       "title": "微博官媒转发「#搞好股市也是捂好千家万户的钱袋子#」评论区高赞集中反讽资本市场，并夹带涉台政治影射",

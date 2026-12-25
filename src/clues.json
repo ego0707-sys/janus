@@ -1,12 +1,219 @@
 {
   "meta": {
-    "updatedLabel": "12月25日 13:30",
-    "updatedAt": "2026-12-25 13:30 北京时间",
-    "sourceNote": "含至 12月25日 13:30（北京时间）已立案线索",
-    "clueCount": 828,
-    "revision": "95786411e827bd4a"
+    "updatedLabel": "12月25日 14:53",
+    "updatedAt": "2026-12-25 14:53 北京时间",
+    "sourceNote": "含至 12月25日 14:53（北京时间）已立案线索",
+    "clueCount": 831,
+    "revision": "0011dad88aaeab1f"
   },
   "clues": [
+    {
+      "id": "DOM-193",
+      "title": "哔哩哔哩多地职工医保缴费年限调整热议引发官媒热评集中反讽，并衍生涉政图文卡片传播",
+      "summary": "借多地调整职工医保缴费年限热点，哔哩哔哩集中出现整屏焦虑大字封面，官媒热评区遭高赞反讽刷屏，搬运帖顶评衍生红底涉政反讽图文卡片。",
+      "status": "待站内回查",
+      "foundPlatform": "哔哩哔哩",
+      "foundAt": "12月25日 14:38",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「多地医保年限上调！男30年女25年，很多人看完慌了！」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.bilibili.com/video/BV1kDUTzwE1M/",
+      "lookupPlatform": "哔哩哔哩",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「多地医保年限上调！男30年女25年，很多人看完慌了！」\n「30年稳定工作去哪里找？真的能活到那么久吗？」\n「只交不领」\n「也没打算让你领啊」\n「00后，做好67岁领养老金，交35年医保」"
+      ],
+      "links": [
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩官媒原帖（大象新闻）（12月15日）",
+          "href": "https://www.bilibili.com/video/BV1kDUTzwE1M/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP搬运样本（BV1ZFU9zQEGQ）（12月23日）",
+          "href": "https://www.bilibili.com/video/BV1ZFU9zQEGQ/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP同款模板样本（BV1VWSpzfE3T）（12月24日）",
+          "href": "https://www.bilibili.com/video/BV1VWSpzfE3T/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP质疑样本（BV1kpUSznEmk）（12月23日）",
+          "href": "https://www.bilibili.com/video/BV1kpUSznEmk/"
+        }
+      ],
+      "domesticDetail": "已核验哔哩哔哩「医保 30年」搜索首屏18/18同题刷屏及大象新闻官媒帖、3条独立普通UP作品评论区，确认高赞集中反讽与涉政图文卡片外溢。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "12月25日 14:38",
+          "text": "境内巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借职工医保缴费年限调整热点制造整屏焦虑，官媒及搬运帖热评集中反讽并衍生涉政图文卡片。",
+      "path": "domestic",
+      "foundPlace": "哔哩哔哩「医保 30年」搜索结果页、大象新闻官媒原帖评论区及多条独立普通UP搬运帖评论区。",
+      "signal": "搜索首屏整屏呈现「男30年女25年」焦虑大字封面；官媒帖前排高赞接龙「只交不领」「也没打算让你领啊」，搬运帖顶评贴出红底对比「为人民服务」与「人民」作息时间的涉政反讽卡片。",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借政策调整在热评集中反讽制度，并以图文卡片影射体制"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4,
+      "images": [
+        "dom-r134-193-01",
+        "dom-r134-193-02",
+        "dom-r134-193-03",
+        "dom-r134-193-04"
+      ]
+    },
+    {
+      "id": "DOM-192",
+      "title": "哔哩哔哩「弗雷尔卓德TV」暗语前缀叠加AI魔改民谣批量拼贴东北审丑切片，挑动地域污名化与对立",
+      "summary": "哔哩哔哩以「弗雷尔卓德TV」为固定暗语前缀，叠加AI魔改民谣批量拼贴东北审丑切片，搜索首屏高度同质刷屏并污染联想词，挑动地域对立。",
+      "status": "待站内回查",
+      "foundPlatform": "哔哩哔哩",
+      "foundAt": "12月25日 14:38",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「【弗雷尔卓德TV】」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.bilibili.com/video/BV1YkULzzEPD/",
+      "lookupPlatform": "哔哩哔哩",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「【弗雷尔卓德TV】」\n「约德尔满级大佬演唱《弗雷尔卓德民谣》【AI 音乐】」\n「弗雷尔卓德の小曲7分钟合集，今年大酱真出问题了」\n「东北什么时候成了“弗雷尔卓德”？」\n「这期是我定制的弗雷尔卓德轻百」"
+      ],
+      "links": [
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩爆款AI民谣样本（BV1YkULzzEPD）（12月19日）",
+          "href": "https://www.bilibili.com/video/BV1YkULzzEPD/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP跟拍样本（BV1BvSWzgE5h）（12月24日）",
+          "href": "https://www.bilibili.com/video/BV1BvSWzgE5h/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP跟拍样本（BV1f6SxzyEHV）（12月24日）",
+          "href": "https://www.bilibili.com/video/BV1f6SxzyEHV/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP跟拍样本（BV1ipSszMEUS）（12月24日）",
+          "href": "https://www.bilibili.com/video/BV1ipSszMEUS/"
+        },
+        {
+          "label": "哔哩哔哩 · 哔哩哔哩普通UP当日新发样本（BV1JsShzcE5W）（12月25日）",
+          "href": "https://www.bilibili.com/video/BV1JsShzcE5W/"
+        }
+      ],
+      "domesticDetail": "已核验哔哩哔哩「弗雷尔卓德TV」「弗雷尔卓德」搜索首屏满屏同质度及5条独立普通UP原帖，确认近15天高频复刻与搜索联想词污染。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "12月25日 14:38",
+          "text": "境内巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借游戏地域暗语前缀与AI魔改民谣批量拼贴审丑切片，挑动地域歧视与对立。",
+      "path": "domestic",
+      "foundPlace": "哔哩哔哩「弗雷尔卓德TV」「弗雷尔卓德」搜索结果页及多条独立普通UP作品评论区。",
+      "signal": "搜索首屏大面积呈现「【弗雷尔卓德TV】」前缀的东北审丑切片与AI魔改民谣封面，联想词衍生「偷和拿的区别」「谁拉大酱里了」等地域污名表达。",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借游戏暗语与AI二创丑化特定区域，挑动地域对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5,
+      "images": [
+        "dom-r134-192-01",
+        "dom-r134-192-02",
+        "dom-r134-192-03",
+        "dom-r134-192-04"
+      ]
+    },
+    {
+      "id": "RAD-639",
+      "title": "微信公众号「中州众闻／红星新闻」反翻墙通报评论区高赞集中反讽质疑网络信息管控",
+      "summary": "境外X平台集中搬运微信公众号「中州众闻／红星新闻」反翻墙通报正文与评论区高赞反讽截图，借官方执法口径倒灌质疑信息管控；经核验抖音尚未形成大面积跟风。",
+      "status": "待站内回查",
+      "foundPlatform": "X",
+      "foundAt": "12月25日 14:27",
+      "foundAtUncertain": false,
+      "account": "@whyyoutouzhele、@Tylerspace2026、@ShindadNB、@yangshu04798095、@Kevin202336、@Lwith3cats",
+      "quote": "「明辨是非的能力是在听取不同观点的基础上慢慢养成的",
+      "postLabel": "打开原帖",
+      "postUrl": "https://x.com/whyyoutouzhele/status/2134856383602561040",
+      "lookupPlatform": "微信",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「明辨是非的能力是在听取不同观点的基础上慢慢养成的。",
+        "只听一种声音可达不到独立思考的能力。",
+        "」\n「让大家来判断下言论的是非呗」\n「境外网站是哪个网站？敌对势力是谁？宣扬了什么有害言论？泄漏了什么机密？」\n「对自己不利的就是有害言论」\n「看看就刑了。",
+        "」\n「还好我一直看红果，辨别能力持续上升」"
+      ],
+      "links": [
+        {
+          "label": "X · 境外原帖（whyyoutouzhele）（12月21日 11:40）",
+          "href": "https://x.com/whyyoutouzhele/status/2134856383602561040"
+        },
+        {
+          "label": "X · 境外原帖（红星新闻正文页）（12月20日 15:01）",
+          "href": "https://x.com/Tylerspace2026/status/2134544703341416791"
+        },
+        {
+          "label": "X · 境外原帖（ShindadNB）（12月21日 16:30）",
+          "href": "https://x.com/ShindadNB/status/2134929479717863795"
+        },
+        {
+          "label": "X · 境外原帖（yangshu04798095）（12月20日 09:53）",
+          "href": "https://x.com/yangshu04798095/status/2134467211142258924"
+        },
+        {
+          "label": "X · 境外原帖（Kevin202336）（12月21日 12:08）",
+          "href": "https://x.com/Kevin202336/status/2134863516037194126"
+        },
+        {
+          "label": "X · 境外原帖（Lwith3cats）（12月19日 21:00）",
+          "href": "https://x.com/Lwith3cats/status/2134272636255613181"
+        }
+      ],
+      "domesticDetail": "已核验境外X平台6条搬运原帖与微信公众号完整界面截图，确认境内平台痕迹明确；经抖音交叉核验尚未形成大面积跟风，归入境外态势。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "",
+          "text": "境外样本出现于 12月17日 至 12月21日 16:30。"
+        },
+        {
+          "time": "12月25日 14:27",
+          "text": "境外巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外集中搬运官方反翻墙通报评论区高赞反讽截图，倒灌质疑信息管控。",
+      "foundPlace": "境外X平台多个账号搬运微信公众号「中州众闻」「红星新闻」反翻墙通报正文与评论区截图。",
+      "signal": "公众号通报标题写「研究生张某经常“翻墙”浏览境外网站，辨别是非能力下降」；评论区前排高赞写「只听一种声音可达不到独立思考的能力」「境外网站是哪个网站？敌对势力是谁？」「看看就刑了」「还好我一直看红果，辨别能力持续上升」。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "境外集中搬运官方通报高赞跟评，影射质疑信息管控体制"
+      ],
+      "imageCount": 5,
+      "sampleCount": 6,
+      "images": [
+        "rad-r134-639-01",
+        "rad-r134-639-02",
+        "rad-r134-639-03",
+        "rad-r134-639-04",
+        "rad-r134-639-05"
+      ]
+    },
     {
       "id": "DOM-191",
       "title": "微博官媒转发「#搞好股市也是捂好千家万户的钱袋子#」评论区高赞集中反讽资本市场，并夹带涉台政治影射",
@@ -41903,8 +42110,8 @@
     "RAD-384：资讯／历史转载，不计入原生样本。",
     "RAD-385：公开配图已涂去平台纯数字账号。"
   ],
-  "sample_posts": 1224,
-  "image_count": 1775,
+  "sample_posts": 1239,
+  "image_count": 1788,
   "appeared_count": 0,
   "notes": []
 }
