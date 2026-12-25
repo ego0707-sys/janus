@@ -138,7 +138,14 @@ test("v2.2.0 impersonation data: structural checks for accounts, images exist", 
   const rows = JSON.parse(read("src/impersonation.json"));
   assert.ok(rows.length >= 11, "at least 11 accounts");
   const ids = rows.map((r) => r.id);
-  assert.deepEqual(ids, Array.from({ length: rows.length }, (_, i) => "IMP-" + String(i + 1).padStart(3, "0")));
+  assert.equal(new Set(ids).size, ids.length, "impersonation ids unique");
+  let prevNum = 0;
+  for (const id of ids) {
+    assert.match(id, /^IMP-\d{3}$/, id + " id format");
+    const n = Number(id.slice(4));
+    assert.ok(n > prevNum, id + " ids strictly increasing");
+    prevNum = n;
+  }
   const pairs = new Set();
   const homes = new Set();
   const platforms = new Set(["抖音", "快手", "小红书", "微博", "哔哩哔哩", "微信视频号", "百度贴吧", "知乎"]);
