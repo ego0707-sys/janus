@@ -344,7 +344,27 @@
       }
     }
 
-</style>
+    /* 平台 LOGO 同行对齐：平台名基线与同行正文基线重合；图标再按汉字墨迹中心校正。 */
+    .plat,
+    .plat-inline,
+    .links li .plat,
+    .row-line .plat {
+      vertical-align: bottom;
+      position: static;
+      top: auto;
+    }
+    .plat svg,
+    .plat svg.mark-wordmark {
+      position: static;
+      top: auto;
+    }
+    .plat-inline.sp-l { margin-left: 0.18em; }
+    .plat-inline.sp-r { margin-right: 0.16em; }
+    .plat-inline.sp-punct-l { margin-left: -0.22em; }
+    .plat-inline.sp-punct-r { margin-right: -0.12em; }
+
+  
+  </style>
 </head>
 <body>
   <div class="wrap" id="app"></div>
@@ -557,6 +577,84 @@
 
     renderChrome();
   </script>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.1.3</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.1.4</span></div></footer>
+  <script>
+  (function () {
+    function inkAbove(el) {
+      const cs = getComputedStyle(el);
+      const ctx = inkAbove.ctx || (inkAbove.ctx = document.createElement("canvas").getContext("2d"));
+      ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const m = ctx.measureText("永");
+      return (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    }
+    function probe(parent, before) {
+      const s = document.createElement("span");
+      s.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;padding:0;margin:0;border:0;";
+      if (before) parent.insertBefore(s, before); else parent.appendChild(s);
+      const y = s.getBoundingClientRect().top;
+      s.remove();
+      return y;
+    }
+    function parentIsFlex(el) {
+      const d = getComputedStyle(el.parentElement).display;
+      return d.indexOf("flex") >= 0 || d.indexOf("grid") >= 0;
+    }
+    function referenceBaseline(plat) {
+      const name = plat.querySelector(".plat-name:not(.sr-only)");
+      if (name) return probe(name, null);
+      const parent = plat.parentElement;
+      const sib = parent.querySelector(".plat .plat-name:not(.sr-only)");
+      if (sib) return probe(sib, null);
+      for (const child of parent.children) {
+        if (child === plat || child.classList.contains("plat") || child.classList.contains("plat-sep")) continue;
+        if ((child.textContent || "").trim()) return probe(child, null);
+      }
+      for (const n of parent.childNodes) {
+        if (n.nodeType === 3 && n.textContent.trim()) {
+          const wrap = document.createElement("span");
+          n.parentNode.insertBefore(wrap, n);
+          wrap.appendChild(n);
+          const y = probe(wrap, null);
+          wrap.parentNode.insertBefore(n, wrap);
+          wrap.remove();
+          return y;
+        }
+      }
+      if (!parentIsFlex(plat)) return probe(parent, plat.nextSibling);
+      return null;
+    }
+    let scheduled = false;
+    let aligning = false;
+    function alignPlatformMarks() {
+      aligning = true;
+      try {
+      document.querySelectorAll(".plat").forEach((el) => {
+        const svg = el.querySelector("svg");
+        if (!svg) return;
+        svg.style.transform = "";
+        const base = referenceBaseline(el);
+        if (base == null) return;
+        const b = svg.getBoundingClientRect();
+        if (!b.height) return;
+        const inkCenter = (b.top + b.bottom) / 2;
+        const desired = base - inkAbove(el);
+        const shift = desired - inkCenter;
+        if (Math.abs(shift) >= 0.05) svg.style.transform = "translateY(" + shift.toFixed(2) + "px)";
+      });
+      } finally { aligning = false; }
+    }
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; alignPlatformMarks(); });
+    }
+    window.__alignPlatformMarks = alignPlatformMarks;
+    alignPlatformMarks();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignPlatformMarks);
+    window.addEventListener("resize", schedule);
+    const mo = new MutationObserver(() => { if (!aligning) schedule(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+  </script>
 </body>
 </html>

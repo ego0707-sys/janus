@@ -593,6 +593,12 @@ def normalize_platform_marks(platforms):
         svg = str(item.get("svg") or "")
         if keys and keys[0] in VECTOR_PLATFORM_MARKS and "<image" in svg:
             svg = VECTOR_PLATFORM_MARKS[keys[0]]
+        if "threads" in [k.lower() for k in keys] and 'viewBox="0 0 24 24"' in svg:
+            svg = svg.replace('viewBox="0 0 24 24"', 'viewBox="0 2.32 24 24"', 1)
+        if any(k in keys for k in ("淘宝", "taobao")) and 'viewBox="0 0 24 24"' in svg:
+            svg = svg.replace('viewBox="0 0 24 24"', 'viewBox="0 1 24 24"', 1)
+        if any(k in keys for k in ("贴吧", "tieba", "百度贴吧")) and 'viewBox="0 0 24 24"' in svg:
+            svg = svg.replace('viewBox="0 0 24 24"', 'viewBox="0 0.5 24 24"', 1)
         if "小红书" in keys and "mark-xhs" in svg:
             m = re.search(r'<path[^>]*\sd="([^"]+)"', svg)
             if m:
