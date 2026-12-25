@@ -1,11 +1,36 @@
 {
   "schema": 1,
-  "revision": "86b9933b485936f1",
-  "updatedAt": "2026-12-25 11:53 北京时间",
-  "updatedLabel": "12月25日 11:53",
-  "clueCount": 824,
-  "topId": "DOM-189",
+  "revision": "d430b8e2263b27f1",
+  "updatedAt": "2026-12-25 13:10 北京时间",
+  "updatedLabel": "12月25日 13:10",
+  "clueCount": 826,
+  "topId": "RAD-638",
   "clues": [
+    {
+      "id": "RAD-638",
+      "title": "哔哩哔哩多账号借「营养过剩」「保号套餐」反话标签批量复刻低消费躺平打卡，规避反躺平治理并宣扬消极情绪",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借反话标签批量复刻躺平打卡，规避治理并挑动消极情绪"
+      ],
+      "imageCount": 6,
+      "sampleCount": 9
+    },
+    {
+      "id": "RAD-637",
+      "title": "抖音「我怕打仗不用我」主旋律宣传片多条转发评论区高赞集中反讽，借固定句式消解涉军宣传口径",
+      "domainTags": [
+        "涉军",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借固定反讽句式消解涉军宣传，抹黑军队形象并挑动负面情绪"
+      ],
+      "imageCount": 6,
+      "sampleCount": 9
+    },
     {
       "id": "DOM-189",
       "title": "知乎借「斩杀线」热梗反向影射国内就业民生与「35岁斩杀」集中唱衰",
