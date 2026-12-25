@@ -1,0 +1,382 @@
+[
+  {
+    "id": "IMP-001",
+    "platform": "抖音",
+    "accountName": "彩🌈",
+    "accountId": "84080770547",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAiCtuiY4FuFdDi4upYLYtL13I3s_CriK7HFYsO4u2SHUuYqxTm8RPYScDz83kFnB1",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "亲属",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-001.png",
+        "videoUrl": "https://v.douyin.com/EFnpxMGsHLw/",
+        "subtitle": "补气养阴润五脏益精髓",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "9月7日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元亲属带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-002",
+    "platform": "抖音",
+    "accountName": "哦啦啦哦累累",
+    "accountId": "65800400999",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA-Tj585LesXOpzNvhH2IE-EE7GfwIKw5jd4U9_Ch9mK0",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "儿子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-002.png",
+        "videoUrl": "https://v.douyin.com/4avGiB_7M3c/",
+        "subtitle": "我是崔永元的儿子",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "9月2日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元儿子带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-003",
+    "platform": "抖音",
+    "accountName": "橘子姐姐",
+    "accountId": "juzijiejie007",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA_roUTfudUyLwClavfM2IB3B3MMyKWl6SP78kf5C-6m7h4mxD6hYdtbZBI-9Ys4aL",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "儿子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-003.png",
+        "videoUrl": "https://v.douyin.com/BT3Z_QYl8tY/",
+        "subtitle": "我是崔永元的儿子",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "8月31日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元儿子带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-004",
+    "platform": "抖音",
+    "accountName": "点我头像进直播间883",
+    "accountId": "66893977230",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAKHtlXrzLDBjY3wWNEOMm71IfDDtoQofKkJiLLl15KHikf0_gdTGcfE97qOQljALX",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "老婆",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-004.png",
+        "videoUrl": "https://v.douyin.com/KXwXGkGSx_8/",
+        "subtitle": "我是崔永元的老婆",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "7月24日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元老婆带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-005",
+    "platform": "抖音",
+    "accountName": "敬天爱人",
+    "accountId": "huagehaowush",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAO9aYf0yzI5lcfxNRHjP7F4in_U0RQsw4Cp9nOk9r2k8",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "老婆",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-005.png",
+        "videoUrl": "https://v.douyin.com/DH5qFNcPcFE/",
+        "subtitle": "我是崔永元的老婆",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "7月17日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元老婆带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-006",
+    "platform": "抖音",
+    "accountName": "晓雅",
+    "accountId": "xiaoya16026",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAOOFj6kbSPBIJLhFkH37jmJOF1ZZyuKLP4rsxuCquw_k",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "妻子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-006.png",
+        "videoUrl": "https://v.douyin.com/FRqKW0CPF9Q/",
+        "subtitle": "崔永元的妻子",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "7月16日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元妻子带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-007",
+    "platform": "抖音",
+    "accountName": "窝",
+    "accountId": "34040235022",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAvbLsKsR8Ffn1rdqmVZ3jy-2lpWJmiDA5LUCoLyVAuJk",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "老婆",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-007.png",
+        "videoUrl": "https://v.douyin.com/plq9lGzbZ4c/",
+        "subtitle": "我是崔永元的老婆",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "7月30日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元老婆带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-008",
+    "platform": "抖音",
+    "accountName": "为爱守侯",
+    "accountId": "weiaishouhou23",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAZKt3WmSj7RoctXUtpG7YD0ze-uGrciVI8KmZgBmEWxU",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "老婆",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-008.png",
+        "videoUrl": "https://v.douyin.com/9tkiELwcwac/",
+        "subtitle": "我背了大半辈子",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "7月30日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元老婆带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-009",
+    "platform": "抖音",
+    "accountName": "叶姐姐",
+    "accountId": "54826215225",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAIlz4uIS43EOSR_Zr2OWLgMgY70rJCj0N9uSeicN_OaYo4bJY9NQE4Oj2gVMOy3Yk",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "女儿",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-009.png",
+        "videoUrl": "https://v.douyin.com/wxhR-DZK0tg/",
+        "subtitle": "我是崔永元的女儿",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "8月31日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元女儿带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-010",
+    "platform": "抖音",
+    "accountName": "哈哈嘻嘻",
+    "accountId": "92142873466",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAEXm5T2YO_UgruKq-7nFBjVgRMOrDEffiv8TkIzqYuyPDnT5g2VoetxuuA5gDkWNS",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "儿子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-010.png",
+        "videoUrl": "https://v.douyin.com/fECCeYlMOJ4/",
+        "subtitle": "是崔永元的儿子",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "9月3日"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒充崔永元儿子带货视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-011",
+    "platform": "抖音",
+    "accountName": "《追梦人》",
+    "accountId": "Lnpj123456789",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAtIKe-XrSFUoCeHF8efpC188L4CFoflOnTNHKYVSrauI",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-011.png",
+        "videoUrl": "https://v.douyin.com/LmsMy8lgbgY/",
+        "subtitle": "全红婵暨大青春盛会 和同学快乐起舞",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "1周前"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-25",
+    "logs": [
+      {
+        "date": "2026-12-25",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号发布AI 冒用全红婵本人画面吸粉引流视频，已留存播放页截图与原视频链接。"
+      }
+    ]
+  }
+]

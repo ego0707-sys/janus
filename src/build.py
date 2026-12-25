@@ -2259,6 +2259,12 @@ def main():
     platforms = normalize_platform_marks(platforms)
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
     html = html.replace("__META__", json.dumps(public_meta, ensure_ascii=False))
+    impersonation_path = ROOT / "impersonation.json"
+    if "__IMPERSONATION__" in html:
+        if not impersonation_path.exists():
+            raise SystemExit("src/impersonation.json 缺失")
+        impersonation = json.loads(impersonation_path.read_text(encoding="utf-8"))
+        html = html.replace("__IMPERSONATION__", json.dumps(impersonation, ensure_ascii=False))
     if "__SITE_VERSION__" not in html:
         raise SystemExit("src/template.html 中未找到页脚版本号占位符 __SITE_VERSION__")
     html = html.replace("__SITE_VERSION__", read_site_version())

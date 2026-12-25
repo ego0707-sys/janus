@@ -98,7 +98,7 @@ function embeddedMashan(html) {
 
 test("B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned", () => {
   const version = read("VERSION").trim();
-  assert.equal(version, "2.1.5");
+  assert.equal(version, "2.2.0");
   const pages = { "src/template.html": main, "index.html": read("index.html"), ...archives };
   const faces = [];
   for (const [name, html] of Object.entries(pages)) {
@@ -118,4 +118,68 @@ test("B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned"
     assert.match(html, /<span class="wordmark">JANUS<\/span>\s*<span class="brand-sub">红孩子<\/span>/, name + ": lockup keeps JANUS above 红孩子");
   }
   assert.ok(faces.every((f) => f === faces[0]), "embedded subset is identical across main site and archive");
+});
+
+// v2.2.0 仿冒专区：导航入口、独立数据完整性与禁词
+test("v2.2.0 impersonation nav is present after 专题监测 on main site and archive", () => {
+  const pages = { "src/template.html": main, "index.html": read("index.html"), ...archives };
+  for (const [name, html] of Object.entries(pages)) {
+    const navs = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/g) || [];
+    const joined = navs.join("\n") + html;
+    const topics = joined.indexOf("专题监测</a>");
+    const imp = joined.indexOf("仿冒专区</a>");
+    assert.ok(topics >= 0 && imp > topics, name + ": 仿冒专区 follows 专题监测");
+  }
+  assert.match(read("index.html"), /href="#impersonation" data-nav-impersonation/);
+  assert.match(read("archive.html"), /href="index\.html#impersonation">仿冒专区/);
+});
+
+test("v2.2.0 impersonation data: 11 accounts with real homepage and douyin id, images exist", () => {
+  const rows = JSON.parse(read("src/impersonation.json"));
+  assert.equal(rows.length, 11);
+  const ids = rows.map((r) => r.id);
+  assert.deepEqual(ids, Array.from({ length: 11 }, (_, i) => "IMP-" + String(i + 1).padStart(3, "0")));
+  const homes = new Set();
+  for (const r of rows) {
+    assert.equal(r.platform, "抖音", r.id);
+    for (const k of ["accountName", "accountId", "homepageUrl", "category", "impersonatedTarget", "impersonatedRelation", "purpose", "status", "firstSeenDate"]) {
+      assert.ok(typeof r[k] === "string" && r[k].trim(), r.id + " missing " + k);
+    }
+    assert.match(r.homepageUrl, /^https:\/\/www\.douyin\.com\/user\/MS4wLjABAAAA[A-Za-z0-9_-]{20,}$/, r.id + " homepage");
+    assert.ok(!homes.has(r.homepageUrl), r.id + " duplicate homepage");
+    homes.add(r.homepageUrl);
+    assert.equal(r.category, "ai_celebrity_kin", r.id);
+    assert.ok(["崔永元", "全红婵"].includes(r.impersonatedTarget), r.id);
+    assert.ok(Array.isArray(r.tactics) && r.tactics.length, r.id + " tactics");
+    assert.ok(Array.isArray(r.evidences) && r.evidences.length, r.id + " evidences");
+    for (const e of r.evidences) {
+      assert.match(e.videoUrl, /^https:\/\/v\.douyin\.com\/[A-Za-z0-9_-]+\/$/, r.id + " video");
+      assert.ok(e.image && fs.existsSync(path.join(ROOT, e.image)), r.id + " image missing " + e.image);
+      assert.ok(e.subtitle && e.aiLabel && e.publishedText, r.id + " evidence fields");
+    }
+    assert.equal(r.status, "active", r.id);
+    assert.equal(r.firstSeenDate, "2026-12-25", r.id);
+    assert.ok(Array.isArray(r.logs) && r.logs.length === 1, r.id + " logs");
+  }
+  assert.equal(rows.filter((r) => r.impersonatedTarget === "崔永元").length, 10);
+  assert.equal(rows.filter((r) => r.impersonatedTarget === "全红婵").length, 1);
+  const built = read("index.html");
+  assert.ok(!built.includes("__IMPERSONATION__"), "impersonation data injected");
+  for (const r of rows) assert.ok(built.includes(r.homepageUrl), r.id + " homepage in index");
+});
+
+test("v2.2.0 impersonation additions contain no forbidden wording", () => {
+  const banned = ["\u6e05\u6717\u77ed\u89c6\u9891\u4e13\u9879", "\u8d26\u53f7\u53f0\u8d26", "\u72b6\u6001\u590d\u6838", "\u5f85\u590d\u6838", "\u5f85\u8865\u91c7", "\u8868\u683c\u5bfc\u5165", "\u6863\u6848", "\u6e05\u6f9c\u4e66", "\u0051\u0069\u006e\u0067\u006c\u0061\u006e", "\u0052\u0061\u0064\u0061\u0072", "\u0047\u0072\u006f\u006b", "\u5de1\u67e5\u96f7\u8fbe", "\u5f85\u7ad9\u5185\u56de\u67e5", "\u89c2\u5bdf\u4f4d"];
+  const data = read("src/impersonation.json");
+  const tpl = read("src/template.html");
+  const start = tpl.indexOf("仿冒专区（v2.2.0）");
+  const css = tpl.slice(start, tpl.indexOf("</style>", start));
+  const jsStart = tpl.indexOf("// ===== 仿冒专区（v2.2.0）");
+  const js = tpl.slice(jsStart, tpl.indexOf("function render() {", jsStart));
+  assert.ok(start > 0 && jsStart > 0, "impersonation blocks present");
+  for (const word of banned) {
+    for (const [name, text] of [["data", data], ["css", css], ["js", js]]) {
+      assert.ok(!text.toLowerCase().includes(word.toLowerCase()), name + " contains " + word);
+    }
+  }
 });

@@ -273,6 +273,10 @@
       .site-top-a .status-time-pre { display: none; }
       .site-top-a .util-status { gap: 6px; }
     }
+    /* v2.2.0：新增【仿冒专区】后，窄屏导航仍保持单行且不横向溢出 */
+    @media (max-width: 430px) {
+      .site-top-a .main-inner > .site-nav a { padding: 0 6px; }
+    }
     @media (max-width: 374px) {
       .site-top-a .util-inner { padding: 0 12px; }
       .site-top-a .util-status { gap: 5px; }
@@ -528,6 +532,7 @@
               '<a href="index.html#share">经验分享</a>' +
               '<a href="index.html#expand">线索扩线</a>' +
               '<a href="index.html#topics">专题监测</a>' +
+              '<a href="index.html#impersonation">仿冒专区</a>' +
             '</nav>' +
           '</div></header>' +
         '</div>' +
@@ -577,7 +582,7 @@
 
     renderChrome();
   </script>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.1.5</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.2.0</span></div></footer>
   <script>
   (function () {
     function inkAbove(el) {
