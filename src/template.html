@@ -2953,6 +2953,67 @@
     .imp-page .home-link:hover { border-color: #b7c2cf; text-decoration: none; }
     .imp-page .home-link svg { display: block; }
 
+
+    .imp-page .ledger-row { cursor: pointer; }
+    .imp-page .ledger-row:hover { background: #f6f8fa; }
+    .imp-page .ledger-row:focus-visible { outline: 2px solid #1a3a5c; outline-offset: -2px; }
+    .imp-page .ev-thumb img, .imp-page .ev-card img[data-imp-shot] { cursor: zoom-in; }
+    .imp-page .imp-copy {
+      appearance: none; border: 1px solid #d3dbe4; background: #f8fafb; color: #1a3a5c;
+      border-radius: 4px; height: 20px; padding: 0 6px; font-size: 11.5px; font-weight: 600;
+      line-height: 1; cursor: pointer; font-family: inherit;
+    }
+    .imp-page .imp-copy:hover { border-color: #b7c2cf; }
+    .imp-page .imp-copy.is-copied { color: #1f5a55; border-color: #c9dcda; background: #edf4f3; }
+    .imp-page .imp-uid-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .imp-page .imp-filter-bar { display: none; }
+    .imp-page .imp-reset-desktop { margin-left: 8px; height: 34px; }
+    .imp-page .imp-steps {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 28px; padding: 12px 4px 4px; border-top: 1px solid #e1e6ed;
+    }
+    .imp-page .imp-step {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px;
+      border: 1px solid #cfd6df; border-radius: 6px; background: #fff; color: #1a3a5c;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+    }
+    .imp-page .imp-step span { font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: #3e4c5e; }
+    .imp-page .imp-step:hover { border-color: #b7c2cf; text-decoration: none; }
+    .imp-page .imp-step.is-off { color: #9aa3ad; border-color: #e4e8ee; background: #f7f8fa; }
+    .imp-page .imp-step-pos { color: #6b7280; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 640px) {
+      .imp-page:not(.imp-detail) { padding-top: 10px; }
+      .imp-page .overview { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .imp-page .metric { padding: 8px 6px 7px; border-bottom: 0; }
+      .imp-page .metric .k { font-size: 10.5px; letter-spacing: 0.02em; line-height: 1.25; }
+      .imp-page .metric .v { margin-top: 3px; font-size: 18px; }
+      .imp-page .metric .v small { display: none; }
+      .imp-page .metric .s { display: none; }
+      .imp-page .overview-action { display: none; }
+      .imp-page .filters { margin-top: 8px; padding: 8px; }
+      .imp-page .imp-filter-bar { display: flex; align-items: center; gap: 6px; }
+      .imp-page .imp-filter-toggle {
+        appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+        border-radius: 6px; border: 1px solid #cfd6df; background: #fff; color: #1b2430;
+        font-size: 13px; font-weight: 650; font-family: inherit; white-space: nowrap; cursor: pointer;
+      }
+      .imp-page .imp-filter-caret { color: #5c6570; font-weight: 550; }
+      .imp-page .imp-export-inline { height: 32px; padding: 0 10px; font-size: 12.5px; margin-left: auto; }
+      .imp-page .imp-filter-bar .imp-reset { height: 32px; padding: 0 8px; font-size: 12.5px; }
+      .imp-page .imp-reset-desktop { display: none; }
+      .imp-page .imp-filter-panel { margin-top: 8px; }
+      .imp-page .filters:not(.is-open) .filter-row:not(:last-child) { display: none; }
+      .imp-page .filters:not(.is-open) .flabel,
+      .imp-page .filters:not(.is-open) .obj { display: none; }
+      .imp-page .filters:not(.is-open) .filter-row:last-child { margin-top: 0; padding-top: 0; border-top: 0; }
+      .imp-page .filter-row + .filter-row { margin-top: 8px; padding-top: 8px; }
+      .imp-page .pf.is-zero { display: none; }
+      .imp-page .search-mini { height: 32px; }
+      .imp-page .ledger { margin-top: 8px; }
+      .imp-page .ledger-row { padding: 12px 12px; min-height: 0; }
+    }
+
     /* detail */
     .imp-detail { padding-top: 4px; }
     .imp-page .case-head.imp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-top: 8px; }
@@ -4488,6 +4549,10 @@
     const IMP_STATUS_CLASS = { active: "is-active", renamed: "is-renamed", cleared: "is-cleared", banned: "is-banned" };
     const impFilter = { category: "all", status: "all", platform: "all", target: "all", q: "" };
     let impComposing = false;
+    let impFiltersOpen = false;
+    let impListScrollY = null;
+    let impRestoreScroll = false;
+    let impWasDetail = false;
 
     function impPath() {
       const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
@@ -4501,6 +4566,48 @@
     function impNick(a) {
       const n = String(a.accountName || "");
       return n.startsWith("@") ? n : "@" + n;
+    }
+    function impIdNum(id) {
+      const m = String(id || "").match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : -1;
+    }
+    function impSortDesc(rows) {
+      return rows.slice().sort((a, b) => impIdNum(b.id) - impIdNum(a.id) || String(b.id).localeCompare(String(a.id)));
+    }
+    function impAccountIdLabel(platform) {
+      const p = String(platform || "").trim();
+      if (p === "抖音") return "抖音号";
+      if (p === "哔哩哔哩" || p === "B站" || p === "bilibili") return "B站 UID";
+      if (p === "微博") return "微博 UID";
+      if (p === "快手") return "快手号";
+      if (p === "小红书") return "小红书号";
+      if (p === "微信视频号" || p === "视频号") return "视频号 ID";
+      return "账号 ID";
+    }
+    function impEvidenceKind(platform) {
+      const p = String(platform || "").trim();
+      if (p === "微博") return "博文";
+      if (p === "哔哩哔哩" || p === "B站") return "投稿";
+      if (p === "小红书") return "笔记";
+      if (p === "抖音" || p === "快手" || p === "微信视频号" || p === "视频号") return "视频";
+      return "内容";
+    }
+    function impEvidenceShotLabel(platform) {
+      const kind = impEvidenceKind(platform);
+      if (kind === "视频") return "视频播放页截图";
+      if (kind === "博文") return "博文页面截图";
+      if (kind === "投稿") return "投稿页面截图";
+      if (kind === "笔记") return "笔记页面截图";
+      return "页面截图";
+    }
+    function impActiveFilterCount() {
+      let n = 0;
+      if (impFilter.category !== "all") n++;
+      if (impFilter.status !== "all") n++;
+      if (impFilter.platform !== "all") n++;
+      if (impFilter.target !== "all") n++;
+      if (String(impFilter.q || "").trim()) n++;
+      return n;
     }
     function impRelationText(a) {
       return a.impersonatedRelation === "本人画面" ? "冒充本人画面" : "冒充" + a.impersonatedRelation;
@@ -4526,7 +4633,7 @@
 
     function impFiltered() {
       const q = impFilter.q.trim().toLowerCase();
-      return IMPERSONATION.filter((a) => {
+      return impSortDesc(IMPERSONATION.filter((a) => {
         if (impFilter.category !== "all" && a.category !== impFilter.category) return false;
         if (impFilter.status !== "all" && a.status !== impFilter.status) return false;
         if (impFilter.platform !== "all" && a.platform !== impFilter.platform) return false;
@@ -4538,7 +4645,7 @@
           .join(" ")
           .toLowerCase();
         return hay.includes(q);
-      });
+      }));
     }
 
     function impTargets() {
@@ -4561,7 +4668,7 @@
         <div class="overview-action">
           <button type="button" class="btn-export" data-imp-export="filtered">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2M5.2 7.2 8 10l2.8-2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11.5v1.2c0 .44.36.8.8.8h8.4c.44 0 .8-.36.8-.8v-1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            导出报送表（Excel / CSV）
+            导出报送表（<span data-imp-export-count>${impFiltered().length}</span>）
           </button>
         </div>
       </section>`;
@@ -4578,8 +4685,19 @@
         return '<button type="button" class="pf ' + (impFilter.platform === name ? "is-on " : "") + (n === 0 ? "is-zero" : "") + '" data-imp-platform="' + esc(name) + '" aria-pressed="' + (impFilter.platform === name) + '">' + platOne(name) + '<span class="n">' + n + "</span></button>";
       };
       const targets = impTargets();
+      const activeN = impActiveFilterCount();
+      const shownN = impFiltered().length;
       return `
-      <section class="filters" aria-label="筛选">
+      <section class="filters${impFiltersOpen ? " is-open" : ""}" aria-label="筛选">
+        <div class="imp-filter-bar">
+          <button type="button" class="imp-filter-toggle" data-imp-filter-toggle aria-expanded="${impFiltersOpen ? "true" : "false"}" aria-controls="imp-filter-panel">
+            <span>筛选${activeN ? "（" + activeN + "）" : ""}</span>
+            <span class="imp-filter-caret">${impFiltersOpen ? "收起" : "展开"}</span>
+          </button>
+          <button type="button" class="btn-export imp-export-inline" data-imp-export="filtered">导出报送表（<span data-imp-export-count>${shownN}</span>）</button>
+          ${activeN ? '<button type="button" class="btn-ghost imp-reset" data-imp-reset>重置筛选</button>' : ""}
+        </div>
+        <div class="imp-filter-panel" id="imp-filter-panel">
         <div class="filter-row">
           <div class="flabel">仿冒类型</div>
           <div class="seg">
@@ -4601,7 +4719,9 @@
             <button type="button" data-imp-target="all" class="${impFilter.target === "all" ? "is-on" : ""}" aria-pressed="${impFilter.target === "all"}">全部对象</button>
             ${targets.map((t) => '<button type="button" data-imp-target="' + esc(t[0]) + '" class="' + (impFilter.target === t[0] ? "is-on" : "") + '" aria-pressed="' + (impFilter.target === t[0]) + '">' + esc(t[0]) + ' <span class="n">' + t[1] + "</span></button>").join("")}
           </div>
-          <input class="search-mini" id="imp-search" type="search" placeholder="搜账号昵称、抖音号、被仿冒对象或话术" autocomplete="off" value="${esc(impFilter.q)}" />
+          <input class="search-mini" id="imp-search" type="search" placeholder="搜索账号名、账号 ID、被仿冒对象、编号…" autocomplete="off" value="${esc(impFilter.q)}" />
+          ${activeN ? '<button type="button" class="btn-ghost imp-reset imp-reset-desktop" data-imp-reset>重置筛选</button>' : ""}
+        </div>
         </div>
       </section>`;
     }
@@ -4610,21 +4730,21 @@
       const ev = (a.evidences || [])[0] || {};
       const n = (a.evidences || []).length;
       return `
-      <article class="ledger-row" data-imp-row="${esc(a.id)}">
+      <article class="ledger-row" data-imp-row="${esc(a.id)}" tabindex="0" role="link" aria-label="查看 ${esc(a.id)} ${esc(impNick(a))} 的详情">
         <div class="col-id">
           <div class="imp-id">${esc(a.id)}</div>
           <div class="col-plat">${platOne(a.platform)}</div>
         </div>
         <div class="col-acct">
           <div class="acct-nick-row"><div class="acct-nick">${esc(impNick(a))}</div><a class="home-link" href="${esc(a.homepageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${esc(impNick(a))} 的账号主页">${IMP_HOME_ICON}<span>主页</span></a></div>
-          <div class="acct-meta"><span class="acct-uid">抖音号 ${esc(a.accountId)}</span></div>
+          <div class="acct-meta"><span class="acct-uid">${esc(impAccountIdLabel(a.platform))} ${esc(a.accountId)}</span><button type="button" class="imp-copy" data-imp-copy="${esc(a.accountId)}" aria-label="复制${esc(impAccountIdLabel(a.platform))}">复制</button></div>
         </div>
         <div class="col-qual">
           <div class="qual-main"><b>${esc(a.impersonatedTarget)}</b><span class="rel"> · ${esc(impRelationText(a))}</span></div>
           <div class="qual-tags"><span class="chip">${esc(IMP_CATEGORY_SHORT[a.category] || impLabel(IMP_CATEGORIES, a.category))}</span><span class="chip chip-soft">${esc(a.purpose)}</span></div>
         </div>
         <div class="col-ev">
-          <div class="ev-thumb">${ev.image ? '<img src="' + esc(ev.image) + '" alt="' + esc(impNick(a)) + ' 的视频证据截图" loading="lazy" />' : ""}<span class="ev-count">${n} 条视频证据</span></div>
+          <div class="ev-thumb">${ev.image ? '<img src="' + esc(ev.image) + '" alt="' + esc(impNick(a)) + ' 的' + esc(impEvidenceShotLabel(a.platform)) + '" loading="lazy" data-imp-shot="' + esc(ev.image) + '" title="点击查看大图" />' : ""}<span class="ev-count">${n} 条证据</span></div>
         </div>
         <div class="col-state">
           ${impStatusBadge(a, "state")}
@@ -4651,14 +4771,20 @@
       </section>
       <div class="pager">
         <div>当前显示 <b id="imp-shown">${rows.length}</b> 个账号，在库共 <b>${IMPERSONATION.length}</b> 个</div>
-        <div>按编号排列</div>
+        <div>按编号倒序</div>
       </div>`;
+    }
+
+    function impSyncExportCount() {
+      const n = String(impFiltered().length);
+      document.querySelectorAll("[data-imp-export-count]").forEach((el) => { el.textContent = n; });
     }
 
     function impRefreshResults() {
       const host = document.getElementById("imp-results");
       if (!host) return;
       host.innerHTML = impResultsHtml();
+      impSyncExportCount();
     }
 
     function renderImpersonationList() {
@@ -4677,21 +4803,54 @@
         });
       }
       syncOverlays();
+      if (impRestoreScroll && impListScrollY != null) {
+        const y = impListScrollY;
+        impRestoreScroll = false;
+        const apply = () => window.scrollTo(0, y);
+        apply();
+        requestAnimationFrame(apply);
+      }
     }
 
+    function impJoinTargetRelation(target, relation) {
+      target = String(target || "");
+      relation = String(relation || "");
+      if (!relation || relation === "本人画面") return target + relation;
+      const marks = ["官方", "机关", "机构"];
+      for (const mark of marks) {
+        if (target.endsWith(mark) && relation.startsWith(mark)) {
+          relation = relation.slice(mark.length);
+          break;
+        }
+      }
+      if (relation && target.endsWith(relation)) return target;
+      return target + relation;
+    }
     function impDetailTitle(a) {
-      const act = a.impersonatedRelation === "本人画面" ? "AI 冒用" + a.impersonatedTarget + "本人画面" : "AI 冒充" + a.impersonatedTarget + a.impersonatedRelation;
-      return impNick(a) + "｜" + act + a.purpose;
+      const target = String(a.impersonatedTarget || "");
+      const relation = String(a.impersonatedRelation || "");
+      const purpose = String(a.purpose || "");
+      let act;
+      if (a.category === "fake_celebrity_expert") {
+        act = "高仿" + impJoinTargetRelation(target, relation);
+      } else if (a.category === "fake_official_media") {
+        act = "仿冒" + impJoinTargetRelation(target, relation);
+      } else if (relation === "本人画面") {
+        act = "AI 冒用" + target + "本人画面";
+      } else {
+        act = "AI 冒充" + impJoinTargetRelation(target, relation);
+      }
+      return impNick(a) + "｜" + act + purpose;
     }
 
     function impEvidenceHtml(a, e, i, total) {
       const no = String(i + 1).padStart(2, "0");
       return `
           <article class="ev-card ev-main">
-            ${e.image ? '<figure><img src="' + esc(e.image) + '" alt="' + esc(impNick(a)) + ' 的视频播放页截图" /></figure>' : ""}
+            ${e.image ? '<figure><img src="' + esc(e.image) + '" alt="' + esc(impNick(a)) + ' 的' + esc(impEvidenceShotLabel(a.platform)) + '" data-imp-shot="' + esc(e.image) + '" title="点击查看大图" /></figure>' : ""}
             <div class="ev-body ev-main-body">
               <div class="ev-main-text">
-                <div class="ev-kicker"><span class="ev-no">证据 ${no} · 视频播放页截图</span></div>
+                <div class="ev-kicker"><span class="ev-no">证据 ${no} · ${esc(impEvidenceShotLabel(a.platform))}</span></div>
                 ${e.subtitle ? '<div class="imp-quote">字幕摘录：「' + esc(e.subtitle) + "」</div>" : ""}
                 <div class="ev-facts ev-facts-row">
                   ${e.aiLabel ? "<div><span>平台 AI 标识</span>" + esc(e.aiLabel) + "</div>" : ""}
@@ -4700,7 +4859,7 @@
                 </div>
                 ${e.videoUrl ? '<a class="imp-url" href="' + esc(e.videoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.videoUrl) + "</a>" : ""}
               </div>
-              ${e.videoUrl ? '<div class="ev-actions ev-main-actions"><a class="btn-open" href="' + esc(e.videoUrl) + '" target="_blank" rel="noopener noreferrer">打开原视频 <span aria-hidden="true">↗</span></a></div>' : ""}
+              ${e.videoUrl ? '<div class="ev-actions ev-main-actions"><a class="btn-open" href="' + esc(e.videoUrl) + '" target="_blank" rel="noopener noreferrer">打开原' + esc(impEvidenceKind(a.platform)) + ' <span aria-hidden="true">↗</span></a></div>' : ""}
             </div>
           </article>`;
     }
@@ -4742,7 +4901,7 @@
           <div class="meta-cell">
             <div class="k">账号标识</div>
             <div class="v">${esc(impNick(a))}</div>
-            <div class="v v-sub">抖音号 ${esc(a.accountId)}</div>
+            <div class="v v-sub imp-uid-line"><span>${esc(impAccountIdLabel(a.platform))} ${esc(a.accountId)}</span><button type="button" class="imp-copy" data-imp-copy="${esc(a.accountId)}" aria-label="复制${esc(impAccountIdLabel(a.platform))}">复制</button></div>
             <div class="v v-sub"><a class="home-inline" href="${esc(a.homepageUrl)}" target="_blank" rel="noopener noreferrer">账号主页 ↗</a></div>
           </div>
           <div class="meta-cell">
@@ -4767,7 +4926,7 @@
         </section>
 
         <section class="block">
-          <div class="block-title">取证材料 <span>${evs.length} 条视频证据</span></div>
+          <div class="block-title">取证材料 <span>${evs.length} 条证据</span></div>
           <div class="evidence-stack">
             ${evs.map((e, i) => impEvidenceHtml(a, e, i, evs.length)).join("")}
           </div>
@@ -4786,13 +4945,45 @@
           </div>
         </section>
       </main>`;
+      const nav = impNeighborNav(a.id);
+      const main = app.querySelector("main.imp-detail");
+      if (main) main.insertAdjacentHTML("beforeend", nav);
+      else app.insertAdjacentHTML("beforeend", nav);
       syncOverlays();
       window.scrollTo(0, 0);
     }
 
+    function impNeighborNav(id) {
+      let rows = impFiltered();
+      let idx = rows.findIndex((x) => x.id === id);
+      if (idx < 0) {
+        rows = impSortDesc(IMPERSONATION);
+        idx = rows.findIndex((x) => x.id === id);
+      }
+      if (idx < 0) return "";
+      const prev = idx > 0 ? rows[idx - 1] : null;
+      const next = idx < rows.length - 1 ? rows[idx + 1] : null;
+      const link = (item, label, dir) => item
+        ? '<a class="imp-step" data-imp-step="' + dir + '" href="#impersonation/' + esc(item.id) + '">' + label + '<span>' + esc(item.id) + '</span></a>'
+        : '<span class="imp-step is-off" aria-disabled="true">' + label + '</span>';
+      return '<nav class="imp-steps" aria-label="相邻账号">' + link(prev, "上一条", "prev") + '<span class="imp-step-pos">' + (idx + 1) + " / " + rows.length + '</span>' + link(next, "下一条", "next") + "</nav>";
+    }
+
     function renderImpersonation(parts) {
-      if (parts && parts[1]) renderImpersonationDetail(parts[1]);
-      else renderImpersonationList();
+      if (parts && parts[1]) {
+        if (!impWasDetail) {
+          const list = document.querySelector(".imp-page:not(.imp-detail) .ledger-row, .imp-page:not(.imp-detail) .imp-empty");
+          if (list) {
+            impListScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            impRestoreScroll = true;
+          }
+        }
+        impWasDetail = true;
+        renderImpersonationDetail(parts[1]);
+        return;
+      }
+      impWasDetail = false;
+      renderImpersonationList();
     }
 
     function impCsvCell(v) {
@@ -4800,7 +4991,7 @@
       return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     }
     function impCsv(rows) {
-      const head = ["编号", "所在平台", "账号昵称", "抖音号", "账号主页", "仿冒类型", "被仿冒对象", "冒充身份关系", "仿冒手法", "变现/引流目的", "即时状态", "首次收录", "证据序号", "原视频链接", "字幕摘录", "平台 AI 标识", "作品发布时间"];
+      const head = ["编号", "所在平台", "账号昵称", "平台账号 ID", "账号主页", "仿冒类型", "被仿冒对象", "冒充身份关系", "仿冒手法", "变现/引流目的", "即时状态", "首次收录", "证据序号", "原内容链接", "字幕摘录", "平台 AI 标识", "作品发布时间"];
       const lines = [head];
       for (const a of rows) {
         const evs = (a.evidences && a.evidences.length) ? a.evidences : [{}];
@@ -4859,7 +5050,77 @@
       if (tg) { impFilter.target = tg.getAttribute("data-imp-target"); renderImpersonationList(); return; }
       const reset = e.target.closest("[data-imp-reset]");
       if (reset) { impFilter.category = "all"; impFilter.status = "all"; impFilter.platform = "all"; impFilter.target = "all"; impFilter.q = ""; renderImpersonationList(); return; }
+      const toggle = e.target.closest("[data-imp-filter-toggle]");
+      if (toggle) {
+        impFiltersOpen = !impFiltersOpen;
+        const box = toggle.closest(".filters");
+        if (box) box.classList.toggle("is-open", impFiltersOpen);
+        toggle.setAttribute("aria-expanded", impFiltersOpen ? "true" : "false");
+        const caret = toggle.querySelector(".imp-filter-caret");
+        if (caret) caret.textContent = impFiltersOpen ? "收起" : "展开";
+        return;
+      }
+      const shot = e.target.closest("[data-imp-shot]");
+      if (shot) {
+        e.preventDefault();
+        e.stopPropagation();
+        const box = document.getElementById("lightbox");
+        const img = box && box.querySelector("img");
+        if (img) img.src = shot.getAttribute("data-imp-shot") || shot.getAttribute("src") || "";
+        if (box) box.classList.add("show");
+        return;
+      }
+      const copy = e.target.closest("[data-imp-copy]");
+      if (copy) {
+        e.preventDefault();
+        e.stopPropagation();
+        impCopyAccountId(copy.getAttribute("data-imp-copy") || "", copy);
+        return;
+      }
+      const row = e.target.closest("[data-imp-row]");
+      if (row && !e.target.closest("a, button, input, [data-imp-shot]")) {
+        const id = row.getAttribute("data-imp-row");
+        if (id) location.hash = "impersonation/" + encodeURIComponent(id);
+      }
     }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest && e.target.closest("[data-imp-row]");
+      if (!row || e.target !== row) return;
+      e.preventDefault();
+      const id = row.getAttribute("data-imp-row");
+      if (id) location.hash = "impersonation/" + encodeURIComponent(id);
+    });
+
+    function impCopyAccountId(text, btn) {
+      const label = btn.getAttribute("data-label") || btn.textContent || "复制";
+      btn.setAttribute("data-label", label);
+      const done = () => {
+        btn.textContent = "已复制";
+        btn.classList.add("is-copied");
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = btn.getAttribute("data-label") || "复制";
+          btn.classList.remove("is-copied");
+        }, 1400);
+      };
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        ta.remove();
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else fallback();
+    }
 
     function render() {
       if (!expandPath()) expandUI.leave();

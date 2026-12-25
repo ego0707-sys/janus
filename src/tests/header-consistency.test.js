@@ -98,7 +98,7 @@ function embeddedMashan(html) {
 
 test("B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned", () => {
   const version = read("VERSION").trim();
-  assert.equal(version, "2.2.0");
+  assert.equal(version, "2.2.1");
   const pages = { "src/template.html": main, "index.html": read("index.html"), ...archives };
   const faces = [];
   for (const [name, html] of Object.entries(pages)) {
