@@ -509,25 +509,57 @@
 
 
     /* Archive-style detail page (confirmed preview) */
+    /* v2.1.5：详情页专属标题，方案 B 威胁情报台。左侧 3px 深红竖线不占标题宽度。 */
     .case-head {
       margin-top: 40px;
     }
+    .case-head-title {
+      position: relative;
+    }
+    .case-head-title::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 2px;
+      bottom: 2px;
+      width: 3px;
+      background: #9E1B1B;
+    }
     .case-head .detail-idline {
       margin-top: 0;
+      align-items: baseline;
     }
     .case-head .detail-id {
       margin-top: 0;
       font-family: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, monospace;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: #3E4C5E;
+      font-weight: 600;
     }
     .case-head .detail-title {
-      margin-top: 14px;
-      line-height: 1.22;
-      letter-spacing: -0.03em;
-      word-break: keep-all;
-      line-break: strict;
+      max-width: 100%;
+      margin-top: 10px;
+      font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+      font-weight: 700;
+      font-size: 29px;
+      line-height: 1.36;
+      letter-spacing: -0.018em;
+      color: #0F172A;
+      word-break: normal;
+      line-break: auto;
       overflow-wrap: break-word;
+      text-wrap: wrap;
+    }
+    /* 小屏内容区左右留白 20px：竖线收到留白内侧，避免贴边或横向溢出。 */
+    @media (max-width: 800px) {
+      .case-head-title::before {
+        left: -12px;
+      }
+      .case-head .detail-title {
+        font-size: 29px;
+      }
     }
     .title-rest { white-space: nowrap; }
     .dek {
@@ -4178,11 +4210,13 @@
         </header>
         ${siteNavHtml("catalog")}
         <header class="case-head">
-          <div class="detail-idline">
-            <div class="detail-id">${esc(c.id)}</div>
-            ${riskBadgeHtml(c)}
+          <div class="case-head-title">
+            <div class="detail-idline">
+              <div class="detail-id">${esc(c.id)}</div>
+              ${riskBadgeHtml(c)}
+            </div>
+            <h1 class="detail-title">${titleHtml(c.title)}</h1>
           </div>
-          <h1 class="detail-title">${titleHtml(c.title)}</h1>
           ${hasSummaryBlocks ? "" : leadHtml(c, dekText)}
         </header>
         ${meta}
