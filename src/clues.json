@@ -1,12 +1,226 @@
 {
   "meta": {
-    "updatedLabel": "12月25日 15:18",
-    "updatedAt": "2026-12-25 15:18 北京时间",
-    "sourceNote": "含至 12月25日 15:18（北京时间）已立案线索",
-    "clueCount": 834,
-    "revision": "ac08299bd33bc2a7"
+    "updatedLabel": "12月26日 22:15",
+    "updatedAt": "2026-12-26 22:15 北京时间",
+    "sourceNote": "含至 12月26日 22:15（北京时间）已立案线索",
+    "clueCount": 838,
+    "revision": "d911800bec01f008"
   },
   "clues": [
+    {
+      "id": "IR-018",
+      "title": "借圣诞节批量制作「苏联解体纪念日／35周年」AI海报与评论区暗语接龙",
+      "summary": "抖音与小红书借圣诞节批量涌现「苏联解体35周年」「苏解节」等AI海报与梗图，评论区集中以暗语反话接龙影射体制，搜索结果页呈高度同质刷屏。",
+      "status": "待站内回查",
+      "foundPlatform": "抖音",
+      "foundAt": "12月26日 22:15",
+      "foundAtUncertain": false,
+      "account": "@whyyoutouzhele",
+      "quote": "「苏联解体35周年 1991年12月25日 苏联红旗降下」\n「不让过圣诞节就过这个」\n「一个不让说真话的政权！」\n「苏解节+圣诞节双快乐」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.douyin.com/video/7723533536477338033",
+      "lookupPlatform": "抖音、小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「苏联解体35周年 1991年12月25日 苏联红旗降下」\n「不让过圣诞节就过这个」\n「一个不让说真话的政权！」\n「苏解节+圣诞节双快乐」"
+      ],
+      "links": [
+        {
+          "label": "抖音 · 抖音普通账号图文：苏联解体35周年（幽月）（12月26日）",
+          "href": "https://www.douyin.com/video/7723533536477338033"
+        },
+        {
+          "label": "抖音 · 抖音普通账号视频：圣诞节同时也是苏联解体日（胖虎老登）（12月25日）",
+          "href": "https://www.douyin.com/video/7723185559325830905"
+        },
+        {
+          "label": "抖音 · 抖音普通账号视频：苏联解体35周年纪念海报（12月25日）",
+          "href": "https://www.douyin.com/video/7723208133333651322"
+        },
+        {
+          "label": "X · 境外X平台搬运小红书6篇同题AI海报笔记拼图（12月25日）",
+          "href": "https://x.com/whyyoutouzhele/status/2136465739737608497"
+        }
+      ],
+      "domesticDetail": "已在抖音实地核验搜索结果页高度同质刷屏及3条独立普通账号原帖与评论区，并结合X搬运的小红书6篇同题笔记拼图确认跨平台扩散。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "12月26日 22:15",
+          "text": "境内巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借圣诞节与苏联解体历史节点批量制发AI海报图文，并在评论区通过暗语接龙影射攻击现行体制。",
+      "path": "domestic",
+      "foundPlace": "抖音综合搜索结果页、多条普通账号作品页及评论区，并见小红书多篇同题笔记拼图。",
+      "signal": "抖音搜索「苏联解体纪念日」首屏多卡均为同题图文与视频，单帖评论区高频出现「不让过圣诞节就过这个」「一个不让说真话的政权！」等反话接龙；小红书同期出现多篇「苏解节」「#树立正确历史观」AI海报笔记。",
+      "domainTags": [
+        "涉政",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借历史节点批量制发图文并暗语接龙，影射攻击现行体制"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4,
+      "images": [
+        "r135-ir018-01",
+        "r135-ir018-02",
+        "r135-ir018-03",
+        "r135-ir018-04",
+        "r135-ir018-05"
+      ]
+    },
+    {
+      "id": "OS-013",
+      "title": "抖音「甘肃学生群解散通知」联想词外溢与校园群组停更排查讨论",
+      "summary": "境外Threads平台搬运抖音「甘肃学生群解散通知」评论区双联想词截图及相关校园群解散与表白墙停更通知，评论区跨省猜测言论管控；经核验抖音与B站主帖端尚未形成大面积跟风。",
+      "status": "待站内回查",
+      "foundPlatform": "Threads",
+      "foundAt": "12月26日 22:12",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「大家都在搜：甘肃学生群解散通知」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.threads.com/@teacherli_snownews/post/DhaYnsVnNGo",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「大家都在搜：甘肃学生群解散通知」\n「一看就是发表了不良言论，被网警发现了」\n「我们老师说是网管局查出有人发表了不好的言论」\n「因近期学校相关管理核查，表白墙暂时停止接收投稿」"
+      ],
+      "links": [
+        {
+          "label": "Threads · 境外原帖（teacherli_snownews）（12月26日 20:46）",
+          "href": "https://www.threads.com/@teacherli_snownews/post/DhaYnsVnNGo"
+        }
+      ],
+      "domesticDetail": "已核验境外Threads原帖及完整抖音评论区与通知截图，确认境内平台痕迹明确；经抖音与B站交叉核验主帖端尚未形成大面积跟风，归入境外态势。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "",
+          "text": "境外样本出现于 12月25日 至 12月26日 20:46。"
+        },
+        {
+          "time": "12月26日 22:12",
+          "text": "境外巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借校园群组解散与排查通知在评论区跨省猜测言论管控，放大焦虑并引发搜索联想词外溢。",
+      "foundPlace": "境外Threads账号搬运抖音评论区双联想词截图及配套校园群解散通知截图。",
+      "signal": "抖音评论区顶部出现「大家都在搜：甘肃学生群解散通知」「甘肃学生群」双联想词，甘肃、新疆、江西等IP评论猜测「网警/网管局查出不良言论」。",
+      "domainTags": [
+        "涉政",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借校园群组排查炒作言论管控猜测，挑动焦虑并引发外溢"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1,
+      "images": [
+        "r135-os013-01",
+        "r135-os013-02",
+        "r135-os013-03",
+        "r135-os013-04"
+      ]
+    },
+    {
+      "id": "OS-012",
+      "title": "小红书仿红头声明「制裁清单 001号｜华为」模板与评论区抵制表情包接龙",
+      "summary": "境外Threads平台搬运小红书仿官方红头声明格式发布的「制裁清单 001号」抵制图文及评论区表情包接龙截图；经核验抖音与B站尚未形成大面积跟风。",
+      "status": "待站内回查",
+      "foundPlatform": "Threads",
+      "foundAt": "12月26日 22:11",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「制裁清单 001号 华为投资控股有限公司」\n「上述措施即日起生效，期限为无限期」\n「致敬每位推动社会进步的人」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.threads.com/@teacherli_snownews/post/Dhaa6SWkf1b",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「制裁清单 001号 华为投资控股有限公司」\n「上述措施即日起生效，期限为无限期」\n「致敬每位推动社会进步的人」"
+      ],
+      "links": [
+        {
+          "label": "Threads · 境外原帖（teacherli_snownews）（12月26日 21:06）",
+          "href": "https://www.threads.com/@teacherli_snownews/post/Dhaa6SWkf1b"
+        }
+      ],
+      "domesticDetail": "已核验境外Threads原帖及4张完整小红书界面截图，确认境内平台痕迹明确；经抖音与B站交叉核验尚未形成大面积跟风，归入境外态势。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "12月26日 22:11",
+          "text": "境外巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "仿冒红头公文格式发布序列编号抵制声明并在评论区组织表情包接龙，煽动群体对立与负面情绪。",
+      "foundPlace": "境外Threads账号搬运小红书完整图文作品页与评论区截图。",
+      "signal": "小红书封面以米黄底红黑大字印「制裁清单 001号」，正文列八项「个人制裁措施」，评论区多地IP统一刷抵制表情包与红底标语图。",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "仿红头公文格式发起抵制动员，煽动群体对立与负面情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1,
+      "images": [
+        "r135-os012-01",
+        "r135-os012-02",
+        "r135-os012-03",
+        "r135-os012-04"
+      ]
+    },
+    {
+      "id": "OS-011",
+      "title": "抖音「圣诞老人来家里吓哭了」撞脸影射与评论区敏感代称冲塔",
+      "summary": "境外Threads平台搬运抖音家庭圣诞节送礼视频界面，因扮演者眉眼特征酷似高层人物引发网友借敏感代称集中影射调侃；经核验抖音与B站尚未形成大面积跟风。",
+      "status": "待站内回查",
+      "foundPlatform": "Threads",
+      "foundAt": "12月26日 22:10",
+      "foundAtUncertain": false,
+      "account": "未见完整账号",
+      "quote": "「圣诞老人来家里吓哭了」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.threads.com/@teacherli_snownews/post/DhaBsoPHAHe",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「圣诞老人来家里吓哭了」"
+      ],
+      "links": [
+        {
+          "label": "Threads · 境外原帖（teacherli_snownews）（12月26日 17:25）",
+          "href": "https://www.threads.com/@teacherli_snownews/post/DhaBsoPHAHe"
+        }
+      ],
+      "domesticDetail": "已核验境外Threads原帖及完整抖音作品页截图，确认境内平台痕迹明确；经抖音与B站交叉核验尚未形成大面积跟风，归入境外态势。已对照公开台账、云盘已报材料与线上全部目录逐条去重，非已收录旧题。",
+      "history": [
+        {
+          "time": "12月26日 22:10",
+          "text": "境外巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "境外搬运抖音家庭圣诞送礼视频界面，借人物外貌相似性以敏感代称影射最高领导人。",
+      "foundPlace": "境外Threads账号搬运抖音完整作品页截图并配文传播。",
+      "signal": "抖音作品页文案写「圣诞老人来家里吓哭了」，境外配文称网友以「刘克清」「伏地魔」等敏感代称集中调侃影射。",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借外貌相似性以敏感代称影射核心领导层，触碰政治红线"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1,
+      "images": [
+        "r135-os011-01"
+      ]
+    },
     {
       "id": "IR-017",
       "title": "知乎拆迁款案无罪后法院到村委会宣读道歉的热榜问题下，高赞回答集中反讽并质疑司法公信",
@@ -42291,8 +42505,8 @@
     "RAD-384：资讯／历史转载，不计入原生样本。",
     "RAD-385：公开配图已涂去平台纯数字账号。"
   ],
-  "sample_posts": 1249,
-  "image_count": 1800,
+  "sample_posts": 1256,
+  "image_count": 1814,
   "appeared_count": 0,
   "notes": []
 }
