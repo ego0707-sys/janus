@@ -100,7 +100,7 @@ test("current 7 non-archive entries carry no stiff workflow wording", () => {
   const banned = ["立案", "成规模现象簇", "现象簇", "满屏簇", "补档绕审", "内部种子池"];
   const raw = JSON.parse(fs.readFileSync(path.join(SRC, "clues-raw.json"), "utf8"));
   const tags = JSON.parse(fs.readFileSync(path.join(SRC, "risk-tags.json"), "utf8"));
-  const ids = ["DOM-185", "DOM-177", "DOM-176", "RAD-625", "RAD-624", "RAD-619", "RAD-590"];
+  const ids = ["IR-003", "IR-002", "IR-001", "OS-004", "OS-003", "OS-002", "OS-001"];
   const byId = new Map(raw.clues.map((c) => [c.id, c]));
   const tagMap = tags.tags || tags;
   for (const id of ids) {
@@ -108,12 +108,12 @@ test("current 7 non-archive entries carry no stiff workflow wording", () => {
     assert.ok(c, id + " missing");
     const blob = JSON.stringify(c) + JSON.stringify(tagMap[id] || {});
     for (const w of banned) assert.ok(!blob.includes(w), id + " contains " + w);
-    for (const w of ["簇"]) if (id.startsWith("DOM")) assert.ok(!String(c.title).includes(w), id + " title contains 簇");
+    for (const w of ["簇"]) if (id.startsWith("IR")) assert.ok(!String(c.title).includes(w), id + " title contains 簇");
   }
-  for (const id of ["DOM-185", "DOM-177", "DOM-176"]) {
+  for (const id of ["IR-003", "IR-002", "IR-001"]) {
     assert.ok(JSON.stringify(byId.get(id).history).includes("境内巡查发现并收录。"), id + " history");
   }
-  for (const id of ["RAD-625", "RAD-624", "RAD-619", "RAD-590"]) {
+  for (const id of ["OS-004", "OS-003", "OS-002", "OS-001"]) {
     assert.ok(JSON.stringify(byId.get(id).history).includes("境外巡查发现并收录。"), id + " history");
   }
 });

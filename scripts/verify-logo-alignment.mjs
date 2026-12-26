@@ -146,8 +146,8 @@ async function open(url) {
   await page.waitForTimeout(150);
 }
 
-await open("file://" + path.join(site, "index.html") + "#RAD-636");
-results.push(...judge(await page.evaluate(collect), await shoot(page), "RAD-636 详情"));
+await open("file://" + path.join(site, "index.html") + "#OS-009");
+results.push(...judge(await page.evaluate(collect), await shoot(page), "OS-009 详情"));
 
 await open("file://" + path.join(site, "index.html") + "?module=overseas");
 results.push(...judge(await page.evaluate(collect), await shoot(page), "境外态势列表"));
@@ -159,7 +159,7 @@ await open("file://" + path.join(site, "archive.html"));
 results.push(...judge(await page.evaluate(collect), await shoot(page), "历史存档列表"));
 
 // 全平台矩阵：信息栏多平台列表 + 正文内联句子
-await open("file://" + path.join(site, "index.html") + "#RAD-636");
+await open("file://" + path.join(site, "index.html") + "#OS-009");
 await page.evaluate(() => {
   const label = { twitter: "X", threads: "Threads", reddit: "Reddit", Telegram: "Telegram", YouTube: "YouTube" };
   const disp = PLATFORMS.map((p) => label[p.keys[0]] || p.keys.find((x) => /[\u4e00-\u9fff]/.test(x)) || p.keys[0]);

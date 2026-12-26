@@ -78,8 +78,8 @@ for (const [name, html] of Object.entries(archives)) {
     assert.match(html, /class="site-top site-top-a"/, name + ": dual-layer masthead markup");
     assert.match(html, /class="archive-link is-current"/, name + ": archive entry marked current");
     assert.doesNotMatch(html, /<header class="mast">' \+/, name + ": legacy single masthead removed");
-    const version = read("VERSION").trim();
-    assert.ok(html.includes('<span class="site-version">v' + version + "</span>"), name + ": footer version v" + version);
+    // 历史存档页冻结，页脚版本号保持存档发布时的 v2.2.1，不随主站版本号改写。
+    assert.ok(html.includes('<span class="site-version">v2.2.1</span>'), name + ": frozen archive footer version v2.2.1");
   });
 
   test("v2.1.2 " + name + " keeps the frozen 814 archive entries", () => {
@@ -98,7 +98,7 @@ function embeddedMashan(html) {
 
 test("B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned", () => {
   const version = read("VERSION").trim();
-  assert.equal(version, "2.2.1");
+  assert.equal(version, "2.3.0");
   const pages = { "src/template.html": main, "index.html": read("index.html"), ...archives };
   const faces = [];
   for (const [name, html] of Object.entries(pages)) {
@@ -113,7 +113,12 @@ test("B2 plaque lockup, embedded Ma Shan Zheng subset, and version stay aligned"
     assert.ok(face.length < 8000, name + ": subset stays small");
     faces.push(face);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, name + ": no external font request");
-    const footer = name === "src/template.html" ? '<span class="site-version">v__SITE_VERSION__</span>' : '<span class="site-version">v' + version + '</span>';
+    const frozenArchive = name === "archive.html" || name === "src/archive-template.html";
+    const footer = name === "src/template.html"
+      ? '<span class="site-version">v__SITE_VERSION__</span>'
+      : frozenArchive
+        ? '<span class="site-version">v2.2.1</span>'
+        : '<span class="site-version">v' + version + '</span>';
     assert.ok(html.includes(footer), name + ": footer version");
     assert.match(html, /<span class="wordmark">JANUS<\/span>\s*<span class="brand-sub">红孩子<\/span>/, name + ": lockup keeps JANUS above 红孩子");
   }

@@ -41,27 +41,27 @@ MODULE_OVERSEAS = "overseas"
 MODULE_ARCHIVE = "archive"
 VALID_MODULES = {MODULE_RISK_MAIN, MODULE_OVERSEAS, MODULE_ARCHIVE}
 
-INITIAL_RISK_MAIN_IDS = ("DOM-185", "DOM-177", "DOM-176")
-INITIAL_OVERSEAS_IDS = ("RAD-625", "RAD-624", "RAD-619", "RAD-590")
+INITIAL_RISK_MAIN_IDS = ("IR-003", "IR-002", "IR-001")
+INITIAL_OVERSEAS_IDS = ("OS-004", "OS-003", "OS-002", "OS-001")
 
 INITIAL_SCALE_BRIEFS = {
-    "DOM-185": (
+    "IR-003": (
         "3 个 UP 主 · 5 作品 · 评论区刷屏反讽",
         "3 个 UP 主 · 5 条作品 · 评论区刷屏反讽",
     ),
-    "DOM-177": (
+    "IR-002": (
         "5 账号 · 5 作品 · 搜索综合页满屏同款动画 · 搜索联想外溢",
         "5 个账号 · 5 条作品 · 搜索联想外溢",
     ),
-    "DOM-176": (
+    "IR-001": (
         "5 账号 · 5 作品 · 搜索综合页满屏同图复用 · 搜索联想外溢",
         "5 个账号 · 5 条作品 · 搜索联想外溢",
     ),
 }
 
 INITIAL_DEK_BRIEFS = {
-    "DOM-176": "抖音多个普通账号同图搬运拼多多底层悲情商品评价截图，套用固定文案「中国人的苦难文学不在庙堂之上，在拼多多的购物评价区」，渲染底层绝望与厌世情绪。",
-    "RAD-625": "Telegram频道转发的小红书笔记拼图：多篇笔记复用同款粉紫色引用卡版式，集中炒作西安赛格事件「水军洗白」说法。",
+    "IR-001": "抖音多个普通账号同图搬运拼多多底层悲情商品评价截图，套用固定文案「中国人的苦难文学不在庙堂之上，在拼多多的购物评价区」，渲染底层绝望与厌世情绪。",
+    "OS-004": "Telegram频道转发的小红书笔记拼图：多篇笔记复用同款粉紫色引用卡版式，集中炒作西安赛格事件「水军洗白」说法。",
 }
 
 
@@ -1308,10 +1308,56 @@ DOMESTIC_ID_RENAMES = {
 }
 
 
+# 2026-12-26: 双模块 27 条由 DOM-/RAD- 重编为 IR-/OS-。旧号只在新号已存在时视为同一条线索。
+MODULE_ID_RENAMES = {
+    "DOM-176": "IR-001",
+    "DOM-177": "IR-002",
+    "DOM-185": "IR-003",
+    "RAD-631": "IR-004",
+    "DOM-186": "IR-005",
+    "DOM-187": "IR-006",
+    "DOM-188": "IR-007",
+    "DOM-189": "IR-008",
+    "RAD-637": "IR-009",
+    "RAD-638": "IR-010",
+    "DOM-190": "IR-011",
+    "DOM-191": "IR-012",
+    "DOM-192": "IR-013",
+    "DOM-193": "IR-014",
+    "DOM-194": "IR-015",
+    "DOM-195": "IR-016",
+    "DOM-196": "IR-017",
+    "RAD-590": "OS-001",
+    "RAD-619": "OS-002",
+    "RAD-624": "OS-003",
+    "RAD-625": "OS-004",
+    "RAD-632": "OS-005",
+    "RAD-633": "OS-006",
+    "RAD-634": "OS-007",
+    "RAD-635": "OS-008",
+    "RAD-636": "OS-009",
+    "RAD-639": "OS-010",
+}
+
+
+def renamed_current_id(cid: str, by_id: dict) -> str | None:
+    """Return the current id for a previously published id, preferring the IR/OS remap."""
+    mapped = MODULE_ID_RENAMES.get(cid)
+    if mapped and mapped in by_id:
+        return mapped
+    mapped = DOMESTIC_ID_RENAMES.get(cid)
+    if mapped and mapped in by_id:
+        return mapped
+    return None
+
+
 def previous_record(previous: dict, cid: str) -> dict:
-    """Published record for a clue, following a domestic renumber back to its old id."""
+    """Published record for a clue, following a renumber back to its old id."""
     if cid in previous:
         return previous[cid]
+    for old, new in MODULE_ID_RENAMES.items():
+        if new == cid and old in previous:
+            return previous[old]
     for old, new in DOMESTIC_ID_RENAMES.items():
         if new == cid and old in previous:
             return previous[old]
@@ -1323,8 +1369,7 @@ def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
     by_id = {c["id"]: c for c in clues}
     missing_ids = []
     for cid in sorted(set(previous) - set(by_id)):
-        renamed = DOMESTIC_ID_RENAMES.get(cid)
-        if renamed and renamed in by_id:
+        if renamed_current_id(cid, by_id):
             continue
         missing_ids.append(cid)
     if missing_ids:
@@ -1333,12 +1378,13 @@ def assert_ledger_extends(previous: dict, clues: list[dict]) -> None:
         def num(cid: str) -> int:
             m = re.search(r"(\d+)", cid or "")
             return int(m.group(1)) if m else 0
-        if max(num(c["id"]) for c in clues) < max(num(i) for i in previous):
+        mapped_previous = [MODULE_ID_RENAMES.get(i, i) for i in previous]
+        if max(num(c["id"]) for c in clues) < max(num(i) for i in mapped_previous):
             raise SystemExit("拒绝回退线索编号")
     for cid, prev in previous.items():
         current = by_id.get(cid)
         if current is None:
-            current = by_id[DOMESTIC_ID_RENAMES[cid]]
+            current = by_id[renamed_current_id(cid, by_id)]
         have = set(current.get("images") or [])
         for key in prev.get("images") or []:
             if (MEDIA / f"{key}.jpg").is_file() and key not in have:
@@ -1598,7 +1644,15 @@ def assert_overseas_source_platforms(raw_clues: list[dict]) -> None:
     """校验 A：境外回查线索（path != domestic）的 sourcePlatform 必须是合法境外平台，且与原帖链接域名一致。"""
     problems: list[str] = []
     for raw in raw_clues:
-        if normalize_ledger_path(raw.get("path")) == "domestic":
+        cid_text = str(raw.get("id") or "")
+        module = resolve_clue_module(raw)
+        overseas_numbered = module == MODULE_OVERSEAS or cid_text.upper().startswith("OS-")
+        legacy_outbound = (
+            normalize_ledger_path(raw.get("path")) != "domestic"
+            and module != MODULE_RISK_MAIN
+            and not cid_text.upper().startswith("IR-")
+        )
+        if not overseas_numbered and not legacy_outbound:
             continue
         cid = raw.get("id")
         sp = str(raw.get("sourcePlatform") or "").strip()
@@ -2197,7 +2251,7 @@ def main():
         clues.append(clue)
 
     def rad_num(cid: str) -> int:
-        m = re.search(r"(?:RAD|DOM)-(\d+)", cid or "", re.I)
+        m = re.search(r"(?:RAD|DOM|IR|OS)-(\d+)", cid or "", re.I)
         return int(m.group(1)) if m else 0
 
     clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)
