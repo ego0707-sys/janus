@@ -1,11 +1,35 @@
 {
   "schema": 1,
-  "revision": "024fce8e2dc894ec",
-  "updatedAt": "2026-12-27 02:13 北京时间",
-  "updatedLabel": "12月27日 02:13",
-  "clueCount": 842,
-  "topId": "OS-016",
+  "revision": "2b73d769740654c7",
+  "updatedAt": "2026-12-27 02:42 北京时间",
+  "updatedLabel": "12月27日 02:42",
+  "clueCount": 844,
+  "topId": "OS-018",
   "clues": [
+    {
+      "id": "OS-018",
+      "title": "微博检索英文缺字写法「i in ing」，相关搜索带出多组相近谐音组合",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "以英文谐音及缺字新讳称测敏并在微博搜索联想词外溢"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-017",
+      "title": "小红书「麦麦蛋挞」评论区出现谐音与藏字留言，境外帖解读为影射最高领导人",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借品牌新品文案在评论区谐音暗语影射最高领导人"
+      ],
+      "imageCount": 4,
+      "sampleCount": 1
+    },
     {
       "id": "OS-016",
       "title": "抖音「二次元浓度最高的城市」评论区新造代称「纸片人」，境外帖解读为影射最高领导人",
