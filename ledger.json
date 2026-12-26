@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "d5d22c13378f3a2d",
-  "updatedAt": "2026-12-27 01:36 北京时间",
-  "updatedLabel": "12月27日 01:36",
-  "clueCount": 841,
-  "topId": "OS-015",
+  "revision": "024fce8e2dc894ec",
+  "updatedAt": "2026-12-27 02:13 北京时间",
+  "updatedLabel": "12月27日 02:13",
+  "clueCount": 842,
+  "topId": "OS-016",
   "clues": [
+    {
+      "id": "OS-016",
+      "title": "抖音「二次元浓度最高的城市」评论区新造代称「纸片人」，境外帖解读为影射最高领导人",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借日常互动评论新造代称影射最高领导人"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "OS-015",
       "title": "六平台同步检索新讳称「习小胖／钟意学习小胖」，以搜索结果清空对比展示测敏",
