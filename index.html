@@ -3248,7 +3248,65 @@
       .lb-end { bottom: 10px; }
       .lb-meta { top: 26px; }
     }
-  </style>
+      /* ===== 仅换底色：方案 B 暖纸底色（其余一律不动） ===== */
+    html, body { background: #F3EFE6 !important; }
+    .site-top-a .main-bar { background: #FBF9F4 !important; border-bottom-color: #E5DFD3 !important; }
+    .site-top-a .main-inner > .brand .lockup { border-left-color: #CFC6B6 !important; }
+    .site-top-a .main-inner > .brand .brand-sub { border-top-color: #D8D0C2 !important; }
+    .site-top-a .main-inner > .site-nav a:hover::after { background: #D8D0C2 !important; }
+    .site-top-a .main-end .back { background: #FBF9F4 !important; border-color: #E5DFD3 !important; }
+    .site-top-a .main-end .back:hover { background: #EFEAE0 !important; }
+    .search { background-color: #FBF9F4 !important; border-color: rgba(28, 25, 23, 0.10) !important; }
+    .search:focus { background-color: #FBF9F4 !important; }
+    .risk-filter:not(.is-on):not([data-risk-filter="untagged"]) { background: #FBF9F4 !important; border-color: rgba(28, 25, 23, 0.10) !important; }
+    .risk-filter:not(.is-on):not([data-risk-filter="untagged"]):hover { border-color: rgba(28, 25, 23, 0.22) !important; }
+    .risk-filter[data-risk-filter="untagged"]:not(.is-on) { background: #EFEAE0 !important; border-color: rgba(28, 25, 23, 0.18) !important; }
+    .risk-badge:not(.risk-badge-review) { background: #EFEAE0 !important; border-color: rgba(28, 25, 23, 0.14) !important; }
+    .risk-badge-review { background: #EFEAE0 !important; border-color: rgba(28, 25, 23, 0.18) !important; }
+    .industry { border-bottom-color: rgba(28, 25, 23, 0.22) !important; }
+    .industry-tag { border-color: rgba(28, 25, 23, 0.18) !important; }
+    .industry-lead, .industry-item, .industry-pair, .list, .row, .path-switch-tabs, .detail-summary-head, .detail-summary-row, .meta-rail, .meta-rail > *, .exhibit figure { border-color: rgba(28, 25, 23, 0.10); }
+    .thumb, .thumb-empty, .gallery img, .gallery-empty, .exhibit figure, .exhibit img { background-color: #EAE4D6 !important; }
+    .detail-summary { background: #FBF9F4 !important; border-color: #E5DFD3 !important; }
+    .update-notice, .auth-card, .inbox-panel { background: #FBF9F4 !important; }
+    .update-notice, .inbox-panel { border-color: rgba(28, 25, 23, 0.22) !important; }
+    .google-btn { background: #FBF9F4 !important; }
+    .google-btn:hover { background: #EFEAE0 !important; }
+    .topic-status { background: #EFEAE0 !important; }
+    .site-footer-inner { border-top-color: rgba(28, 25, 23, 0.10) !important; }
+
+    /* ===== 方案 B 宋体（仅标题、栏目、标签页、导航）+ 【风险点】暖化 ===== */
+    .site-top-a .main-inner > .site-nav a { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 600; letter-spacing: 0.06em; }
+    .site-top-a .main-inner > .site-nav a.is-on { font-weight: 700 !important; }
+    .industry-name { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; letter-spacing: 0.02em !important; }
+    .industry-lead .industry-item-title { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; }
+    .path-tab { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; letter-spacing: 0.02em !important; }
+    .row-title { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; letter-spacing: -0.005em !important; }
+    .case-head .detail-title, .detail-title { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; letter-spacing: -0.005em !important; }
+    .detail-summary-head { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; letter-spacing: 0.14em !important; }
+    .detail-summary-k { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; }
+    .section-label { font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif !important; font-weight: 700 !important; }
+    .row-risk .risk-point, .detail-risk .risk-point, .risk-point { background: #FBF9F4 !important; border-color: rgba(28, 25, 23, 0.12) !important; }
+
+    /* ===== 朱砂红加深：编号、风险点、当前导航与标签、行业动态、详情链接 ===== */
+    .row-id, .detail-id, .case-head .detail-id { color: #B91C1C !important; font-weight: 700 !important; }
+    .row-id { font-size: 13px; }
+    .case-head .detail-id { font-size: 13px; display: inline-block; border-bottom: 2px solid #B91C1C; padding-bottom: 1px; }
+    .case-head-title::before { background: #B91C1C !important; width: 3px; }
+    /* 【风险点】回到 serif 版：标签为普通红色文字 + 2px 红色竖线，文字框暖象牙底 */
+    .row-risk::before, .detail-risk::before { background: #9E1B1B !important; }
+    .row-risk .risk-point, .detail-risk .risk-point { background: #FBF9F4 !important; border-color: rgba(28, 25, 23, 0.12) !important; }
+    .site-top-a .main-inner > .site-nav a.is-on { color: #B91C1C !important; font-weight: 700 !important; }
+    .site-top-a .main-inner > .site-nav a.is-on::after { background: #B91C1C !important; height: 2.5px; }
+    .path-tab.is-on { border-bottom-color: #B91C1C !important; border-bottom-width: 2.5px !important; }
+    .path-tab.is-on .path-tab-count { color: #B91C1C !important; font-weight: 700 !important; }
+    .industry-tag { color: #B91C1C !important; border-color: rgba(185, 28, 28, 0.30) !important; background: #FBF9F4 !important; }
+    .industry-name::before { background: #B91C1C !important; }
+    .meta-rail .v a { color: #B91C1C !important; font-weight: 600 !important; text-decoration: none; }
+    .meta-rail .v a:hover { color: #991B1B !important; text-decoration: underline; text-underline-offset: 3px; }
+    .section-label::before { background: #B91C1C !important; }
+    .section-label .count { color: #B91C1C !important; font-weight: 700; }
+</style>
 </head>
 <body>
   <div class="auth-overlay" id="auth-overlay" hidden>
@@ -3287,7 +3345,7 @@
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.3.0</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.3.1</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
