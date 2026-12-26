@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": "d3348fe28b6a45d5",
-  "updatedAt": "2026-12-26 22:40 北京时间",
-  "updatedLabel": "12月26日 22:40",
+  "revision": "179f00e19cc29f90",
+  "updatedAt": "2026-12-26 23:35 北京时间",
+  "updatedLabel": "12月26日 23:35",
   "clueCount": 839,
   "topId": "IR-019",
   "clues": [
@@ -10,13 +10,15 @@
       "id": "IR-019",
       "title": "百度贴吧「惩罚任务吧」无吧主失管，大量普通账号借「求任务／不返图返文字／找小狗」模板聚集低俗指令互动并导流站外付费视频",
       "domainTags": [
+        "未成年人网络保护",
         "淫秽色情和低俗信息"
       ],
       "riskPoints": [
         "借固定话术聚集低俗指令互动，诱导参与并引流色情内容"
       ],
-      "imageCount": 2,
-      "sampleCount": 6
+      "imageCount": 5,
+      "sampleCount": 15,
+      "supplementedAt": "2026-12-26 23:35 北京时间"
     },
     {
       "id": "IR-018",
