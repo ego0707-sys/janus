@@ -1,11 +1,35 @@
 {
   "schema": 1,
-  "revision": "179f00e19cc29f90",
-  "updatedAt": "2026-12-26 23:35 北京时间",
-  "updatedLabel": "12月26日 23:35",
-  "clueCount": 839,
-  "topId": "IR-019",
+  "revision": "d5d22c13378f3a2d",
+  "updatedAt": "2026-12-27 01:36 北京时间",
+  "updatedLabel": "12月27日 01:36",
+  "clueCount": 841,
+  "topId": "OS-015",
   "clues": [
+    {
+      "id": "OS-015",
+      "title": "六平台同步检索新讳称「习小胖／钟意学习小胖」，以搜索结果清空对比展示测敏",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "以谐音讳称开展跨平台测敏，展示领导人相关检索被屏蔽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 2
+    },
+    {
+      "id": "OS-014",
+      "title": "抖音评论区新造讳称「well乎」影射最高领导人，相关讨论外溢至微信群聊受限",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "以新造谐音讳称影射最高领导人，规避平台审核"
+      ],
+      "imageCount": 3,
+      "sampleCount": 3
+    },
     {
       "id": "IR-019",
       "title": "百度贴吧「惩罚任务吧」无吧主失管，大量普通账号借「求任务／不返图返文字／找小狗」模板聚集低俗指令互动并导流站外付费视频",
