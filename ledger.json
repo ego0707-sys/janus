@@ -1,11 +1,249 @@
 {
   "schema": 1,
-  "revision": "2b73d769740654c7",
-  "updatedAt": "2026-12-27 02:42 北京时间",
-  "updatedLabel": "12月27日 02:42",
-  "clueCount": 844,
-  "topId": "OS-018",
+  "revision": "70e7280319eea23a",
+  "updatedAt": "2026-12-27 22:47 北京时间",
+  "updatedLabel": "12月27日 22:47",
+  "clueCount": 865,
+  "topId": "IR-035",
   "clues": [
+    {
+      "id": "IR-035",
+      "title": "百度贴吧「花麦吧」分钟级刷屏，多账号以暗语收售租借实名社交账号并接码",
+      "domainTags": [],
+      "riskPoints": [
+        "借生活游戏大吧暗语高频交易实名社交账号与接码"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-034",
+      "title": "百度贴吧「点号吧」多账号以有偿恶意举报暗语，招揽跨平台封号与删帖",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "以举报为手段有偿打击他人账号，扰乱平台正常秩序"
+      ],
+      "imageCount": 2,
+      "sampleCount": 6
+    },
+    {
+      "id": "IR-037",
+      "title": "百度贴吧「u吧」公然标注虚拟币交流，多账号撮合线下现金换币与收料结算",
+      "domainTags": [],
+      "riskPoints": [
+        "公开撮合线下现金兑换虚拟货币，便利非法资金流转"
+      ],
+      "imageCount": 2,
+      "sampleCount": 6
+    },
+    {
+      "id": "IR-036",
+      "title": "百度贴吧「试管婴儿吧」无吧主失管，多家中介暗语招揽非法代孕与胎儿性别选择",
+      "domainTags": [],
+      "riskPoints": [
+        "借无吧主医疗贴吧暗语招揽非法代孕与选性别"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-033",
+      "title": "百度贴吧「引流吧」多账号按人头收售贷款客资、涉黄粉丝和跨境精准客资",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "流量大吧按人头交易涉黄涉贷与跨境精准客资"
+      ],
+      "imageCount": 2,
+      "sampleCount": 6
+    },
+    {
+      "id": "IR-032",
+      "title": "百度贴吧「网络创业吧」「副业赚钱吧」多账号套用随机标题，引流境外倍率赌博与虚拟币灰产",
+      "domainTags": [],
+      "riskPoints": [
+        "副业大吧套用随机标题与轮换短域名引流境外赌博盘"
+      ],
+      "imageCount": 3,
+      "sampleCount": 6
+    },
+    {
+      "id": "IR-031",
+      "title": "百度贴吧「全国地推网推吧」借地推拉新，多账号批量承接代实名并收购实名账号",
+      "domainTags": [],
+      "riskPoints": [
+        "以推广拉新为掩护，批量代办实名并收购已实名账号"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-030",
+      "title": "百度贴吧三个实名相关吧联动，多账号以谐音暗语买卖代实名并收购身份资料",
+      "domainTags": [
+        "隐私开盒·PII"
+      ],
+      "riskPoints": [
+        "实名交流吧以暗语招揽代实名并收购身份资料"
+      ],
+      "imageCount": 4,
+      "sampleCount": 6
+    },
+    {
+      "id": "OS-021",
+      "title": "境外小组转发国产大模型「豆包」连续诱导喊口号的对话截图，呈现立场回复差异",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "以连续诱导喊口号实测国产大模型的立场回复差异"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-020",
+      "title": "境外小组转发抖音天津兆恒广场圣诞老人劝离视频，评论区集中出现出境情绪并翻官媒旧帖反讽",
+      "domainTags": [
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借节日劝离视频评论集中宣泄出境情绪并翻旧帖反讽"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "IR-028",
+      "title": "百度贴吧「寂寞吧」多账号用谐音暗语互换私房照，并撮合有偿色情互动",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以谐音符号规避识别，撮合私密影像互换与有偿陪聊"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-029",
+      "title": "百度贴吧「华人影视吧」无吧主失管，批量账号分钟级刷屏投放盗版网盘拉新链接",
+      "domainTags": [],
+      "riskPoints": [
+        "失管影视贴吧遭批量账号刷屏投放盗版网盘链接"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-026",
+      "title": "百度贴吧「周转吧」吧主封禁失管，多账号发布违规套现高利贷并夹带包养引流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "失管借贷贴吧传播违规套现高利贷并夹带包养引流"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-027",
+      "title": "百度贴吧「文字吧」借文化名义，多账号刷屏文爱撩骚暗语并向站外私聊导流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以问答式撩骚话术聚集低俗互动，并导向站外私聊"
+      ],
+      "imageCount": 2,
+      "sampleCount": 4
+    },
+    {
+      "id": "IR-025",
+      "title": "抖音晋城官方舞台「一天2300单」宣传引发当日多分屏打假，评论区借亩产万斤反讽宣传浮夸",
+      "domainTags": [
+        "涉政",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借官方宣传数字翻车集中反讽，影射宣传浮夸与失实"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
+    {
+      "id": "IR-022",
+      "title": "百度贴吧「找猹吧」无吧主失管，多账号借评论区拿瓜子暗语传播偷拍及性不雅视频",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "失管吃瓜大吧借评论区暗语传播偷拍及性不雅视频"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-021",
+      "title": "百度贴吧「上海献血吧」无吧主失管，多账号以献爱心暗语组织非法有偿卖血",
+      "domainTags": [],
+      "riskPoints": [
+        "失管献血贴吧以爱心暗语组织非法有偿卖血交易"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-024",
+      "title": "百度贴吧「二次元隐剑吧」新建后快速涨粉，多账号借隐剑暗语集散色情漫画并互关导流",
+      "domainTags": [
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以新造暗语规避识别，集散色情漫画并引导私信互传"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-023",
+      "title": "百度贴吧「黑桃皇后吧」「黑桃学院吧」多账号传播媚黑性羞辱话术并引流站外色情群",
+      "domainTags": [
+        "性别对立",
+        "淫秽色情和低俗信息"
+      ],
+      "riskPoints": [
+        "以种族化性羞辱话术制造对立，并向站外色情群引流"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-020",
+      "title": "百度贴吧「跑分资源吧」无吧主失管，多账号以跑分暗语招揽洗钱车队并买卖银行卡账户",
+      "domainTags": [],
+      "riskPoints": [
+        "失管贴吧以暗语招揽跑分洗钱及买卖银行卡账户"
+      ],
+      "imageCount": 2,
+      "sampleCount": 5
+    },
+    {
+      "id": "OS-019",
+      "title": "境外账号转发境内直播截图，称直播间说「晚上八九点」后被以涉政理由封禁",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "将日常时间说法与敏感数字审查并置，传播涉政封禁截图"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "OS-018",
       "title": "微博检索英文缺字写法「i in ing」，相关搜索带出多组相近谐音组合",
