@@ -3306,6 +3306,24 @@
     .meta-rail .v a:hover { color: #991B1B !important; text-decoration: underline; text-underline-offset: 3px; }
     .section-label::before { background: #B91C1C !important; }
     .section-label .count { color: #B91C1C !important; font-weight: 700; }
+
+    /* 仅顶部状态栏：套用方案 B 朱红（theme-b.css 第 33–48 行原样） */
+    .site-top-a .util-bar { background: #991B1B !important; color: #FBF6EA !important; border-bottom: 1px solid #7F1D1D !important; }
+    .site-top-a .hdr-live { background: #FDE68A !important; box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.25) !important; }
+    .site-top-a .status-count { color: #FFF9EE !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; letter-spacing: 0.06em; }
+    .site-top-a .status-sep { color: rgba(251, 246, 234, 0.55) !important; }
+    .site-top-a .status-time { color: #FBE8CF !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; letter-spacing: 0.04em; }
+    .site-top-a .hdr-vdiv { background: rgba(251, 246, 234, 0.35) !important; }
+    .site-top-a .archive-link { color: #FBF6EA !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; }
+    .site-top-a .archive-link .hdr-ico { color: #F6D9C8 !important; }
+    .site-top-a .archive-link:hover { color: #FFFFFF !important; background: rgba(0, 0, 0, 0.14) !important; }
+    .site-top-a .archive-link:hover .hdr-ico { color: #FFFFFF !important; }
+    .site-top-a .archive-count { background: #FBF6EA !important; border-color: #FBF6EA !important; color: #991B1B !important; font-weight: 700 !important; }
+    .site-top-a .account-avatar { background: #FBF6EA !important; color: #991B1B !important; }
+    .site-top-a .account-name { color: #FBF6EA !important; }
+    .site-top-a .logout-link, .site-top-a .login-link { border-color: rgba(251, 246, 234, 0.6) !important; background: transparent !important; color: #FFF9EE !important; border-radius: 2px !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; }
+    .site-top-a .logout-link:hover, .site-top-a .login-link:hover { background: #FBF6EA !important; border-color: #FBF6EA !important; color: #991B1B !important; }
+  
 </style>
 </head>
 <body>
@@ -3345,7 +3363,7 @@
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.3.1</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.3.2</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
