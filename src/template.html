@@ -3620,6 +3620,493 @@
     }
     .risk-filters .risk-filter.is-on .risk-filter-label,
     .risk-filters .risk-filter.is-on .risk-filter-count { color: #FBF9F4; }
+    /* v2.4.0【稳中向好】方案 3（朱批盖章 + 红领巾页签 + 双语官印） */
+    @font-face {
+      font-family: "Cinzel";
+      src: url("data:font/woff;base64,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") format("woff");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    .steady-tab {
+      display: inline-flex;
+      align-items: center;
+      color: #B91C1C !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.03em !important;
+    }
+    .steady-tab .steady-tab-label { color: #B91C1C; }
+    .steady-tab:not(.is-on) { color: #B91C1C !important; }
+    .steady-tab.is-on {
+      color: #B91C1C !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      border-bottom-color: #B91C1C !important;
+      border-bottom-width: 2.5px !important;
+      position: relative;
+    }
+    .steady-tab.is-on::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2.5px;
+      height: 3px;
+      background: #B91C1C;
+      pointer-events: none;
+    }
+    .steady-tab .steady-scarf {
+      display: block;
+      width: 20px;
+      height: 20px;
+      margin-right: 7px;
+      flex: none;
+      position: relative;
+      top: 0.5px;
+    }
+    .steady-tab .path-tab-count {
+      color: #B91C1C !important;
+      font-weight: 700 !important;
+      margin-left: 8px;
+    }
+
+    .sg-panel, .sg-panel * { box-sizing: border-box; }
+    .sg-panel {
+      margin-top: 26px;
+      font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      color: #1C1917;
+    }
+    .sg-panel h2, .sg-panel h3 { margin: 0; }
+    .sg-panel a { text-decoration: none; }
+    .sg-head3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #7F1D1D;
+      padding: 14px 26px 14px 17px;
+      min-height: 76px;
+      position: relative;
+    }
+    .sg-head3-l {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sg-head3-title {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.1;
+      letter-spacing: .2em;
+      color: #FBF3E2;
+    }
+    .sg-head3-div {
+      display: block;
+      width: 1px;
+      height: 20px;
+      background: rgba(251, 243, 226, 0.42);
+      margin: 0 2px;
+    }
+    .sg-head3-en {
+      font-family: "Cinzel", "Cormorant Garamond", "Noto Serif", Georgia, serif;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: .26em;
+      color: rgba(242, 213, 155, 0.95);
+      white-space: nowrap;
+      position: relative;
+      top: 1px;
+    }
+    .sg-stamp {
+      position: absolute;
+      right: 34px;
+      top: 50%;
+      width: 118px;
+      height: 80px;
+      transform: translateY(-50%) rotate(-4deg);
+      border: 2.5px solid #F2B8A8;
+      color: #F6CABC;
+      background: rgba(127, 29, 29, 0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(229, 72, 77, .55);
+      opacity: .96;
+      pointer-events: none;
+    }
+    .sg-stamp::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(242, 184, 168, .75);
+    }
+    .sg-stamp-cn {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1;
+      letter-spacing: .14em;
+      padding-left: .14em;
+      white-space: nowrap;
+    }
+    .sg-stamp-rule {
+      display: block;
+      width: 76px;
+      height: 1px;
+      background: currentColor;
+      opacity: .75;
+      margin: 7px 0 6px;
+    }
+    .sg-stamp-en {
+      font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      font-size: 8.5px;
+      line-height: 1;
+      letter-spacing: .2em;
+      padding-left: .2em;
+      white-space: nowrap;
+    }
+    .sg-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 16px;
+      background: #EFE8E1;
+      border: 1px solid rgba(127, 29, 29, .14);
+    }
+    .sg-card {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      background: #FBF9F4;
+      border: 1px solid rgba(28, 25, 23, .10);
+      border-left: 4px solid #B91C1C;
+    }
+    .sg-card.sg-card--no-media {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sg-media {
+      position: relative;
+      overflow: hidden;
+      background: #EFEAE0;
+      margin: 16px 0 16px 16px;
+      height: 226px;
+      border: 1px solid rgba(28, 25, 23, .12);
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      text-align: left;
+    }
+    .sg-media::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      background-image: var(--sg-bg);
+      background-size: cover;
+      background-position: center;
+      filter: blur(14px) saturate(.7);
+      opacity: .38;
+    }
+    .sg-media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+    }
+    .sg-img-count {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 3px 7px;
+      background: rgba(28, 25, 23, .76);
+      color: #FBF9F4;
+      font-size: 11px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      border-radius: 2px;
+    }
+    .sg-zoom {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px 3px 6px;
+      background: rgba(28, 25, 23, .78);
+      color: #FBF9F4;
+      font-size: 11px;
+      line-height: 1.3;
+      letter-spacing: .04em;
+      border-radius: 2px;
+    }
+    .sg-zoom svg { width: 12px; height: 12px; }
+    .sg-body {
+      padding: 16px 22px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .sg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 22px;
+      margin-bottom: 8px;
+    }
+    .sg-no {
+      font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      color: #7F1D1D;
+      font-variant-numeric: tabular-nums;
+    }
+    .sg-badge {
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: #B91C1C;
+      border: 1px solid rgba(185, 28, 28, .55);
+      padding: 3px 8px;
+      background: transparent;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease;
+    }
+    .sg-badge:hover {
+      background: #B91C1C;
+      color: #FBF9F4;
+      text-decoration: none;
+    }
+    .sg-title {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+      color: #1C1917;
+      word-break: break-word;
+    }
+    .sg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #57534E;
+      margin-top: 12px;
+    }
+    .sg-meta .plat { font-size: 13px; color: #44403C; }
+    .sg-dot { margin: 0 9px; color: #A8A29E; }
+    .sg-time { font-variant-numeric: tabular-nums; }
+    .sg-link { color: #9E1B1B; font-weight: 600; }
+    .sg-link:hover { color: #7F1D1D; text-decoration: underline; }
+    .sg-note {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #6B6560;
+      word-break: break-word;
+    }
+    .sg-keys {
+      margin-top: auto;
+      padding-top: 0;
+      display: flex;
+      align-items: stretch;
+      border: 1px solid rgba(28, 25, 23, .12);
+      background: #F6F2EB;
+    }
+    .sg-card .sg-keys { margin-top: 16px; }
+    .sg-card:not(.sg-card--no-media) .sg-keys { margin-top: auto; }
+    .sg-keys-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 12.5px;
+      color: #57534E;
+      border-right: 1px solid rgba(28, 25, 23, .12);
+      background: #EFE8E1;
+      white-space: nowrap;
+    }
+    .sg-kws {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 7px 12px;
+      gap: 0;
+      min-width: 0;
+    }
+    .sg-kw {
+      font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace;
+      font-size: 13px;
+      color: #292524;
+      padding: 0 10px;
+      border-right: 1px solid rgba(28, 25, 23, .14);
+      line-height: 1.4;
+    }
+    .sg-kw:first-child { padding-left: 0; }
+    .sg-kw:last-child { border-right: 0; }
+    .sg-copy {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      cursor: pointer;
+      line-height: 1;
+      white-space: nowrap;
+      color: #FBF9F4;
+      background: #991B1B;
+      border: 0;
+      padding: 0 16px;
+      min-height: 36px;
+      transition: background .15s ease;
+    }
+    .sg-copy:hover { background: #7F1D1D; }
+    .sg-copy.is-copied { background: #1E5631; }
+    .sg-copy svg { width: 14px; height: 14px; flex: none; }
+    .sg-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: #57534E;
+      font-size: 14px;
+      background: #FBF9F4;
+      border: 1px solid rgba(28, 25, 23, .10);
+    }
+    .sg-state--err {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #7F1D1D;
+    }
+    .sg-retry {
+      background: #991B1B;
+      color: #FBF9F4;
+      border: 0;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sg-retry:hover { background: #7F1D1D; }
+
+    /* 未登录引导页 */
+    .sg-gate {
+      background: #FBF9F4;
+      padding: 46px 24px 44px;
+      text-align: center;
+      position: relative;
+      border: 1px solid rgba(166, 27, 27, .35);
+      border-top: 6px solid #A61B1B;
+      border-bottom: 6px solid #A61B1B;
+    }
+    .sg-gate-rule {
+      height: 4px;
+      border-top: 1px solid #A61B1B;
+      border-bottom: 1px solid rgba(166, 27, 27, .4);
+      margin: 0 auto;
+      width: 420px;
+      max-width: 100%;
+    }
+    .sg-gate-seal {
+      width: 132px;
+      height: 90px;
+      margin: 30px auto 20px;
+      border: 2px solid #B91C1C;
+      color: #B91C1C;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-weight: 700;
+      transform: rotate(-4deg);
+      box-shadow: inset 0 0 0 3px #FBF9F4, inset 0 0 0 4px rgba(185, 28, 28, .55);
+    }
+    .sg-gate-seal .sg-stamp-cn { font-size: 21px; letter-spacing: .16em; padding-left: .16em; }
+    .sg-gate-seal .sg-stamp-rule { width: 86px; margin: 8px 0 7px; }
+    .sg-gate-seal .sg-stamp-en { font-size: 9.5px; letter-spacing: .22em; padding-left: .22em; }
+    .sg-gate-title {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: .4em;
+      padding-left: .4em;
+      color: #A61B1B;
+    }
+    .sg-gate-copy {
+      margin: 16px 0 26px;
+      color: #44403C;
+      font-size: 16px;
+      letter-spacing: .12em;
+    }
+    .sg-gate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #B91C1C;
+      color: #FBF9F4;
+      border: 1px solid #991B1B;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 12px 26px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(60, 8, 8, .35);
+    }
+    .sg-gate-btn:hover { background: #991B1B; }
+    .sg-gate-btn svg {
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 2px;
+      box-sizing: content-box;
+    }
+    .sg-gate-note {
+      margin: 14px 0 26px;
+      color: #78716C;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+    }
+    .sg-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      background: rgba(28, 25, 23, .9);
+      color: #FBF9F4;
+      padding: 8px 16px;
+      font-size: 13px;
+      border-radius: 2px;
+      z-index: 120;
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .sg-head3 { padding: 14px 16px; }
+      .sg-stamp { display: none; }
+      .sg-list { padding: 12px; }
+      .sg-card { grid-template-columns: minmax(0, 1fr); }
+      .sg-media { margin: 14px 14px 0; height: 200px; }
+      .sg-body { padding: 14px 16px 16px; }
+      .sg-keys { flex-wrap: wrap; }
+      .sg-copy { width: 100%; justify-content: center; padding: 10px 16px; }
+    }
 </style>
 </head>
 <body>
@@ -3694,6 +4181,7 @@
     const PATH_IN = "domestic";
     const MOD_MAIN = "risk_main";
     const MOD_OVER = "overseas";
+    const MOD_STEADY = "steady_good";
     const MOD_ARCHIVE = "archive";
     const PATH_FOUND_TIP = {
       outbound: FOUND_TIP,
@@ -3719,6 +4207,7 @@
         const sp = new URL(location.href).searchParams;
         const m = sp.get("module") || sp.get("path");
         if (m === MOD_OVER || m === PATH_OUT) return MOD_OVER;
+        if (m === MOD_STEADY) return MOD_STEADY;
         return MOD_MAIN;
       } catch (err) {
         return MOD_MAIN;
@@ -4427,26 +4916,470 @@
       });
     }
 
+    const STEADY_SCARF_SVG = '<svg class="steady-scarf" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#B91C1C" d="M2.0 1.8 L26.6 16.4 L24.6 25.8 L5.4 17.4 L2.0 8.6 Z"/><path fill="#B91C1C" d="M62.0 1.8 L37.4 16.4 L39.4 25.8 L58.6 17.4 L62.0 8.6 Z"/><path fill="#B91C1C" d="M26.8 15.2 L37.2 15.2 L35.6 28.4 L28.4 28.4 Z"/><path fill="#B91C1C" d="M27.0 30.6 L32.0 30.6 L28.4 59.0 L20.8 53.4 Z"/><path fill="#B91C1C" d="M33.4 30.6 L38.2 30.6 L44.4 54.8 L37.6 58.6 Z"/></svg>';
+    const STEADY_ZOOM_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M7 5v4M5 7h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+    const STEADY_COPY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.6 5.2V3.6a1 1 0 0 0-1-1H3.8a1 1 0 0 0-1 1v6.2a1 1 0 0 0 1 1h1.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    const STEADY_GOOGLE_SVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58z"/></svg>';
+    const STEADY_BASELINE_KEY = "janus_steady_baseline_v1";
+    const STEADY_POST_LOGIN_KEY = "janus_post_login_module";
+
+    const steadyState = {
+      items: [],
+      meta: null,
+      count: null,
+      loaded: false,
+      loading: false,
+      error: "",
+      unauthorized: false,
+      uid: "",
+      pollTimer: null,
+      baseline: null
+    };
+
+    function isSteadyLoggedIn() {
+      return !!(typeof currentUser !== "undefined" && currentUser && !currentUser.anonymous && !steadyState.unauthorized);
+    }
+
+    function readSteadyBaseline() {
+      if (steadyState.baseline) return steadyState.baseline;
+      try {
+        const raw = localStorage.getItem(STEADY_BASELINE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.updatedAtMs || parsed.latestId)) {
+            steadyState.baseline = parsed;
+            return parsed;
+          }
+        }
+      } catch (err) {}
+      return null;
+    }
+
+    function writeSteadyBaseline(meta) {
+      if (!meta) return;
+      const next = {
+        updatedAtMs: Number(meta.updatedAtMs || 0) || 0,
+        latestId: String(meta.latestId || "")
+      };
+      if (!next.updatedAtMs && !next.latestId) return;
+      steadyState.baseline = next;
+      try { localStorage.setItem(STEADY_BASELINE_KEY, JSON.stringify(next)); } catch (err) {}
+    }
+
+    function steadySyncTabAndStatus() {
+      const tab = document.querySelector('.path-tab[data-catalog-path="' + MOD_STEADY + '"]');
+      if (tab) {
+        let cnt = tab.querySelector(".path-tab-count");
+        if (isSteadyLoggedIn() && typeof steadyState.count === "number") {
+          if (!cnt) {
+            cnt = document.createElement("span");
+            cnt.className = "path-tab-count";
+            tab.appendChild(cnt);
+          }
+          cnt.textContent = String(steadyState.count);
+        } else if (cnt) {
+          cnt.remove();
+        }
+      }
+      if (catalogPath === MOD_STEADY) {
+        const sc = document.querySelector(".site-top .status-count");
+        if (sc) {
+          sc.textContent = (isSteadyLoggedIn() && typeof steadyState.count === "number")
+            ? ("共 " + steadyState.count + " 条线索")
+            : ("共 " + pathCount(MOD_MAIN) + " 组线索");
+        }
+      }
+    }
+
+    function stopSteadyPolling() {
+      if (steadyState.pollTimer) {
+        clearInterval(steadyState.pollTimer);
+        steadyState.pollTimer = null;
+      }
+    }
+
+    function resetSteadyState(keepUid) {
+      stopSteadyPolling();
+      steadyState.items = [];
+      steadyState.meta = null;
+      steadyState.count = null;
+      steadyState.loaded = false;
+      steadyState.loading = false;
+      steadyState.error = "";
+      steadyState.unauthorized = false;
+      steadyState.baseline = null;
+      if (!keepUid) steadyState.uid = "";
+      steadySyncTabAndStatus();
+      if (catalogPath === MOD_STEADY && document.getElementById("steady-panel")) {
+        renderSteadyPanel();
+      }
+    }
+
+    function steadyCodeFor(item, index, total) {
+      if (item && item.sgCode && String(item.sgCode).trim()) {
+        return String(item.sgCode).trim();
+      }
+      const rawId = String((item && item.id) || "").trim();
+      const m = rawId.match(/(\d+)$/);
+      if (m) {
+        const digits = m[1];
+        const tail = digits.length >= 3 ? digits.slice(-3) : digits.padStart(3, "0");
+        return "SG-" + tail;
+      }
+      return "SG-" + String(Math.max(1, total - index)).padStart(3, "0");
+    }
+
+    function steadySafeUrl(u) {
+      const s = String(u || "").trim();
+      return /^https?:\/\//i.test(s) ? s : "";
+    }
+
+    function steadyValidImages(item) {
+      const list = Array.isArray(item && item.rawImages) ? item.rawImages : [];
+      return list.filter(function (img) {
+        const u = String((img && img.tempUrl) || "").trim();
+        return /^(https?:\/\/|data:image\/|\/)/i.test(u);
+      });
+    }
+
+    function steadyPromotedHtml(item) {
+      const pid = String((item && item.promotedId) || "").trim();
+      if (!pid) return "";
+      const clue = typeof findClue === "function" ? findClue(pid) : null;
+      let prefix = "已进正式库";
+      if ((clue && clueModule(clue) === MOD_MAIN) || /^IR-/i.test(pid)) prefix = "已进主库";
+      else if ((clue && clueModule(clue) === MOD_OVER) || /^OS-/i.test(pid)) prefix = "已进境外";
+      return '<a class="sg-badge" href="#' + encodeURIComponent(pid) + '" data-steady-promoted="' + esc(pid) + '">' + prefix + ' · <b>' + esc(pid) + '</b> <span aria-hidden="true">→</span></a>';
+    }
+
+    function steadyPlatformText(item) {
+      if (item && item.platform && String(item.platform).trim()) return String(item.platform).trim();
+      if (item && Array.isArray(item.domesticPlatforms) && item.domesticPlatforms.length) {
+        return item.domesticPlatforms.filter(Boolean).join("、");
+      }
+      return String((item && item.sourcePlatform) || "").trim();
+    }
+
+    function steadySourceLinksHtml(item) {
+      const raw = Array.isArray(item && item.sourceUrls) ? item.sourceUrls : [];
+      const urls = raw.map(steadySafeUrl).filter(Boolean);
+      if (!urls.length) return "";
+      if (urls.length === 1) {
+        return '<span class="sg-dot">·</span><a class="sg-link" href="' + esc(urls[0]) + '" target="_blank" rel="noopener noreferrer">打开原帖 ↗</a>';
+      }
+      return urls.map(function (u, i) {
+        return '<span class="sg-dot">·</span><a class="sg-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">原帖 ' + (i + 1) + ' ↗</a>';
+      }).join("");
+    }
+
+    function steadyGuestHtml() {
+      return '<div class="sg-gate">' +
+        '<div class="sg-gate-rule"></div>' +
+        '<div class="sg-gate-seal" aria-hidden="true"><span class="sg-stamp-cn">稳中向好</span><i class="sg-stamp-rule"></i><span class="sg-stamp-en">STEADY GOOD</span></div>' +
+        '<h2 class="sg-gate-title">稳中向好</h2>' +
+        '<p class="sg-gate-copy">此栏目仅对已登录团队成员开放</p>' +
+        '<button type="button" class="sg-gate-btn" data-steady-login>' + STEADY_GOOGLE_SVG + '使用 Google 登录</button>' +
+        '<p class="sg-gate-note">登录后自动返回本栏目</p>' +
+        '<div class="sg-gate-rule"></div>' +
+      '</div>';
+    }
+
+    function steadyCardHtml(item, index, total) {
+      const code = steadyCodeFor(item, index, total);
+      const imgs = steadyValidImages(item);
+      const hasMedia = imgs.length > 0;
+      const platText = steadyPlatformText(item);
+      const platHtml = platText ? plat(platText) : "";
+      const timeStr = String((item && item.discoveredAt) || "").trim();
+      const timeHtml = timeStr ? ((platHtml ? '<span class="sg-dot">·</span>' : '') + '<span class="sg-time">发现于 ' + esc(timeStr) + '</span>') : "";
+      const linksHtml = steadySourceLinksHtml(item);
+      const noteText = String((item && item.note) || "").trim();
+      const noteHtml = noteText ? '<p class="sg-note">' + esc(noteText) + '</p>' : "";
+      const kws = (Array.isArray(item && item.keywords) ? item.keywords : [])
+        .map(function (w) { return String(w || "").trim(); })
+        .filter(Boolean);
+      const keysHtml = kws.length
+        ? '<div class="sg-keys">' +
+            '<span class="sg-keys-label">核心梗词</span>' +
+            '<span class="sg-kws">' + kws.map(function (w) { return '<span class="sg-kw">' + esc(w) + '</span>'; }).join("") + '</span>' +
+            '<button type="button" class="sg-copy" data-steady-copy="' + index + '">' + STEADY_COPY_SVG + '<span>一键复制检索词</span></button>' +
+          '</div>'
+        : "";
+      let mediaHtml = "";
+      if (hasMedia) {
+        const firstUrl = imgs[0].tempUrl;
+        const safeBg = esc(firstUrl.replace(/'/g, "%27"));
+        const countBadge = imgs.length > 1 ? '<span class="sg-img-count">1 / ' + imgs.length + '</span>' : "";
+        mediaHtml = '<button type="button" class="sg-media" data-steady-img="' + index + '" aria-label="查看大图" style="--sg-bg:url(\'' + safeBg + '\')">' +
+          '<img src="' + esc(firstUrl) + '" alt="" loading="lazy" />' +
+          countBadge +
+          '<span class="sg-zoom">' + STEADY_ZOOM_SVG + '查看大图</span>' +
+        '</button>';
+      }
+      return '<article class="sg-card' + (hasMedia ? '' : ' sg-card--no-media') + '">' +
+        mediaHtml +
+        '<div class="sg-body">' +
+          '<div class="sg-top"><span class="sg-no">' + esc(code) + '</span>' + steadyPromotedHtml(item) + '</div>' +
+          '<h3 class="sg-title">' + esc((item && item.title) || "") + '</h3>' +
+          '<div class="sg-meta">' + platHtml + timeHtml + linksHtml + '</div>' +
+          noteHtml +
+          keysHtml +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderSteadyPanel() {
+      const panel = document.getElementById("steady-panel");
+      if (!panel) return;
+      if (!isSteadyLoggedIn()) {
+        panel.className = "sg-panel is-guest";
+        panel.innerHTML = steadyGuestHtml();
+        steadySyncTabAndStatus();
+        return;
+      }
+      panel.className = "sg-panel";
+      const head = '<header class="sg-head sg-head3">' +
+        '<div class="sg-head3-l"><h2 class="sg-head3-title">稳中向好</h2><span class="sg-head3-div" aria-hidden="true"></span><span class="sg-head3-en">STEADY GOOD</span></div>' +
+        '<div class="sg-stamp" aria-hidden="true"><span class="sg-stamp-cn">稳中向好</span><i class="sg-stamp-rule"></i><span class="sg-stamp-en">STEADY GOOD</span></div>' +
+      '</header>';
+      let body = "";
+      if (steadyState.loading && !steadyState.loaded) {
+        body = '<div class="sg-list"><div class="sg-state">正在加载…</div></div>';
+      } else if (steadyState.error && !steadyState.loaded) {
+        body = '<div class="sg-list"><div class="sg-state sg-state--err"><span>' + esc(steadyState.error) + '</span><button type="button" class="sg-retry" data-steady-retry>重新加载</button></div></div>';
+      } else if (!steadyState.items.length) {
+        body = '<div class="sg-list"><div class="sg-state">暂无记录</div></div>';
+      } else {
+        const total = steadyState.items.length;
+        body = '<div class="sg-list">' + steadyState.items.map(function (it, idx) {
+          return steadyCardHtml(it, idx, total);
+        }).join("") + '</div>';
+      }
+      panel.innerHTML = head + body;
+      steadySyncTabAndStatus();
+      if (window.__alignPlatformMarks) window.__alignPlatformMarks();
+    }
+
+    function showSteadyToast(msg) {
+      const old = document.getElementById("sg-toast");
+      if (old) old.remove();
+      const el = document.createElement("div");
+      el.id = "sg-toast";
+      el.className = "sg-toast";
+      el.setAttribute("role", "status");
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 2200);
+    }
+
+    function isUnauthorizedErr(err) {
+      const msg = String((err && (err.message || err.code || err)) || "");
+      return /UNAUTHORIZED|401/i.test(msg);
+    }
+
+    async function loadSteadyList(force) {
+      if (!currentUser || currentUser.anonymous) return;
+      if (steadyState.loading && !force) return;
+      const reqUid = currentUser.uid;
+      steadyState.loading = true;
+      steadyState.error = "";
+      steadyState.unauthorized = false;
+      if (catalogPath === MOD_STEADY) renderSteadyPanel();
+      try {
+        const res = await callFn("steadySeedsApi", { action: "list" });
+        if (!currentUser || currentUser.uid !== reqUid) return;
+        const rows = Array.isArray(res.items) ? res.items.slice() : [];
+        rows.sort(function (a, b) {
+          const am = Number(a && a.discoveredAtMs) || 0;
+          const bm = Number(b && b.discoveredAtMs) || 0;
+          if (bm !== am) return bm - am;
+          return String((b && b.discoveredAt) || "").localeCompare(String((a && a.discoveredAt) || ""));
+        });
+        steadyState.items = rows;
+        steadyState.meta = res.meta || null;
+        steadyState.count = rows.length;
+        steadyState.loaded = true;
+        steadyState.loading = false;
+        steadyState.error = "";
+        if (res.meta) writeSteadyBaseline(res.meta);
+        steadySyncTabAndStatus();
+        if (catalogPath === MOD_STEADY) renderSteadyPanel();
+      } catch (err) {
+        if (!currentUser || currentUser.uid !== reqUid) return;
+        steadyState.loading = false;
+        if (isUnauthorizedErr(err)) {
+          steadyState.unauthorized = true;
+          steadyState.items = [];
+          steadyState.count = null;
+          steadyState.loaded = false;
+        } else {
+          steadyState.error = "加载失败，请重试。";
+        }
+        steadySyncTabAndStatus();
+        if (catalogPath === MOD_STEADY) renderSteadyPanel();
+      }
+    }
+
+    async function pollSteadyMeta(uid, isInitial) {
+      if (!currentUser || currentUser.anonymous || currentUser.uid !== uid || !cbApp) return;
+      try {
+        const meta = await callFn("steadySeedsApi", { action: "meta" });
+        if (!currentUser || currentUser.uid !== uid) return;
+        steadyState.unauthorized = false;
+        steadyState.meta = meta;
+        if (typeof meta.count === "number") steadyState.count = meta.count;
+        steadySyncTabAndStatus();
+        const prev = readSteadyBaseline();
+        if (isInitial || !prev) {
+          writeSteadyBaseline(meta);
+          return;
+        }
+        const newerTime = Number(meta.updatedAtMs || 0) > Number(prev.updatedAtMs || 0);
+        const newerId = Boolean(meta.latestId && prev.latestId && meta.latestId !== prev.latestId);
+        if (newerTime || newerId) {
+          if (typeof window.__showSteadyUpdateNotice === "function") {
+            window.__showSteadyUpdateNotice(meta);
+          }
+        }
+      } catch (err) {
+        if (isUnauthorizedErr(err)) {
+          stopSteadyPolling();
+        }
+      }
+    }
+
+    function startSteadyPolling(uid) {
+      stopSteadyPolling();
+      steadyState.uid = uid;
+      pollSteadyMeta(uid, true);
+      steadyState.pollTimer = setInterval(function () {
+        pollSteadyMeta(uid, false);
+      }, 60 * 1000);
+    }
+
+    function handleSteadyClick(e) {
+      const loginBtn = e.target.closest("[data-steady-login]");
+      if (loginBtn) {
+        e.preventDefault();
+        try { sessionStorage.setItem(STEADY_POST_LOGIN_KEY, MOD_STEADY); } catch (err) {}
+        startGoogleLogin();
+        return true;
+      }
+      const retryBtn = e.target.closest("[data-steady-retry]");
+      if (retryBtn) {
+        e.preventDefault();
+        loadSteadyList(true);
+        return true;
+      }
+      const imgBtn = e.target.closest("[data-steady-img]");
+      if (imgBtn) {
+        e.preventDefault();
+        const idx = Number(imgBtn.getAttribute("data-steady-img"));
+        const item = steadyState.items[idx];
+        if (!item) return true;
+        const imgs = steadyValidImages(item);
+        if (!imgs.length) return true;
+        const code = steadyCodeFor(item, idx, steadyState.items.length);
+        if (typeof window.openLightboxGallery === "function") {
+          window.openLightboxGallery(
+            imgs.map(function (im) { return { src: im.tempUrl, alt: item.title || "" }; }),
+            0,
+            code
+          );
+        }
+        return true;
+      }
+      const copyBtn = e.target.closest("[data-steady-copy]");
+      if (copyBtn) {
+        e.preventDefault();
+        const idx = Number(copyBtn.getAttribute("data-steady-copy"));
+        const item = steadyState.items[idx];
+        const kws = (Array.isArray(item && item.keywords) ? item.keywords : [])
+          .map(function (w) { return String(w || "").trim(); })
+          .filter(Boolean);
+        if (!kws.length) return true;
+        const text = kws.join(" ");
+        const done = function () {
+          const span = copyBtn.querySelector("span");
+          copyBtn.classList.add("is-copied");
+          if (span) span.textContent = "已复制 ✓";
+          clearTimeout(copyBtn._sgTimer);
+          copyBtn._sgTimer = setTimeout(function () {
+            copyBtn.classList.remove("is-copied");
+            if (span) span.textContent = "一键复制检索词";
+          }, 2000);
+        };
+        const fallback = function () {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        return true;
+      }
+      const prom = e.target.closest("[data-steady-promoted]");
+      if (prom) {
+        e.preventDefault();
+        const pid = prom.getAttribute("data-steady-promoted") || "";
+        const clue = typeof findClue === "function" ? findClue(pid) : null;
+        if (clue) {
+          openClue(clue.id);
+        } else {
+          showSteadyToast("对应条目（" + pid + "）暂未在当前目录中");
+        }
+        return true;
+      }
+      return false;
+    }
+
     function pathSwitchHtml() {
       const mainN = pathCount(MOD_MAIN);
       const overN = pathCount(MOD_OVER);
       const mainOn = catalogPath === MOD_MAIN ? " is-on" : "";
       const overOn = catalogPath === MOD_OVER ? " is-on" : "";
+      const steadyOn = catalogPath === MOD_STEADY ? " is-on" : "";
+      const steadyCountHtml = (isSteadyLoggedIn() && typeof steadyState.count === "number")
+        ? `<span class="path-tab-count">${steadyState.count}</span>`
+        : "";
       return `<div class="path-switch" id="path-switch" data-active-path="${catalogPath}">
         <p class="path-kicker">线索台账</p>
         <div class="path-switch-tabs" role="tablist" aria-label="线索台账">
           <button type="button" class="path-tab${mainOn}" data-catalog-path="${MOD_MAIN}" role="tab" aria-selected="${catalogPath === MOD_MAIN ? "true" : "false"}">风险主库<span class="path-tab-count">${mainN}</span></button>
           <button type="button" class="path-tab${overOn}" data-catalog-path="${MOD_OVER}" role="tab" aria-selected="${catalogPath === MOD_OVER ? "true" : "false"}">境外态势<span class="path-tab-count">${overN}</span></button>
+          <button type="button" class="path-tab steady-tab${steadyOn}" data-catalog-path="${MOD_STEADY}" role="tab" aria-selected="${catalogPath === MOD_STEADY ? "true" : "false"}">${STEADY_SCARF_SVG}<span class="steady-tab-label">稳中向好</span>${steadyCountHtml}</button>
         </div>
       </div>`;
     }
 
     function renderListChrome() {
+      const isSteady = catalogPath === MOD_STEADY;
+      const bodyHtml = isSteady
+        ? `<section class="sg-panel" id="steady-panel"></section>`
+        : `<div class="toolbar">
+          <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
+          ${timeFiltersHtml()}
+          ${riskFiltersHtml()}
+        </div>
+        <div class="list" id="clue-list"></div>`;
+      const countText = isSteady
+        ? ((isSteadyLoggedIn() && typeof steadyState.count === "number") ? ("共 " + steadyState.count + " 条线索") : ("共 " + pathCount(MOD_MAIN) + " 组线索"))
+        : ("共 " + pathCount(catalogPath) + " 组线索");
       return `
         <header class="mast">
           ${brandHtml()}
           <div class="mast-end">
-            <div class="updated"><b>共 ${pathCount(catalogPath)} 组线索</b>上次更新 ${esc(META.updatedLabel)}</div>
+            <div class="updated"><b>${countText}</b>上次更新 ${esc(META.updatedLabel)}</div>
             ${typeof archiveLinkHtml === "function" ? archiveLinkHtml() : ""}
             <div id="account-slot">${accountHtml()}</div>
           </div>
@@ -4454,12 +5387,7 @@
         ${siteNavHtml("catalog")}
         ${industryHtmlA()}
         ${pathSwitchHtml()}
-        <div class="toolbar">
-          <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
-          ${timeFiltersHtml()}
-          ${riskFiltersHtml()}
-        </div>
-        <div class="list" id="clue-list"></div>`;
+        ${bodyHtml}`;
     }
 
     function refreshList() {
@@ -4503,10 +5431,10 @@
     }
 
     function setCatalogPath(next) {
-      catalogPath = next === MOD_OVER ? MOD_OVER : MOD_MAIN;
+      catalogPath = next === MOD_OVER ? MOD_OVER : (next === MOD_STEADY ? MOD_STEADY : MOD_MAIN);
       const url = new URL(location.href);
       url.searchParams.delete("path");
-      if (catalogPath === MOD_OVER) url.searchParams.set("module", MOD_OVER);
+      if (catalogPath === MOD_OVER || catalogPath === MOD_STEADY) url.searchParams.set("module", catalogPath);
       else url.searchParams.delete("module");
       url.hash = "";
       history.pushState({ path: catalogPath }, "", url.pathname + url.search);
@@ -4514,6 +5442,14 @@
       if (!app) return;
       document.title = "红孩子";
       app.innerHTML = renderListChrome();
+      bindIndustry(app);
+      if (catalogPath === MOD_STEADY) {
+        renderSteadyPanel();
+        if (isSteadyLoggedIn() && !steadyState.loaded && !steadyState.loading) loadSteadyList(false);
+        syncOverlays();
+        window.scrollTo(0, 0);
+        return;
+      }
       const input = app.querySelector(".search");
       if (input) {
         input.value = query;
@@ -4526,7 +5462,6 @@
       if (timeWrap) timeWrap.dataset.bound = "";
       bindFilters(app);
       bindTimeFilters(app);
-      bindIndustry(app);
       refreshList();
       syncOverlays();
       window.scrollTo(0, 0);
@@ -5868,6 +6803,20 @@
         document.title = "红孩子";
         const switcher = app.querySelector("#path-switch");
         const shown = switcher && switcher.getAttribute("data-active-path");
+        if (catalogPath === MOD_STEADY) {
+          if (app.querySelector("#steady-panel") && shown === MOD_STEADY) {
+            renderSteadyPanel();
+            syncOverlays();
+            return;
+          }
+          app.innerHTML = renderListChrome();
+          bindIndustry(app);
+          renderSteadyPanel();
+          if (isSteadyLoggedIn() && !steadyState.loaded && !steadyState.loading) loadSteadyList(false);
+          syncOverlays();
+          listScrollCaptured = false;
+          return;
+        }
         if (app.querySelector("#clue-list") && app.querySelector(".search") && shown === catalogPath) {
           refreshList();
           syncOverlays();
@@ -6708,30 +7657,56 @@
         profileUid = "";
         currentUser = null;
         stopNotices();
+        resetSteadyState(false);
         inboxOpen = false;
         if ((typeof topicPath === "function" && topicPath()) || (typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
         else syncOverlays();
         return;
       }
+      let wantSteady = false;
+      try {
+        if (sessionStorage.getItem(STEADY_POST_LOGIN_KEY) === MOD_STEADY) {
+          sessionStorage.removeItem(STEADY_POST_LOGIN_KEY);
+          wantSteady = true;
+        }
+      } catch (err) {}
       if (profileUid === user.uid && (unsubNotices || !NOTIFICATIONS_ENABLED)) {
         currentUser = user;
+        steadyState.unauthorized = false;
+        if (wantSteady && catalogPath !== MOD_STEADY && !location.hash) setCatalogPath(MOD_STEADY);
+        else if (catalogPath === MOD_STEADY && !steadyState.loaded && !steadyState.loading) loadSteadyList(true);
         syncOverlays();
         return;
       }
       profileUid = user.uid;
       currentUser = user;
+      steadyState.unauthorized = false;
+      startSteadyPolling(user.uid);
       if (expandPath()) renderExpand();
       stopNotices();
       try {
         await ensureUser(user);
         if (profileUid !== user.uid) return;
         listenNotices(user.uid);
-        if ((typeof topicPath === "function" && topicPath()) || (typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) render();
-        else syncOverlays();
+        if (wantSteady && catalogPath !== MOD_STEADY && !location.hash) {
+          setCatalogPath(MOD_STEADY);
+        } else if (catalogPath === MOD_STEADY) {
+          renderSteadyPanel();
+          loadSteadyList(true);
+          syncOverlays();
+        } else if ((typeof topicPath === "function" && topicPath()) || (typeof expandPath === "function" && expandPath()) || (typeof sharePath === "function" && sharePath())) {
+          render();
+        } else {
+          syncOverlays();
+        }
       } catch (err) {
         if (profileUid !== user.uid) return;
         noticesReady = true;
         noticesError = "账号已登录，但消息通知暂不可用。";
+        if (catalogPath === MOD_STEADY) {
+          renderSteadyPanel();
+          loadSteadyList(true);
+        }
         syncOverlays();
       }
     }
@@ -6885,6 +7860,7 @@
         currentUser = null;
         if (expandPath()) renderExpand();
         stopNotices();
+        resetSteadyState(false);
         syncOverlays();
         return;
       }
@@ -10447,6 +11423,7 @@
     document.addEventListener("click", function (e) {
       if (typeof handleExpandClick === "function" && handleExpandClick(e)) return;
       if (typeof handleShareClick === "function" && handleShareClick(e)) return;
+      if (typeof handleSteadyClick === "function" && handleSteadyClick(e)) return;
       if (e.target.closest("[data-open-login]")) {
         e.preventDefault();
         openLogin();
@@ -10522,6 +11499,9 @@
 
       let pendingRevision = "";
       let announced = false;
+      let steadyPendingMeta = null;
+      const titleEl = notice.querySelector(".update-notice-text strong");
+      const descEl = notice.querySelector(".update-notice-text span");
 
       function showNotice() {
         notice.classList.add("is-visible");
@@ -10534,11 +11514,11 @@
         notice.setAttribute("aria-hidden", "true");
       }
 
-      function maybeDesktopNotify() {
+      function maybeDesktopNotify(bodyText) {
         if (!document.hidden) return;
         if (!("Notification" in window) || Notification.permission !== "granted") return;
         try {
-          const n = new Notification("红孩子", { body: "发现新线索", tag: "ledger-update" });
+          const n = new Notification("红孩子", { body: bodyText || "发现新线索", tag: "ledger-update" });
           n.onclick = function () {
             window.focus();
             n.close();
@@ -10549,10 +11529,24 @@
       function onUpdate(revision) {
         if (announced) return;
         announced = true;
+        steadyPendingMeta = null;
         pendingRevision = revision || "";
+        if (titleEl) titleEl.textContent = "发现新线索";
+        if (descEl) descEl.textContent = "刷新页面即可看到新内容";
+        reloadBtn.textContent = "刷新查看";
         showNotice();
-        maybeDesktopNotify();
+        maybeDesktopNotify("发现新线索");
       }
+
+      window.__showSteadyUpdateNotice = function (meta) {
+        if (announced) return;
+        steadyPendingMeta = meta || {};
+        if (titleEl) titleEl.textContent = "【稳中向好】有新线索更新";
+        if (descEl) descEl.textContent = "点击查看最新内容";
+        reloadBtn.textContent = "立即查看";
+        showNotice();
+        maybeDesktopNotify("【稳中向好】有新线索更新");
+      };
 
       async function checkUpdate() {
         try {
@@ -10566,12 +11560,27 @@
       }
 
       reloadBtn.addEventListener("click", function () {
+        if (steadyPendingMeta) {
+          const m = steadyPendingMeta;
+          steadyPendingMeta = null;
+          hideNotice();
+          writeSteadyBaseline(m);
+          if (catalogPath !== MOD_STEADY || location.hash) {
+            setCatalogPath(MOD_STEADY);
+          }
+          loadSteadyList(true);
+          return;
+        }
         const url = new URL(location.href);
         url.searchParams.set("v", pendingRevision || String(Date.now()));
         location.replace(url.toString());
       });
 
       laterBtn.addEventListener("click", function () {
+        if (steadyPendingMeta) {
+          writeSteadyBaseline(steadyPendingMeta);
+          steadyPendingMeta = null;
+        }
         hideNotice();
       });
 
@@ -10587,7 +11596,10 @@
       checkUpdate();
       setInterval(checkUpdate, 60 * 1000);
       document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) checkUpdate();
+        if (!document.hidden) {
+          checkUpdate();
+          if (isSteadyLoggedIn() && steadyState.uid) pollSteadyMeta(steadyState.uid, false);
+        }
       });
     })();
 
@@ -10607,11 +11619,19 @@
       const LOGIN_ICON = '<svg class="hdr-ico hdr-ico-login" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M3.2 13.2c.7-2.3 2.5-3.5 4.8-3.5s4.1 1.2 4.8 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
 
       function statusHtml() {
-        let n = 0;
-        try { n = pathCount(catalogPath); } catch (e) { n = 0; }
+        let countLabel = "";
+        if (catalogPath === MOD_STEADY) {
+          countLabel = (typeof isSteadyLoggedIn === "function" && isSteadyLoggedIn() && typeof steadyState.count === "number")
+            ? ("共 " + steadyState.count + " 条线索")
+            : ("共 " + pathCount(MOD_MAIN) + " 组线索");
+        } else {
+          let n = 0;
+          try { n = pathCount(catalogPath); } catch (e) { n = 0; }
+          countLabel = "共 " + n + " 组线索";
+        }
         const label = (typeof META !== "undefined" && META && META.updatedLabel) ? META.updatedLabel : "";
         return '<span class="hdr-live" aria-hidden="true"></span>'
-          + '<span class="status-count">共 ' + n + ' 组线索</span>'
+          + '<span class="status-count">' + countLabel + '</span>'
           + '<span class="status-sep" aria-hidden="true">·</span>'
           + '<span class="status-time"><span class="status-time-pre">更新于 </span>' + esc(label) + '</span>';
       }
