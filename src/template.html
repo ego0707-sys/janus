@@ -3500,6 +3500,70 @@
     @media (max-width: 520px) {
       .risk-filters.risk-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* CRA-64 行业动态来源：复用全站 .plat 组件与汉字墨迹中线对齐机制，字号/行高继承同行来源文字 */
+    .industry-byline .industry-source.plat { font-size: 12px; line-height: 1.4; color: #6f7379; letter-spacing: 0.02em; gap: 0.36em; }
+    .industry-byline { column-gap: 10px; }
+    .industry-name::before { display: none !important; }
+
+    /* 方案 A · 朱砂印签眉头 */
+    .industry { border-top: 1px solid rgba(28, 25, 23, 0.30); padding-top: 14.4px; }
+    .industry-head { align-items: center; }
+    .industry-head-main { align-items: center; gap: 8px 12px; }
+    .industry-kicker {
+      display: inline-block;
+      background: #991B1B;
+      color: #FBF6EA;
+      border-radius: 2px;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      padding: 5px 6px 5px 9px;
+    }
+    .industry-name { font-size: 18px !important; line-height: 1.2; color: #1C1917; }
+    .industry-toggle {
+      border: 1px solid rgba(28, 25, 23, 0.20);
+      background: #FBF9F4;
+      border-radius: 2px;
+      padding: 5px 11px;
+      font-size: 12px;
+      line-height: 1.2;
+      color: #57534E;
+      letter-spacing: 0.04em;
+    }
+    .industry-toggle:hover { color: #991B1B; border-color: rgba(153, 27, 27, 0.45); text-decoration: none; background: #FBF9F4; }
+
+    .path-switch {
+      display: flex;
+      align-items: stretch;
+      margin-top: 26px;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.30);
+    }
+    .path-kicker {
+      align-self: center;
+      flex: 0 0 auto;
+      margin: 0 18px 0 0;
+      background: #991B1B;
+      color: #FBF6EA;
+      border-radius: 2px;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      padding: 7px 7px 7px 10px;
+      position: relative;
+      top: -4px;
+    }
+    .path-switch .path-switch-tabs {
+      flex: 1 1 auto;
+      align-items: flex-end;
+      border-bottom: 0;
+      border-left: 1px solid rgba(28, 25, 23, 0.22);
+      padding-left: 18px;
+    }
 </style>
 </head>
 <body>
@@ -4232,6 +4296,16 @@
 
     let industryOpen = false;
 
+    // 行业动态来源：能匹配到平台矢量图标的来源复用全站 .plat 内联组件；官方机构来源保持纯文本。
+    function industrySourceHtml(source) {
+      const raw = String(source || "").trim();
+      const official = /网信办|《求是》/.test(raw);
+      if (!official && matchPlatform(raw)) {
+        return platOne(raw).replace('class="plat', 'class="industry-source plat');
+      }
+      return '<span class="industry-source">' + esc(raw) + '</span>';
+    }
+
     function industryItemInner(item, withDek) {
       const dek = withDek
         ? `<p class="industry-dek">${esc(item.dek)}</p>`
@@ -4242,7 +4316,7 @@
           <div class="industry-item-title">${esc(item.title)}</div>
           <div class="industry-byline">
             <span class="industry-tag">${esc(item.tag)}</span>
-            <span class="industry-source">${esc(item.source)}</span>
+            ${industrySourceHtml(item.source)}
           </div>
           ${dek}
         </div>`;
