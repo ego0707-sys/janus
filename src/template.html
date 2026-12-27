@@ -5042,14 +5042,95 @@
       });
     }
 
+    function steadyCodeNum(item) {
+      const code = String((item && item.sgCode) || "").trim();
+      const m = code.match(/^SG-(\d+)$/i);
+      if (m) return Number(m[1]);
+      const rawId = String((item && item.id) || "").trim();
+      const idMatch = rawId.match(/(\d+)$/);
+      if (idMatch) return Number(idMatch[1]);
+      return -1;
+    }
+
+    function sortSteadyItems(items) {
+      const rows = Array.isArray(items) ? items.slice() : [];
+      rows.sort(function (a, b) {
+        const an = steadyCodeNum(a);
+        const bn = steadyCodeNum(b);
+        if (bn !== an) return bn - an;
+        const am = Number(a && a.discoveredAtMs) || 0;
+        const bm = Number(b && b.discoveredAtMs) || 0;
+        if (bm !== am) return bm - am;
+        return String((b && b.discoveredAt) || "").localeCompare(String((a && a.discoveredAt) || ""));
+      });
+      return rows;
+    }
+
+    function steadyNormTitle(s) {
+      return String(s || "").replace(/[「」《》【】（）()、，。；：！？\s·\/／\-—]/g, "").toLowerCase();
+    }
+
+    function steadyMatchActiveClueByTitle(title) {
+      const sNorm = steadyNormTitle(title);
+      if (sNorm.length < 8 || typeof CLUES === "undefined" || !Array.isArray(CLUES)) return null;
+      let best = null;
+      let bestScore = 0;
+      const toBigrams = function (t) {
+        const set = new Set();
+        for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+        return set;
+      };
+      const sBi = toBigrams(sNorm);
+      for (let i = 0; i < CLUES.length; i++) {
+        const c = CLUES[i];
+        if (!c || !/^(IR|OS)-\d+$/i.test(String(c.id || ""))) continue;
+        const mod = clueModule(c);
+        if (mod !== MOD_MAIN && mod !== MOD_OVER) continue;
+        const cNorm = steadyNormTitle(c.title || "");
+        if (!cNorm) continue;
+        if (cNorm === sNorm) return c;
+        let score = 0;
+        const shorter = sNorm.length <= cNorm.length ? sNorm : cNorm;
+        const longer = sNorm.length <= cNorm.length ? cNorm : sNorm;
+        if (shorter.length >= 12 && longer.indexOf(shorter) !== -1) {
+          score = 0.9;
+        } else {
+          const cBi = toBigrams(cNorm);
+          let inter = 0;
+          sBi.forEach(function (g) { if (cBi.has(g)) inter++; });
+          score = (sBi.size + cBi.size) ? (2 * inter) / (sBi.size + cBi.size) : 0;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          best = c;
+        }
+      }
+      return bestScore >= 0.55 ? best : null;
+    }
+
+    function resolveSteadyPromoted(item) {
+      const pid = String((item && item.promotedId) || "").trim().toUpperCase();
+      if (!pid) return null;
+      if (/^IR-\d+$/.test(pid)) {
+        return { id: pid, prefix: "已进主库" };
+      }
+      if (/^OS-\d+$/.test(pid)) {
+        return { id: pid, prefix: "已进境外" };
+      }
+      const matched = steadyMatchActiveClueByTitle(item && item.title);
+      if (matched && /^IR-\d+$/i.test(String(matched.id || ""))) {
+        return { id: String(matched.id).toUpperCase(), prefix: "已进主库" };
+      }
+      if (matched && /^OS-\d+$/i.test(String(matched.id || ""))) {
+        return { id: String(matched.id).toUpperCase(), prefix: "已进境外" };
+      }
+      return null;
+    }
+
     function steadyPromotedHtml(item) {
-      const pid = String((item && item.promotedId) || "").trim();
-      if (!pid) return "";
-      const clue = typeof findClue === "function" ? findClue(pid) : null;
-      let prefix = "已进正式库";
-      if ((clue && clueModule(clue) === MOD_MAIN) || /^IR-/i.test(pid)) prefix = "已进主库";
-      else if ((clue && clueModule(clue) === MOD_OVER) || /^OS-/i.test(pid)) prefix = "已进境外";
-      return '<a class="sg-badge" href="#' + encodeURIComponent(pid) + '" data-steady-promoted="' + esc(pid) + '">' + prefix + ' · <b>' + esc(pid) + '</b> <span aria-hidden="true">→</span></a>';
+      const resolved = resolveSteadyPromoted(item);
+      if (!resolved) return "";
+      return '<a class="sg-badge" href="#' + encodeURIComponent(resolved.id) + '" data-steady-promoted="' + esc(resolved.id) + '">' + resolved.prefix + ' · <b>' + esc(resolved.id) + '</b> <span aria-hidden="true">→</span></a>';
     }
 
     function steadyPlatformText(item) {
@@ -5188,13 +5269,7 @@
       try {
         const res = await callFn("steadySeedsApi", { action: "list" });
         if (!currentUser || currentUser.uid !== reqUid) return;
-        const rows = Array.isArray(res.items) ? res.items.slice() : [];
-        rows.sort(function (a, b) {
-          const am = Number(a && a.discoveredAtMs) || 0;
-          const bm = Number(b && b.discoveredAtMs) || 0;
-          if (bm !== am) return bm - am;
-          return String((b && b.discoveredAt) || "").localeCompare(String((a && a.discoveredAt) || ""));
-        });
+        const rows = sortSteadyItems(res.items);
         steadyState.items = rows;
         steadyState.meta = res.meta || null;
         steadyState.count = rows.length;

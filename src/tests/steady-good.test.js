@@ -70,3 +70,83 @@ test("v2.4.0 steady-good code contains zero forbidden internal terms", () => {
     assert.doesNotMatch(slice, re, "forbidden term matched: " + re);
   }
 });
+
+test("v2.4.1 sorts steady items strictly by sgCode numeric descending even when discoveredAtMs is out of order", () => {
+  const vm = require("node:vm");
+  const codeNumMatch = tpl.match(/function steadyCodeNum\(item\) \{[\s\S]*?\n    \}/);
+  const sortMatch = tpl.match(/function sortSteadyItems\(items\) \{[\s\S]*?\n    \}/);
+  assert.ok(codeNumMatch && sortMatch, "steadyCodeNum and sortSteadyItems exist in template");
+
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(codeNumMatch[0] + "\n" + sortMatch[0], ctx);
+
+  const sample = [
+    { sgCode: "SG-001", id: "SEED-20261224-001", discoveredAtMs: 1797995160000, discoveredAt: "2026-12-23 11:06" },
+    { sgCode: "SG-004", id: "SEED-20261224-004", discoveredAtMs: 1797686160000, discoveredAt: "2026-12-19 21:16" },
+    { sgCode: "SG-028", id: "SEED-20261227-028", discoveredAtMs: 1798370760000, discoveredAt: "2026-12-27 19:26" },
+    { sgCode: "SG-002", id: "SEED-20261224-002", discoveredAtMs: 1797995100000, discoveredAt: "2026-12-23 11:05" },
+    { sgCode: "SG-010", id: "SEED-20261225-010", discoveredAtMs: 1798165800000, discoveredAt: "2026-12-25 10:30" },
+  ];
+  const sorted = ctx.sortSteadyItems(sample);
+  assert.deepEqual(
+    sorted.map((x) => x.sgCode),
+    ["SG-028", "SG-010", "SG-004", "SG-002", "SG-001"],
+    "SG-004 stays between SG-010 and SG-002 despite earlier discoveredAtMs"
+  );
+  assert.equal(sorted[sorted.length - 1].sgCode, "SG-001", "bottom item is SG-001");
+});
+
+test("v2.4.1 removes 已进正式库 and never renders legacy DOM-/RAD- prefixes", () => {
+  for (const [name, html] of [["src/template.html", tpl], ["index.html", built]]) {
+    assert.doesNotMatch(html, /已进正式库/, name + ": zero 已进正式库 copy");
+  }
+
+  const vm = require("node:vm");
+  const normMatch = tpl.match(/function steadyNormTitle\(s\) \{[\s\S]*?\n    \}/);
+  const matchFn = tpl.match(/function steadyMatchActiveClueByTitle\(title\) \{[\s\S]*?\n    \}/);
+  const resolveMatch = tpl.match(/function resolveSteadyPromoted\(item\) \{[\s\S]*?\n    \}/);
+  const htmlMatch = tpl.match(/function steadyPromotedHtml\(item\) \{[\s\S]*?\n    \}/);
+  assert.ok(normMatch && matchFn && resolveMatch && htmlMatch, "promoted helpers exist in template");
+
+  const ctx = {
+    MOD_MAIN: "risk_main",
+    MOD_OVER: "overseas",
+    CLUES: [
+      { id: "IR-003", module: "risk_main", title: "哔哩哔哩「【分配TV】」固定前缀批量搬运炫富切片及评论区刷屏反讽「侵吞国有资产」煽动阶层对立" },
+      { id: "OS-004", module: "overseas", title: "小红书多帖复用同款引用卡模板，集中炒作西安赛格事件「水军洗白」说法" },
+    ],
+    clueModule: (c) => c.module,
+    esc: (s) => String(s || ""),
+  };
+  vm.createContext(ctx);
+  vm.runInContext([normMatch[0], matchFn[0], resolveMatch[0], htmlMatch[0]].join("\n"), ctx);
+
+  // Direct IR-xxx -> 已进主库
+  const irHtml = ctx.steadyPromotedHtml({ promotedId: "IR-010", title: "测试主库" });
+  assert.match(irHtml, /已进主库 · <b>IR-010<\/b>/);
+
+  // Direct OS-xxx -> 已进境外
+  const osHtml = ctx.steadyPromotedHtml({ promotedId: "OS-010", title: "测试境外" });
+  assert.match(osHtml, /已进境外 · <b>OS-010<\/b>/);
+
+  // Legacy DOM-xxx with matching active clue -> remapped to IR-003, zero DOM-
+  const domRemapped = ctx.steadyPromotedHtml({
+    promotedId: "DOM-185",
+    title: "哔哩哔哩「【分配TV】」固定前缀标签批量搬运炫富切片及评论区刷屏反讽「侵吞国有资产」煽动阶层对立簇",
+  });
+  assert.match(domRemapped, /已进主库 · <b>IR-003<\/b>/);
+  assert.doesNotMatch(domRemapped, /DOM-|RAD-|已进正式库/);
+
+  // Legacy RAD-xxx with matching active clue -> remapped to OS-004, zero RAD-
+  const radRemapped = ctx.steadyPromotedHtml({
+    promotedId: "RAD-625",
+    title: "小红书多帖复用同款引用卡模板，集中炒作西安赛格事件「水军洗白」说法",
+  });
+  assert.match(radRemapped, /已进境外 · <b>OS-004<\/b>/);
+  assert.doesNotMatch(radRemapped, /DOM-|RAD-|已进正式库/);
+
+  // Unmatched legacy DOM-/RAD- -> empty string (never leak legacy ID)
+  assert.equal(ctx.steadyPromotedHtml({ promotedId: "DOM-999", title: "不存在的旧条目" }), "");
+  assert.equal(ctx.steadyPromotedHtml({ promotedId: "RAD-999", title: "不存在的境外旧条目" }), "");
+});
