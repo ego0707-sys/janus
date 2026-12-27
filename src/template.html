@@ -4107,6 +4107,21 @@
       .sg-keys { flex-wrap: wrap; }
       .sg-copy { width: 100%; justify-content: center; padding: 10px 16px; }
     }
+    /* v2.4.2【发现时间】筛选栏：方案 3 刻度标签 */
+    .time-filters { align-items: flex-end !important; border-bottom: 1px solid rgba(92, 74, 62, 0.18); }
+    .time-filters-kicker { font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0.16em !important; color: #8C8178 !important; padding-bottom: 9px !important; }
+    .time-filters-opts { align-items: stretch !important; gap: 0 2px !important; }
+    .time-filter { position: relative; display: inline-flex !important; align-items: center !important; border-radius: 2px 2px 0 0 !important; border-bottom: 0 !important; padding: 5px 10px 7px !important; margin-bottom: -1px; }
+    .time-filter.is-on { background: rgba(139, 30, 30, 0.06) !important; border-bottom: 0 !important; color: #8B1E1E !important; }
+    .time-filter.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #8B1E1E; border-radius: 0; }
+    .time-filter .time-filter-count { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans', sans-serif !important; font-variant-numeric: tabular-nums; font-size: 11px !important; font-weight: 500 !important; line-height: 16px !important; letter-spacing: 0 !important; color: #7D746C !important; opacity: 1 !important; margin-left: 7px !important; padding: 0 4px; min-width: 16px; text-align: center; border: 1px solid rgba(92, 74, 62, 0.22); border-radius: 2px; background: rgba(255, 255, 255, 0.55); box-sizing: border-box; }
+    .time-filter.is-on .time-filter-count { color: #8B1E1E !important; font-weight: 600 !important; border-color: rgba(139, 30, 30, 0.28); background: rgba(255, 255, 255, 0.75); }
+    @media (max-width: 800px) {
+      .time-filters { align-items: stretch !important; }
+      .time-filters-kicker { padding-bottom: 4px !important; }
+      .time-filters-opts { align-self: flex-start; border-bottom: 0; }
+      .time-filter { padding: 5px 8px 7px !important; }
+    }
 </style>
 </head>
 <body>
@@ -5614,7 +5629,7 @@
       const items = [
         ["all", "全部", counts.all],
         ["today", "今日", counts.today],
-        ["days3", "近 3 日", counts.days3],
+        ["days3", "近3日", counts.days3],
         ["custom", "自选", timeFilter === "custom" && customStart && customEnd ? counts.custom : ""]
       ];
       return items.map(([id, label, n]) => {
