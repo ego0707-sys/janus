@@ -3324,6 +3324,182 @@
     .site-top-a .logout-link, .site-top-a .login-link { border-color: rgba(251, 246, 234, 0.6) !important; background: transparent !important; color: #FFF9EE !important; border-radius: 2px !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; }
     .site-top-a .logout-link:hover, .site-top-a .login-link:hover { background: #FBF6EA !important; border-color: #FBF6EA !important; color: #991B1B !important; }
   
+
+    /* v2.3.3 风险筛选区：方案 1 收起态 + 展开态 6 列等宽网格 */
+    .time-filter { border-radius: 3px; }
+    .time-filter.is-on {
+      color: #991B1B;
+      font-weight: 700;
+      border-bottom: 2px solid #991B1B;
+    }
+    .time-filter.is-on .time-filter-count { opacity: 1; color: #991B1B; font-weight: 700; }
+    .time-filter:hover { color: #991B1B; }
+    .risk-filter { border-radius: 3px; }
+    .risk-filter.is-on,
+    .risk-filter.is-on:hover,
+    .risk-filter[data-risk-filter="untagged"].is-on,
+    .risk-filter[data-risk-filter="untagged"].is-on:hover {
+      background: #991B1B;
+      color: #FBF9F4;
+      border-color: #991B1B;
+    }
+    .risk-filter.is-on .risk-filter-count { color: #FBF9F4; opacity: 1; font-weight: 700; }
+    .risk-filter.risk-pos:not(.is-on) .risk-filter-count { color: #B91C1C; opacity: 1; font-weight: 700; }
+    .risk-filter.risk-zero:not(.is-on) { color: #A8A29E; }
+    .risk-filter.risk-zero:not(.is-on) .risk-filter-count { color: #A8A29E; opacity: 1; }
+
+    .risk-filters { gap: 8px; align-items: center; }
+    .risk-filter { padding: 5px 11px; }
+    .risk-filter.risk-pos:not(.is-on) {
+      background: #FBF9F4;
+      border-color: rgba(28, 25, 23, 0.14);
+      color: #1C1917;
+    }
+    .risk-filter.risk-pos:not(.is-on):hover { border-color: rgba(153, 27, 27, 0.45); }
+    .risk-filter.risk-zero:not(.is-on) {
+      background: #F6F2EA !important;
+      border-color: rgba(28, 25, 23, 0.08) !important;
+    }
+    .risk-filters:not(.risk-expanded) .risk-filter.risk-zero:not(.is-on):not([data-risk-filter="untagged"]) {
+      display: none;
+    }
+    .risk-filter[data-risk-filter="untagged"] {
+      order: 3;
+      margin-left: 13px;
+      position: relative;
+      background: transparent !important;
+      border-color: rgba(28, 25, 23, 0.16) !important;
+      color: #57534E;
+    }
+    .risk-filter[data-risk-filter="untagged"]::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: rgba(28, 25, 23, 0.18);
+    }
+    .risk-more-toggle {
+      order: 2;
+      appearance: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      padding: 5px 11px;
+      border-radius: 3px;
+      border: 1px dashed rgba(153, 27, 27, 0.45);
+      background: transparent;
+      color: #991B1B;
+    }
+    .risk-more-toggle:hover { background: rgba(153, 27, 27, 0.06); border-color: #991B1B; }
+    .risk-more-toggle .risk-more-n { font-variant-numeric: tabular-nums; margin-left: 4px; opacity: 0.8; }
+    .risk-break {
+      flex-basis: 100%;
+      width: 0;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      order: 0;
+    }
+    .risk-filters:not(.risk-expanded) .risk-filter:not([data-risk-filter="untagged"]),
+    .risk-filters:not(.risk-expanded) .risk-more-toggle {
+      flex: 1 1 auto;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+    }
+    .risk-filters:not(.risk-expanded) .risk-filter[data-risk-filter="untagged"] {
+      flex: 1 1 auto;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+    }
+    .risk-filters.risk-measure .risk-filter,
+    .risk-filters.risk-measure .risk-more-toggle {
+      flex: 0 0 auto !important;
+    }
+
+    .risk-filters.risk-expanded {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    .risk-filters.risk-expanded .risk-break { display: none; }
+    .risk-filters.risk-expanded .risk-filter,
+    .risk-filters.risk-expanded .risk-more-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 32px;
+      height: auto;
+      padding: 4px 10px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: left;
+      margin-left: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .risk-filters.risk-expanded .risk-more-toggle { justify-content: center; }
+    .risk-filters.risk-expanded .risk-filter .risk-filter-count {
+      margin-left: 8px;
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
+    .risk-filters.risk-expanded .risk-filter > span:first-child,
+    .risk-filters.risk-expanded .risk-filter {
+      min-width: 0;
+    }
+    .risk-filters.risk-expanded .risk-filter-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .risk-filters.risk-expanded .risk-filter.risk-pos:not(.is-on) {
+      background: #FBF9F4;
+      border-color: rgba(153, 27, 27, 0.24);
+      border-left: 2px solid #B91C1C !important;
+      color: #1C1917;
+      padding-left: 9px;
+    }
+    .risk-filters.risk-expanded .risk-filter.risk-pos:not(.is-on):hover {
+      border-color: rgba(153, 27, 27, 0.5);
+      border-left-color: #991B1B;
+    }
+    .risk-filters.risk-expanded .risk-filter.risk-zero:not(.is-on) {
+      background: #EFEAE0 !important;
+      border-color: rgba(28, 25, 23, 0.08) !important;
+    }
+    .risk-filters.risk-expanded .risk-filter.risk-zero:not(.is-on):hover {
+      border-color: rgba(28, 25, 23, 0.2);
+      color: #78716C;
+    }
+    .risk-filters.risk-expanded .risk-filter[data-risk-filter="untagged"]:not(.is-on) {
+      border-style: dashed;
+      background: transparent;
+    }
+    .risk-filters.risk-expanded .risk-filter[data-risk-filter="untagged"]::before { display: none; }
+    .risk-filters.risk-expanded .risk-filter.is-on,
+    .risk-filters.risk-expanded .risk-filter.is-on:hover {
+      border-left-color: #991B1B;
+      background: #991B1B;
+      color: #FBF9F4;
+    }
+    @media (max-width: 1100px) {
+      .risk-filters.risk-expanded { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 800px) {
+      .risk-filters.risk-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .risk-filters.risk-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 </style>
 </head>
 <body>
@@ -4361,6 +4537,7 @@
         const slot = el.querySelector(".risk-filter-count");
         if (slot) slot.textContent = String(n);
       });
+      syncRiskFilterLayout(scope);
     }
 
     function selectTimeFilter(next) {
@@ -4392,6 +4569,170 @@
       });
     }
 
+
+    let riskFiltersExpanded = false;
+
+    function riskFilterCountOf(btn) {
+      const slot = btn.querySelector(".risk-filter-count");
+      const n = slot ? parseInt(slot.textContent, 10) : 0;
+      return Number.isNaN(n) ? 0 : n;
+    }
+
+    function ensureRiskMoreToggle(box) {
+      let toggle = box.querySelector(".risk-more-toggle");
+      if (!toggle) {
+        toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "risk-more-toggle";
+        toggle.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          riskFiltersExpanded = !riskFiltersExpanded;
+          syncRiskFilterLayout(box.parentNode || document);
+        });
+        box.appendChild(toggle);
+      }
+      return toggle;
+    }
+
+    function clearRiskBreaks(box) {
+      box.querySelectorAll(".risk-break").forEach((el) => el.remove());
+    }
+
+    function visibleCollapsedItems(box) {
+      const items = [];
+      const nodes = Array.prototype.slice.call(box.children);
+      const domains = [];
+      let toggle = null;
+      let review = null;
+      nodes.forEach((el) => {
+        if (el.classList.contains("risk-break")) return;
+        if (el.classList.contains("risk-more-toggle")) { toggle = el; return; }
+        if (el.getAttribute("data-risk-filter") === UNTAGGED_FILTER) { review = el; return; }
+        if (el.classList.contains("risk-filter") && getComputedStyle(el).display !== "none") domains.push(el);
+      });
+      domains.forEach((el) => items.push(el));
+      if (toggle && getComputedStyle(toggle).display !== "none") items.push(toggle);
+      if (review) items.push(review);
+      return items;
+    }
+
+    function rowFits(widths, gap, width) {
+      if (!widths.length) return true;
+      const sum = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
+      return sum <= width + 0.5;
+    }
+
+    function packGreedy(widths, gap, width) {
+      const rows = [];
+      let cur = [];
+      let used = 0;
+      widths.forEach((w, i) => {
+        const next = cur.length ? used + gap + w : w;
+        if (cur.length && next > width + 0.5) {
+          rows.push(cur);
+          cur = [i];
+          used = w;
+        } else {
+          cur.push(i);
+          used = next;
+        }
+      });
+      if (cur.length) rows.push(cur);
+      return rows;
+    }
+
+    function balancedRows(widths, gap, width) {
+      const greedy = packGreedy(widths, gap, width);
+      const rowCount = greedy.length;
+      if (rowCount <= 1) return greedy;
+      const n = widths.length;
+      const base = Math.floor(n / rowCount);
+      let extra = n % rowCount;
+      const rows = [];
+      let at = 0;
+      for (let r = 0; r < rowCount; r++) {
+        const take = base + (extra > 0 ? 1 : 0);
+        if (extra > 0) extra -= 1;
+        rows.push(Array.from({ length: take }, (_, k) => at + k));
+        at += take;
+      }
+      const ok = rows.every((row) => rowFits(row.map((i) => widths[i]), gap, width));
+      return ok ? rows : greedy;
+    }
+
+    function layoutCollapsedBreaks(box) {
+      clearRiskBreaks(box);
+      box.classList.add("risk-measure");
+      const items = visibleCollapsedItems(box);
+      const gap = 8;
+      const width = box.clientWidth;
+      const widths = items.map((el) => {
+        const review = el.getAttribute("data-risk-filter") === UNTAGGED_FILTER;
+        return el.getBoundingClientRect().width + (review ? 13 : 0);
+      });
+      box.classList.remove("risk-measure");
+      if (!items.length || width <= 0) return;
+      const rows = balancedRows(widths, gap, width);
+      for (let r = 1; r < rows.length; r++) {
+        const first = items[rows[r][0]];
+        if (!first) continue;
+        const br = document.createElement("span");
+        br.className = "risk-break";
+        br.setAttribute("aria-hidden", "true");
+        box.insertBefore(br, first);
+      }
+    }
+
+    function syncRiskFilterLayout(root) {
+      const scope = root && root.querySelector ? root : document;
+      const box = scope.querySelector(".risk-filters") || document.querySelector(".risk-filters");
+      if (!box) return;
+      const toggle = ensureRiskMoreToggle(box);
+      box.querySelectorAll(".risk-filter").forEach((btn) => {
+        const id = btn.getAttribute("data-risk-filter");
+        const n = riskFilterCountOf(btn);
+        const positive = id === "all" ? true : n > 0;
+        btn.classList.toggle("risk-pos", positive && id !== UNTAGGED_FILTER);
+        btn.classList.toggle("risk-zero", !positive || (id === UNTAGGED_FILTER && n === 0));
+        if (id === "all") {
+          btn.classList.toggle("risk-pos", n > 0);
+          btn.classList.toggle("risk-zero", n === 0);
+        }
+        if (id === UNTAGGED_FILTER) {
+          btn.classList.toggle("risk-pos", n > 0);
+          btn.classList.toggle("risk-zero", n === 0);
+        }
+      });
+      const hiddenZeros = Array.prototype.filter.call(
+        box.querySelectorAll('.risk-filter.risk-zero:not(.is-on):not([data-risk-filter="untagged"])'),
+        (btn) => btn.getAttribute("data-risk-filter") !== "all"
+      );
+      const zeroCount = hiddenZeros.length;
+      if (zeroCount === 0) riskFiltersExpanded = false;
+      const expanded = riskFiltersExpanded && zeroCount > 0;
+      box.classList.toggle("risk-expanded", expanded);
+      if (expanded) {
+        toggle.innerHTML = "收起其余领域";
+      } else {
+        toggle.innerHTML = "+ 其余 " + zeroCount + " 个领域<span class=\"risk-more-n\">(0)</span>";
+      }
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggle.hidden = zeroCount === 0;
+      toggle.style.display = zeroCount === 0 ? "none" : "";
+      if (expanded) clearRiskBreaks(box);
+      else layoutCollapsedBreaks(box);
+    }
+
+    window.addEventListener("resize", function () {
+      if (document.querySelector(".risk-filters")) syncRiskFilterLayout(document);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (document.querySelector(".risk-filters")) syncRiskFilterLayout(document);
+      });
+    }
+
     function riskFiltersHtml() {
       const counts = riskCounts();
       const items = [["all", "全部", counts.all]]
@@ -4402,7 +4743,7 @@
         ${items.map(([id, label, n]) => {
           const on = riskFilter === id ? " is-on" : "";
           const pressed = riskFilter === id ? "true" : "false";
-          return `<button type="button" class="risk-filter${on}" data-risk-filter="${esc(id)}" aria-pressed="${pressed}">${esc(label)}<span class="risk-filter-count">${n}</span></button>`;
+          return `<button type="button" class="risk-filter${on}" data-risk-filter="${esc(id)}" aria-pressed="${pressed}"><span class="risk-filter-label">${esc(label)}</span><span class="risk-filter-count">${n}</span></button>`;
         }).join("")}
         </div>
       </div>`;
