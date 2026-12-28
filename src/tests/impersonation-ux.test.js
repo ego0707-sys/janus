@@ -104,11 +104,25 @@ test("全部在库账号详情标题无错标、无重词", () => {
   }
 });
 
-test("列表与导出不再写死抖音号，底部提示为按编号倒序", () => {
+test("列表与导出不再写死抖音号，底部不再显示按编号倒序", () => {
   assert.equal(template.includes("搜账号昵称、抖音号"), false);
   assert.match(template, /placeholder="搜索账号名、账号 ID、被仿冒对象、编号…"/);
-  assert.match(template, /按编号倒序/);
+  assert.equal(template.includes("按编号倒序"), false);
+  assert.match(template, /IMP_PAGE_SIZE = 10/);
   assert.equal(template.includes("按编号排列"), false);
   assert.match(template, /"平台账号 ID"/);
   assert.equal(template.includes("条视频证据"), false);
+});
+
+test("账号昵称直链主页，复制图标紧贴账号 ID", () => {
+  assert.match(template, /function impNickHomeHtml/);
+  assert.match(template, /class="acct-home"/);
+  assert.match(template, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(template, /class="imp-copy v-copy-btn"/);
+  assert.match(template, /data-imp-copy=/);
+  assert.equal(template.includes('<a class="home-link"'), false);
+  assert.equal(template.includes("<span>主页</span>"), false);
+  assert.match(template, /IMP_PAGE_SIZE = 10/);
+  assert.equal(template.includes("按编号倒序"), false);
+  assert.match(template, /\.imp-page \.col-acct \.acct-meta \{ gap: 6px; \}/);
 });

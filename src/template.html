@@ -3122,6 +3122,300 @@
       .imp-page .flabel { width: 100%; }
     }
 
+
+    /* 仿冒专区：暖纸底、深绛红强调、紧凑衔接、账号列对齐、每页分页 */
+    .imp-page {
+      --imp-paper: #FBF9F4;
+      --imp-paper-2: #F6F2EA;
+      --imp-paper-3: #EFEAE0;
+      --imp-line: #E5DFD3;
+      --imp-line-soft: rgba(28, 25, 23, 0.10);
+      --imp-ink: #1C1917;
+      --imp-muted: #6B6560;
+      --imp-accent: #991B1B;
+    }
+    .imp-page:not(.imp-detail) { padding-top: 16px; }
+    .imp-page .overview {
+      background: var(--imp-paper);
+      border: 1px solid var(--imp-line);
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+    }
+    .imp-page .metric { padding: 10px 18px 11px; border-right-color: var(--imp-line); }
+    .imp-page .metric .k { color: var(--imp-muted); }
+    .imp-page .metric .v { margin-top: 4px; font-size: 22px; color: var(--imp-ink); }
+    .imp-page .metric .v small { color: var(--imp-muted); }
+    .imp-page .overview-action { background: var(--imp-paper-2); padding: 0 14px; }
+    .imp-page .btn-export {
+      background: #991B1B; border-color: #7F1D1D; color: #FBF6EA;
+    }
+    .imp-page .btn-export:hover { background: #7F1D1D; }
+    .imp-page .btn-ghost {
+      background: var(--imp-paper); border-color: var(--imp-line); color: #44403C;
+    }
+    .imp-page .btn-ghost:hover { border-color: #991B1B; color: #991B1B; }
+    .imp-page .filters {
+      margin-top: 0;
+      background: var(--imp-paper);
+      border: 1px solid var(--imp-line);
+      border-bottom: 0;
+      border-radius: 0;
+      padding: 10px 16px 10px;
+    }
+    .imp-page .filter-row + .filter-row { margin-top: 8px; padding-top: 8px; border-top-color: var(--imp-line); }
+    .imp-page .flabel { color: var(--imp-muted); }
+    .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf {
+      background: var(--imp-paper-2);
+      border-color: rgba(28, 25, 23, 0.12);
+      color: #44403C;
+    }
+    .imp-page .seg button.is-on, .imp-page .obj button.is-on, .imp-page .pf.is-on,
+    .imp-page .status-pills button.is-on {
+      background: #991B1B; border-color: #991B1B; color: #FBF6EA; font-weight: 650;
+    }
+    .imp-page .seg button.is-on .n, .imp-page .obj button.is-on .n, .imp-page .pf.is-on .n,
+    .imp-page .status-pills button.is-on .n { color: #F6D9C8; }
+    .imp-page .seg button .n, .imp-page .status-pills button .n, .imp-page .obj button .n, .imp-page .pf .n { color: #78716C; }
+    .imp-page .search-mini {
+      background: #FBF9F4; border-color: rgba(28, 25, 23, 0.14); color: var(--imp-ink);
+    }
+    .imp-page .search-mini:focus { border-color: #991B1B; background: #FBF9F4; }
+    .imp-page .search-mini::placeholder { color: #A8A29E; }
+    .imp-page .ledger {
+      margin-top: 0;
+      background: var(--imp-paper);
+      border: 1px solid var(--imp-line);
+      border-radius: 0 0 6px 6px;
+    }
+    .imp-page .ledger-head {
+      background: var(--imp-paper-2);
+      border-bottom-color: var(--imp-line);
+      color: var(--imp-muted);
+    }
+    .imp-page .ledger-head, .imp-page .ledger-row {
+      grid-template-columns: 118px 276px minmax(220px, 1fr) 168px 132px;
+      gap: 18px;
+      align-items: center;
+    }
+    .imp-page .ledger-row {
+      padding: 12px 18px;
+      min-height: 104px;
+      border-bottom-color: var(--imp-line);
+      background: var(--imp-paper);
+    }
+    .imp-page .ledger-row:hover { background: #F6F2EA; }
+    .imp-page .ledger-row:focus-visible { outline-color: #991B1B; }
+    .imp-page .imp-id { color: #991B1B; }
+    .imp-page .col-plat { color: #44403C; }
+    .imp-page .col-acct { min-width: 0; }
+    .imp-page .acct-nick-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .imp-page .acct-nick { min-width: 0; color: var(--imp-ink); }
+    .imp-page .home-link {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 22px;
+      line-height: 1;
+      border-color: rgba(28, 25, 23, 0.14);
+      background: var(--imp-paper-2);
+      color: #44403C;
+    }
+    .imp-page .home-link:hover { border-color: #991B1B; color: #991B1B; }
+    .imp-page .acct-meta {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 10px;
+      margin-top: 6px;
+    }
+    .imp-page .acct-uid { min-width: 0; overflow-wrap: anywhere; }
+    .imp-page .home-link, .imp-page .imp-copy { width: 58px; }
+    .imp-page .imp-copy {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border-color: rgba(28, 25, 23, 0.14);
+      background: var(--imp-paper-2);
+      color: #44403C;
+    }
+    .imp-page .imp-copy:hover { border-color: #991B1B; color: #991B1B; }
+    .imp-page .col-acct { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .imp-page .acct-nick-row, .imp-page .col-acct .acct-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0;
+      width: auto;
+      max-width: 100%;
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+    .imp-page .acct-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      color: #1C1917;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+    .imp-page .acct-home:hover { color: #991B1B; text-decoration: none; }
+    .imp-page .acct-home .acct-nick { color: inherit; font-size: inherit; font-weight: inherit; }
+    .imp-page .v-arrow { flex: 0 0 auto; color: #A8A29E; display: block; margin-top: 1px; }
+    .imp-page .acct-home:hover .v-arrow { color: #991B1B; }
+    .imp-page .col-acct .acct-meta { gap: 6px; }
+    .imp-page .col-acct .acct-uid { font-size: 12.5px; color: #6B6560; font-variant-numeric: tabular-nums; }
+    .imp-page .imp-copy.v-copy-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      border: 1px solid rgba(28,25,23,.12);
+      background: #F6F2EA;
+      color: #78716C;
+      justify-self: auto;
+    }
+    .imp-page .imp-copy.v-copy-btn:hover { color: #991B1B; border-color: rgba(153,27,27,.35); background: #FBF6EA; }
+    .imp-page .imp-copy.v-copy-btn .v-check-ico { display: none; }
+    .imp-page .imp-copy.v-copy-btn.is-copied { color: #991B1B; border-color: rgba(153,27,27,.35); background: #FBF6EA; }
+    .imp-page .imp-copy.v-copy-btn.is-copied .v-copy-ico { display: none; }
+    .imp-page .imp-copy.v-copy-btn.is-copied .v-check-ico { display: block; }
+    .imp-page .chip, .imp-page .state, .imp-page .type-badge, .imp-page .state-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-sizing: border-box;
+      height: 22px;
+      padding: 0 8px;
+    }
+    .imp-page .chip {
+      color: #44403C;
+      background: var(--imp-paper-3);
+      border-color: rgba(28, 25, 23, 0.12);
+    }
+    .imp-page .chip-soft {
+      color: #6B5A3E;
+      background: #F4F0E8;
+      border-color: #E3D9C8;
+    }
+    .imp-page .ev-thumb img { border-color: var(--imp-line); background: #EAE4D6; }
+    .imp-page .open-link { color: #991B1B; }
+    .imp-page .open-link:hover { color: #7F1D1D; }
+    .imp-page .pager {
+      margin-top: 12px;
+      color: var(--imp-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .imp-page .pager b { color: var(--imp-ink); }
+    .imp-page .imp-pager { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .imp-page .imp-page-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--imp-line);
+      background: var(--imp-paper);
+      color: #44403C;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .imp-page .imp-page-btn:hover:not(:disabled):not(.is-on) { border-color: #991B1B; color: #991B1B; }
+    .imp-page .imp-page-btn.is-on {
+      background: #991B1B;
+      border-color: #991B1B;
+      color: #FBF6EA;
+      font-weight: 700;
+    }
+    .imp-page .imp-page-btn:disabled { color: #A8A29E; cursor: default; background: var(--imp-paper-2); }
+    .imp-page .imp-filter-toggle {
+      background: var(--imp-paper);
+      border-color: var(--imp-line);
+      color: var(--imp-ink);
+    }
+    .imp-page .qual-card, .imp-page .ev-card, .imp-page .timeline {
+      background: var(--imp-paper);
+      border-color: var(--imp-line);
+    }
+    .imp-page .qual-card .qc { border-right-color: var(--imp-line); }
+    .imp-page .type-badge {
+      color: #991B1B;
+      background: #FBF6EA;
+      border-color: rgba(153, 27, 27, 0.28);
+    }
+    .imp-page .imp-url {
+      background: var(--imp-paper-2);
+      border-color: var(--imp-line);
+      color: #991B1B;
+    }
+    .imp-page .btn-home, .imp-page .btn-open {
+      background: #991B1B;
+      border-color: #7F1D1D;
+      color: #FBF6EA;
+    }
+    .imp-page .btn-home:hover, .imp-page .btn-open:hover { background: #7F1D1D; }
+    .imp-page .home-inline, .imp-page .imp-missing a { color: #991B1B; }
+    .imp-page .imp-step {
+      background: var(--imp-paper);
+      border-color: var(--imp-line);
+      color: #991B1B;
+    }
+    .imp-page .imp-step.is-off { background: var(--imp-paper-2); border-color: var(--imp-line); color: #A8A29E; }
+    .imp-page .imp-steps { border-top-color: var(--imp-line); }
+    .imp-page .tl + .tl { border-top-color: var(--imp-line); }
+    .imp-page .tl-dot { border-color: var(--imp-paper); }
+
+    @media (max-width: 1180px) {
+      .imp-page .ledger-head, .imp-page .ledger-row {
+        grid-template-columns: 104px 272px minmax(180px, 1fr) 160px 120px;
+        gap: 12px;
+      }
+    }
+    @media (max-width: 860px) {
+      .imp-page .ledger-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+      .imp-page .col-state { align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .imp-page:not(.imp-detail) { padding-top: 8px; }
+      .imp-page .overview { border-radius: 6px 6px 0 0; }
+      .imp-page .metric { padding: 8px 10px 8px; border-bottom-color: var(--imp-line); }
+      .imp-page .filters { margin-top: 0; padding: 8px; }
+      .imp-page .ledger { margin-top: 0; }
+      .imp-page .ledger-row {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        row-gap: 8px;
+      }
+      .imp-page .col-id { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .imp-page .col-plat { margin-top: 0; }
+      .imp-page .pager { align-items: flex-start; flex-direction: column; }
+      .imp-page .imp-pager { margin-left: 0; flex-wrap: wrap; }
+    }
+
     /* 原版点红：只改颜色与不占位的细线，不改版式、间距、尺寸。 */
     .row-id,
     .detail-id,
@@ -6310,6 +6604,12 @@
       const n = String(a.accountName || "");
       return n.startsWith("@") ? n : "@" + n;
     }
+    function impNickHomeHtml(a) {
+      const nick = esc(impNick(a));
+      const href = String(a.homepageUrl || "").trim();
+      if (!href) return `<span class="acct-nick">${nick}</span>`;
+      return `<a class="acct-home" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${nick} 的账号主页"><span class="acct-nick">${nick}</span>${IMP_EXT_ARROW}</a>`;
+    }
     function impIdNum(id) {
       const m = String(id || "").match(/(\d+)/);
       return m ? parseInt(m[1], 10) : -1;
@@ -6359,7 +6659,9 @@
       const st = a.status || "active";
       return '<span class="' + cls + " " + (IMP_STATUS_CLASS[st] || "") + '"><i class="live-dot" aria-hidden="true"></i>' + esc(impLabel(IMP_STATUSES, st)) + "</span>";
     }
-    const IMP_HOME_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M6.5 3.5H4A1.5 1.5 0 0 0 2.5 5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9.5 2.5h4v4M13.2 2.8 7.6 8.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const IMP_EXT_ARROW = '<svg class="v-arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3.4 8.6 8.6 3.4M4.7 3.3h4v4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const IMP_COPY_ICON = '<svg class="v-copy-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><rect x="5.4" y="5.4" width="7.2" height="7.2" rx="1.3" stroke="currentColor" stroke-width="1.25"/><path d="M10.4 5.4V4.3c0-.7-.6-1.3-1.3-1.3H4.3C3.6 3 3 3.6 3 4.3v4.8c0 .7.6 1.3 1.3 1.3h1.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
+    const IMP_CHECK_ICON = '<svg class="v-check-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M3.5 8.4 6.6 11.3 12.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     function impHeaderHtml(active, back) {
       return `
@@ -6404,10 +6706,10 @@
       const targets = impTargets();
       return `
       <section class="overview" aria-label="仿冒账号概览">
-        <div class="metric"><div class="k">在库仿冒账号</div><div class="v">${total}</div><div class="s">按账号去重建档</div></div>
-        <div class="metric"><div class="k">存续活跃</div><div class="v v-live"><i class="live-dot" aria-hidden="true"></i>${active}</div><div class="s">按当前即时状态</div></div>
-        <div class="metric"><div class="k">覆盖平台</div><div class="v">${plats}<small>/ 境内全平台</small></div><div class="s">${plats === 1 ? "当前均为" + esc([...new Set(IMPERSONATION.map((a) => a.platform))][0] || "") : "境内 " + plats + " 个平台"}</div></div>
-        <div class="metric"><div class="k">涉及被仿冒对象</div><div class="v">${targets.length}<small>位</small></div><div class="s">${esc(targets.map((t) => t[0]).join("、"))}</div></div>
+        <div class="metric"><div class="k">在库仿冒账号</div><div class="v">${total}</div></div>
+        <div class="metric"><div class="k">存续活跃</div><div class="v v-live"><i class="live-dot" aria-hidden="true"></i>${active}</div></div>
+        <div class="metric"><div class="k">覆盖平台</div><div class="v">${plats}<small>/ 境内全平台</small></div></div>
+        <div class="metric"><div class="k">涉及被仿冒对象</div><div class="v">${targets.length}<small>位</small></div></div>
         <div class="overview-action">
           <button type="button" class="btn-export" data-imp-export="filtered">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2M5.2 7.2 8 10l2.8-2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11.5v1.2c0 .44.36.8.8.8h8.4c.44 0 .8-.36.8-.8v-1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -6479,8 +6781,8 @@
           <div class="col-plat">${platOne(a.platform)}</div>
         </div>
         <div class="col-acct">
-          <div class="acct-nick-row"><div class="acct-nick">${esc(impNick(a))}</div><a class="home-link" href="${esc(a.homepageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${esc(impNick(a))} 的账号主页">${IMP_HOME_ICON}<span>主页</span></a></div>
-          <div class="acct-meta"><span class="acct-uid">${esc(impAccountIdLabel(a.platform))} ${esc(a.accountId)}</span><button type="button" class="imp-copy" data-imp-copy="${esc(a.accountId)}" aria-label="复制${esc(impAccountIdLabel(a.platform))}">复制</button></div>
+          <div class="acct-nick-row">${impNickHomeHtml(a)}</div>
+          <div class="acct-meta"><span class="acct-uid">${esc(impAccountIdLabel(a.platform))} ${esc(a.accountId)}</span><button type="button" class="imp-copy v-copy-btn" data-imp-copy="${esc(a.accountId)}" aria-label="复制${esc(impAccountIdLabel(a.platform))}" title="复制${esc(impAccountIdLabel(a.platform))}">${IMP_COPY_ICON}${IMP_CHECK_ICON}</button></div>
         </div>
         <div class="col-qual">
           <div class="qual-main"><b>${esc(a.impersonatedTarget)}</b><span class="rel"> · ${esc(impRelationText(a))}</span></div>
@@ -6496,11 +6798,41 @@
       </article>`;
     }
 
+    const IMP_PAGE_SIZE = 10;
+    let impPage = 1;
+
+    function impPageCount(total) {
+      return Math.max(1, Math.ceil(total / IMP_PAGE_SIZE));
+    }
+
+    function impPagerHtml(total, page, pages) {
+      if (!total) return "";
+      const btn = (label, target, extra, disabled) =>
+        '<button type="button" class="imp-page-btn' + (extra || "") + '" data-imp-page="' + target + '"' + (disabled ? " disabled" : "") + '>' + label + "</button>";
+      let nums = "";
+      for (let i = 1; i <= pages; i++) {
+        nums += '<button type="button" class="imp-page-btn imp-page-num' + (i === page ? " is-on" : "") + '" data-imp-page="' + i + '"' + (i === page ? ' aria-current="page"' : "") + '>' + i + "</button>";
+      }
+      return '<nav class="imp-pager" aria-label="分页">' +
+        btn("上一页", "prev", "", page <= 1) +
+        nums +
+        btn("下一页", "next", "", page >= pages) +
+        "</nav>";
+    }
+
     function impResultsHtml() {
       const rows = impFiltered();
+      const pages = impPageCount(rows.length);
+      if (impPage > pages) impPage = pages;
+      if (impPage < 1) impPage = 1;
+      const start = (impPage - 1) * IMP_PAGE_SIZE;
+      const pageRows = rows.slice(start, start + IMP_PAGE_SIZE);
       const body = rows.length
-        ? rows.map(impRowHtml).join("")
+        ? pageRows.map(impRowHtml).join("")
         : '<div class="imp-empty"><b>没有符合当前筛选条件的账号</b>可以换一个筛选条件，或清空搜索词后再试。<br /><button type="button" class="btn-ghost" data-imp-reset>清空筛选</button></div>';
+      const from = rows.length ? start + 1 : 0;
+      const to = start + pageRows.length;
+      const range = rows.length ? (from === to ? String(from) : from + "–" + to) : "0";
       return `
       <section class="ledger" aria-label="仿冒账号列表">
         <div class="ledger-head">
@@ -6513,9 +6845,27 @@
         <div id="imp-rows">${body}</div>
       </section>
       <div class="pager">
-        <div>当前显示 <b id="imp-shown">${rows.length}</b> 个账号，在库共 <b>${IMPERSONATION.length}</b> 个</div>
-        <div>按编号倒序</div>
+        <div>当前显示 <b id="imp-shown">${range}</b> 个账号，在库共 <b>${IMPERSONATION.length}</b> 个</div>
+        ${impPagerHtml(rows.length, impPage, pages)}
       </div>`;
+    }
+
+    function impGoPage(next) {
+      const rows = impFiltered();
+      const pages = impPageCount(rows.length);
+      let page = impPage;
+      if (next === "prev") page = impPage - 1;
+      else if (next === "next") page = impPage + 1;
+      else page = parseInt(next, 10) || 1;
+      page = Math.min(pages, Math.max(1, page));
+      if (page === impPage) return;
+      impPage = page;
+      impRefreshResults();
+      const ledger = document.querySelector(".imp-page:not(.imp-detail) .ledger");
+      if (ledger) {
+        const top = ledger.getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
 
     function impSyncExportCount() {
@@ -6538,10 +6888,11 @@
       const input = document.getElementById("imp-search");
       if (input) {
         input.addEventListener("compositionstart", function () { impComposing = true; });
-        input.addEventListener("compositionend", function () { impComposing = false; impFilter.q = input.value; impRefreshResults(); });
+        input.addEventListener("compositionend", function () { impComposing = false; impFilter.q = input.value; impPage = 1; impRefreshResults(); });
         input.addEventListener("input", function (e) {
           if (impComposing || e.isComposing) return;
           impFilter.q = input.value;
+          impPage = 1;
           impRefreshResults();
         });
       }
@@ -6781,18 +7132,24 @@
         return;
       }
       if (!impPath()) return;
+      const pg = e.target.closest("[data-imp-page]");
+      if (pg) {
+        e.preventDefault();
+        if (!pg.disabled) impGoPage(pg.getAttribute("data-imp-page"));
+        return;
+      }
       const exp = e.target.closest("[data-imp-export]");
       if (exp) { e.preventDefault(); impExport(exp.getAttribute("data-imp-export")); return; }
       const cat = e.target.closest("[data-imp-category]");
-      if (cat) { impFilter.category = cat.getAttribute("data-imp-category"); renderImpersonationList(); return; }
+      if (cat) { impFilter.category = cat.getAttribute("data-imp-category"); impPage = 1; renderImpersonationList(); return; }
       const st = e.target.closest("[data-imp-status]");
-      if (st) { impFilter.status = st.getAttribute("data-imp-status"); renderImpersonationList(); return; }
+      if (st) { impFilter.status = st.getAttribute("data-imp-status"); impPage = 1; renderImpersonationList(); return; }
       const pf = e.target.closest("[data-imp-platform]");
-      if (pf) { impFilter.platform = pf.getAttribute("data-imp-platform"); renderImpersonationList(); return; }
+      if (pf) { impFilter.platform = pf.getAttribute("data-imp-platform"); impPage = 1; renderImpersonationList(); return; }
       const tg = e.target.closest("[data-imp-target]");
-      if (tg) { impFilter.target = tg.getAttribute("data-imp-target"); renderImpersonationList(); return; }
+      if (tg) { impFilter.target = tg.getAttribute("data-imp-target"); impPage = 1; renderImpersonationList(); return; }
       const reset = e.target.closest("[data-imp-reset]");
-      if (reset) { impFilter.category = "all"; impFilter.status = "all"; impFilter.platform = "all"; impFilter.target = "all"; impFilter.q = ""; renderImpersonationList(); return; }
+      if (reset) { impFilter.category = "all"; impFilter.status = "all"; impFilter.platform = "all"; impFilter.target = "all"; impFilter.q = ""; impPage = 1; renderImpersonationList(); return; }
       const toggle = e.target.closest("[data-imp-filter-toggle]");
       if (toggle) {
         impFiltersOpen = !impFiltersOpen;
@@ -6834,14 +7191,17 @@
     });
 
     function impCopyAccountId(text, btn) {
-      const label = btn.getAttribute("data-label") || btn.textContent || "复制";
+      const iconBtn = btn.classList.contains("v-copy-btn");
+      const label = btn.getAttribute("data-label") || (iconBtn ? (btn.getAttribute("aria-label") || "复制") : (btn.textContent || "复制"));
       btn.setAttribute("data-label", label);
       const done = () => {
-        btn.textContent = "已复制";
+        if (!iconBtn) btn.textContent = "已复制";
+        else btn.setAttribute("aria-label", "已复制");
         btn.classList.add("is-copied");
         clearTimeout(btn._copyTimer);
         btn._copyTimer = setTimeout(function () {
-          btn.textContent = btn.getAttribute("data-label") || "复制";
+          if (!iconBtn) btn.textContent = btn.getAttribute("data-label") || "复制";
+          else btn.setAttribute("aria-label", btn.getAttribute("data-label") || "复制");
           btn.classList.remove("is-copied");
         }, 1400);
       };
