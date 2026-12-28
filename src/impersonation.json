@@ -968,5 +968,696 @@
         "text": "在抖音发现该账号无官方认证却以郎永淳肖像及前央视主持人名义简介自称官方授权，置顶视频以第一人称口吻推销武夷岩茶，已留存主页截图与原视频链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-041",
+    "platform": "抖音",
+    "accountName": "✨明星✨",
+    "accountId": "95758553849",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAAUl4A9SAbjq1lJVar2gHt47BoICfof3FrSCqUOriQquMtNNmoEwM93AwVF9awlB8",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "董卿",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-041.png",
+        "videoUrl": "https://www.douyin.com/video/7711293498464521526",
+        "subtitle": "央视一姐#董卿",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2026-11-23 17:17"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号头像盗用赵丽颖，作品以「央视一姐#董卿」「小妹妹，董卿」等称呼发布AI生成名人画面，评论区有用户以「董卿妹妹」相称并表达情感依恋，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-042",
+    "platform": "抖音",
+    "accountName": "郎永淳好茶精选",
+    "accountId": "80720225007",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAkite8aVX0f2_SH5hafPUqGGHYiFZ_lPTrwOtDsM6u3c",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "使用名人肖像",
+      "冒用主持人名义",
+      "带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-042.png",
+        "videoUrl": "https://www.douyin.com/video/7723498157899779368",
+        "subtitle": "前央视知名主持人@郎永淳 20年知名新闻主播",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-26 14:37"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用郎永淳肖像，简介写明前央视主持人及20年知名新闻主播，并在直播和切片中售卖岩茶，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-043",
+    "platform": "抖音",
+    "accountName": "郎永淳臻选",
+    "accountId": "zxq720807",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAl382MZn9VUV6NMwuQIIrlzsVQHlv1dvb9vYn5o59yB0Moo_G8v8t8-5zWYfWgVBR",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "假冒官方授权",
+      "使用名人肖像",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-043.png",
+        "videoUrl": "https://www.douyin.com/video/7598432557055997029",
+        "subtitle": "官方授权账号 @郎永淳",
+        "aiLabel": "无标识",
+        "publishedText": "2026-01-23 13:59"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用郎永淳肖像作头像，简介自称官方授权账号，并通过商品橱窗售卖茶叶礼盒与普洱茶，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-044",
+    "platform": "抖音",
+    "accountName": "郎永淳精选",
+    "accountId": "38910324478",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAwH2EIRVmSRCxA35R2z0lXDb0MZ-71VTYUaNA5bCuxhDvWM8edwUPHhhq9D9Din7G",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "郎永淳",
+    "impersonatedRelation": "本人画面",
+    "tactics": [
+      "假冒官方授权",
+      "使用名人肖像",
+      "带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-044.png",
+        "videoUrl": "https://www.douyin.com/video/7660479515407289640",
+        "subtitle": "@郎永淳 官方授权账号",
+        "aiLabel": "无标识",
+        "publishedText": "2026-07-10"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却以郎永淳形象和昵称自称官方授权账号，切片以力荐、亲测为噱头售卖正岩肉桂等茶叶，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-045",
+    "platform": "抖音",
+    "accountName": "全哥甄选",
+    "accountId": "34754719648",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA26y6R4WDoQZ5W1R1k9yTdHl-kqpCTwYlLIrSijnCG98",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "高仿亲属昵称",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-045.png",
+        "videoUrl": "https://www.douyin.com/video/7684592353542282618",
+        "subtitle": "全哥@全进华 专注优质三农特产",
+        "aiLabel": "无标识",
+        "publishedText": "2026-09-12"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用全红婵哥哥全进华的头像与人设，简介写明全哥@全进华，并搬运其带货切片引导橱窗购买大米水果等特产，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-046",
+    "platform": "抖音",
+    "accountName": "小娜惠民补贴申请",
+    "accountId": "29334089840",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAASRSzUOWXUHzeKJkhp7aRK4Add977WTGwvFHSSAZ4uZXl9KFjzqzOG2v2b-VuZpJF",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-046.png",
+        "videoUrl": "https://www.douyin.com/video/7501168283094486324",
+        "subtitle": "线上申请低保每月3300",
+        "aiLabel": "无标识",
+        "publishedText": "2025-05-06"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却以惠民补贴申请名义运营，作品宣称线上申请低保每月3300、残疾证每月3000-4000，简介诱导私信申请，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-047",
+    "platform": "抖音",
+    "accountName": "勇哥惠民补贴",
+    "accountId": "22294312091",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAApyncMe_c5I0fo6zXfgJrpJhsdlGm011YTN9FUF9_ujZfMTwQUPIACxulPFanoVTp",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-047.png",
+        "videoUrl": "https://www.douyin.com/video/7495969100348460326",
+        "subtitle": "每月3000-4000元补助",
+        "aiLabel": "无标识",
+        "publishedText": "2025-04-22"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却冒充低保与残疾证补助申领通道，批量发布每月3000-4000元补助并引流私信，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-048",
+    "platform": "抖音",
+    "accountName": "全哥助农（优选）",
+    "accountId": "43902696697",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAZVhj8oXc8BdJA_j-9CHZdxNm4NGZ1pHuHfTivaFwZ-ud2MdkwdoyeFIV2HcMhlF1",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "高仿亲属昵称",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-048.png",
+        "videoUrl": "https://www.douyin.com/video/7723743521652693241",
+        "subtitle": "喜欢的直接点下方小黄车，带一箱回去尝尝",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-27 08:29"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用全红婵哥哥全进华的头像与人设，简介冒称全哥:@全进华，切片引导点下方小黄车购买农特产，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-049",
+    "platform": "抖音",
+    "accountName": "全哥助农甄选（授权号）",
+    "accountId": "8528256966Rr",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAfka0xIfhB1OMlVqZYiPrf-Q-bVf-t6k7D2mGvH_UHDyZ9bqWD6sax00e8jRmwWjq",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-049.png",
+        "videoUrl": "https://www.douyin.com/video/7723889255227149760",
+        "subtitle": "@全进华 官方授权号",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-27 15:55"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用全进华肖像并冒称官方授权号，批量搬运其带货切片，简介引导搜索橱窗购买，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-050",
+    "platform": "抖音",
+    "accountName": "全哥助农臻选",
+    "accountId": "H1177",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAguVFbMP5CoqGHBL0leC4OTXf1W8j1SLnSIkpRzaBv1k",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "高仿亲属昵称",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-050.png",
+        "videoUrl": "https://www.douyin.com/video/7706487344686245291",
+        "subtitle": "橱窗及视频商品为全进华直播间同款",
+        "aiLabel": "无标识",
+        "publishedText": "2026-11-10 18:26"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却高仿全进华头像与名称，简介冒称官方授权账号，并宣称橱窗及视频商品为全进华直播间同款，引导购买阿克苏苹果等商品，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-051",
+    "platform": "抖音",
+    "accountName": "全哥助农(甄选）",
+    "accountId": "81442607343",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAUodslgu82dJ2wro4HQvOzJcN8EzfpRem-qCBuiyEwjP6CRO19pqBfK3zbwjUIMxV",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-051.png",
+        "videoUrl": "https://www.douyin.com/video/7723565903224360201",
+        "subtitle": "@全进华 官方认证账号",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-27 17:00"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用全进华头像，简介冒称官方认证账号，搬运全进华及其家人视频切片并关联商品购买链接，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-052",
+    "platform": "抖音",
+    "accountName": "ETime全哥（助农）",
+    "accountId": "Qskill",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAhkqzsuOJuQRBGEBD4cXC73t0jrKwf5tb-qdX7ZBVpY0",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-052.png",
+        "videoUrl": "https://www.douyin.com/video/7687200583564988666",
+        "subtitle": "@全进华 官方授权账号",
+        "aiLabel": "无标识",
+        "publishedText": "2026-09-19 19:04"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却冒用全进华头像并自称官方授权账号，主页背景引导进入个人商品橱窗购买农产品，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-053",
+    "platform": "抖音",
+    "accountName": "全哥(一家人助农)",
+    "accountId": "39448253947",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAi2MIwglvHDh2-sI_mJUMUmBIS-N7yU_4U4u4_A0r9WPxAys3KiJR93SUSGMRqfQU",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "高仿亲属昵称",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-053.png",
+        "videoUrl": "https://www.douyin.com/video/7724017279213774267",
+        "subtitle": "直播同款农产品橱窗里",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-28 07:11"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却高仿全进华头像并自称官方授权号，密集搬运全进华及家人切片，引导在橱窗下单，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-054",
+    "platform": "抖音",
+    "accountName": "全哥（精选助农）",
+    "accountId": "30990787760",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAl4F8k7tyTL_0H_QS_bzcQuozaUZmZWMq6TSlPiL_pUM",
+    "category": "fake_celebrity_expert",
+    "impersonatedTarget": "全红婵",
+    "impersonatedRelation": "哥哥",
+    "tactics": [
+      "假冒官方授权",
+      "使用亲属形象",
+      "橱窗带货"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-054.png",
+        "videoUrl": "https://www.douyin.com/video/7724160574221293651",
+        "subtitle": "喜欢可以逛逛橱窗",
+        "aiLabel": "无标识",
+        "publishedText": "2026-12-28 09:27"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方认证却使用全进华头像并冒称官方授权帐号，批量搬运带货切片，简介引导逛橱窗购买龙眼、丝苗米等商品，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-055",
+    "platform": "抖音",
+    "accountName": "惠民补贴（王老师）",
+    "accountId": "58233444321",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAiVn-ZGooCNPVGyqqN1fHnaPLeCguJc_v55ia3Zhr9wySm8iN4b_GfhaEhwdiblHb",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "盗用官方徽标",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-055.png",
+        "videoUrl": "https://www.douyin.com/video/7509008289843547403",
+        "subtitle": "符合条件的残疾人不限制户籍和城市每月领取困难补助",
+        "aiLabel": "无标识",
+        "publishedText": "2025-05-27"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却盗用中国残联徽标作头像，以惠民补贴名义宣称残疾人可每月领取困难补助，并诱导私信联系，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-056",
+    "platform": "抖音",
+    "accountName": "励志人生",
+    "accountId": "44426508768",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAApGhQ3fYeSdczGv2vgu1o6-MJ_8Ub7fcsRgto4wyDtmns0UzcIjwfzEBhLftgBR7h",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-056.png",
+        "videoUrl": "https://www.douyin.com/video/7511297631630232891",
+        "subtitle": "2025残疾人的好消息 每个月3800元 私信我 免费领取",
+        "aiLabel": "无标识",
+        "publishedText": "2025-06-02"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却冒充助残补贴申领通道，作品宣称每个月3800元并诱导私信免费领取，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-057",
+    "platform": "抖音",
+    "accountName": "笑看人生",
+    "accountId": "29276310851",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAc2HCCksdiaapZHJWoxfn0aQBEZGlA0VWmWuAz-zHqnHSSEbeKUmz1f7OvxHY7ar9",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "高仿政务公益名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-057.png",
+        "videoUrl": "https://www.douyin.com/video/7503372731913014538",
+        "subtitle": "每月3750免费办理",
+        "aiLabel": "无标识",
+        "publishedText": "2025-05-12"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却以关爱残疾人、残疾人就业帮扶名义冒充助残福利办理渠道，作品宣称每月3750免费办理，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-058",
+    "platform": "抖音",
+    "accountName": "至诚(助残帮扶)",
+    "accountId": "26949954316",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA6NOEzTabkvkolTzsemJeja4Squmn_8qKNDFVYjSa2uy4N_kr4PGY2xMGERKqLoNi",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "盗用官方徽标",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-058.png",
+        "videoUrl": "https://www.douyin.com/video/7480460858196364602",
+        "subtitle": "1-4级每月领取3500",
+        "aiLabel": "无标识",
+        "publishedText": "2025-03-11"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却盗用中国残联徽标作头像，冒充助残帮扶机构，以每月领取3500、残疾证挂靠诱导联系，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-059",
+    "platform": "抖音",
+    "accountName": "众兄（帮扶助残）",
+    "accountId": "53798244457",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAARptmy08HhzvkM8jWD8fjzxZllXprkC7UIk13Y2NYA0I",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "盗用官方徽标",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-059.png",
+        "videoUrl": "https://www.douyin.com/video/7496693760119934265",
+        "subtitle": "1-4级18-60岁免费领取",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2025-04-24"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却盗用中国残联徽标作头像，作品叠加民政部标识，冒充助残补贴办理通道，宣称免费领取并称月底名额有限，已留存主页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-060",
+    "platform": "抖音",
+    "accountName": "爱心助残胡先生",
+    "accountId": "38351413927",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA5dpnwmY9e5SshHVbnr_KWwa5g6xN2IYcZtANzM7YOCfldPeIHu2wT9JtM-jMyedx",
+    "category": "fake_official_media",
+    "impersonatedTarget": "残联/惠民补贴官方",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "盗用官方徽标",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-060.png",
+        "videoUrl": "https://www.douyin.com/video/7494160358899256603",
+        "subtitle": "不限地区不限户籍免费办理残疾人补助金",
+        "aiLabel": "无标识",
+        "publishedText": "2025-04-17"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证却盗用中国残联徽标作头像，冒充助残补贴与失业补助金办理渠道，宣称不限地区不限户籍免费办理，已留存主页截图与原视频链接。"
+      }
+    ]
   }
 ]
