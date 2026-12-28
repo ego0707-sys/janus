@@ -847,5 +847,180 @@
         "text": "在抖音发现该账号无官方蓝V认证却盗用中国残联徽标作头像，冒充助残补贴与失业补助金办理渠道，宣称不限地区不限户籍免费办理，已留存主页截图与原视频链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-061",
+    "platform": "抖音",
+    "accountName": "萌萌",
+    "accountId": "1663828354",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAwVIyK9QwajfT2XZFn9oqQ9PFxo_lTvAsj8Yc7FVI34Q",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "毕福剑",
+    "impersonatedRelation": "老婆",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-061.png",
+        "videoUrl": "https://www.douyin.com/video/7660724017653696241",
+        "subtitle": "我是毕福剑老婆；老毕出事之后抑郁症；这个五黑呀",
+        "aiLabel": "作者声明：内容由 AI 生成",
+        "publishedText": "2026-07-10 10:41"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号以无关标题发布视频，画面带「作者声明：内容由 AI 生成」，第一人称字幕自称毕福剑老婆，口播推广黄金五黑粉并吸粉引流。已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-062",
+    "platform": "抖音",
+    "accountName": "杨浩源优品小铺",
+    "accountId": "52077727042",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAADgHOCCoANP6TKy7oyvM-0TUIPnE9zAZtfFNvLmYK2c3Rh8sLtYSSTo8ueIP32pxH",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "妻子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-062.png",
+        "videoUrl": "https://www.douyin.com/video/7660724219139427962",
+        "subtitle": "大家好我是陈薇薇；崔永元的妻子",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2026-07-10 10:42"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号以体育赛事标题发布约32分钟视频，画面带「疑似使用了 AI 生成技术，请谨慎甄别」，第一人称字幕自称陈薇薇、崔永元的妻子，口播推广冷榨紫苏籽油并吸粉引流。已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-063",
+    "platform": "抖音",
+    "accountName": "heimeigui16354",
+    "accountId": "heimeigui16354",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAABHWXzVNE7-BzJkWq0EJvedgsyAvCm6x9ma15fKVd0ekJk28iMDl8Kinn9UHfCmWS",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "崔永元",
+    "impersonatedRelation": "妻子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-063.png",
+        "videoUrl": "https://www.douyin.com/video/7661423334290528746",
+        "subtitle": "陈薇薇在崔永元经历抑郁症和揭露娱乐圈黑幕的过程中，始终坚定地支持他",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2026-07-12 07:55"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号以体育赛事标题发布与同款时长约32分钟的视频，画面带「疑似使用了 AI 生成技术，请谨慎甄别」，以崔永元妻子陈薇薇身份口播推广冷榨紫苏籽油并吸粉引流，该视频获赞2.5万。已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-064",
+    "platform": "抖音",
+    "accountName": "每日食补",
+    "accountId": "49136830479",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAbzIzS_YS2pz5nnvG3l71QkBHYfSy1PaJaRwqnAa8gmajmHc-cOx0Fz3CzE--3RHN",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "周涛",
+    "impersonatedRelation": "前夫",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-064.png",
+        "videoUrl": "https://www.douyin.com/video/7683306763572099749",
+        "subtitle": "我是周涛的前夫；我叫赵建明",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2026-09-09 07:14"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号以体育赛事标题发布视频，画面带「疑似使用了 AI 生成技术，请谨慎甄别」，第一人称字幕自称周涛的前夫赵建明，口播推广黄金五黑粉；主页简介标明深耕五黑粉好物，并集中发布多条同款名人冒充视频。已留存播放页截图与原视频链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-065",
+    "platform": "抖音",
+    "accountName": "点我头像直播中",
+    "accountId": "62800458254",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAMHdjRhpSSS3goThHVSqNFsnOpiXvznH0zN9aBIGsW_w",
+    "category": "ai_celebrity_kin",
+    "impersonatedTarget": "毕福剑",
+    "impersonatedRelation": "妻子",
+    "tactics": [
+      "AI 生成画面",
+      "普通昵称隐蔽",
+      "已标平台 AI 声明"
+    ],
+    "purpose": "带货",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-065.png",
+        "videoUrl": "https://www.douyin.com/video/7659189925870311665",
+        "subtitle": "我是毕福剑的老婆；老毕出事之后抑郁了",
+        "aiLabel": "疑似使用了 AI 生成技术，请谨慎甄别",
+        "publishedText": "2026-07-06 07:28"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-28",
+    "logs": [
+      {
+        "date": "2026-12-28",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号以篮球赛事标题发布约20分钟视频，画面带「疑似使用了 AI 生成技术，请谨慎甄别」，第一人称字幕自称毕福剑的老婆，口播推广黄金五黑粉，主页简介引导至其他账号下单。已留存播放页截图与原视频链接。"
+      }
+    ]
   }
 ]
