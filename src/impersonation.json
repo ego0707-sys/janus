@@ -39,11 +39,11 @@
     "accountName": "哦啦啦哦累累",
     "accountId": "65800400999",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA-Tj585LesXOpzNvhH2IE-EE7GfwIKw5jd4U9_Ch9mK0",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "崔永元",
     "impersonatedRelation": "儿子",
     "tactics": [
-      "AI 生成画面",
+      "拼接旧素材",
       "普通昵称隐蔽"
     ],
     "purpose": "带货",
@@ -63,7 +63,13 @@
         "date": "2026-12-25",
         "kind": "首次收录",
         "status": "active",
-        "text": "在抖音发现该账号发布AI 冒充崔永元儿子带货视频，已留存播放页截图与原视频链接。"
+        "text": "在抖音发现该账号使用崔永元本人旧视频切片，配字幕「我是崔永元的儿子」带货，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为崔永元本人舞台旧视频切片，字幕写「我是崔永元的儿子」，画面未见换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -73,11 +79,11 @@
     "accountName": "橘子姐姐",
     "accountId": "juzijiejie007",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA_roUTfudUyLwClavfM2IB3B3MMyKWl6SP78kf5C-6m7h4mxD6hYdtbZBI-9Ys4aL",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "崔永元",
     "impersonatedRelation": "儿子",
     "tactics": [
-      "AI 生成画面",
+      "拼接旧素材",
       "普通昵称隐蔽",
       "已标平台 AI 声明"
     ],
@@ -98,7 +104,13 @@
         "date": "2026-12-25",
         "kind": "首次收录",
         "status": "active",
-        "text": "在抖音发现该账号发布AI 冒充崔永元儿子带货视频，已留存播放页截图与原视频链接。"
+        "text": "在抖音发现该账号使用崔永元本人旧视频切片，配字幕「我是崔永元的儿子」带货，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为崔永元本人舞台旧视频切片，字幕写「我是崔永元的儿子」，画面未见换脸、拟声或数字人合成。平台 AI 声明仍按原证据保留。"
       }
     ]
   },
@@ -143,11 +155,11 @@
     "accountName": "敬天爱人",
     "accountId": "huagehaowush",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAO9aYf0yzI5lcfxNRHjP7F4in_U0RQsw4Cp9nOk9r2k8",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "崔永元",
     "impersonatedRelation": "老婆",
     "tactics": [
-      "AI 生成画面",
+      "拼接旧素材",
       "普通昵称隐蔽"
     ],
     "purpose": "带货",
@@ -167,7 +179,13 @@
         "date": "2026-12-25",
         "kind": "首次收录",
         "status": "active",
-        "text": "在抖音发现该账号发布AI 冒充崔永元老婆带货视频，已留存播放页截图与原视频链接。"
+        "text": "在抖音发现该账号使用崔永元本人旧视频切片，配字幕「我是崔永元的老婆」带货，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为崔永元本人舞台旧视频切片，字幕写「我是崔永元的老婆」，画面未见换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -177,11 +195,11 @@
     "accountName": "晓雅",
     "accountId": "xiaoya16026",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAOOFj6kbSPBIJLhFkH37jmJOF1ZZyuKLP4rsxuCquw_k",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "崔永元",
     "impersonatedRelation": "妻子",
     "tactics": [
-      "AI 生成画面",
+      "拼接旧素材",
       "普通昵称隐蔽"
     ],
     "purpose": "带货",
@@ -201,7 +219,13 @@
         "date": "2026-12-25",
         "kind": "首次收录",
         "status": "active",
-        "text": "在抖音发现该账号发布AI 冒充崔永元妻子带货视频，已留存播放页截图与原视频链接。"
+        "text": "在抖音发现该账号使用崔永元本人访谈旧视频切片，配字幕「崔永元的妻子」带货，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为崔永元本人访谈旧视频切片，字幕写「崔永元的妻子」，画面未见换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -350,7 +374,7 @@
     "accountName": "全哥（助农之路）",
     "accountId": "1782410336",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAvne0oyqRFxsVxiyfkhrGUwJ863dIzwNKEPx0bBA8nqs",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "亲属",
     "tactics": [
@@ -376,6 +400,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却自称全进华官方授权号，拼接全红婵父母与哥哥画面推销土鸡蛋，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -385,7 +415,7 @@
     "accountName": "全爸全妈（甄选三农好物)",
     "accountId": "60526737431",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAx5hYcYD-DfaZo18mX16FYzbqitwrZwqGSlK2zaaaTOk",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "父母",
     "tactics": [
@@ -411,6 +441,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号直接以全爸全妈名义及头像运营三农带货号，拼接全红婵父亲喂鸡画面引流卖货，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -420,7 +456,7 @@
     "accountName": "全哥优选🐢🐢",
     "accountId": "cy563379",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAaSrNPsws2Z6Vj6JpGyBsKkzoIceqM3-fMXz1t3s8IaLWvX-uPMDRjaIS37JK5WeW",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "哥哥",
     "tactics": [
@@ -446,6 +482,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却在简介自称全进华授权账号，拼接全红婵母亲画面并以婵宝口吻推销土鸡，已留存播放页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -594,7 +636,7 @@
     "accountName": "@全哥（助农）",
     "accountId": "shiyanyun811025",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAvo_xRRQSWmlQqDNXbQyBC83d-5Q5rR98Fp4O0W29ZNt7yLXtbO_6HO-uaYBfDcu8",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "亲属",
     "tactics": [
@@ -620,6 +662,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却借全红婵亲属全进华名义运营，简介写明直播同款在下方橱窗，并以土鸡蛋等农产品带货，已留存主页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -629,7 +677,7 @@
     "accountName": "全哥助农",
     "accountId": "50274468339",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAWHlqm5_1BP2-CwwAi_p48DEbtBFZ2GJCcq9bCE3rATPqmx3z73KLnL0PqP6RJbgU",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "亲属",
     "tactics": [
@@ -655,6 +703,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却在简介自称全进华授权账号，并用全红婵家人形象切片引导橱窗下单，已留存主页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -664,7 +718,7 @@
     "accountName": "全哥助农（授权号）",
     "accountId": "52025544182",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAKqgNdoJBkKHhbDHea_HYQcd0SzabBniXl3txo5dBRs3-y720vdlt43EhSAXAebK5",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "哥哥",
     "tactics": [
@@ -690,6 +744,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却在简介写明全进华官方授权号，借全红婵哥哥名义推销新疆棉被等商品，已留存主页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
@@ -699,7 +759,7 @@
     "accountName": "全爸本地甄选",
     "accountId": "57134377099",
     "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAH3yj7qSZDVjEL7d6E87UhGG8LMM7_tJ4jPSvj4qi5xLqnfhuKeDfa6wmg4Ttdc0_",
-    "category": "ai_celebrity_kin",
+    "category": "fake_celebrity_expert",
     "impersonatedTarget": "全红婵",
     "impersonatedRelation": "父亲",
     "tactics": [
@@ -725,6 +785,12 @@
         "kind": "首次收录",
         "status": "active",
         "text": "在抖音发现该账号无官方认证却以全红婵父亲全爸名义及父母形象为背书，推销海鲜、花生油、大米等农产品，已留存主页截图与原视频链接。"
+      },
+      {
+        "date": "2026-12-28",
+        "kind": "标签修正",
+        "status": "active",
+        "text": "分类由「AI 合成冒充名人/亲属」改为「高仿名人/专家」。截图为真人出镜或真人家人画面切片，平台无 AI 标识，未见 AI 换脸、拟声或数字人合成。"
       }
     ]
   },
