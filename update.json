@@ -3,5 +3,37 @@
   "updatedAt": "2026-12-29 14:11 北京时间",
   "updatedLabel": "12月29日 14:11",
   "clueCount": 884,
-  "topId": "OS-036"
+  "topId": "OS-036",
+  "modules": {
+    "risk_main": {
+      "count": 41,
+      "latestId": "IR-041",
+      "hash": "50ee2d7894bc5be7"
+    },
+    "overseas": {
+      "count": 36,
+      "latestId": "OS-036",
+      "hash": "4a31106a96535e2e"
+    },
+    "storm_eye": {
+      "count": 8,
+      "latestId": "WB-008",
+      "hash": "3f533a6d657a6394"
+    },
+    "impersonation": {
+      "count": 29,
+      "latestId": "IMP-065",
+      "hash": "343ed835225b8665"
+    },
+    "topics": {
+      "count": 6,
+      "latestId": "",
+      "hash": "6cdc21372a74570c"
+    },
+    "industry": {
+      "count": 25,
+      "latestId": "",
+      "hash": "c1f83708e017b5aa"
+    }
+  }
 }

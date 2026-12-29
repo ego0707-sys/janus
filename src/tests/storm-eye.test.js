@@ -1,6 +1,6 @@
 "use strict";
 
-// v2.6.2【风暴眼】热点网暴与开盒苗头专区回归测试
+// v2.7.0【风暴眼】热点网暴与开盒苗头专区回归测试
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -10,7 +10,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-test("v2.6.2 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
+test("v2.7.0 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
   const pages = {
     "src/template.html": read("src/template.html"),
     "index.html": read("index.html"),
@@ -27,7 +27,7 @@ test("v2.6.2 storm-eye nav is present right after 仿冒专区 on main site and 
   assert.match(read("archive.html"), /href="index\.html#storm-eye">风暴眼<\/a>/);
 });
 
-test("v2.6.2 src/storm-eye.json matches schema for both empty and populated datasets", () => {
+test("v2.7.0 src/storm-eye.json matches schema for both empty and populated datasets", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const items = Array.isArray(data) ? data : data.items;
   assert.ok(Array.isArray(items), "items is an array");
@@ -47,7 +47,7 @@ test("v2.6.2 src/storm-eye.json matches schema for both empty and populated data
   }
 });
 
-test("v2.6.2 storm-eye section uses 事件简述 and contains zero forbidden internal terms", () => {
+test("v2.7.0 storm-eye section uses 事件简述 and contains zero forbidden internal terms", () => {
   const tpl = read("src/template.html");
   const cssStart = tpl.indexOf("===== 风暴眼（v2.6.0） =====");
   const jsStart = tpl.indexOf("// ===== 风暴眼（v2.6.0） =====");
@@ -61,7 +61,7 @@ test("v2.6.2 storm-eye section uses 事件简述 and contains zero forbidden int
   }
 });
 
-test("v2.6.2 alignPlatformMarks probes inline wordmarks on their own line and guards cross-line jumps", () => {
+test("v2.7.0 alignPlatformMarks probes inline wordmarks on their own line and guards cross-line jumps", () => {
   const tpl = read("src/template.html");
   const fnStart = tpl.indexOf("function referenceBaseline(plat)");
   const fnEnd = tpl.indexOf("function schedule()", fnStart);
@@ -128,7 +128,7 @@ function loadStormEyeRuntime() {
   return { ctx, appEl, api: ctx.__exports };
 }
 
-test("v2.6.2 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
+test("v2.7.0 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   // 1) Explicit empty state
   ctx.window.STORM_EYE_DATA = { updatedAt: "2026-12-29 15:00", items: [] };
@@ -161,7 +161,7 @@ test("v2.6.2 renders cleanly in both empty state and real populated dataset with
   }
 });
 
-test("v2.6.2 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
+test("v2.7.0 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = {
     updatedAt: "2026-12-29 14:00",
@@ -301,7 +301,7 @@ function seSocialPlatformForHost(host) {
   return best;
 }
 
-test("v2.6.2 storm-eye sample platform must match the sample URL host", () => {
+test("v2.7.0 storm-eye sample platform must match the sample URL host", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const problems = [];
   let checked = 0;
@@ -326,30 +326,185 @@ test("v2.6.2 storm-eye sample platform must match the sample URL host", () => {
   assert.deepEqual(problems, []);
 });
 
-test("v2.6.2 storm-eye detail distinguishes social posts from media reports", () => {
+test("v2.7.0 storm-eye detail distinguishes social posts from media reports across all events", () => {
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  const data = JSON.parse(read("src/storm-eye.json"));
+  ctx.window.STORM_EYE_DATA = data;
+  assert.ok(data.items.length >= 8, "expected real storm-eye events");
+
+  let totalSocial = 0;
+  let totalMedia = 0;
+  for (const item of data.items) {
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    const block = det.slice(det.indexOf("去敏证据样本"));
+    const samples = Array.isArray(item.samples) ? item.samples : [];
+    const expectedSocial = samples.filter((s) => !s.platform || Boolean(SE_SOCIAL_HOSTS[s.platform])).length;
+    const expectedMedia = samples.length - expectedSocial;
+    totalSocial += expectedSocial;
+    totalMedia += expectedMedia;
+    const openCount = (block.match(/打开原帖 ↗/g) || []).length;
+    const reportCount = (block.match(/查看报道 ↗/g) || []).length;
+    assert.equal(openCount, expectedSocial, item.id + " social post button count");
+    assert.equal(reportCount, expectedMedia, item.id + " media report button count");
+    if (expectedMedia > 0) {
+      assert.match(block, /class="plat media-mark"/, item.id + " renders media-mark");
+      assert.match(block, /mark-media/, item.id + " renders mark-media");
+    } else {
+      assert.equal(block.includes("media-mark"), false, item.id + " has no media-mark");
+    }
+  }
+  assert.ok(totalSocial > 0, "has social post samples");
+  assert.ok(totalMedia > 0, "has media report samples");
+});
+
+test("v2.7.0 storm-eye de-noises stats/filters, shows hit bar, and renders lead + 3-row structured brief", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   const data = JSON.parse(read("src/storm-eye.json"));
   ctx.window.STORM_EYE_DATA = data;
 
-  api.renderStormEyeDetail("WB-001");
-  const media = appEl.innerHTML;
-  const mediaBlock = media.slice(media.indexOf("去敏证据样本"));
-  assert.match(mediaBlock, /查看报道 ↗/);
-  assert.equal(mediaBlock.includes("打开原帖 ↗"), false, "WB-001 samples are media reports");
-  assert.match(mediaBlock, /class="plat media-mark"/);
-  assert.match(mediaBlock, /mark-media/);
-  for (const name of ["游民星空", "网易新闻", "搜狐新闻"]) {
-    assert.match(mediaBlock, new RegExp(name));
+  // All 8 real events carry lead + 3-part brief
+  for (const item of data.items) {
+    assert.ok(item.lead && item.lead.length >= 25 && item.lead.length <= 80, item.id + " lead length");
+    assert.ok(item.brief && item.brief.cause && item.brief.trend && item.brief.assessment, item.id + " structured brief");
   }
-  assert.equal(/media-mark[\s\S]{0,80}plat-name">(贴吧|哔哩哔哩)/.test(mediaBlock), false);
 
-  api.renderStormEyeDetail("WB-004");
-  const social = appEl.innerHTML;
-  const socialBlock = social.slice(social.indexOf("去敏证据样本"));
-  assert.match(socialBlock, /打开原帖 ↗/);
-  assert.equal(socialBlock.includes("查看报道 ↗"), false, "WB-004 samples are X posts");
-  assert.equal(socialBlock.includes("media-mark"), false);
-  assert.match(socialBlock, /class="plat"/);
-  const opens = socialBlock.match(/打开原帖 ↗/g) || [];
-  assert.equal(opens.length, 4);
+  // Unfiltered list: stat cell 1 is 全部事件, no 0-count badges, no per-platform counts, no hit bar
+  api.renderStormEyeList();
+  const listHtml = appEl.innerHTML;
+  assert.match(listHtml, /<span class="k">全部事件<\/span>/);
+  assert.equal(listHtml.includes('<span class="k">发酵中</span>'), false);
+  assert.equal(listHtml.includes('<span class="n">0</span>'), false, "zero category badge omitted");
+  assert.equal(listHtml.includes('<span class="time-filter-count">0</span>'), false, "zero time badge omitted");
+  assert.equal(listHtml.includes('class="se-hit"'), false, "no hit bar when unfiltered");
+  assert.equal((listHtml.match(/platform-filter-count/g) || []).length, 1, "count only on 全部平台");
+  // List renders concise lead
+  assert.ok(listHtml.includes("某知名男歌手因音乐节演出时长纠纷"), "WB-008 lead rendered");
+
+  // Active filter: renders hit bar with count, removable chip, and reset button
+  api.seFilter.path = "境内发酵";
+  api.renderStormEyeList();
+  const filteredHtml = appEl.innerHTML;
+  assert.match(filteredHtml, /class="se-hit"/);
+  assert.match(filteredHtml, /当前筛选命中 <b>\d+<\/b> \/ \d+ 起事件/);
+  assert.match(filteredHtml, /传播路径：境内发酵/);
+  assert.match(filteredHtml, /data-se-clear="path"/);
+  assert.match(filteredHtml, /class="se-hit-reset" data-se-reset>重置筛选<\/button>/);
+  api.seFilter.path = "all";
+
+  // Detail page renders 3-row structured brief (起因 / 态势 / 研判)
+  for (const item of data.items) {
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    assert.match(det, /class="se-brief"/, item.id + " has .se-brief");
+    assert.match(det, /<span class="se-brief-k">起因<\/span>/, item.id + " has 起因");
+    assert.match(det, /<span class="se-brief-k">态势<\/span>/, item.id + " has 态势");
+    assert.match(det, /<span class="se-brief-k">研判<\/span>/, item.id + " has 研判");
+    assert.match(det, /class="se-brief-row is-judge"/, item.id + " highlights 研判");
+  }
+});
+
+test("v2.7.0 update.json includes 6 static module fingerprints and preserves legacy top-level fields", () => {
+  const upd = JSON.parse(read("update.json"));
+  for (const k of ["revision", "updatedAt", "updatedLabel", "clueCount", "topId", "modules"]) {
+    assert.ok(Object.prototype.hasOwnProperty.call(upd, k), "update.json has " + k);
+  }
+  const expectedMods = ["risk_main", "overseas", "storm_eye", "impersonation", "topics", "industry"];
+  for (const m of expectedMods) {
+    const entry = upd.modules[m];
+    assert.ok(entry && typeof entry === "object", "modules." + m + " exists");
+    assert.equal(typeof entry.count, "number", "modules." + m + ".count is number");
+    assert.equal(typeof entry.latestId, "string", "modules." + m + ".latestId is string");
+    assert.match(entry.hash, /^[0-9a-f]{16}$/, "modules." + m + ".hash is 16-hex");
+  }
+  assert.equal(upd.modules.storm_eye.count, JSON.parse(read("src/storm-eye.json")).items.length);
+  assert.equal(upd.modules.impersonation.count, JSON.parse(read("src/impersonation.json")).length);
+});
+
+test("v2.7.0 multi-module update popup diffs per module, skips style-only rebuilds, and merges dynamic modules", () => {
+  const built = read("index.html");
+  assert.match(built, /window\.__UPDATE_BASE__\s*=\s*\{/);
+  assert.match(built, /站内内容有新更新/);
+  assert.match(built, /刷新查看最新/);
+  assert.match(built, /setInterval\(checkUpdate, 60 \* 1000\)/);
+
+  const start = built.indexOf("(function setupUpdateNotice()");
+  const end = built.indexOf("})();", start);
+  assert.ok(start > 0 && end > start, "setupUpdateNotice slice found");
+  const slice = built.slice(start, end + 5);
+
+  const noticeEl = {
+    classes: new Set(),
+    attrs: {},
+    classList: {
+      add(c) { noticeEl.classes.add(c); },
+      remove(c) { noticeEl.classes.delete(c); },
+      contains(c) { return noticeEl.classes.has(c); }
+    },
+    setAttribute(k, v) { noticeEl.attrs[k] = v; }
+  };
+  const listEl = { innerHTML: "", addEventListener() {} };
+  const timeEl = { textContent: "" };
+  const noopEl = { hidden: false, addEventListener() {} };
+  const els = {
+    "update-notice": noticeEl,
+    "update-list": listEl,
+    "update-time": timeEl,
+    "update-close": noopEl,
+    "update-reload": noopEl,
+    "update-later": noopEl,
+    "notify-opt": noopEl,
+  };
+  const upd = JSON.parse(read("update.json"));
+  const win = {
+    __UPDATE_BASE__: { revision: upd.revision, modules: upd.modules }
+  };
+  const ctx = vm.createContext({
+    window: win,
+    document: {
+      hidden: false,
+      getElementById(id) { return els[id] || null; },
+      addEventListener() {}
+    },
+    location: { href: "https://ego0707-sys.github.io/janus/", hash: "", replace() {} },
+    URL,
+    UPDATE_NOTICE_ENABLED: true,
+    META: { revision: upd.revision },
+    esc(s) { return String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m])); },
+    fetch: async () => ({ ok: false }),
+    setInterval: () => 1,
+    isSteadyLoggedIn: () => false,
+    steadyState: { uid: "" },
+    writeSteadyBaseline() {},
+    writeExpBaseline() {},
+    setCatalogPath() {},
+    loadSteadyList() {},
+    render() {},
+    catalogPath: "risk_main",
+    MOD_STEADY: "steady_good"
+  });
+  vm.runInContext(slice, ctx);
+
+  // 1) Style-only rebuild (identical module hashes) triggers zero popup
+  const none = win.__applyUpdateManifest(upd);
+  assert.equal(none.length, 0);
+  assert.equal(noticeEl.classList.contains("is-visible"), false);
+
+  // 2) Multi-module static update (storm_eye +2, risk_main +1, impersonation +3)
+  const next = JSON.parse(JSON.stringify(upd));
+  next.modules.storm_eye = { count: upd.modules.storm_eye.count + 2, latestId: "WB-010", hash: "1111111111111111" };
+  next.modules.risk_main = { count: upd.modules.risk_main.count + 1, latestId: "IR-042", hash: "2222222222222222" };
+  next.modules.impersonation = { count: upd.modules.impersonation.count + 3, latestId: "IMP-068", hash: "3333333333333333" };
+  const changed = win.__applyUpdateManifest(next);
+  assert.deepEqual(Array.from(changed, (x) => x.key), ["storm_eye", "risk_main", "impersonation"]);
+  assert.equal(noticeEl.classList.contains("is-visible"), true);
+  assert.match(listEl.innerHTML, /href="#storm-eye"[\s\S]*风暴眼[\s\S]*新增 <b>2<\/b> 起事件[\s\S]*WB-010/);
+  assert.match(listEl.innerHTML, /href="\?module=risk_main"[\s\S]*风险主库[\s\S]*新增 <b>1<\/b> 组线索[\s\S]*IR-042/);
+  assert.match(listEl.innerHTML, /href="#impersonation"[\s\S]*仿冒专区[\s\S]*新增 <b>3<\/b> 个账号[\s\S]*IMP-068/);
+
+  // 3) Dynamic logged-in modules (steady_good + experience) merge into the same popup
+  win.__reportDynamicModuleUpdate("steady_good", { count: 12, prevCount: 10, latestId: "SG-012", meta: { updatedAtMs: 200 } });
+  win.__reportDynamicModuleUpdate("experience", { count: 14, prevCount: 13, latestId: "", meta: { fingerprint: "14:x" } });
+  assert.match(listEl.innerHTML, /稳中向好[\s\S]*新增 <b>2<\/b> 条线索[\s\S]*SG-012/);
+  assert.match(listEl.innerHTML, /href="#methods"[\s\S]*经验分享[\s\S]*新增 <b>1<\/b> 篇内容/);
 });

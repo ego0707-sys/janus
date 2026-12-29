@@ -40,7 +40,8 @@ test("v2.4.0 integrates steadySeedsApi list/meta and keeps NOTIFICATIONS_ENABLED
     assert.match(html, /const NOTIFICATIONS_ENABLED = false;/, name + ": notifications remain disabled");
     assert.match(html, /callFn\("steadySeedsApi",\s*\{\s*action:\s*"list"\s*\}\)/, name + ": steadySeedsApi list call");
     assert.match(html, /callFn\("steadySeedsApi",\s*\{\s*action:\s*"meta"\s*\}\)/, name + ": steadySeedsApi meta poll");
-    assert.match(html, /【稳中向好】有新线索更新/, name + ": site update notice copy");
+    assert.match(html, /站内内容有新更新/, name + ": site update notice copy");
+  assert.match(html, /steady_good:\s*\{\s*label:\s*"稳中向好"/, name + ": steady_good registered in unified update popup");
     assert.match(html, /window\.openLightboxGallery/, name + ": reuses site gallery lightbox");
   }
 });

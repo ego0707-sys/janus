@@ -1752,6 +1752,116 @@ def apply_frozen_update(meta: dict, clues: list, computed_revision: str) -> tupl
     return frozen["revision"], frozen["updatedLabel"]
 
 
+def _short_hash(obj) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _extract_js_array_literal(text: str, var_name: str) -> str:
+    marker = f"const {var_name} ="
+    pos = text.find(marker)
+    if pos < 0:
+        return "[]"
+    start = text.find("[", pos + len(marker))
+    if start < 0:
+        return "[]"
+    depth = 0
+    in_str = None
+    esc = False
+    for idx in range(start, len(text)):
+        ch = text[idx]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == in_str:
+                in_str = None
+        else:
+            if ch in ('"', "'", "`"):
+                in_str = ch
+            elif ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    return text[start:idx + 1]
+    return "[]"
+
+
+def _highest_prefixed_id(items: list, prefix: str) -> str:
+    best_num = -1
+    best_id = ""
+    pat = re.compile(rf"^{re.escape(prefix)}-(\d+)$", re.I)
+    for it in items:
+        cid = str((it or {}).get("id") or "").strip()
+        m = pat.match(cid)
+        if m:
+            n = int(m.group(1))
+            if n > best_num:
+                best_num = n
+                best_id = cid
+    if best_id:
+        return best_id
+    return str((items[0] or {}).get("id") or "").strip() if items else ""
+
+
+def compute_module_fingerprints(
+    public_clues: list,
+    storm_eye: dict | None,
+    impersonation: list | None,
+    template_text: str,
+) -> dict:
+    risk_main_items = [c for c in public_clues if c.get("module") == MODULE_RISK_MAIN]
+    overseas_items = [c for c in public_clues if c.get("module") == MODULE_OVERSEAS]
+    se_items = list((storm_eye or {}).get("items") or [])
+    imp_items = list(impersonation or [])
+
+    topics_lit = _extract_js_array_literal(template_text, "TOPICS")
+    try:
+        topics_data = json.loads(topics_lit)
+    except Exception:
+        topics_data = []
+    topics_feed_count = sum(len((t or {}).get("feeds") or []) for t in topics_data)
+
+    industry_lit = _extract_js_array_literal(template_text, "INDUSTRY_ITEMS")
+    industry_titles = re.findall(r'\btitle\s*:\s*"((?:\\.|[^"\\])*)"', industry_lit)
+    industry_norm = re.sub(r"\s+", " ", industry_lit).strip()
+
+    return {
+        "risk_main": {
+            "count": len(risk_main_items),
+            "latestId": risk_main_items[0]["id"] if risk_main_items else "",
+            "hash": _short_hash(risk_main_items),
+        },
+        "overseas": {
+            "count": len(overseas_items),
+            "latestId": overseas_items[0]["id"] if overseas_items else "",
+            "hash": _short_hash(overseas_items),
+        },
+        "storm_eye": {
+            "count": len(se_items),
+            "latestId": _highest_prefixed_id(se_items, "WB"),
+            "hash": _short_hash(se_items),
+        },
+        "impersonation": {
+            "count": len(imp_items),
+            "latestId": _highest_prefixed_id(imp_items, "IMP"),
+            "hash": _short_hash(imp_items),
+        },
+        "topics": {
+            "count": topics_feed_count,
+            "latestId": "",
+            "hash": _short_hash(topics_data if topics_data else topics_lit),
+        },
+        "industry": {
+            "count": len(industry_titles),
+            "latestId": "",
+            "hash": _short_hash(industry_norm),
+        },
+    }
+
+
 def main():
     raw_data = json.loads(RAW.read_text(encoding="utf-8"))
     raw_clues = raw_data["clues"]
@@ -2316,17 +2426,36 @@ def main():
     html = html.replace("__PLATFORMS__", json.dumps(platforms, ensure_ascii=False))
     html = html.replace("__META__", json.dumps(public_meta, ensure_ascii=False))
     impersonation_path = ROOT / "impersonation.json"
-    if "__IMPERSONATION__" in html:
-        if not impersonation_path.exists():
-            raise SystemExit("src/impersonation.json 缺失")
+    impersonation = None
+    if impersonation_path.exists():
         impersonation = json.loads(impersonation_path.read_text(encoding="utf-8"))
+    if "__IMPERSONATION__" in html:
+        if impersonation is None:
+            raise SystemExit("src/impersonation.json 缺失")
         html = html.replace("__IMPERSONATION__", json.dumps(impersonation, ensure_ascii=False))
     storm_eye_path = ROOT / "storm-eye.json"
-    if "__STORM_EYE__" in html:
-        if not storm_eye_path.exists():
-            raise SystemExit("src/storm-eye.json 缺失")
+    storm_eye = None
+    if storm_eye_path.exists():
         storm_eye = json.loads(storm_eye_path.read_text(encoding="utf-8"))
+    if "__STORM_EYE__" in html:
+        if storm_eye is None:
+            raise SystemExit("src/storm-eye.json 缺失")
         html = html.replace("__STORM_EYE__", json.dumps(storm_eye, ensure_ascii=False))
+    computed_modules = compute_module_fingerprints(
+        public_clues, storm_eye, impersonation, TEMPLATE.read_text(encoding="utf-8")
+    )
+    manifest_modules = computed_modules
+    if keep_update_requested():
+        frozen_manifest_path = SITE / "update.json"
+        if frozen_manifest_path.exists():
+            frozen_manifest = json.loads(frozen_manifest_path.read_text(encoding="utf-8"))
+            if isinstance(frozen_manifest.get("modules"), dict) and frozen_manifest["modules"]:
+                manifest_modules = frozen_manifest["modules"]
+    if "__UPDATE_BASE_JSON__" in html:
+        html = html.replace(
+            "__UPDATE_BASE_JSON__",
+            json.dumps({"revision": revision, "modules": manifest_modules}, ensure_ascii=False),
+        )
     if "__SITE_VERSION__" not in html:
         raise SystemExit("src/template.html 中未找到页脚版本号占位符 __SITE_VERSION__")
     html = html.replace("__SITE_VERSION__", read_site_version())
@@ -2371,11 +2500,11 @@ def main():
     leftover = [t for t in (
         "__SEAL_URI__",
         "__CLOUDBASE_CONFIG__",
-        "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__", "__SITE_VERSION__",
+        "__IMAGES__", "__CLUES__", "__PLATFORMS__", "__META__", "__SITE_VERSION__", "__UPDATE_BASE_JSON__",
     ) if t in html]
     if leftover:
         raise SystemExit(f"unreplaced placeholders: {leftover}")
-    if "<strong>发现新线索</strong>" not in html or "刷新页面即可看到新内容" not in html:
+    if "站内内容有新更新" not in html or "刷新查看最新" not in html:
         raise SystemExit("页内更新提示文案被改掉了")
     if "setInterval(checkUpdate, 60 * 1000)" not in html:
         raise SystemExit("页内更新检查必须仍是 60 秒")
@@ -2471,6 +2600,7 @@ def main():
         "updatedLabel": updated_label,
         "clueCount": len(clues),
         "topId": clues[0]["id"] if clues else "",
+        "modules": manifest_modules,
     }
     manifest_path = SITE / "update.json"
     manifest_path.write_text(
