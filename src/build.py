@@ -2321,6 +2321,12 @@ def main():
             raise SystemExit("src/impersonation.json 缺失")
         impersonation = json.loads(impersonation_path.read_text(encoding="utf-8"))
         html = html.replace("__IMPERSONATION__", json.dumps(impersonation, ensure_ascii=False))
+    storm_eye_path = ROOT / "storm-eye.json"
+    if "__STORM_EYE__" in html:
+        if not storm_eye_path.exists():
+            raise SystemExit("src/storm-eye.json 缺失")
+        storm_eye = json.loads(storm_eye_path.read_text(encoding="utf-8"))
+        html = html.replace("__STORM_EYE__", json.dumps(storm_eye, ensure_ascii=False))
     if "__SITE_VERSION__" not in html:
         raise SystemExit("src/template.html 中未找到页脚版本号占位符 __SITE_VERSION__")
     html = html.replace("__SITE_VERSION__", read_site_version())
