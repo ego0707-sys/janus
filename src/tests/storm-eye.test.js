@@ -798,7 +798,7 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
   }
   const wb009 = data.items.find((x) => x.id === "WB-009");
   assert.deepEqual((wb009.doxxing_samples || []).map((s) => s.url), [
-    "https://x.com/GeenShuu/status/2137472405354565668",
+    "https://x.com/Moon1ightSt/status/2137471256954106044",
     "https://x.com/willsinginH/status/2137568398364246392",
   ]);
   const wb009Images = ["media/storm-eye/wb-009-doxx-1.png", "media/storm-eye/wb-009-doxx-2.png"];
