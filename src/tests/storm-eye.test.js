@@ -337,6 +337,16 @@ test("v2.9.0 storm-eye timeline link platform must match the link URL host", () 
         const where = item.id + " timeline[" + ni + "].links[" + idx + "]";
         const platform = String((link && link.platform) || "").trim();
         const url = String((link && link.url) || "").trim();
+        if (link && !Object.prototype.hasOwnProperty.call(link, "url") && link.sampleId) {
+          if (!platform) problems.push(where + ": platform missing");
+          if (!Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform) && !Object.prototype.hasOwnProperty.call(mediaHosts, platform)) {
+            problems.push(where + ": unknown platform " + platform);
+          }
+          if (typeof link.sampleId !== "string" || !link.sampleId.startsWith(item.id + "-")) {
+            problems.push(where + ": invalid protected sampleId");
+          }
+          return;
+        }
         if (!/^https:\/\/[^/?#\s]+/i.test(url)) problems.push(where + ": url must be https: " + url);
         const host = seHostOf(url);
         if (!platform) problems.push(where + ": platform missing");
@@ -593,21 +603,25 @@ function seDoxxingProblems(items) {
         return;
       }
       const url = String(s.url || "").trim();
-      if (!/^https?:\/\/[^/?#\s]+/i.test(url)) problems.push(where + ": url must be http(s): " + url);
+      const protectedSample = s.sampleId !== undefined;
+      if (protectedSample) {
+        if (typeof s.sampleId !== "string" || !s.sampleId.startsWith(item.id + "-") || !/^\d+$/.test(s.sampleId.slice(item.id.length + 1))) problems.push(where + ": invalid sampleId");
+        if (Object.prototype.hasOwnProperty.call(s, "url")) problems.push(where + ": protected sample must not contain public url");
+      } else if (!/^https?:\/\/[^/?#\s]+/i.test(url)) problems.push(where + ": url must be http(s): " + url);
       const host = seHostOf(url);
       const platform = String(s.platform || "").trim();
       if (!platform) problems.push(where + ": platform missing");
       const social = Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform);
       const media = Object.prototype.hasOwnProperty.call(SE_MEDIA_HOSTS, platform);
       if (platform && !social && !media) problems.push(where + ": unknown platform " + platform);
-      if (social && !seHostMatches(host, SE_SOCIAL_HOSTS[platform])) {
+      if (!protectedSample && social && !seHostMatches(host, SE_SOCIAL_HOSTS[platform])) {
         problems.push(where + ": platform " + platform + " does not match host " + (host || "(missing)"));
       }
-      if (media && !seHostMatches(host, SE_MEDIA_HOSTS[platform])) {
+      if (!protectedSample && media && !seHostMatches(host, SE_MEDIA_HOSTS[platform])) {
         problems.push(where + ": platform " + platform + " does not match host " + (host || "(missing)"));
       }
       const hostPlatform = seSocialPlatformForHost(host) || seMediaPlatformForHost(host);
-      if ((social || media) && hostPlatform !== platform) {
+      if (!protectedSample && (social || media) && hostPlatform !== platform) {
         problems.push(where + ": host " + host + " belongs to " + (hostPlatform || "(unknown)") + " but platform is " + platform);
       }
       const fields = s.leaked_fields;
@@ -797,10 +811,10 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
     }
   }
   const wb009 = data.items.find((x) => x.id === "WB-009");
-  assert.deepEqual((wb009.doxxing_samples || []).map((s) => s.url), [
-    "https://x.com/Moon1ightSt/status/2137471256954106044",
-    "https://x.com/willsinginH/status/2137568398364246392",
-  ]);
+  assert.deepEqual((wb009.doxxing_samples || []).map((s) => s.sampleId), ["WB-009-1", "WB-009-2"]);
+  for (const sample of wb009.doxxing_samples) {
+    assert.equal(Object.prototype.hasOwnProperty.call(sample, "url"), false);
+  }
   const wb009Images = ["media/storm-eye/wb-009-doxx-1.png", "media/storm-eye/wb-009-doxx-2.png"];
   assert.deepEqual(wb009.doxxing_samples.map((s) => s.image), wb009Images);
   for (const image of wb009Images) {
@@ -835,9 +849,14 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
   ctx.window.STORM_EYE_DATA = data;
   api.renderStormEyeDetail("WB-009");
   assert.equal(det.includes("se-dox-sum"), false, "long note is not rendered");
-  assert.match(det, /https:\/\/x\.com\/GeenShuu\/status\/2137472405354565668/);
-  assert.match(det, /https:\/\/x\.com\/willsinginH\/status\/2137568398364246392/);
-  assert.match(det, /打开开源原链 ↗/);
+  assert.match(det, /data-se-dox-sample="WB-009-TL-2"/);
+  assert.match(det, /<button type="button" class="se-tl-link" data-se-dox-login/);
+  const doxAt = det.indexOf('<section class="blk se-dox">');
+  const doxSection = det.slice(doxAt, det.indexOf("</section>", doxAt));
+  assert.ok(doxAt >= 0);
+  assert.equal(doxSection.includes("<a "), false, "logged-out samples expose no original links");
+  assert.equal((doxSection.match(/登录后查看原链/g) || []).length, 2);
+  assert.equal(doxSection.includes("打开开源原链 ↗"), false);
 
   api.seFilter.time = "custom";
   api.seFilter.customStart = "2026-12-28";

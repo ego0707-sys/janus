@@ -4748,6 +4748,9 @@
     .wb .se-dox-sum { margin: 0; font-size: 14.5px; line-height: 1.65; color: #292524; }
     .wb .se-dox-act { margin-top: auto; }
     .wb .se-dox-act .open { display: inline-flex; }
+    .wb .se-dox-act button.open { margin: 0; gap: 6px; font-family: inherit; line-height: 1; cursor: pointer; }
+    .wb .se-dox-act button.open:focus-visible { outline: 2px solid #991B1B; outline-offset: 2px; }
+    .wb .se-dox-act button.open:disabled { cursor: default; opacity: .7; background: #FBF9F4; }
     @media (max-width: 900px) {
       .wb .se-dox-grid { grid-template-columns: 1fr; }
     }
@@ -5258,6 +5261,26 @@
       text-decoration: none;
       max-width: 100%;
     }
+    .a-tl .se-tl-protected { display: contents; }
+    .a-tl button.se-tl-link {
+      margin: 0;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      flex-wrap: wrap;
+    }
+    .a-tl button.se-tl-link:focus-visible { outline: 2px solid #991B1B; outline-offset: 2px; }
+    .a-tl button.se-tl-link:disabled { cursor: default; opacity: .7; }
+    .a-tl .se-tl-link .se-tl-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 2px;
+      padding-left: 8px;
+      border-left: 1px solid #DDD6C8;
+      color: #57534E;
+    }
+    .a-tl .se-tl-link .se-tl-status svg { display: block; flex: 0 0 auto; }
     .a-tl .se-tl-link:hover {
       border-color: #B7AFA3;
       background: #F4F0E8;
@@ -8964,6 +8987,166 @@
       return chars.slice(0, chars.length - n).join("") + chars.slice(chars.length - n).join("\u2060");
     }
 
+    // 【开盒样本】受控原链：仅登录后从云函数获取，只缓存在当前页面内存中。
+    const seDoxLinkCache = new Map();
+    const SE_DOX_RETURN_KEY = "janus_post_login_storm_eye";
+    let seDoxLinkGeneration = 0;
+    let seDoxLinkUid = "";
+    let seDoxLoggingOut = false;
+
+    function seDoxUserId() {
+      try {
+        if (seDoxLoggingOut) return "";
+        return typeof currentUser !== "undefined" && currentUser && !currentUser.anonymous ? String(currentUser.uid || "") : "";
+      } catch (err) {
+        return "";
+      }
+    }
+
+    function seDoxSafeUrl(value) {
+      const url = typeof value === "string" ? value.trim() : "";
+      return /^https?:\/\//i.test(url) ? url : "";
+    }
+
+    function seDoxOpenHtml(href) {
+      return '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开开源原链 ↗</a>';
+    }
+
+    function seDoxProtectedHtml(eventId, sampleId) {
+      const uid = seDoxUserId();
+      if (!uid) {
+        return '<button type="button" class="open" data-se-dox-login>' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>' +
+            '登录后查看原链</button>';
+      }
+      const entry = seDoxLinkUid === uid ? seDoxLinkCache.get(String(eventId)) : null;
+      if (entry && entry.status === "ready") {
+        const href = entry.links.get(String(sampleId));
+        if (href) return seDoxOpenHtml(href);
+      }
+      if (entry && (entry.status === "error" || entry.status === "ready")) {
+        return '<button type="button" class="open" data-se-dox-retry="' + esc(eventId) + '">原链加载失败，点击重试</button>';
+      }
+      return '<button type="button" class="open" disabled aria-live="polite">加载原链中…</button>';
+    }
+
+    function seRefreshDoxLinks(onlyEvent) {
+      if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+      document.querySelectorAll("[data-se-dox-sample]").forEach((slot) => {
+        const eventId = slot.getAttribute("data-se-dox-event") || "";
+        if (onlyEvent && eventId !== String(onlyEvent)) return;
+        const sampleId = slot.getAttribute("data-se-dox-sample") || "";
+        const timelineLink = slot.getAttribute("data-se-tl-link");
+        const html = timelineLink
+          ? seTimelineProtectedHtml(eventId, sampleId, JSON.parse(timelineLink))
+          : seDoxProtectedHtml(eventId, sampleId);
+        if (slot.innerHTML !== html) slot.innerHTML = html;
+      });
+    }
+
+    function seClearDoxLinks() {
+      seDoxLinkGeneration += 1;
+      seDoxLinkCache.clear();
+      seDoxLinkUid = "";
+    }
+
+    async function seLoadDoxLinks(eventId, retry) {
+      eventId = String(eventId || "");
+      const uid = seDoxUserId();
+      if (!eventId || !uid) return;
+      if (seDoxLinkUid !== uid) {
+        seClearDoxLinks();
+        seDoxLinkUid = uid;
+      }
+      const prev = seDoxLinkCache.get(eventId);
+      if (prev && (prev.status === "loading" || !retry)) return;
+      const entry = { status: "loading", links: new Map() };
+      const generation = seDoxLinkGeneration;
+      seDoxLinkCache.set(eventId, entry);
+      seRefreshDoxLinks(eventId);
+      const current = () => generation === seDoxLinkGeneration &&
+        seDoxLinkCache.get(eventId) === entry && seDoxUserId() === uid;
+      try {
+        const result = await callFn("steadySeedsApi", { action: "stormEyeLinks", eventId: eventId });
+        if (!current()) return;
+        if (!result || result.ok !== true || !result.links || typeof result.links !== "object" || Array.isArray(result.links)) {
+          throw new Error("fn");
+        }
+        for (const [sampleId, value] of Object.entries(result.links)) {
+          const url = seDoxSafeUrl(value);
+          if (url) entry.links.set(sampleId, url);
+        }
+        entry.status = "ready";
+      } catch (err) {
+        if (!current()) return;
+        entry.links.clear();
+        entry.status = "error";
+      }
+      seRefreshDoxLinks(eventId);
+    }
+
+    function seSyncVisibleDoxLinks() {
+      if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+      seRefreshDoxLinks();
+      if (!seDoxUserId()) return;
+      const events = new Set();
+      document.querySelectorAll("[data-se-dox-sample]").forEach((slot) => {
+        const eventId = slot.getAttribute("data-se-dox-event");
+        if (eventId) events.add(eventId);
+      });
+      events.forEach((eventId) => { seLoadDoxLinks(eventId, false); });
+    }
+
+    function seDoxAuthChanged(user) {
+      const uid = user && !user.anonymous ? String(user.uid || "") : "";
+      if (!uid || seDoxLinkUid !== uid) {
+        seClearDoxLinks();
+        seDoxLinkUid = uid;
+      }
+      seSyncVisibleDoxLinks();
+    }
+
+    function seRememberDoxLoginReturn() {
+      try {
+        sessionStorage.removeItem(SE_DOX_RETURN_KEY);
+        if (typeof document.querySelector === "function" &&
+            document.querySelector("[data-se-dox-sample]") &&
+            /^#storm-eye\/WB-\d+$/.test(location.hash)) {
+          sessionStorage.setItem(SE_DOX_RETURN_KEY, location.hash);
+        }
+      } catch (err) {}
+    }
+
+    function seRestoreDoxLoginReturn() {
+      try {
+        const hash = sessionStorage.getItem(SE_DOX_RETURN_KEY);
+        if (!hash) return;
+        sessionStorage.removeItem(SE_DOX_RETURN_KEY);
+        if (!/^#storm-eye\/WB-\d+$/.test(hash)) return;
+        if (location.hash && location.hash !== "#") return;
+        history.replaceState(history.state, "", location.pathname + location.search + hash);
+        render();
+        const section = document.querySelector(".se-dox");
+        if (section && typeof section.scrollIntoView === "function") section.scrollIntoView({ block: "start" });
+      } catch (err) {}
+    }
+
+    document.addEventListener("click", function (e) {
+      const target = e.target && typeof e.target.closest === "function" ? e.target : null;
+      if (!target) return;
+      if (target.closest("[data-se-dox-login]")) {
+        e.preventDefault();
+        if (seDoxUserId()) seSyncVisibleDoxLinks();
+        else openLogin();
+        return;
+      }
+      const retry = target.closest("[data-se-dox-retry]");
+      if (retry) {
+        e.preventDefault();
+        seLoadDoxLinks(retry.getAttribute("data-se-dox-retry"), true);
+      }
+    });
+
     function seDoxxingHtml(item) {
       const list = seDoxxingSamples(item);
       if (!list.length) return "";
@@ -8982,15 +9165,19 @@
               "</button>"
             : "";
           const when = String(s.found_at || s.foundAt || s.date || "").trim();
+          const sampleId = String(s.sampleId || "").trim();
           const linkHtml = href
-            ? '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开开源原链 ↗</a>'
-            : "";
+            ? '<div class="se-dox-act">' + seDoxOpenHtml(href) + "</div>"
+            : sampleId && !rawUrl
+              ? '<div class="se-dox-act" data-se-dox-event="' + esc(item.id) + '" data-se-dox-sample="' + esc(sampleId) + '">' +
+                  seDoxProtectedHtml(item.id, sampleId) + "</div>"
+              : "";
           return '<article class="se-dox-card' + (img ? "" : " is-noshot") + '">' +
             shot +
             '<div class="se-dox-meta">' +
               '<div class="se-dox-top"><span class="pcap">' + sourceHtml + '</span>' + (when ? '<span class="se-dox-time">' + esc(when) + "</span>" : "") + "</div>" +
               (fields ? '<div class="se-dox-fields">' + fields + "</div>" : "") +
-              (linkHtml ? '<div class="se-dox-act">' + linkHtml + "</div>" : "") +
+              linkHtml +
             "</div>" +
           "</article>";
         }).join("") +
@@ -9020,20 +9207,64 @@
       return label;
     }
 
-    function seTimelineLinksHtml(node) {
-      const links = Array.isArray(node && node.links) ? node.links.filter((l) => l && /^https?:\/\//i.test(String(l.url || "").trim())) : [];
+    function seTimelineSource(l) {
+      const platform = String(l.platform || "").trim();
+      const social = !platform || seIsSocialPlatform(platform);
+      const mark = platform ? (social ? sePlatOne(platform) : seMediaMark(platform)) : "";
+      const caption = seTimelineLinkCaption(l, social);
+      return {
+        html: mark + (caption ? '<span class="se-tl-txt">' + esc(caption) + "</span>" : ""),
+        title: String(l.label || platform || "").trim()
+      };
+    }
+
+    function seTimelineAnchorHtml(href, source) {
+      return '<a class="se-tl-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (source.title ? ' title="' + esc(source.title) + '"' : "") + ">" +
+        source.html + '<span class="se-tl-go" aria-hidden="true">↗</span></a>';
+    }
+
+    function seTimelineProtectedHtml(eventId, sampleId, link) {
+      const source = seTimelineSource(link);
+      let action = "disabled";
+      let status = "加载原链中…";
+      const uid = seDoxUserId();
+      if (!uid) {
+        action = "data-se-dox-login";
+        status = "登录后查看原链";
+      } else {
+        const entry = seDoxLinkUid === uid ? seDoxLinkCache.get(String(eventId)) : null;
+        if (entry && entry.status === "ready") {
+          const href = seDoxSafeUrl(entry.links.get(String(sampleId)));
+          if (href) return seTimelineAnchorHtml(telegramPreviewUrl(href), source);
+        }
+        if (entry && (entry.status === "error" || entry.status === "ready")) {
+          action = 'data-se-dox-retry="' + esc(eventId) + '"';
+          status = "原链加载失败，点击重试";
+        }
+      }
+      const lock = !uid
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>'
+        : "";
+      const title = source.title ? source.title + "：" + status : status;
+      return '<button type="button" class="se-tl-link" ' + action + ' title="' + esc(title) + '">' +
+        source.html + '<span class="se-tl-status">' + lock + esc(status) + "</span></button>";
+    }
+
+    function seTimelineLinksHtml(node, eventId) {
+      const links = Array.isArray(node && node.links) ? node.links.filter((l) => l && (
+        /^https?:\/\//i.test(String(l.url || "").trim()) ||
+        (!String(l.url || "").trim() && String(l.sampleId || "").trim() && eventId)
+      )) : [];
       if (!links.length) return "";
       return '<div class="se-tl-links">' + links.map((l) => {
         const rawUrl = String(l.url || "").trim();
-        const href = telegramPreviewUrl(rawUrl);
-        const platform = String(l.platform || "").trim();
-        const social = !platform || seIsSocialPlatform(platform);
-        const mark = platform ? (social ? sePlatOne(platform) : seMediaMark(platform)) : "";
-        const caption = seTimelineLinkCaption(l, social);
-        const capHtml = caption ? '<span class="se-tl-txt">' + esc(caption) + "</span>" : "";
-        const title = String(l.label || platform || "").trim();
-        return '<a class="se-tl-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (title ? ' title="' + esc(title) + '"' : "") + ">" +
-          mark + capHtml + '<span class="se-tl-go" aria-hidden="true">↗</span></a>';
+        if (!rawUrl) {
+          const sampleId = String(l.sampleId || "").trim();
+          const link = { platform: String(l.platform || ""), label: String(l.label || "") };
+          return '<span class="se-tl-protected" data-se-dox-event="' + esc(eventId) + '" data-se-dox-sample="' + esc(sampleId) + '" data-se-tl-link="' + esc(JSON.stringify(link)) + '">' +
+            seTimelineProtectedHtml(eventId, sampleId, link) + "</span>";
+        }
+        return seTimelineAnchorHtml(telegramPreviewUrl(rawUrl), seTimelineSource(l));
       }).join("") + "</div>";
     }
 
@@ -9406,7 +9637,7 @@
                   (n.tag ? '<span class="role">' + esc(n.tag) + "</span>" : "") +
                 "</div>" +
                 "<p>" + decorateText(n.detail || "") + "</p>" +
-                seTimelineLinksHtml(n) +
+                seTimelineLinksHtml(n, d.id) +
               "</div>"
             ).join("") +
           "</div></section>"
@@ -9453,6 +9684,10 @@
       syncOverlays();
       if (window.__alignPlatformMarks) window.__alignPlatformMarks();
       window.scrollTo(0, 0);
+      if (seDoxxingSamples(d).some((sample) => sample.sampleId && !String(sample.url || "").trim()) ||
+          tl.some((n) => Array.isArray(n && n.links) && n.links.some((l) => l && l.sampleId && !String(l.url || "").trim()))) {
+        seSyncVisibleDoxLinks();
+      }
     }
 
     function renderStormEye(parts) {
@@ -10684,6 +10919,9 @@
       if (!user || user.anonymous) {
         profileUid = "";
         currentUser = null;
+        seDoxLoggingOut = false;
+        seClearDoxLinks();
+        seRefreshDoxLinks();
         stopNotices();
         resetSteadyState(false);
         inboxOpen = false;
@@ -10700,6 +10938,9 @@
       } catch (err) {}
       if (profileUid === user.uid && (unsubNotices || !NOTIFICATIONS_ENABLED)) {
         currentUser = user;
+        seDoxLoggingOut = false;
+        seRestoreDoxLoginReturn();
+        seDoxAuthChanged(user);
         steadyState.unauthorized = false;
         if (wantSteady && catalogPath !== MOD_STEADY && !location.hash) setCatalogPath(MOD_STEADY);
         else if (catalogPath === MOD_STEADY && !steadyState.loaded && !steadyState.loading) loadSteadyList(true);
@@ -10708,6 +10949,9 @@
       }
       profileUid = user.uid;
       currentUser = user;
+      seDoxLoggingOut = false;
+      seRestoreDoxLoginReturn();
+      seDoxAuthChanged(user);
       steadyState.unauthorized = false;
       startSteadyPolling(user.uid);
       if (expandPath()) renderExpand();
@@ -10858,6 +11102,7 @@
           return;
         }
         const redirectTo = oauthReturnUrl();
+        seRememberDoxLoginReturn();
         const { data, error } = await auth.signInWithOAuth({
           provider: "google",
           options: {
@@ -10878,6 +11123,11 @@
     }
 
     async function logout() {
+      // 立即移除受控原链，不等待云端退出完成。
+      seDoxLoggingOut = true;
+      seClearDoxLinks();
+      seRefreshDoxLinks();
+      try { sessionStorage.removeItem(SE_DOX_RETURN_KEY); } catch (err) {}
       expandUI.setUser("");
       inboxOpen = false;
       loginOpen = false;

@@ -575,21 +575,23 @@
       "doxxing_samples": [
         {
           "platform": "X",
-          "url": "https://x.com/Moon1ightSt/status/2137471256954106044",
+          "sampleId": "WB-009-1",
           "date": "2026-12-28",
           "leaked_fields": [
+            "大头证件照",
             "真实姓名",
-            "身份证号",
-            "籍贯",
+            "性别",
+            "民族",
             "出生日期",
-            "户籍地址"
+            "身份证号",
+            "户口地址"
           ],
-          "note": "16:50（北京时间）在X平台发布涉事司机个人信息查询截图，涉及真实姓名、身份证号、籍贯、出生日期及户籍地址。",
+          "note": "19:55（北京时间）在X平台出现涉事司机带大头证件照的个人人口信息卡片，涉及真实姓名、性别、民族、出生日期、身份证号及户口地址。",
           "image": "media/storm-eye/wb-009-doxx-1.png"
         },
         {
           "platform": "X",
-          "url": "https://x.com/willsinginH/status/2137568398364246392",
+          "sampleId": "WB-009-2",
           "date": "2026-12-28",
           "leaked_fields": [
             "病历/医疗隐私",
@@ -644,22 +646,22 @@
             {
               "platform": "X",
               "label": "X平台涉事司机隐私外泄帖",
-              "url": "https://x.com/Moon1ightSt/status/2137471256954106044"
+              "sampleId": "WB-009-TL-1"
             },
             {
               "platform": "X",
               "label": "X平台涉事司机及家属隐私外泄帖",
-              "url": "https://x.com/GeenShuu/status/2137472405354565668"
+              "sampleId": "WB-009-TL-2"
             },
             {
               "platform": "X",
               "label": "X平台高传播隐私外泄帖",
-              "url": "https://x.com/kaylyn_0x/status/2137481196485611787"
+              "sampleId": "WB-009-TL-3"
             },
             {
               "platform": "X",
               "label": "X平台涉事司机身份信息转发帖",
-              "url": "https://x.com/LUOXIANGF/status/2137561964398117215"
+              "sampleId": "WB-009-TL-4"
             }
           ]
         },
@@ -690,7 +692,7 @@
             {
               "platform": "X",
               "label": "X平台疑似病历外泄帖",
-              "url": "https://x.com/willsinginH/status/2137568398364246392"
+              "sampleId": "WB-009-2"
             }
           ]
         },
