@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "85d47f637215e733",
-  "updatedAt": "2026-12-29 22:08 北京时间",
-  "updatedLabel": "12月29日 22:08",
-  "clueCount": 885,
-  "topId": "IR-042",
+  "revision": "8735fe59041d172f",
+  "updatedAt": "2026-12-29 23:34 北京时间",
+  "updatedLabel": "12月29日 23:34",
+  "clueCount": 886,
+  "topId": "IR-043",
   "clues": [
+    {
+      "id": "IR-043",
+      "title": "抖音多账号以AI人物和正能量文案批量传播「苹果切片煮萝卜+绿豆」虚假降糖偏方并引流保健品",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "借合成画面编造虚假疗效，误导公众放弃规范治疗"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
     {
       "id": "IR-042",
       "title": "抖音多账号借反话标签与虚假免责水印在公共道路实拍炫耀电动车改装翘头飙车",
