@@ -801,7 +801,12 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
     "https://x.com/GeenShuu/status/2137472405354565668",
     "https://x.com/willsinginH/status/2137568398364246392",
   ]);
-  assert.equal((wb009.doxxing_samples || []).some((s) => s.image), false, "WB-009 has no placeholder image");
+  const wb009Images = ["media/storm-eye/wb-009-doxx-1.png", "media/storm-eye/wb-009-doxx-2.png"];
+  assert.deepEqual(wb009.doxxing_samples.map((s) => s.image), wb009Images);
+  for (const image of wb009Images) {
+    const bytes = fs.readFileSync(path.join(ROOT, image));
+    assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", image + " is a PNG");
+  }
 
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = data;
@@ -817,7 +822,18 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
   api.renderStormEyeDetail("WB-009");
   const det = appEl.innerHTML;
   assert.equal((det.match(/<article class="se-dox-card/g) || []).length, 2);
-  assert.equal((det.match(/se-dox-shot/g) || []).length, 0, "no image frame when sample has no image");
+  assert.equal((det.match(/class="se-dox-shot"/g) || []).length, 2, "WB-009 renders both redacted images");
+  for (const image of wb009Images) {
+    assert.ok(det.includes('data-se-dox-shot="' + image + '"'), image + " opens lightbox");
+    assert.ok(det.includes('<img src="' + image + '"'), image + " is displayed");
+  }
+  const noImageData = JSON.parse(JSON.stringify(data));
+  for (const sample of noImageData.items.find((x) => x.id === "WB-009").doxxing_samples) delete sample.image;
+  ctx.window.STORM_EYE_DATA = noImageData;
+  api.renderStormEyeDetail("WB-009");
+  assert.equal((appEl.innerHTML.match(/se-dox-shot/g) || []).length, 0, "no image frame when sample has no image");
+  ctx.window.STORM_EYE_DATA = data;
+  api.renderStormEyeDetail("WB-009");
   assert.equal(det.includes("se-dox-sum"), false, "long note is not rendered");
   assert.match(det, /https:\/\/x\.com\/GeenShuu\/status\/2137472405354565668/);
   assert.match(det, /https:\/\/x\.com\/willsinginH\/status\/2137568398364246392/);

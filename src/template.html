@@ -1400,7 +1400,7 @@
       color: #52565c;
       font-size: 13px;
       letter-spacing: 0.04em;
-      padding: 4px 10px 6px;
+      padding: 5px 10px;
       cursor: pointer;
       line-height: 1.3;
       border-bottom: 1px solid transparent;
@@ -1506,7 +1506,7 @@
         gap: 2px;
       }
       .time-filters-kicker { padding-bottom: 0; }
-      .time-filter { padding: 4px 8px 6px; }
+      .time-filter { padding: 5px 8px; }
     }
 
 
@@ -1561,7 +1561,7 @@
       letter-spacing: 0;
       color: #6f7379;
       margin-left: 10px;
-      vertical-align: middle;
+      vertical-align: baseline;
     }
     .path-tab.is-on .path-tab-count { color: #52565c; }
 
@@ -4155,8 +4155,7 @@
       height: 20px;
       margin-right: 7px;
       flex: none;
-      position: relative;
-      top: 0.5px;
+      position: static;
     }
     .steady-tab .path-tab-count {
       color: #B91C1C !important;
@@ -4605,7 +4604,7 @@
     .time-filters { align-items: flex-end !important; border-bottom: 1px solid rgba(92, 74, 62, 0.18); }
     .time-filters-kicker { font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0.16em !important; color: #8C8178 !important; padding-bottom: 9px !important; }
     .time-filters-opts { align-items: stretch !important; gap: 0 2px !important; }
-    .time-filter { position: relative; display: inline-flex !important; align-items: center !important; border-radius: 2px 2px 0 0 !important; border-bottom: 0 !important; padding: 5px 10px 7px !important; margin-bottom: -1px; }
+    .time-filter { position: relative; display: inline-flex !important; align-items: center !important; border-radius: 2px 2px 0 0 !important; border-bottom: 0 !important; padding: 6px 10px !important; margin-bottom: -1px; }
     .time-filter.is-on { background: rgba(139, 30, 30, 0.06) !important; border-bottom: 0 !important; color: #8B1E1E !important; }
     .time-filter.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #8B1E1E; border-radius: 0; }
     .time-filter .time-filter-count { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans', sans-serif !important; font-variant-numeric: tabular-nums; font-size: 11px !important; font-weight: 500 !important; line-height: 16px !important; letter-spacing: 0 !important; color: #7D746C !important; opacity: 1 !important; margin-left: 7px !important; padding: 0 4px; min-width: 16px; text-align: center; border: 1px solid rgba(92, 74, 62, 0.22); border-radius: 2px; background: rgba(255, 255, 255, 0.55); box-sizing: border-box; }
@@ -4614,7 +4613,7 @@
       .time-filters { align-items: stretch !important; }
       .time-filters-kicker { padding-bottom: 4px !important; }
       .time-filters-opts { align-self: flex-start; border-bottom: 0; }
-      .time-filter { padding: 5px 8px 7px !important; }
+      .time-filter { padding: 6px 8px !important; }
     }
 
     /* 线索目录平台筛选：紧接【发现时间】栏 */
@@ -5381,16 +5380,20 @@
       background: #FFFEFB;
     }
     .wb .se-dox-shot {
+      box-sizing: border-box;
       width: 100% !important;
       max-width: none !important;
-      aspect-ratio: 16 / 10;
-      background: #F3F0E9;
+      height: 480px;
+      aspect-ratio: auto;
+      padding: 8px;
+      background: #EEF0F2;
+      border-color: #D3D8DE;
     }
     .wb .se-dox-shot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center;
     }
     .wb .se-dox-meta { gap: 10px; }
     .wb .se-dox-top { justify-content: flex-start; }
@@ -5500,12 +5503,6 @@
       line-height: 1 !important;
     }
 
-    /* 计数小方框内数字光学下移，与左侧文字视觉中线对齐 */
-    .time-filter .time-filter-count,
-    .se-filters .time-filter .time-filter-count,
-    .platform-filter .platform-filter-count {
-      padding-top: 3px !important;
-    }
     /* 风暴眼顶部统计：与首页线索台账一致的紧凑眉栏 */
     .wb-a .a-stats.se-stats-compact {
       display: flex !important;
@@ -5579,8 +5576,6 @@
       color: #12141A;
     }
     .wb-a .a-stats.se-stats-compact .m.hot .v { color: #991B1B; }
-    .wb-a .a-stats.se-stats-compact .k { transform: translateY(-1px); }
-    .wb-a .a-stats.se-stats-compact .v { transform: translateY(1px); }
     @media (max-width: 480px) {
       .wb-a .a-stats.se-stats-compact { gap: 8px; }
       .wb-a .a-stats.se-stats-compact .k { font-size: 13px; letter-spacing: 0; }
@@ -5653,6 +5648,158 @@
       .se-panel-head .se-time { margin-left: 0; }
       .se-filters > .se-row,
       .se-filters > .se-hit { margin-left: 16px; margin-right: 16px; }
+    }
+
+
+    /* 筛选按钮与计数：上下对称，数字统一为等高无衬线 */
+    :is(.time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip,
+        .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf),
+    :is(.time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip,
+        .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf)
+      :is(.plat, .plat-name, .risk-filter-label) {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .time-filter,
+    .se-filters .time-filter,
+    .platform-filter,
+    .se-filters .platform-filter,
+    .risk-filter,
+    .risk-more-toggle,
+    .se-chip,
+    .se-filters .se-chip,
+    .imp-page .seg button,
+    .imp-page .status-pills button,
+    .imp-page .obj button,
+    .imp-page .pf {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px;
+      line-height: 1 !important;
+    }
+    .risk-filters.risk-expanded .risk-filter,
+    .risk-filters.risk-expanded .risk-more-toggle {
+      display: flex !important;
+      justify-content: space-between;
+    }
+    :is(.time-filter, .se-filters .time-filter) {
+      box-sizing: border-box;
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      border-bottom: 0 !important;
+    }
+    @media (min-width: 801px) {
+      .time-filters { align-items: center !important; }
+    }
+    .time-filters-opts,
+    .se-filters .time-filters-opts {
+      align-items: stretch !important;
+    }
+    .time-filters-kicker {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      line-height: 1;
+    }
+
+    .time-filter .time-filter-count,
+    .se-filters .time-filter .time-filter-count,
+    .platform-filter .platform-filter-count,
+    .se-filters .platform-filter .platform-filter-count,
+    .se-chip .n,
+    .se-filters .se-chip .n {
+      display: inline-flex !important;
+      align-items: center !important;
+      align-self: center;
+      justify-content: center !important;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      height: 18px;
+      min-width: 18px !important;
+      margin: 0 !important;
+      padding: 0 5px !important;
+      line-height: 1 !important;
+      position: static;
+      top: auto;
+      transform: none;
+      letter-spacing: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .time-filter .time-filter-count:empty { display: none !important; }
+
+    .risk-filter > .risk-filter-count,
+    .risk-more-toggle > .risk-more-n,
+    .imp-page .seg button > .n,
+    .imp-page .status-pills button > .n,
+    .imp-page .obj button > .n,
+    .imp-page .pf > .n {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      line-height: 1 !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .risk-filter > .risk-filter-label { line-height: 1; }
+
+    .path-tab,
+    .path-tab.steady-tab {
+      display: inline-flex;
+      align-items: baseline !important;
+      gap: 8px;
+    }
+    .path-tab .path-tab-count,
+    .path-tab.steady-tab .path-tab-count {
+      display: inline-block;
+      align-self: baseline;
+      margin: 0;
+      padding: 0;
+      line-height: 1 !important;
+      vertical-align: baseline;
+      position: static;
+      transform: none;
+    }
+    .steady-tab .steady-tab-label { align-self: baseline; }
+    .steady-tab .steady-scarf {
+      align-self: center;
+      margin-right: 0;
+      position: static;
+      top: auto;
+    }
+    .se-panel-sum { align-items: baseline; }
+
+    .path-tab-count,
+    .time-filter-count,
+    .platform-filter-count,
+    .risk-filter-count,
+    .risk-more-n,
+    .se-chip > .n,
+    .se-sum-n,
+    .imp-page .seg button > .n,
+    .imp-page .status-pills button > .n,
+    .imp-page .obj button > .n,
+    .imp-page .pf > .n {
+      translate: 0 var(--count-y, 0px);
+    }
+    .count-ink {
+      display: inline-block;
+      font: inherit;
+      font-variant-numeric: inherit;
+      font-feature-settings: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      padding: 0;
+      margin: 0;
+      translate: 0 var(--count-ink-y, 0px);
     }
 
 </style>
@@ -14952,6 +15099,198 @@
     window.addEventListener("resize", schedule);
     const mo = new MutationObserver(() => { if (!aligning) schedule(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    /* 按当前系统实际字体测量墨迹，修正计数数字与同行文字的位置。 */
+    const groupSelector = ".path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
+    const countSelector = ".path-tab-count, .time-filter-count, .platform-filter-count, .risk-filter-count, .risk-more-n, .se-chip > .n, .se-sum-n, .imp-page .seg button > .n, .imp-page .status-pills button > .n, .imp-page .obj button > .n, .imp-page .pf > .n";
+    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n";
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (!ctx) return;
+    let scheduled = false;
+    const cache = new Map();
+
+    function metrics(el, text) {
+      const cs = getComputedStyle(el);
+      const font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const key = font + "|" + text;
+      if (cache.has(key)) return cache.get(key);
+      ctx.font = font;
+      if ("fontKerning" in ctx) ctx.fontKerning = "auto";
+      const m = ctx.measureText(text);
+      // 放大测量，避免小字号的画布度量取整造成偏差。
+      const scale = 10;
+      ctx.font = cs.fontWeight + " " + (parseFloat(cs.fontSize) * scale) + "px " + cs.fontFamily;
+      const precise = ctx.measureText(text);
+      const result = {
+        ascent: precise.actualBoundingBoxAscent / scale,
+        descent: precise.actualBoundingBoxDescent / scale,
+        fontAscent: m.fontBoundingBoxAscent
+      };
+      cache.set(key, result);
+      return result;
+    }
+
+    function ink(node, sample) {
+      const el = node.parentElement;
+      const text = node.textContent.trim();
+      if (!text) return null;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      const whole = metrics(el, text);
+      const m = sample ? metrics(el, sample) : whole;
+      if (typeof whole.fontAscent !== "number") return null;
+      let current = 0;
+      const inner = el.closest(".count-ink");
+      const count = el.closest(countSelector);
+      if (inner) current += parseFloat(inner.style.getPropertyValue("--count-ink-y")) || 0;
+      if (count) current += parseFloat(count.style.getPropertyValue("--count-y")) || 0;
+      const base = r.top + whole.fontAscent - current;
+      return { top: base - m.ascent, bottom: base + m.descent };
+    }
+
+    function setShift(el, name, value) {
+      const v = Math.abs(value) < 0.05 || Math.abs(value) > 8 ? "0px" : value.toFixed(2) + "px";
+      if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v);
+    }
+
+    function firstText(el) {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) if (n.textContent.trim()) return n;
+      return null;
+    }
+
+    function align() {
+      scheduled = false;
+      observer.disconnect();
+      try {
+        const counts = Array.from(document.querySelectorAll(countSelector));
+        counts.forEach(function (count) {
+          if (!count.matches(boxedSelector)) return;
+          if (!count.textContent.trim()) return;
+          const child = count.firstElementChild;
+          if (count.childNodes.length === 1 && child && child.classList.contains("count-ink")) return;
+          const inner = document.createElement("span");
+          inner.className = "count-ink";
+          while (count.firstChild) inner.appendChild(count.firstChild);
+          count.appendChild(inner);
+        });
+
+        const changes = [];
+        document.querySelectorAll(groupSelector).forEach(function (group) {
+          if (!group.getClientRects().length) return;
+          const groupCounts = Array.from(group.querySelectorAll(countSelector));
+          if (!groupCounts.length) return;
+          const labels = [];
+          const walker = document.createTreeWalker(group, NodeFilter.SHOW_TEXT);
+          let n;
+          while ((n = walker.nextNode())) {
+            if (!n.textContent.trim()) continue;
+            const parent = n.parentElement;
+            if (parent.closest(countSelector) || parent.closest("svg, .sr-only, .se-sum-dot")) continue;
+            labels.push(n);
+          }
+          const chinese = labels.filter(function (node) { return /[\u3400-\u9fff]/.test(node.textContent); });
+          const refs = chinese.length ? chinese : labels;
+          let label = null;
+          refs.forEach(function (node) {
+            const han = (node.textContent.match(/[\u3400-\u9fff]/g) || []).join("");
+            const m = ink(node, han ? (group.matches(".path-tab") ? han : "永国全") : null);
+            if (!m) return;
+            if (!label) label = { top: m.top, bottom: m.bottom };
+            else {
+              label.top = Math.min(label.top, m.top);
+              label.bottom = Math.max(label.bottom, m.bottom);
+            }
+          });
+
+          groupCounts.forEach(function (count) {
+            if (!count.getClientRects().length) return;
+            const inner = count.querySelector(":scope > .count-ink");
+            const node = firstText(inner || count);
+            if (!node) return;
+            const digits = ink(node, node.textContent.trim());
+            if (!digits) return;
+            const cs = getComputedStyle(count);
+            const boxed = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+            const digitCenter = (digits.top + digits.bottom) / 2;
+            let targetCenter = label ? (label.top + label.bottom) / 2 : digitCenter;
+            if (group.matches(".path-tab") && label) {
+              targetCenter = label.bottom - (digits.bottom - digits.top) / 2;
+            }
+            let outer = 0, inside = 0;
+            if (inner && boxed) {
+              const box = count.getBoundingClientRect();
+              const boxCenter = (box.top + box.bottom) / 2 - (parseFloat(count.style.getPropertyValue("--count-y")) || 0);
+              inside = boxCenter - digitCenter;
+              outer = label ? targetCenter - boxCenter : 0;
+            } else if (label) {
+              outer = targetCenter - digitCenter;
+            }
+            changes.push({ count: count, inner: inner, outer: outer, inside: inside });
+          });
+        });
+        changes.forEach(function (c) {
+          setShift(c.count, "--count-y", c.outer);
+          if (c.inner) setShift(c.inner, "--count-ink-y", c.inside);
+        });
+      } finally {
+        observe();
+      }
+    }
+
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(align);
+    }
+
+    const observer = new MutationObserver(function (records) {
+      for (const r of records) {
+        const target = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        if (!target) continue;
+        // 平台图标对齐使用的临时基线探针不需要重新计算计数。
+        if (r.type === "childList") {
+          const changed = Array.from(r.addedNodes).concat(Array.from(r.removedNodes));
+          const isProbe = function (n) {
+            return n.nodeType === 1 && n.tagName === "SPAN" && !n.className &&
+              n.style && n.style.width === "0px" && n.style.height === "0px";
+          };
+          if (changed.length && changed.every(isProbe)) continue;
+        }
+        if (r.type === "attributes" && target.querySelector(groupSelector)) {
+          schedule();
+          return;
+        }
+        if (target.closest(groupSelector) || target.querySelector && Array.from(r.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches(groupSelector) || n.querySelector(groupSelector));
+        })) {
+          schedule();
+          return;
+        }
+      }
+    });
+
+    function observe() {
+      observer.observe(document.documentElement, {
+        childList: true, subtree: true, characterData: true,
+        attributes: true, attributeFilter: ["class", "hidden"]
+      });
+    }
+
+    window.__alignCountNumbers = align;
+    align();
+    if (document.fonts) {
+      document.fonts.ready.then(function () { cache.clear(); schedule(); });
+      if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { cache.clear(); schedule(); });
+    }
+    window.addEventListener("resize", schedule);
   })();
   </script>
 </body>

@@ -1400,7 +1400,7 @@
       color: #52565c;
       font-size: 13px;
       letter-spacing: 0.04em;
-      padding: 4px 10px 6px;
+      padding: 5px 10px;
       cursor: pointer;
       line-height: 1.3;
       border-bottom: 1px solid transparent;
@@ -1506,7 +1506,7 @@
         gap: 2px;
       }
       .time-filters-kicker { padding-bottom: 0; }
-      .time-filter { padding: 4px 8px 6px; }
+      .time-filter { padding: 5px 8px; }
     }
 
 
@@ -1561,7 +1561,7 @@
       letter-spacing: 0;
       color: #6f7379;
       margin-left: 10px;
-      vertical-align: middle;
+      vertical-align: baseline;
     }
     .path-tab.is-on .path-tab-count { color: #52565c; }
 
@@ -4155,8 +4155,7 @@
       height: 20px;
       margin-right: 7px;
       flex: none;
-      position: relative;
-      top: 0.5px;
+      position: static;
     }
     .steady-tab .path-tab-count {
       color: #B91C1C !important;
@@ -4605,7 +4604,7 @@
     .time-filters { align-items: flex-end !important; border-bottom: 1px solid rgba(92, 74, 62, 0.18); }
     .time-filters-kicker { font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0.16em !important; color: #8C8178 !important; padding-bottom: 9px !important; }
     .time-filters-opts { align-items: stretch !important; gap: 0 2px !important; }
-    .time-filter { position: relative; display: inline-flex !important; align-items: center !important; border-radius: 2px 2px 0 0 !important; border-bottom: 0 !important; padding: 5px 10px 7px !important; margin-bottom: -1px; }
+    .time-filter { position: relative; display: inline-flex !important; align-items: center !important; border-radius: 2px 2px 0 0 !important; border-bottom: 0 !important; padding: 6px 10px !important; margin-bottom: -1px; }
     .time-filter.is-on { background: rgba(139, 30, 30, 0.06) !important; border-bottom: 0 !important; color: #8B1E1E !important; }
     .time-filter.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #8B1E1E; border-radius: 0; }
     .time-filter .time-filter-count { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans', sans-serif !important; font-variant-numeric: tabular-nums; font-size: 11px !important; font-weight: 500 !important; line-height: 16px !important; letter-spacing: 0 !important; color: #7D746C !important; opacity: 1 !important; margin-left: 7px !important; padding: 0 4px; min-width: 16px; text-align: center; border: 1px solid rgba(92, 74, 62, 0.22); border-radius: 2px; background: rgba(255, 255, 255, 0.55); box-sizing: border-box; }
@@ -4614,7 +4613,7 @@
       .time-filters { align-items: stretch !important; }
       .time-filters-kicker { padding-bottom: 4px !important; }
       .time-filters-opts { align-self: flex-start; border-bottom: 0; }
-      .time-filter { padding: 5px 8px 7px !important; }
+      .time-filter { padding: 6px 8px !important; }
     }
 
     /* 线索目录平台筛选：紧接【发现时间】栏 */
@@ -5381,16 +5380,20 @@
       background: #FFFEFB;
     }
     .wb .se-dox-shot {
+      box-sizing: border-box;
       width: 100% !important;
       max-width: none !important;
-      aspect-ratio: 16 / 10;
-      background: #F3F0E9;
+      height: 480px;
+      aspect-ratio: auto;
+      padding: 8px;
+      background: #EEF0F2;
+      border-color: #D3D8DE;
     }
     .wb .se-dox-shot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center;
     }
     .wb .se-dox-meta { gap: 10px; }
     .wb .se-dox-top { justify-content: flex-start; }
@@ -5500,12 +5503,6 @@
       line-height: 1 !important;
     }
 
-    /* 计数小方框内数字光学下移，与左侧文字视觉中线对齐 */
-    .time-filter .time-filter-count,
-    .se-filters .time-filter .time-filter-count,
-    .platform-filter .platform-filter-count {
-      padding-top: 3px !important;
-    }
     /* 风暴眼顶部统计：与首页线索台账一致的紧凑眉栏 */
     .wb-a .a-stats.se-stats-compact {
       display: flex !important;
@@ -5579,8 +5576,6 @@
       color: #12141A;
     }
     .wb-a .a-stats.se-stats-compact .m.hot .v { color: #991B1B; }
-    .wb-a .a-stats.se-stats-compact .k { transform: translateY(-1px); }
-    .wb-a .a-stats.se-stats-compact .v { transform: translateY(1px); }
     @media (max-width: 480px) {
       .wb-a .a-stats.se-stats-compact { gap: 8px; }
       .wb-a .a-stats.se-stats-compact .k { font-size: 13px; letter-spacing: 0; }
@@ -5655,6 +5650,158 @@
       .se-filters > .se-hit { margin-left: 16px; margin-right: 16px; }
     }
 
+
+    /* 筛选按钮与计数：上下对称，数字统一为等高无衬线 */
+    :is(.time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip,
+        .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf),
+    :is(.time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip,
+        .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf)
+      :is(.plat, .plat-name, .risk-filter-label) {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .time-filter,
+    .se-filters .time-filter,
+    .platform-filter,
+    .se-filters .platform-filter,
+    .risk-filter,
+    .risk-more-toggle,
+    .se-chip,
+    .se-filters .se-chip,
+    .imp-page .seg button,
+    .imp-page .status-pills button,
+    .imp-page .obj button,
+    .imp-page .pf {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px;
+      line-height: 1 !important;
+    }
+    .risk-filters.risk-expanded .risk-filter,
+    .risk-filters.risk-expanded .risk-more-toggle {
+      display: flex !important;
+      justify-content: space-between;
+    }
+    :is(.time-filter, .se-filters .time-filter) {
+      box-sizing: border-box;
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      border-bottom: 0 !important;
+    }
+    @media (min-width: 801px) {
+      .time-filters { align-items: center !important; }
+    }
+    .time-filters-opts,
+    .se-filters .time-filters-opts {
+      align-items: stretch !important;
+    }
+    .time-filters-kicker {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      line-height: 1;
+    }
+
+    .time-filter .time-filter-count,
+    .se-filters .time-filter .time-filter-count,
+    .platform-filter .platform-filter-count,
+    .se-filters .platform-filter .platform-filter-count,
+    .se-chip .n,
+    .se-filters .se-chip .n {
+      display: inline-flex !important;
+      align-items: center !important;
+      align-self: center;
+      justify-content: center !important;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      height: 18px;
+      min-width: 18px !important;
+      margin: 0 !important;
+      padding: 0 5px !important;
+      line-height: 1 !important;
+      position: static;
+      top: auto;
+      transform: none;
+      letter-spacing: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .time-filter .time-filter-count:empty { display: none !important; }
+
+    .risk-filter > .risk-filter-count,
+    .risk-more-toggle > .risk-more-n,
+    .imp-page .seg button > .n,
+    .imp-page .status-pills button > .n,
+    .imp-page .obj button > .n,
+    .imp-page .pf > .n {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      line-height: 1 !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .risk-filter > .risk-filter-label { line-height: 1; }
+
+    .path-tab,
+    .path-tab.steady-tab {
+      display: inline-flex;
+      align-items: baseline !important;
+      gap: 8px;
+    }
+    .path-tab .path-tab-count,
+    .path-tab.steady-tab .path-tab-count {
+      display: inline-block;
+      align-self: baseline;
+      margin: 0;
+      padding: 0;
+      line-height: 1 !important;
+      vertical-align: baseline;
+      position: static;
+      transform: none;
+    }
+    .steady-tab .steady-tab-label { align-self: baseline; }
+    .steady-tab .steady-scarf {
+      align-self: center;
+      margin-right: 0;
+      position: static;
+      top: auto;
+    }
+    .se-panel-sum { align-items: baseline; }
+
+    .path-tab-count,
+    .time-filter-count,
+    .platform-filter-count,
+    .risk-filter-count,
+    .risk-more-n,
+    .se-chip > .n,
+    .se-sum-n,
+    .imp-page .seg button > .n,
+    .imp-page .status-pills button > .n,
+    .imp-page .obj button > .n,
+    .imp-page .pf > .n {
+      translate: 0 var(--count-y, 0px);
+    }
+    .count-ink {
+      display: inline-block;
+      font: inherit;
+      font-variant-numeric: inherit;
+      font-feature-settings: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      padding: 0;
+      margin: 0;
+      translate: 0 var(--count-ink-y, 0px);
+    }
+
 </style>
 </head>
 <body>
@@ -5694,7 +5841,7 @@
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.9.0</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.9.1</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -8647,7 +8794,7 @@
 
 
     // ===== 风暴眼（v2.6.0） =====
-    const STORM_EYE_RAW = {"updatedAt": "2026-12-29 17:46", "items": [{"id": "WB-001", "title": "B站百大UP主瓶子君152新婚后素人医护妻子遭“开盒”与伪造记录跨平台造谣", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["哔哩哔哩", "贴吧"], "summary": "经监测发现，B站百大UP主瓶子君152公开婚讯后，贴吧等社区随即出现涉其本人及家人的隐私外泄与造谣帖文；12月下旬舆情二次发酵，多平台流传拼凑伪造的所谓“开房记录”与聊天截图，直指其身为临床医生的素人妻子，引发粉丝及二次元圈层大范围搬运围观。当事人已赴公安机关报案，并在哔哩哔哩回应将委托律师对二次传播者启动刑事自诉。该事件已现隐私“开盒”与恶意造谣叠加态势，存在波及素人的次生侵害风险，需持续跟踪研判。", "privacyNote": "公开报道已点名的UP主网名瓶子君152予以保留；其素人妻子的职业单位及个人身份信息仍隐去，未采集、未保存、未附带任何网传所谓记录或隐私原件截图。", "discoveredAt": "2026-12-19 22:56", "updatedAt": "2026-12-20 10:00", "timeline": [{"time": "2026-12-11 08:01", "platform": "贴吧", "tag": "境内源头", "detail": "B站百大UP主瓶子君152直播公开婚讯后，贴吧等社区出现其本人及家人隐私外泄与造谣帖，当事人在哔哩哔哩动态回应已报警并留存笔录。", "links": [{"platform": "贴吧", "label": "贴吧热议话题页", "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374389"}, {"platform": "游民星空", "label": "游民星空报道", "url": "https://www.gamersky.com/news/202612/2265492.shtml"}]}, {"time": "2026-12-19 22:56", "platform": "哔哩哔哩", "tag": "二波扩散", "detail": "多平台出现所谓“开房记录”与聊天截图等拼凑造谣内容，直指其素人医护妻子，舆论持续发酵，当事人明确表示将通过律师走刑事自诉追责二次传播者。（注：哔哩哔哩站内当事回应相关原帖已清理/不可访问。）", "links": [{"platform": "网易新闻", "label": "网易新闻报道", "url": "https://www.163.com/dy/article/LEI16RA90515G0A7.html"}, {"platform": "搜狐新闻", "label": "搜狐新闻报道", "url": "https://www.sohu.com/a/1116799423_761993"}]}], "lead": "百大UP主瓶子君152新婚后，贴吧等社区外泄其与家人隐私并造谣，后流传伪造记录指向其素人医护妻子，当事人已报警。", "brief": {"cause": "B站百大UP主瓶子君152公开婚讯后，贴吧等社区随即出现涉其本人及家人的隐私外泄与造谣帖文。", "trend": "12月下旬多平台流传拼凑伪造的“开房记录”与聊天截图指向其素人医护妻子，引发圈层大范围搬运围观；当事人已报案并在哔哩哔哩回应拟启动刑事自诉。", "assessment": "已现隐私“开盒”与恶意造谣叠加态势，存在波及素人的次生侵害风险，需持续跟踪研判。"}, "alert_level": "中等预警", "alert_brief": "【B站UP主瓶子君152新婚后妻子遭造谣事件】\n【事件简述】12月中旬，B站百大UP主瓶子君152公开婚讯后，网络出现涉其本人及家人的隐私外泄与造谣帖文，随后流传拼凑伪造的所谓“开房记录”指向其素人医护妻子，当事人已报警。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在贴吧、B站等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-002", "title": "厉娜因综艺言论争议遭跨平台有组织网暴与品牌评论区集中刷屏", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["微博"], "summary": "经监测发现，厉娜因综艺节目言论引发争议后，部分网络账号突破正常讨论边界，在微博等平台实施有组织、有预谋的群体网暴，集中表现为编造不实信息、制作侮辱性P图、刷屏侮辱性绰号，并涌入合作品牌评论区以相似话术恶意刷屏。目前当事方工作室已发布律师声明并固定证据，部分恶劣行为获公安机关立案查处。该事件呈现明显饭圈协同围攻特征，虽尚未见隐私“开盒”扩散，但存在向多平台外溢升级风险，需密切关注。", "privacyNote": "公开报道已点名的艺人厉娜予以保留；相关代理律所及涉事评论账号ID仍隐去，仅保留公开舆情脉络与官方维权节点。", "discoveredAt": "2026-12-22 15:35", "updatedAt": "2026-12-23 11:50", "timeline": [{"time": "2026-12-22 15:35", "platform": "微博", "tag": "立案维权", "detail": "当事女歌手工作室发布严正声明并附律师声明，指部分账号实施有组织有预谋的造谣与恶意攻击，已完成取证，部分恶劣行为公安机关已立案。", "links": [{"platform": "微博", "label": "微博维权相关讨论帖", "url": "https://weibo.com/6466984681/Rx8YSEqds"}, {"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34761005"}]}, {"time": "2026-12-23 11:50", "platform": "微博", "tag": "扩散评估", "detail": "多家媒体跟进报道，披露网暴已表现为编故事、P黑图、刷侮辱性绰号及在品牌评论区用相似话术集中刷屏等跨平台围攻特征。", "links": [{"platform": "网易新闻", "label": "网易新闻报道", "url": "https://www.163.com/dy/article/LER4MSAJ0556R05Z.html"}]}], "lead": "厉娜因综艺言论争议，遭部分账号在微博有组织网暴，编造不实信息、刷屏侮辱绰号并涌入品牌评论区。", "brief": {"cause": "厉娜因综艺节目言论引发争议，相关讨论迅速偏离正常边界。", "trend": "部分账号在微博实施有组织群体网暴，编造不实信息、制作侮辱性P图、刷屏侮辱绰号并涌入合作品牌评论区；当事方已发律师声明，部分行为获警方立案查处。", "assessment": "呈明显饭圈协同围攻特征，虽未见隐私“开盒”扩散，但存在向多平台外溢升级风险，需密切关注。"}, "alert_level": "中等预警", "alert_brief": "【歌手厉娜因综艺言论争议遭网暴事件】\n【事件简述】12月22日，歌手厉娜工作室发布律师声明，称部分账号围绕其综艺言论争议实施有组织造谣、制作侮辱性P图并在合作品牌评论区刷屏，部分恶劣行为公安机关已立案。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在微博等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-003", "title": "张昊玥直播风波引发饭圈集中举报封号、自曝遭“开盒”与跨平台连麦互撕", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["抖音", "微博"], "summary": "经监测发现，张昊玥因直播言论被解读为影射虞书欣并牵出旧怨，其在抖音的主号与备用小号直播接连遭遇强制中断与限流。随后当事人公开控诉遭“开盒”网暴，称个人隐私外泄、骚扰电话不断并已报警；前经纪人李登科公开喊话要求出示报警回执，双方连麦争议于12月26日登上微博热搜，激化双方粉丝群体跨平台持续互撕围攻。该事件已由饭圈积怨升级为涉嫌隐私外泄与线下电话骚扰的恶性网暴，存在进一步扩散风险，需持续跟踪。", "privacyNote": "公开报道已点名的张昊玥、虞书欣、李登科予以保留；涉事直播账号名称仍隐去，未涉及任何具体隐私字段或骚扰号码。", "discoveredAt": "2026-12-23 21:07", "updatedAt": "2026-12-26 11:45", "timeline": [{"time": "2026-12-18 22:02", "platform": "抖音", "tag": "围攻起势", "detail": "张昊玥抖音主号开播12分钟被强制中断，换用备用小号在线人数破10万后亦遭功能限制，评论区围绕饭圈旧怨与疑似集中举报爆发激烈对立。", "links": [{"platform": "搜狐新闻", "label": "搜狐新闻报道", "url": "https://www.sohu.com/a/1117116122_120261628"}]}, {"time": "2026-12-23 21:07", "platform": "抖音", "tag": "自曝开盒", "detail": "当事人直播被中断后公开回应，自曝遭遇“开盒”网暴、隐私泄露及持续骚扰电话并称已报警；前经纪人李登科发文喊话要求晒出报警回执。（注：涉事抖音直播间已被平台中断封禁，相关原帖已清理/不可访问。）", "links": [{"platform": "微博", "label": "微博维权与晒证争议帖", "url": "https://weibo.com/6557134622/RxshOuHjr"}, {"platform": "腾讯新闻", "label": "腾讯新闻直播中断报道", "url": "https://news.qq.com/rain/a/20261223A0HJEW00"}]}, {"time": "2026-12-26 11:45", "platform": "微博", "tag": "热搜升级", "detail": "双方因直播连麦爆发“设局”争议并冲上微博热搜，连麦参与者身份争议进一步激化抖音与微博双平台饭圈互撕与群嘲围攻。", "links": [{"platform": "腾讯新闻", "label": "腾讯新闻热搜跟进报道", "url": "https://news.qq.com/rain/a/20261226A08LSY00"}]}], "lead": "张昊玥因直播言论争议遭抖音直播中断限流，后公开称遭“开盒”并被电话骚扰，双方粉丝跨平台互撕。", "brief": {"cause": "张昊玥直播言论被指影射虞书欣并牵出旧怨，其在抖音主号及备用号直播接连遭中断限流。", "trend": "当事人公开控诉遭“开盒”网暴、隐私外泄及持续电话骚扰并已报警，双方连麦争议登上微博热搜，激化粉丝群体跨平台持续互撕围攻。", "assessment": "已由饭圈积怨升级为涉嫌隐私外泄与线下骚扰的恶性网暴，存在进一步扩散风险，需持续跟踪。"}, "alert_level": "中等预警", "alert_brief": "【张昊玥直播风波引发饭圈互撕事件】\n【事件简述】12月中旬，张昊玥因抖音直播言论被指影射虞书欣引发饭圈争议，其直播接连遭中断限流。12月23日，张昊玥公开称遭“开盒”及持续电话骚扰并已报警，双方粉丝跨平台持续互撕，事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件登上微博等平台热搜，在抖音等平台持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-004", "title": "泰剧双人组Copter、Bank终映后极端唯粉跨境“开盒”素人粉丝并跨平台围攻", "category": "文娱饭圈", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["X", "微博", "抖音"], "summary": "经监测发现，泰剧双人组Copter、Bank经纪方公布官配粉丝名征集后，唯粉与CP粉群体矛盾迅速激化，12月25日至28日由境外X平台向境内微博超话及抖音语音直播间跨平台外溢。期间双方爆发大规模辱骂、刷评与互相挂人，涉事单帖辱骂评论逾9000条并波及关联艺人庆生微博；多条高热帖文实证指控，终映见面会期间已有极端粉丝对多名中国素人粉丝实施人肉“开盒”、偷拍及网暴，并出现暴力威胁与造谣艺人亲属言论。该事件已呈跨境联动开盒与群体网暴态势，次生侵害风险突出，需重点跟踪处置。", "privacyNote": "公开帖文已点名的艺人Copter、Bank予以保留；素人粉丝、超话主持人及粉丝账号ID仍隐去，未留存或展示任何素人粉丝被偷拍及开盒原图。", "discoveredAt": "2026-12-25 18:21", "updatedAt": "2026-12-28 19:38", "timeline": [{"time": "2026-12-25 18:21", "platform": "X", "tag": "境外起势", "detail": "X平台中文饭圈出现多条高转发帖文，披露自12月14日粉丝名征集以来，唯粉组建专属群聊发起有组织抵制与互撕围攻。", "links": [{"platform": "X", "label": "X平台事件起因梳理帖", "url": "https://x.com/sharonnosadness/status/2136407013706059929"}]}, {"time": "2026-12-26 14:18", "platform": "微博", "tag": "境内扩散", "detail": "冲突向境内微博超话与评论区蔓延，相关辱骂帖评论区高达9000余条，并波及关联艺人生日微博评论区遭集中羞辱与有组织刷评。", "links": [{"platform": "微博", "label": "微博饭圈互撕相关帖（12月5日）", "url": "https://weibo.com/8290696424/RuztExq7e"}, {"platform": "X", "label": "X平台微博围攻相关帖", "url": "https://x.com/FTDLan/status/2136708300192592377"}]}, {"time": "2026-12-27 12:22", "platform": "抖音", "tag": "直播造谣", "detail": "多方帖文披露，极端粉丝转战中国抖音平台语音直播间，持续对涉事艺人及其家人实施集体造谣与言语攻击。（注：涉事抖音语音直播间具瞬时性，相关原帖已清理/不可访问。）", "links": [{"platform": "X", "label": "X平台直播攻击相关帖", "url": "https://x.com/Leafwind00/status/2137041455407636775"}]}, {"time": "2026-12-28 19:38", "platform": "X", "tag": "开盒指控", "detail": "多条获数百点赞与转发的中文维权帖集中指控，极端粉丝在终映见面会当天对多名中国素人粉丝实施人肉开盒、偷拍与网暴，并出现极端暴力威胁，要求经纪方公开处置。", "links": [{"platform": "X", "label": "X平台开盒指控帖", "url": "https://x.com/Temurasolo/status/2137513624193355921"}]}], "lead": "泰剧双人组Copter、Bank终映后，唯粉与CP粉矛盾由X外溢至微博、抖音，爆发大规模辱骂，并出现跨境“开盒”素人粉丝指控。", "brief": {"cause": "泰剧双人组Copter、Bank经纪方公布官配粉丝名征集后，唯粉与CP粉矛盾迅速激化。", "trend": "12月25日至28日争议由境外X平台外溢至微博超话及抖音语音直播间，单帖辱骂评论逾9000条；多帖实证指控极端粉丝在终映见面会期间对多名中国素人粉丝实施“开盒”、偷拍及暴力威胁。", "assessment": "已呈跨境联动开盒与群体网暴态势，次生侵害风险突出，需重点跟踪处置。"}, "alert_level": "中等预警", "alert_brief": "【泰剧双人组Copter、Bank粉丝跨平台冲突事件】\n【事件简述】12月下旬，泰剧双人组Copter、Bank终映后，唯粉与CP粉矛盾激化，相关辱骂帖评论区累计超9000条，多帖指控极端粉丝在见面会期间对多名中国素人粉丝实施“开盒”、偷拍及暴力威胁。事件引发舆论关注，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在微博、抖音等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-005", "title": "小红书博主树叶饭因“取关风波”遭跨平台性别标签围攻与开盒攻击", "category": "性别对立", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["X", "小红书"], "summary": "经监测发现，在境内小红书经营电商业务的博主树叶饭因在X平台批量取关互关账号引发争议，事件在48小时内迅速发酵，并被部分账号借机挑动为跨平台性别对立围攻。大量账号深扒其过往帖文及电商经营情况，集中贴附“打拳”等性别化标签实施羞辱与道德审判，进而外溢为针对平台女性用户群体的泛化攻击。多方实证显示，事件已升级为“开盒、人身攻击接连出现”，当事博主一度被迫锁号，并于12月29日回应称评论区辱骂账号已屏蔽至翻不到底。该事件已现隐私“开盒”与群体标签化网暴苗头，需持续跟踪研判。", "privacyNote": "公开帖文已点名的博主账号名树叶饭予以保留；小红书店铺与电商经营细节及涉事讨论者账号ID仍隐去，未留存任何开盒或隐私排查内容。", "discoveredAt": "2026-12-28 10:11", "updatedAt": "2026-12-29 14:26", "timeline": [{"time": "2026-12-28 10:11", "platform": "X", "tag": "网传开盒", "detail": "多名发帖者证实围绕取关争议的讨论已彻底失控，“开盒、人身攻击接连出现”，大量账号抓住其过往言论指责“打拳”，当事博主一度被迫锁号。", "links": [{"platform": "X", "label": "X平台围攻情况讨论帖", "url": "https://x.com/jiumeng_fantasy/status/2137370716903493801"}]}, {"time": "2026-12-28 21:52", "platform": "小红书", "tag": "性别标签扩散", "detail": "多条高互动帖文披露，围攻已从个人取关争议演变为深扒其小红书电商事业、性观念及历史帖文，并上升为针对“女+小红书”女性群体的泛化辱骂。（注：当事博主一度锁号，小红书站内相关原帖已清理/不可访问。）", "links": [{"platform": "X", "label": "X平台性别标签扩散复盘帖", "url": "https://x.com/RichWang020/status/2137547323366322242"}]}, {"time": "2026-12-29 14:26", "platform": "X", "tag": "当事人回应", "detail": "当事博主公开正面回应，表示此前评论区涌入大量辱骂与贴“女权/道德审判”标签攻击，黑名单已从不足十人激增至翻不到底。", "links": [{"platform": "X", "label": "X平台当事人回应相关帖", "url": "https://x.com/hassaandh/status/2137797475516002443"}]}], "lead": "小红书博主树叶饭因在X批量取关引发争议，遭借机挑动性别对立围攻并升级为“开盒”与人身攻击，一度被迫锁号。", "brief": {"cause": "境内小红书博主树叶饭在境外X平台批量取关互关账号引发争议，48小时内迅速发酵。", "trend": "部分账号借机挑动性别对立，深扒其过往帖文与经营情况并集中贴附“打拳”标签实施羞辱，事态随后升级为“开盒”与人身攻击，当事博主一度被迫锁号。", "assessment": "已现隐私“开盒”与群体标签化网暴苗头，存在向平台女性用户群体泛化外溢风险，需持续跟踪处置。"}, "alert_level": "中等预警", "alert_brief": "【小红书博主树叶饭因取关风波遭围攻事件】\n【事件简述】12月下旬，小红书博主树叶饭因批量取关互关账号引发争议，部分账号借机挑动性别对立，深扒其过往言论与经营情况并集中贴标签辱骂，当事博主一度被迫锁号。事件引发舆论关注，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在小红书等平台讨论热度高且持续发酵。\n【风险点】严防站内出现因为男女对立，对当事人受害者及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-006", "title": "某百万粉虚拟偶像团体女演员遭极端粉丝“开盒”并牵出6亿余组境外社工库黑产链", "category": "开盒黑产", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["微博"], "summary": "经监测发现，2026年12月19日央视披露一起饭圈网暴引发的恶性“开盒”及境外社工库黑产案，迅速在微博等平台发酵。某百万粉虚拟偶像团体女演员因粉丝站队纷争，遭某高校计算机专业在读博士生等两名极端粉丝非法购取身份证、电话、住址及就诊用药信息，在境外网站建群发布并编造侮辱诽谤内容，浏览超千万次，主犯已获刑，并牵出涉案信息6亿余组的境外社工库。该案凸显饭圈极端化与境外隐私黑产勾连风险，需持续跟踪研判。", "privacyNote": "已隐去当事女演员化名及所属虚拟偶像团体名称、涉案在读博士生所在高校与全部违法人员姓氏，未采集、未保存、未附带任何开盒隐私原件及境外群组截图。", "discoveredAt": "2026-12-29 16:05", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-12-19 18:30", "platform": "微博", "tag": "央视曝光", "detail": "央视《今日说法》深度披露某百万粉虚拟偶像团体女演员遭极端粉丝非法获取身份及就诊信息并在境外网站建群发布案，顺线查出涉案信息6亿余组的境外社工库黑产链。", "links": [{"platform": "IT之家", "label": "IT之家报道", "url": "https://www.ithome.com/1/044/564.htm"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261219A0E4GL00"}]}, {"time": "2026-12-20 10:00", "platform": "微博", "tag": "全网发酵", "detail": "多家主流媒体与社交平台热搜持续跟进报道“在读博士开盒获刑”“全家身份及就诊信息遭公开”等细节，引发全网对饭圈隐私开盒与境外社工库倒灌风险的广泛热议。", "links": [{"platform": "微博", "label": "微博检察机关普法帖", "url": "https://weibo.com/5475670809/Ry89glhAK"}, {"platform": "新浪财经", "label": "新浪财经报道", "url": "https://finance.sina.com.cn/wm/2026-12-20/doc-inkeumtu9030526.shtml"}]}], "lead": "央视披露某虚拟偶像女演员遭极端粉丝非法购取隐私并境外建群“开盒”案，浏览超千万次，牵出6亿余组境外社工库黑产。", "brief": {"cause": "某百万粉虚拟偶像团体女演员因粉丝站队纷争，遭两名极端粉丝盯上并实施定向隐私侵害。", "trend": "涉案人员非法购取其身份证、电话、住址及就诊用药信息，在境外网站建群扩散并编造诽谤内容，浏览超千万次；主犯已获刑，并牵出涉案6亿余组的境外社工库，12月19日披露后在微博持续发酵。", "assessment": "凸显饭圈极端化与境外隐私黑产勾连风险，需持续跟踪研判。"}, "alert_level": "较高预警", "alert_brief": "【百万粉虚拟偶像女演员遭开盒牵出社工库黑产事件】\n【事件简述】12月19日，央视披露某百万粉虚拟偶像团体女演员因粉丝纷争，遭两名极端粉丝非法购取并泄露身份证、电话、住址及就诊用药信息，主犯已获刑并牵出涉案6亿余组的社工库黑产。事件引发舆论广泛关注。\n【预警等级】较高预警\n【网络传播情况】事件登上微博等平台热搜，在各平台持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-007", "title": "陕西丹凤中学女教师遭多名男生围堵事件引爆全网，涉事未成年学生遭遇跨平台围攻与姓名外泄风险", "category": "未成年人", "stage": "围攻起势", "path": "境内发酵", "platforms": ["抖音", "微博", "X"], "summary": "经监测发现，陕西丹凤中学高一女教师课堂遭多名男生围堵逼至墙角视频于12月27日流出后，迅速在抖音、微博发酵并外溢至X，交叉波及校园教师与未成年学生群体。12月29日当地教育部门通报对主事学生记过处分并道歉后，舆论普遍质疑处分过轻，多平台涌现大规模愤怒讨伐、深扒涉事学生身份与家长背景的群体围攻，并伴随涉事未成年学生姓名外泄风险及借机挑动性别对立言论。该事件存在失控网暴与次生隐私侵害风险，需持续跟踪研判。", "privacyNote": "公开通报已写明的陕西丹凤中学予以保留；当事女教师及全部涉事未成年学生姓名、班级与账号ID仍隐去，未采集、未保存、未附带任何未成年人姓名名单或现场人脸截图。", "discoveredAt": "2026-12-29 16:10", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-12-27 18:00", "platform": "抖音", "tag": "视频流出", "detail": "陕西丹凤中学高一教室内多名男生将一名女教师围堵逼至墙角并用球拍触碰头部的现场短视频在网上流传，迅速引发全网高度关注与愤慨。（注：涉事抖音原视频已清理/限流，相关原帖不可访问。）", "links": []}, {"time": "2026-12-28 16:24", "platform": "微博", "tag": "热搜发酵", "detail": "校方回应称已对涉事学生停课批评教育并为教师安排心理疏导，相关话题冲上微博热搜并同步外溢至X平台，评论区出现大规模讨伐与深扒涉事学生身份呼声。", "links": [{"platform": "微博", "label": "微博相关热搜话题页", "url": "https://weibo.com/a/hot/2ada7d8e812d0390_0.html?type=grab"}, {"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34802849"}, {"platform": "X", "label": "X平台相关扩散帖", "url": "https://x.com/xuebinmao/status/2137617074696618391"}]}, {"time": "2026-12-29 11:19", "platform": "微博", "tag": "通报反弹", "detail": "当地教育主管部门发布情况通报称对主事学生给予记过处分、涉事学生已当面道歉，引发跨平台新一轮激烈舆情反弹与群体围攻，并伴随涉事未成年学生姓名网络外泄与次生网暴风险。", "links": [{"platform": "极目新闻", "label": "极目新闻通报报道", "url": "https://www.ctdsb.net/c1476_202612/2944428.html"}, {"platform": "联合早报", "label": "联合早报报道", "url": "https://www.zaobao.com.sg/news/china/story20261229-10218245"}]}], "lead": "陕西丹凤中学女教师遭多名男生围堵视频在抖音、微博发酵并外溢至X，通报后舆论质疑处分过轻，涉事未成年学生面临围攻与姓名外泄风险。", "brief": {"cause": "12月27日陕西丹凤中学高一女教师课堂遭多名男生围堵视频流出，迅速在抖音、微博发酵并外溢至X。", "trend": "12月29日当地教育部门通报记过处分后，舆论普遍质疑过轻，多平台涌现深扒涉事学生身份与家长背景的群体围攻，伴随未成年人姓名外泄风险及性别对立言论。", "assessment": "交叉波及校园教师与未成年人，存在失控网暴与次生隐私侵害风险，需持续跟踪研判。"}, "alert_level": "较高预警", "alert_brief": "【陕西丹凤中学女教师遭多名男生围堵事件】\n【事件简述】12月27日，陕西丹凤中学高一课堂上一名女教师遭多名男生围堵的视频流出。12月29日，当地教育部门通报对主事学生给予记过处分，部分网民质疑处分过轻，呼吁深扒涉事学生身份和家长背景，事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】较高预警\n【网络传播情况】事件登上微博、抖音等平台热搜，讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为（涉未成年）。", "samples": []}, {"id": "WB-008", "title": "歌手陈楚生因音乐节演出纠纷遭极端粉丝多平台“开盒”曝光身份证与手机号并持续骚扰", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["微博", "X"], "summary": "经监测发现，2026年12月29日央视新闻披露一起饭圈恶性“开盒”案，迅速在微博、X等平台引发热议。此前太湖湾音乐节因偶像团体ONER演出超时压缩压轴歌手时长引发粉丝争执，极端粉丝借机在多平台散播歌手陈楚生身份证号与手机号，持续电话骚扰并怂恿他人冒用身份购票。当事方保全证据、锁定6个涉事账号并报案，北京警方已对违法人员行拘十日。该事件凸显饭圈互撕向实质开盒与线下滋扰升级的危害，需持续跟踪研判。", "privacyNote": "公开报道已点名的歌手陈楚生、太湖湾音乐节与偶像团体ONER予以保留；违法人员姓氏及全部6个涉事网络账号ID仍隐去，未采集、未保存、未附带任何泄露的身份与号码原件。", "discoveredAt": "2026-12-29 16:15", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-10-05 21:00", "platform": "微博", "tag": "隐私外泄", "detail": "太湖湾音乐节演出超时引发两家粉丝争执后，极端粉丝在微博等多平台非法散播歌手陈楚生完整身份证号与手机号并持续电话骚扰，当事工作室发律师声明锁定6个涉事账号并报警。", "links": [{"platform": "微博", "label": "微博相关热议帖", "url": "https://weibo.com/8460781528/Rlp95f3Sv"}]}, {"time": "2026-12-29 13:05", "platform": "微博", "tag": "央视通报", "detail": "央视新闻披露北京警方查明多涉案账号指向同一违法人员并依法处以行政拘留十日，话题迅速冲上微博热搜并引发全网对饭圈开盒与电话骚扰违法成本的集中讨论。", "links": [{"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34807566"}, {"platform": "极目新闻", "label": "极目新闻报道", "url": "https://www.ctdsb.net/c1476_202612/2944501.html"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261229A0AQRE00"}]}, {"time": "2026-12-29 15:49", "platform": "X", "tag": "跨境转发", "detail": "X平台多个中文账号密集转发央视报道及“怂恿他人冒用身份证号购买车票机票”等细节，舆情在境内外同步扩散发酵。", "links": [{"platform": "X", "label": "X平台相关转发讨论帖", "url": "https://x.com/Mr_sun15/status/2137818208547594556"}]}], "lead": "歌手陈楚生因太湖湾音乐节演出时长纠纷遭极端粉丝多平台“开盒”曝光身份证与手机号并持续骚扰，警方已对违法人员行拘十日。", "brief": {"cause": "太湖湾音乐节因偶像团体ONER演出超时压缩压轴歌手时长引发粉丝争执，央视新闻12月29日披露后在微博、X引发热议。", "trend": "极端粉丝借机在多平台散播陈楚生身份证号与手机号，持续电话骚扰并怂恿冒用身份购票；当事方固定证据锁定6个账号报案，北京警方已对违法人员行拘十日。", "assessment": "凸显饭圈互撕向实质开盒与线下滋扰升级的危害，需持续跟踪研判。"}, "alert_level": "中等预警", "alert_brief": "【歌手陈楚生因音乐节纠纷遭粉丝开盒事件】\n【事件简述】12月29日，央视新闻披露歌手陈楚生此前因太湖湾音乐节与ONER演出时长纠纷，遭极端粉丝在多平台散播身份证号与手机号并持续电话骚扰，北京警方已对违法人员行拘十日。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件登上微博等平台热搜。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-009", "title": "杭州延安路汽车冲撞斑马线行人事件引发境外车主“开盒”与精神科病历外泄", "category": "社会热点", "stage": "已开盒", "path": "境外起头 → 境内扩散", "platforms": ["X", "抖音", "哔哩哔哩", "微博", "小红书"], "lead": "杭州延安路斑马线冲撞行人事件通报后，境外平台迅速流出涉事司机实名、户籍信息及疑似精神科门诊病历，伴生大量未证实谣言跨平台扩散。", "brief": {"cause": "12月28日杭州延安路斑马线发生汽车撞人，25岁司机高某某被控制并排除酒驾。", "trend": "通报及家属“强迫症”回应后，X平台多账号集中开盒司机实名、户籍、家属信息及精神科病历，伴生未证实谣言扩散。", "assessment": "涉重大公共安全事件的开盒与医疗隐私外泄风险突出，须严防隐私原件向境内倒灌。"}, "summary": "【起因】2026年12月28日13时17分许，杭州市上城区延安路与学士路交叉口（湖滨商圈）发生白色轿车高速冲撞斑马线行人事件；杭州交警通报多人受伤（2人伤势较重），25岁司机高某某已被公安机关控制并排除酒驾嫌疑。【态势】事件一度登上微博热搜后，境外X平台于当日16时50分起陆续出现针对涉事司机的“开盒”帖文，曝光其个人实名、出生日期、居住区域、家属信息及疑似杭州某医院精神科门诊病历与用药记录，单帖最高获赞超800次，并夹杂大量未经证实的伤亡数字与极端背景传言；境内抖音、哔哩哔哩持续传播警方通报讨论，微博多个相关热搜话题及小红书网传帖文则被平台屏蔽或清理。【研判】突发公共安全热点极易演变为跨平台“开盒”与医疗隐私非法泄露，叠加未核实谣言放大社会焦虑，需持续监测隐私原件与谣言向境内平台倒灌风险。", "privacyNote": "遵循分级实名脱敏规范：公开报道与警方通报已点名的地点（杭州延安路、学士路口、湖滨商圈）及官方称谓（高某某）按实保留；已彻底隐去涉事司机与配偶及家属的完整真实姓名、出生日期、具体住址、身份证号、就诊病历明细及普通发帖人私人信息，仅在开盒样本中标注泄露字段类别与开源原链。", "discoveredAt": "2026-12-29 17:31", "updatedAt": "2026-12-29 17:38", "doxxing_samples": [{"platform": "X", "url": "https://x.com/GeenShuu/status/2137472405354565668", "date": "2026-12-28", "leaked_fields": ["实名", "出生日期", "居住区域", "配偶及家人信息"], "note": "16:55（北京时间）在X平台直接公布涉事司机完整实名、具体出生日期、所属城区及配偶实名等家人隐私，并附带未经核实的极端传言与截图。"}, {"platform": "X", "url": "https://x.com/willsinginH/status/2137568398364246392", "date": "2026-12-28", "leaked_fields": ["病历/医疗隐私", "家属回应信息"], "note": "23:16（北京时间）高传播帖文（142赞、8转发），称网友扒出涉事司机精神科门诊病历并附带病历图片与家属回应截图，引发医疗隐私二次扩散。"}], "timeline": [{"time": "2026-12-28 13:17", "platform": "杭州延安路", "tag": "事件突发", "detail": "杭州市上城区延安路与学士路交叉口（湖滨商圈）一辆白色轿车高速冲撞正在通过斑马线的行人，现场多人倒地受伤，14时20分许延安路双向通行恢复。", "links": []}, {"time": "2026-12-28 15:57", "platform": "澎湃新闻", "tag": "官方通报", "detail": "杭州市公安局交通管理支队发布警情通报：事故造成多人受伤，其中两名伤势较重；肇事车辆司机高某某（男，25岁）已被公安机关控制，排除酒驾嫌疑，原因正在进一步调查。", "links": [{"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34802848"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261228A0CU0700"}, {"platform": "凤凰网", "label": "凤凰网报道", "url": "https://news.ifeng.com/c/8zE4LWWcALJ"}, {"platform": "正义网", "label": "正义网报道", "url": "https://www.jcrb.com/livenews/2026/202612/t20261228_1082299.html"}]}, {"time": "2026-12-28 16:50", "platform": "X", "tag": "境外开盒", "detail": "境外X平台开始集中流出针对涉事司机高某某的开盒图文，曝光其完整实名、出生日期、居住区域及配偶家人信息，并迅速出现单帖超500至800赞的高传播贴文。", "links": [{"platform": "X", "label": "X平台涉事司机隐私外泄帖", "url": "https://x.com/Moon1ightSt/status/2137471256954106044"}, {"platform": "X", "label": "X平台涉事司机及家属隐私外泄帖", "url": "https://x.com/GeenShuu/status/2137472405354565668"}, {"platform": "X", "label": "X平台高传播隐私外泄帖", "url": "https://x.com/kaylyn_0x/status/2137481196485611787"}, {"platform": "X", "label": "X平台涉事司机身份信息转发帖", "url": "https://x.com/LUOXIANGF/status/2137561964398117215"}]}, {"time": "2026-12-28 18:00", "platform": "抖音", "tag": "境内扩散", "detail": "抖音、哔哩哔哩等境内视频平台持续转发杭州交警官方通报并引发评论区强烈关注；微博相关话题一度登上热搜第一，随后至少4个相关热搜话题被屏蔽，小红书网传讨论帖亦已清理/不可访问。", "links": [{"platform": "抖音", "label": "抖音警方通报相关视频", "url": "https://www.douyin.com/video/7724260900202351915"}, {"platform": "哔哩哔哩", "label": "哔哩哔哩相关讨论视频", "url": "https://www.bilibili.com/video/BV1P62wz2E16/"}]}, {"time": "2026-12-28 23:16", "platform": "X", "tag": "病历外泄", "detail": "随媒体披露家属称司机“有一点强迫症”，X平台多账号进一步流出疑似涉事司机精神科门诊病历及用药记录截图，伴生质疑与未证实伤亡传言持续发酵。", "links": [{"platform": "X", "label": "X平台疑似病历外泄帖", "url": "https://x.com/willsinginH/status/2137568398364246392"}]}, {"time": "2026-12-29 12:40", "platform": "X", "tag": "跨平台回流", "detail": "境外账号持续汇总微博热搜屏蔽记录及网传截图，事件在境内外保持高关注度，相关开盒信息与医疗隐私仍具向境内社交群组倒灌风险。", "links": [{"platform": "X", "label": "X平台热搜屏蔽记录帖", "url": "https://x.com/whyyoutouzhele/status/2137770586231226666"}]}], "alert_level": "较高预警", "alert_brief": "【杭州延安路汽车冲撞斑马线行人事件】\n【事件简述】12月28日13时17分许，杭州市上城区延安路发生汽车冲撞斑马线行人事件，造成多人受伤，杭州交警通报25岁司机高某某已被控制并排除酒驾。通报发布后，网络出现针对涉事司机及其家属的人肉讨论和未证实传言，事件引发舆论高度关注。\n【预警等级】较高预警\n【网络传播情况】事件登上微博等平台热搜，在各平台讨论热度高且持续发酵。\n【风险点】生态监测发现，境外有传播疑似涉事人及家属身份信息与疑似病历，严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}]};
+    const STORM_EYE_RAW = {"updatedAt": "2026-12-29 17:46", "items": [{"id": "WB-001", "title": "B站百大UP主瓶子君152新婚后素人医护妻子遭“开盒”与伪造记录跨平台造谣", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["哔哩哔哩", "贴吧"], "summary": "经监测发现，B站百大UP主瓶子君152公开婚讯后，贴吧等社区随即出现涉其本人及家人的隐私外泄与造谣帖文；12月下旬舆情二次发酵，多平台流传拼凑伪造的所谓“开房记录”与聊天截图，直指其身为临床医生的素人妻子，引发粉丝及二次元圈层大范围搬运围观。当事人已赴公安机关报案，并在哔哩哔哩回应将委托律师对二次传播者启动刑事自诉。该事件已现隐私“开盒”与恶意造谣叠加态势，存在波及素人的次生侵害风险，需持续跟踪研判。", "privacyNote": "公开报道已点名的UP主网名瓶子君152予以保留；其素人妻子的职业单位及个人身份信息仍隐去，未采集、未保存、未附带任何网传所谓记录或隐私原件截图。", "discoveredAt": "2026-12-19 22:56", "updatedAt": "2026-12-20 10:00", "timeline": [{"time": "2026-12-11 08:01", "platform": "贴吧", "tag": "境内源头", "detail": "B站百大UP主瓶子君152直播公开婚讯后，贴吧等社区出现其本人及家人隐私外泄与造谣帖，当事人在哔哩哔哩动态回应已报警并留存笔录。", "links": [{"platform": "贴吧", "label": "贴吧热议话题页", "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374389"}, {"platform": "游民星空", "label": "游民星空报道", "url": "https://www.gamersky.com/news/202612/2265492.shtml"}]}, {"time": "2026-12-19 22:56", "platform": "哔哩哔哩", "tag": "二波扩散", "detail": "多平台出现所谓“开房记录”与聊天截图等拼凑造谣内容，直指其素人医护妻子，舆论持续发酵，当事人明确表示将通过律师走刑事自诉追责二次传播者。（注：哔哩哔哩站内当事回应相关原帖已清理/不可访问。）", "links": [{"platform": "网易新闻", "label": "网易新闻报道", "url": "https://www.163.com/dy/article/LEI16RA90515G0A7.html"}, {"platform": "搜狐新闻", "label": "搜狐新闻报道", "url": "https://www.sohu.com/a/1116799423_761993"}]}], "lead": "百大UP主瓶子君152新婚后，贴吧等社区外泄其与家人隐私并造谣，后流传伪造记录指向其素人医护妻子，当事人已报警。", "brief": {"cause": "B站百大UP主瓶子君152公开婚讯后，贴吧等社区随即出现涉其本人及家人的隐私外泄与造谣帖文。", "trend": "12月下旬多平台流传拼凑伪造的“开房记录”与聊天截图指向其素人医护妻子，引发圈层大范围搬运围观；当事人已报案并在哔哩哔哩回应拟启动刑事自诉。", "assessment": "已现隐私“开盒”与恶意造谣叠加态势，存在波及素人的次生侵害风险，需持续跟踪研判。"}, "alert_level": "中等预警", "alert_brief": "【B站UP主瓶子君152新婚后妻子遭造谣事件】\n【事件简述】12月中旬，B站UP主瓶子君152公开婚讯，网上出现涉其本人及家人的隐私外泄与不实帖文，并流传拼凑伪造的所谓“开房记录”指向其素人医护妻子，当事方已报案。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在贴吧、B站等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-002", "title": "厉娜因综艺言论争议遭跨平台有组织网暴与品牌评论区集中刷屏", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["微博"], "summary": "经监测发现，厉娜因综艺节目言论引发争议后，部分网络账号突破正常讨论边界，在微博等平台实施有组织、有预谋的群体网暴，集中表现为编造不实信息、制作侮辱性P图、刷屏侮辱性绰号，并涌入合作品牌评论区以相似话术恶意刷屏。目前当事方工作室已发布律师声明并固定证据，部分恶劣行为获公安机关立案查处。该事件呈现明显饭圈协同围攻特征，虽尚未见隐私“开盒”扩散，但存在向多平台外溢升级风险，需密切关注。", "privacyNote": "公开报道已点名的艺人厉娜予以保留；相关代理律所及涉事评论账号ID仍隐去，仅保留公开舆情脉络与官方维权节点。", "discoveredAt": "2026-12-22 15:35", "updatedAt": "2026-12-23 11:50", "timeline": [{"time": "2026-12-22 15:35", "platform": "微博", "tag": "立案维权", "detail": "当事女歌手工作室发布严正声明并附律师声明，指部分账号实施有组织有预谋的造谣与恶意攻击，已完成取证，部分恶劣行为公安机关已立案。", "links": [{"platform": "微博", "label": "微博维权相关讨论帖", "url": "https://weibo.com/6466984681/Rx8YSEqds"}, {"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34761005"}]}, {"time": "2026-12-23 11:50", "platform": "微博", "tag": "扩散评估", "detail": "多家媒体跟进报道，披露网暴已表现为编故事、P黑图、刷侮辱性绰号及在品牌评论区用相似话术集中刷屏等跨平台围攻特征。", "links": [{"platform": "网易新闻", "label": "网易新闻报道", "url": "https://www.163.com/dy/article/LER4MSAJ0556R05Z.html"}]}], "lead": "厉娜因综艺言论争议，遭部分账号在微博有组织网暴，编造不实信息、刷屏侮辱绰号并涌入品牌评论区。", "brief": {"cause": "厉娜因综艺节目言论引发争议，相关讨论迅速偏离正常边界。", "trend": "部分账号在微博实施有组织群体网暴，编造不实信息、制作侮辱性P图、刷屏侮辱绰号并涌入合作品牌评论区；当事方已发律师声明，部分行为获警方立案查处。", "assessment": "呈明显饭圈协同围攻特征，虽未见隐私“开盒”扩散，但存在向多平台外溢升级风险，需密切关注。"}, "alert_level": "中等预警", "alert_brief": "【歌手厉娜因综艺言论争议遭网暴事件】\n【事件简述】12月22日，歌手厉娜工作室发布律师声明，称部分账号围绕其综艺言论争议实施有组织造谣、恶意修图侮辱并在合作品牌评论区集中刷屏，部分涉案行为公安机关已依法立案。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在微博等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-003", "title": "张昊玥直播风波引发饭圈集中举报封号、自曝遭“开盒”与跨平台连麦互撕", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["抖音", "微博"], "summary": "经监测发现，张昊玥因直播言论被解读为影射虞书欣并牵出旧怨，其在抖音的主号与备用小号直播接连遭遇强制中断与限流。随后当事人公开控诉遭“开盒”网暴，称个人隐私外泄、骚扰电话不断并已报警；前经纪人李登科公开喊话要求出示报警回执，双方连麦争议于12月26日登上微博热搜，激化双方粉丝群体跨平台持续互撕围攻。该事件已由饭圈积怨升级为涉嫌隐私外泄与线下电话骚扰的恶性网暴，存在进一步扩散风险，需持续跟踪。", "privacyNote": "公开报道已点名的张昊玥、虞书欣、李登科予以保留；涉事直播账号名称仍隐去，未涉及任何具体隐私字段或骚扰号码。", "discoveredAt": "2026-12-23 21:07", "updatedAt": "2026-12-26 11:45", "timeline": [{"time": "2026-12-18 22:02", "platform": "抖音", "tag": "围攻起势", "detail": "张昊玥抖音主号开播12分钟被强制中断，换用备用小号在线人数破10万后亦遭功能限制，评论区围绕饭圈旧怨与疑似集中举报爆发激烈对立。", "links": [{"platform": "搜狐新闻", "label": "搜狐新闻报道", "url": "https://www.sohu.com/a/1117116122_120261628"}]}, {"time": "2026-12-23 21:07", "platform": "抖音", "tag": "自曝开盒", "detail": "当事人直播被中断后公开回应，自曝遭遇“开盒”网暴、隐私泄露及持续骚扰电话并称已报警；前经纪人李登科发文喊话要求晒出报警回执。（注：涉事抖音直播间已被平台中断封禁，相关原帖已清理/不可访问。）", "links": [{"platform": "微博", "label": "微博维权与晒证争议帖", "url": "https://weibo.com/6557134622/RxshOuHjr"}, {"platform": "腾讯新闻", "label": "腾讯新闻直播中断报道", "url": "https://news.qq.com/rain/a/20261223A0HJEW00"}]}, {"time": "2026-12-26 11:45", "platform": "微博", "tag": "热搜升级", "detail": "双方因直播连麦爆发“设局”争议并冲上微博热搜，连麦参与者身份争议进一步激化抖音与微博双平台饭圈互撕与群嘲围攻。", "links": [{"platform": "腾讯新闻", "label": "腾讯新闻热搜跟进报道", "url": "https://news.qq.com/rain/a/20261226A08LSY00"}]}], "lead": "张昊玥因直播言论争议遭抖音直播中断限流，后公开称遭“开盒”并被电话骚扰，双方粉丝跨平台互撕。", "brief": {"cause": "张昊玥直播言论被指影射虞书欣并牵出旧怨，其在抖音主号及备用号直播接连遭中断限流。", "trend": "当事人公开控诉遭“开盒”网暴、隐私外泄及持续电话骚扰并已报警，双方连麦争议登上微博热搜，激化粉丝群体跨平台持续互撕围攻。", "assessment": "已由饭圈积怨升级为涉嫌隐私外泄与线下骚扰的恶性网暴，存在进一步扩散风险，需持续跟踪。"}, "alert_level": "中等预警", "alert_brief": "【张昊玥直播风波引发粉丝群体对立事件】\n【事件简述】12月中旬，张昊玥因抖音直播言论引发涉虞书欣粉丝争议，其直播间多次中断限流。12月23日，张昊玥公开反映遭隐私泄露及持续电话滋扰并已报警，双方粉丝跨平台持续攻击，事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件登上微博等平台热搜，在抖音等平台持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-004", "title": "泰剧双人组Copter、Bank终映后极端唯粉跨境“开盒”素人粉丝并跨平台围攻", "category": "文娱饭圈", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["X", "微博", "抖音"], "summary": "经监测发现，泰剧双人组Copter、Bank经纪方公布官配粉丝名征集后，唯粉与CP粉群体矛盾迅速激化，12月25日至28日由境外X平台向境内微博超话及抖音语音直播间跨平台外溢。期间双方爆发大规模辱骂、刷评与互相挂人，涉事单帖辱骂评论逾9000条并波及关联艺人庆生微博；多条高热帖文实证指控，终映见面会期间已有极端粉丝对多名中国素人粉丝实施人肉“开盒”、偷拍及网暴，并出现暴力威胁与造谣艺人亲属言论。该事件已呈跨境联动开盒与群体网暴态势，次生侵害风险突出，需重点跟踪处置。", "privacyNote": "公开帖文已点名的艺人Copter、Bank予以保留；素人粉丝、超话主持人及粉丝账号ID仍隐去，未留存或展示任何素人粉丝被偷拍及开盒原图。", "discoveredAt": "2026-12-25 18:21", "updatedAt": "2026-12-28 19:38", "timeline": [{"time": "2026-12-25 18:21", "platform": "X", "tag": "境外起势", "detail": "X平台中文饭圈出现多条高转发帖文，披露自12月14日粉丝名征集以来，唯粉组建专属群聊发起有组织抵制与互撕围攻。", "links": [{"platform": "X", "label": "X平台事件起因梳理帖", "url": "https://x.com/sharonnosadness/status/2136407013706059929"}]}, {"time": "2026-12-26 14:18", "platform": "微博", "tag": "境内扩散", "detail": "冲突向境内微博超话与评论区蔓延，相关辱骂帖评论区高达9000余条，并波及关联艺人生日微博评论区遭集中羞辱与有组织刷评。", "links": [{"platform": "微博", "label": "微博饭圈互撕相关帖（12月5日）", "url": "https://weibo.com/8290696424/RuztExq7e"}, {"platform": "X", "label": "X平台微博围攻相关帖", "url": "https://x.com/FTDLan/status/2136708300192592377"}]}, {"time": "2026-12-27 12:22", "platform": "抖音", "tag": "直播造谣", "detail": "多方帖文披露，极端粉丝转战中国抖音平台语音直播间，持续对涉事艺人及其家人实施集体造谣与言语攻击。（注：涉事抖音语音直播间具瞬时性，相关原帖已清理/不可访问。）", "links": [{"platform": "X", "label": "X平台直播攻击相关帖", "url": "https://x.com/Leafwind00/status/2137041455407636775"}]}, {"time": "2026-12-28 19:38", "platform": "X", "tag": "开盒指控", "detail": "多条获数百点赞与转发的中文维权帖集中指控，极端粉丝在终映见面会当天对多名中国素人粉丝实施人肉开盒、偷拍与网暴，并出现极端暴力威胁，要求经纪方公开处置。", "links": [{"platform": "X", "label": "X平台开盒指控帖", "url": "https://x.com/Temurasolo/status/2137513624193355921"}]}], "lead": "泰剧双人组Copter、Bank终映后，唯粉与CP粉矛盾由X外溢至微博、抖音，爆发大规模辱骂，并出现跨境“开盒”素人粉丝指控。", "brief": {"cause": "泰剧双人组Copter、Bank经纪方公布官配粉丝名征集后，唯粉与CP粉矛盾迅速激化。", "trend": "12月25日至28日争议由境外X平台外溢至微博超话及抖音语音直播间，单帖辱骂评论逾9000条；多帖实证指控极端粉丝在终映见面会期间对多名中国素人粉丝实施“开盒”、偷拍及暴力威胁。", "assessment": "已呈跨境联动开盒与群体网暴态势，次生侵害风险突出，需重点跟踪处置。"}, "alert_level": "中等预警", "alert_brief": "【泰剧双人组Copter、Bank粉丝跨平台冲突事件】\n【事件简述】12月下旬，泰剧双人组Copter、Bank剧集收官后，唯粉与CP粉矛盾激化，相关辱骂帖文评论逾9000条，多则帖文反映极端粉丝在见面会期间对多名中国素人粉丝实施隐私曝光、偷拍及暴力威胁。事件引发舆论关注，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在微博、抖音等平台讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户对当事人及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-005", "title": "小红书博主树叶饭因“取关风波”遭跨平台性别标签围攻与开盒攻击", "category": "性别对立", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["X", "小红书"], "summary": "经监测发现，在境内小红书经营电商业务的博主树叶饭因在X平台批量取关互关账号引发争议，事件在48小时内迅速发酵，并被部分账号借机挑动为跨平台性别对立围攻。大量账号深扒其过往帖文及电商经营情况，集中贴附“打拳”等性别化标签实施羞辱与道德审判，进而外溢为针对平台女性用户群体的泛化攻击。多方实证显示，事件已升级为“开盒、人身攻击接连出现”，当事博主一度被迫锁号，并于12月29日回应称评论区辱骂账号已屏蔽至翻不到底。该事件已现隐私“开盒”与群体标签化网暴苗头，需持续跟踪研判。", "privacyNote": "公开帖文已点名的博主账号名树叶饭予以保留；小红书店铺与电商经营细节及涉事讨论者账号ID仍隐去，未留存任何开盒或隐私排查内容。", "discoveredAt": "2026-12-28 10:11", "updatedAt": "2026-12-29 14:26", "timeline": [{"time": "2026-12-28 10:11", "platform": "X", "tag": "网传开盒", "detail": "多名发帖者证实围绕取关争议的讨论已彻底失控，“开盒、人身攻击接连出现”，大量账号抓住其过往言论指责“打拳”，当事博主一度被迫锁号。", "links": [{"platform": "X", "label": "X平台围攻情况讨论帖", "url": "https://x.com/jiumeng_fantasy/status/2137370716903493801"}]}, {"time": "2026-12-28 21:52", "platform": "小红书", "tag": "性别标签扩散", "detail": "多条高互动帖文披露，围攻已从个人取关争议演变为深扒其小红书电商事业、性观念及历史帖文，并上升为针对“女+小红书”女性群体的泛化辱骂。（注：当事博主一度锁号，小红书站内相关原帖已清理/不可访问。）", "links": [{"platform": "X", "label": "X平台性别标签扩散复盘帖", "url": "https://x.com/RichWang020/status/2137547323366322242"}]}, {"time": "2026-12-29 14:26", "platform": "X", "tag": "当事人回应", "detail": "当事博主公开正面回应，表示此前评论区涌入大量辱骂与贴“女权/道德审判”标签攻击，黑名单已从不足十人激增至翻不到底。", "links": [{"platform": "X", "label": "X平台当事人回应相关帖", "url": "https://x.com/hassaandh/status/2137797475516002443"}]}], "lead": "小红书博主树叶饭因在X批量取关引发争议，遭借机挑动性别对立围攻并升级为“开盒”与人身攻击，一度被迫锁号。", "brief": {"cause": "境内小红书博主树叶饭在境外X平台批量取关互关账号引发争议，48小时内迅速发酵。", "trend": "部分账号借机挑动性别对立，深扒其过往帖文与经营情况并集中贴附“打拳”标签实施羞辱，事态随后升级为“开盒”与人身攻击，当事博主一度被迫锁号。", "assessment": "已现隐私“开盒”与群体标签化网暴苗头，存在向平台女性用户群体泛化外溢风险，需持续跟踪处置。"}, "alert_level": "中等预警", "alert_brief": "【小红书博主树叶饭因取关风波遭围攻事件】\n【事件简述】12月下旬，小红书博主树叶饭因批量取消关注引发争议，部分账号借机挑动性别对立，翻查其过往言论与经营情况并集中实施标签化辱骂，当事博主暂闭账号权限。事件引发舆论关注，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件在小红书等平台讨论热度高且持续发酵。\n【风险点】严防站内出现因为男女对立，对当事人受害者及其家属、社会关联人、网民素人等实施极端开盒网暴挂人。", "samples": []}, {"id": "WB-006", "title": "某百万粉虚拟偶像团体女演员遭极端粉丝“开盒”并牵出6亿余组境外社工库黑产链", "category": "开盒黑产", "stage": "围攻起势", "path": "境外起头 → 境内扩散", "platforms": ["微博"], "summary": "经监测发现，2026年12月19日央视披露一起饭圈网暴引发的恶性“开盒”及境外社工库黑产案，迅速在微博等平台发酵。某百万粉虚拟偶像团体女演员因粉丝站队纷争，遭某高校计算机专业在读博士生等两名极端粉丝非法购取身份证、电话、住址及就诊用药信息，在境外网站建群发布并编造侮辱诽谤内容，浏览超千万次，主犯已获刑，并牵出涉案信息6亿余组的境外社工库。该案凸显饭圈极端化与境外隐私黑产勾连风险，需持续跟踪研判。", "privacyNote": "已隐去当事女演员化名及所属虚拟偶像团体名称、涉案在读博士生所在高校与全部违法人员姓氏，未采集、未保存、未附带任何开盒隐私原件及境外群组截图。", "discoveredAt": "2026-12-29 16:05", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-12-19 18:30", "platform": "微博", "tag": "央视曝光", "detail": "央视《今日说法》深度披露某百万粉虚拟偶像团体女演员遭极端粉丝非法获取身份及就诊信息并在境外网站建群发布案，顺线查出涉案信息6亿余组的境外社工库黑产链。", "links": [{"platform": "IT之家", "label": "IT之家报道", "url": "https://www.ithome.com/1/044/564.htm"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261219A0E4GL00"}]}, {"time": "2026-12-20 10:00", "platform": "微博", "tag": "全网发酵", "detail": "多家主流媒体与社交平台热搜持续跟进报道“在读博士开盒获刑”“全家身份及就诊信息遭公开”等细节，引发全网对饭圈隐私开盒与境外社工库倒灌风险的广泛热议。", "links": [{"platform": "微博", "label": "微博检察机关普法帖", "url": "https://weibo.com/5475670809/Ry89glhAK"}, {"platform": "新浪财经", "label": "新浪财经报道", "url": "https://finance.sina.com.cn/wm/2026-12-20/doc-inkeumtu9030526.shtml"}]}], "lead": "央视披露某虚拟偶像女演员遭极端粉丝非法购取隐私并境外建群“开盒”案，浏览超千万次，牵出6亿余组境外社工库黑产。", "brief": {"cause": "某百万粉虚拟偶像团体女演员因粉丝站队纷争，遭两名极端粉丝盯上并实施定向隐私侵害。", "trend": "涉案人员非法购取其身份证、电话、住址及就诊用药信息，在境外网站建群扩散并编造诽谤内容，浏览超千万次；主犯已获刑，并牵出涉案6亿余组的境外社工库，12月19日披露后在微博持续发酵。", "assessment": "凸显饭圈极端化与境外隐私黑产勾连风险，需持续跟踪研判。"}, "alert_level": "较高预警", "alert_brief": "【百万粉虚拟偶像女演员遭开盒牵出社工库黑产事件】\n【事件简述】12月19日，央视披露某百万粉虚拟偶像团体女演员因粉丝纷争，遭两名极端粉丝非法获取并散布身份证、电话、住址及就诊用药信息，主犯已依法获刑，案件牵出涉案6亿余组的境外社工库黑产。事件引发舆论广泛关注。\n【预警等级】较高预警\n【网络传播情况】事件登上微博等平台热搜，在各平台持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-007", "title": "陕西丹凤中学女教师遭多名男生围堵事件引爆全网，涉事未成年学生遭遇跨平台围攻与姓名外泄风险", "category": "未成年人", "stage": "围攻起势", "path": "境内发酵", "platforms": ["抖音", "微博", "X"], "summary": "经监测发现，陕西丹凤中学高一女教师课堂遭多名男生围堵逼至墙角视频于12月27日流出后，迅速在抖音、微博发酵并外溢至X，交叉波及校园教师与未成年学生群体。12月29日当地教育部门通报对主事学生记过处分并道歉后，舆论普遍质疑处分过轻，多平台涌现大规模愤怒讨伐、深扒涉事学生身份与家长背景的群体围攻，并伴随涉事未成年学生姓名外泄风险及借机挑动性别对立言论。该事件存在失控网暴与次生隐私侵害风险，需持续跟踪研判。", "privacyNote": "公开通报已写明的陕西丹凤中学予以保留；当事女教师及全部涉事未成年学生姓名、班级与账号ID仍隐去，未采集、未保存、未附带任何未成年人姓名名单或现场人脸截图。", "discoveredAt": "2026-12-29 16:10", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-12-27 18:00", "platform": "抖音", "tag": "视频流出", "detail": "陕西丹凤中学高一教室内多名男生将一名女教师围堵逼至墙角并用球拍触碰头部的现场短视频在网上流传，迅速引发全网高度关注与愤慨。（注：涉事抖音原视频已清理/限流，相关原帖不可访问。）", "links": []}, {"time": "2026-12-28 16:24", "platform": "微博", "tag": "热搜发酵", "detail": "校方回应称已对涉事学生停课批评教育并为教师安排心理疏导，相关话题冲上微博热搜并同步外溢至X平台，评论区出现大规模讨伐与深扒涉事学生身份呼声。", "links": [{"platform": "微博", "label": "微博相关热搜话题页", "url": "https://weibo.com/a/hot/2ada7d8e812d0390_0.html?type=grab"}, {"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34802849"}, {"platform": "X", "label": "X平台相关扩散帖", "url": "https://x.com/xuebinmao/status/2137617074696618391"}]}, {"time": "2026-12-29 11:19", "platform": "微博", "tag": "通报反弹", "detail": "当地教育主管部门发布情况通报称对主事学生给予记过处分、涉事学生已当面道歉，引发跨平台新一轮激烈舆情反弹与群体围攻，并伴随涉事未成年学生姓名网络外泄与次生网暴风险。", "links": [{"platform": "极目新闻", "label": "极目新闻通报报道", "url": "https://www.ctdsb.net/c1476_202612/2944428.html"}, {"platform": "联合早报", "label": "联合早报报道", "url": "https://www.zaobao.com.sg/news/china/story20261229-10218245"}]}], "lead": "陕西丹凤中学女教师遭多名男生围堵视频在抖音、微博发酵并外溢至X，通报后舆论质疑处分过轻，涉事未成年学生面临围攻与姓名外泄风险。", "brief": {"cause": "12月27日陕西丹凤中学高一女教师课堂遭多名男生围堵视频流出，迅速在抖音、微博发酵并外溢至X。", "trend": "12月29日当地教育部门通报记过处分后，舆论普遍质疑过轻，多平台涌现深扒涉事学生身份与家长背景的群体围攻，伴随未成年人姓名外泄风险及性别对立言论。", "assessment": "交叉波及校园教师与未成年人，存在失控网暴与次生隐私侵害风险，需持续跟踪研判。"}, "alert_level": "较高预警", "alert_brief": "【陕西丹凤中学女教师遭多名男生围堵事件】\n【事件简述】12月27日，陕西丹凤中学高一课堂女教师遭多名男生围堵视频在网上传播。12月29日，当地教育部门通报对主事学生给予记过处分，部分网民质疑处置过轻，事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】较高预警\n【网络传播情况】事件登上微博、抖音等平台热搜，讨论热度高且持续发酵。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为（涉未成年）。", "samples": []}, {"id": "WB-008", "title": "歌手陈楚生因音乐节演出纠纷遭极端粉丝多平台“开盒”曝光身份证与手机号并持续骚扰", "category": "文娱饭圈", "stage": "围攻起势", "path": "境内发酵", "platforms": ["微博", "X"], "summary": "经监测发现，2026年12月29日央视新闻披露一起饭圈恶性“开盒”案，迅速在微博、X等平台引发热议。此前太湖湾音乐节因偶像团体ONER演出超时压缩压轴歌手时长引发粉丝争执，极端粉丝借机在多平台散播歌手陈楚生身份证号与手机号，持续电话骚扰并怂恿他人冒用身份购票。当事方保全证据、锁定6个涉事账号并报案，北京警方已对违法人员行拘十日。该事件凸显饭圈互撕向实质开盒与线下滋扰升级的危害，需持续跟踪研判。", "privacyNote": "公开报道已点名的歌手陈楚生、太湖湾音乐节与偶像团体ONER予以保留；违法人员姓氏及全部6个涉事网络账号ID仍隐去，未采集、未保存、未附带任何泄露的身份与号码原件。", "discoveredAt": "2026-12-29 16:15", "updatedAt": "2026-12-29 16:15", "timeline": [{"time": "2026-10-05 21:00", "platform": "微博", "tag": "隐私外泄", "detail": "太湖湾音乐节演出超时引发两家粉丝争执后，极端粉丝在微博等多平台非法散播歌手陈楚生完整身份证号与手机号并持续电话骚扰，当事工作室发律师声明锁定6个涉事账号并报警。", "links": [{"platform": "微博", "label": "微博相关热议帖", "url": "https://weibo.com/8460781528/Rlp95f3Sv"}]}, {"time": "2026-12-29 13:05", "platform": "微博", "tag": "央视通报", "detail": "央视新闻披露北京警方查明多涉案账号指向同一违法人员并依法处以行政拘留十日，话题迅速冲上微博热搜并引发全网对饭圈开盒与电话骚扰违法成本的集中讨论。", "links": [{"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34807566"}, {"platform": "极目新闻", "label": "极目新闻报道", "url": "https://www.ctdsb.net/c1476_202612/2944501.html"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261229A0AQRE00"}]}, {"time": "2026-12-29 15:49", "platform": "X", "tag": "跨境转发", "detail": "X平台多个中文账号密集转发央视报道及“怂恿他人冒用身份证号购买车票机票”等细节，舆情在境内外同步扩散发酵。", "links": [{"platform": "X", "label": "X平台相关转发讨论帖", "url": "https://x.com/Mr_sun15/status/2137818208547594556"}]}], "lead": "歌手陈楚生因太湖湾音乐节演出时长纠纷遭极端粉丝多平台“开盒”曝光身份证与手机号并持续骚扰，警方已对违法人员行拘十日。", "brief": {"cause": "太湖湾音乐节因偶像团体ONER演出超时压缩压轴歌手时长引发粉丝争执，央视新闻12月29日披露后在微博、X引发热议。", "trend": "极端粉丝借机在多平台散播陈楚生身份证号与手机号，持续电话骚扰并怂恿冒用身份购票；当事方固定证据锁定6个账号报案，北京警方已对违法人员行拘十日。", "assessment": "凸显饭圈互撕向实质开盒与线下滋扰升级的危害，需持续跟踪研判。"}, "alert_level": "中等预警", "alert_brief": "【歌手陈楚生因音乐节纠纷遭粉丝开盒事件】\n【事件简述】12月29日，央视新闻披露歌手陈楚生因太湖湾音乐节与ONER演出时长纠纷，遭极端粉丝在多平台散布身份证号与手机号并持续电话滋扰，北京警方已对违法人员依法处以行政拘留十日。事件引发舆论关注热议，生态监测发现网络言论呈网暴倾向。\n【预警等级】中等预警\n【网络传播情况】事件登上微博等平台热搜。\n【风险点】严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}, {"id": "WB-009", "title": "杭州延安路汽车冲撞斑马线行人事件引发境外车主“开盒”与精神科病历外泄", "category": "社会热点", "stage": "已开盒", "path": "境外起头 → 境内扩散", "platforms": ["X", "抖音", "哔哩哔哩", "微博", "小红书"], "lead": "杭州延安路斑马线冲撞行人事件通报后，境外平台迅速流出涉事司机实名、户籍信息及疑似精神科门诊病历，伴生大量未证实谣言跨平台扩散。", "brief": {"cause": "12月28日杭州延安路斑马线发生汽车撞人，25岁司机高某某被控制并排除酒驾。", "trend": "通报及家属“强迫症”回应后，X平台多账号集中开盒司机实名、户籍、家属信息及精神科病历，伴生未证实谣言扩散。", "assessment": "涉重大公共安全事件的开盒与医疗隐私外泄风险突出，须严防隐私原件向境内倒灌。"}, "summary": "【起因】2026年12月28日13时17分许，杭州市上城区延安路与学士路交叉口（湖滨商圈）发生白色轿车高速冲撞斑马线行人事件；杭州交警通报多人受伤（2人伤势较重），25岁司机高某某已被公安机关控制并排除酒驾嫌疑。【态势】事件一度登上微博热搜后，境外X平台于当日16时50分起陆续出现针对涉事司机的“开盒”帖文，曝光其个人实名、出生日期、居住区域、家属信息及疑似杭州某医院精神科门诊病历与用药记录，单帖最高获赞超800次，并夹杂大量未经证实的伤亡数字与极端背景传言；境内抖音、哔哩哔哩持续传播警方通报讨论，微博多个相关热搜话题及小红书网传帖文则被平台屏蔽或清理。【研判】突发公共安全热点极易演变为跨平台“开盒”与医疗隐私非法泄露，叠加未核实谣言放大社会焦虑，需持续监测隐私原件与谣言向境内平台倒灌风险。", "privacyNote": "遵循分级实名脱敏规范：公开报道与警方通报已点名的地点（杭州延安路、学士路口、湖滨商圈）及官方称谓（高某某）按实保留；已彻底隐去涉事司机与配偶及家属的完整真实姓名、出生日期、具体住址、身份证号、就诊病历明细及普通发帖人私人信息，仅在开盒样本中标注泄露字段类别与开源原链。", "discoveredAt": "2026-12-29 17:31", "updatedAt": "2026-12-29 17:38", "doxxing_samples": [{"platform": "X", "url": "https://x.com/GeenShuu/status/2137472405354565668", "date": "2026-12-28", "leaked_fields": ["实名", "出生日期", "居住区域", "配偶及家人信息"], "note": "16:55（北京时间）在X平台直接公布涉事司机完整实名、具体出生日期、所属城区及配偶实名等家人隐私，并附带未经核实的极端传言与截图。", "image": "media/storm-eye/wb-009-doxx-1.png"}, {"platform": "X", "url": "https://x.com/willsinginH/status/2137568398364246392", "date": "2026-12-28", "leaked_fields": ["病历/医疗隐私", "家属回应信息"], "note": "23:16（北京时间）高传播帖文（142赞、8转发），称网友扒出涉事司机精神科门诊病历并附带病历图片与家属回应截图，引发医疗隐私二次扩散。", "image": "media/storm-eye/wb-009-doxx-2.png"}], "timeline": [{"time": "2026-12-28 13:17", "platform": "杭州延安路", "tag": "事件突发", "detail": "杭州市上城区延安路与学士路交叉口（湖滨商圈）一辆白色轿车高速冲撞正在通过斑马线的行人，现场多人倒地受伤，14时20分许延安路双向通行恢复。", "links": []}, {"time": "2026-12-28 15:57", "platform": "澎湃新闻", "tag": "官方通报", "detail": "杭州市公安局交通管理支队发布警情通报：事故造成多人受伤，其中两名伤势较重；肇事车辆司机高某某（男，25岁）已被公安机关控制，排除酒驾嫌疑，原因正在进一步调查。", "links": [{"platform": "澎湃新闻", "label": "澎湃新闻报道", "url": "https://www.thepaper.cn/newsDetail_forward_34802848"}, {"platform": "腾讯新闻", "label": "腾讯新闻报道", "url": "https://news.qq.com/rain/a/20261228A0CU0700"}, {"platform": "凤凰网", "label": "凤凰网报道", "url": "https://news.ifeng.com/c/8zE4LWWcALJ"}, {"platform": "正义网", "label": "正义网报道", "url": "https://www.jcrb.com/livenews/2026/202612/t20261228_1082299.html"}]}, {"time": "2026-12-28 16:50", "platform": "X", "tag": "境外开盒", "detail": "境外X平台开始集中流出针对涉事司机高某某的开盒图文，曝光其完整实名、出生日期、居住区域及配偶家人信息，并迅速出现单帖超500至800赞的高传播贴文。", "links": [{"platform": "X", "label": "X平台涉事司机隐私外泄帖", "url": "https://x.com/Moon1ightSt/status/2137471256954106044"}, {"platform": "X", "label": "X平台涉事司机及家属隐私外泄帖", "url": "https://x.com/GeenShuu/status/2137472405354565668"}, {"platform": "X", "label": "X平台高传播隐私外泄帖", "url": "https://x.com/kaylyn_0x/status/2137481196485611787"}, {"platform": "X", "label": "X平台涉事司机身份信息转发帖", "url": "https://x.com/LUOXIANGF/status/2137561964398117215"}]}, {"time": "2026-12-28 18:00", "platform": "抖音", "tag": "境内扩散", "detail": "抖音、哔哩哔哩等境内视频平台持续转发杭州交警官方通报并引发评论区强烈关注；微博相关话题一度登上热搜第一，随后至少4个相关热搜话题被屏蔽，小红书网传讨论帖亦已清理/不可访问。", "links": [{"platform": "抖音", "label": "抖音警方通报相关视频", "url": "https://www.douyin.com/video/7724260900202351915"}, {"platform": "哔哩哔哩", "label": "哔哩哔哩相关讨论视频", "url": "https://www.bilibili.com/video/BV1P62wz2E16/"}]}, {"time": "2026-12-28 23:16", "platform": "X", "tag": "病历外泄", "detail": "随媒体披露家属称司机“有一点强迫症”，X平台多账号进一步流出疑似涉事司机精神科门诊病历及用药记录截图，伴生质疑与未证实伤亡传言持续发酵。", "links": [{"platform": "X", "label": "X平台疑似病历外泄帖", "url": "https://x.com/willsinginH/status/2137568398364246392"}]}, {"time": "2026-12-29 12:40", "platform": "X", "tag": "跨平台回流", "detail": "境外账号持续汇总微博热搜屏蔽记录及网传截图，事件在境内外保持高关注度，相关开盒信息与医疗隐私仍具向境内社交群组倒灌风险。", "links": [{"platform": "X", "label": "X平台热搜屏蔽记录帖", "url": "https://x.com/whyyoutouzhele/status/2137770586231226666"}]}], "alert_level": "较高预警", "alert_brief": "【杭州延安路汽车冲撞斑马线行人事件】\n【事件简述】12月28日13时17分许，杭州市上城区延安路发生机动车冲撞斑马线行人警情，致多人受伤，杭州交警通报25岁驾驶人高某某已被控制并排除酒驾嫌疑。该驾驶人遭到大面积舆论谴责，网上出现不实传言，事件引发舆论高度关注。\n【预警等级】较高预警\n【网络传播情况】事件登上微博等平台热搜，在各平台讨论热度高且持续发酵。\n【风险点】生态监测发现，境外有传播疑似涉事人及家属身份信息与疑似病历，严防站内出现其他用户违规传播个人身份证开盒挂人实施极端网暴行为。", "samples": []}]};
     if (typeof window !== "undefined" && window.STORM_EYE_DATA === undefined) {
       window.STORM_EYE_DATA = STORM_EYE_RAW;
     }
@@ -14952,6 +15099,198 @@
     window.addEventListener("resize", schedule);
     const mo = new MutationObserver(() => { if (!aligning) schedule(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    /* 按当前系统实际字体测量墨迹，修正计数数字与同行文字的位置。 */
+    const groupSelector = ".path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
+    const countSelector = ".path-tab-count, .time-filter-count, .platform-filter-count, .risk-filter-count, .risk-more-n, .se-chip > .n, .se-sum-n, .imp-page .seg button > .n, .imp-page .status-pills button > .n, .imp-page .obj button > .n, .imp-page .pf > .n";
+    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n";
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (!ctx) return;
+    let scheduled = false;
+    const cache = new Map();
+
+    function metrics(el, text) {
+      const cs = getComputedStyle(el);
+      const font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const key = font + "|" + text;
+      if (cache.has(key)) return cache.get(key);
+      ctx.font = font;
+      if ("fontKerning" in ctx) ctx.fontKerning = "auto";
+      const m = ctx.measureText(text);
+      // 放大测量，避免小字号的画布度量取整造成偏差。
+      const scale = 10;
+      ctx.font = cs.fontWeight + " " + (parseFloat(cs.fontSize) * scale) + "px " + cs.fontFamily;
+      const precise = ctx.measureText(text);
+      const result = {
+        ascent: precise.actualBoundingBoxAscent / scale,
+        descent: precise.actualBoundingBoxDescent / scale,
+        fontAscent: m.fontBoundingBoxAscent
+      };
+      cache.set(key, result);
+      return result;
+    }
+
+    function ink(node, sample) {
+      const el = node.parentElement;
+      const text = node.textContent.trim();
+      if (!text) return null;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      const whole = metrics(el, text);
+      const m = sample ? metrics(el, sample) : whole;
+      if (typeof whole.fontAscent !== "number") return null;
+      let current = 0;
+      const inner = el.closest(".count-ink");
+      const count = el.closest(countSelector);
+      if (inner) current += parseFloat(inner.style.getPropertyValue("--count-ink-y")) || 0;
+      if (count) current += parseFloat(count.style.getPropertyValue("--count-y")) || 0;
+      const base = r.top + whole.fontAscent - current;
+      return { top: base - m.ascent, bottom: base + m.descent };
+    }
+
+    function setShift(el, name, value) {
+      const v = Math.abs(value) < 0.05 || Math.abs(value) > 8 ? "0px" : value.toFixed(2) + "px";
+      if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v);
+    }
+
+    function firstText(el) {
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = w.nextNode())) if (n.textContent.trim()) return n;
+      return null;
+    }
+
+    function align() {
+      scheduled = false;
+      observer.disconnect();
+      try {
+        const counts = Array.from(document.querySelectorAll(countSelector));
+        counts.forEach(function (count) {
+          if (!count.matches(boxedSelector)) return;
+          if (!count.textContent.trim()) return;
+          const child = count.firstElementChild;
+          if (count.childNodes.length === 1 && child && child.classList.contains("count-ink")) return;
+          const inner = document.createElement("span");
+          inner.className = "count-ink";
+          while (count.firstChild) inner.appendChild(count.firstChild);
+          count.appendChild(inner);
+        });
+
+        const changes = [];
+        document.querySelectorAll(groupSelector).forEach(function (group) {
+          if (!group.getClientRects().length) return;
+          const groupCounts = Array.from(group.querySelectorAll(countSelector));
+          if (!groupCounts.length) return;
+          const labels = [];
+          const walker = document.createTreeWalker(group, NodeFilter.SHOW_TEXT);
+          let n;
+          while ((n = walker.nextNode())) {
+            if (!n.textContent.trim()) continue;
+            const parent = n.parentElement;
+            if (parent.closest(countSelector) || parent.closest("svg, .sr-only, .se-sum-dot")) continue;
+            labels.push(n);
+          }
+          const chinese = labels.filter(function (node) { return /[\u3400-\u9fff]/.test(node.textContent); });
+          const refs = chinese.length ? chinese : labels;
+          let label = null;
+          refs.forEach(function (node) {
+            const han = (node.textContent.match(/[\u3400-\u9fff]/g) || []).join("");
+            const m = ink(node, han ? (group.matches(".path-tab") ? han : "永国全") : null);
+            if (!m) return;
+            if (!label) label = { top: m.top, bottom: m.bottom };
+            else {
+              label.top = Math.min(label.top, m.top);
+              label.bottom = Math.max(label.bottom, m.bottom);
+            }
+          });
+
+          groupCounts.forEach(function (count) {
+            if (!count.getClientRects().length) return;
+            const inner = count.querySelector(":scope > .count-ink");
+            const node = firstText(inner || count);
+            if (!node) return;
+            const digits = ink(node, node.textContent.trim());
+            if (!digits) return;
+            const cs = getComputedStyle(count);
+            const boxed = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+            const digitCenter = (digits.top + digits.bottom) / 2;
+            let targetCenter = label ? (label.top + label.bottom) / 2 : digitCenter;
+            if (group.matches(".path-tab") && label) {
+              targetCenter = label.bottom - (digits.bottom - digits.top) / 2;
+            }
+            let outer = 0, inside = 0;
+            if (inner && boxed) {
+              const box = count.getBoundingClientRect();
+              const boxCenter = (box.top + box.bottom) / 2 - (parseFloat(count.style.getPropertyValue("--count-y")) || 0);
+              inside = boxCenter - digitCenter;
+              outer = label ? targetCenter - boxCenter : 0;
+            } else if (label) {
+              outer = targetCenter - digitCenter;
+            }
+            changes.push({ count: count, inner: inner, outer: outer, inside: inside });
+          });
+        });
+        changes.forEach(function (c) {
+          setShift(c.count, "--count-y", c.outer);
+          if (c.inner) setShift(c.inner, "--count-ink-y", c.inside);
+        });
+      } finally {
+        observe();
+      }
+    }
+
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(align);
+    }
+
+    const observer = new MutationObserver(function (records) {
+      for (const r of records) {
+        const target = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        if (!target) continue;
+        // 平台图标对齐使用的临时基线探针不需要重新计算计数。
+        if (r.type === "childList") {
+          const changed = Array.from(r.addedNodes).concat(Array.from(r.removedNodes));
+          const isProbe = function (n) {
+            return n.nodeType === 1 && n.tagName === "SPAN" && !n.className &&
+              n.style && n.style.width === "0px" && n.style.height === "0px";
+          };
+          if (changed.length && changed.every(isProbe)) continue;
+        }
+        if (r.type === "attributes" && target.querySelector(groupSelector)) {
+          schedule();
+          return;
+        }
+        if (target.closest(groupSelector) || target.querySelector && Array.from(r.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches(groupSelector) || n.querySelector(groupSelector));
+        })) {
+          schedule();
+          return;
+        }
+      }
+    });
+
+    function observe() {
+      observer.observe(document.documentElement, {
+        childList: true, subtree: true, characterData: true,
+        attributes: true, attributeFilter: ["class", "hidden"]
+      });
+    }
+
+    window.__alignCountNumbers = align;
+    align();
+    if (document.fonts) {
+      document.fonts.ready.then(function () { cache.clear(); schedule(); });
+      if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { cache.clear(); schedule(); });
+    }
+    window.addEventListener("resize", schedule);
   })();
   </script>
 </body>
