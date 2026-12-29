@@ -482,7 +482,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(7, 16, 25, 0.88);
+      background: rgba(7, 12, 18, 0.96);
       z-index: 40;
       align-items: center;
       justify-content: center;
@@ -3540,7 +3540,90 @@
       .lb-prev { left: 4px; }
       .lb-next { right: 4px; }
       .lb-end { bottom: 10px; }
-      .lb-meta { top: 26px; }
+      .lb-meta { top: calc(28px + env(safe-area-inset-top, 0px)); }
+    }
+
+    /* 大图查看器：缩放控制条（仅灯箱内部） */
+    .lightbox { cursor: default; }
+    .lightbox img { cursor: zoom-in; }
+    .lightbox.is-zoomed, .lightbox.is-zoomed img { cursor: grab; }
+    .lb-tools {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: none;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(17, 20, 25, 0.82);
+      -webkit-backdrop-filter: blur(14px) saturate(1.1);
+      backdrop-filter: blur(14px) saturate(1.1);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+      color: #e8e6e1;
+      white-space: nowrap;
+      max-width: calc(100vw - 16px);
+      cursor: default;
+      touch-action: manipulation;
+    }
+    .lightbox.show .lb-tools { display: inline-flex; }
+    .lb-tool {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #e8e6e1;
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lb-tool-text { padding: 0 12px; }
+    .lb-tool:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+    .lb-tool:focus-visible { outline: 2px solid #f0b4b4; outline-offset: -2px; }
+    .lb-tool[disabled] { opacity: 0.35; cursor: default; background: transparent; }
+    .lb-tool-text[data-lb-zoom="native"] { color: #f1d3d3; }
+    .lb-tool-text[data-lb-zoom="native"][aria-pressed="true"] { background: rgba(158, 27, 27, 0.55); color: #fff; }
+    .lb-zoom-level {
+      min-width: 46px;
+      padding: 0 2px;
+      text-align: center;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: #c9c6bf;
+      user-select: none;
+    }
+    .lb-tool-sep { width: 1px; height: 18px; margin: 0 4px; background: rgba(255, 255, 255, 0.16); }
+    .lb-original svg { opacity: 0.8; }
+    .lightbox .lb-end { bottom: 74px; }
+    @media (max-width: 640px) {
+      .lightbox { padding: 64px 8px 76px; }
+      .lb-tools { bottom: max(12px, env(safe-area-inset-bottom)); padding: 3px; gap: 0; border-radius: 9px; }
+      .lb-tool { height: 40px; min-width: 38px; font-size: 13px; }
+      .lb-tool-text { padding: 0 9px; }
+      .lb-zoom-level { min-width: 40px; font-size: 12px; }
+      .lb-tool-sep { margin: 0 2px; }
+      .lightbox .lb-end { bottom: 70px; }
+      .lb-close { top: calc(16px + env(safe-area-inset-top, 0px)); right: 10px; }
+    }
+    @media (max-width: 720px) {
+      /* 手机顶栏横向溢出时，打开灯箱期间将可视区域限制在屏幕内，避免顶部控件被切掉 */
+      html:has(body.is-lightbox-open),
+      body.is-lightbox-open { overflow-x: clip; }
+      .lb-close { top: calc(16px + env(safe-area-inset-top, 0px)); }
     }
       /* ===== 仅换底色：方案 B 暖纸底色（其余一律不动） ===== */
     html, body { background: #F3EFE6 !important; }
@@ -4526,6 +4609,14 @@
     <img alt="" />
     <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="下一张"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8.5 4.5 15 11l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="lb-end" role="status" aria-live="polite"></p>
+    <div class="lb-tools" role="toolbar" aria-label="图片缩放">
+      <button type="button" class="lb-tool lb-tool-icon" data-lb-zoom="out" aria-label="缩小"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <span class="lb-zoom-level" data-lb-zoom-level aria-live="polite">适配</span>
+      <button type="button" class="lb-tool lb-tool-icon" data-lb-zoom="in" aria-label="放大"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <span class="lb-tool-sep" aria-hidden="true"></span>
+      <button type="button" class="lb-tool lb-tool-text" data-lb-zoom="native" aria-pressed="false">1:1 原图</button>
+      <a class="lb-tool lb-tool-text lb-original" data-lb-original href="#" target="_blank" rel="noopener noreferrer">新窗口打开原图<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.3 2.7 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
     <div class="update-notice-text">
@@ -7696,11 +7787,17 @@
       if (!box) return;
       const img = box.querySelector("img");
       if (!img) return;
+      const tools = box.querySelector(".lb-tools");
+      const levelEl = box.querySelector("[data-lb-zoom-level]");
+      const nativeBtn = box.querySelector('[data-lb-zoom="native"]');
+      const outBtn = box.querySelector('[data-lb-zoom="out"]');
+      const inBtn = box.querySelector('[data-lb-zoom="in"]');
+      const originalLink = box.querySelector("[data-lb-original]");
 
       const MIN_SCALE = 1;
-      const MAX_HARD = 8;
-      const NATIVE_CAP = 2;
+      const MAX_HARD = 10;
       const PAN_THRESHOLD = 4;
+      const STEP = 1.4;
 
       let scale = 1;
       let tx = 0;
@@ -7711,12 +7808,59 @@
       let panStart = null;
       let pointers = new Map();
       let lastPinchDist = 0;
+      let lastTap = { t: 0, x: 0, y: 0 };
+      let lastTouchTapAt = 0;
 
-      function maxScale() {
+      function isTall() {
+        return img.naturalWidth > 0 && img.naturalHeight / img.naturalWidth >= 1.45;
+      }
+
+      function nativeScale() {
         const natural = img.naturalWidth;
         const displayed = img.clientWidth || 1;
-        if (!natural) return 6;
-        return Math.min(MAX_HARD, Math.max(3, (natural / displayed) * NATIVE_CAP));
+        if (!natural) return 2;
+        return natural / displayed;
+      }
+
+      function maxScale() {
+        return Math.min(MAX_HARD, Math.max(5, nativeScale() * 2, readableScale()));
+      }
+
+      // 「1:1 原图」目标倍率：宽图按真实像素 1:1；超长竖图放大到接近屏幕宽度，便于上下滑动阅读。
+      function readableScale() {
+        const displayed = img.clientWidth || 1;
+        const native = nativeScale();
+        if (isTall()) {
+          const inset = box.clientWidth <= 640 ? 10 : 80;
+          const room = box.clientWidth - inset * 2;
+          const naturalW = img.naturalWidth || displayed;
+          // 原图明显比屏幕窄（小图）时放大到接近屏幕宽度；其余按真实像素 1:1
+          if (naturalW < room * 0.72) return Math.max(1, room / displayed);
+          return Math.max(1, native);
+        }
+        return Math.max(native, 1.5);
+      }
+
+      function syncTools() {
+        const fit = scale <= MIN_SCALE + 0.001;
+        if (levelEl) {
+          if (fit) levelEl.textContent = "适配";
+          else {
+            const pct = Math.round(nativeScale() > 0 ? (scale / nativeScale()) * 100 : scale * 100);
+            levelEl.textContent = pct + "%";
+          }
+        }
+        if (nativeBtn) {
+          nativeBtn.textContent = fit ? "1:1 原图" : "适配屏幕";
+          nativeBtn.setAttribute("aria-pressed", fit ? "false" : "true");
+        }
+        if (outBtn) outBtn.disabled = fit;
+        if (inBtn) inBtn.disabled = scale >= maxScale() - 0.001;
+        if (originalLink) {
+          const src = img.getAttribute("src") || "";
+          if (src) originalLink.setAttribute("href", src);
+          else originalLink.removeAttribute("href");
+        }
       }
 
       function apply() {
@@ -7727,6 +7871,7 @@
         }
         box.classList.toggle("is-zoomed", scale > MIN_SCALE + 0.001);
         box.classList.toggle("is-panning", panning);
+        syncTools();
       }
 
       function resetTransform() {
@@ -7758,11 +7903,13 @@
         const viewH = box.clientHeight;
         const w = img.clientWidth * scale;
         const h = img.clientHeight * scale;
-        const margin = 64;
-        const maxX = Math.max(0, (w + viewW) / 2 - margin);
-        const maxY = Math.max(0, (h + viewH) / 2 - margin);
-        tx = Math.min(maxX, Math.max(-maxX, tx));
-        ty = Math.min(maxY, Math.max(-maxY, ty));
+        // 图比屏幕大时，边缘最多拖到屏幕边缘；比屏幕小时保持居中，不会把图拖飞。
+        const maxX = Math.max(0, (w - viewW) / 2 + (w > viewW ? 0 : 0));
+        const maxY = Math.max(0, (h - viewH) / 2);
+        if (w <= viewW) tx = 0;
+        else tx = Math.min(maxX, Math.max(-maxX, tx));
+        if (h <= viewH) ty = 0;
+        else ty = Math.min(maxY, Math.max(-maxY, ty));
       }
 
       function zoomAt(clientX, clientY, nextScale) {
@@ -7770,9 +7917,7 @@
         const s2 = Math.min(maxScale(), Math.max(MIN_SCALE, nextScale));
         if (Math.abs(s2 - s) < 1e-4) {
           if (s2 <= MIN_SCALE) {
-            scale = 1;
-            tx = 0;
-            ty = 0;
+            scale = 1; tx = 0; ty = 0;
             apply();
           }
           return;
@@ -7785,26 +7930,86 @@
         ty = ty + (clientY - visCy) * k;
         scale = s2;
         if (scale <= MIN_SCALE + 1e-6) {
-          scale = 1;
-          tx = 0;
-          ty = 0;
+          scale = 1; tx = 0; ty = 0;
         } else {
           clampPan();
         }
         apply();
       }
 
+      function center() {
+        const r = box.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+
+      function alignAfterReadable() {
+        const viewW = box.clientWidth;
+        const viewH = box.clientHeight;
+        const w = img.clientWidth * scale;
+        const h = img.clientHeight * scale;
+        if (isTall()) {
+          // 从顶部开始往下读
+          ty = h > viewH ? (h - viewH) / 2 : 0;
+          tx = 0;
+        } else if (w > viewW) {
+          // 宽图从左侧第一列开始看
+          tx = (w - viewW) / 2;
+        }
+        clampPan();
+        apply();
+      }
+
+      function showReadable(clientX, clientY, fromPoint) {
+        const target = Math.min(maxScale(), readableScale());
+        const c = center();
+        zoomAt(fromPoint ? clientX : c.x, fromPoint ? clientY : c.y, target);
+        if (!fromPoint) alignAfterReadable();
+      }
+
+      function toggleReadable(clientX, clientY) {
+        if (scale > MIN_SCALE + 0.01) resetTransform();
+        else showReadable(clientX, clientY, true);
+      }
+
+      function zoomStep(dir) {
+        const c = center();
+        zoomAt(c.x, c.y, dir > 0 ? scale * STEP : scale / STEP);
+      }
+
+      if (tools) {
+        tools.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+        tools.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const btn = e.target.closest("[data-lb-zoom]");
+          if (!btn) return;
+          e.preventDefault();
+          const kind = btn.getAttribute("data-lb-zoom");
+          if (kind === "in") zoomStep(1);
+          else if (kind === "out") zoomStep(-1);
+          else if (kind === "native") {
+            if (scale > MIN_SCALE + 0.01) resetTransform();
+            else showReadable(0, 0, false);
+          }
+        });
+        tools.addEventListener("dblclick", function (e) { e.stopPropagation(); });
+      }
+
       box.addEventListener("wheel", function (e) {
         if (!box.classList.contains("show")) return;
+        if (tools && tools.contains(e.target)) return;
         e.preventDefault();
         const factor = Math.exp(-e.deltaY * 0.0025);
         zoomAt(e.clientX, e.clientY, scale * factor);
       }, { passive: false });
 
+      ["gesturestart", "gesturechange", "gestureend"].forEach(function (name) {
+        box.addEventListener(name, function (e) { e.preventDefault(); }, { passive: false });
+      });
+
       img.addEventListener("pointerdown", function (e) {
         if (!box.classList.contains("show")) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
         try { img.setPointerCapture(e.pointerId); } catch (err) {}
         moved = false;
         if (pointers.size === 2) {
@@ -7822,7 +8027,8 @@
 
       img.addEventListener("pointermove", function (e) {
         if (!pointers.has(e.pointerId)) return;
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const prev = pointers.get(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: prev.type });
         if (pointers.size === 2) {
           const pts = Array.from(pointers.values());
           const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
@@ -7835,12 +8041,10 @@
           lastPinchDist = dist;
           return;
         }
+        if (pointers.size === 1 && panStart && Math.hypot(e.clientX - panStart.x, e.clientY - panStart.y) > PAN_THRESHOLD) moved = true;
         if (panning && panStart && scale > MIN_SCALE + 0.001) {
-          const dx = e.clientX - panStart.x;
-          const dy = e.clientY - panStart.y;
-          if (Math.hypot(dx, dy) > PAN_THRESHOLD) moved = true;
-          tx = panStart.tx + dx;
-          ty = panStart.ty + dy;
+          tx = panStart.tx + (e.clientX - panStart.x);
+          ty = panStart.ty + (e.clientY - panStart.y);
           clampPan();
           apply();
         }
@@ -7848,10 +8052,23 @@
 
       function endPointer(e) {
         if (!pointers.has(e.pointerId)) return;
+        const info = pointers.get(e.pointerId);
         pointers.delete(e.pointerId);
         if (pointers.size < 2) lastPinchDist = 0;
         if (pointers.size === 0) {
           if (moved) suppressClick = true;
+          // 触屏双击：两次轻点切换放大 / 适配
+          if (!moved && e.type === "pointerup" && info && info.type !== "mouse") {
+            const now = Date.now();
+            if (now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 28) {
+              toggleReadable(e.clientX, e.clientY);
+              lastTap = { t: 0, x: 0, y: 0 };
+              lastTouchTapAt = now;
+              suppressClick = true;
+            } else {
+              lastTap = { t: now, x: e.clientX, y: e.clientY };
+            }
+          }
           panning = false;
           panStart = null;
           apply();
@@ -7864,41 +8081,73 @@
       img.addEventListener("pointerup", endPointer);
       img.addEventListener("pointercancel", endPointer);
 
+      img.addEventListener("dblclick", function (e) {
+        if (!box.classList.contains("show")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (Date.now() - lastTouchTapAt < 600) return;
+        toggleReadable(e.clientX, e.clientY);
+      });
+
       box.addEventListener("click", function (e) {
         if (!box.classList.contains("show")) return;
+        if (e.target.closest(".lb-tools, .lb-close, .lb-nav")) return;
         if (suppressClick) {
           suppressClick = false;
           e.preventDefault();
           return;
         }
         const onImg = e.target === img || img.contains(e.target);
-        if (onImg && scale > MIN_SCALE + 0.001) {
+        if (onImg) {
+          // 点图片本身不关闭，避免想放大时误关
           e.preventDefault();
+          return;
+        }
+        if (scale > MIN_SCALE + 0.001) {
+          // 放大状态下点背景先还原，不直接关闭
+          resetTransform();
           return;
         }
         closeLightbox();
       });
 
       document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
         if (!box.classList.contains("show")) return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        closeLightbox();
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          closeLightbox();
+          return;
+        }
+        if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomStep(1); }
+        else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomStep(-1); }
+        else if (e.key === "0") { e.preventDefault(); resetTransform(); }
       }, true);
 
       img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      img.addEventListener("load", function () {
+        if (box.classList.contains("show")) resetTransform();
+        else syncTools();
+      });
 
+      let lastSrc = img.getAttribute("src") || "";
       let wasOpen = box.classList.contains("show");
       const mo = new MutationObserver(function () {
         const open = box.classList.contains("show");
         document.body.classList.toggle("is-lightbox-open", open);
-        if (open !== wasOpen) {
+        const src = img.getAttribute("src") || "";
+        if (open !== wasOpen || (open && src !== lastSrc)) {
           wasOpen = open;
+          lastSrc = src;
           resetTransform();
         }
+        lastSrc = src;
       });
       mo.observe(box, { attributes: true, attributeFilter: ["class"] });
+      mo.observe(img, { attributes: true, attributeFilter: ["src"] });
+      window.addEventListener("resize", function () {
+        if (box.classList.contains("show")) resetTransform();
+      });
     })();
 
     document.getElementById("app").addEventListener("keydown", function (e) {
