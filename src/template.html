@@ -492,15 +492,26 @@
       touch-action: none;
     }
     .lightbox.show { display: flex; }
+    .lb-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
     .lightbox img {
-      max-width: 100%;
-      max-height: 100%;
-      border-radius: 8px;
-      transform-origin: center center;
+      position: absolute;
+      left: 0;
+      top: 0;
+      max-width: none;
+      max-height: none;
+      border-radius: 4px;
       user-select: none;
       -webkit-user-drag: none;
-      will-change: transform;
+      transform: none;
+      will-change: auto;
     }
+    .lightbox.is-pannable,
+    .lightbox.is-pannable img,
     .lightbox.is-zoomed,
     .lightbox.is-zoomed img { cursor: grab; }
     .lightbox.is-panning,
@@ -3464,7 +3475,7 @@
 
     /* 原地大图预览：左右中线箭头在图外两侧，不挡画面。 */
     .lightbox { padding: 64px 96px 40px; }
-    .lightbox img { object-fit: contain; }
+    .lightbox img { object-fit: fill; }
     .lb-meta {
       position: absolute;
       top: 22px;
@@ -3546,7 +3557,9 @@
     /* 大图查看器：缩放控制条（仅灯箱内部） */
     .lightbox { cursor: default; }
     .lightbox img { cursor: zoom-in; }
-    .lightbox.is-zoomed, .lightbox.is-zoomed img { cursor: grab; }
+    .lightbox.is-zoomed, .lightbox.is-zoomed img,
+    .lightbox.is-pannable, .lightbox.is-pannable img { cursor: grab; }
+    .lightbox.is-panning, .lightbox.is-panning img { cursor: grabbing; }
     .lb-tools {
       position: absolute;
       left: 50%;
@@ -3607,7 +3620,6 @@
       user-select: none;
     }
     .lb-tool-sep { width: 1px; height: 18px; margin: 0 4px; background: rgba(255, 255, 255, 0.16); }
-    .lb-original svg { opacity: 0.8; }
     .lightbox .lb-end { bottom: 74px; }
     @media (max-width: 640px) {
       .lightbox { padding: 64px 8px 76px; }
@@ -4606,7 +4618,7 @@
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="上一张"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13.5 4.5 7 11l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <img alt="" />
+    <div class="lb-stage"><img alt="" draggable="false" /></div>
     <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="下一张"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8.5 4.5 15 11l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="lb-end" role="status" aria-live="polite"></p>
     <div class="lb-tools" role="toolbar" aria-label="图片缩放">
@@ -4615,7 +4627,6 @@
       <button type="button" class="lb-tool lb-tool-icon" data-lb-zoom="in" aria-label="放大"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <span class="lb-tool-sep" aria-hidden="true"></span>
       <button type="button" class="lb-tool lb-tool-text" data-lb-zoom="native" aria-pressed="false">1:1 原图</button>
-      <a class="lb-tool lb-tool-text lb-original" data-lb-original href="#" target="_blank" rel="noopener noreferrer">新窗口打开原图<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.3 2.7 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
   <div id="update-notice" class="update-notice" role="status" aria-live="polite" aria-hidden="true">
@@ -7787,21 +7798,24 @@
       if (!box) return;
       const img = box.querySelector("img");
       if (!img) return;
+      const stage = box.querySelector(".lb-stage") || box;
       const tools = box.querySelector(".lb-tools");
       const levelEl = box.querySelector("[data-lb-zoom-level]");
       const nativeBtn = box.querySelector('[data-lb-zoom="native"]');
       const outBtn = box.querySelector('[data-lb-zoom="out"]');
       const inBtn = box.querySelector('[data-lb-zoom="in"]');
-      const originalLink = box.querySelector("[data-lb-original]");
 
-      const MIN_SCALE = 1;
-      const MAX_HARD = 10;
-      const PAN_THRESHOLD = 4;
       const STEP = 1.4;
+      const MAX_NATIVE = 4;
+      const PAN_THRESHOLD = 4;
 
-      let scale = 1;
-      let tx = 0;
-      let ty = 0;
+      // 当前渲染尺寸（CSS 像素）。缩放一律改 <img> 的真实 width/height，不用 transform 拉伸。
+      let dispW = 0;
+      let dispH = 0;
+      let left = 0;
+      let top = 0;
+      let fitW = 0;
+      let fitH = 0;
       let panning = false;
       let moved = false;
       let suppressClick = false;
@@ -7811,42 +7825,81 @@
       let lastTap = { t: 0, x: 0, y: 0 };
       let lastTouchTapAt = 0;
 
+      function dpr() {
+        return (typeof window !== "undefined" && window.devicePixelRatio) || 1;
+      }
+
+      function snap(v) {
+        const d = dpr();
+        return Math.round(v * d) / d;
+      }
+
+      function natural() {
+        const nw = img.naturalWidth || 0;
+        const nh = img.naturalHeight || 0;
+        return { nw: nw, nh: nh };
+      }
+
       function isTall() {
-        return img.naturalWidth > 0 && img.naturalHeight / img.naturalWidth >= 1.45;
+        const n = natural();
+        return n.nw > 0 && n.nh / n.nw >= 1.45;
       }
 
-      function nativeScale() {
-        const natural = img.naturalWidth;
-        const displayed = img.clientWidth || 1;
-        if (!natural) return 2;
-        return natural / displayed;
-      }
-
-      function maxScale() {
-        return Math.min(MAX_HARD, Math.max(5, nativeScale() * 2, readableScale()));
-      }
-
-      // 「1:1 原图」目标倍率：宽图按真实像素 1:1；超长竖图放大到接近屏幕宽度，便于上下滑动阅读。
-      function readableScale() {
-        const displayed = img.clientWidth || 1;
-        const native = nativeScale();
-        if (isTall()) {
-          const inset = box.clientWidth <= 640 ? 10 : 80;
-          const room = box.clientWidth - inset * 2;
-          const naturalW = img.naturalWidth || displayed;
-          // 原图明显比屏幕窄（小图）时放大到接近屏幕宽度；其余按真实像素 1:1
-          if (naturalW < room * 0.72) return Math.max(1, room / displayed);
-          return Math.max(1, native);
+      function insets() {
+        const w = box.clientWidth || 0;
+        const mobile = w <= 720;
+        const multi = box.classList.contains("is-multi");
+        if (mobile) {
+          return { top: 64, bottom: 76, left: multi ? 48 : 8, right: multi ? 48 : 8 };
         }
-        return Math.max(native, 1.5);
+        return { top: 56, bottom: 72, left: multi ? 84 : 16, right: multi ? 84 : 16 };
+      }
+
+      function measureFit() {
+        const n = natural();
+        const viewW = box.clientWidth || 1;
+        const viewH = box.clientHeight || 1;
+        if (!n.nw || !n.nh) {
+          fitW = img.clientWidth || 1;
+          fitH = img.clientHeight || 1;
+          return;
+        }
+        const pad = insets();
+        const availW = Math.max(40, viewW - pad.left - pad.right);
+        const availH = Math.max(40, viewH - pad.top - pad.bottom);
+        // 与原先 max-width/max-height 一致：只缩小，不把小图放大超过原图像素。
+        const s = Math.min(1, availW / n.nw, availH / n.nh);
+        fitW = n.nw * s;
+        fitH = n.nh * s;
+      }
+
+      function maxW() {
+        const n = natural();
+        const nativeCap = (n.nw || fitW || 1) * MAX_NATIVE;
+        return Math.max(fitW || 1, nativeCap);
+      }
+
+      function minW() {
+        return fitW || 1;
+      }
+
+      function isFit() {
+        return !fitW || dispW <= fitW + 0.6;
+      }
+
+      function canPan() {
+        const viewW = box.clientWidth || 0;
+        const viewH = box.clientHeight || 0;
+        return dispW > viewW + 1 || dispH > viewH + 1;
       }
 
       function syncTools() {
-        const fit = scale <= MIN_SCALE + 0.001;
+        const fit = isFit();
         if (levelEl) {
           if (fit) levelEl.textContent = "适配";
           else {
-            const pct = Math.round(nativeScale() > 0 ? (scale / nativeScale()) * 100 : scale * 100);
+            const n = natural();
+            const pct = Math.round(n.nw ? (dispW / n.nw) * 100 : 100);
             levelEl.textContent = pct + "%";
           }
         }
@@ -7855,29 +7908,49 @@
           nativeBtn.setAttribute("aria-pressed", fit ? "false" : "true");
         }
         if (outBtn) outBtn.disabled = fit;
-        if (inBtn) inBtn.disabled = scale >= maxScale() - 0.001;
-        if (originalLink) {
-          const src = img.getAttribute("src") || "";
-          if (src) originalLink.setAttribute("href", src);
-          else originalLink.removeAttribute("href");
-        }
+        if (inBtn) inBtn.disabled = dispW >= maxW() - 0.6;
+      }
+
+      function clampPan() {
+        const viewW = box.clientWidth || 0;
+        const viewH = box.clientHeight || 0;
+        if (dispW <= viewW + 0.5) left = (viewW - dispW) / 2;
+        else left = Math.min(0, Math.max(viewW - dispW, left));
+        if (dispH <= viewH + 0.5) top = (viewH - dispH) / 2;
+        else top = Math.min(0, Math.max(viewH - dispH, top));
       }
 
       function apply() {
-        if (scale <= MIN_SCALE + 1e-6 && Math.abs(tx) < 0.5 && Math.abs(ty) < 0.5) {
-          img.style.transform = "";
-        } else {
-          img.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+        if (!dispW || !dispH) {
+          measureFit();
+          dispW = fitW;
+          dispH = fitH;
+          left = 0;
+          top = 0;
         }
-        box.classList.toggle("is-zoomed", scale > MIN_SCALE + 0.001);
+        clampPan();
+        const w = snap(dispW);
+        const h = snap(dispH);
+        img.style.transform = "none";
+        img.style.width = w + "px";
+        img.style.height = h + "px";
+        img.style.maxWidth = "none";
+        img.style.maxHeight = "none";
+        img.style.left = snap(left) + "px";
+        img.style.top = snap(top) + "px";
+        const zoomed = !isFit();
+        box.classList.toggle("is-zoomed", zoomed);
+        box.classList.toggle("is-pannable", canPan());
         box.classList.toggle("is-panning", panning);
         syncTools();
       }
 
-      function resetTransform() {
-        scale = 1;
-        tx = 0;
-        ty = 0;
+      function resetView() {
+        measureFit();
+        dispW = fitW;
+        dispH = fitH;
+        left = 0;
+        top = 0;
         panning = false;
         moved = false;
         panStart = null;
@@ -7890,90 +7963,84 @@
         box.classList.remove("show");
         img.removeAttribute("src");
         img.src = "";
-        resetTransform();
+        resetView();
       }
 
-      function clampPan() {
-        if (scale <= MIN_SCALE + 0.001) {
-          tx = 0;
-          ty = 0;
-          return;
-        }
-        const viewW = box.clientWidth;
-        const viewH = box.clientHeight;
-        const w = img.clientWidth * scale;
-        const h = img.clientHeight * scale;
-        // 图比屏幕大时，边缘最多拖到屏幕边缘；比屏幕小时保持居中，不会把图拖飞。
-        const maxX = Math.max(0, (w - viewW) / 2 + (w > viewW ? 0 : 0));
-        const maxY = Math.max(0, (h - viewH) / 2);
-        if (w <= viewW) tx = 0;
-        else tx = Math.min(maxX, Math.max(-maxX, tx));
-        if (h <= viewH) ty = 0;
-        else ty = Math.min(maxY, Math.max(-maxY, ty));
+      function stagePoint(clientX, clientY) {
+        const r = stage.getBoundingClientRect ? stage.getBoundingClientRect() : box.getBoundingClientRect();
+        return { x: clientX - (r.left || 0), y: clientY - (r.top || 0) };
       }
 
-      function zoomAt(clientX, clientY, nextScale) {
-        const s = scale;
-        const s2 = Math.min(maxScale(), Math.max(MIN_SCALE, nextScale));
-        if (Math.abs(s2 - s) < 1e-4) {
-          if (s2 <= MIN_SCALE) {
-            scale = 1; tx = 0; ty = 0;
-            apply();
-          }
+      function zoomAt(clientX, clientY, nextW) {
+        if (!dispW) resetView();
+        const target = Math.min(maxW(), Math.max(minW(), nextW));
+        if (Math.abs(target - dispW) < 0.4) {
+          if (target <= minW() + 0.4) resetView();
           return;
         }
-        const rect = img.getBoundingClientRect();
-        const visCx = rect.left + rect.width / 2;
-        const visCy = rect.top + rect.height / 2;
-        const k = 1 - s2 / s;
-        tx = tx + (clientX - visCx) * k;
-        ty = ty + (clientY - visCy) * k;
-        scale = s2;
-        if (scale <= MIN_SCALE + 1e-6) {
-          scale = 1; tx = 0; ty = 0;
-        } else {
-          clampPan();
+        const p = stagePoint(clientX, clientY);
+        const u = dispW ? (p.x - left) / dispW : 0.5;
+        const v = dispH ? (p.y - top) / dispH : 0.5;
+        const ratio = target / dispW;
+        dispW = target;
+        dispH = dispH * ratio;
+        left = p.x - u * dispW;
+        top = p.y - v * dispH;
+        if (dispW <= minW() + 0.4) {
+          dispW = fitW;
+          dispH = fitH;
         }
         apply();
       }
 
-      function center() {
+      function centerClient() {
         const r = box.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return { x: (r.left || 0) + (box.clientWidth || 0) / 2, y: (r.top || 0) + (box.clientHeight || 0) / 2 };
       }
 
-      function alignAfterReadable() {
-        const viewW = box.clientWidth;
-        const viewH = box.clientHeight;
-        const w = img.clientWidth * scale;
-        const h = img.clientHeight * scale;
+      function alignReadable() {
+        const viewW = box.clientWidth || 0;
+        const viewH = box.clientHeight || 0;
+        const pad = insets();
         if (isTall()) {
-          // 从顶部开始往下读
-          ty = h > viewH ? (h - viewH) / 2 : 0;
-          tx = 0;
-        } else if (w > viewW) {
-          // 宽图从左侧第一列开始看
-          tx = (w - viewW) / 2;
+          top = dispH > viewH ? pad.top : (viewH - dispH) / 2;
+          left = dispW > viewW ? (viewW - dispW) / 2 : (viewW - dispW) / 2;
+        } else if (dispW > viewW) {
+          left = 0;
+          if (dispH <= viewH) top = (viewH - dispH) / 2;
+          else top = pad.top;
         }
-        clampPan();
         apply();
+      }
+
+      function readableWidth() {
+        const n = natural();
+        if (!n.nw) return Math.max(fitW * 2, fitW);
+        if (isTall()) {
+          const pad = insets();
+          const room = Math.max(40, (box.clientWidth || 0) - pad.left - pad.right);
+          if (n.nw < room * 0.72) return Math.max(fitW, room);
+          return Math.max(fitW, n.nw);
+        }
+        return Math.max(fitW, n.nw);
       }
 
       function showReadable(clientX, clientY, fromPoint) {
-        const target = Math.min(maxScale(), readableScale());
-        const c = center();
+        const target = Math.min(maxW(), readableWidth());
+        const c = centerClient();
         zoomAt(fromPoint ? clientX : c.x, fromPoint ? clientY : c.y, target);
-        if (!fromPoint) alignAfterReadable();
+        if (!fromPoint) alignReadable();
       }
 
       function toggleReadable(clientX, clientY) {
-        if (scale > MIN_SCALE + 0.01) resetTransform();
+        if (!isFit()) resetView();
         else showReadable(clientX, clientY, true);
       }
 
       function zoomStep(dir) {
-        const c = center();
-        zoomAt(c.x, c.y, dir > 0 ? scale * STEP : scale / STEP);
+        const c = centerClient();
+        const next = dir > 0 ? dispW * STEP : dispW / STEP;
+        zoomAt(c.x, c.y, next);
       }
 
       if (tools) {
@@ -7987,7 +8054,7 @@
           if (kind === "in") zoomStep(1);
           else if (kind === "out") zoomStep(-1);
           else if (kind === "native") {
-            if (scale > MIN_SCALE + 0.01) resetTransform();
+            if (!isFit()) resetView();
             else showReadable(0, 0, false);
           }
         });
@@ -7998,34 +8065,40 @@
         if (!box.classList.contains("show")) return;
         if (tools && tools.contains(e.target)) return;
         e.preventDefault();
+        if (!dispW) resetView();
         const factor = Math.exp(-e.deltaY * 0.0025);
-        zoomAt(e.clientX, e.clientY, scale * factor);
+        zoomAt(e.clientX, e.clientY, dispW * factor);
       }, { passive: false });
 
       ["gesturestart", "gesturechange", "gestureend"].forEach(function (name) {
         box.addEventListener(name, function (e) { e.preventDefault(); }, { passive: false });
       });
 
-      img.addEventListener("pointerdown", function (e) {
+      function onControl(target) {
+        return target && target.closest && target.closest(".lb-tools, .lb-close, .lb-nav");
+      }
+
+      box.addEventListener("pointerdown", function (e) {
         if (!box.classList.contains("show")) return;
+        if (onControl(e.target)) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
-        try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        try { box.setPointerCapture(e.pointerId); } catch (err) {}
         moved = false;
         if (pointers.size === 2) {
           panning = false;
           panStart = null;
           const pts = Array.from(pointers.values());
           lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        } else if (pointers.size === 1 && scale > MIN_SCALE + 0.001) {
+        } else if (pointers.size === 1 && canPan()) {
           panning = true;
-          panStart = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+          panStart = { x: e.clientX, y: e.clientY, left: left, top: top };
           apply();
         }
-        e.preventDefault();
+        if (e.pointerType === "mouse") e.preventDefault();
       });
 
-      img.addEventListener("pointermove", function (e) {
+      box.addEventListener("pointermove", function (e) {
         if (!pointers.has(e.pointerId)) return;
         const prev = pointers.get(e.pointerId);
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: prev.type });
@@ -8035,17 +8108,16 @@
           if (lastPinchDist > 0 && dist > 0) {
             const midX = (pts[0].x + pts[1].x) / 2;
             const midY = (pts[0].y + pts[1].y) / 2;
-            zoomAt(midX, midY, scale * (dist / lastPinchDist));
+            zoomAt(midX, midY, dispW * (dist / lastPinchDist));
             moved = true;
           }
           lastPinchDist = dist;
           return;
         }
         if (pointers.size === 1 && panStart && Math.hypot(e.clientX - panStart.x, e.clientY - panStart.y) > PAN_THRESHOLD) moved = true;
-        if (panning && panStart && scale > MIN_SCALE + 0.001) {
-          tx = panStart.tx + (e.clientX - panStart.x);
-          ty = panStart.ty + (e.clientY - panStart.y);
-          clampPan();
+        if (panning && panStart && canPan()) {
+          left = panStart.left + (e.clientX - panStart.x);
+          top = panStart.top + (e.clientY - panStart.y);
           apply();
         }
       });
@@ -8057,7 +8129,6 @@
         if (pointers.size < 2) lastPinchDist = 0;
         if (pointers.size === 0) {
           if (moved) suppressClick = true;
-          // 触屏双击：两次轻点切换放大 / 适配
           if (!moved && e.type === "pointerup" && info && info.type !== "mouse") {
             const now = Date.now();
             if (now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 28) {
@@ -8072,14 +8143,14 @@
           panning = false;
           panStart = null;
           apply();
-        } else if (pointers.size === 1 && scale > MIN_SCALE + 0.001) {
+        } else if (pointers.size === 1 && canPan()) {
           const pt = Array.from(pointers.values())[0];
           panning = true;
-          panStart = { x: pt.x, y: pt.y, tx: tx, ty: ty };
+          panStart = { x: pt.x, y: pt.y, left: left, top: top };
         }
       }
-      img.addEventListener("pointerup", endPointer);
-      img.addEventListener("pointercancel", endPointer);
+      box.addEventListener("pointerup", endPointer);
+      box.addEventListener("pointercancel", endPointer);
 
       img.addEventListener("dblclick", function (e) {
         if (!box.classList.contains("show")) return;
@@ -8091,21 +8162,20 @@
 
       box.addEventListener("click", function (e) {
         if (!box.classList.contains("show")) return;
-        if (e.target.closest(".lb-tools, .lb-close, .lb-nav")) return;
+        if (onControl(e.target)) return;
         if (suppressClick) {
           suppressClick = false;
           e.preventDefault();
+          e.stopPropagation();
           return;
         }
-        const onImg = e.target === img || img.contains(e.target);
+        const onImg = e.target === img;
         if (onImg) {
-          // 点图片本身不关闭，避免想放大时误关
           e.preventDefault();
           return;
         }
-        if (scale > MIN_SCALE + 0.001) {
-          // 放大状态下点背景先还原，不直接关闭
-          resetTransform();
+        if (!isFit()) {
+          resetView();
           return;
         }
         closeLightbox();
@@ -8121,12 +8191,12 @@
         }
         if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomStep(1); }
         else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomStep(-1); }
-        else if (e.key === "0") { e.preventDefault(); resetTransform(); }
+        else if (e.key === "0") { e.preventDefault(); resetView(); }
       }, true);
 
       img.addEventListener("dragstart", function (e) { e.preventDefault(); });
       img.addEventListener("load", function () {
-        if (box.classList.contains("show")) resetTransform();
+        if (box.classList.contains("show")) resetView();
         else syncTools();
       });
 
@@ -8139,16 +8209,17 @@
         if (open !== wasOpen || (open && src !== lastSrc)) {
           wasOpen = open;
           lastSrc = src;
-          resetTransform();
+          resetView();
         }
         lastSrc = src;
       });
       mo.observe(box, { attributes: true, attributeFilter: ["class"] });
       mo.observe(img, { attributes: true, attributeFilter: ["src"] });
       window.addEventListener("resize", function () {
-        if (box.classList.contains("show")) resetTransform();
+        if (box.classList.contains("show")) resetView();
       });
     })();
+
 
     document.getElementById("app").addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") return;
