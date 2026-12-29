@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "8735fe59041d172f",
-  "updatedAt": "2026-12-29 23:34 北京时间",
-  "updatedLabel": "12月29日 23:34",
-  "clueCount": 886,
-  "topId": "IR-043",
+  "revision": "c24c3d40e77edede",
+  "updatedAt": "2026-12-30 02:11 北京时间",
+  "updatedLabel": "12月30日 02:11",
+  "clueCount": 887,
+  "topId": "IR-044",
   "clues": [
+    {
+      "id": "IR-044",
+      "title": "抖音多账号批量发布「SCI 论文修改跑单」同质聊天记录，为论文代改业务引流",
+      "domainTags": [
+        "网络暴力"
+      ],
+      "riskPoints": [
+        "以威胁举报施压当事人，为学术不端交易引流"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
     {
       "id": "IR-043",
       "title": "抖音多账号以AI人物和正能量文案批量传播「苹果切片煮萝卜+绿豆」虚假降糖偏方并引流保健品",
