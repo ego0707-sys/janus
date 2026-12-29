@@ -4416,6 +4416,69 @@
       .time-filters-opts { align-self: flex-start; border-bottom: 0; }
       .time-filter { padding: 5px 8px 7px !important; }
     }
+
+    /* 线索目录平台筛选：紧接【发现时间】栏 */
+    .platform-filters-wrap { margin-top: 10px; }
+    .platform-filters { display: block; }
+    .platform-filters-opts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+    .platform-filter {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(92, 74, 62, 0.20);
+      background: #FBF9F4;
+      color: #44403C;
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .platform-filter:hover { border-color: rgba(139, 30, 30, 0.42); color: #8B1E1E; }
+    .platform-filter.is-on, .platform-filter.is-on:hover {
+      background: #8B1E1E;
+      border-color: #8B1E1E;
+      color: #FBF6EA;
+      font-weight: 600;
+    }
+    .platform-filter.is-zero:not(.is-on) { color: #A39A90; border-color: rgba(92, 74, 62, 0.12); }
+    .platform-filter .plat { gap: 0.36em; }
+    .platform-filter .platform-filter-count {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Noto Sans', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0;
+      color: #7D746C;
+      margin-left: 1px;
+      padding: 0 4px;
+      min-width: 16px;
+      text-align: center;
+      border: 1px solid rgba(92, 74, 62, 0.22);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      box-sizing: border-box;
+    }
+    .platform-filter.is-on .plat svg { filter: brightness(0) invert(1); }
+    .platform-filter.is-on .plat svg.mark-badge { filter: none; }
+    .platform-filter.is-on .platform-filter-count {
+      color: #FBF6EA;
+      font-weight: 600;
+      border-color: rgba(251, 246, 234, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .platform-filter.is-zero:not(.is-on) .platform-filter-count { color: #A39A90; }
+    @media (max-width: 800px) {
+      .platform-filters-wrap { margin-top: 8px; }
+      .platform-filters-opts { gap: 6px; }
+      .platform-filter { padding: 4px 8px; }
+    }
 </style>
 </head>
 <body>
@@ -4678,6 +4741,7 @@
     let riskFilter = "all";
 
     let timeFilter = "all";
+    let platformFilter = "all";
     let customStart = "";
     let customEnd = "";
 
@@ -4785,7 +4849,7 @@
       const counts = { all: 0, untagged: 0 };
       for (const name of DOMAIN_TAGS) counts[name] = 0;
       for (const c of activeClues()) {
-        if (!matchesSearch(c) || !inTimeRange(c)) continue;
+        if (!matchesSearch(c) || !inTimeRange(c) || !matchesPlatform(c)) continue;
         const tags = domainTagsOf(c);
         counts.all++;
         if (!tags.length) counts.untagged++;
@@ -4881,7 +4945,7 @@
     }
 
     function filteredClues() {
-      const rows = activeClues().filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c));
+      const rows = activeClues().filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c) && matchesPlatform(c));
       return rows.slice().sort((a, b) => {
         const dt = parseFound(b.foundAt) - parseFound(a.foundAt);
         if (dt !== 0) return dt;
@@ -5753,6 +5817,7 @@
         : `<div class="toolbar">
           <input class="search" type="search" placeholder="搜索编号、标题、原句、账号或标签" autocomplete="off" />
           ${timeFiltersHtml()}
+          ${platformFiltersHtml()}
           ${riskFiltersHtml()}
         </div>
         <div class="list" id="clue-list"></div>`;
@@ -5816,6 +5881,7 @@
 
     function setCatalogPath(next) {
       catalogPath = next === MOD_OVER ? MOD_OVER : (next === MOD_STEADY ? MOD_STEADY : MOD_MAIN);
+      platformFilter = "all";
       const url = new URL(location.href);
       url.searchParams.delete("path");
       if (catalogPath === MOD_OVER || catalogPath === MOD_STEADY) url.searchParams.set("module", catalogPath);
@@ -5844,8 +5910,11 @@
       if (filters) filters.dataset.bound = "";
       const timeWrap = app.querySelector(".time-filters-wrap");
       if (timeWrap) timeWrap.dataset.bound = "";
+      const platformWrap = app.querySelector(".platform-filters-wrap");
+      if (platformWrap) platformWrap.dataset.bound = "";
       bindFilters(app);
       bindTimeFilters(app);
+      bindPlatformFilters(app);
       refreshList();
       syncOverlays();
       window.scrollTo(0, 0);
@@ -5904,11 +5973,105 @@
       });
     }
 
+
+    function splitPlatformNames(name) {
+      return String(name || "").split(/[、,，/]/).map((s) => s.trim()).filter(Boolean);
+    }
+    // 与列表卡片同一口径：境内卡片只展示发现平台；境外来源卡片同时展示境外来源与境内痕迹。
+    function cardPlatforms(c) {
+      const names = [];
+      const add = (value) => {
+        for (const part of splitPlatformNames(value)) {
+          if (names.indexOf(part) < 0) names.push(part);
+        }
+      };
+      add(c && c.foundPlatform);
+      if (!isDomesticClue(c)) add(c && c.lookupPlatform);
+      return names;
+    }
+    const DOMESTIC_FILTER_PLATFORMS = new Set([
+      "百度贴吧", "贴吧", "抖音", "哔哩哔哩", "B站", "微博", "微博视频号", "知乎", "小红书",
+      "快手", "微信", "微信视频号", "微信公众号", "公众号", "微信小店", "闲鱼", "豆包",
+      "淘宝", "天猫", "新浪网", "新浪", "京东", "拼多多", "支付宝", "脉脉", "V2EX",
+      "虎扑", "西瓜视频", "央视频", "百度", "高德地图", "澎湃新闻", "微店", "境内小店"
+    ].map((name) => name.toLowerCase()));
+    function filterPlatforms(c) {
+      if (!c || clueModule(c) !== MOD_MAIN) return cardPlatforms(c);
+      const domestic = (name) => DOMESTIC_FILTER_PLATFORMS.has(name.toLowerCase());
+      const found = splitPlatformNames(c.foundPlatform);
+      const names = found.filter(domestic);
+      if (found.length !== names.length || !names.length) names.push(...splitPlatformNames(c.lookupPlatform).filter(domestic));
+      return Array.from(new Set(names));
+    }
+    function matchesPlatform(c, filter) {
+      const which = filter == null ? platformFilter : filter;
+      if (!which || which === "all") return true;
+      return filterPlatforms(c).indexOf(which) >= 0;
+    }
+    function modulePlatformOrder() {
+      const counts = {};
+      const order = [];
+      for (const c of activeClues()) {
+        for (const name of filterPlatforms(c)) {
+          if (!Object.prototype.hasOwnProperty.call(counts, name)) {
+            counts[name] = 0;
+            order.push(name);
+          }
+          counts[name]++;
+        }
+      }
+      const seen = order.slice();
+      return order.sort((a, b) => counts[b] - counts[a] || seen.indexOf(a) - seen.indexOf(b));
+    }
+    function platformCounts() {
+      const counts = { all: 0 };
+      for (const name of modulePlatformOrder()) counts[name] = 0;
+      for (const c of activeClues()) {
+        if (!matchesSearch(c) || !inTimeRange(c) || !matchesRisk(c)) continue;
+        counts.all++;
+        for (const name of filterPlatforms(c)) {
+          if (Object.prototype.hasOwnProperty.call(counts, name)) counts[name]++;
+        }
+      }
+      return counts;
+    }
+    function platformFiltersHtml() {
+      const counts = platformCounts();
+      const names = modulePlatformOrder();
+      if (platformFilter !== "all" && names.indexOf(platformFilter) < 0) platformFilter = "all";
+      const allOn = platformFilter === "all";
+      const buttons = [`<button type="button" class="platform-filter${allOn ? " is-on" : ""}" data-platform-filter="all" aria-pressed="${allOn ? "true" : "false"}">全部平台<span class="platform-filter-count" data-platform-count="all">${counts.all}</span></button>`];
+      for (const name of names) {
+        const on = platformFilter === name;
+        const n = counts[name] || 0;
+        buttons.push(`<button type="button" class="platform-filter${on ? " is-on" : ""}${n === 0 ? " is-zero" : ""}" data-platform-filter="${esc(name)}" aria-pressed="${on ? "true" : "false"}">${platOne(name)}<span class="platform-filter-count" data-platform-count="${esc(name)}">${n}</span></button>`);
+      }
+      return `<div class="platform-filters-wrap">
+        <div class="platform-filters" role="group" aria-label="按平台筛选">
+          <div class="platform-filters-opts">${buttons.join("")}</div>
+        </div>
+      </div>`;
+    }
+    function bindPlatformFilters(root) {
+      const scope = root || document;
+      const wrap = scope.querySelector(".platform-filters-wrap");
+      if (!wrap || wrap.dataset.bound === "1") return;
+      wrap.dataset.bound = "1";
+      wrap.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-platform-filter]");
+        if (!btn) return;
+        const next = btn.getAttribute("data-platform-filter") || "all";
+        platformFilter = (next !== "all" && next === platformFilter) ? "all" : next;
+        syncFilterChrome();
+        refreshList();
+      });
+    }
+
     function timeCounts() {
       const counts = { all: 0, today: 0, days3: 0, custom: 0 };
       const customReady = !!(customStart && customEnd);
       for (const c of activeClues()) {
-        if (!matchesRisk(c) || !matchesSearch(c)) continue;
+        if (!matchesRisk(c) || !matchesSearch(c) || !matchesPlatform(c)) continue;
         counts.all++;
         if (inTimeRange(c, "today")) counts.today++;
         if (inTimeRange(c, "days3")) counts.days3++;
@@ -5980,6 +6143,17 @@
       if (end && customEnd && end.value !== customEnd) end.value = customEnd;
       if (startLabel) startLabel.textContent = formatDateLabel(customStart || (start && start.value) || "");
       if (endLabel) endLabel.textContent = formatDateLabel(customEnd || (end && end.value) || "");
+      const pCounts = platformCounts();
+      scope.querySelectorAll("[data-platform-filter]").forEach((el) => {
+        const id = el.getAttribute("data-platform-filter");
+        const on = id === platformFilter;
+        const n = id === "all" ? pCounts.all : (pCounts[id] || 0);
+        el.classList.toggle("is-on", on);
+        el.classList.toggle("is-zero", id !== "all" && n === 0);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+        const slot = el.querySelector("[data-platform-count]");
+        if (slot) slot.textContent = String(n);
+      });
       const rCounts = riskCounts();
       scope.querySelectorAll("[data-risk-filter]").forEach((el) => {
         const id = el.getAttribute("data-risk-filter");
@@ -7281,6 +7455,7 @@
         }
         bindFilters(app);
         bindTimeFilters(app);
+      bindPlatformFilters(app);
         bindIndustry(app);
         refreshList();
         syncOverlays();
