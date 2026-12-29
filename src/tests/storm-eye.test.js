@@ -1,6 +1,6 @@
 "use strict";
 
-// v2.6.0【风暴眼】热点网暴与开盒苗头专区回归测试
+// v2.6.1【风暴眼】热点网暴与开盒苗头专区回归测试
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -10,7 +10,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-test("v2.6.0 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
+test("v2.6.1 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
   const pages = {
     "src/template.html": read("src/template.html"),
     "index.html": read("index.html"),
@@ -27,23 +27,51 @@ test("v2.6.0 storm-eye nav is present right after 仿冒专区 on main site and 
   assert.match(read("archive.html"), /href="index\.html#storm-eye">风暴眼<\/a>/);
 });
 
-test("v2.6.0 src/storm-eye.json ships clean empty state with zero demo data", () => {
+test("v2.6.1 src/storm-eye.json matches schema for both empty and populated datasets", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const items = Array.isArray(data) ? data : data.items;
   assert.ok(Array.isArray(items), "items is an array");
-  assert.equal(items.length, 0, "no fake demo data shipped");
+  const validCategories = new Set(["未成年人", "公警", "公职人员", "饭圈", "性别对立"]);
+  const validStages = new Set(["围攻起势", "已现开盒"]);
+  const validPaths = new Set(["境内发酵", "境外起头 → 境内扩散"]);
+  for (const item of items) {
+    assert.match(item.id, /^WB-\d{3,}$/, "valid WB-NNN id: " + item.id);
+    assert.ok(typeof item.title === "string" && item.title.trim().length > 0, item.id + " has title");
+    assert.ok(validCategories.has(item.category), item.id + " valid category: " + item.category);
+    assert.ok(validStages.has(item.stage), item.id + " valid stage: " + item.stage);
+    assert.ok(validPaths.has(item.path), item.id + " valid path: " + item.path);
+    assert.ok(Array.isArray(item.platforms) && item.platforms.length > 0, item.id + " has platforms");
+    assert.ok(typeof item.summary === "string" && item.summary.trim().length >= 40, item.id + " has summary");
+    assert.ok(Array.isArray(item.timeline), item.id + " timeline is array");
+    assert.ok(Array.isArray(item.samples), item.id + " samples is array");
+  }
 });
 
-test("v2.6.0 storm-eye section contains zero forbidden internal terms", () => {
+test("v2.6.1 storm-eye section uses 事件简述 and contains zero forbidden internal terms", () => {
   const tpl = read("src/template.html");
   const cssStart = tpl.indexOf("===== 风暴眼（v2.6.0） =====");
   const jsStart = tpl.indexOf("// ===== 风暴眼（v2.6.0） =====");
   assert.ok(cssStart > 0 && jsStart > cssStart, "storm-eye CSS & JS markers present");
   const jsEnd = tpl.indexOf("function render() {", jsStart);
   const block = tpl.slice(cssStart, cssStart + 9000) + tpl.slice(jsStart, jsEnd);
+  assert.equal(tpl.includes("苗头研判"), false, "template no longer contains 苗头研判");
+  assert.ok(block.includes('<h2 class="sec">事件简述</h2>'), "detail heading uses 事件简述");
   for (const bad of ["Qinglan", "清澜书", "Radar", "Grok", "巡查雷达", "阿兰", "Craft", "Forge", "Nimbus"]) {
     assert.equal(block.includes(bad), false, "forbidden term found: " + bad);
   }
+});
+
+test("v2.6.1 alignPlatformMarks probes inline wordmarks on their own line and guards cross-line jumps", () => {
+  const tpl = read("src/template.html");
+  const fnStart = tpl.indexOf("function referenceBaseline(plat)");
+  const fnEnd = tpl.indexOf("function schedule()", fnStart);
+  assert.ok(fnStart > 0 && fnEnd > fnStart, "alignment block present");
+  const code = tpl.slice(fnStart, fnEnd);
+  const inlineIdx = code.indexOf("if (!parentIsFlex(plat))");
+  const sibIdx = code.indexOf('parent.querySelectorAll(".plat .plat-name:not(.sr-only)")');
+  assert.ok(inlineIdx > 0 && sibIdx > inlineIdx, "inline flow probe runs BEFORE sibling search");
+  assert.match(code, /sameVisualRow\(plat,/, "flex sibling lookup checks sameVisualRow");
+  assert.match(code, /Math\.abs\(shift\)\s*<=\s*b\.height\s*\*\s*0\.85/, "shift magnitude guarded against cross-line jumps");
 });
 
 // Helper to execute storm-eye functions from built index.html in a minimal VM
@@ -100,24 +128,40 @@ function loadStormEyeRuntime() {
   return { ctx, appEl, api: ctx.__exports };
 }
 
-test("v2.6.0 empty state renders cleanly with 4-row filter controls and zero stats", () => {
-  const { appEl, api } = loadStormEyeRuntime();
+test("v2.6.1 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  // 1) Explicit empty state
+  ctx.window.STORM_EYE_DATA = { updatedAt: "2026-12-29 15:00", items: [] };
   api.renderStormEyeList();
-  const h = appEl.innerHTML;
-  assert.match(h, /暂无已收录事件，完成首轮核验后将按发现时间倒序展示。/);
-  assert.match(h, /id="se-search"/);
-  assert.match(h, /发现时间/);
-  assert.match(h, /data-se-time="days3"/);
-  assert.match(h, /data-se-time="days7"/);
-  assert.match(h, /data-se-time="days15"/);
-  assert.match(h, /重点类别/);
-  assert.match(h, /涉事平台/);
-  assert.match(h, /风险阶段/);
-  assert.match(h, /传播路径/);
-  assert.equal((h.match(/<div class="se-row/g) || []).length, 4, "exactly 4 filter rows");
+  const hEmpty = appEl.innerHTML;
+  assert.match(hEmpty, /暂无已收录事件，完成首轮核验后将按发现时间倒序展示。/);
+  assert.match(hEmpty, /id="se-search"/);
+  assert.match(hEmpty, /发现时间/);
+  assert.match(hEmpty, /data-se-time="days3"/);
+  assert.match(hEmpty, /data-se-time="days7"/);
+  assert.match(hEmpty, /data-se-time="days15"/);
+  assert.match(hEmpty, /重点类别/);
+  assert.match(hEmpty, /涉事平台/);
+  assert.match(hEmpty, /风险阶段/);
+  assert.match(hEmpty, /传播路径/);
+  assert.equal((hEmpty.match(/<div class="se-row/g) || []).length, 4, "exactly 4 filter rows");
+
+  // 2) Real src/storm-eye.json dataset
+  const realData = JSON.parse(read("src/storm-eye.json"));
+  ctx.window.STORM_EYE_DATA = realData;
+  api.renderStormEyeList();
+  const hReal = appEl.innerHTML;
+  assert.equal((hReal.match(/<div class="se-row/g) || []).length, 4, "4 filter rows with real data");
+  for (const item of realData.items) {
+    assert.ok(hReal.includes(item.id), "list includes real item " + item.id);
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    assert.match(det, /<h2 class="sec">事件简述<\/h2>/, item.id + " detail has 事件简述");
+    assert.equal(det.includes("苗头研判"), false, item.id + " detail has no 苗头研判");
+  }
 });
 
-test("v2.6.0 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
+test("v2.6.1 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = {
     updatedAt: "2026-12-29 14:00",
@@ -129,7 +173,7 @@ test("v2.6.0 6-dimension filtering, reverse numeric ID sort, and detail page ren
         stage: "围攻起势",
         path: "境内发酵",
         platforms: ["小红书", "抖音"],
-        summary: "在抖音和小红书扩散的办事纠纷围攻。",
+        summary: "在抖音和小红书扩散的办事纠纷围攻，多次提及小红书与抖音。",
         privacyNote: "工作人员隐私已脱敏。",
         discoveredAt: "2026-12-24 10:00",
         updatedAt: "2026-12-25 12:00",
@@ -197,10 +241,12 @@ test("v2.6.0 6-dimension filtering, reverse numeric ID sort, and detail page ren
   assert.match(emptyLedger, /当前筛选条件下暂无匹配事件/);
   assert.match(emptyLedger, /data-se-reset/);
 
-  // Detail page rendering: inline platform logos, timeline, samples, telegram /s/ URL
+  // Detail page rendering: 事件简述, inline platform logos, timeline, samples, telegram /s/ URL
   api.renderStormEyeDetail("WB-010");
   const det = appEl.innerHTML;
   assert.match(det, /测试事件十：校园纠纷学籍外泄/);
+  assert.match(det, /<h2 class="sec">事件简述<\/h2>/);
+  assert.equal(det.includes("苗头研判"), false);
   assert.match(det, /学生姓名与学籍信息已全部遮盖/);
   assert.match(det, /plat-inline/);
   assert.match(det, /扩散时间线/);

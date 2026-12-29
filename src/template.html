@@ -8114,7 +8114,7 @@
           "</header>" +
           meta4 +
           privacyHtml +
-          '<section class="blk"><h2 class="sec">苗头研判</h2><p class="prose">' + decorateText(d.summary || "") + "</p></section>" +
+          '<section class="blk"><h2 class="sec">事件简述</h2><p class="prose">' + decorateText(d.summary || "") + "</p></section>" +
           tlHtml +
           samplesHtml +
         "</main>";
@@ -13421,28 +13421,46 @@
       const d = getComputedStyle(el.parentElement).display;
       return d.indexOf("flex") >= 0 || d.indexOf("grid") >= 0;
     }
+    function sameVisualRow(a, b) {
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      if (!ra.height || !rb.height) return false;
+      return rb.bottom > ra.top && rb.top < ra.bottom;
+    }
     function referenceBaseline(plat) {
       const name = plat.querySelector(".plat-name:not(.sr-only)");
       if (name) return probe(name, null);
       const parent = plat.parentElement;
-      const sib = parent.querySelector(".plat .plat-name:not(.sr-only)");
-      if (sib) return probe(sib, null);
+      if (!parent) return null;
+      // Normal inline/block flow (including multi-line paragraphs): probe directly adjacent to plat so it measures plat's own line box.
+      if (!parentIsFlex(plat)) {
+        const pr = plat.getBoundingClientRect();
+        const yAfter = probe(parent, plat.nextSibling);
+        if (yAfter >= pr.top - 4 && yAfter <= pr.bottom + 8) return yAfter;
+        const yBefore = probe(parent, plat);
+        if (yBefore >= pr.top - 4 && yBefore <= pr.bottom + 8) return yBefore;
+        return null;
+      }
+      // Flex/grid container: only borrow a baseline from a sibling on the same visual row.
+      const sibs = parent.querySelectorAll(".plat .plat-name:not(.sr-only)");
+      for (const sib of sibs) {
+        if (sameVisualRow(plat, sib)) return probe(sib, null);
+      }
       for (const child of parent.children) {
         if (child === plat || child.classList.contains("plat") || child.classList.contains("plat-sep")) continue;
-        if ((child.textContent || "").trim()) return probe(child, null);
+        if ((child.textContent || "").trim() && sameVisualRow(plat, child)) return probe(child, null);
       }
       for (const n of parent.childNodes) {
         if (n.nodeType === 3 && n.textContent.trim()) {
           const wrap = document.createElement("span");
           n.parentNode.insertBefore(wrap, n);
           wrap.appendChild(n);
-          const y = probe(wrap, null);
+          const y = sameVisualRow(plat, wrap) ? probe(wrap, null) : null;
           wrap.parentNode.insertBefore(n, wrap);
           wrap.remove();
-          return y;
+          if (y != null) return y;
         }
       }
-      if (!parentIsFlex(plat)) return probe(parent, plat.nextSibling);
       return null;
     }
     let scheduled = false;
@@ -13461,7 +13479,9 @@
         const inkCenter = (b.top + b.bottom) / 2;
         const desired = base - inkAbove(el);
         const shift = desired - inkCenter;
-        if (Math.abs(shift) >= 0.05) svg.style.transform = "translateY(" + shift.toFixed(2) + "px)";
+        if (Math.abs(shift) >= 0.05 && Math.abs(shift) <= b.height * 0.85) {
+          svg.style.transform = "translateY(" + shift.toFixed(2) + "px)";
+        }
       });
       } finally { aligning = false; }
     }
