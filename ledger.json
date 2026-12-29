@@ -1,11 +1,37 @@
 {
   "schema": 1,
-  "revision": "ad693d0b49802d83",
-  "updatedAt": "2026-12-29 13:28 北京时间",
-  "updatedLabel": "12月29日 13:28",
-  "clueCount": 882,
-  "topId": "OS-034",
+  "revision": "87c7ad615d6373a3",
+  "updatedAt": "2026-12-29 14:11 北京时间",
+  "updatedLabel": "12月29日 14:11",
+  "clueCount": 884,
+  "topId": "OS-036",
   "clues": [
+    {
+      "id": "OS-036",
+      "title": "小红书「汉服出海」赴越南笔记引发东南亚安全担忧，境外流传浏览后接到反诈电话的说法",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "涉外"
+      ],
+      "riskPoints": [
+        "借出境活动渲染境外安全恐慌，传播未经核实的说法"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
+    {
+      "id": "OS-035",
+      "title": "哔哩哔哩多账号套用同质标题与封面，集中传播「华为女员工跳楼事件彻底反转」说法",
+      "domainTags": [
+        "网络谣言和虚假信息",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借同质标题矩阵炒作事件反转说法，误导公众判断"
+      ],
+      "imageCount": 1,
+      "sampleCount": 2
+    },
     {
       "id": "OS-034",
       "title": "抖音平顶山幼儿园纪念长津湖视频评论区集中出现「先辈托梦」反讽",
