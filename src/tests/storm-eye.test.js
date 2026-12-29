@@ -254,7 +254,7 @@ test("v2.7.0 6-dimension filtering, reverse numeric ID sort, and detail page ren
   assert.match(det, /测试事件十：校园纠纷学籍外泄/);
   assert.match(det, /<h2 class="sec">事件简述<\/h2>/);
   assert.equal(det.includes("苗头研判"), false);
-  assert.match(det, /学生姓名与学籍信息已全部遮盖/);
+  assert.equal(det.includes("学生姓名与学籍信息已全部遮盖"), false);
   assert.match(det, /plat-inline/);
   assert.match(det, /扩散时间线/);
   assert.equal(det.includes("去敏证据样本"), false, "legacy 去敏证据样本 section removed");
@@ -847,4 +847,43 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
   api.seFilter.time = "all";
   api.seFilter.customStart = "";
   api.seFilter.customEnd = "";
+});
+
+test("v2.9.3 storm-eye detail no longer renders the privacy notice module", () => {
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  const realData = JSON.parse(read("src/storm-eye.json"));
+  assert.ok(realData.items.length > 0);
+  ctx.window.STORM_EYE_DATA = realData;
+
+  function check(item) {
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    assert.equal(det.includes("隐私脱敏"), false, item.id);
+    assert.equal(det.includes("a-privacy"), false, item.id);
+    assert.equal(det.includes("本页不展示任何可识别个人身份的内容"), false, item.id);
+    if (item.privacyNote) assert.equal(det.includes(ctx.esc(item.privacyNote)), false, item.id);
+    const main = det.slice(det.indexOf('<main class="wb wb-a wb-detail">'));
+    const briefAt = main.indexOf('<section class="blk"><h2 class="sec">事件简述</h2>');
+    assert.ok(briefAt > 0, item.id);
+    const between = main.slice(main.indexOf('<div class="meta4">'), briefAt);
+    const opens = between.split("<div").length - 1;
+    const closes = between.split("</div>").length - 1;
+    assert.equal(opens, closes, item.id + " 信息栏与事件简述之间不留空框");
+    assert.ok(between.startsWith('<div class="meta4">') && between.endsWith("</div></div>"), item.id);
+    assert.ok(main.endsWith("</section></main>"), item.id + " 以最后一个有效板块收尾");
+  }
+
+  for (const item of realData.items) check(item);
+
+  const base = JSON.parse(JSON.stringify(realData.items[0]));
+  delete base.privacyNote;
+  ctx.window.STORM_EYE_DATA = { items: [base] };
+  check(base);
+
+  for (const file of ["src/template.html", "index.html"]) {
+    const html = read(file);
+    for (const token of [".a-privacy", "privacyHtml", "privacyText"]) {
+      assert.equal(html.includes(token), false, file + " " + token);
+    }
+  }
 });
