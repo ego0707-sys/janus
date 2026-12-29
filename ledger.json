@@ -1,11 +1,37 @@
 {
   "schema": 1,
-  "revision": "305116b43bef0b9a",
-  "updatedAt": "2026-12-29 11:52 北京时间",
-  "updatedLabel": "12月29日 11:52",
-  "clueCount": 880,
-  "topId": "IR-041",
+  "revision": "ad693d0b49802d83",
+  "updatedAt": "2026-12-29 13:28 北京时间",
+  "updatedLabel": "12月29日 13:28",
+  "clueCount": 882,
+  "topId": "OS-034",
   "clues": [
+    {
+      "id": "OS-034",
+      "title": "抖音平顶山幼儿园纪念长津湖视频评论区集中出现「先辈托梦」反讽",
+      "domainTags": [
+        "涉政",
+        "涉军",
+        "历史虚无主义"
+      ],
+      "riskPoints": [
+        "借评论区托梦句式戏谑英烈事迹，亵渎英雄烈士"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-033",
+      "title": "抖音「留学生必看的海外博主」图文以谐音拆字暗语引流境外账号",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借谐音拆字暗语引流境外反华账号，规避平台审核"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
     {
       "id": "IR-041",
       "title": "抖音借政务用语「四不两直」与复古宣传画批量宣扬不贷款、不恋爱、不结婚、不生娃",
