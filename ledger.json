@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "c24c3d40e77edede",
-  "updatedAt": "2026-12-30 02:11 北京时间",
-  "updatedLabel": "12月30日 02:11",
-  "clueCount": 887,
-  "topId": "IR-044",
+  "revision": "9f55e04d8059cc26",
+  "updatedAt": "2026-12-30 07:48 北京时间",
+  "updatedLabel": "12月30日 07:48",
+  "clueCount": 888,
+  "topId": "IR-045",
   "clues": [
+    {
+      "id": "IR-045",
+      "title": "抖音多账号批量发布「豆包连接 WPS 压低 AI 率」教程，诱导高校学生使用人工智能代写毕业论文",
+      "domainTags": [
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "传授规避学术检测的方法，诱导滥用人工智能代写论文"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
     {
       "id": "IR-044",
       "title": "抖音多账号批量发布「SCI 论文修改跑单」同质聊天记录，为论文代改业务引流",
