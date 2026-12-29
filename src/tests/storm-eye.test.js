@@ -31,7 +31,7 @@ test("v2.7.0 src/storm-eye.json matches schema for both empty and populated data
   const data = JSON.parse(read("src/storm-eye.json"));
   const items = Array.isArray(data) ? data : data.items;
   assert.ok(Array.isArray(items), "items is an array");
-  const validCategories = new Set(["未成年人", "公警", "公职人员", "饭圈", "性别对立", "社会热点"]);
+  const validCategories = new Set(["未成年人", "公警", "公职人员", "体育饭圈", "文娱饭圈", "性别对立", "社会热点", "开盒黑产"]);
   const validStages = new Set(["围攻起势", "已开盒", "已现开盒"]);
   const validPaths = new Set(["境内发酵", "境外起头 → 境内扩散"]);
   for (const item of items) {
@@ -139,7 +139,11 @@ test("v2.7.0 renders cleanly in both empty state and real populated dataset with
   assert.match(hEmpty, /发现时间/);
   assert.match(hEmpty, /data-se-time="days3"/);
   assert.match(hEmpty, /data-se-time="days7"/);
-  assert.match(hEmpty, /data-se-time="days15"/);
+  assert.equal(hEmpty.includes('data-se-time="days15"'), false, "近15日 removed");
+  assert.match(hEmpty, /data-se-time="custom"/);
+  assert.match(hEmpty, /自选/);
+  assert.match(hEmpty, /class="se-panel-head"/);
+  assert.match(hEmpty, /起监测事件/);
   assert.match(hEmpty, /重点类别/);
   assert.match(hEmpty, /涉事平台/);
   assert.match(hEmpty, /风险阶段/);
@@ -253,9 +257,8 @@ test("v2.7.0 6-dimension filtering, reverse numeric ID sort, and detail page ren
   assert.match(det, /学生姓名与学籍信息已全部遮盖/);
   assert.match(det, /plat-inline/);
   assert.match(det, /扩散时间线/);
-  assert.match(det, /去敏证据样本/);
-  assert.match(det, /https:\/\/t\.me\/s\/demochan\/123/);
-  assert.match(det, /打开原帖 ↗/);
+  assert.equal(det.includes("去敏证据样本"), false, "legacy 去敏证据样本 section removed");
+  assert.match(det, /扩散时间线/);
 });
 
 const SE_SOCIAL_HOSTS = {
@@ -304,28 +307,56 @@ function seSocialPlatformForHost(host) {
   return best;
 }
 
-test("v2.7.0 storm-eye sample platform must match the sample URL host", () => {
+test("v2.9.0 storm-eye timeline link platform must match the link URL host", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const problems = [];
   let checked = 0;
+  const mediaHosts = {
+    游民星空: ["gamersky.com"],
+    网易新闻: ["163.com"],
+    搜狐新闻: ["sohu.com"],
+    澎湃新闻: ["thepaper.cn"],
+    腾讯新闻: ["qq.com"],
+    IT之家: ["ithome.com"],
+    新浪财经: ["sina.com.cn"],
+    极目新闻: ["ctdsb.net"],
+    联合早报: ["zaobao.com.sg"],
+    央视新闻: ["cctv.com", "cntv.cn"],
+    凤凰网: ["ifeng.com"],
+    正义网: ["jcrb.com"],
+  };
   for (const item of data.items || []) {
-    for (const [idx, sample] of (item.samples || []).entries()) {
-      checked += 1;
-      const platform = String(sample.platform || "").trim();
-      const host = seHostOf(sample.url);
-      const social = Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform);
-      if (social) {
-        if (!host || !seHostMatches(host, SE_SOCIAL_HOSTS[platform])) {
-          problems.push(item.id + " sample " + idx + ": platform " + platform + " does not match host " + (host || "(missing)") + " " + sample.url);
+    for (const [ni, node] of (item.timeline || []).entries()) {
+      const links = node.links;
+      if (!Array.isArray(links)) {
+        problems.push(item.id + " timeline[" + ni + "]: links must be an array");
+        continue;
+      }
+      links.forEach((link, idx) => {
+        checked += 1;
+        const where = item.id + " timeline[" + ni + "].links[" + idx + "]";
+        const platform = String((link && link.platform) || "").trim();
+        const url = String((link && link.url) || "").trim();
+        if (!/^https:\/\/[^/?#\s]+/i.test(url)) problems.push(where + ": url must be https: " + url);
+        const host = seHostOf(url);
+        if (!platform) problems.push(where + ": platform missing");
+        const social = Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform);
+        const media = Object.prototype.hasOwnProperty.call(mediaHosts, platform);
+        if (platform && !social && !media) problems.push(where + ": unknown platform " + platform);
+        if (social && !seHostMatches(host, SE_SOCIAL_HOSTS[platform])) {
+          problems.push(where + ": platform " + platform + " does not match host " + (host || "(missing)"));
         }
-      }
-      const hostPlatform = seSocialPlatformForHost(host);
-      if (hostPlatform && platform !== hostPlatform) {
-        problems.push(item.id + " sample " + idx + ": host " + host + " is " + hostPlatform + " but platform is " + platform);
-      }
+        if (media && !seHostMatches(host, mediaHosts[platform])) {
+          problems.push(where + ": platform " + platform + " does not match host " + (host || "(missing)"));
+        }
+        const hostPlatform = seSocialPlatformForHost(host);
+        if (hostPlatform && platform !== hostPlatform) {
+          problems.push(where + ": host " + host + " is " + hostPlatform + " but platform is " + platform);
+        }
+      });
     }
   }
-  assert.ok(checked > 0, "storm-eye samples exist");
+  assert.ok(checked > 0, "storm-eye timeline links exist");
   assert.deepEqual(problems, []);
 });
 
@@ -340,21 +371,19 @@ test("v2.7.0 storm-eye detail distinguishes social posts from media reports acro
   for (const item of data.items) {
     api.renderStormEyeDetail(item.id);
     const det = appEl.innerHTML;
-    const block = det.slice(det.indexOf("去敏证据样本"));
-    const samples = Array.isArray(item.samples) ? item.samples : [];
-    const expectedSocial = samples.filter((s) => !s.platform || Boolean(SE_SOCIAL_HOSTS[s.platform])).length;
-    const expectedMedia = samples.length - expectedSocial;
+    assert.equal(det.includes("去敏证据样本"), false, item.id + " no legacy 去敏证据样本 section");
+    const block = det.slice(det.indexOf("扩散时间线"));
+    const links = (item.timeline || []).flatMap((n) => Array.isArray(n.links) ? n.links : []);
+    const expectedSocial = links.filter((s) => !s.platform || Boolean(SE_SOCIAL_HOSTS[s.platform])).length;
+    const expectedMedia = links.length - expectedSocial;
     totalSocial += expectedSocial;
     totalMedia += expectedMedia;
-    const openCount = (block.match(/打开原帖 ↗/g) || []).length;
-    const reportCount = (block.match(/查看报道 ↗/g) || []).length;
-    assert.equal(openCount, expectedSocial, item.id + " social post button count");
-    assert.equal(reportCount, expectedMedia, item.id + " media report button count");
+    const rendered = (block.match(/class="se-tl-link"/g) || []).length;
+    assert.equal(rendered, links.length, item.id + " timeline renders one link chip per source");
+    const mediaMarks = (block.match(/class="plat media-mark"/g) || []).length;
+    assert.equal(mediaMarks, expectedMedia, item.id + " media report marks");
     if (expectedMedia > 0) {
-      assert.match(block, /class="plat media-mark"/, item.id + " renders media-mark");
       assert.match(block, /mark-media/, item.id + " renders mark-media");
-    } else {
-      assert.equal(block.includes("media-mark"), false, item.id + " has no media-mark");
     }
   }
   assert.ok(totalSocial > 0, "has social post samples");
@@ -375,7 +404,9 @@ test("v2.7.0 storm-eye de-noises stats/filters, shows hit bar, and renders lead 
   // Unfiltered list: stat cell 1 is 全部事件, no 0-count badges, no per-platform counts, no hit bar
   api.renderStormEyeList();
   const listHtml = appEl.innerHTML;
-  assert.match(listHtml, /<span class="k">全部事件<\/span>/);
+  assert.match(listHtml, /class="se-panel-sum"/);
+  assert.match(listHtml, /起监测事件/);
+  assert.equal(listHtml.includes('<span class="k">全部事件</span>'), false, "standalone stats strip removed");
   assert.equal(listHtml.includes('<span class="k">发酵中</span>'), false);
   assert.equal(listHtml.includes('<span class="n">0</span>'), false, "zero category badge omitted");
   assert.equal(listHtml.includes('<span class="time-filter-count">0</span>'), false, "zero time badge omitted");
@@ -584,18 +615,26 @@ function seDoxxingProblems(items) {
         ? fields.some((f) => String(f || "").trim())
         : typeof fields === "string" && fields.trim().length > 0;
       if (!fieldOk) problems.push(where + ": leaked_fields missing");
-      if (typeof s.note !== "string" || !s.note.trim()) problems.push(where + ": note missing");
+      if (s.note !== undefined && typeof s.note !== "string") problems.push(where + ": note must be a string when present");
+      if (s.image !== undefined) {
+        const img = String(s.image || "");
+        if (!img || /wb009-dox|example|示意/.test(img)) problems.push(where + ": placeholder image is not allowed");
+      }
     });
   }
   return problems;
 }
 
-test("v2.8.0 已开盒 requires real doxxing_samples, and each sample has a matching platform, https url, leaked_fields and note", () => {
+test("v2.8.0 已开盒 requires real doxxing_samples, and each sample has a matching platform, https url and leaked_fields", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   assert.deepEqual(seDoxxingProblems(data.items), []);
   for (const item of data.items) {
-    assert.equal(item.stage, "围攻起势", item.id + " has no doxxing sample yet, stage stays 围攻起势");
-    assert.equal(item.doxxing_samples, undefined, item.id + " carries no placeholder doxxing_samples");
+    const dox = Array.isArray(item.doxxing_samples) ? item.doxxing_samples : [];
+    if (item.stage === "已开盒" || item.stage === "已现开盒") {
+      assert.ok(dox.length >= 1, item.id + " marked 已开盒 must carry doxxing samples");
+    } else {
+      assert.equal(dox.length, 0, item.id + " without doxxing samples is not marked 已开盒");
+    }
   }
   // Guard catches a doxxed stage without samples, and mismatched / incomplete samples
   assert.equal(seDoxxingProblems([{ id: "WB-900", stage: "已开盒" }]).length, 1);
@@ -604,8 +643,8 @@ test("v2.8.0 已开盒 requires real doxxing_samples, and each sample has a matc
     { platform: "微博", leaked_fields: ["手机号"], note: "x", url: "https://x.com/a/status/1" },
   ] }]).length >= 1, "platform/host mismatch rejected");
   assert.ok(seDoxxingProblems([{ id: "WB-903", stage: "已开盒", doxxing_samples: [
-    { platform: "X", leaked_fields: [], note: "", url: "ftp://x.com/a" },
-  ] }]).length >= 3, "bad url, empty fields and empty note rejected");
+    { platform: "X", leaked_fields: [], url: "ftp://x.com/a" },
+  ] }]).length >= 2, "bad url and empty fields rejected");
   assert.deepEqual(seDoxxingProblems([{ id: "WB-904", stage: "已开盒", doxxing_samples: [
     { platform: "微博", leaked_fields: "实名 / 手机号", note: "脱敏样本", url: "https://weibo.com/1/abc" },
     { platform: "澎湃新闻", leaked_fields: ["身份证号"], note: "脱敏样本", url: "https://www.thepaper.cn/newsDetail_forward_1" },
@@ -635,16 +674,26 @@ test("v2.8.0 public names restored and stage labels unified to 已开盒", () =>
   ctx.window.STORM_EYE_DATA = data;
   api.renderStormEyeList();
   const list = appEl.innerHTML;
-  assert.match(list, /<span class="k">已开盒<\/span><span class="v">0<\/span>/);
+  const doxCount = data.items.filter((x) => x.stage === "已开盒" && Array.isArray(x.doxxing_samples) && x.doxxing_samples.length > 0).length;
+  assert.match(list, new RegExp('<span class="se-sum-n is-hot">' + doxCount + '</span>'));
+  assert.match(list, new RegExp('<span class="se-sum-n">' + data.items.length + '</span>'));
   assert.equal(list.includes("已现开盒"), false, "list shows no legacy 已现开盒 label");
   assert.match(list, /data-se-stage="已开盒"/);
-  assert.equal((list.match(/class="stg st-mob">围攻起势</g) || []).length, 8);
+  const mob = (list.match(/class="stg st-mob">围攻起势</g) || []).length;
+  const doxBadges = (list.match(/class="stg st-dox">已开盒</g) || []).length;
+  assert.equal(mob + doxBadges, data.items.length, "every listed event has a stage badge");
+  assert.equal(doxBadges, doxCount);
   for (const item of data.items) {
     api.renderStormEyeDetail(item.id);
     const det = appEl.innerHTML;
     assert.equal(/class="stg [^"]*">已现开盒</.test(det), false, item.id + " detail stage badge shows no legacy 已现开盒 label");
-    assert.equal(det.includes("se-dox"), false, item.id + " detail has no empty 开盒样本 block");
-    assert.equal(det.includes("开盒样本</h2>"), false, item.id + " detail has no 开盒样本 heading");
+    const hasDox = Array.isArray(item.doxxing_samples) && item.doxxing_samples.length > 0;
+    if (!hasDox) {
+      assert.equal(det.includes("se-dox"), false, item.id + " detail has no empty 开盒样本 block");
+      assert.equal(det.includes("开盒样本</h2>"), false, item.id + " detail has no 开盒样本 heading");
+    } else {
+      assert.match(det, /开盒样本<\/h2>/, item.id + " detail shows 开盒样本");
+    }
   }
 });
 
@@ -707,7 +756,7 @@ test("v2.8.0 detail renders 开盒样本 between 事件简述 and 扩散时间�
 
   api.renderStormEyeList();
   const list = appEl.innerHTML;
-  assert.match(list, /<span class="k">已开盒<\/span><span class="v">1<\/span>/);
+  assert.match(list, /<span class="se-sum-n is-hot">1<\/span>/);
   api.seFilter.stage = "已开盒";
   assert.deepEqual(api.seFiltered().map((x) => x.id), ["WB-803"]);
   api.seFilter.stage = "已现开盒";
@@ -715,32 +764,71 @@ test("v2.8.0 detail renders 开盒样本 between 事件简述 and 扩散时间�
   api.seFilter.stage = "all";
 });
 
-test("v2.8.0 storm-eye category filter adds 社会热点 as the 6th category without reclassifying WB-001 to WB-008", () => {
+test("v2.9.0 storm-eye category filter uses the 8 confirmed categories", () => {
   const tpl = read("src/template.html");
-  assert.ok(tpl.includes('const SE_CATEGORIES = ["未成年人", "公警", "公职人员", "饭圈", "性别对立", "社会热点"];'), "SE_CATEGORIES has 6 categories");
+  assert.ok(tpl.includes('const SE_CATEGORIES = ["未成年人", "公警", "公职人员", "体育饭圈", "文娱饭圈", "性别对立", "社会热点", "开盒黑产"];'), "SE_CATEGORIES has 8 categories");
   const data = JSON.parse(read("src/storm-eye.json"));
-  const before = Object.fromEntries(data.items.map((x) => [x.id, x.category]));
-  assert.deepEqual(before, {
-    "WB-001": "饭圈", "WB-002": "饭圈", "WB-003": "饭圈", "WB-004": "饭圈",
-    "WB-005": "性别对立", "WB-006": "饭圈", "WB-007": "未成年人", "WB-008": "饭圈",
-  });
+  const allowed = new Set(["未成年人", "公警", "公职人员", "体育饭圈", "文娱饭圈", "性别对立", "社会热点", "开盒黑产"]);
+  for (const item of data.items) assert.ok(allowed.has(item.category), item.id + " category " + item.category);
+  assert.equal(data.items.some((x) => x.category === "饭圈"), false, "legacy 饭圈 category retired");
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = data;
   api.renderStormEyeList();
   const list = appEl.innerHTML;
   const chips = [...list.matchAll(/data-se-category="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(chips, ["all", "未成年人", "公警", "公职人员", "饭圈", "性别对立", "社会热点"]);
-  const chip = list.match(/<button[^>]*data-se-category="社会热点"[^>]*>[^<]*<\/button>/)[0];
-  assert.match(chip, /class="se-chip is-zero"/, "社会热点 uses the existing zero-count chip style");
-  assert.equal(chip.includes('<span class="n">'), false, "社会热点 shows no 0 count badge, same as other empty categories");
-  api.seFilter.category = "社会热点";
-  assert.deepEqual(api.seFiltered().map((x) => x.id), []);
-  api.seFilter.category = "all";
+  assert.deepEqual(chips, ["all", "未成年人", "公警", "公职人员", "体育饭圈", "文娱饭圈", "性别对立", "社会热点", "开盒黑产"]);
+  for (const cat of ["体育饭圈", "开盒黑产", "文娱饭圈"]) {
+    const ids = data.items.filter((x) => x.category === cat).map((x) => x.id).sort();
+    api.seFilter.category = cat;
+    assert.deepEqual(api.seFiltered().map((x) => x.id).sort(), ids, cat + " filter matches data");
+    api.seFilter.category = "all";
+  }
+});
 
-  ctx.window.STORM_EYE_DATA = { items: [{ ...data.items[0], id: "WB-806", category: "社会热点" }] };
-  api.seFilter.category = "社会热点";
-  assert.deepEqual(api.seFiltered().map((x) => x.id), ["WB-806"], "社会热点 items are filterable");
-  api.renderStormEyeList();
-  assert.match(appEl.innerHTML, /data-se-category="社会热点"[^>]*>社会热点<span class="n">1<\/span>/);
-  api.seFilter.category = "all";
+test("v2.9.0 alert brief is present and detail renders 预警简报 with copy control", () => {
+  const data = JSON.parse(read("src/storm-eye.json"));
+  const levels = new Set(["一般预警", "中等预警", "较高预警"]);
+  for (const item of data.items) {
+    assert.equal(typeof item.alert_brief, "string", item.id + " alert_brief is text");
+    assert.ok(item.alert_brief.trim().length > 0, item.id + " alert_brief is non-empty");
+    assert.ok(levels.has(item.alert_level), item.id + " alert_level " + item.alert_level);
+    for (const key of ["事件简述", "预警等级", "网络传播情况", "风险点"]) {
+      assert.ok(item.alert_brief.includes("【" + key + "】"), item.id + " brief has " + key);
+    }
+  }
+  const wb009 = data.items.find((x) => x.id === "WB-009");
+  assert.deepEqual((wb009.doxxing_samples || []).map((s) => s.url), [
+    "https://x.com/GeenShuu/status/2137472405354565668",
+    "https://x.com/willsinginH/status/2137568398364246392",
+  ]);
+  assert.equal((wb009.doxxing_samples || []).some((s) => s.image), false, "WB-009 has no placeholder image");
+
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  ctx.window.STORM_EYE_DATA = data;
+  for (const item of data.items) {
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    assert.match(det, /<h2 class="sec">预警简报/, item.id + " renders 预警简报");
+    assert.match(det, /data-se-copy-brief="/, item.id + " has copy button");
+    assert.match(det, />一键复制</, item.id + " copy label");
+    assert.equal(det.includes("去敏证据样本"), false, item.id + " removed 去敏证据样本");
+    assert.equal(det.includes("wb009-dox"), false, item.id + " no fake dox image");
+  }
+  api.renderStormEyeDetail("WB-009");
+  const det = appEl.innerHTML;
+  assert.equal((det.match(/<article class="se-dox-card/g) || []).length, 2);
+  assert.equal((det.match(/se-dox-shot/g) || []).length, 0, "no image frame when sample has no image");
+  assert.equal(det.includes("se-dox-sum"), false, "long note is not rendered");
+  assert.match(det, /https:\/\/x\.com\/GeenShuu\/status\/2137472405354565668/);
+  assert.match(det, /https:\/\/x\.com\/willsinginH\/status\/2137568398364246392/);
+  assert.match(det, /打开开源原链 ↗/);
+
+  api.seFilter.time = "custom";
+  api.seFilter.customStart = "2026-12-28";
+  api.seFilter.customEnd = "2026-12-29";
+  const customIds = api.seFiltered().map((x) => x.id);
+  assert.ok(customIds.length >= 1, "custom range returns events");
+  api.seFilter.time = "all";
+  api.seFilter.customStart = "";
+  api.seFilter.customEnd = "";
 });

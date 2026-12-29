@@ -4774,10 +4774,10 @@
     .wb .st-dox { background: #991B1B; color: #FBF6EA; border: 1px solid #991B1B; }
     .wb .st-mob { background: #FBF9F4; color: #991B1B; border: 1px solid rgba(153, 27, 27, 0.55); }
     .wb .gtg {
-      display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
-      border-radius: 2px; font-size: 12.5px; letter-spacing: 0.04em;
-      color: #44403C; background: #EFEAE0; border: 1px solid rgba(28, 25, 23, 0.10);
-      white-space: nowrap; line-height: 1;
+      display: inline-flex; align-items: center; height: auto; padding: 4px 8px;
+      border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+      color: #1A3A5C; background: #EFEAE0; border: 1px solid rgba(28, 25, 23, 0.14);
+      white-space: nowrap; line-height: 1; vertical-align: middle; flex: 0 0 auto;
     }
     .wb .pth {
       display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
@@ -4913,7 +4913,7 @@
     }
     .a-row .t a { color: inherit; text-decoration: none; }
     .a-row .t a:hover { color: #991B1B; text-decoration: none; }
-    .a-row .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .a-row .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
     .a-row .j { margin: 8px 0 0; font-size: 14.5px; line-height: 1.65; color: #44403C; }
     .se-filters .se-chip .n,
     .se-filters .platform-filter .platform-filter-count,
@@ -5130,6 +5130,529 @@
       .wb .meta4 .mc:nth-child(2) { border-bottom: 1px solid #E5DFD3; }
       .a-privacy { flex-wrap: wrap; gap: 6px 10px; }
       .a-ev .e { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
+    }
+
+
+    /* 发现时间对齐、境内发酵配色与开盒样本极简卡 */
+    .a-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .a-stats .m { padding: 15px 28px !important; justify-content: flex-start !important; gap: 18px !important; }
+    .a-stats .v { font-size: 28px; }
+    .a-stats .m:nth-child(2) { border-right: 0; }
+
+    .time-filters-kicker {
+      color: #44403C !important;
+    }
+    .time-filter,
+    .se-filters .time-filter {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .time-filter .time-filter-count,
+    .se-filters .time-filter .time-filter-count {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      height: 18px;
+      min-width: 18px !important;
+      box-sizing: border-box;
+    }
+    .time-filter .time-filter-count:empty {
+      display: none !important;
+    }
+    .se-filters .time-filter .time-filter-count {
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      color: #7D746C !important;
+      opacity: 1 !important;
+      margin-left: 7px !important;
+      padding: 0 4px !important;
+      text-align: center;
+      border: 1px solid rgba(92, 74, 62, 0.22) !important;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.55) !important;
+    }
+    .se-filters .time-filter.is-on .time-filter-count {
+      color: #8B1E1E !important;
+      font-weight: 600 !important;
+      border-color: rgba(139, 30, 30, 0.28) !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+    }
+    @media (min-width: 801px) {
+      .time-filters {
+        align-items: center !important;
+      }
+      .time-filters-kicker {
+        display: inline-flex;
+        align-items: center;
+        padding-bottom: 0 !important;
+      }
+    }
+
+    .time-custom.se-time-custom {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 !important;
+      padding: 0;
+    }
+    .se-time-custom .time-custom-field {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      color: #44403C;
+      line-height: 1;
+    }
+    .se-time-custom .time-date-input {
+      height: 30px;
+      border: 1px solid rgba(92, 74, 62, 0.24);
+      background: #FFFEFB;
+      color: #1C1917;
+      border-radius: 3px;
+      padding: 0 8px;
+      font: inherit;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color-scheme: light;
+      box-sizing: border-box;
+    }
+    .se-time-custom .time-date-input:focus { outline: none; border-color: #991B1B; }
+    .se-time-custom .time-custom-sep { color: #6B655D; font-size: 13px; line-height: 1; }
+    .se-time-custom .time-custom-clear {
+      appearance: none;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(92, 74, 62, 0.22);
+      background: #FBF9F4;
+      color: #44403C;
+      border-radius: 3px;
+      font: inherit;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .se-time-custom .time-custom-clear:hover { border-color: rgba(153, 27, 27, 0.45); color: #991B1B; }
+
+
+    /* 风暴眼详情：时间线来源链接与预警简报 */
+    .a-tl .se-tl-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .a-tl .se-tl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42em;
+      min-height: 28px;
+      padding: 3px 9px 3px 8px;
+      border: 1px solid #DDD6C8;
+      background: #FBF9F4;
+      border-radius: 2px;
+      color: #292524;
+      font-size: 13px;
+      line-height: 1.35;
+      text-decoration: none;
+      max-width: 100%;
+    }
+    .a-tl .se-tl-link:hover {
+      border-color: #B7AFA3;
+      background: #F4F0E8;
+      text-decoration: none;
+    }
+    .a-tl .se-tl-link .plat { font-size: inherit; font-weight: 500; color: inherit; }
+    .a-tl .se-tl-link .se-tl-txt { color: #44403C; }
+    .a-tl .se-tl-link .se-tl-go { color: #7F1D1D; font-size: 12px; line-height: 1; }
+    .a-tl .se-tl-link .media-mark { gap: 0.36em; }
+    .a-tl .se-tl-link .media-mark svg.mark-media {
+      width: 1.05em; height: 1.05em; flex: 0 0 auto; display: block; color: #57534E;
+    }
+
+    .wb .se-alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 14px;
+    }
+    .wb .se-alert-head h2.sec { margin: 0; }
+    .wb .se-alert-lv {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 2px;
+      font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-left: 2px;
+    }
+    .wb .se-alert-lv.lv-low { color: #57534E; background: #F1EEE8; border: 1px solid #D6D0C6; }
+    .wb .se-alert-lv.lv-mid { color: #7A5A28; background: #F6F0E4; border: 1px solid #D9C7A4; }
+    .wb .se-alert-lv.lv-high { color: #7F1D1D; background: #F6EDEA; border: 1px solid #D7B4AE; }
+    .wb .se-alert-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid #991B1B;
+      color: #991B1B;
+      border-radius: 3px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: #FBF9F4;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wb .se-alert-copy:hover { background: #F6EDEA; }
+    .wb .se-alert-copy.is-done { color: #2B5B47; border-color: #B7D3C5; background: #ECF5F0; }
+    .wb .se-alert-paper {
+      background: #FBF9F4;
+      border: 1px solid #E5DFD3;
+      border-radius: 3px;
+      padding: 8px 22px 10px;
+    }
+    .wb .se-alert-title {
+      margin: 10px 0 4px;
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #1C1917;
+    }
+    .wb .se-alert-row {
+      display: grid;
+      grid-template-columns: 8.6em minmax(0, 1fr);
+      gap: 14px;
+      padding: 11px 0;
+      border-top: 1px solid #EAE4D8;
+    }
+    .wb .se-alert-k {
+      color: #7F1D1D;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      line-height: 1.8;
+      white-space: nowrap;
+    }
+    .wb .se-alert-v {
+      margin: 0;
+      color: #292524;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    @media (max-width: 720px) {
+      .wb .se-alert-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .wb .se-alert-head { align-items: flex-start; }
+    }
+
+    .wb .pth-dom {
+      color: #2B5B47;
+      background: #ECF5F0;
+      border: 1px solid #B7D3C5;
+      font-weight: 600;
+    }
+
+    .wb .se-dox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wb .se-dox-card,
+    .wb .se-dox-card.is-noshot {
+      display: flex !important;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px !important;
+      background: #FFFEFB;
+    }
+    .wb .se-dox-shot {
+      width: 100% !important;
+      max-width: none !important;
+      aspect-ratio: 16 / 10;
+      background: #F3F0E9;
+    }
+    .wb .se-dox-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .wb .se-dox-meta { gap: 10px; }
+    .wb .se-dox-top { justify-content: flex-start; }
+    .wb .se-dox-top .pcap { background: transparent; border: 0; padding: 0; }
+    .wb .se-dox-time { margin-left: auto; font-size: 12.5px; color: #78716C; }
+    .wb .se-dox-act { margin-top: 2px; }
+    .wb .se-dox-sum { display: none !important; }
+    @media (max-width: 900px) {
+      .wb .se-dox-grid { grid-template-columns: 1fr; }
+    }
+
+    .se-time-custom .time-custom-shell {
+      position: relative;
+      display: inline-grid !important;
+      align-items: center;
+      min-width: 8.6em;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(92, 74, 62, 0.24) !important;
+      border-bottom: 1px solid rgba(92, 74, 62, 0.24) !important;
+      border-radius: 3px;
+      background: #FFFEFB;
+      box-sizing: border-box;
+    }
+    .se-time-custom .time-custom-shell:focus-within { border-color: #991B1B !important; }
+    .se-time-custom .time-custom-value {
+      font-size: 13px !important;
+      line-height: 1 !important;
+      padding: 0 !important;
+      color: #1C1917;
+      font-variant-numeric: tabular-nums;
+    }
+    .se-time-custom .time-custom-shell input[type="date"] {
+      height: 100%;
+      padding: 0 !important;
+    }
+    .se-row-top { flex-wrap: wrap; row-gap: 12px; }
+    @media (max-width: 800px) {
+      .se-time { max-width: 100%; }
+      .time-custom.se-time-custom { justify-content: flex-start; }
+    }
+
+    /* 全站计数数字统一为等高齐线的无衬线数字，文字与数字垂直居中 */
+    .risk-filter-count,
+    .time-filter .time-filter-count,
+    .se-filters .time-filter .time-filter-count,
+    .risk-more-toggle .risk-more-n,
+    .risk-more-n,
+    .path-tab .path-tab-count,
+    .steady-tab .path-tab-count,
+    .platform-filter .platform-filter-count,
+    .se-filters .platform-filter .platform-filter-count,
+    .se-chip .n,
+    .se-filters .se-chip .n,
+    .a-stats .v,
+    .site-top-a .archive-count,
+    .site-top-a .status-count,
+    .section-label .count,
+    .imp-page .metric .v,
+    .imp-page .seg button .n,
+    .imp-page .status-pills button .n,
+    .imp-page .obj button .n,
+    .imp-page .pf .n,
+    .hero-stats .stat .v,
+    .notice-count,
+    .lb-count,
+    .sg-img-count {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+    }
+    .a-stats .m {
+      align-items: center !important;
+    }
+    .a-stats .k,
+    .a-stats .v {
+      line-height: 1 !important;
+      display: inline-flex;
+      align-items: center;
+    }
+    .risk-filter,
+    .risk-more-toggle,
+    .time-filter,
+    .platform-filter,
+    .se-chip,
+    .path-tab,
+    .site-top-a .archive-link,
+    .site-top-a .util-status {
+      display: inline-flex;
+      align-items: center;
+    }
+    .risk-filters.risk-expanded .risk-filter,
+    .risk-filters.risk-expanded .risk-more-toggle {
+      display: flex;
+      align-items: center;
+    }
+    .risk-filter-count,
+    .time-filter .time-filter-count,
+    .path-tab .path-tab-count,
+    .platform-filter .platform-filter-count,
+    .se-chip .n,
+    .site-top-a .archive-count,
+    .risk-more-n {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1 !important;
+    }
+
+    /* 计数小方框内数字光学下移，与左侧文字视觉中线对齐 */
+    .time-filter .time-filter-count,
+    .se-filters .time-filter .time-filter-count,
+    .platform-filter .platform-filter-count {
+      padding-top: 3px !important;
+    }
+    /* 风暴眼顶部统计：与首页线索台账一致的紧凑眉栏 */
+    .wb-a .a-stats.se-stats-compact {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      box-sizing: border-box;
+      height: 40px;
+      min-height: 40px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.30);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .wb-a .se-stats-compact .se-stats-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex: 0 0 auto;
+      margin: 0;
+      position: static;
+      top: auto;
+    }
+    .wb-a .se-stats-compact .se-stats-sep {
+      display: block;
+      flex: 0 0 1px;
+      width: 1px;
+      height: 20px;
+      background: rgba(28, 25, 23, 0.22);
+    }
+    .wb-a .a-stats.se-stats-compact .m {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 6px !important;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0 !important;
+      border: 0;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .wb-a .a-stats.se-stats-compact .k,
+    .wb-a .a-stats.se-stats-compact .v {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 !important;
+      padding: 0;
+      line-height: 1 !important;
+      position: static;
+      transform: none;
+    }
+    .wb-a .a-stats.se-stats-compact .k {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #12141A;
+    }
+    .wb-a .a-stats.se-stats-compact .v {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0;
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
+      color: #12141A;
+    }
+    .wb-a .a-stats.se-stats-compact .m.hot .v { color: #991B1B; }
+    .wb-a .a-stats.se-stats-compact .k { transform: translateY(-1px); }
+    .wb-a .a-stats.se-stats-compact .v { transform: translateY(1px); }
+    @media (max-width: 480px) {
+      .wb-a .a-stats.se-stats-compact { gap: 8px; }
+      .wb-a .a-stats.se-stats-compact .k { font-size: 13px; letter-spacing: 0; }
+      .wb-a .a-stats.se-stats-compact .v { font-size: 13px; }
+      .wb-a .se-stats-compact .se-stats-kicker { font-size: 11px; padding: 5px 4px 5px 6px; letter-spacing: 0.08em; }
+    }
+
+    /* 风暴眼列表：一体化检索面板顶眉 */
+    .wb-a .se-filters {
+      margin-top: 28px;
+      padding: 0;
+      overflow: hidden;
+      border-top: 2px solid #991B1B;
+      background: #FFFFFF;
+    }
+    .se-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 52px;
+      padding: 0 24px;
+      background: #FAF8F5;
+      border-bottom: 1px solid #E5DFD3;
+      box-sizing: border-box;
+    }
+    .se-panel-sum {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .se-panel-sum .se-sum-k {
+      font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #1C1917;
+      line-height: 1;
+    }
+    .se-panel-sum .se-sum-n {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1C1917;
+      line-height: 1;
+      margin: 0 4px;
+    }
+    .se-panel-sum .se-sum-dot {
+      color: #A8A096;
+      font-size: 15px;
+      line-height: 1;
+      margin: 0 12px;
+    }
+    .se-panel-sum .is-hot,
+    .se-panel-sum .is-hot .se-sum-n { color: #991B1B; }
+    .se-panel-head .se-time { margin-left: auto; }
+    .se-filters > .se-row,
+    .se-filters > .se-hit { margin-left: 24px; margin-right: 24px; }
+    .se-filters .se-row-top { padding-top: 16px; padding-bottom: 16px; }
+    .se-filters .se-row-top .se-search {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+    @media (max-width: 800px) {
+      .se-panel-head { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+      .se-panel-head .se-time { margin-left: 0; }
+      .se-filters > .se-row,
+      .se-filters > .se-hit { margin-left: 16px; margin-right: 16px; }
     }
 
 </style>
@@ -8128,7 +8651,7 @@
     if (typeof window !== "undefined" && window.STORM_EYE_DATA === undefined) {
       window.STORM_EYE_DATA = STORM_EYE_RAW;
     }
-    const SE_CATEGORIES = ["未成年人", "公警", "公职人员", "饭圈", "性别对立", "社会热点"];
+    const SE_CATEGORIES = ["未成年人", "公警", "公职人员", "体育饭圈", "文娱饭圈", "性别对立", "社会热点", "开盒黑产"];
     const SE_STAGES = ["围攻起势", "已开盒"];
     const SE_PATHS = ["境内发酵", "境外起头 → 境内扩散"];
     const SE_CORE_PLATFORMS = ["抖音", "小红书", "微博", "贴吧", "哔哩哔哩", "快手", "Telegram", "X"];
@@ -8147,7 +8670,7 @@
       return '<span class="plat media-mark">' + SE_MEDIA_ICON + '<span class="plat-name">' + esc(label) + "</span></span>";
     }
 
-    const seFilter = { q: "", time: "all", category: "all", platform: "all", stage: "all", path: "all" };
+    const seFilter = { q: "", time: "all", customStart: "", customEnd: "", category: "all", platform: "all", stage: "all", path: "all" };
     let seComposing = false;
     let seListScrollY = null;
     let seRestoreScroll = false;
@@ -8199,8 +8722,27 @@
       const today = beijingTodayISO();
       if (which === "days3") return day >= addDaysISO(today, -2) && day <= today;
       if (which === "days7") return day >= addDaysISO(today, -6) && day <= today;
-      if (which === "days15") return day >= addDaysISO(today, -14) && day <= today;
+      if (which === "custom") {
+        const from = seFilter.customStart;
+        const to = seFilter.customEnd;
+        if (!from || !to) return true;
+        if (from > to) return false;
+        return day >= from && day <= to;
+      }
       return true;
+    }
+
+    function seDateSpan() {
+      let min = "";
+      let max = "";
+      for (const item of stormEyeItems()) {
+        const day = seItemDateISO(item);
+        if (!day) continue;
+        if (!min || day < min) min = day;
+        if (!max || day > max) max = day;
+      }
+      const today = beijingTodayISO();
+      return { min: min || today, max: max && max > today ? max : today };
     }
 
     function seMatchSearch(item, q) {
@@ -8290,7 +8832,7 @@
           const rawUrl = String(s.url || "").trim();
           const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
           const social = !s.platform || seIsSocialPlatform(s.platform);
-          const sourceHtml = s.platform ? (social ? platOne(s.platform) : seMediaMark(s.platform)) : "";
+          const sourceHtml = s.platform ? (social ? sePlatOne(s.platform) : seMediaMark(s.platform)) : "";
           const fields = seDoxFields(s.leaked_fields).map((f) => '<span class="se-dox-field">' + esc(f) + "</span>").join("");
           const img = String(s.image || "").trim();
           const shot = img
@@ -8300,21 +8842,118 @@
               "</button>"
             : "";
           const when = String(s.found_at || s.foundAt || s.date || "").trim();
-          const note = String(s.note || "").trim();
           const linkHtml = href
             ? '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开开源原链 ↗</a>'
             : "";
           return '<article class="se-dox-card' + (img ? "" : " is-noshot") + '">' +
             shot +
             '<div class="se-dox-meta">' +
-              '<div class="se-dox-top"><span class="pcap">' + sourceHtml + '</span><span class="se-dox-time">' + esc(when) + "</span></div>" +
+              '<div class="se-dox-top"><span class="pcap">' + sourceHtml + '</span>' + (when ? '<span class="se-dox-time">' + esc(when) + "</span>" : "") + "</div>" +
               (fields ? '<div class="se-dox-fields">' + fields + "</div>" : "") +
-              (note ? '<p class="se-dox-sum">' + esc(note) + "</p>" : "") +
               (linkHtml ? '<div class="se-dox-act">' + linkHtml + "</div>" : "") +
             "</div>" +
           "</article>";
         }).join("") +
       "</div></section>";
+    }
+
+
+    const SE_BRIEF_FIELDS = ["事件名称", "事件简述", "预警等级", "网络传播情况", "风险点", "补充"];
+
+    function seAlertLevelClass(level) {
+      const s = String(level || "").trim();
+      if (s === "较高预警") return "lv-high";
+      if (s === "中等预警") return "lv-mid";
+      return "lv-low";
+    }
+
+    function seTimelineLinkCaption(link, social) {
+      const platform = String(link.platform || "").trim();
+      let label = String(link.label || "").trim();
+      if (platform && label.startsWith(platform)) {
+        label = label.slice(platform.length).replace(/^平台/, "").trim();
+      }
+      label = label.replace(/^[：:·\-\s]+/, "");
+      if (!label || label === "报道" || label === "相关报道" || label === "新闻报道") {
+        return social ? "打开原帖" : "";
+      }
+      return label;
+    }
+
+    function seTimelineLinksHtml(node) {
+      const links = Array.isArray(node && node.links) ? node.links.filter((l) => l && /^https?:\/\//i.test(String(l.url || "").trim())) : [];
+      if (!links.length) return "";
+      return '<div class="se-tl-links">' + links.map((l) => {
+        const rawUrl = String(l.url || "").trim();
+        const href = telegramPreviewUrl(rawUrl);
+        const platform = String(l.platform || "").trim();
+        const social = !platform || seIsSocialPlatform(platform);
+        const mark = platform ? (social ? sePlatOne(platform) : seMediaMark(platform)) : "";
+        const caption = seTimelineLinkCaption(l, social);
+        const capHtml = caption ? '<span class="se-tl-txt">' + esc(caption) + "</span>" : "";
+        const title = String(l.label || platform || "").trim();
+        return '<a class="se-tl-link" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' + (title ? ' title="' + esc(title) + '"' : "") + ">" +
+          mark + capHtml + '<span class="se-tl-go" aria-hidden="true">↗</span></a>';
+      }).join("") + "</div>";
+    }
+
+    function seAlertBriefHtml(item) {
+      const text = String(item && item.alert_brief || "").trim();
+      if (!text) return "";
+      const level = String(item.alert_level || "").trim();
+      const lines = text.split(/\r?\n/).map((ln) => ln.trim()).filter(Boolean);
+      const body = lines.map((ln, idx) => {
+        const m = ln.match(/^【([^】]+)】(.*)$/);
+        if (!m) return '<p class="se-alert-v">' + esc(ln) + "</p>";
+        const key = m[1];
+        const rest = m[2];
+        if (idx === 0 && SE_BRIEF_FIELDS.indexOf(key) < 0) {
+          return '<p class="se-alert-title">' + esc(ln) + "</p>";
+        }
+        return '<div class="se-alert-row"><div class="se-alert-k">【' + esc(key) + '】</div><p class="se-alert-v">' + esc(rest) + "</p></div>";
+      }).join("");
+      const badge = level
+        ? '<span class="se-alert-lv ' + seAlertLevelClass(level) + '">' + esc(level) + "</span>"
+        : "";
+      return '<section class="blk se-alert">' +
+        '<div class="se-alert-head">' +
+          '<h2 class="sec">预警简报' + badge + "</h2>" +
+          '<button type="button" class="se-alert-copy" data-se-copy-brief="' + esc(item.id) + '">一键复制</button>' +
+        "</div>" +
+        '<div class="se-alert-paper">' + body + "</div>" +
+      "</section>";
+    }
+
+    function seCopyPlainText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          const ok = document.execCommand("copy");
+          ta.remove();
+          if (ok) resolve();
+          else reject(new Error("copy failed"));
+        } catch (err) {
+          ta.remove();
+          reject(err);
+        }
+      });
+    }
+
+    function sePlatOne(name) {
+      const html = platOne(name);
+      if (String(name || "").trim().toUpperCase() === "X") {
+        return html.replace('<span class="plat-name">X</span>', '<span class="plat-name sr-only">X</span>');
+      }
+      return html;
     }
 
     function sePathTag(item) {
@@ -8323,7 +8962,7 @@
     }
 
     function sePlatformCaps(list) {
-      return (list || []).map((p) => '<span class="pcap">' + platOne(p) + "</span>").join("");
+      return (list || []).map((p) => '<span class="pcap">' + sePlatOne(p) + "</span>").join("");
     }
 
     function seHeaderHtml(back) {
@@ -8343,24 +8982,36 @@
       const all = stormEyeItems();
       const total = all.length;
       const dox = all.filter((x) => seDisplayStage(x) === "已开盒").length;
-      const cross = all.filter(seIsCrossBorder).length;
-      const keyGroups = all.filter((x) => SE_HIGH_PRIORITY_CATS.has(x.category)).length;
       const cells = [
         ["全部事件", total, false],
-        ["已开盒", dox, true],
-        ["跨境扩散", cross, false],
-        ["涉未成年、公警、公职", keyGroups, false]
+        ["已开盒", dox, true]
       ];
-      return '<section class="a-stats" aria-label="态势概览">' +
+      return '<section class="a-stats se-stats-compact" aria-label="态势概览">' +
         cells.map(([k, v, hot]) =>
           '<div class="m' + (hot ? " hot" : "") + '"><span class="k">' + esc(k) + '</span><span class="v">' + v + "</span></div>"
-        ).join("") + "</section>";
+        ).join('<span class="se-stats-sep" aria-hidden="true"></span>') + "</section>";
+    }
+
+    function seTimeCustomHtml() {
+      if (seFilter.time !== "custom") return "";
+      const span = seDateSpan();
+      const start = seFilter.customStart || "";
+      const end = seFilter.customEnd || "";
+      return '<div class="time-custom se-time-custom">' +
+        '<label class="time-custom-field"><span>开始日期</span><span class="time-custom-shell"><span class="time-custom-value">' + esc(formatDateLabel(start)) + '</span><input type="date" data-se-time-start min="' + esc(span.min) + '" max="' + esc(span.max) + '" value="' + esc(start) + '" aria-label="开始日期"></span></label>' +
+        '<span class="time-custom-sep" aria-hidden="true">—</span>' +
+        '<label class="time-custom-field"><span>结束日期</span><span class="time-custom-shell"><span class="time-custom-value">' + esc(formatDateLabel(end)) + '</span><input type="date" data-se-time-end min="' + esc(span.min) + '" max="' + esc(span.max) + '" value="' + esc(end) + '" aria-label="结束日期"></span></label>' +
+        '<button type="button" class="time-custom-clear" data-se-time-clear>清空</button>' +
+      '</div>';
     }
 
     function seTimeLabel(k) {
       if (k === "days3") return "近3日";
       if (k === "days7") return "近7日";
-      if (k === "days15") return "近15日";
+      if (k === "custom") {
+        if (seFilter.customStart && seFilter.customEnd) return seFilter.customStart + " — " + seFilter.customEnd;
+        return "自选";
+      }
       return "全部";
     }
 
@@ -8394,12 +9045,13 @@
         ["all", "全部", baseTime.length],
         ["days3", "近3日", baseTime.filter((x) => seMatchTime(x, "days3")).length],
         ["days7", "近7日", baseTime.filter((x) => seMatchTime(x, "days7")).length],
-        ["days15", "近15日", baseTime.filter((x) => seMatchTime(x, "days15")).length]
+        ["custom", "自选", (seFilter.customStart && seFilter.customEnd) ? baseTime.filter((x) => seMatchTime(x, "custom")).length : 0]
       ];
       const timeHtml = timeOpts.map(([k, label, cnt]) => {
         const on = seFilter.time === k;
-        const zero = k !== "all" && cnt === 0;
-        const cntHtml = (!zero && cnt > 0) ? ('<span class="time-filter-count">' + cnt + "</span>") : "";
+        const zero = k !== "all" && k !== "custom" && cnt === 0;
+        const showCnt = cnt > 0 && (k !== "custom" || seFilter.time === "custom");
+        const cntHtml = showCnt ? ('<span class="time-filter-count">' + cnt + "</span>") : "";
         return '<button type="button" class="time-filter' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-time="' + k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           label + cntHtml + "</button>";
       }).join("");
@@ -8427,7 +9079,7 @@
         const cnt = basePlat.filter((x) => (x.platforms || []).includes(name)).length;
         const zero = cnt === 0;
         return '<button type="button" class="platform-filter' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-platform="' + esc(name) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-          platOne(name) + "</button>";
+          sePlatOne(name) + "</button>";
       })).join("");
 
       const stageHtml = [["all", "全部"]].concat(SE_STAGES.map((s) => [s, s])).map(([k, label]) => {
@@ -8442,13 +9094,23 @@
 
       const hitBar = seHitBarHtml(items.length, seFiltered().length);
 
+      const doxN = items.filter((x) => seDisplayStage(x) === "已开盒").length;
+      const panelHead = '<div class="se-panel-head">' +
+        '<div class="se-panel-sum">' +
+          '<span class="se-sum-k">共</span><span class="se-sum-n">' + items.length + '</span><span class="se-sum-k">起监测事件</span>' +
+          '<span class="se-sum-dot" aria-hidden="true">·</span>' +
+          '<span class="se-sum-k is-hot">已开盒</span><span class="se-sum-n is-hot">' + doxN + '</span><span class="se-sum-k is-hot">起</span>' +
+        '</div>' +
+        '<div class="time-filters se-time" role="group" aria-label="按发现时间筛选">' +
+          '<span class="time-filters-kicker">发现时间</span>' +
+          '<div class="time-filters-opts">' + timeHtml + "</div>" +
+        "</div>" +
+      "</div>";
       return '<section class="se-filters" aria-label="筛选">' +
+        panelHead +
         '<div class="se-row se-row-top">' +
           '<label class="se-search">' + SE_SEARCH_ICO + '<input id="se-search" type="search" value="' + esc(seFilter.q) + '" placeholder="搜索事件标题、编号或关键词" autocomplete="off" /></label>' +
-          '<div class="time-filters se-time" role="group" aria-label="按发现时间筛选">' +
-            '<span class="time-filters-kicker">发现时间</span>' +
-            '<div class="time-filters-opts">' + timeHtml + "</div>" +
-          "</div>" +
+          seTimeCustomHtml() +
         "</div>" +
         '<div class="se-row"><span class="se-k">重点类别</span><div class="se-opts">' + catHtml + "</div></div>" +
         '<div class="se-row"><span class="se-k">涉事平台</span><div class="platform-filters-opts se-plats">' + platBtns + "</div></div>" +
@@ -8504,7 +9166,7 @@
           '<div class="l"><span class="wid">' + esc(d.id) + "</span>" + seStageBadge(d) + "</div>" +
           '<div class="m">' +
             '<div class="t"><a href="#storm-eye/' + esc(d.id) + '">' + esc(d.title) + "</a></div>" +
-            '<div class="tags"><span class="gtg">' + esc(d.category) + "</span>" + sePathTag(d) + "</div>" +
+            '<div class="tags"><span class="risk-badge gtg">' + esc(d.category) + "</span>" + sePathTag(d) + "</div>" +
             '<p class="j">' + decorateText(seLeadText(d)) + "</p>" +
           "</div>" +
           '<div class="r"><div class="pcaps">' + sePlatformCaps(d.platforms) + '</div>' + (tm ? '<span class="tm">' + tm + "</span>" : "") + "</div>" +
@@ -8557,7 +9219,6 @@
       const app = document.getElementById("app");
       app.innerHTML = seHeaderHtml(false) +
         '<main class="wb wb-a">' +
-          seStatsHtml() +
           '<div id="se-filters-wrap">' + seFiltersHtml() + "</div>" +
           '<div id="se-results">' + seLedgerHtml() + "</div>" +
         "</main>";
@@ -8604,10 +9265,11 @@
               '<div class="n' + (idx === tl.length - 1 ? " cur" : "") + '">' +
                 '<div class="h">' +
                   '<span class="tm">' + esc(n.time || "") + "</span>" +
-                  (n.platform ? '<span class="pcap">' + platOne(n.platform) + "</span>" : "") +
+                  (n.platform ? '<span class="pcap">' + sePlatOne(n.platform) + "</span>" : "") +
                   (n.tag ? '<span class="role">' + esc(n.tag) + "</span>" : "") +
                 "</div>" +
                 "<p>" + decorateText(n.detail || "") + "</p>" +
+                seTimelineLinksHtml(n) +
               "</div>"
             ).join("") +
           "</div></section>"
@@ -8626,7 +9288,7 @@
               const linkHtml = href
                 ? '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + action + "</a>"
                 : "<span></span>";
-              const sourceHtml = s.platform ? (social ? platOne(s.platform) : seMediaMark(s.platform)) : "";
+              const sourceHtml = s.platform ? (social ? sePlatOne(s.platform) : seMediaMark(s.platform)) : "";
               return '<div class="e">' +
                 '<span class="pcap" style="justify-self:start">' + sourceHtml + "</span>" +
                 '<span class="tm">' + esc(s.date || "") + "</span>" +
@@ -8637,10 +9299,12 @@
           "</div></section>"
         : "";
 
+      const alertHtml = seAlertBriefHtml(d);
+
       app.innerHTML = seHeaderHtml(true) +
         '<main class="wb wb-a wb-detail">' +
           '<header class="dhead">' +
-            '<div class="dline"><span class="wid">' + esc(d.id) + '</span><span class="gtg">' + esc(d.category) + "</span>" + seStageBadge(d) + sePathTag(d) + "</div>" +
+            '<div class="dline"><span class="wid">' + esc(d.id) + '</span><span class="risk-badge gtg">' + esc(d.category) + "</span>" + seStageBadge(d) + sePathTag(d) + "</div>" +
             '<h1 class="dtitle">' + esc(d.title) + "</h1>" +
           "</header>" +
           meta4 +
@@ -8648,7 +9312,7 @@
           '<section class="blk"><h2 class="sec">事件简述</h2>' + seBriefHtml(d) + "</section>" +
           doxHtml +
           tlHtml +
-          samplesHtml +
+          alertHtml +
         "</main>";
       syncOverlays();
       if (window.__alignPlatformMarks) window.__alignPlatformMarks();
@@ -8689,7 +9353,25 @@
         return;
       }
       const tm = e.target.closest("[data-se-time]");
-      if (tm) { seFilter.time = tm.getAttribute("data-se-time"); seRefreshDynamic(); return; }
+      if (tm) {
+        const next = tm.getAttribute("data-se-time");
+        if (next === "custom" && !(seFilter.customStart && seFilter.customEnd)) {
+          const span = seDateSpan();
+          seFilter.customStart = span.min;
+          seFilter.customEnd = span.max;
+        }
+        seFilter.time = next;
+        seRefreshDynamic();
+        return;
+      }
+      const seClr = e.target.closest("[data-se-time-clear]");
+      if (seClr) {
+        seFilter.customStart = "";
+        seFilter.customEnd = "";
+        seFilter.time = "all";
+        seRefreshDynamic();
+        return;
+      }
       const cat = e.target.closest("[data-se-category]");
       if (cat) { seFilter.category = cat.getAttribute("data-se-category"); seRefreshDynamic(); return; }
       const pf = e.target.closest("[data-se-platform]");
@@ -8710,11 +9392,31 @@
       if (rst) {
         seFilter.q = "";
         seFilter.time = "all";
+        seFilter.customStart = "";
+        seFilter.customEnd = "";
         seFilter.category = "all";
         seFilter.platform = "all";
         seFilter.stage = "all";
         seFilter.path = "all";
         seRefreshDynamic();
+        return;
+      }
+      const copyBrief = e.target.closest("[data-se-copy-brief]");
+      if (copyBrief) {
+        e.preventDefault();
+        const id = copyBrief.getAttribute("data-se-copy-brief");
+        const item = stormEyeItems().find((x) => x.id === id);
+        const text = item ? String(item.alert_brief || "") : "";
+        if (!text) return;
+        seCopyPlainText(text).then(() => {
+          copyBrief.textContent = "已复制 ✓";
+          copyBrief.classList.add("is-done");
+          window.clearTimeout(copyBrief._seCopyTimer);
+          copyBrief._seCopyTimer = window.setTimeout(() => {
+            copyBrief.textContent = "一键复制";
+            copyBrief.classList.remove("is-done");
+          }, 1600);
+        }).catch(() => {});
         return;
       }
       const doxShot = e.target.closest("[data-se-dox-shot]");
@@ -13604,6 +14306,15 @@
     }
 
     document.addEventListener("change", function (e) {
+      const seStart = e.target && e.target.closest ? e.target.closest("[data-se-time-start]") : null;
+      const seEnd = e.target && e.target.closest ? e.target.closest("[data-se-time-end]") : null;
+      if (seStart || seEnd) {
+        if (seStart) seFilter.customStart = seStart.value || "";
+        if (seEnd) seFilter.customEnd = seEnd.value || "";
+        seFilter.time = "custom";
+        seRefreshDynamic();
+        return;
+      }
       if (e.target && e.target.id === "share-file") {
         addShareImages(e.target.files);
         e.target.value = "";
