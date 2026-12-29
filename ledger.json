@@ -1,11 +1,23 @@
 {
   "schema": 1,
-  "revision": "87c7ad615d6373a3",
-  "updatedAt": "2026-12-29 14:11 北京时间",
-  "updatedLabel": "12月29日 14:11",
-  "clueCount": 884,
-  "topId": "OS-036",
+  "revision": "85d47f637215e733",
+  "updatedAt": "2026-12-29 22:08 北京时间",
+  "updatedLabel": "12月29日 22:08",
+  "clueCount": 885,
+  "topId": "IR-042",
   "clues": [
+    {
+      "id": "IR-042",
+      "title": "抖音多账号借反话标签与虚假免责水印在公共道路实拍炫耀电动车改装翘头飙车",
+      "domainTags": [
+        "未成年人网络保护"
+      ],
+      "riskPoints": [
+        "借反话标签与虚假水印规避审核，诱导模仿危险驾驶"
+      ],
+      "imageCount": 3,
+      "sampleCount": 7
+    },
     {
       "id": "OS-036",
       "title": "小红书「汉服出海」赴越南笔记引发东南亚安全担忧，境外流传浏览后接到反诈电话的说法",
