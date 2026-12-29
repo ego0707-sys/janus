@@ -31,21 +31,21 @@
       ],
       "samples": [
         {
-          "platform": "贴吧",
+          "platform": "游民星空",
           "date": "2026-12-11",
           "type": "媒体追踪报道",
           "summary": "记录贴吧与哔哩哔哩动态中当事UP主就新婚后本人及家人遭开盒造谣一事回应已报警做笔录。",
           "url": "https://www.gamersky.com/news/202612/2265492.shtml"
         },
         {
-          "platform": "哔哩哔哩",
+          "platform": "网易新闻",
           "date": "2026-12-19",
           "type": "舆情扩散报道",
           "summary": "记录事件在12月下旬二次发酵，网传伪造开房记录指向其素人临床医生妻子，当事人启动律师刑事自诉。",
           "url": "https://www.163.com/dy/article/LEI16RA90515G0A7.html"
         },
         {
-          "platform": "哔哩哔哩",
+          "platform": "搜狐新闻",
           "date": "2026-12-19",
           "type": "跨平台转载报道",
           "summary": "多源同步报道当事UP主报警与走自诉维权进展，显示造谣与开盒话题仍在二次元及泛娱乐圈层扩散。",
@@ -82,14 +82,14 @@
       ],
       "samples": [
         {
-          "platform": "微博",
+          "platform": "澎湃新闻",
           "date": "2026-12-22",
           "type": "权威媒体报道",
           "summary": "报道当事女歌手工作室发布维权声明，确认针对有组织有预谋的跨平台恶意攻击已完成取证并获公安机关立案。",
           "url": "https://www.thepaper.cn/newsDetail_forward_34761005"
         },
         {
-          "platform": "微博",
+          "platform": "网易新闻",
           "date": "2026-12-23",
           "type": "舆情分析报道",
           "summary": "梳理事件中多账号编造私生活谣言、P黑图及在品牌评论区集中刷屏的群体网暴表现。",
@@ -133,21 +133,21 @@
       ],
       "samples": [
         {
-          "platform": "抖音",
+          "platform": "搜狐新闻",
           "date": "2026-12-19",
           "type": "平台风波报道",
           "summary": "记录当事女演员抖音主号直播12分钟被封、换小号再遭限流及粉丝旧怨重燃的经过。",
           "url": "https://www.sohu.com/a/1117116122_120261628"
         },
         {
-          "platform": "抖音",
+          "platform": "腾讯新闻",
           "date": "2026-12-23",
           "type": "热点追踪报道",
           "summary": "报道当事人争议直播被中断后自称遭遇“开盒”网暴、前经纪人公开喊话索要报警回执引发舆论激化。",
           "url": "https://news.qq.com/rain/a/20261223A0HJEW00"
         },
         {
-          "platform": "微博",
+          "platform": "腾讯新闻",
           "date": "2026-12-26",
           "type": "热搜跟进报道",
           "summary": "记录双方因隐私泄露维权争议及直播连麦内讧冲上微博热搜，粉丝群体在评论区持续互撕。",
@@ -205,14 +205,14 @@
           "url": "https://x.com/sharonnosadness/status/2136407013706059929"
         },
         {
-          "platform": "微博",
+          "platform": "X",
           "date": "2026-12-26",
           "type": "跨平台实证帖",
           "summary": "披露极端唯粉发帖辱骂致评论区超9000条，并涌入关联艺人生日微博下集中羞辱。",
           "url": "https://x.com/FTDLan/status/2136708300192592377"
         },
         {
-          "platform": "抖音",
+          "platform": "X",
           "date": "2026-12-27",
           "type": "跨平台实证帖",
           "summary": "披露双方互撕从X蔓延至境内抖音直播间，出现开直播集体造谣攻击艺人现象。",
@@ -270,7 +270,7 @@
           "url": "https://x.com/jiumeng_fantasy/status/2137370716903493801"
         },
         {
-          "platform": "小红书",
+          "platform": "X",
           "date": "2026-12-28",
           "type": "扩散复盘原帖",
           "summary": "高热帖文还原事件如何从互关纠纷升级为深扒当事人小红书电商生意、性观念并蔓延为辱骂小红书女性群体。",

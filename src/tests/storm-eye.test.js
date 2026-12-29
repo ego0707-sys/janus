@@ -1,6 +1,6 @@
 "use strict";
 
-// v2.6.1【风暴眼】热点网暴与开盒苗头专区回归测试
+// v2.6.2【风暴眼】热点网暴与开盒苗头专区回归测试
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -10,7 +10,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
-test("v2.6.1 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
+test("v2.6.2 storm-eye nav is present right after 仿冒专区 on main site and archive", () => {
   const pages = {
     "src/template.html": read("src/template.html"),
     "index.html": read("index.html"),
@@ -27,7 +27,7 @@ test("v2.6.1 storm-eye nav is present right after 仿冒专区 on main site and 
   assert.match(read("archive.html"), /href="index\.html#storm-eye">风暴眼<\/a>/);
 });
 
-test("v2.6.1 src/storm-eye.json matches schema for both empty and populated datasets", () => {
+test("v2.6.2 src/storm-eye.json matches schema for both empty and populated datasets", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const items = Array.isArray(data) ? data : data.items;
   assert.ok(Array.isArray(items), "items is an array");
@@ -47,7 +47,7 @@ test("v2.6.1 src/storm-eye.json matches schema for both empty and populated data
   }
 });
 
-test("v2.6.1 storm-eye section uses 事件简述 and contains zero forbidden internal terms", () => {
+test("v2.6.2 storm-eye section uses 事件简述 and contains zero forbidden internal terms", () => {
   const tpl = read("src/template.html");
   const cssStart = tpl.indexOf("===== 风暴眼（v2.6.0） =====");
   const jsStart = tpl.indexOf("// ===== 风暴眼（v2.6.0） =====");
@@ -61,7 +61,7 @@ test("v2.6.1 storm-eye section uses 事件简述 and contains zero forbidden int
   }
 });
 
-test("v2.6.1 alignPlatformMarks probes inline wordmarks on their own line and guards cross-line jumps", () => {
+test("v2.6.2 alignPlatformMarks probes inline wordmarks on their own line and guards cross-line jumps", () => {
   const tpl = read("src/template.html");
   const fnStart = tpl.indexOf("function referenceBaseline(plat)");
   const fnEnd = tpl.indexOf("function schedule()", fnStart);
@@ -128,7 +128,7 @@ function loadStormEyeRuntime() {
   return { ctx, appEl, api: ctx.__exports };
 }
 
-test("v2.6.1 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
+test("v2.6.2 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   // 1) Explicit empty state
   ctx.window.STORM_EYE_DATA = { updatedAt: "2026-12-29 15:00", items: [] };
@@ -161,7 +161,7 @@ test("v2.6.1 renders cleanly in both empty state and real populated dataset with
   }
 });
 
-test("v2.6.1 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
+test("v2.6.2 6-dimension filtering, reverse numeric ID sort, and detail page rendering", () => {
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = {
     updatedAt: "2026-12-29 14:00",
@@ -253,4 +253,103 @@ test("v2.6.1 6-dimension filtering, reverse numeric ID sort, and detail page ren
   assert.match(det, /去敏证据样本/);
   assert.match(det, /https:\/\/t\.me\/s\/demochan\/123/);
   assert.match(det, /打开原帖 ↗/);
+});
+
+const SE_SOCIAL_HOSTS = {
+  X: ["x.com", "twitter.com"],
+  微博: ["weibo.com", "weibo.cn"],
+  抖音: ["douyin.com", "iesdouyin.com"],
+  小红书: ["xiaohongshu.com", "xhslink.com"],
+  贴吧: ["tieba.baidu.com"],
+  哔哩哔哩: ["bilibili.com", "b23.tv"],
+  快手: ["kuaishou.com", "kuaishou.cn", "gifshow.com"],
+  Telegram: ["t.me", "telegram.me", "telegram.org"],
+  YouTube: ["youtube.com", "youtu.be"],
+  知乎: ["zhihu.com"],
+  微信视频号: ["channels.weixin.qq.com"],
+  Facebook: ["facebook.com", "fb.com", "fb.watch"],
+  Instagram: ["instagram.com"],
+  Reddit: ["reddit.com", "redd.it"],
+  Threads: ["threads.net", "threads.com"],
+  豆包: ["doubao.com"],
+};
+
+function seHostOf(url) {
+  try {
+    return (new URL(String(url || "").trim()).hostname || "").toLowerCase().replace(/\.$/, "");
+  } catch {
+    return "";
+  }
+}
+
+function seHostMatches(host, allowed) {
+  return allowed.some((h) => host === h || host.endsWith("." + h));
+}
+
+function seSocialPlatformForHost(host) {
+  if (!host) return null;
+  let best = null;
+  let bestLen = -1;
+  for (const [name, hosts] of Object.entries(SE_SOCIAL_HOSTS)) {
+    for (const h of hosts) {
+      if ((host === h || host.endsWith("." + h)) && h.length > bestLen) {
+        best = name;
+        bestLen = h.length;
+      }
+    }
+  }
+  return best;
+}
+
+test("v2.6.2 storm-eye sample platform must match the sample URL host", () => {
+  const data = JSON.parse(read("src/storm-eye.json"));
+  const problems = [];
+  let checked = 0;
+  for (const item of data.items || []) {
+    for (const [idx, sample] of (item.samples || []).entries()) {
+      checked += 1;
+      const platform = String(sample.platform || "").trim();
+      const host = seHostOf(sample.url);
+      const social = Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform);
+      if (social) {
+        if (!host || !seHostMatches(host, SE_SOCIAL_HOSTS[platform])) {
+          problems.push(item.id + " sample " + idx + ": platform " + platform + " does not match host " + (host || "(missing)") + " " + sample.url);
+        }
+      }
+      const hostPlatform = seSocialPlatformForHost(host);
+      if (hostPlatform && platform !== hostPlatform) {
+        problems.push(item.id + " sample " + idx + ": host " + host + " is " + hostPlatform + " but platform is " + platform);
+      }
+    }
+  }
+  assert.ok(checked > 0, "storm-eye samples exist");
+  assert.deepEqual(problems, []);
+});
+
+test("v2.6.2 storm-eye detail distinguishes social posts from media reports", () => {
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  const data = JSON.parse(read("src/storm-eye.json"));
+  ctx.window.STORM_EYE_DATA = data;
+
+  api.renderStormEyeDetail("WB-001");
+  const media = appEl.innerHTML;
+  const mediaBlock = media.slice(media.indexOf("去敏证据样本"));
+  assert.match(mediaBlock, /查看报道 ↗/);
+  assert.equal(mediaBlock.includes("打开原帖 ↗"), false, "WB-001 samples are media reports");
+  assert.match(mediaBlock, /class="plat media-mark"/);
+  assert.match(mediaBlock, /mark-media/);
+  for (const name of ["游民星空", "网易新闻", "搜狐新闻"]) {
+    assert.match(mediaBlock, new RegExp(name));
+  }
+  assert.equal(/media-mark[\s\S]{0,80}plat-name">(贴吧|哔哩哔哩)/.test(mediaBlock), false);
+
+  api.renderStormEyeDetail("WB-004");
+  const social = appEl.innerHTML;
+  const socialBlock = social.slice(social.indexOf("去敏证据样本"));
+  assert.match(socialBlock, /打开原帖 ↗/);
+  assert.equal(socialBlock.includes("查看报道 ↗"), false, "WB-004 samples are X posts");
+  assert.equal(socialBlock.includes("media-mark"), false);
+  assert.match(socialBlock, /class="plat"/);
+  const opens = socialBlock.match(/打开原帖 ↗/g) || [];
+  assert.equal(opens.length, 4);
 });

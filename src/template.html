@@ -4787,6 +4787,10 @@
       font-size: 13.5px;
     }
     .a-ev .e .ty { color: #57534E; }
+    .a-ev .e .pcap .media-mark { gap: 0.36em; }
+    .a-ev .e .pcap .media-mark svg.mark-media {
+      width: 1.05em; height: 1.05em; flex: 0 0 auto; display: block; color: #57534E;
+    }
     @media (max-width: 800px) {
       .a-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .a-stats .m { padding: 14px 16px; }
@@ -7758,6 +7762,18 @@
     const SE_HIGH_PRIORITY_CATS = new Set(["未成年人", "公警", "公职人员"]);
     const SE_SEARCH_ICO = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 13.6 13.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 
+    const SE_SOCIAL_PLATFORMS = ["X", "微博", "抖音", "小红书", "贴吧", "哔哩哔哩", "快手", "Telegram", "YouTube", "知乎", "微信视频号", "Facebook", "Instagram", "Reddit", "Threads", "豆包"];
+    const SE_MEDIA_ICON = '<svg class="mark-media" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.1 3.1h8.6v9.8H3.2A1.1 1.1 0 0 1 2.1 11.8V3.1Z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M10.7 5.2h2.5c.4 0 .7.3.7.7v6.1c0 .7-.6 1.3-1.3 1.3h-1.9" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M3.7 5.3h5.4M3.7 7.3h5.4M3.7 9.3h3.6" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/></svg>';
+
+    function seIsSocialPlatform(name) {
+      return SE_SOCIAL_PLATFORMS.indexOf(String(name || "").trim()) >= 0;
+    }
+
+    function seMediaMark(name) {
+      const label = String(name || "").trim() || "媒体报道";
+      return '<span class="plat media-mark">' + SE_MEDIA_ICON + '<span class="plat-name">' + esc(label) + "</span></span>";
+    }
+
     const seFilter = { q: "", time: "all", category: "all", platform: "all", stage: "all", path: "all" };
     let seComposing = false;
     let seListScrollY = null;
@@ -8093,11 +8109,14 @@
             samples.map((s) => {
               const rawUrl = String(s.url || "").trim();
               const href = rawUrl ? telegramPreviewUrl(rawUrl) : "";
+              const social = !s.platform || seIsSocialPlatform(s.platform);
+              const action = social ? "打开原帖 ↗" : "查看报道 ↗";
               const linkHtml = href
-                ? '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开原帖 ↗</a>'
+                ? '<a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + action + "</a>"
                 : "<span></span>";
+              const sourceHtml = s.platform ? (social ? platOne(s.platform) : seMediaMark(s.platform)) : "";
               return '<div class="e">' +
-                '<span class="pcap" style="justify-self:start">' + (s.platform ? platOne(s.platform) : "") + "</span>" +
+                '<span class="pcap" style="justify-self:start">' + sourceHtml + "</span>" +
                 '<span class="tm">' + esc(s.date || "") + "</span>" +
                 '<span>' + (s.type ? '<span class="ty">' + esc(s.type) + "　</span>" : "") + decorateText(s.summary || "") + "</span>" +
                 linkHtml +
