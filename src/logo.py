@@ -158,42 +158,8 @@ def icon_svg(inner: str) -> str:
     )
 
 
-def cjk_char_svg(font, ch, color, fs=19.6):
-    upem = font["head"].unitsPerEm
-    s = fs / upem
-    gs = font.getGlyphSet()
-    cmap = font.getBestCmap()
-    w = gs[cmap[ord(ch)]].width * s
-    tx = (24 - w) / 2
-    typo_asc = font["OS/2"].sTypoAscender * s
-    typo_desc = font["OS/2"].sTypoDescender * s
-    center = (typo_asc + typo_desc) / 2
-    ty = 12 + center
-    t = Transform(s, 0, 0, -s, tx, ty)
-    d, _ = path_for(font, ch, t)
-    return icon_svg(f'<path fill="{color}" d="{d}"/>')
-
-
-def latin_char_svg(font, ch, color, fs=22):
-    upem = font["head"].unitsPerEm
-    s = fs / upem
-    gs = font.getGlyphSet()
-    cmap = font.getBestCmap()
-    w = gs[cmap[ord(ch)]].width * s
-    tx = (24 - w) / 2
-    cap = (getattr(font["OS/2"], "sCapHeight", None) or font["hhea"].ascender * 0.72) * s
-    ty = 12 + cap / 2
-    t = Transform(s, 0, 0, -s, tx, ty)
-    d, _ = path_for(font, ch, t)
-    return icon_svg(f'<path fill="{color}" d="{d}"/>')
-
-
-def _load_threads_font():
-    if INTER_VAR.exists():
-        from fontTools.varLib.instancer import instantiateVariableFont
-        return instantiateVariableFont(TTFont(str(INTER_VAR)), {"wght": 800, "opsz": 18})
-    return TTFont(str(DEJAVU_BOLD))
-
+# 品牌原始矢量图形，来源：Simple Icons 13.21.0（CC0-1.0）。
+OFFICIAL_REPLACEMENT_MARKS = {'知乎': '<svg shape-rendering="geometricPrecision" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#0084FF" d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>', '快手': '<svg shape-rendering="geometricPrecision" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF4906" d="M18.315 12.264c2.33 0 4.218 1.88 4.218 4.2V19.8c0 2.32-1.888 4.2-4.218 4.2h-6.202a4.218 4.218 0 0 1-4.023-2.938l-3.676 1.833a2.04 2.04 0 0 1-2.731-.903 2.015 2.015 0 0 1-.216-.907v-5.94a2.03 2.03 0 0 1 2.035-2.024 2.044 2.044 0 0 1 .919.218l3.673 1.85a4.218 4.218 0 0 1 4.02-2.925zm-.062 2.162h-6.078c-1.153 0-2.09.921-2.108 2.065v3.247c0 1.148.925 2.081 2.073 2.1h6.113c1.153 0 2.09-.922 2.109-2.065v-3.247a2.104 2.104 0 0 0-2.074-2.1zM4.18 15.72a.554.554 0 0 0-.555.542v3.734a.556.556 0 0 0 .798.496l.01-.004 3.463-1.756V17.51l-3.467-1.73a.557.557 0 0 0-.249-.06zM9.28 0a5.667 5.667 0 0 1 4.98 2.965 4.921 4.921 0 0 1 3.36-1.317c2.714 0 4.913 2.177 4.913 4.863 0 2.686-2.2 4.863-4.912 4.863a4.921 4.921 0 0 1-3.996-2.034 5.651 5.651 0 0 1-4.345 2.034c-3.131 0-5.67-2.546-5.67-5.687C3.61 2.546 6.149 0 9.28 0Zm8.34 3.926c-1.441 0-2.61 1.157-2.61 2.585s1.169 2.585 2.61 2.585c1.443 0 2.612-1.157 2.612-2.585s-1.169-2.585-2.611-2.585zM9.28 2.287a3.395 3.395 0 0 0-3.39 3.4c0 1.877 1.518 3.4 3.39 3.4a3.395 3.395 0 0 0 3.39-3.4c0-1.878-1.518-3.4-3.39-3.4z"/></svg>', 'threads': '<svg shape-rendering="geometricPrecision" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#111111" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>'}
 
 
 def make_xiaohongshu_icon(wordmark_path: str) -> str:
@@ -219,7 +185,6 @@ def make_platform_marks(icon_paths=None):
     if icon_paths is None:
         import json as _json
         icon_paths = _json.loads((Path(__file__).resolve().parent / 'icon_paths.json').read_text(encoding='utf-8'))
-    threads_font = _load_threads_font()
     wechat = icon_svg(
         '<path fill="#07C160" d="M9.55 2.85C4.85 2.85 1.1 6.05 1.1 10.05c0 2.28 1.28 4.3 3.28 5.62l-.62 2.72c-.1.46.4.8.76.54l2.72-1.82c.74.2 1.52.3 2.32.3.38 0 .75-.02 1.1-.07-1.62-1.16-2.68-2.92-2.68-4.9 0-3.72 3.45-6.72 7.7-6.72.22 0 .44.01.66.03C15.18 4.05 12.55 2.85 9.55 2.85Z"/>'
         '<circle cx="6.2" cy="9.85" r="1.12" fill="#F4FFF7"/>'
@@ -248,13 +213,12 @@ def make_platform_marks(icon_paths=None):
         '<ellipse cx="14.7" cy="12.95" rx="1.75" ry="2.2" fill="#F7F4EE"/>'
     )
     return {
-        "zhihu": cjk_char_svg(sans_bold, "知", "#0084FF"),
-        "kuaishou": cjk_char_svg(sans_bold, "快", "#FF4906"),
-        "sina": cjk_char_svg(sans_bold, "新", "#E6002B"),
+        "zhihu": OFFICIAL_REPLACEMENT_MARKS["知乎"],
+        "kuaishou": OFFICIAL_REPLACEMENT_MARKS["快手"],
         "xiaohongshu": make_xiaohongshu_icon(icon_paths['xiaohongshu']),
         "wechat": wechat,
         "xianyu": xianyu,
         "taobao": taobao,
         "tmall": tmall,
-        "threads": latin_char_svg(threads_font, "@", "#111111", fs=22),
+        "threads": OFFICIAL_REPLACEMENT_MARKS["threads"],
     }

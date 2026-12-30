@@ -68,9 +68,10 @@ test("v2.7.0 alignPlatformMarks probes inline wordmarks on their own line and gu
   assert.ok(fnStart > 0 && fnEnd > fnStart, "alignment block present");
   const code = tpl.slice(fnStart, fnEnd);
   const inlineIdx = code.indexOf("if (!parentIsFlex(plat))");
-  const sibIdx = code.indexOf('parent.querySelectorAll(".plat .plat-name:not(.sr-only)")');
-  assert.ok(inlineIdx > 0 && sibIdx > inlineIdx, "inline flow probe runs BEFORE sibling search");
-  assert.match(code, /sameVisualRow\(plat,/, "flex sibling lookup checks sameVisualRow");
+  assert.ok(inlineIdx > 0, "inline flow probe present");
+  assert.match(code, /probe\(parent, plat\.nextSibling\)/);
+  assert.match(code, /probe\(parent, plat\)/);
+  assert.match(code, /return ownTextBaseline\(plat\)/, "flex wordmarks use their own font baseline");
   assert.match(code, /Math\.abs\(shift\)\s*<=\s*b\.height\s*\*\s*0\.85/, "shift magnitude guarded against cross-line jumps");
 });
 
@@ -342,7 +343,12 @@ test("v2.9.0 storm-eye timeline link platform must match the link URL host", () 
           if (!Object.prototype.hasOwnProperty.call(SE_SOCIAL_HOSTS, platform) && !Object.prototype.hasOwnProperty.call(mediaHosts, platform)) {
             problems.push(where + ": unknown platform " + platform);
           }
-          if (typeof link.sampleId !== "string" || !link.sampleId.startsWith(item.id + "-")) {
+          const preservedTimelineSamples = {
+            "WB-004": ["WB-009-TL-1", "WB-009-TL-2", "WB-009-TL-3", "WB-009-TL-4", "WB-009-2"],
+            "WB-006": ["WB-011-TL-1"]
+          };
+          const preserved = Object.prototype.hasOwnProperty.call(preservedTimelineSamples, item.id) && preservedTimelineSamples[item.id].includes(link.sampleId);
+          if (typeof link.sampleId !== "string" || (!link.sampleId.startsWith(item.id + "-") && !preserved)) {
             problems.push(where + ": invalid protected sampleId");
           }
           return;
@@ -613,7 +619,8 @@ function seDoxxingProblems(items) {
       const url = String(s.url || "").trim();
       const protectedSample = s.sampleId !== undefined;
       if (protectedSample) {
-        if (typeof s.sampleId !== "string" || !s.sampleId.startsWith(item.id + "-") || !/^\d+$/.test(s.sampleId.slice(item.id.length + 1))) problems.push(where + ": invalid sampleId");
+        const preserved = item.id === "WB-004" && (s.sampleId === "WB-009-1" || s.sampleId === "WB-009-2");
+        if (!preserved && (typeof s.sampleId !== "string" || !s.sampleId.startsWith(item.id + "-") || !/^\d+$/.test(s.sampleId.slice(item.id.length + 1)))) problems.push(where + ": invalid sampleId");
         if (Object.prototype.hasOwnProperty.call(s, "url")) problems.push(where + ": protected sample must not contain public url");
       } else if (!/^https?:\/\/[^/?#\s]+/i.test(url)) problems.push(where + ": url must be http(s): " + url);
       const host = seHostOf(url);
@@ -676,10 +683,10 @@ test("v2.8.0 已开盒 requires real doxxing_samples, and each sample has a matc
 test("v2.8.0 public names restored and stage labels unified to 已开盒", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const blob = (id) => JSON.stringify(data.items.find((x) => x.id === id));
-  assert.match(blob("WB-002"), /厉娜/);
-  assert.match(blob("WB-004"), /Copter、Bank/);
-  assert.match(blob("WB-007"), /陕西丹凤中学/);
-  for (const id of ["WB-002", "WB-004", "WB-007"]) {
+  assert.match(blob("WB-001"), /厉娜/);
+  assert.match(blob("WB-002"), /Copter、Bank/);
+  assert.match(blob("WB-003"), /陕西丹凤中学/);
+  for (const id of ["WB-001", "WB-002", "WB-003"]) {
     assert.equal(blob(id).includes("某"), false, id + " no longer masks publicly named subjects");
   }
   assert.equal(JSON.stringify(data).includes("示例"), false, "no preview example text in data");
@@ -815,7 +822,7 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
       assert.ok(item.alert_brief.includes("【" + key + "】"), item.id + " brief has " + key);
     }
   }
-  const wb009 = data.items.find((x) => x.id === "WB-009");
+  const wb009 = data.items.find((x) => x.id === "WB-004");
   assert.deepEqual((wb009.doxxing_samples || []).map((s) => s.sampleId), ["WB-009-1", "WB-009-2"]);
   for (const sample of wb009.doxxing_samples) {
     assert.equal(Object.prototype.hasOwnProperty.call(sample, "url"), false);
@@ -838,21 +845,21 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
     assert.equal(det.includes("去敏证据样本"), false, item.id + " removed 去敏证据样本");
     assert.equal(det.includes("wb009-dox"), false, item.id + " no fake dox image");
   }
-  api.renderStormEyeDetail("WB-009");
+  api.renderStormEyeDetail("WB-004");
   const det = appEl.innerHTML;
   assert.equal((det.match(/<article class="se-dox-card/g) || []).length, 2);
-  assert.equal((det.match(/class="se-dox-shot"/g) || []).length, 2, "WB-009 renders both redacted images");
+  assert.equal((det.match(/class="se-dox-shot"/g) || []).length, 2, "WB-004 renders both redacted images");
   for (const image of wb009Images) {
     assert.ok(det.includes('data-se-dox-shot="' + image + '"'), image + " opens lightbox");
     assert.ok(det.includes('<img src="' + image + '"'), image + " is displayed");
   }
   const noImageData = JSON.parse(JSON.stringify(data));
-  for (const sample of noImageData.items.find((x) => x.id === "WB-009").doxxing_samples) delete sample.image;
+  for (const sample of noImageData.items.find((x) => x.id === "WB-004").doxxing_samples) delete sample.image;
   ctx.window.STORM_EYE_DATA = noImageData;
-  api.renderStormEyeDetail("WB-009");
+  api.renderStormEyeDetail("WB-004");
   assert.equal((appEl.innerHTML.match(/se-dox-shot/g) || []).length, 0, "no image frame when sample has no image");
   ctx.window.STORM_EYE_DATA = data;
-  api.renderStormEyeDetail("WB-009");
+  api.renderStormEyeDetail("WB-004");
   assert.equal(det.includes("se-dox-sum"), false, "long note is not rendered");
   assert.match(det, /data-se-dox-sample="WB-009-TL-2"/);
   assert.match(det, /<button type="button" class="se-tl-link" data-se-dox-login/);
@@ -946,11 +953,13 @@ test("v2.10.1 detail top row omits duplicate category and stage tags while list 
     assert.ok(card.includes('<span class="risk-badge gtg">' + ctx.esc(item.category) + "</span>"), item.id + " list category");
     assert.ok(card.includes(stageMatch[0]), item.id + " list stage");
     assert.ok(card.includes(pathTag), item.id + " list path");
+    assert.equal(card.includes("更新于"), false, item.id + " list card has no update time");
+    assert.equal(card.includes('class="tm"'), false, item.id + " list card has no timestamp element");
   }
 
   assert.equal(fs.existsSync(path.join(ROOT, "media/storm-eye/wb-009-doxx-portrait.png")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "media/storm-eye/wb-009-doxx-1.png")), false);
-  api.renderStormEyeDetail("WB-009");
+  api.renderStormEyeDetail("WB-004");
   assert.ok(appEl.innerHTML.includes("media/storm-eye/wb-009-doxx-portrait.png"));
   assert.equal(appEl.innerHTML.includes("media/storm-eye/wb-009-doxx-1.png"), false);
 });

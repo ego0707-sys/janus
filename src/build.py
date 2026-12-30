@@ -20,7 +20,7 @@ SITE = ROOT.parent
 MEDIA = SITE / "media"
 sys.path.insert(0, str(ROOT))
 
-from logo import make_logo, make_platform_marks  # noqa: E402
+from logo import make_logo, make_platform_marks, OFFICIAL_REPLACEMENT_MARKS  # noqa: E402
 from professionalize import professionalize  # noqa: E402
 
 PATROL = Path(os.environ.get("JANUS_PATROL", "/workspace/radar-patrol"))
@@ -587,12 +587,20 @@ VECTOR_PLATFORM_MARKS = {
 }
 
 
+# 没有采用官方图标的新闻媒体，统一显示纯文字。
+TEXT_ONLY_MEDIA = {"新浪网", "新浪", "sina", "新浪财经", "新浪新闻"}
+
+
 def normalize_platform_marks(platforms):
     out = []
     for item in platforms or []:
         item = dict(item)
         keys = [str(k) for k in (item.get("keys") or [])]
+        if any(k.lower() in TEXT_ONLY_MEDIA for k in keys):
+            continue
         svg = str(item.get("svg") or "")
+        if keys and keys[0] in OFFICIAL_REPLACEMENT_MARKS:
+            svg = OFFICIAL_REPLACEMENT_MARKS[keys[0]]
         if keys and keys[0] in VECTOR_PLATFORM_MARKS and "<image" in svg:
             svg = VECTOR_PLATFORM_MARKS[keys[0]]
         if "threads" in [k.lower() for k in keys] and 'viewBox="0 0 24 24"' in svg:
@@ -605,7 +613,7 @@ def normalize_platform_marks(platforms):
             m = re.search(r'<path[^>]*\sd="([^"]+)"', svg)
             if m:
                 svg = (
-                    '<svg class="mark-xhs mark-wordmark" viewBox="-0.3 7.35 24.6 9.3" shape-rendering="geometricPrecision" '
+                    '<svg class="mark-xhs mark-wordmark" viewBox="0 7.714 24 8.574" shape-rendering="geometricPrecision" '
                     'aria-hidden="true" focusable="false"><path fill="#FF2442" d="' + m.group(1) + '"/></svg>'
                 )
         if "<svg" in svg:
@@ -653,7 +661,6 @@ def build_platforms(tieba_svg, icon_paths, marks):
         {"keys": ["天猫", "tmall"], "svg": marks["tmall"]},
         {"keys": ["快手", "kuaishou", "kwai"], "svg": marks["kuaishou"]},
         {"keys": ["微信视频号", "微信公众号", "公众号", "微信", "wechat", "weixin"], "svg": marks["wechat"]},
-        {"keys": ["新浪网", "新浪", "sina"], "svg": marks["sina"]},
     ]
 
 

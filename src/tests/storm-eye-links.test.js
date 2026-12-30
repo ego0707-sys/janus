@@ -47,7 +47,7 @@ test("v2.10.0 public static storm-eye samples use sampleId without exposing orig
         assert.ok(sample.sampleId, file + " " + item.id + " has sampleId");
       }
     }
-    const item = data.items.find((x) => x.id === "WB-009");
+    const item = data.items.find((x) => x.id === "WB-004");
     assert.deepEqual(item.doxxing_samples.map((s) => s.sampleId), ["WB-009-1", "WB-009-2"]);
     assert.deepEqual(item.doxxing_samples[0].leaked_fields, ["大头证件照", "真实姓名", "性别", "民族", "出生日期", "身份证号", "户口地址"]);
     assert.deepEqual(item.doxxing_samples[1].leaked_fields, ["病历/医疗隐私", "家属回应信息"]);
@@ -56,7 +56,7 @@ test("v2.10.0 public static storm-eye samples use sampleId without exposing orig
 
 function runtime(file) {
   const html = read(file);
-  const item = stormData("src/storm-eye.json").items.find((x) => x.id === "WB-009");
+  const item = stormData("src/storm-eye.json").items.find((x) => x.id === "WB-004");
   const listeners = [];
   const store = new Map();
   const calls = [];
@@ -73,7 +73,7 @@ function runtime(file) {
   const ctx = {
     document,
     window: {},
-    location: { hash: "#storm-eye/WB-009", pathname: "/", search: "" },
+    location: { hash: "#storm-eye/WB-004", pathname: "/", search: "" },
     history: { state: null, replaceState() {} },
     sessionStorage: {
       getItem: (k) => store.has(k) ? store.get(k) : null,
@@ -167,7 +167,7 @@ for (const file of ["src/template.html", "index.html"]) {
     await r.tick();
     for (const slot of r.slots()) assert.match(slot.innerHTML, /原链加载失败，点击重试/);
 
-    r.click("retry", "WB-009");
+    r.click("retry", "WB-004");
     assert.equal(r.calls.length, 2);
     r.calls[1].resolve({ ok: true, links: {
       "WB-009-1": "https://example.com/one",
@@ -244,7 +244,7 @@ test("v2.10.0 protected doxxing and medical sources are absent from public data 
       }
     }
 
-    const item = stormData(file).items.find((x) => x.id === "WB-009");
+    const item = stormData(file).items.find((x) => x.id === "WB-004");
     const links = item.timeline.flatMap((n) => n.links || []);
     const protectedLinks = links.filter((l) => l.sampleId);
     assert.deepEqual(protectedLinks.map((l) => l.sampleId), [
@@ -303,10 +303,10 @@ for (const file of ["src/template.html", "index.html"]) {
     r.calls[0].reject(new Error("network"));
     await r.tick();
     for (const slot of timeline) {
-      assert.match(slot.innerHTML, /data-se-dox-retry="WB-009"/);
+      assert.match(slot.innerHTML, /data-se-dox-retry="WB-004"/);
       assert.match(slot.innerHTML, /原链加载失败，点击重试/);
     }
-    r.click("retry", "WB-009");
+    r.click("retry", "WB-004");
     assert.equal(r.calls.length, 2);
     const values = {
       "WB-009-1": "https://example.com/sample-1",
@@ -356,5 +356,37 @@ for (const file of ["src/template.html", "index.html"]) {
 
     const publicHtml = r.ctx.api.seTimelineLinksHtml({ links: [{ platform: "X", label: "X平台公开帖", url: "https://example.com/public" }] }, "WB-900");
     assert.match(publicHtml, /^<div class="se-tl-links"><a class="se-tl-link" href="https:\/\/example\.com\/public"/);
+  });
+}
+
+for (const file of ["src/template.html", "index.html"]) {
+  test("v2.11.4 renumbered events load retained controlled links after login: " + file, async () => {
+    const bindings = { "WB-009-1": "WB-009", "WB-009-2": "WB-009", "WB-009-TL-1": "WB-009", "WB-009-TL-2": "WB-009", "WB-009-TL-3": "WB-009", "WB-009-TL-4": "WB-009", "WB-011-TL-1": "WB-011" };
+    const data = stormData(file === "src/template.html" ? "src/storm-eye.json" : file);
+    const checked = [];
+    for (const item of data.items) {
+      const samples = [
+        ...(item.doxxing_samples || []),
+        ...(item.timeline || []).flatMap((n) => n.links || [])
+      ].filter((s) => s.sampleId);
+      if (!samples.length) continue;
+      const r = runtime(file);
+      r.render({ id: item.id, doxxing_samples: samples.map((s) => ({ platform: s.platform, sampleId: s.sampleId })) });
+      assert.equal(r.calls.length, 0, "signed-out visitors do not request controlled links");
+      await r.ctx.api.handleUser({ uid: "user-a" });
+      assert.equal(r.calls.length, 1);
+      const requested = r.calls[0].data.eventId;
+      const links = {};
+      for (const [sampleId, eventId] of Object.entries(bindings)) {
+        if (eventId === requested) links[sampleId] = "https://example.com/" + sampleId;
+      }
+      r.calls[0].resolve({ ok: true, links });
+      await r.tick();
+      for (const [i, slot] of r.slots().entries()) {
+        assert.ok(slot.innerHTML.includes("https://example.com/" + samples[i].sampleId), item.id + " " + samples[i].sampleId);
+        checked.push(item.id);
+      }
+    }
+    assert.deepEqual([...new Set(checked)].sort(), ["WB-004", "WB-006"]);
   });
 }

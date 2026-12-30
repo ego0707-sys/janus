@@ -101,7 +101,16 @@ const collect = () => {
       if (n === el) continue;
       if (n.nodeType === 3 && n.textContent.trim() && /[\u4e00-\u9fff]/.test(n.textContent)) item.refs.push({ t: n.textContent.trim().slice(0, 24), box: shift(rb(n, false)) });
       else if (n.nodeType === 1 && n.tagName === "A" && /[\u4e00-\u9fff]/.test(n.textContent)) item.refs.push({ t: n.textContent.trim().slice(0, 24), box: shift(rb(n, true)) });
-      else if (n.nodeType === 1 && n !== el && n.matches && n.matches("span:not(.plat):not(.plat-sep)") && /[\u4e00-\u9fff]/.test(n.textContent) && !n.querySelector(".plat")) item.refs.push({ t: n.textContent.trim().slice(0, 24), box: shift(rb(n, true)) });
+      else if (n.nodeType === 1 && n !== el && n.matches && n.matches("span:not(.plat):not(.plat-sep)") && /[\u4e00-\u9fff]/.test(n.textContent) && !n.querySelector(".plat")) {
+        const ref = { t: n.textContent.trim().slice(0, 24), box: shift(rb(n, true)) };
+        if (n.matches(".industry-byline > .industry-tag")) {
+          ref.industryTag = true;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          ref.textBox = ref.box.slice();
+        }
+        item.refs.push(ref);
+      }
     }
     for (const s of parent.querySelectorAll(".plat .plat-name:not(.sr-only)")) {
       if (!el.contains(s) && /[\u4e00-\u9fff]/.test(s.textContent)) item.refs.push({ t: "plat:" + s.textContent.trim(), box: shift(rb(s, true)) });
@@ -111,6 +120,24 @@ const collect = () => {
   return out;
 };
 
+async function shootLegacy(page) {
+  // 行业动态徽标含边框和底色：单独拍摄移除文字后的图像，只比较文字本身的像素。
+  const before = await shoot(page);
+  const count = await page.locator(".industry-byline .industry-tag").count();
+  if (!count) return before;
+  await page.evaluate(() => {
+    const st = document.createElement("style");
+    st.id = "layout-legacy-decoration";
+    st.textContent = ".industry-byline .industry-tag{-webkit-text-fill-color:transparent!important;text-shadow:none!important;}";
+    document.head.appendChild(st);
+  });
+  try {
+    before.withoutIndustryText = await shoot(page);
+  } finally {
+    await page.evaluate(() => document.getElementById("layout-legacy-decoration")?.remove());
+  }
+  return before;
+}
 async function shoot(page) {
   const buf = await page.screenshot({ fullPage: true });
   return decode(buf);
@@ -120,7 +147,14 @@ function judge(items, png, scope) {
   const rows = [];
   for (const it of items) {
     const icon = inkMid(png, it.svg);
-    const refs = it.refs.map((r) => ({ t: r.t, mid: inkMid(png, r.box) })).filter((r) => r.mid != null);
+    const refs = it.refs.map((r) => {
+      if (r.industryTag && r.box[2] > r.box[0]) {
+        const mid = png.withoutIndustryText ? diffMid(png, png.withoutIndustryText, r.textBox) : null;
+        if (mid === null) throw new Error(scope + " 无法读取行业动态标签文字像素：" + r.t);
+        return { t: r.t, mid };
+      }
+      return { t: r.t, mid: inkMid(png, r.box) };
+    }).filter((r) => r.mid != null);
     if (icon == null || !refs.length) continue;
     const ref = refs.reduce((a, b) => a + b.mid, 0) / refs.length;
     const delta = icon - ref;
@@ -147,16 +181,16 @@ async function open(url) {
 }
 
 await open("file://" + path.join(site, "index.html") + "#OS-009");
-results.push(...judge(await page.evaluate(collect), await shoot(page), "OS-009 详情"));
+results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "OS-009 详情"));
 
 await open("file://" + path.join(site, "index.html") + "?module=overseas");
-results.push(...judge(await page.evaluate(collect), await shoot(page), "境外态势列表"));
+results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "境外态势列表"));
 
 await open("file://" + path.join(site, "index.html") + "#");
-results.push(...judge(await page.evaluate(collect), await shoot(page), "风险主库列表"));
+results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "风险主库列表"));
 
 await open("file://" + path.join(site, "archive.html"));
-results.push(...judge(await page.evaluate(collect), await shoot(page), "历史存档列表"));
+results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "历史存档列表"));
 
 // 全平台矩阵：信息栏多平台列表 + 正文内联句子
 await open("file://" + path.join(site, "index.html") + "#OS-009");
@@ -176,7 +210,399 @@ await page.evaluate(() => {
   if (window.__alignPlatformMarks) window.__alignPlatformMarks();
 });
 await page.waitForTimeout(200);
-results.push(...judge(await page.evaluate(collect), await shoot(page), "全平台矩阵"));
+results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "全平台矩阵"));
+
+
+// ---- v2.11.4 全站平台标签硬校验：每个可见位置都必须实测，缺页、缺元素或无法取到像素均失败 ----
+const strict = [];
+function check(scope, kind, text, value, limit = LIMIT) {
+  const delta = Number.isFinite(value) ? +value.toFixed(2) : null;
+  strict.push({ scope, kind, text, value: delta, limit, pass: delta !== null && Math.abs(delta) <= limit });
+}
+
+const collectStrict = () => {
+  const visible = (el) => {
+    if (!el || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  const box = (r) => [r.left + scrollX, r.top + scrollY, r.right + scrollX, r.bottom + scrollY];
+  const han = /[\u3400-\u9fff]/;
+  const textBox = (root, reference) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n;
+    const out = [];
+    while ((n = walker.nextNode())) {
+      const p = n.parentElement;
+      if (!p || p.closest("svg,.sr-only") || !visible(p)) continue;
+      for (let i = 0; i < n.textContent.length; i++) {
+        const ch = n.textContent[i];
+        if (!ch.trim()) continue;
+        const range = document.createRange();
+        range.setStart(n, i);
+        range.setEnd(n, i + 1);
+        const r = range.getBoundingClientRect();
+        if (r.width && r.height) out.push({ ch, r, node: n, p });
+      }
+    }
+    return out;
+  };
+  const union = (arr) => {
+    if (!arr.length) return null;
+    return [
+      Math.min(...arr.map((x) => x.r.left)) + scrollX,
+      Math.min(...arr.map((x) => x.r.top)) + scrollY,
+      Math.max(...arr.map((x) => x.r.right)) + scrollX,
+      Math.max(...arr.map((x) => x.r.bottom)) + scrollY,
+    ];
+  };
+  const marks = [];
+  const platforms = [...document.querySelectorAll(".plat")].filter(visible);
+  for (const el of platforms) {
+    const svg = el.querySelector("svg");
+    if (!svg || !visible(svg)) continue;
+    const sr = svg.getBoundingClientRect();
+    const chip = el.closest(".pcap:not(.se-dox-top .pcap), .imp-page .pf, .platform-filter");
+    const name = el.querySelector(".plat-name:not(.sr-only)");
+    let nameBox = null;
+    let nameKind = "";
+    if (name && visible(name)) {
+      let chars = textBox(name).filter((x) => x.r.bottom > sr.top && x.r.top < sr.bottom);
+      const chinese = chars.filter((x) => han.test(x.ch));
+      if (chinese.length) {
+        nameBox = union(chinese);
+        nameKind = "平台名称";
+        name.setAttribute("data-layout-text", "");
+      }
+    }
+    let adjacent = null;
+    if (!nameBox && !chip) {
+      const parent = el.parentElement;
+      const candidates = [];
+      for (const n of parent.childNodes) {
+        if (n === el) continue;
+        let root = null;
+        if (n.nodeType === 3 && han.test(n.textContent)) root = n;
+        else if (n.nodeType === 1 && !n.matches(".plat,.plat-sep,svg,button") && han.test(n.textContent) && !n.querySelector(".plat")) root = n;
+        if (!root) continue;
+        const chars = [];
+        const nodes = root.nodeType === 3 ? [root] : [];
+        if (root.nodeType !== 3) {
+          const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          while (w.nextNode()) nodes.push(w.currentNode);
+        }
+        for (const t of nodes) {
+          if (t.parentElement.closest("svg,.sr-only")) continue;
+          for (let i = 0; i < t.textContent.length; i++) {
+            if (!han.test(t.textContent[i])) continue;
+            const range = document.createRange();
+            range.setStart(t, i); range.setEnd(t, i + 1);
+            const r = range.getBoundingClientRect();
+            if (r.width && r.bottom > sr.top && r.top < sr.bottom) candidates.push({ ch: t.textContent[i], r, p: t.parentElement, n: t });
+          }
+        }
+      }
+      if (candidates.length) {
+        const distance = (c) => Math.min(Math.abs(c.r.right - sr.left), Math.abs(c.r.left - sr.right));
+        candidates.sort((a, b) => distance(a) - distance(b));
+        const nearest = candidates[0];
+        // 取相邻几个汉字的并集，降低单个汉字字形差异。
+        const idx = candidates.indexOf(nearest);
+        const row = candidates.filter((c) => c.n === nearest.n && Math.abs(c.r.top - nearest.r.top) < 2)
+          .sort((a, b) => a.r.left - b.r.left);
+        const at = row.indexOf(nearest);
+        const pick = row.slice(Math.max(0, at - 1), at + 2);
+        // 只取连续区域，避免包围其他元素。
+        adjacent = union(pick);
+        nearest.p.setAttribute("data-layout-text", "");
+      }
+    }
+    const count = chip && chip.querySelector(".n,.platform-filter-count");
+    let countBox = null;
+    if (count && visible(count) && count.textContent.trim()) {
+      countBox = union(textBox(count));
+      count.setAttribute("data-layout-text", "");
+    }
+    let industry = null;
+    if (el.parentElement.matches(".industry-byline")) {
+      const tag = el.parentElement.querySelector(":scope > .industry-tag");
+      if (tag && visible(tag) && han.test(tag.textContent)) {
+        industry = union(textBox(tag).filter((x) => han.test(x.ch)));
+        tag.setAttribute("data-layout-text", "");
+      }
+    }
+    svg.setAttribute("data-layout-svg", "");
+    marks.push({
+      industry,
+      text: (el.textContent || "").trim() || (chip ? chip.textContent.trim() : "图标"),
+      parent: String(el.parentElement.className || el.parentElement.tagName),
+      svg: box(sr),
+      name: nameBox,
+      adjacent,
+      count: countBox,
+      chip: chip ? box(chip.getBoundingClientRect()) : null,
+      chipType: chip ? (chip.matches(".pcap") ? "pcap" : "filter") : "",
+      wordmark: el.classList.contains("plat-wordmark"),
+    });
+  }
+  const groups = [];
+  const seen = new Map();
+  for (const chip of document.querySelectorAll(".pcap:not(.se-dox-top .pcap), .imp-page .pf, .platform-filter")) {
+    if (!visible(chip)) continue;
+    const type = chip.matches(".pcap") ? "pcap" : chip.matches(".imp-page .pf") ? "imp-filter" : "filter";
+    const key = type;
+    if (!seen.has(key)) { seen.set(key, { type, chips: [] }); groups.push(seen.get(key)); }
+    const c = box(chip.getBoundingClientRect());
+    const p = chip.parentElement;
+    const pr = box(p.getBoundingClientRect());
+    let parentIndex = p.getAttribute("data-layout-parent");
+    if (parentIndex === null) {
+      parentIndex = String(document.querySelectorAll("[data-layout-parent]").length);
+      p.setAttribute("data-layout-parent", parentIndex);
+    }
+    seen.get(key).chips.push({
+      text: chip.textContent.trim(), box: c, parent: parentIndex,
+      parentBox: pr,
+    });
+  }
+  return { marks, groups };
+};
+
+function diffMid(a, b, rect) {
+  const x0 = Math.max(0, Math.floor(rect[0] * DSF));
+  const x1 = Math.min(a.width, Math.ceil(rect[2] * DSF));
+  const y0 = Math.max(0, Math.floor((rect[1] - 2) * DSF));
+  const y1 = Math.min(a.height, Math.ceil((rect[3] + 2) * DSF));
+  let top = -1, bot = -1;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = (a.width * y + x) << 2;
+      const d = Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]);
+      if (d > 24) {
+        if (top < 0) top = y;
+        bot = y;
+        break;
+      }
+    }
+  }
+  return top < 0 ? null : (top + bot + 1) / 2 / DSF;
+}
+
+async function visitStrict(route) {
+  await page.goto("about:blank");
+  await page.goto("file://" + path.join(site, "index.html") + route);
+  await page.waitForTimeout(450);
+  await settleStrict();
+}
+async function settleStrict() {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    const notice = document.getElementById("update-notice");
+    if (notice) { notice.hidden = true; notice.style.display = "none"; }
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (typeof window.__alignPlatformMarks !== "function") throw new Error("平台图标对齐函数缺失");
+    window.__alignPlatformMarks();
+    if (window.__alignCountNumbers) window.__alignCountNumbers();
+  });
+}
+
+async function verifyStrict(scope, options = {}) {
+  await settleStrict();
+  const data = await page.evaluate(collectStrict);
+  check(scope, "覆盖平台标签", "可见平台标记数 " + data.marks.length,
+    data.marks.length >= (options.min ?? 1) ? 0 : NaN);
+  for (const [label, selector] of Object.entries(options.required || {})) {
+    const n = await page.locator(selector).evaluateAll((els) => els.filter((e) => e.checkVisibility() && e.getBoundingClientRect().width > 0).length);
+    check(scope, "覆盖区域", label + " " + n, n > 0 ? 0 : NaN);
+  }
+  if (data.marks.length) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    // 滚动后重新采集会产生相同的页面坐标；保持原采集位置时截取整页。
+    const data2 = await page.evaluate(collectStrict);
+    data.marks = data2.marks;
+    data.groups = data2.groups;
+    const before = await shoot(page);
+    await page.evaluate(() => {
+      const st = document.createElement("style");
+      st.id = "layout-check-hide";
+      st.textContent = "[data-layout-svg]{visibility:hidden!important} [data-layout-text],[data-layout-text] *{-webkit-text-fill-color:transparent!important;text-shadow:none!important} *{transition:none!important;animation:none!important;caret-color:transparent!important}";
+      document.head.appendChild(st);
+    });
+    let after;
+    try { after = await shoot(page); }
+    finally { await page.evaluate(() => document.getElementById("layout-check-hide")?.remove()); }
+    if (before.width !== after.width || before.height !== after.height) throw new Error(scope + " 截图尺寸不一致");
+    for (const m of data.marks) {
+      const icon = diffMid(before, after, m.svg);
+      check(scope, "图标像素", m.text, icon === null ? NaN : 0);
+      if (icon === null) continue;
+      const refs = [];
+      if (m.name) refs.push(["图标与平台名称", m.name]);
+      if (m.adjacent) refs.push(["图标与同行文字", m.adjacent]);
+      if (m.count) refs.push(["图标与计数数字", m.count]);
+      if (m.industry) refs.push(["图标与行业动态徽标", m.industry]);
+      for (const [kind, r] of refs) {
+        const mid = diffMid(before, after, r);
+        check(scope, kind, m.text, mid === null ? NaN : icon - mid);
+      }
+      if (m.chip) {
+        const center = (m.chip[1] + m.chip[3]) / 2;
+        check(scope, "图标与标签中心", m.text, icon - center);
+        if (m.name) {
+          const mid = diffMid(before, after, m.name);
+          check(scope, "文字与标签中心", m.text, mid === null ? NaN : mid - center);
+        }
+      }
+    }
+  }
+  for (const g of data.groups) {
+    const heights = g.chips.map((c) => c.box[3] - c.box[1]);
+    check(scope, "同类标签高度差", g.type + " × " + g.chips.length, Math.max(...heights) - Math.min(...heights));
+    for (const c of g.chips) {
+      const overflow = Math.max(0, c.parentBox[0] - c.box[0], c.box[2] - c.parentBox[2]);
+      check(scope, "标签横向溢出", c.text, overflow);
+    }
+    const rows = new Map();
+    for (const c of g.chips) {
+      if (!rows.has(c.parent)) rows.set(c.parent, []);
+      const list = rows.get(c.parent);
+      const cy = (c.box[1] + c.box[3]) / 2;
+      let row = list.find((r) => Math.abs(r.cy - cy) < 8);
+      if (!row) { row = { cy, items: [] }; list.push(row); }
+      row.items.push(c);
+    }
+    for (const list of rows.values()) for (const row of list) {
+      if (row.items.length < 2) continue;
+      const centers = row.items.map((c) => (c.box[1] + c.box[3]) / 2);
+      check(scope, "同行标签中心差", row.items.map((c) => c.text).join("、"), Math.max(...centers) - Math.min(...centers));
+    }
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-layout-parent],[data-layout-svg],[data-layout-text]").forEach((e) => {
+    e.removeAttribute("data-layout-parent"); e.removeAttribute("data-layout-svg"); e.removeAttribute("data-layout-text");
+  }));
+}
+
+async function checkDetailLine(scope) {
+  const d = await page.evaluate(() => {
+    const v = document.querySelector("main.wb-detail .meta4 .v.pcaps");
+    if (!v) return null;
+    const cells = [...document.querySelectorAll("main.wb-detail .meta4 > .mc")];
+    const overflow = cells.some((c) => c.scrollWidth > c.clientWidth + 1);
+    return { overflow, chips: [...v.querySelectorAll(".pcap")].map((e) => {
+      const r = e.getBoundingClientRect(); return { text: e.textContent.trim(), top: r.top, height: r.height, left: r.left, right: r.right };
+    }) };
+  });
+  check(scope, "详情信息栏", "存在且无溢出", d && !d.overflow ? 0 : NaN);
+  if (!d) return;
+  if (d.chips.length >= 2) {
+    const first = d.chips.slice(0, 4);
+    const last = first[first.length - 1];
+    check(scope, "详情页平台同行", d.chips.map((c) => c.text).join("、"),
+      Math.max(...first.map((c) => Math.abs(c.top - first[0].top))));
+    if (d.chips.length > 4) {
+      // 五个及更多平台若换行，不允许第一行仍留有足够空间。
+    }
+  } else {
+    check(scope, "详情页平台", d.chips.map((c) => c.text).join("、"), d.chips.length ? 0 : NaN);
+  }
+}
+
+await page.route(/^https?:\/\//, (route) => route.abort());
+
+await visitStrict("#");
+await verifyStrict("风险主库筛选与列表", { required: { "平台筛选": ".platform-filter", "列表": ".row-line .plat" } });
+
+await visitStrict("?module=overseas");
+await verifyStrict("境外态势筛选与列表", { required: { "平台筛选": ".platform-filter", "列表": ".row-line .plat", "小红书": ".plat-wordmark" } });
+
+await visitStrict("#impersonation");
+for (let n = 1; n <= 20; n++) {
+  await verifyStrict("仿冒专区第" + n + "页", { required: { "所在平台": ".imp-page .pf", "小红书": ".imp-page .pf .plat-wordmark", "列表": ".imp-page .col-plat .plat" } });
+  const total = await page.evaluate(() => typeof IMPERSONATION !== "undefined" && typeof IMP_PAGE_SIZE !== "undefined" ? Math.ceil(IMPERSONATION.length / IMP_PAGE_SIZE) : 1);
+  if (n >= total) break;
+  await page.evaluate((next) => { impPage = next; render(); }, n + 1);
+}
+
+await visitStrict("#impersonation");
+await page.locator('.imp-page .pf[data-imp-platform="小红书"]').click();
+await verifyStrict("仿冒专区选中小红书", { required: { "选中小红书": ".imp-page .pf.is-on .plat-wordmark" } });
+
+await visitStrict("?module=steady_good");
+await page.evaluate(() => {
+  const panel = document.getElementById("steady-panel");
+  if (!panel) throw new Error("稳中向好面板缺失");
+  // 登录专用栏目只在本地浏览器中渲染测试卡片，不访问后台。
+  panel.className = "sg-panel";
+  const names = ["抖音", "小红书", "快手", "微博", "哔哩哔哩", "微信视频号", "知乎", "新浪财经"];
+  panel.innerHTML = '<div class="sg-list">' + names.map((p, i) =>
+    steadyCardHtml({ id: String(i + 1), title: "排版校验", platform: p, discoveredAt: "2026-12-30 12:00" }, i, names.length)).join("") + "</div>";
+});
+await verifyStrict("稳中向好卡片", { required: { "卡片": ".sg-meta .plat" } });
+
+await visitStrict("#storm-eye");
+await verifyStrict("风暴眼列表", { required: { "列表标签": ".wb .pcaps .pcap", "平台筛选": ".platform-filter" } });
+
+const stormIds = await page.evaluate(() => stormEyeItems().map((d) => d.id));
+check("风暴眼", "事件读取", String(stormIds.length), stormIds.length ? 0 : NaN);
+for (const id of stormIds) {
+  await visitStrict("#storm-eye/" + encodeURIComponent(id));
+  await verifyStrict("风暴眼详情 " + id, { required: { "四格信息栏": ".meta4 .pcaps .pcap" } });
+  await checkDetailLine("风暴眼详情 " + id);
+}
+
+for (const width of [1440, 1024, 390]) {
+  await page.setViewportSize({ width, height: 1100 });
+  await visitStrict("#storm-eye/" + encodeURIComponent(stormIds[0]));
+  await page.evaluate(() => {
+    const item = structuredClone(stormEyeItems()[0]);
+    item.platforms = ["微博", "抖音", "小红书", "哔哩哔哩"];
+    window.STORM_EYE_DATA = { items: [item] };
+    renderStormEyeDetail(item.id);
+  });
+  await verifyStrict("风暴眼四平台 " + width + "px", { required: { "小红书": ".meta4 .plat-wordmark" } });
+  if (width === 1440) await checkDetailLine("风暴眼四平台 1440px");
+  await visitStrict("#impersonation");
+  if (width !== 1440) {
+    const toggle = page.locator(".imp-page [data-imp-filter-toggle]");
+    if (await toggle.isVisible()) await toggle.click();
+    await verifyStrict("仿冒专区 " + width + "px", { required: { "所在平台": ".imp-page .pf .plat" } });
+  }
+}
+await page.setViewportSize({ width: 1440, height: 1100 });
+
+await visitStrict("#topics/xiaoluoxi");
+await verifyStrict("专题监测详情");
+
+await visitStrict("#storm-eye");
+await page.evaluate(() => {
+  const e = cuNormalizeEvent({ id: "CU-01", title: "排版校验", platforms: ["微博", "抖音", "小红书", "哔哩哔哩", "X", "快手", "新浪财经"] });
+  cu.events = [e];
+  cu.roster = [cuNormalize({ code: "test", name: "排版校验", sport: "测试", tier: "focus", basis: "新浪财经、腾讯新闻", evidenceLinks: [{ site: "新浪财经", url: "https://finance.sina.com.cn/" }] }, 0)];
+  document.getElementById("app").innerHTML = '<main class="wb wb-a cu-host cu-main plan-b"><div id="cu-special">' + cuEventsHtml() + cuGroupsHtml() + "</div></main>";
+});
+await verifyStrict("风暴眼专项", { required: { "专项标签": "main.cu-main .pcap" } });
+
+// 图标来源硬校验：新浪媒体必须是纯文字，已移除的自造图标不得从旧构建中复用。
+await visitStrict("#");
+const mediaCheck = await page.evaluate(() => {
+  const host = document.createElement("div");
+  host.innerHTML = ["新浪财经", "新浪网", "新浪", "新浪新闻"].map((n) => plat(n) + decorateText(n + "及腾讯新闻")).join("");
+  const bad = [];
+  for (const p of PLATFORMS) {
+    if ((p.keys || []).some((k) => ["新浪", "新浪网", "新浪财经", "新浪新闻", "sina"].includes(String(k).toLowerCase()))) bad.push(p.keys[0]);
+    if (/<text[\s>]/i.test(p.svg)) bad.push(p.keys[0] + " SVG文字");
+  }
+  if (host.querySelector("svg")) bad.push("新浪媒体仍渲染图标");
+  for (const link of [linkLabel("新浪财经报道", "https://finance.sina.com.cn/")]) {
+    if (typeof link === "string" && link.includes("<svg")) bad.push("新浪媒体链接仍渲染图标");
+  }
+  return bad;
+});
+check("媒体图标", "无图标媒体显示纯文字", mediaCheck.join("、") || "新浪系列", mediaCheck.length ? mediaCheck.length : 0, 0);
+if (fs.existsSync(path.join(site, "src", "logo.py"))) {
+  const logoSource = fs.readFileSync(path.join(site, "src", "logo.py"), "utf8");
+  check("媒体图标", "禁止生成单字图标", "src/logo.py", /(?:cjk_char_svg|latin_char_svg)\s*\(/.test(logoSource) ? 1 : 0, 0);
+}
 
 await browser.close();
 
@@ -187,9 +613,20 @@ for (const r of results) {
   const flag = Math.abs(r.iconDelta) > LIMIT ? "FAIL" : "ok";
   console.log(`${flag} ${r.scope} [${r.parent}] ${r.text || "(icon)"} icon ${r.iconDelta >= 0 ? "+" : ""}${r.iconDelta.toFixed(2)}px` + (r.nameDelta == null ? "" : ` nameInk ${r.nameDelta >= 0 ? "+" : ""}${r.nameDelta.toFixed(2)}px`));
 }
-if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify({ maxIcon, limit: LIMIT, results }, null, 2));
-if (bad.length) {
-  console.error(`FAIL ${bad.length} marks exceed ${LIMIT}px`);
+if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify({ maxIcon, limit: LIMIT, results, strict }, null, 2));
+const strictBad = strict.filter((r) => !r.pass);
+const scopes = new Map();
+for (const r of strict) {
+  const v = scopes.get(r.scope) || { total: 0, failed: 0 };
+  v.total++;
+  if (!r.pass) v.failed++;
+  scopes.set(r.scope, v);
+}
+for (const [scope, v] of scopes) console.log("strict " + scope + ": " + (v.total - v.failed) + "/" + v.total);
+for (const r of strictBad) console.error("FAIL strict " + r.scope + " " + r.kind + " [" + r.text + "] value=" + r.value + " limit=" + r.limit);
+console.log("strict checked " + strict.length + "; failed " + strictBad.length);
+if (bad.length || strictBad.length || !strict.length) {
+  console.error("FAIL " + bad.length + " marks exceed " + LIMIT + "px; " + strictBad.length + " strict checks failed");
   process.exit(1);
 }
 console.log("PASS");

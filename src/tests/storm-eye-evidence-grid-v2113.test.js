@@ -41,14 +41,14 @@ test("v2.11.3 both storm-eye evidence sections adapt to image counts and viewpor
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(base + "/index.html#storm-eye/WB-009");
+    await page.goto(base + "/index.html#storm-eye/WB-004");
     await page.waitForSelector("main.wb-detail");
 
     for (const kind of ["doxxing_samples", "abuse_samples"]) {
       for (let count = 1; count <= 7; count++) {
         await page.setViewportSize({ width: 1440, height: 1200 });
         await page.evaluate(({ kind, count }) => {
-          const dox = STORM_EYE_RAW.items.find((x) => x.id === "WB-009");
+          const dox = STORM_EYE_RAW.items.find((x) => x.id === "WB-004");
           const abuse = STORM_EYE_RAW.items.find((x) => Array.isArray(x.abuse_samples) && x.abuse_samples.length > 0);
           const item = structuredClone(kind === "doxxing_samples" ? dox : abuse);
           item.doxxing_samples = [];

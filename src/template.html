@@ -2623,15 +2623,15 @@
       display: block;
       shape-rendering: geometricPrecision;
     }
-    /* 字标高度按字标墨迹与同行汉字墨迹等高设定：viewBox 高 9.3 中墨迹高约 8.574，1.05em 时墨迹约 0.97em。 */
+    /* 小红书字标 viewBox 紧贴真实墨迹，字高与同行汉字一致。 */
     .plat svg.mark-xhs {
-      height: 1.05em;
-      width: calc(1.05em * 24.6 / 9.3);
+      height: 0.968em;
+      width: calc(0.968em * 24 / 8.574);
       flex: 0 0 auto;
     }
     .plat svg.mark-wordmark {
-      position: relative;
-      top: -0.03em;
+      position: static;
+      top: auto;
     }
     .plat .plat-name.sr-only {
       position: absolute;
@@ -4817,7 +4817,7 @@
       color: #1C1917; letter-spacing: -0.005em;
     }
     .wb .meta4 {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.75fr) minmax(0, 1.45fr) minmax(0, 1fr);
       background: #FBF9F4; border: 1px solid #E5DFD3; border-radius: 4px; margin-top: 22px;
     }
     .wb .meta4 .mc { padding: 16px 20px 17px; border-right: 1px solid #E5DFD3; min-width: 0; }
@@ -6596,7 +6596,65 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
  #app main.cu-main .nv2 .nv-grouph { gap:3px 6px; }
 }
     /* ===== 风暴眼专项保障 CSS END ===== */
-</style>
+    /* v2.11.4 全站平台标签统一规则：同一类标签等高，图标与文字共同居中。 */
+    .pcaps,
+    .v.pcaps {
+      align-items: center;
+    }
+    .pcap:not(.se-dox-top .pcap),
+    .wb .pcap:not(.se-dox-top .pcap),
+    main.cu-main .pcap:not(.se-dox-top .pcap) {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex: 0 0 auto;
+      height: 26px;
+      min-height: 26px;
+      max-height: 26px;
+      margin-top: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      line-height: 18px;
+    }
+    .pcap:not(.se-dox-top .pcap) > .plat {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .imp-page .pf,
+    .platform-filter,
+    .se-filters .platform-filter {
+      box-sizing: border-box;
+      height: 30px;
+      min-height: 30px;
+      max-height: 30px;
+      padding-top: 0;
+      padding-bottom: 0;
+      align-items: center !important;
+      justify-content: center;
+      align-self: center;
+    }
+    .imp-page .pf > .plat,
+    .platform-filter > .plat {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    .wb .meta4 .v.pcaps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
 </head>
 <body>
   <div class="auth-overlay" id="auth-overlay" hidden>
@@ -9969,7 +10027,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const current = () => generation === seDoxLinkGeneration &&
         seDoxLinkCache.get(eventId) === entry && seDoxUserId() === uid;
       try {
-        const result = await callFn("steadySeedsApi", { action: "stormEyeLinks", eventId: eventId });
+        // 连续重编后，受控原链仍按 CloudBase 中原有的事件编号读取。
+        const bindingIds = { "WB-004": "WB-009", "WB-006": "WB-011" };
+        const bindingId = Object.prototype.hasOwnProperty.call(bindingIds, eventId) ? bindingIds[eventId] : eventId;
+        const result = await callFn("steadySeedsApi", { action: "stormEyeLinks", eventId: bindingId });
         if (!current()) return;
         if (!result || result.ok !== true || !result.links || typeof result.links !== "object" || Array.isArray(result.links)) {
           throw new Error("fn");
@@ -10548,7 +10609,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         return '<section class="a-ledger"><div class="se-empty"><p>当前筛选条件下暂无匹配事件</p><button type="button" class="se-reset" data-se-reset>重置筛选</button></div></section>';
       }
       const html = rows.map((d) => {
-        const tm = d.updatedAt ? "更新于 " + esc(d.updatedAt) : (d.discoveredAt ? "发现于 " + esc(d.discoveredAt) : "");
         return '<article class="a-row" data-se-open="' + esc(d.id) + '">' +
           '<div class="l"><span class="wid">' + esc(d.id) + "</span>" + seStageBadge(d) + "</div>" +
           '<div class="m">' +
@@ -10556,7 +10616,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             '<div class="tags"><span class="risk-badge gtg">' + esc(d.category) + "</span>" + sePathTag(d) + "</div>" +
             '<p class="j">' + decorateText(seLeadText(d)) + "</p>" +
           "</div>" +
-          '<div class="r"><div class="pcaps">' + sePlatformCaps(d.platforms) + '</div>' + (tm ? '<span class="tm">' + tm + "</span>" : "") + "</div>" +
+          '<div class="r"><div class="pcaps">' + sePlatformCaps(d.platforms) + '</div></div>' +
         "</article>";
       }).join("");
       return '<section class="a-ledger">' + html + "</section>";
@@ -11344,7 +11404,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         cuNewsRich(e.title) + "</button>" + cuAthletesHtml(e) + '</div><div class="j"><span>' + cuNewsRich(e.lead || e.summary) + "</span>" +
         '<button type="button" class="nv-detail" data-cu-event="' + esc(e.id) + '">查看详情与预警简报 ›</button></div></div>' +
         '<div class="r"><div class="pcaps">' + e.platforms.map((p) => '<span class="pcap">' + cuPlatformHtml(p) + "</span>").join("") + "</div>" +
-        (e.updatedAt ? '<span class="tm">更新于 ' + esc(cuFullTime(e.updatedAt)) + "</span>" : "") + "</div></article>").join("");
+        "</div></article>").join("");
       return '<section class="nv-section nv-events"><div class="nv-sh"><h2>专项预警事件<span class="nv-count' + (cu.events.length ? " alert" : "") + '">' +
         cu.events.length + "</span></h2></div>" +
         (cu.events.length ? '<div class="a-ledger nv-ledger">' + cards + "</div>" : '<div class="nv-empty">暂无专项预警事件</div>') + "</section>";
@@ -17293,11 +17353,41 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (!ra.height || !rb.height) return false;
       return rb.bottom > ra.top && rb.top < ra.bottom;
     }
+    // 纯字标或纯图标也使用自身字体的文字基线，不借用旁边已经校正过的计数数字。
+    function ownTextBaseline(plat) {
+      const cs = getComputedStyle(plat);
+      const oldPosition = plat.style.position;
+      const wasStatic = cs.position === "static";
+      if (wasStatic) plat.style.setProperty("position", "relative");
+      const holder = document.createElement("span");
+      holder.setAttribute("aria-hidden", "true");
+      holder.setAttribute("data-align-probe", "");
+      holder.style.cssText = "position:absolute;left:0;top:0;bottom:0;width:0;display:flex;align-items:center;visibility:hidden;pointer-events:none;font:inherit;line-height:inherit;";
+      const text = document.createElement("span");
+      text.style.cssText = "display:block;font:inherit;line-height:inherit;white-space:nowrap;";
+      text.textContent = "永";
+      holder.appendChild(text);
+      plat.appendChild(holder);
+      const y = probe(text, null);
+      holder.remove();
+      if (wasStatic) {
+        if (oldPosition) plat.style.position = oldPosition;
+        else plat.style.removeProperty("position");
+      }
+      return y;
+    }
     function referenceBaseline(plat) {
       const name = plat.querySelector(".plat-name:not(.sr-only)");
       if (name) return probe(name, null);
       const parent = plat.parentElement;
       if (!parent) return null;
+      if (parent.matches(".pcap:not(.se-dox-top .pcap), .imp-page .pf, .platform-filter")) {
+        const pc = getComputedStyle(parent);
+        const pr = parent.getBoundingClientRect();
+        const top = pr.top + parseFloat(pc.borderTopWidth) + parseFloat(pc.paddingTop);
+        const bottom = pr.bottom - parseFloat(pc.borderBottomWidth) - parseFloat(pc.paddingBottom);
+        return (top + bottom) / 2 + inkAbove(plat);
+      }
       // Normal inline/block flow (including multi-line paragraphs): probe directly adjacent to plat so it measures plat's own line box.
       if (!parentIsFlex(plat)) {
         const pr = plat.getBoundingClientRect();
@@ -17314,6 +17404,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       }
       for (const child of parent.children) {
         if (child === plat || child.classList.contains("plat") || child.classList.contains("plat-sep")) continue;
+        if (child.matches(".n, [class*='count']")) continue;
         if ((child.textContent || "").trim() && sameVisualRow(plat, child)) return probe(child, null);
       }
       for (const n of parent.childNodes) {
@@ -17327,10 +17418,73 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           if (y != null) return y;
         }
       }
-      return null;
+      return ownTextBaseline(plat);
+    }
+    // SVG 画布中心不一定等于真实图形中心，按实际图形边界校正。
+    function svgInkCenter(svg, b) {
+      try {
+        const box = svg.getBBox();
+        if (!box || !box.height) return (b.top + b.bottom) / 2;
+        const matrix = svg.getScreenCTM();
+        if (!matrix) return (b.top + b.bottom) / 2;
+        const pt = svg.createSVGPoint();
+        pt.x = box.x + box.width / 2;
+        pt.y = box.y + box.height / 2;
+        const y = pt.matrixTransform(matrix).y;
+        return Number.isFinite(y) ? y : (b.top + b.bottom) / 2;
+      } catch (_) {
+        return (b.top + b.bottom) / 2;
+      }
     }
     let scheduled = false;
     let aligning = false;
+    // 按实际相邻文字及其字体计算墨迹中心，适用于不同字体混排的横向容器。
+    function textInkCenter(el, text, base) {
+      const ctx = inkAbove.ctx || (inkAbove.ctx = document.createElement("canvas").getContext("2d"));
+      const cs = getComputedStyle(el);
+      const chinese = (String(text || "").match(/[\u3400-\u9fff]/g) || []).join("");
+      ctx.font = cs.fontWeight + " " + (parseFloat(cs.fontSize) * 10) + "px " + cs.fontFamily;
+      const m = ctx.measureText(chinese || "永");
+      return base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 20;
+    }
+    function flexNeighborInkCenter(plat) {
+      const parent = plat.parentElement;
+      if (!parent || !parentIsFlex(plat)) return null;
+      const pr = plat.getBoundingClientRect();
+      const walker = document.createTreeWalker(parent, NodeFilter.SHOW_TEXT);
+      let n;
+      let best = null;
+      while ((n = walker.nextNode())) {
+        const el = n.parentElement;
+        if (!el || plat.contains(el)) continue;
+        if (el.closest("svg,.sr-only,.n,.plat-sep,[class*='count']")) continue;
+        const text = n.textContent;
+        let selected = "";
+        let rect = null;
+        let distance = Infinity;
+        for (let i = 0; i < text.length; i++) {
+          if (!/[\u3400-\u9fff]/.test(text[i])) continue;
+          const range = document.createRange();
+          range.setStart(n, i);
+          range.setEnd(n, i + 1);
+          const r = range.getBoundingClientRect();
+          if (!r.width || r.bottom <= pr.top || r.top >= pr.bottom) continue;
+          const d = Math.max(0, r.left - pr.right, pr.left - r.right);
+          if (!rect || d < distance) { rect = r; distance = d; }
+          selected += text[i];
+        }
+        if (rect && (!best || distance < best.distance)) best = { el, selected, rect, distance };
+      }
+      if (!best) return null;
+      // 使用与文字节点同一位置的探针，避免把弹性容器中心误当基线。
+      const range = document.createRange();
+      const ctx = inkAbove.ctx || (inkAbove.ctx = document.createElement("canvas").getContext("2d"));
+      const cs = getComputedStyle(best.el);
+      ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const m = ctx.measureText(best.selected);
+      if (typeof m.fontBoundingBoxAscent !== "number") return null;
+      return textInkCenter(best.el, best.selected, best.rect.top + m.fontBoundingBoxAscent);
+    }
     function alignPlatformMarks() {
       aligning = true;
       try {
@@ -17338,15 +17492,68 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const svg = el.querySelector("svg");
         if (!svg) return;
         svg.style.transform = "";
+        svg.style.position = "";
+        svg.style.top = "";
+        el.style.translate = "";
         const base = referenceBaseline(el);
         if (base == null) return;
         const b = svg.getBoundingClientRect();
         if (!b.height) return;
-        const inkCenter = (b.top + b.bottom) / 2;
-        const desired = base - inkAbove(el);
+        const inkCenter = svgInkCenter(svg, b);
+        let desired = base - inkAbove(el);
+        const ownName = el.querySelector(".plat-name:not(.sr-only)");
+        if (ownName && /[\u3400-\u9fff]/.test(ownName.textContent)) {
+          desired = textInkCenter(ownName, ownName.textContent, base);
+        } else if (!ownName && el.parentElement && parentIsFlex(el) &&
+                   !el.parentElement.matches(".pcap:not(.se-dox-top .pcap), .imp-page .pf, .platform-filter")) {
+          const neighbor = flexNeighborInkCenter(el);
+          if (neighbor !== null) desired = neighbor;
+        }
+        const chip = el.parentElement && el.parentElement.closest(".pcap:not(.se-dox-top .pcap), .imp-page .pf, .platform-filter");
+        if (chip && chip === el.parentElement) {
+          const pc = getComputedStyle(chip);
+          const pr = chip.getBoundingClientRect();
+          const center = (pr.top + parseFloat(pc.borderTopWidth) + parseFloat(pc.paddingTop) +
+            pr.bottom - parseFloat(pc.borderBottomWidth) - parseFloat(pc.paddingBottom)) / 2;
+          const name = el.querySelector(".plat-name:not(.sr-only)");
+          if (name) {
+            const text = name.textContent.trim();
+            const chinese = (text.match(/[㐀-鿿]/g) || []).join("");
+            const ctx = inkAbove.ctx || (inkAbove.ctx = document.createElement("canvas").getContext("2d"));
+            const ns = getComputedStyle(name);
+            ctx.font = ns.fontWeight + " " + (parseFloat(ns.fontSize) * 10) + "px " + ns.fontFamily;
+            const m = ctx.measureText(chinese || "永");
+            desired = base - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 20;
+          }
+          const move = center - desired;
+          if (Math.abs(move) >= 0.05 && Math.abs(move) <= 6) {
+            el.style.translate = "0 " + move.toFixed(2) + "px";
+          }
+        }
+        // 行业动态左侧徽标使用较小字号，整组平台图标及名称一起对齐徽标文字。
+        if (el.parentElement && el.parentElement.matches(".industry-byline")) {
+          const tag = el.parentElement.querySelector(":scope > .industry-tag");
+          if (tag && tag.checkVisibility() && tag.textContent.trim() && sameVisualRow(el, tag)) {
+            const target = textInkCenter(tag, tag.textContent, probe(tag, null));
+            const move = target - desired;
+            if (Math.abs(move) >= 0.05 && Math.abs(move) <= 6) {
+              el.style.translate = "0 " + move.toFixed(2) + "px";
+            } else {
+              el.style.translate = "";
+            }
+          }
+        }
         const shift = desired - inkCenter;
+        svg.style.position = "";
+        svg.style.top = "";
         if (Math.abs(shift) >= 0.05 && Math.abs(shift) <= b.height * 0.85) {
-          svg.style.transform = "translateY(" + shift.toFixed(2) + "px)";
+          if (el.parentElement && el.parentElement.matches(".imp-page .col-plat")) {
+            // 使用相对定位与文字保持同一绘制路径，减少合成图层造成的像素偏移。
+            svg.style.position = "relative";
+            svg.style.top = shift.toFixed(2) + "px";
+          } else {
+            svg.style.transform = "translateY(" + shift.toFixed(2) + "px)";
+          }
         }
       });
       } finally { aligning = false; }
@@ -17360,7 +17567,16 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     alignPlatformMarks();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignPlatformMarks);
     window.addEventListener("resize", schedule);
-    const mo = new MutationObserver(() => { if (!aligning) schedule(); });
+    const mo = new MutationObserver((records) => {
+      if (aligning) return;
+      const changedByPage = records.some((r) => {
+        const changed = Array.from(r.addedNodes || []).concat(Array.from(r.removedNodes || []));
+        return changed.some((n) => !(n.nodeType === 1 &&
+          ((n.hasAttribute("data-align-probe")) ||
+           (n.tagName === "SPAN" && !n.className && n.style.width === "0px" && n.style.height === "0px"))));
+      });
+      if (changedByPage) schedule();
+    });
     mo.observe(document.documentElement, { childList: true, subtree: true });
   })();
   </script>
@@ -17484,6 +17700,12 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             const boxed = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
             const digitCenter = (digits.top + digits.bottom) / 2;
             let targetCenter = label ? (label.top + label.bottom) / 2 : digitCenter;
+            if (group.matches(".imp-page .pf, .platform-filter") && group.querySelector(".plat")) {
+              const gr = group.getBoundingClientRect();
+              const gc = getComputedStyle(group);
+              targetCenter = (gr.top + parseFloat(gc.borderTopWidth) + parseFloat(gc.paddingTop) +
+                gr.bottom - parseFloat(gc.borderBottomWidth) - parseFloat(gc.paddingBottom)) / 2;
+            }
             if (group.matches(".path-tab") && label) {
               targetCenter = label.bottom - (digits.bottom - digits.top) / 2;
             }

@@ -249,9 +249,23 @@ test("v2.11.2 storm-eye detail renders abuse evidence, logos, lightbox and prote
 
     await t.test("A: doxxing only preserves existing section and login-only links", async () => {
       await open();
+      const settleEvidence = async () => {
+        await page.waitForFunction(() => [...document.querySelectorAll("main.wb-detail > section.se-dox img")].every((img) => img.complete));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          window.__alignPlatformMarks?.();
+          seFitEvidenceGrids();
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          window.__alignPlatformMarks?.();
+          seFitEvidenceGrids();
+        });
+      };
       await show({ doxxing_samples: [dox()], stage: "已开盒" });
+      await settleEvidence();
       const original = await page.locator("main.wb-detail > section.se-dox").evaluate((e) => e.outerHTML);
       await show({ doxxing_samples: [dox()], abuse_samples: [], stage: "已开盒" });
+      await settleEvidence();
       assert.equal(await page.locator("main.wb-detail > section.se-dox").evaluate((e) => e.outerHTML), original);
       assert.deepEqual(await evidence(), [{ title: "开盒样本", images: [IMG1] }]);
       assert.match(original, /登录后查看原链/);
