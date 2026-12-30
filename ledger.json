@@ -1,11 +1,73 @@
 {
   "schema": 1,
-  "revision": "a4b1cf9ed17ce1d6",
-  "updatedAt": "2026-12-30 11:01 北京时间",
-  "updatedLabel": "12月30日 11:01",
-  "clueCount": 890,
-  "topId": "IR-047",
+  "revision": "614400be2fc0c17c",
+  "updatedAt": "2026-12-31 02:50 北京时间",
+  "updatedLabel": "12月31日 02:50",
+  "clueCount": 895,
+  "topId": "OS-041",
   "clues": [
+    {
+      "id": "OS-041",
+      "title": "抖音屏蔽设置页实测将现任最高领导人姓名设为永久屏蔽",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借平台屏蔽功能测试敏感人物姓名，传播涉政测敏玩法"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-040",
+      "title": "微博内蒙古公安官方账号评论区遭集中辱骂，部分页面随后限制评论展示",
+      "domainTags": [
+        "涉警"
+      ],
+      "riskPoints": [
+        "借公共事件集中围攻公安机关官方账号，抹黑公安形象"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-039",
+      "title": "微博热搜出现「采访谭秦东后节目被全网下架」，境外账号旧帖被搬运回流",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借突发事件回流境外账号旧帖，传播涉政炒作内容"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-038",
+      "title": "抖音青岛围挡「敢做拆墙的人，才看得见墙外的海」评论区出现隐晦政治表达",
+      "domainTags": [
+        "涉政"
+      ],
+      "riskPoints": [
+        "借围挡标语评论区集中影射政治抗议，煽动对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
+    {
+      "id": "OS-037",
+      "title": "抖音倒序暗语「#四帮人」AI隐喻图文与「#楚门的世界」评论区暗语在境外传播",
+      "domainTags": [
+        "涉政",
+        "历史虚无主义",
+        "AI应用乱象"
+      ],
+      "riskPoints": [
+        "借倒序暗语配AI隐喻图文为文革翻案招魂"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "IR-047",
       "title": "抖音多账号借 AI 生成「元旦放下三朵花」道长祈福刷屏，评论区用变体字绕审兜售玄学商品",
