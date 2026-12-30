@@ -815,7 +815,7 @@ test("v2.9.0 alert brief is present and detail renders 预警简报 with copy co
   for (const sample of wb009.doxxing_samples) {
     assert.equal(Object.prototype.hasOwnProperty.call(sample, "url"), false);
   }
-  const wb009Images = ["media/storm-eye/wb-009-doxx-1.png", "media/storm-eye/wb-009-doxx-2.png"];
+  const wb009Images = ["media/storm-eye/wb-009-doxx-portrait.png", "media/storm-eye/wb-009-doxx-2.png"];
   assert.deepEqual(wb009.doxxing_samples.map((s) => s.image), wb009Images);
   for (const image of wb009Images) {
     const bytes = fs.readFileSync(path.join(ROOT, image));
@@ -905,4 +905,47 @@ test("v2.9.3 storm-eye detail no longer renders the privacy notice module", () =
       assert.equal(html.includes(token), false, file + " " + token);
     }
   }
+});
+
+test("v2.10.1 detail top row omits duplicate category and stage tags while list cards keep them", () => {
+  const { ctx, appEl, api } = loadStormEyeRuntime();
+  const realData = JSON.parse(read("src/storm-eye.json"));
+  assert.ok(realData.items.length > 0);
+  ctx.window.STORM_EYE_DATA = realData;
+  api.seFilter.time = "all";
+
+  const list = api.seLedgerHtml();
+  for (const item of realData.items) {
+    api.renderStormEyeDetail(item.id);
+    const det = appEl.innerHTML;
+    const topMatch = det.match(/<header class="dhead"><div class="dline">([\s\S]*?)<\/div><h1 class="dtitle">/);
+    assert.ok(topMatch, item.id + " detail top row");
+    const top = topMatch[1];
+    const pathTag = '<span class="pth ' + (String(item.path || "").includes("境外") || String(item.path || "").includes("→") ? "pth-cross" : "pth-dom") + '">' + ctx.esc(item.path || "") + "</span>";
+    assert.equal(top, '<span class="wid">' + ctx.esc(item.id) + "</span>" + pathTag, item.id + " top row contains only ID and propagation path");
+    assert.equal(top.includes("risk-badge"), false, item.id);
+    assert.doesNotMatch(top, /class="stg /, item.id);
+
+    const infoStart = det.indexOf('<div class="meta4">');
+    const infoEnd = det.indexOf('<section class="blk"><h2 class="sec">事件简述</h2>', infoStart);
+    assert.ok(infoStart >= 0 && infoEnd > infoStart, item.id);
+    const info = det.slice(infoStart, infoEnd);
+    assert.ok(info.includes('<div class="k">重点类别</div><div class="v">' + ctx.esc(item.category || "") + "</div>"), item.id);
+    assert.ok(info.includes('<div class="k">当前阶段</div>'), item.id);
+    const stageMatch = info.match(/<span class="stg [^"]+">[^<]*<\/span>/);
+    assert.ok(stageMatch, item.id + " stage remains in detail info");
+
+    const cardStart = list.indexOf('<article class="a-row" data-se-open="' + ctx.esc(item.id) + '">');
+    assert.ok(cardStart >= 0, item.id + " list card");
+    const card = list.slice(cardStart, list.indexOf("</article>", cardStart));
+    assert.ok(card.includes('<span class="risk-badge gtg">' + ctx.esc(item.category) + "</span>"), item.id + " list category");
+    assert.ok(card.includes(stageMatch[0]), item.id + " list stage");
+    assert.ok(card.includes(pathTag), item.id + " list path");
+  }
+
+  assert.equal(fs.existsSync(path.join(ROOT, "media/storm-eye/wb-009-doxx-portrait.png")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "media/storm-eye/wb-009-doxx-1.png")), false);
+  api.renderStormEyeDetail("WB-009");
+  assert.ok(appEl.innerHTML.includes("media/storm-eye/wb-009-doxx-portrait.png"));
+  assert.equal(appEl.innerHTML.includes("media/storm-eye/wb-009-doxx-1.png"), false);
 });
