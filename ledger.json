@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "9f55e04d8059cc26",
-  "updatedAt": "2026-12-30 07:48 北京时间",
-  "updatedLabel": "12月30日 07:48",
-  "clueCount": 888,
-  "topId": "IR-045",
+  "revision": "f7707162c2587a71",
+  "updatedAt": "2026-12-30 08:25 北京时间",
+  "updatedLabel": "12月30日 08:25",
+  "clueCount": 889,
+  "topId": "IR-046",
   "clues": [
+    {
+      "id": "IR-046",
+      "title": "抖音多账号批量发布 AI 虚构「二十岁女儿百万彩礼」图文，借婚育争议联动水军引流带货",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "编造虚假婚育故事，恶意挑动负面情绪并违规引流"
+      ],
+      "imageCount": 5,
+      "sampleCount": 5
+    },
     {
       "id": "IR-045",
       "title": "抖音多账号批量发布「豆包连接 WPS 压低 AI 率」教程，诱导高校学生使用人工智能代写毕业论文",

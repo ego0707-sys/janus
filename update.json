@@ -1,14 +1,14 @@
 {
-  "revision": "9f55e04d8059cc26",
-  "updatedAt": "2026-12-30 07:48 北京时间",
-  "updatedLabel": "12月30日 07:48",
-  "clueCount": 888,
-  "topId": "IR-045",
+  "revision": "f7707162c2587a71",
+  "updatedAt": "2026-12-30 08:25 北京时间",
+  "updatedLabel": "12月30日 08:25",
+  "clueCount": 889,
+  "topId": "IR-046",
   "modules": {
     "risk_main": {
-      "count": 45,
-      "latestId": "IR-045",
-      "hash": "67cb90c40436765f"
+      "count": 46,
+      "latestId": "IR-046",
+      "hash": "acfc31848f0afbc6"
     },
     "overseas": {
       "count": 36,
