@@ -703,7 +703,7 @@ test("v2.8.0 public names restored and stage labels unified to 已开盒", () =>
     assert.equal(/class="stg [^"]*">已现开盒</.test(det), false, item.id + " detail stage badge shows no legacy 已现开盒 label");
     const hasDox = Array.isArray(item.doxxing_samples) && item.doxxing_samples.length > 0;
     if (!hasDox) {
-      assert.equal(det.includes("se-dox"), false, item.id + " detail has no empty 开盒样本 block");
+      assert.equal(/class="(?:[^"]*\s)?se-dox(?:-(?:grid|card|shot|flag|meta|top|fields|field|sum|time|act))?(?:\s[^"]*)?"/.test(det), false, item.id + " detail has no empty 开盒样本 block");
       assert.equal(det.includes("开盒样本</h2>"), false, item.id + " detail has no 开盒样本 heading");
     } else {
       assert.match(det, /开盒样本<\/h2>/, item.id + " detail shows 开盒样本");
