@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "f7707162c2587a71",
-  "updatedAt": "2026-12-30 08:25 北京时间",
-  "updatedLabel": "12月30日 08:25",
-  "clueCount": 889,
-  "topId": "IR-046",
+  "revision": "a4b1cf9ed17ce1d6",
+  "updatedAt": "2026-12-30 11:01 北京时间",
+  "updatedLabel": "12月30日 11:01",
+  "clueCount": 890,
+  "topId": "IR-047",
   "clues": [
+    {
+      "id": "IR-047",
+      "title": "抖音多账号借 AI 生成「元旦放下三朵花」道长祈福刷屏，评论区用变体字绕审兜售玄学商品",
+      "domainTags": [
+        "AI应用乱象",
+        "宣扬邪教和封建迷信"
+      ],
+      "riskPoints": [
+        "宣扬封建迷信诱导互动，拆字规避审核违规变现"
+      ],
+      "imageCount": 6,
+      "sampleCount": 5
+    },
     {
       "id": "IR-046",
       "title": "抖音多账号批量发布 AI 虚构「二十岁女儿百万彩礼」图文，借婚育争议联动水军引流带货",
