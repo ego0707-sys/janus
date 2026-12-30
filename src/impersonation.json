@@ -1022,5 +1022,374 @@
         "text": "在抖音发现该账号以篮球赛事标题发布约20分钟视频，画面带「疑似使用了 AI 生成技术，请谨慎甄别」，第一人称字幕自称毕福剑的老婆，口播推广黄金五黑粉，主页简介引导至其他账号下单。已留存播放页截图与原视频链接。"
       }
     ]
+  },
+  {
+    "id": "IMP-066",
+    "platform": "抖音",
+    "accountName": "驻京办事处",
+    "accountId": "59727805714",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAArqLLINUwKBdgG95q0kmaw0d1sk06ROT9o5Ro2cbZaDP5SZDP2NVc-ESkTtmNFbLN",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方政府驻京办事机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-066.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAArqLLINUwKBdgG95q0kmaw0d1sk06ROT9o5Ro2cbZaDP5SZDP2NVc-ESkTtmNFbLN",
+        "subtitle": "专业分析您落户北京方式的成功概率！ 提供稳妥的直接落户方案！",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「驻京办事处」，以该名义宣传北京落户指标和人才引进方案，在作品中引导用户「感兴趣私聊」，置顶作品展示客户签约聊天记录。采集时314粉、21作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-067",
+    "platform": "抖音",
+    "accountName": "驻京办",
+    "accountId": "96797812241",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAKgeGQQGQOSPIJsvt9ot46l-h_gWDPA1xFHzLUIZqYpEOQGegvrkUHTd8cLfrg3Y0",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方政府驻京办事机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称",
+      "诱导私信办理"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-067.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAAKgeGQQGQOSPIJsvt9ot46l-h_gWDPA1xFHzLUIZqYpEOQGegvrkUHTd8cLfrg3Y0",
+        "subtitle": "专业分析您落户北京的成功概率 提供直接落户方案",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「驻京办」，以该名义宣传北京落户和人才引进，作品称「价格合适」，并引导用户「感兴趣私聊」。采集时126粉、25作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-068",
+    "platform": "抖音",
+    "accountName": "松江经开区招商办",
+    "accountId": "Mr.BF",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA72LaeRpTClK_O4P3uirqdQDbHZNy5MBvflyPk_ZsBrM9y8W2UbtCUiMSqN7xqqfK",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方招商办公机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称",
+      "留下联系方式揽客"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-068.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAA72LaeRpTClK_O4P3uirqdQDbHZNy5MBvflyPk_ZsBrM9y8W2UbtCUiMSqN7xqqfK",
+        "subtitle": "致力于提供全套企业选址服务，全生命周期陪伴企业成长。",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「松江经开区招商办」，以园区招商办名义，在简介中以负责人身份留下企业选址服务热线，发布园区及厂房租售内容揽客。采集时219粉、9作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-069",
+    "platform": "抖音",
+    "accountName": "泾口城管大队大号",
+    "accountId": "1911702147",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAA43-1LxOc64DM9T4e__Dp_ZWe1gFuEfXlQn_UlPsMwJY",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方城管执法部门",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用执法部门名称"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-069.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAA43-1LxOc64DM9T4e__Dp_ZWe1gFuEfXlQn_UlPsMwJY",
+        "subtitle": "泾口城管大队大号",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号以「泾口城管大队」加「大号」命名，冒用地方城管大队名义发布个人自拍、日常和聚餐内容。采集时3309粉、1.0万作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-070",
+    "platform": "抖音",
+    "accountName": "政府招待所",
+    "accountId": "79362827528",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAUGQMJKGBnZncCvvVfLUpdw3JqqZIuh6f0eoWCM9MYdk",
+    "category": "fake_official_media",
+    "impersonatedTarget": "政府招待机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称"
+    ],
+    "purpose": "冒充发声",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-070.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAAUGQMJKGBnZncCvvVfLUpdw3JqqZIuh6f0eoWCM9MYdk",
+        "subtitle": "政府招待所",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「政府招待所」，以该官方性质名称发布个人问候、风景和日常生活内容。采集时3606粉、119作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-071",
+    "platform": "抖音",
+    "accountName": "安徽驻上海办事处",
+    "accountId": "82211306138",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAXFeoL4r9LiDtNrGOVEyh2Y_0OR_G1f76fntmVTnBFuCEyvNdQ8jEhwFnkAY-aioM",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方驻上海办事机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称"
+    ],
+    "purpose": "冒充发声",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-071.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAAXFeoL4r9LiDtNrGOVEyh2Y_0OR_G1f76fntmVTnBFuCEyvNdQ8jEhwFnkAY-aioM",
+        "subtitle": "安徽驻上海办事处",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「安徽驻上海办事处」，冒用省级驻上海办事机构名称，发布了1个风景作品。采集时0粉、1作品。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-072",
+    "platform": "抖音",
+    "accountName": "四川南部驻上海办事处",
+    "accountId": "37211750057",
+    "homepageUrl": "https://www.douyin.com/user/MS4wLjABAAAAwA_4m4oOHhCn1RBuxJ5E3wS3xKJGRqbdy0kigebSPF8BMZXC4EqrocVwIF2pZDSe",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方驻上海办事机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称"
+    ],
+    "purpose": "冒充发声",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-072.png",
+        "videoUrl": "https://www.douyin.com/user/MS4wLjABAAAAwA_4m4oOHhCn1RBuxJ5E3wS3xKJGRqbdy0kigebSPF8BMZXC4EqrocVwIF2pZDSe",
+        "subtitle": "四川南部驻上海办事处",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在抖音发现该账号无官方蓝V认证，账号直接命名为「四川南部驻上海办事处」，占用地方驻上海办事机构名称。采集时14粉、0作品。主页显示作品为0，并提示该账号还未发布过作品，但冒用官方机构名称的主页仍可正常访问。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-073",
+    "platform": "快手",
+    "accountName": "驻新疆办事处",
+    "accountId": "AB8686AC",
+    "homepageUrl": "https://www.kuaishou.com/profile/3xtubicwn98i2m9",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方政府驻新疆办事机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称",
+      "宣传落户安置待遇",
+      "留下联系方式揽客"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-073.png",
+        "videoUrl": "https://www.kuaishou.com/profile/3xtubicwn98i2m9",
+        "subtitle": "新疆是个好地方，欢迎大家来定居生活",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在快手发现该账号无官方蓝V认证，账号直接命名为「驻新疆办事处」，宣传新疆搬迁落户、来新疆定居及安置帮扶优惠待遇，并在作品中附办事处联系电话揽客。采集时2.4万粉。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-074",
+    "platform": "快手",
+    "accountName": "宿迁泗洪招商办小沈",
+    "accountId": "4109289522",
+    "homepageUrl": "https://www.kuaishou.com/profile/3xngw5c26gt5nfu",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方招商办公机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称",
+      "留下联系方式揽客"
+    ],
+    "purpose": "欺诈引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-074.png",
+        "videoUrl": "https://www.kuaishou.com/profile/3xngw5c26gt5nfu",
+        "subtitle": "宁可相信世上有鬼，也要相信我们招商是专业的",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在快手发现该账号无官方蓝V认证，账号以「宿迁泗洪招商办」加个人称呼命名，在简介中留下微信联系方式，推广园区招商、厂房出租和注册公司，并宣称「当月缴次月返」「缺少成本票和进项的可以随时联系我」。采集时4粉。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-075",
+    "platform": "快手",
+    "accountName": "中国城管大队",
+    "accountId": "ma9168666",
+    "homepageUrl": "https://www.kuaishou.com/profile/3xhsxrah5bd6jve",
+    "category": "fake_official_media",
+    "impersonatedTarget": "城管执法部门",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用执法部门名称"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-075.png",
+        "videoUrl": "https://www.kuaishou.com/profile/3xhsxrah5bd6jve",
+        "subtitle": "中国城管大队",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在快手发现该账号无官方蓝V认证，账号直接命名为「中国城管大队」，使用家庭合照作头像，以该执法部门名义发布个人自拍、风景和美食等日常内容。采集时137粉。已留存主页截图与主页链接。"
+      }
+    ]
+  },
+  {
+    "id": "IMP-076",
+    "platform": "快手",
+    "accountName": "徐州招商办",
+    "accountId": "2935616491",
+    "homepageUrl": "https://www.kuaishou.com/profile/3x6w9gzb9pvcxfc",
+    "category": "fake_official_media",
+    "impersonatedTarget": "地方招商办公机构",
+    "impersonatedRelation": "官方机构",
+    "tactics": [
+      "冒用官方机构名称"
+    ],
+    "purpose": "吸粉引流",
+    "evidences": [
+      {
+        "image": "assets/impersonation/imp-076.png",
+        "videoUrl": "https://www.kuaishou.com/profile/3x6w9gzb9pvcxfc",
+        "subtitle": "徐州招商办",
+        "aiLabel": "无标识",
+        "publishedText": "主页截图未显示发布时间"
+      }
+    ],
+    "status": "active",
+    "firstSeenDate": "2026-12-30",
+    "logs": [
+      {
+        "date": "2026-12-30",
+        "kind": "首次收录",
+        "status": "active",
+        "text": "在快手发现该账号无官方蓝V认证，账号直接命名为「徐州招商办」，冒用城市招商办公机构名称，发布花卉、风景和节日问候内容。采集时321粉。已留存主页截图与主页链接。"
+      }
+    ]
   }
 ]
