@@ -16,9 +16,9 @@
       "hash": "4a31106a96535e2e"
     },
     "storm_eye": {
-      "count": 29,
-      "latestId": "WB-029",
-      "hash": "3a1c8a09dc10f998"
+      "count": 18,
+      "latestId": "WB-030",
+      "hash": "fbe78849b3892f84"
     },
     "impersonation": {
       "count": 40,
@@ -31,9 +31,9 @@
       "hash": "6cdc21372a74570c"
     },
     "industry": {
-      "count": 26,
+      "count": 27,
       "latestId": "",
-      "hash": "c214055abecf1e67"
+      "hash": "203237706adec170"
     }
   }
 }

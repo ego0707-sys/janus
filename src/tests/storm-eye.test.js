@@ -422,8 +422,12 @@ test("v2.7.0 storm-eye de-noises stats/filters, shows hit bar, and renders lead 
   assert.equal(listHtml.includes('<span class="time-filter-count">0</span>'), false, "zero time badge omitted");
   assert.equal(listHtml.includes('class="se-hit"'), false, "no hit bar when unfiltered");
   assert.equal((listHtml.match(/platform-filter-count/g) || []).length, 1, "count only on 全部平台");
-  // List renders concise lead
-  assert.ok(listHtml.includes("歌手陈楚生因太湖湾音乐节演出时长纠纷"), "WB-008 lead rendered");
+  // List renders concise lead for active events (strip platform logo markup before matching)
+  const listText = listHtml.replace(/<[^>]+>/g, "");
+  assert.ok(data.items.length > 0, "has active storm-eye events");
+  for (const item of data.items) {
+    assert.ok(listText.includes(item.lead.slice(0, 18)), item.id + " lead rendered");
+  }
 
   // Active filter: renders hit bar with count, removable chip, and reset button
   api.seFilter.path = "境内发酵";
@@ -672,17 +676,12 @@ test("v2.8.0 已开盒 requires real doxxing_samples, and each sample has a matc
 test("v2.8.0 public names restored and stage labels unified to 已开盒", () => {
   const data = JSON.parse(read("src/storm-eye.json"));
   const blob = (id) => JSON.stringify(data.items.find((x) => x.id === id));
-  assert.match(blob("WB-001"), /瓶子君152/);
   assert.match(blob("WB-002"), /厉娜/);
   for (const n of ["张昊玥", "虞书欣", "李登科"]) assert.ok(blob("WB-003").includes(n), "WB-003 " + n);
   assert.match(blob("WB-004"), /Copter、Bank/);
   assert.match(blob("WB-005"), /树叶饭/);
-  assert.match(blob("WB-006"), /某百万粉虚拟偶像团体女演员/, "WB-006 keeps pseudonym");
   assert.match(blob("WB-007"), /陕西丹凤中学/);
-  for (const n of ["陈楚生", "太湖湾音乐节", "ONER"]) assert.ok(blob("WB-008").includes(n), "WB-008 " + n);
-  assert.equal(blob("WB-008").includes("邓某"), false, "WB-008 does not spell out the offender surname");
-  assert.ok(blob("WB-008").includes("违法人员"), "WB-008 refers to the offender only as 违法人员");
-  for (const id of ["WB-001", "WB-002", "WB-003", "WB-004", "WB-005", "WB-007", "WB-008"]) {
+  for (const id of ["WB-002", "WB-003", "WB-004", "WB-005", "WB-007"]) {
     assert.equal(blob(id).includes("某"), false, id + " no longer masks publicly named subjects");
   }
   assert.equal(JSON.stringify(data).includes("示例"), false, "no preview example text in data");
@@ -706,8 +705,12 @@ test("v2.8.0 public names restored and stage labels unified to 已开盒", () =>
     const det = appEl.innerHTML;
     assert.equal(/class="stg [^"]*">已现开盒</.test(det), false, item.id + " detail stage badge shows no legacy 已现开盒 label");
     const hasDox = Array.isArray(item.doxxing_samples) && item.doxxing_samples.length > 0;
+    const hasAbuse = Array.isArray(item.abuse_samples) && item.abuse_samples.length > 0;
     if (!hasDox) {
-      assert.equal(/class="(?:[^"]*\s)?se-dox(?:-(?:grid|card|shot|flag|meta|top|fields|field|sum|time|act))?(?:\s[^"]*)?"/.test(det), false, item.id + " detail has no empty 开盒样本 block");
+      assert.equal(/<section class="se-sec se-dox">/.test(det), false, item.id + " detail has no empty 开盒样本 section");
+      if (!hasAbuse) {
+        assert.equal(/class="(?:[^"]*\s)?se-dox(?:-(?:grid|card|shot|flag|meta|top|fields|field|sum|time|act))?(?:\s[^"]*)?"/.test(det), false, item.id + " detail has no empty 开盒样本 block");
+      }
       assert.equal(det.includes("开盒样本</h2>"), false, item.id + " detail has no 开盒样本 heading");
     } else {
       assert.match(det, /开盒样本<\/h2>/, item.id + " detail shows 开盒样本");

@@ -2437,6 +2437,35 @@ def main():
     storm_eye = None
     if storm_eye_path.exists():
         storm_eye = json.loads(storm_eye_path.read_text(encoding="utf-8"))
+    # 公开网暴言论链接可直接展示；开盒样本及带 sampleId 的样本不得嵌入原链。
+    if isinstance(storm_eye, dict):
+        for event in storm_eye.get("items") or []:
+            if not isinstance(event, dict):
+                continue
+            if "abuse_samples" in event and not isinstance(event["abuse_samples"], list):
+                raise SystemExit(f"{event.get('id')}: abuse_samples must be an array")
+            for kind in ("doxxing_samples", "abuse_samples"):
+                samples = event.get(kind)
+                if not isinstance(samples, list):
+                    continue
+                for idx, sample in enumerate(samples):
+                    where = f"{event.get('id')}: {kind}[{idx}]"
+                    if kind == "abuse_samples" and not isinstance(sample, dict):
+                        raise SystemExit(f"{where} must be an object")
+                    if not isinstance(sample, dict):
+                        continue
+                    protected = kind == "doxxing_samples" or bool(str(sample.get("sampleId") or "").strip())
+                    if protected:
+                        serialized = json.dumps(sample, ensure_ascii=False)
+                        if "url" in sample or re.search(r"https?://", serialized, re.I):
+                            raise SystemExit(f"{where}: protected sample must not contain a public URL")
+                        if kind == "doxxing_samples" and not str(sample.get("sampleId") or "").strip():
+                            raise SystemExit(f"{where}: doxxing sample requires sampleId")
+                    elif sample.get("url") not in (None, ""):
+                        url = sample["url"]
+                        if not isinstance(url, str) or not re.match(r"^https?://[^/?#\s]+", url.strip(), re.I):
+                            raise SystemExit(f"{where}: url must be http(s)")
+
     if "__STORM_EYE__" in html:
         if storm_eye is None:
             raise SystemExit("src/storm-eye.json 缺失")

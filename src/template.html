@@ -4746,6 +4746,7 @@
     }
     .wb .se-dox-time { font-size: 13px; color: #78716C; font-variant-numeric: tabular-nums; }
     .wb .se-dox-sum { margin: 0; font-size: 14.5px; line-height: 1.65; color: #292524; }
+    .wb .se-abuse .se-abuse-note { margin: 0; font-size: 14px; line-height: 1.6; color: #292524; overflow-wrap: anywhere; }
     .wb .se-dox-act { margin-top: auto; }
     .wb .se-dox-act .open { display: inline-flex; }
     .wb .se-dox-act button.open { margin: 0; gap: 6px; font-family: inherit; line-height: 1; cursor: pointer; }
@@ -9818,6 +9819,46 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
 
+    function seAbuseSamples(item) {
+      return item && Array.isArray(item.abuse_samples) ? item.abuse_samples.filter((s) => s && typeof s === "object" && !Array.isArray(s)) : [];
+    }
+
+    function seAbuseHtml(item) {
+      const list = seAbuseSamples(item);
+      if (!list.length) return "";
+      return '<section class="blk se-dox se-abuse"><h2 class="sec">网暴言论</h2><div class="se-dox-grid">' +
+        list.map((s) => {
+          const social = !s.platform || seIsSocialPlatform(s.platform);
+          const sourceHtml = s.platform ? (social ? sePlatOne(s.platform) : seMediaMark(s.platform)) : "";
+          const img = String(s.image || "").trim();
+          const shot = img
+            ? '<button type="button" class="se-dox-shot" data-se-dox-shot="' + esc(img) + '" aria-label="查看脱敏网暴言论大图">' +
+                '<img src="' + esc(img) + '" alt="脱敏网暴言论" loading="lazy">' +
+                '<span class="se-dox-flag">已脱敏</span>' +
+              "</button>"
+            : "";
+          const when = String(s.date || "").trim();
+          const note = String(s.note || "").trim();
+          const sampleId = String(s.sampleId || "").trim();
+          const href = seDoxSafeUrl(s.url);
+          const linkHtml = sampleId
+            ? '<div class="se-dox-act" data-se-dox-event="' + esc(item.id) + '" data-se-dox-sample="' + esc(sampleId) + '">' +
+                seDoxProtectedHtml(item.id, sampleId) + "</div>"
+            : href
+              ? '<div class="se-dox-act"><a class="open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">打开原帖 ↗</a></div>'
+              : "";
+          return '<article class="se-dox-card' + (img ? "" : " is-noshot") + '">' +
+            shot +
+            '<div class="se-dox-meta">' +
+              '<div class="se-dox-top"><span class="pcap">' + sourceHtml + '</span>' + (when ? '<span class="se-dox-time">' + esc(when) + "</span>" : "") + "</div>" +
+              (note ? '<p class="se-abuse-note">' + decorateText(note) + "</p>" : "") +
+              linkHtml +
+            "</div>" +
+          "</article>";
+        }).join("") +
+      "</div></section>";
+    }
+
     const SE_BRIEF_FIELDS = ["事件名称", "事件简述", "预警等级", "网络传播情况", "风险点", "补充"];
 
     function seAlertLevelClass(level) {
@@ -10278,7 +10319,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           "</div></section>"
         : "";
 
-      const doxHtml = seDoxxingHtml(d);
+      const doxHtml = seDoxxingHtml(d) + seAbuseHtml(d);
 
       const samples = Array.isArray(d.samples) ? d.samples : [];
       const samplesHtml = samples.length
@@ -10321,6 +10362,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (window.__alignPlatformMarks) window.__alignPlatformMarks();
       window.scrollTo(0, 0);
       if (seDoxxingSamples(d).some((sample) => sample.sampleId && !String(sample.url || "").trim()) ||
+          seAbuseSamples(d).some((sample) => String(sample.sampleId || "").trim()) ||
           tl.some((n) => Array.isArray(n && n.links) && n.links.some((l) => l && l.sampleId && !String(l.url || "").trim()))) {
         seSyncVisibleDoxLinks();
       }
@@ -10458,7 +10500,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           return { src: b.getAttribute("data-se-dox-shot") || "", alt: im ? (im.getAttribute("alt") || "") : "" };
         });
         if (typeof window.openLightboxGallery === "function") {
-          window.openLightboxGallery(gallery, Math.max(0, shots.indexOf(doxShot)), "开盒样本");
+          window.openLightboxGallery(gallery, Math.max(0, shots.indexOf(doxShot)), doxShot.closest(".se-abuse") ? "网暴言论" : "开盒样本");
         }
         return;
       }
