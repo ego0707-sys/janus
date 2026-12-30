@@ -527,6 +527,10 @@ test("v2.7.0 multi-module update popup diffs per module, skips style-only rebuil
     catalogPath: "risk_main",
     MOD_STEADY: "steady_good"
   });
+  const helpersStart = built.indexOf("// ===== 更新弹窗：全模块统一增量计算 START =====");
+  const helpersEnd = built.indexOf("// ===== 更新弹窗：全模块统一增量计算 END =====", helpersStart);
+  assert.ok(helpersStart >= 0 && helpersEnd > helpersStart, "shared update helpers found");
+  vm.runInContext(built.slice(helpersStart, helpersEnd), ctx);
   vm.runInContext(slice, ctx);
 
   // 1) Style-only rebuild (identical module hashes) triggers zero popup

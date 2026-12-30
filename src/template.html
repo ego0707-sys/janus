@@ -4768,6 +4768,14 @@
       font-size: 13px; line-height: 1.4; color: #3F3A34; white-space: nowrap;
     }
     .wb .pcaps { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .wb .a-row .r { min-width: 0; }
+    .wb .a-row .r .pcaps {
+      display: flex; flex-wrap: wrap; justify-content: flex-end;
+      width: 100%; max-width: 100%;
+    }
+    @media (max-width: 800px) {
+      .wb .a-row .r .pcaps { justify-content: flex-start; }
+    }
     .wb .stg {
       display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
       border-radius: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em;
@@ -4901,7 +4909,7 @@
       margin-top: 18px; background: #FBF9F4; border: 1px solid #E5DFD3; border-radius: 3px;
     }
     .a-row {
-      display: grid; grid-template-columns: 118px minmax(0, 1fr) 330px; gap: 22px;
+      display: grid; grid-template-columns: 118px minmax(0, 1fr) 384px; gap: 22px;
       padding: 20px 24px; border-bottom: 1px solid #E5DFD3; align-items: start;
       cursor: pointer; transition: background .12s ease;
     }
@@ -5043,6 +5051,9 @@
     .se-brief-row.is-judge .se-brief-v { color: #1C1917; font-weight: 500; }
     .a-row .r { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding-top: 3px; }
     .a-row .r .tm { font-size: 13px; }
+    @media (min-width: 801px) and (max-width: 1199px) {
+      .a-row { grid-template-columns: 118px minmax(0, 1fr) 330px; }
+    }
     .se-empty {
       padding: 56px 24px; text-align: center; color: #6B655D; font-size: 15px; line-height: 1.7;
     }
@@ -6673,13 +6684,64 @@
       return !!(typeof currentUser !== "undefined" && currentUser && !currentUser.anonymous && !steadyState.unauthorized);
     }
 
+    // ===== 更新弹窗：全模块统一增量计算 START =====
+    function updateCount(value) {
+      if (typeof value === "number") return Number.isSafeInteger(value) && value >= 0 ? value : null;
+      if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+        const n = Number(value.trim());
+        return Number.isSafeInteger(n) ? n : null;
+      }
+      return null;
+    }
+
+    function updateDelta(previous, current) {
+      const prev = updateCount(previous);
+      const next = updateCount(current);
+      if (prev === null || next === null) return 0;
+      return Math.max(0, next - prev);
+    }
+
+    function asPublicSteadyCode(value) {
+      const code = typeof value === "string" ? value.trim() : "";
+      const m = code.match(/^SG-(\d+)$/i);
+      return m ? "SG-" + m[1].padStart(3, "0") : "";
+    }
+
+    function steadyUpdateCode(info) {
+      if (!info) return "";
+      const meta = info.meta || {};
+      const direct = asPublicSteadyCode(meta.latestSgCode) || asPublicSteadyCode(meta.sgCode) || asPublicSteadyCode(info.latestSgCode);
+      if (direct) return direct;
+      const raw = String(info.latestId || meta.latestId || "").trim();
+      if (typeof steadyState !== "undefined" && steadyState && Array.isArray(steadyState.items)) {
+        const item = steadyState.items.find((x) => x && raw && String(x.id || "") === raw);
+        const cached = item && asPublicSteadyCode(item.sgCode);
+        if (cached) return cached;
+      }
+      const publicRaw = asPublicSteadyCode(raw);
+      if (publicRaw) return publicRaw;
+      // 沿用列表的公开编号回退规则；绝不展示内部编号。
+      const m = raw.match(/^(?:SEED-)(?:[A-Za-z0-9]+-)*(\d+)$/i);
+      if (m) return "SG-" + (m[1].length >= 3 ? m[1].slice(-3) : m[1].padStart(3, "0"));
+      return "";
+    }
+
+    function updatePublicId(key, value, info) {
+      if (key === "steady_good") return steadyUpdateCode(Object.assign({}, info || {}, { latestId: value }));
+      const id = String(value || "").trim();
+      if (/SEED-/i.test(id)) return "";
+      return id;
+    }
+    // ===== 更新弹窗：全模块统一增量计算 END =====
+
     function readSteadyBaseline() {
       if (steadyState.baseline) return steadyState.baseline;
       try {
         const raw = localStorage.getItem(STEADY_BASELINE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && (parsed.updatedAtMs || parsed.latestId)) {
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed) &&
+              (parsed.updatedAtMs || parsed.latestId || updateCount(parsed.count) !== null)) {
             steadyState.baseline = parsed;
             return parsed;
           }
@@ -6689,12 +6751,14 @@
     }
 
     function writeSteadyBaseline(meta) {
-      if (!meta) return;
+      if (!meta || typeof meta !== "object" || Array.isArray(meta)) return;
       const next = {
         updatedAtMs: Number(meta.updatedAtMs || 0) || 0,
         latestId: String(meta.latestId || "")
       };
-      if (!next.updatedAtMs && !next.latestId) return;
+      const count = updateCount(meta.count);
+      if (count !== null) next.count = count;
+      if (!next.updatedAtMs && !next.latestId && count === null) return;
       steadyState.baseline = next;
       try { localStorage.setItem(STEADY_BASELINE_KEY, JSON.stringify(next)); } catch (err) {}
     }
@@ -7009,7 +7073,13 @@
         steadyState.loaded = true;
         steadyState.loading = false;
         steadyState.error = "";
-        if (res.meta) writeSteadyBaseline(res.meta);
+        if (res.meta) {
+          writeSteadyBaseline(Object.assign({}, res.meta, {
+            count: updateCount(res.meta.count) !== null ? updateCount(res.meta.count) : rows.length
+          }));
+        } else {
+          writeSteadyBaseline({ count: rows.length });
+        }
         steadySyncTabAndStatus();
         if (catalogPath === MOD_STEADY) renderSteadyPanel();
       } catch (err) {
@@ -7028,26 +7098,68 @@
       }
     }
 
+    let steadyUpdateResolved = null;
+
     async function pollSteadyMeta(uid, isInitial) {
       if (!currentUser || currentUser.anonymous || currentUser.uid !== uid || !cbApp) return;
       try {
         const meta = await callFn("steadySeedsApi", { action: "meta" });
         if (!currentUser || currentUser.uid !== uid) return;
+        if (!meta || typeof meta !== "object" || Array.isArray(meta)) return;
         steadyState.unauthorized = false;
         steadyState.meta = meta;
         if (typeof meta.count === "number") steadyState.count = meta.count;
         steadySyncTabAndStatus();
+        const current = updateCount(meta.count);
+        if (current === null) return;
         const prev = readSteadyBaseline();
-        if (isInitial || !prev) {
+        if (isInitial || !prev || updateCount(prev.count) === null) {
           writeSteadyBaseline(meta);
           return;
         }
+        const previous = updateCount(prev.count);
         const newerTime = Number(meta.updatedAtMs || 0) > Number(prev.updatedAtMs || 0);
         const newerId = Boolean(meta.latestId && prev.latestId && meta.latestId !== prev.latestId);
-        if (newerTime || newerId) {
-          if (typeof window.__showSteadyUpdateNotice === "function") {
-            window.__showSteadyUpdateNotice(meta, prev);
+        if (!(newerTime || newerId || current !== previous)) return;
+
+        if (current < previous) {
+          // 删除后以当前数量为新基准，避免后续增量少算或多算。
+          writeSteadyBaseline(meta);
+        }
+        const info = Object.assign({}, meta);
+        const alreadyPublic = asPublicSteadyCode(meta.latestSgCode) || asPublicSteadyCode(meta.sgCode) || asPublicSteadyCode(meta.latestId);
+        if (!alreadyPublic && meta.latestId) {
+          const key = uid + ":" + String(meta.latestId) + ":" + String(meta.updatedAtMs || 0) + ":" + current;
+          if (steadyUpdateResolved && steadyUpdateResolved.key === key) {
+            info.latestSgCode = steadyUpdateResolved.code;
+          } else {
+            const cached = (steadyState.items || []).find((x) => x && x.id === meta.latestId && asPublicSteadyCode(x.sgCode));
+            if (cached) {
+              info.latestSgCode = asPublicSteadyCode(cached.sgCode);
+            } else {
+              try {
+                const list = await callFn("steadySeedsApi", { action: "list", withTempUrls: false });
+                if (!currentUser || currentUser.uid !== uid) return;
+                const rows = list && Array.isArray(list.items) ? list.items : [];
+                const item = rows.find((x) => x && String(x.id || "") === String(meta.latestId));
+                info.latestSgCode = item ? asPublicSteadyCode(item.sgCode) : "";
+              } catch (err) {
+                info.latestSgCode = "";
+              }
+            }
           }
+        }
+        if (!currentUser || currentUser.uid !== uid) return;
+        // 等待公开编号期间，用户可能已查看列表并更新了基准。
+        if (current >= previous && readSteadyBaseline() !== prev) return;
+        if (info.latestSgCode) {
+          steadyUpdateResolved = {
+            key: uid + ":" + String(meta.latestId) + ":" + String(meta.updatedAtMs || 0) + ":" + current,
+            code: info.latestSgCode
+          };
+        }
+        if (typeof window.__showSteadyUpdateNotice === "function") {
+          window.__showSteadyUpdateNotice(info, prev);
         }
       } catch (err) {
         if (isUnauthorizedErr(err)) {
@@ -7065,7 +7177,7 @@
         const raw = localStorage.getItem(EXP_BASELINE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
             expPollBaseline = parsed;
             return parsed;
           }
@@ -7075,10 +7187,12 @@
     }
 
     function writeExpBaseline(meta) {
-      if (!meta || typeof meta !== "object") return;
+      if (!meta || typeof meta !== "object" || Array.isArray(meta)) return;
+      const count = updateCount(meta.count);
+      if (count === null) return;
       const next = {
         fingerprint: String(meta.fingerprint || ""),
-        count: Number(meta.count || 0),
+        count,
         latestUpdatedAt: String(meta.latestUpdatedAt || "")
       };
       expPollBaseline = next;
@@ -7090,23 +7204,26 @@
       try {
         const result = await callFn("experienceApi", { action: "list" });
         if (!currentUser || currentUser.uid !== uid) return;
-        const posts = (result && Array.isArray(result.posts)) ? result.posts : [];
-        const methods = (result && Array.isArray(result.methods)) ? result.methods : [];
+        if (!result || typeof result !== "object" || (!Array.isArray(result.posts) && !Array.isArray(result.methods))) return;
+        const posts = Array.isArray(result.posts) ? result.posts : [];
+        const methods = Array.isArray(result.methods) ? result.methods : [];
         const total = posts.length + methods.length;
         const stamps = posts.concat(methods).map((x) => String((x && (x.updatedAt || x.createdAt || x._id || x.slug)) || "")).sort();
         const latestUpdatedAt = stamps.length ? stamps[stamps.length - 1] : "";
         const fingerprint = total + ":" + stamps.join("|");
         const meta = { fingerprint, count: total, latestUpdatedAt };
         const prev = readExpBaseline();
-        if (isInitial || !prev || !prev.fingerprint) {
+        if (isInitial || !prev || updateCount(prev.count) === null) {
           writeExpBaseline(meta);
           return;
         }
-        if (meta.fingerprint !== prev.fingerprint) {
+        const previous = updateCount(prev.count);
+        if (meta.fingerprint !== prev.fingerprint || total !== previous) {
+          if (total < previous) writeExpBaseline(meta);
           if (typeof window.__reportDynamicModuleUpdate === "function") {
             window.__reportDynamicModuleUpdate("experience", {
               count: meta.count,
-              prevCount: Number(prev.count || 0),
+              prevCount: previous,
               latestId: "",
               meta
             });
@@ -14827,8 +14944,9 @@
           const b = base[key];
           const n = next[key];
           if (!spec || !b || !n || !b.hash || !n.hash || b.hash === n.hash) continue;
-          const delta = (typeof n.count === "number" && typeof b.count === "number") ? (n.count - b.count) : 0;
-          const latestId = String(n.latestId || "").trim();
+          if (updateCount(b.count) === null || updateCount(n.count) === null) continue;
+          const delta = updateDelta(b.count, n.count);
+          const latestId = updatePublicId(key, n.latestId, { meta: n });
           let metaHtml = delta > 0 ? ("新增 <b>" + delta + "</b> " + spec.unit) : "内容已更新";
           if (latestId) metaHtml += ' · 最新<span class="un-id">' + esc(latestId) + "</span>";
           entries.push({
@@ -14956,10 +15074,23 @@
       window.__reportDynamicModuleUpdate = function (key, info) {
         const spec = MODULE_SPECS[key];
         if (!spec || !spec.dynamic) return;
-        const count = Number((info && info.count) || 0);
-        const prevCount = Number((info && info.prevCount) || 0);
-        const delta = count > prevCount ? (count - prevCount) : 0;
-        const latestId = String((info && info.latestId) || "").trim();
+        const count = updateCount(info && info.count);
+        if (count === null) return;
+        const prevCount = updateCount(info && info.prevCount);
+        if (prevCount === null) {
+          if (info && info.meta) {
+            const baseline = Object.assign({}, info.meta, { count });
+            if (key === "steady_good") writeSteadyBaseline(baseline);
+            if (key === "experience") writeExpBaseline(baseline);
+          }
+          if (pendingDynamicEntries[key]) {
+            delete pendingDynamicEntries[key];
+            renderNotice();
+          }
+          return;
+        }
+        const delta = updateDelta(prevCount, count);
+        const latestId = updatePublicId(key, info.latestId || (info.meta && info.meta.latestId) || "", info);
         let metaHtml = delta > 0 ? ("新增 <b>" + delta + "</b> " + spec.unit) : "内容已更新";
         if (latestId) metaHtml += ' · 最新<span class="un-id">' + esc(latestId) + "</span>";
         pendingDynamicEntries[key] = {
@@ -14978,8 +15109,8 @@
 
       window.__showSteadyUpdateNotice = function (meta, prev) {
         window.__reportDynamicModuleUpdate("steady_good", {
-          count: Number((meta && meta.count) || 0),
-          prevCount: Number((prev && prev.count) || 0),
+          count: meta && meta.count,
+          prevCount: prev && prev.count,
           latestId: String((meta && meta.latestId) || ""),
           meta: meta || {}
         });
@@ -14993,6 +15124,17 @@
             return [];
           }
           const entries = diffStaticModules(baseModules, data.modules);
+          let initialized = null;
+          for (const key of MODULE_ORDER) {
+            const b = baseModules[key];
+            const n = data.modules[key];
+            if (!n || typeof n !== "object" || Array.isArray(n) || updateCount(n.count) === null || !n.hash) continue;
+            if (!b || typeof b !== "object" || Array.isArray(b) || updateCount(b.count) === null || !b.hash) {
+              if (!initialized) initialized = Object.assign({}, baseModules);
+              initialized[key] = Object.assign({}, n);
+            }
+          }
+          if (initialized) baseModules = initialized;
           if (entries.length) {
             pendingRevision = String(data.revision || entries.map((e) => e.hash).join("-")).slice(0, 24);
             pendingStaticEntries = entries;
@@ -15003,7 +15145,7 @@
         if (data.revision && data.revision !== loadedRevision) {
           pendingRevision = String(data.revision);
           const spec = MODULE_SPECS.risk_main;
-          const latestId = String(data.topId || "").trim();
+          const latestId = updatePublicId("risk_main", data.topId);
           let metaHtml = "内容已更新";
           if (latestId) metaHtml += ' · 最新<span class="un-id">' + esc(latestId) + "</span>";
           pendingStaticEntries = [{
