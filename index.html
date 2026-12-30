@@ -6082,6 +6082,250 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
  main.cu-main.plan-b .cu-filter .cu-fg:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
  main.cu-main.plan-b .cu-filter .cu-flabel { grid-column:1/-1; }
 }
+
+#app main.cu-main .nv2 { --red:#991b1b; --line:#e5dfd3; --paper:#fbf9f4; --muted:#655e55; font-size:14px; }
+#app main.cu-main .nv2 * { box-sizing:border-box; }
+#app main.cu-main .nv2 .nv-overview { background:#fff; border:1px solid var(--line); border-top:2px solid var(--red); border-radius:3px; margin-top:14px; padding:15px 20px; display:grid; grid-template-columns:440px minmax(0,1fr) 220px; gap:28px; align-items:center; }
+#app main.cu-main .nv2 h1 { margin:0; font:700 22px/30px "Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif; color:#1c1917; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-period { margin-top:5px; font-size:13px; line-height:18px; color:var(--muted); display:flex; gap:10px; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-timeline { display:grid; grid-template-columns:repeat(4,1fr); border-left:1px solid var(--line); padding-left:20px; }
+#app main.cu-main .nv2 .nv-node { position:relative; text-align:center; font-size:13px; line-height:20px; color:var(--muted); white-space:nowrap; }
+#app main.cu-main .nv2 .nv-dot { display:block; position:relative; z-index:1; width:9px; height:9px; margin:0 auto 8px; border:1.5px solid #a69d90; border-radius:50%; background:white; }
+#app main.cu-main .nv2 .nv-node.done::before { background:var(--red); }
+#app main.cu-main .nv2 .nv-node:has(+ .nv-node:not(.done)).done::before { background:#d6cec0; }
+#app main.cu-main .nv2 .nv-node.done { color:var(--red); font-weight:600; }
+#app main.cu-main .nv2 .nv-node.done .nv-dot { background:var(--red); border-color:var(--red); }
+#app main.cu-main .nv2 .nv-stats { border-left:1px solid var(--line); display:flex; justify-content:space-around; align-items:center; padding-left:14px; }
+#app main.cu-main .nv2 .nv-stat { display:flex; flex-direction:column; align-items:center; gap:3px; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-stat span { font-size:13px; line-height:18px; color:var(--muted); }
+#app main.cu-main .nv2 .nv-stat b { font-size:24px; line-height:28px; font-weight:600; color:#24211d; }
+#app main.cu-main .nv2 .nv-stat.alert b { color:var(--red); }
+#app main.cu-main .nv2 .nv-section { margin-top:20px; }
+#app main.cu-main .nv2 .nv-sh { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:32px; margin-bottom:9px; }
+#app main.cu-main .nv2 h2 { margin:0; display:flex; align-items:center; gap:9px; font:700 18px/28px "Noto Serif CJK SC",serif; color:#1c1917; white-space:nowrap; }
+#app main.cu-main .nv2 h2::before { content:""; width:3px; height:17px; background:var(--red); display:block; }
+#app main.cu-main .nv2 .nv-roster h2::before { background:#57534e; }
+#app main.cu-main .nv2 .nv-count { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; padding:0 7px; border:1px solid var(--line); background:var(--paper); border-radius:2px; font:500 12.5px/1 -apple-system,"Noto Sans CJK SC",sans-serif; color:#514b44; }
+#app main.cu-main .nv2 .nv-count.alert { background:var(--red); border-color:var(--red); color:#fff; }
+#app main.cu-main .nv2 .nv-empty { height:40px; display:flex; align-items:center; padding:0 20px; border:1px solid var(--line); border-radius:3px; background:var(--paper); color:#6b645b; font-size:13.5px; line-height:20px; }
+#app main.cu-main .nv2 .nv-filters { display:flex; align-items:center; gap:6px; }
+#app main.cu-main .nv2 .nv-filters button, #app main.cu-main .nv2 select { appearance:none; margin:0; height:32px; border:1px solid rgba(92,74,62,.2); background:var(--paper); color:#44403c; border-radius:3px; font-family:inherit; font-size:13.5px; line-height:1; padding:0 12px; cursor:pointer; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-filters button { display:inline-flex; align-items:center; justify-content:center; }
+#app main.cu-main .nv2 .nv-filters button.active { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; }
+#app main.cu-main .nv2 .nv-sep { width:1px; height:18px; background:#d8d0c3; margin:0 5px; }
+#app main.cu-main .nv2 .nv-select { position:relative; display:inline-flex; align-items:center; }
+#app main.cu-main .nv2 .nv-select select { padding-right:31px; width:112px; background:#fff; }
+#app main.cu-main .nv2 .nv-select svg { position:absolute; right:10px; width:13px; height:13px; pointer-events:none; }
+#app main.cu-main .nv2 .nv-table { background:var(--paper); border:1px solid #e0d9cc; border-radius:3px; overflow:hidden; }
+#app main.cu-main .nv2 .nv-head { height:32px; background:#fffefa; color:#655e55; font-size:12.5px; line-height:20px; border-bottom:1px solid var(--line); }
+#app main.cu-main .nv2 .nv-grid > * { min-width:0; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-grouph { width:100%; margin:0; height:32px; padding:0 20px; display:flex; align-items:center; gap:9px; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#f0ece4; color:#29241f; text-align:left; font-size:14px; line-height:20px; cursor:pointer; }
+#app main.cu-main .nv2 .nv-group:first-of-type .nv-grouph { border-top:0; }
+#app main.cu-main .nv2 .nv-grouph:last-child, #app main.cu-main .nv2 .nv-grouph.closed { border-bottom:0; }
+#app main.cu-main .nv2 .nv-grouph svg { width:12px; height:12px; flex:none; color:#655e55; }
+#app main.cu-main .nv2 .nv-grouph svg.closed { transform:rotate(-90deg); }
+#app main.cu-main .nv2 .nv-mark { width:7px; height:7px; background:var(--red); flex:none; }
+#app main.cu-main .nv2 .medium .nv-mark { background:#b7802e; }
+#app main.cu-main .nv2 .low .nv-mark { background:#8d877e; }
+#app main.cu-main .nv2 .nv-grouph strong { font-family:"Noto Serif CJK SC",serif; font-size:14px; font-weight:700; }
+#app main.cu-main .nv2 .nv-end { margin-left:auto; display:flex; align-items:center; gap:14px; color:#655e55; font-size:13px; }
+#app main.cu-main .nv2 .nv-end i { width:1px; height:13px; background:#d5cdbf; }
+#app main.cu-main .nv2 .nv-expand { color:#8f211d; font-weight:600; }
+#app main.cu-main .nv2 .nv-row { height:35px; border-bottom:1px solid #eae4d9; font-size:14px; line-height:22px; color:#37322d; }
+#app main.cu-main .nv2 .nv-person { display:flex; align-items:center; gap:10px; }
+#app main.cu-main .nv2 .nv-name { font-family:"Noto Serif CJK SC",serif; font-size:15px; font-weight:700; line-height:22px; color:#1c1917; }
+#app main.cu-main .nv2 .nv-badge { display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 8px; border-radius:2px; font-size:12px; font-weight:600; line-height:1; white-space:nowrap; text-decoration:none; }
+#app main.cu-main .nv2 .nv-badge.alert { background:#991b1b; color:#fff; }
+#app main.cu-main .nv2 .nv-badge.sign { background:#e9b954; color:#4f3100; }
+#app main.cu-main .nv2 .nv-row.is-alert { background:#fcf0eb; }
+#app main.cu-main .nv2 .nv-row.is-sign { background:#fcf6e8; }
+#app main.cu-main .nv2 .nv-ledger { margin:0; background:var(--paper); border:1px solid #ddc6bd; border-radius:3px; overflow:hidden; }
+#app main.cu-main .nv2 .nv-ledger .a-row { display:grid; grid-template-columns:100px minmax(0,1fr) 300px; gap:20px; align-items:center; padding:12px 20px; border:0; scroll-margin-top:20px; }
+#app main.cu-main .nv2 .nv-ledger .a-row .l { display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:0; }
+#app main.cu-main .nv2 .nv-ledger .a-row .l .wid { font-size:14px; line-height:22px; }
+#app main.cu-main .nv2 .nv-ledger .a-row .t { display:flex; align-items:center; gap:12px; font-size:17px; line-height:26px; }
+#app main.cu-main .nv2 .nv-athlete { display:inline-flex; align-items:center; height:23px; padding:0 8px; border:1px solid #d8cfc1; background:#fff; border-radius:2px; font:400 12.5px/1 -apple-system,"Noto Sans CJK SC",sans-serif; color:#44403c; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-ledger .a-row .j { margin:5px 0 0; display:flex; align-items:center; gap:14px; font-size:13.5px; line-height:21px; color:#514b44; }
+#app main.cu-main .nv2 .nv-detail { color:#991b1b; text-decoration:none; white-space:nowrap; font-size:13px; }
+#app main.cu-main .nv2 .nv-ledger .a-row .r { display:flex; flex-direction:column; align-items:flex-end; gap:7px; padding:0; }
+#app main.cu-main .nv2 .nv-ledger .a-row .r .pcaps { display:flex; flex-wrap:nowrap; justify-content:flex-end; align-items:center; gap:8px; width:100%; }
+#app main.cu-main .nv2 .nv-ledger .pcap { margin:0; }
+#app main.cu-main .nv2 .nv-ledger .a-row .r .tm { font-size:12.5px; line-height:18px; text-align:right; white-space:nowrap; color:#655e55; }
+
+
+#app main.cu-main .nv2 .nv-node::before { content:""; position:absolute; top:3.5px; left:50%; width:100%; height:2px; background:#d6cec0; }
+#app main.cu-main .nv2 .nv-node::after { content:""; position:absolute; top:3.5px; left:50%; width:calc(1% * 0); width:var(--seg,0%); height:2px; background:var(--red); }
+#app main.cu-main .nv2 .nv-node:last-child::before, #app main.cu-main .nv2 .nv-node:last-child::after { display:none; }
+#app main.cu-main .nv2 .nv-grid { display:grid; grid-template-columns:minmax(0,30fr) minmax(0,33fr) minmax(0,37fr); column-gap:24px; align-items:center; padding:0 20px; }
+#app main.cu-main .nv2 .nv-row { height:36px; }
+#app main.cu-main .nv2 .nv-gender { font-family:-apple-system,"Noto Sans CJK SC",sans-serif; font-size:14px; font-weight:400; line-height:22px; color:#514b44; }
+#app main.cu-main .nv2 button.nv-badge { margin:0; border:0; font-family:inherit; cursor:pointer; gap:5px; }
+#app main.cu-main .nv2 .nv-badge.alert { color:#fff; background:#991b1b; }
+#app main.cu-main .nv2 .nv-badge.alert:hover { background:#7f1515; color:#fff; }
+#app main.cu-main .nv2 .nv-evidence { margin:0; padding:10px 20px 11px; background:#f8f1e1; border-bottom:1px solid #eae4d9; display:grid; grid-template-columns:minmax(0,30fr) minmax(0,33fr) minmax(0,37fr); column-gap:24px; align-items:center; font-size:13.5px; line-height:22px; color:#37322d; }
+#app main.cu-main .nv2 .nv-row.is-sign.expanded { border-bottom-color:#efe2c8; }
+#app main.cu-main .nv2 .nv-fact { grid-column:span 1; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-evidence { grid-template-columns:minmax(0,1fr) auto; column-gap:32px; }
+#app main.cu-main .nv2 .nv-evidence-meta { display:flex; align-items:center; gap:18px; white-space:nowrap; font-size:13.5px; line-height:22px; color:#514b44; }
+#app main.cu-main .nv2 .nv-evidence [hidden], #app main.cu-main .nv2 .nv-evidence[hidden] { display:none; }
+#app main.cu-main .nv2 .nv-source { display:inline-flex; align-items:center; font-size:13.5px; line-height:22px; color:#991b1b; text-decoration:none; font-weight:600; cursor:pointer; }
+#app main.cu-main .nv2 .nv-source:hover { text-decoration:underline; }
+#app main.cu-main .nv2 .nv-evidence-sep { display:inline-block; width:1px; height:13px; background:#d8ccb5; }
+dialog.nv-dialog { width:min(720px,calc(100vw - 40px)); box-sizing:border-box; padding:24px 28px; border:1px solid #d8cfc1; border-top:2px solid #991b1b; border-radius:3px; background:#fbf9f4; color:#29241f; font-family:-apple-system,"Noto Sans CJK SC",sans-serif; }
+dialog.nv-dialog::backdrop { background:rgba(28,25,23,.42); }
+dialog.nv-dialog .nv-dialog-top { display:flex; justify-content:space-between; align-items:center; }
+dialog.nv-dialog h2 { font:700 21px/30px "Noto Serif CJK SC",serif; margin:12px 0 14px; }
+dialog.nv-dialog h3 { font-size:15px; margin:20px 0 8px; }
+dialog.nv-dialog p { font-size:14px; line-height:24px; margin:8px 0; }
+dialog.nv-dialog button { font:inherit; font-size:13px; border:1px solid #cfc6b8; background:#fff; color:#37322d; border-radius:3px; padding:5px 12px; cursor:pointer; }
+dialog.nv-dialog .nv-dialog-meta { display:flex; align-items:center; gap:16px; font-size:14px; line-height:22px; }
+dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px solid #e5dfd3; padding:12px 16px; }
+#app main.cu-main .nv2 .nv-evidence { display:flex; justify-content:flex-start; gap:28px; }
+#app main.cu-main .nv2 .nv-fact::after { content:""; display:inline-block; width:1px; height:13px; margin-left:28px; background:#d8ccb5; vertical-align:-1px; }
+#app main.cu-main .nv2 .nv-gender { font:inherit; color:inherit; }
+
+
+#app main.cu-main .nv2 .nv-group.high .nv-name { color:#8b1e1e; font-weight:600; }
+#app main.cu-main .nv2 .nv-group.medium .nv-name,
+#app main.cu-main .nv2 .nv-group.low .nv-name { color:#1f3a52; font-weight:600; }
+#app main.cu-main .nv2 .nv-group .nv-name .nv-gender { color:#6b7280; font-weight:400; }
+#app main.cu-main .nv2 .nv-row .nv-risk-proof { display:flex; align-items:center; flex-wrap:nowrap; gap:8px; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-risk-proof > * { flex:none; }
+#app main.cu-main .nv2 .nv-risk-proof .nv-proof-text { margin-right:4px; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link { display:inline-flex; align-items:center; justify-content:center; gap:4px; height:24px; padding:0 6px; border:1px solid #d5cec1; border-radius:3px; background:#fff; color:#1f3a52; font:inherit; line-height:22px; text-decoration:none; white-space:nowrap; cursor:pointer; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link:hover { border-color:#1f3a52; background:#f5f7f8; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link:focus-visible { outline:2px solid #1f3a52; outline-offset:2px; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link .plat { display:inline-flex; align-items:center; gap:.32em; font:inherit; color:inherit; white-space:nowrap; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link .plat-name { font:inherit; color:inherit; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link .plat svg { width:1.05em; height:1.05em; display:block; flex:none; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link .nv-proof-arrow { font:inherit; color:inherit; }
+
+
+#app main.cu-main .nv2 .nv-roster .nv-grid { grid-template-columns:minmax(0,200px) minmax(0,280px) minmax(0,1fr); }
+#app main.cu-main .nv2 .nv-roster .nv-row { height:42px; }
+#app main.cu-main .nv2 .nv-roster .nv-group.high .nv-name { color:#8b1e1e; font-weight:600; }
+#app main.cu-main .nv2 .nv-roster .nv-group.low .nv-name { color:#1f3a52; font-weight:600; }
+#app main.cu-main .nv2 .nv-roster .nv-group .nv-name .nv-gender { color:#6b7280; font-weight:400; }
+@media (max-width:1000px){
+ #app main.cu-main .nv2 .nv-roster .nv-grid { grid-template-columns:minmax(0,30fr) minmax(0,33fr) minmax(0,37fr); }
+}
+
+#app main.cu-main .nv2 .nv-roster .nv-group .nv-name.nv-name-focus { color:#8b1e1e; font-weight:600; }
+#app main.cu-main .nv2 .nv-roster .nv-group .nv-name.nv-name-other { color:#1f3a52; font-weight:600; }
+#app main.cu-main .nv2 .nv-roster .nv-table.has-abnormal .nv-grid { grid-template-columns:minmax(0,290px) minmax(0,230px) minmax(0,1fr); }
+#app main.cu-main .nv2 .nv-roster .nv-row { height:auto; min-height:42px; padding-top:7px; padding-bottom:7px; }
+#app main.cu-main .nv2 .nv-grid > * { white-space:normal; overflow-wrap:anywhere; }
+#app main.cu-main .nv2 .nv-person { flex-wrap:wrap; gap:6px 10px; }
+#app main.cu-main .nv2 .nv-name { white-space:nowrap; }
+#app main.cu-main .nv2 .nv-row .nv-risk-proof { flex-wrap:wrap; row-gap:6px; }
+#app main.cu-main .nv2 .nv-risk-proof > * { flex:0 1 auto; min-width:0; max-width:100%; }
+#app main.cu-main .nv2 .nv-row a.nv-proof-link,
+#app main.cu-main dialog.nv-dialog a.nv-proof-link { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:24px; height:auto; padding:0 6px; border:1px solid #d5cec1; border-radius:3px; background:#fff; color:#1f3a52; font:inherit; line-height:22px; text-decoration:none; white-space:nowrap; cursor:pointer; box-sizing:border-box; }
+#app main.cu-main .nv2 .nv-ledger .a-row { cursor:pointer; }
+#app main.cu-main .nv2 .nv-ledger .a-row + .a-row { border-top:1px solid var(--line); }
+#app main.cu-main .nv2 .nv-ledger .a-row:hover { background:#fffdfa; }
+#app main.cu-main .nv2 .nv-ledger .a-row > * { min-width:0; }
+#app main.cu-main .nv2 .nv-ledger .a-row .t { flex-wrap:wrap; gap:6px 12px; font-weight:600; }
+#app main.cu-main .nv2 button.nv-event-title,
+#app main.cu-main .nv2 button.nv-detail { border:0; background:none; padding:0; margin:0; font-family:inherit; text-align:left; cursor:pointer; }
+#app main.cu-main .nv2 button.nv-event-title { font-size:inherit; line-height:inherit; font-weight:600; color:inherit; overflow-wrap:anywhere; }
+#app main.cu-main .nv2 button.nv-event-title:hover,
+#app main.cu-main .nv2 button.nv-detail:hover { color:#991b1b; text-decoration:underline; }
+#app main.cu-main .nv2 button.nv-detail { font-size:13px; line-height:21px; color:#991b1b; }
+#app main.cu-main .nv2 .nv-ledger .a-row .j { flex-wrap:wrap; gap:4px 14px; overflow-wrap:anywhere; }
+#app main.cu-main .nv2 .nv-ledger .a-row .r .pcaps { flex-wrap:wrap; justify-content:flex-end; }
+#app main.cu-main .nv2 .nv-athlete { white-space:normal; height:auto; min-height:23px; line-height:18px; }
+#app main.cu-main .nv2 .nv-fact { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+#app main.cu-main .nv2 .nv-fact::after { display:none; }
+#app main.cu-main .nv2 .nv-fact.has-meta::after { display:inline-block; }
+#app main.cu-main .nv2 .nv-evidence-meta { flex-wrap:wrap; min-width:0; white-space:normal; row-gap:6px; }
+#app main.cu-main .nv2 button:focus-visible,
+#app main.cu-main .nv2 select:focus-visible { outline:2px solid #1f3a52; outline-offset:2px; }
+#app main.cu-main .nv2 .nv-grouph:focus-visible { outline-offset:-2px; }
+#app main.cu-main dialog.nv-dialog { max-height:calc(100dvh - 40px); overflow:auto; overflow-wrap:anywhere; }
+#app main.cu-main dialog.nv-dialog * { box-sizing:border-box; }
+#app main.cu-main dialog.nv-dialog .nv-dialog-meta { flex-wrap:wrap; gap:8px 14px; }
+#app main.cu-main dialog.nv-dialog .nv-dialog-top { font-size:13px; color:#655e55; gap:12px; }
+#app main.cu-main dialog.nv-dialog .nv-dialog-summary { white-space:pre-line; }
+#app main.cu-main dialog.nv-dialog .nv-diff { list-style:none; margin:0; padding:0 0 0 18px; border-left:1px solid #ddd5c8; }
+#app main.cu-main dialog.nv-dialog .nv-diff li { position:relative; padding:0 0 14px; }
+#app main.cu-main dialog.nv-dialog .nv-diff li:last-child { padding-bottom:0; }
+#app main.cu-main dialog.nv-dialog .nv-diff li::before { content:""; position:absolute; left:-23px; top:7px; width:8px; height:8px; border-radius:50%; background:#991b1b; }
+#app main.cu-main dialog.nv-dialog .nv-diff-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:13px; line-height:22px; color:#655e55; }
+#app main.cu-main dialog.nv-dialog .nv-diff p { margin:3px 0; }
+#app main.cu-main dialog.nv-dialog .nv-diff-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; font-size:13px; }
+#app main.cu-main dialog.nv-dialog .nv-brief-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#app main.cu-main dialog.nv-dialog .nv-brief { white-space:pre-wrap; font-size:14px; line-height:24px; }
+#app main.cu-main dialog.nv-dialog .nv-source { color:#991b1b; text-decoration:none; }
+#app main.cu-main dialog.nv-dialog .nv-copy-status { margin:4px 0 0; font-size:13px; color:#655e55; }
+#app main.cu-main dialog.nv-dialog .nv-copy-status:empty { display:none; }
+
+@media (max-width:1280px) {
+ #app main.cu-main .nv2 .nv-overview { grid-template-columns:minmax(0,1fr) auto; gap:14px 20px; }
+ #app main.cu-main .nv2 h1 { white-space:normal; }
+ #app main.cu-main .nv2 .nv-timeline { grid-column:1 / -1; grid-row:2; border-left:0; border-top:1px solid var(--line); padding:12px 0 0; }
+ #app main.cu-main .nv2 .nv-ledger .a-row { grid-template-columns:92px minmax(0,1fr) 240px; gap:14px; }
+}
+@media (max-width:1000px) {
+ #app main.cu-main .nv2 .nv-roster .nv-sh { flex-direction:column; align-items:stretch; gap:10px; }
+ #app main.cu-main .nv2 .nv-filters { flex-wrap:wrap; }
+ #app main.cu-main .nv2 .nv-roster .nv-grid { grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1.5fr); column-gap:12px; }
+ #app main.cu-main .nv2 .nv-roster .nv-table.has-abnormal .nv-grid { grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,1.3fr); }
+ #app main.cu-main .nv2 .nv-ledger .a-row { grid-template-columns:92px minmax(0,1fr); gap:10px 14px; }
+ #app main.cu-main .nv2 .nv-ledger .a-row .r { grid-column:2; flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+ #app main.cu-main .nv2 .nv-ledger .a-row .r .pcaps { width:auto; justify-content:flex-start; }
+ #app main.cu-main .nv2 .nv-evidence { flex-wrap:wrap; gap:8px 14px; }
+ #app main.cu-main .nv2 .nv-fact.has-meta::after { display:none; }
+}
+@media (max-width:720px) {
+ #app main.cu-main .nv2 .nv-overview { grid-template-columns:minmax(0,1fr); padding:14px 12px; gap:14px; }
+ #app main.cu-main .nv2 h1 { font-size:19px; line-height:27px; }
+ #app main.cu-main .nv2 .nv-period { flex-wrap:wrap; gap:2px 8px; font-size:12px; }
+ #app main.cu-main .nv2 .nv-node { font-size:11.5px; line-height:17px; white-space:normal; }
+ #app main.cu-main .nv2 .nv-stats { justify-content:space-around; border-left:0; border-top:1px solid var(--line); padding:10px 0 0; }
+ #app main.cu-main .nv2 .nv-stat { flex-direction:row; gap:8px; }
+ #app main.cu-main .nv2 .nv-stat b { font-size:20px; }
+ #app main.cu-main .nv2 .nv-section { margin-top:16px; }
+ #app main.cu-main .nv2 h2 { font-size:17px; }
+ #app main.cu-main .nv2 .nv-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+ #app main.cu-main .nv2 .nv-sep { display:none; }
+ #app main.cu-main .nv2 .nv-filters button { padding:0 3px; font-size:13px; }
+ #app main.cu-main .nv2 .nv-select { grid-column:1 / -1; }
+ #app main.cu-main .nv2 .nv-select select { width:100%; }
+ #app main.cu-main .nv2 .nv-roster .nv-grid,
+ #app main.cu-main .nv2 .nv-roster .nv-table.has-abnormal .nv-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:12px; row-gap:5px; padding-left:12px; padding-right:12px; align-items:start; }
+ #app main.cu-main .nv2 .nv-roster .nv-row { padding-top:10px; padding-bottom:10px; }
+ #app main.cu-main .nv2 .nv-roster > .nv-table > .nv-head { display:none; }
+ #app main.cu-main .nv2 .nv-row > :nth-child(3) { grid-column:1 / -1; }
+ #app main.cu-main .nv2 .nv-grouph { height:auto; min-height:36px; padding:7px 12px; flex-wrap:wrap; gap:4px 7px; }
+ #app main.cu-main .nv2 .nv-end { gap:8px; }
+ #app main.cu-main .nv2 .nv-ledger .a-row { grid-template-columns:minmax(0,1fr); padding:12px; gap:8px; }
+ #app main.cu-main .nv2 .nv-ledger .a-row .l { flex-direction:row; align-items:center; gap:10px; }
+ #app main.cu-main .nv2 .nv-ledger .a-row .t { font-size:16px; line-height:24px; }
+ #app main.cu-main .nv2 .nv-ledger .a-row .r { grid-column:1; align-items:flex-end; flex-direction:column; justify-content:flex-end; padding-top:8px; border-top:1px solid var(--line); }
+ #app main.cu-main .nv2 .nv-ledger .a-row .r .pcaps { width:100%; justify-content:flex-end; gap:6px; }
+ #app main.cu-main .nv2 .nv-evidence { padding:10px 12px; flex-direction:column; align-items:flex-start; }
+ #app main.cu-main .nv2 .nv-evidence-meta { gap:8px 12px; }
+ #app main.cu-main dialog.nv-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 24px); padding:16px; }
+ #app main.cu-main dialog.nv-dialog h2 { font-size:19px; line-height:27px; }
+}
+@media (max-width:350px) {
+ #app main.cu-main .nv2 .nv-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #app main.cu-main .nv2 .nv-end { margin-left:38px; width:100%; }
+}
+
+#app main.cu-main dialog.nv-dialog { position:fixed; inset:0; margin:auto; height:fit-content; }
+#app main.cu-main dialog.nv-dialog:not([open]) { display:none; }
+#app main.cu-main dialog.nv-dialog .nv-brief-head { margin-bottom:8px; }
+#app main.cu-main dialog.nv-dialog .nv-brief-head h3 { margin:0; }
+
+@media (max-width:720px) {
+ #app main.cu-main .nv2 h1 { font-size:17px; line-height:25px; }
+ #app main.cu-main .nv2 .nv-end { gap:6px; font-size:12px; white-space:nowrap; }
+}
+@media (min-width:351px) and (max-width:440px) {
+ #app main.cu-main .nv2 .nv-grouph { gap:3px 6px; }
+}
     /* ===== 风暴眼专项保障 CSS END ===== */
 </style>
 </head>
@@ -6122,7 +6366,7 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.11.0</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.11.1</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -10219,11 +10463,11 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
     // ===== 风暴眼专项保障 START =====
     const CU_ROUTE = "#storm-eye/special";
     const CU_RETURN_KEY = "janus_post_login_storm_eye_special";
-    const CU_STATES = { alert: "已转预警", sign: "出现苗头", calm: "平静盯防" };
     const cu = {
-      uid: "", generation: 0, phase: "idle", campaigns: [], activeId: "", roster: [],
+      uid: "", generation: 0, phase: "idle", campaigns: [], activeId: "", roster: [], events: [],
       level: "all", state: "all", sport: "all",
-      open: { high: true, mid: true, low: false },
+      open: { abnormal: true, focus: true, other: false },
+      watch: {}, detail: "", detailTrigger: null,
       menu: false, timer: null, returnEvent: "", returnScroll: null
     };
 
@@ -10255,10 +10499,19 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
       cu.campaigns = [];
       cu.activeId = "";
       cu.roster = [];
+      cu.events = [];
+      cu.watch = {};
+      cu.detail = "";
+      cu.detailTrigger = null;
+      const dialog = document.getElementById("cu-dialog");
+      if (dialog) {
+        if (dialog.open) dialog.close();
+        dialog.remove();
+      }
       cu.level = "all";
       cu.state = "all";
       cu.sport = "all";
-      cu.open = { high: true, mid: true, low: false };
+      cu.open = { abnormal: true, focus: true, other: false };
       cu.menu = false;
       if (cu.timer) { clearInterval(cu.timer); cu.timer = null; }
     }
@@ -10327,26 +10580,98 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
       return s;
     }
 
-    function cuNormalize(d) {
-      const rawLevel = cuText(d.riskLevel ?? d.level).toLowerCase();
-      const level = ({ high: "high", "高": "high", "高风险": "high", medium: "mid", mid: "mid", "中": "mid", "中风险": "mid", low: "low", "低": "low", "低风险": "low" })[rawLevel] || "high";
-      const rawState = cuText(d.status ?? d.state).toLowerCase();
-      const state = ({ alerted: "alert", alert: "alert", "已转预警": "alert", "已触发预警": "alert", watching: "sign", sign: "sign", "出现苗头": "sign", calm: "calm", "平静盯防": "calm" })[rawState] || "calm";
-      const platforms = Array.isArray(d.platforms) ? d.platforms : (Array.isArray(d.ps) ? d.ps : (typeof d.platforms === "string" ? d.platforms.split(/[、,，/]/) : []));
+    const CU_NEWS_LOGOS = {"凤凰网": "<svg shape-rendering=\"geometricPrecision\" viewBox=\"0 0 160 160\" aria-hidden=\"true\" focusable=\"false\"><image width=\"160\" height=\"160\" href=\"data:image/png;base64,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\"/></svg>", "腾讯新闻": "<svg shape-rendering=\"geometricPrecision\" viewBox=\"0 0 96 96\" aria-hidden=\"true\" focusable=\"false\"><image width=\"96\" height=\"96\" href=\"data:image/png;base64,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\"/></svg>"};
+    function cuSafeUrl(value) {
+      const s = typeof value === "string" ? value.trim() : "";
+      if (!/^https?:\/\//i.test(s) || /[\s\u0000-\u001f\u007f]/.test(s)) return "";
+      try {
+        const u = new URL(s);
+        return u.protocol === "https:" || u.protocol === "http:" ? s : "";
+      } catch (err) { return ""; }
+    }
+    function cuPlatformList(d) {
+      const platforms = Array.isArray(d.platforms) ? d.platforms : (typeof d.platforms === "string" ? d.platforms.split(/[、,，/]/) : []);
+      return platforms.map(cuText).map((p) => p.trim()).filter(Boolean);
+    }
+    function cuLinkData(l) {
+      if (typeof l === "string") l = { url: l };
+      if (!l || typeof l !== "object") return null;
+      const url = cuSafeUrl(l.url || l.href);
+      if (!url) return null;
+      let site = cuText(l.site || l.platform).trim();
+      if (!site) {
+        const host = new URL(url).hostname.toLowerCase();
+        const domains = [
+          ["ifeng.com", "凤凰网"], ["news.qq.com", "腾讯新闻"], ["new.qq.com", "腾讯新闻"],
+          ["weibo.com", "微博"], ["douyin.com", "抖音"], ["xiaohongshu.com", "小红书"],
+          ["bilibili.com", "哔哩哔哩"], ["tieba.baidu.com", "贴吧"], ["kuaishou.com", "快手"],
+          ["zhihu.com", "知乎"], ["x.com", "X"]
+        ];
+        const found = domains.find(([domain]) => host === domain || host.endsWith("." + domain));
+        site = found ? found[1] : "";
+      }
+      return { url: url, site: site, label: cuText(l.label || l.title) };
+    }
+    function cuNormalize(d, index) {
+      const w = d.watchNote && typeof d.watchNote === "object" ? d.watchNote : null;
       return {
-        id: cuText(d.code || d.id),
+        id: cuText(d.code || d.id) || ("entry-" + index),
         name: cuText(d.name),
+        gender: cuText(d.gender).trim(),
         sport: cuText(d.sport),
         sub: cuText(d.discipline || d.sub),
-        level: level,
-        state: state,
-        risk: cuText(d.triggers ?? d.risk),
-        plan: cuText(d.responsePlan ?? d.plan),
-        progress: cuText(d.progressNote ?? d.progress),
-        platforms: platforms.map(cuText).map((p) => p.trim()).filter(Boolean),
-        time: cuText(d.lastCheckedAt ?? d.time),
-        linkedEventId: cuText(d.linkedEventId).trim(),
-        linkedEventTitle: cuText(d.linkedEventTitle)
+        tier: d.tier === "focus" ? "focus" : "other",
+        basis: cuText(d.basis),
+        evidenceLinks: (Array.isArray(d.evidenceLinks) ? d.evidenceLinks : []).map(cuLinkData).filter(Boolean),
+        status: d.status === "alerted" || d.status === "watching" ? d.status : "normal",
+        watchNote: w ? {
+          summary: cuText(w.summary),
+          platforms: w.platform ? [cuText(w.platform)] : cuPlatformList(w),
+          foundAt: cuText(w.foundAt || w.discoveredAt || w.time),
+          sourceUrl: cuSafeUrl(w.sourceUrl || w.url)
+        } : null,
+        linkedEventId: cuText(d.linkedEventId || d.eventId).trim()
+      };
+    }
+    function cuBriefText(v) {
+      if (!v) return "";
+      if (typeof v === "string") return v;
+      if (Array.isArray(v)) return v.map(cuBriefText).filter(Boolean).join("\n");
+      if (typeof v === "object") {
+        return ["cause", "trend", "assessment"].filter((k) => cuText(v[k])).map((k) => cuText(v[k])).join("\n") ||
+          Object.values(v).filter((x) => typeof x === "string").join("\n");
+      }
+      return "";
+    }
+    function cuNormalizeEvent(e) {
+      return {
+        id: cuText(e.eventId || e.id || e.code).trim(),
+        stage: cuText(e.stage),
+        title: cuText(e.title),
+        athletes: Array.isArray(e.athletes) ? e.athletes.map((a) => {
+          if (typeof a === "string") return { name: a, sport: "" };
+          return a && typeof a === "object" ? { name: cuText(a.name || a.athleteName), sport: cuText(a.sport || a.athleteSport) } : null;
+        }).filter((a) => a && a.name) :
+          (cuText(e.athleteName) ? [{ name: cuText(e.athleteName), sport: cuText(e.athleteSport) }] : []),
+        summary: cuText(e.summary),
+        lead: cuText(e.lead),
+        platforms: cuPlatformList(e),
+        updatedAt: cuText(e.updatedAt || e.discoveredAt),
+        brief: cuBriefText(e.alertBrief || e.alert_brief || e.brief),
+        timeline: (Array.isArray(e.timeline) ? e.timeline : []).filter((n) => n && typeof n === "object").map((n) => ({
+          time: cuText(n.time),
+          platform: cuText(n.platform),
+          tag: cuText(n.tag),
+          detail: cuText(n.detail || n.summary || n.text),
+          links: (Array.isArray(n.links) ? n.links : (n.url || n.sourceUrl ? [{ url: n.url || n.sourceUrl, platform: n.platform }] : []))
+            .map(cuLinkData).filter(Boolean)
+        })),
+        samples: (Array.isArray(e.samples) ? e.samples : []).filter((n) => n && typeof n === "object").map((n) => ({
+          platform: cuText(n.platform || n.site),
+          detail: cuText(n.detail || n.summary || n.description || n.title || n.label),
+          time: cuText(n.time || n.discoveredAt),
+          url: cuSafeUrl(n.url || n.sourceUrl)
+        }))
       };
     }
 
@@ -10369,30 +10694,43 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
         if (!current()) return;
         if (!result || result.ok !== true) throw new Error((result && result.error) || "fn");
         if (result.roster != null && !Array.isArray(result.roster)) throw new Error("fn");
+        if (result.events != null && !Array.isArray(result.events)) throw new Error("fn");
         const campaigns = Array.isArray(result.campaigns) ? result.campaigns.filter((c) => c && typeof c === "object") : [];
         const activeId = cuText(result.activeCampaignId) || campaignId || cuCampaignId(campaigns.find((c) => c.active) || campaigns[0]);
-        const roster = (result.roster || []).filter((d) => d && typeof d === "object" &&
-          (!d.campaignId || !activeId || d.campaignId === activeId)).map(cuNormalize);
-        const changed = JSON.stringify([cu.campaigns, cu.activeId, cu.roster]) !== JSON.stringify([campaigns, activeId, roster]);
+        const belongs = (d) => d && typeof d === "object" && (!d.campaignId || !activeId || d.campaignId === activeId);
+        const roster = (result.roster || []).filter(belongs).map(cuNormalize);
+        const seen = new Set();
+        const events = (result.events || []).filter(belongs).map(cuNormalizeEvent).filter((e) => {
+          if (!/^CU-\d+$/.test(e.id) || seen.has(e.id)) return false;
+          seen.add(e.id);
+          return true;
+        });
+        const changed = JSON.stringify([cu.campaigns, cu.activeId, cu.roster, cu.events]) !== JSON.stringify([campaigns, activeId, roster, events]);
         if (cu.activeId && cu.activeId !== activeId) {
           cu.level = "all"; cu.state = "all"; cu.sport = "all";
-          cu.open = { high: true, mid: true, low: false };
+          cu.open = { abnormal: true, focus: true, other: false };
+          cu.watch = {};
+          cu.detail = "";
         }
         cu.campaigns = campaigns;
         cu.activeId = activeId;
         cu.roster = roster;
+        cu.events = events;
         cu.phase = "ready";
         if (cu.sport !== "all" && !roster.some((d) => d.sport === cu.sport)) cu.sport = "all";
         if (!silent || changed || previous !== "ready") cuPaint();
+        else cuUpdateProgress();
       } catch (err) {
         if (!current()) return;
         if (isUnauthorizedErr(err)) {
-          cu.campaigns = []; cu.roster = []; cu.activeId = "";
+          cu.campaigns = []; cu.roster = []; cu.events = []; cu.activeId = "";
+          cu.detail = ""; cu.watch = {};
           cu.phase = "unauthorized";
           cuPaint();
         } else if (!silent) {
           cu.campaigns = campaignId ? cu.campaigns : [];
-          cu.roster = [];
+          cu.roster = []; cu.events = [];
+          cu.detail = ""; cu.watch = {};
           cu.phase = "error";
           cuPaint();
         }
@@ -10400,138 +10738,304 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
     }
 
     function cuPlatformHtml(p) {
+      if (p === "凤凰网" || p === "腾讯新闻") {
+        return '<span class="plat">' + CU_NEWS_LOGOS[p] + '<span class="plat-name">' + esc(p) + "</span></span>";
+      }
       const matched = matchPlatform(p);
       if (matched) return sePlatOne(p);
       return seMediaMark(p);
     }
-    function cuPlatforms(d, compact) {
-      return '<div class="cu-plats">' + d.platforms.map((p) => {
-        const h = cuPlatformHtml(p);
-        return compact ? h : '<span class="pcap">' + h + "</span>";
-      }).join("") + "</div>";
-    }
-    function cuBadge(s) {
-      return '<span class="cu-state ' + s + '">' + CU_STATES[s] + "</span>";
-    }
     function cuSport(d) {
       return [d.sport, d.sub].filter(Boolean).join(" · ");
     }
-    function cuAttrs(d) {
-      return 'data-cu-entry="' + esc(d.id) + '" data-level="' + d.level + '"';
+    function cuFullTime(value) {
+      const s = cuText(value).trim();
+      if (!s) return "";
+      if (/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+        const ms = Date.parse(s);
+        if (Number.isFinite(ms)) return new Date(ms + 8 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+      }
+      return s;
+    }
+    function cuAuthorized() {
+      const uid = cuUser();
+      return !!uid && cu.uid === uid && cu.phase === "ready";
+    }
+    function cuAbnormal(d) {
+      return d.status === "alerted" || d.status === "watching";
     }
     function cuEvent(d) {
-      if (!/^WB-\d+$/.test(d.linkedEventId)) return null;
-      return stormEyeItems().find((x) => x.id === d.linkedEventId) || null;
-    }
-    function cuWarning(d) {
-      const id = d.linkedEventId;
-      if (!id) return "";
-      const ev = cuEvent(d);
-      const title = ev ? ev.title : d.linkedEventTitle;
-      if (!/^WB-\d+$/.test(id)) return "";
-      return '<a class="cu-link" href="#storm-eye/' + esc(encodeURIComponent(id)) + '" data-cu-event="' + esc(id) + '"' +
-        (title ? ' title="' + esc(title) + '"' : "") + '><span>关联风暴眼预警 →</span><b>' + esc(id) + "</b>" +
-        (title ? '<span class="cu-event-title">· ' + cuRich(title) + "</span>" : "") +
-        '<span class="cu-detail">查看预警 ↗</span></a>';
-    }
-    function cuDetailed(d) {
-      let second;
-      const warning = cuWarning(d);
-      if (warning) {
-        second = '<div class="cu-field"><span class="cu-key">联动预警</span><div class="cu-val">' + warning + "</div></div>";
-      } else {
-        const checking = d.state === "sign" || (d.progress && !d.plan);
-        const value = checking ? (d.progress || d.plan) : (d.plan || d.progress);
-        second = '<div class="cu-field"><span class="cu-key">' + (checking ? "核查进展" : "处置预案") + '</span><div class="cu-val">' + (cuRich(value) || "—") + "</div></div>";
+      if (d.linkedEventId) {
+        if (!/^CU-\d+$/.test(d.linkedEventId)) return null;
+        return cu.events.find((e) => e.id === d.linkedEventId) || null;
       }
-      return '<article class="cu-row' + (d.state === "alert" ? " is-alert" : "") + '" ' + cuAttrs(d) + ">" +
-        '<div class="cu-idcol"><span class="cu-id">' + esc(d.id) + "</span>" + cuBadge(d.state) + "</div>" +
-        '<div class="cu-bperson"><span class="cu-name">' + esc(d.name) + '</span><span class="cu-sport">' + cuRich(cuSport(d)) + "</span></div>" +
-        '<div class="cu-fields"><div class="cu-field"><span class="cu-key">易引战点</span><div class="cu-val">' + (cuRich(d.risk) || "—") + "</div></div>" + second + "</div>" +
-        '<div class="cu-right">' + cuPlatforms(d, false) + '<span class="cu-time">最近巡查 ' + esc(cuTime(d.time)) + "</span></div></article>";
+      return cu.events.find((e) => e.athletes.some((a) => a.name === d.name && (!a.sport || a.sport === d.sport))) || null;
     }
-    function cuTable(items) {
-      const head = '<div class="cu-table head" role="row"><span role="columnheader">编号</span><span role="columnheader">运动员</span><span role="columnheader">项目</span><span role="columnheader">核心敏感点</span><span role="columnheader" class="cu-end">盯防平台</span><span role="columnheader" class="cu-end">状态</span></div>';
-      return '<div class="cu-table-wrap" role="table">' + head + items.map((d) =>
-        '<div class="cu-table" role="row" ' + cuAttrs(d) + '><span class="cu-id" role="cell">' + esc(d.id) + '</span><span class="cu-tname" role="cell">' + esc(d.name) + '</span><span class="cu-tsport" role="cell">' + cuRich(cuSport(d)) + '</span><div class="cu-trisk" role="cell">' + (cuRich(d.risk) || "—") +
-        (cuWarning(d) ? '<div class="cu-compact-link">' + cuWarning(d) + "</div>" : "") + "</div>" +
-        cuPlatforms(d, true) + cuBadge(d.state) + "</div>"
-      ).join("") + "</div>";
+    function cuNewsRich(v) {
+      // Extend the shared inline platform rendering to the two news outlets used by this page.
+      return cuText(v).split(/(凤凰网|腾讯新闻)/g).map((part, i, parts) => {
+        if (i % 2 === 0) return decorateText(part);
+        const before = i > 0 ? parts[i - 1].slice(-1) : "";
+        const after = (parts[i + 1] || "").slice(0, 1);
+        const cls = ["plat", "plat-inline"];
+        if (before) cls.push(/[，。；、：！？）]/.test(before) ? "sp-punct-l" : "sp-l");
+        if (after) cls.push(/[，。；、：！？）]/.test(after) ? "sp-punct-r" : "sp-r");
+        return '<span class="' + cls.join(" ") + '">' + CU_NEWS_LOGOS[part] + '<span class="plat-name">' + esc(part) + "</span></span>";
+      }).join("");
     }
-    function cuSelect(label, key, options) {
-      const value = cu[key];
-      return '<label class="cu-select"><select aria-label="' + esc(label) + '" data-cu-filter="' + key + '">' +
-        options.map(([v, t]) => '<option value="' + esc(v) + '"' + (v === value ? " selected" : "") + ">" + esc(t) + "</option>").join("") +
-        "</select>" + cuIcon("down") + "</label>";
+    function cuEvidenceHtml(l) {
+      const label = l.label || l.site || "查看证据";
+      return '<a class="nv-proof-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(label) +
+        '" aria-label="' + esc("打开" + (l.site || "证据") + "：" + label) + '">' +
+        (l.site ? cuPlatformHtml(l.site) : seMediaMark("查看证据")) +
+        '<span class="nv-proof-arrow" aria-hidden="true">↗</span></a>';
+    }
+    function cuAthleteRow(d) {
+      const index = cu.roster.indexOf(d);
+      const gender = !/[男女]/.test(d.sport + d.sub) && d.gender ? '<span class="nv-gender">（' + esc(d.gender) + "）</span>" : "";
+      let badge = "";
+      let evidence = "";
+      if (d.status === "alerted") {
+        const ev = cuEvent(d);
+        if (ev) {
+          badge = '<button type="button" class="nv-badge alert" data-cu-event="' + esc(ev.id) + '">已预警 · ' + esc(ev.id) + '&nbsp;↗</button>';
+        } else {
+          badge = '<span class="nv-badge alert">已预警' + (/^CU-\d+$/.test(d.linkedEventId) ? " · " + esc(d.linkedEventId) : "") + "</span>";
+        }
+      } else if (d.status === "watching") {
+        const open = !!cu.watch[d.id];
+        const id = "cu-watch-" + index;
+        badge = '<button type="button" class="nv-badge sign" data-cu-watch="' + index + '" aria-expanded="' + String(open) +
+          '" aria-controls="' + id + '">有苗头 <span aria-hidden="true">' + (open ? "▴" : "▾") + "</span></button>";
+        const w = d.watchNote;
+        evidence = '<div class="nv-evidence" id="' + id + '" role="region" aria-label="' + esc(d.name) + '的早期情况"' + (open ? "" : " hidden") + ">";
+        if (w) {
+          evidence += '<span class="nv-fact' + ((w.platforms.length || w.foundAt || w.sourceUrl) ? " has-meta" : "") + '">' + cuNewsRich(w.summary) + "</span>" +
+            '<span class="nv-evidence-meta">' + w.platforms.map(cuPlatformHtml).join("") +
+            (w.foundAt ? "<time>发现于 " + esc(cuFullTime(w.foundAt)) + "</time>" : "") +
+            (w.sourceUrl ? ((w.platforms.length || w.foundAt) ? '<span class="nv-evidence-sep"></span>' : "") +
+              '<a class="nv-source" href="' + esc(w.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc("查看" + d.name + "相关原帖") + '">查看原帖 ↗</a>' : "") +
+            "</span>";
+        } else {
+          evidence += '<span class="nv-fact">暂无详细内容</span>';
+        }
+        evidence += "</div>";
+      }
+      const links = d.evidenceLinks.map(cuEvidenceHtml).join("");
+      const basis = links
+        ? '<span class="nv-risk-proof" role="cell"><span class="nv-proof-text">' + cuNewsRich(d.basis) + "</span>" + links + "</span>"
+        : '<span role="cell">' + cuNewsRich(d.basis) + "</span>";
+      const cls = d.status === "alerted" ? " is-alert" : d.status === "watching" ? " is-sign" + (cu.watch[d.id] ? " expanded" : "") : "";
+      return '<div class="nv-grid nv-row' + cls + '" role="row" data-cu-entry="' + esc(d.id) + '" data-tier="' + d.tier + '">' +
+        '<span class="nv-person" role="cell"><span class="nv-name ' + (d.tier === "focus" ? "nv-name-focus" : "nv-name-other") + '">' +
+        esc(d.name) + gender + "</span>" + badge + '</span><span role="cell">' + cuRich(cuSport(d)) + "</span>" + basis + "</div>" + evidence;
     }
     function cuFiltered() {
-      return cu.roster.filter((d) =>
-        (cu.level === "all" || d.level === cu.level) &&
-        (cu.sport === "all" || d.sport === cu.sport) &&
-        (cu.state === "all" || (cu.state === "active" ? d.state !== "calm" : d.state === cu.state)));
+      return cu.roster.filter((d) => {
+        if (cu.sport !== "all" && d.sport !== cu.sport) return false;
+        if (cu.level === "abnormal") return cuAbnormal(d);
+        return cu.level === "all" || d.tier === cu.level;
+      });
+    }
+    function cuGroupsHtml() {
+      const rows = cuFiltered();
+      if (!rows.length) return '<div class="nv-empty cu-no-results" role="status">' +
+        (cu.roster.length ? "没有符合筛选条件的运动员" : "暂无运动员") + "</div>";
+      return [["abnormal", "异常"], ["focus", "重点关注"], ["other", "其余选手"]].map(([key, title]) => {
+        const items = rows.filter((d) => key === "abnormal" ? cuAbnormal(d) : !cuAbnormal(d) && d.tier === key);
+        if (!items.length) return "";
+        if (key === "abnormal") {
+          return '<section class="nv-group nv-pinned" data-cu-group="abnormal"><div class="nv-grouph">' + cuIcon("down") +
+            '<span class="nv-mark"></span><strong>异常（' + items.length + "）</strong></div>" +
+            items.map(cuAthleteRow).join("") + "</section>";
+        }
+        const open = !!cu.open[key];
+        const sports = new Set(items.map((d) => d.sport).filter(Boolean));
+        return '<section class="nv-group ' + key + '" data-cu-group="' + key + '">' +
+          '<button type="button" class="nv-grouph' + (open ? "" : " closed") + '" data-cu-toggle="' + key + '" aria-expanded="' + String(open) +
+          '" aria-controls="cu-group-' + key + '">' + cuIcon("down").replace("<svg ", '<svg class="' + (open ? "" : "closed") + '" ') +
+          '<span class="nv-mark"></span><strong>' + title + "（" + items.length + "）</strong>" +
+          (key === "other" ? '<span class="nv-end"><span>涉及 ' + sports.size + " 个大项 · 共 " + items.length + ' 人</span><i aria-hidden="true"></i><span class="nv-expand">' +
+            (open ? "收起" : "展开") + "</span></span>" : "") +
+          '</button><div class="nv-groupbody" id="cu-group-' + key + '"' + (open ? "" : " hidden") + ">" +
+          items.map(cuAthleteRow).join("") + "</div></section>";
+      }).join("");
     }
     function cuPeriod(v, prefix) {
       const s = cuText(v).trim();
       return s.startsWith(prefix) ? s.slice(prefix.length).replace(/^[\s:：]+/, "") : s;
     }
+    function cuProgress(nowMs, campaign) {
+      const c = campaign || cuCurrentCampaign() || {};
+      const isChangchun = c.campaignId === "changchun-2027" || (!c.campaignId && !cu.activeId) ||
+        cuText(c.title).includes("长春大冬会") || (!campaign && cu.activeId === "changchun-2027");
+      let nodes = [];
+      if (isChangchun) {
+        nodes = [["2027-01-10", "启动"], ["2027-01-15", "开赛"], ["2027-01-25", "闭幕"], ["2027-01-30", "收官"]]
+          .map(([date, label]) => ({ date: date, label: label }));
+      } else {
+        const year = (cuText(c.title).match(/20\d{2}/) || [beijingDateISO(nowMs).slice(0, 4)])[0];
+        let previous = "";
+        let y = Number(year);
+        for (const m of (Array.isArray(c.milestones) ? c.milestones : [])) {
+          const p = m && cuDateParts(m.date);
+          if (!p) continue;
+          const md = p.month + "-" + p.day;
+          if (!p.year && previous && md < previous) y++;
+          previous = md;
+          nodes.push({ date: (p.year || y) + "-" + md, label: cuText(m.label) });
+        }
+      }
+      const today = beijingDateISO(nowMs);
+      const result = nodes.map((n) => ({ date: n.date.slice(5).replace("-", "."), label: n.label, done: today >= n.date, segment: 0 }));
+      let phase = "未启动";
+      for (let i = 0; i < nodes.length; i++) {
+        const start = Date.parse(nodes[i].date + "T00:00:00+08:00");
+        if (nowMs < start) break;
+        phase = nodes[i].label;
+        if (i < nodes.length - 1) {
+          const end = Date.parse(nodes[i + 1].date + "T00:00:00+08:00");
+          result[i].segment = end > start ? Math.max(0, Math.min(1, (nowMs - start) / (end - start))) : 1;
+        }
+      }
+      return { phase: phase, nodes: result };
+    }
+    function cuUpdateProgress() {
+      const timeline = document.querySelector("#cu-special .nv-timeline");
+      if (!timeline || !cuAuthorized()) return;
+      const p = cuProgress(Date.now());
+      timeline.dataset.phase = p.phase;
+      timeline.querySelectorAll(".nv-node").forEach((el, i) => {
+        if (!p.nodes[i]) return;
+        el.classList.toggle("done", p.nodes[i].done);
+        el.style.setProperty("--seg", (p.nodes[i].segment * 100).toFixed(2) + "%");
+      });
+    }
     function cuOverview() {
       const c = cuCurrentCampaign() || {};
-      const fallback = !cu.activeId || cuText(c.title).includes("长春大冬会");
+      const fallback = !cu.activeId || cu.activeId === "changchun-2027" || cuText(c.title).includes("长春大冬会");
       const title = cuText(c.title) || "2027 长春大冬会 · 涉运动员防网暴专项";
-      const year = (title.match(/20\d{2}/) || [new Date().getFullYear().toString()])[0];
-      const today = beijingDateISO(Date.now());
-      let milestones = Array.isArray(c.milestones) && c.milestones.length ? c.milestones.filter((m) => m && typeof m === "object") : [];
-      if (!milestones.length && fallback) {
-        milestones = [["2027-01-10", "启动"], ["2027-01-15", "开赛"], ["2027-01-25", "闭幕"], ["2027-01-30", "收官"]]
-          .map(([date, label]) => ({ date: date, label: label, state: "" }));
-      }
       const period = cuPeriod(c.periodText, "专项周期") || (fallback ? "2027.01.10 – 01.30" : "");
       const games = cuPeriod(c.gamesPeriodText, "赛期") || (fallback ? "01.15 – 01.25" : "");
-      const reached = milestones.map((m) => {
-        const state = cuText(m.state).toLowerCase();
-        if (["done", "completed", "complete", "current", "active", "已完成", "进行中", "已启动"].includes(state)) return true;
-        if (["pending", "future", "upcoming", "todo", "waiting", "未开始", "待开始"].includes(state)) return false;
-        const p = cuDateParts(m.date);
-        return p ? (p.year || year) + "-" + p.month + "-" + p.day <= today : false;
-      });
-      const timeline = milestones.map((m, i) => {
-        const date = cuShortDate(m.date);
-        const label = cuText(m.label);
-        return '<div class="cu-node' + (reached[i] ? " done" : "") + '"><span class="cu-dot"></span><span>' +
-          esc(date && label.startsWith(date) ? label : date + " " + label) + "</span></div>";
-      }).join("");
-      const signs = cu.roster.filter((d) => d.state === "sign").length;
-      const alerts = cu.roster.filter((d) => d.state === "alert").length;
-      return '<section class="cu-top" aria-label="专项概况"><div><h1 class="cu-title">' + cuRich(title) + '</h1><div class="cu-period">' +
+      const p = cuProgress(Date.now(), c);
+      const timeline = p.nodes.map((n) => '<div class="nv-node' + (n.done ? " done" : "") + '" style="--seg:' +
+        (n.segment * 100).toFixed(2) + '%"><span class="nv-dot"></span><span>' + esc(n.date + " " + n.label) + "</span></div>").join("");
+      return '<section class="nv-overview" aria-label="专项概况"><div><h1>' + cuRich(title) + '</h1><div class="nv-period">' +
         (period ? "<span>专项周期 " + esc(period) + "</span>" : "") +
-        (period && games ? "<i>·</i>" : "") +
+        (period && games ? "<span>·</span>" : "") +
         (games ? "<span>赛期 " + esc(games) + "</span>" : "") +
-        '</div></div><div class="cu-timeline" aria-label="专项时间节点"><div class="cu-track"></div>' + timeline + "</div>" +
-        '<div class="cu-stats"><div class="cu-stat"><span>清单人数</span><b data-cu-stat="total">' + cu.roster.length + '<small>人</small></b></div>' +
-        '<div class="cu-stat amber"><span>出现苗头</span><b data-cu-stat="sign">' + signs + "</b></div>" +
-        '<div class="cu-stat red"><span>已转预警</span><b data-cu-stat="alert">' + alerts + "</b></div></div></section>";
+        '</div></div><div class="nv-timeline" aria-label="专项时间节点" data-phase="' + esc(p.phase) + '"' +
+        (p.nodes.length !== 4 && p.nodes.length ? ' style="grid-template-columns:repeat(' + p.nodes.length + ',minmax(0,1fr))"' : "") + ">" + timeline + "</div>" +
+        '<div class="nv-stats"><div class="nv-stat' + (cu.events.length ? " alert" : "") + '"><span>专项事件</span><b data-cu-stat="events">' + cu.events.length +
+        '</b></div><div class="nv-stat"><span>防网暴清单</span><b data-cu-stat="total">' + cu.roster.length + "</b></div></div></section>";
     }
-    function cuGroupsHtml() {
-      const rows = cuFiltered();
-      if (!rows.length) return '<div class="cu-empty cu-list" role="status">没有符合筛选条件的运动员</div>';
-      return [["high", "高风险 · 重点盯防"], ["mid", "中风险 · 常规关注"], ["low", "低风险 · 底账备查"]].map(([level, title]) => {
-        const items = rows.filter((d) => d.level === level);
-        if (!items.length) return "";
-        const open = cu.open[level];
-        let summary = "";
-        if (level === "low") {
-          const sports = new Set(items.map((d) => d.sport).filter(Boolean));
-          const first = items[0].id, last = items[items.length - 1].id;
-          summary = '<span class="cu-summary">涉及 ' + sports.size + " 个大项 · " + esc(first) +
-            (first !== last ? " 至 " + esc(last) : "") + "</span>";
-        }
-        return '<section class="cu-list cu-group ' + level + '" data-cu-group="' + level + '">' +
-          '<button type="button" class="cu-gh" data-cu-toggle="' + level + '" aria-expanded="' + String(open) + '" aria-controls="cu-group-' + level + '">' +
-          cuIcon("down") + '<span class="cu-mark"></span><strong>' + title + "（" + items.length + '）</strong>' +
-          '<span class="cu-gh-end">' + summary + '<span class="cu-toggle">' + (open ? "收起" : "展开名单") + "</span></span></button>" +
-          '<div class="cu-gbody" id="cu-group-' + level + '"' + (open ? "" : " hidden") + ">" +
-          (level === "high" ? items.map(cuDetailed).join("") : cuTable(items)) + "</div></section>";
-      }).join("");
+    function cuStageHtml(stage) {
+      return stage ? '<span class="stg ' + (stage === "已开盒" ? "st-dox" : "st-mob") + '">' + esc(stage) + "</span>" : "";
+    }
+    function cuAthletesHtml(e) {
+      return e.athletes.map((a) => '<span class="nv-athlete">' + esc(a.name) +
+        (a.sport ? "（" + esc(a.sport) + "）" : "") + "</span>").join("");
+    }
+    function cuEventsHtml() {
+      const cards = cu.events.map((e) => '<article class="a-row" data-cu-card="' + esc(e.id) + '"><div class="l"><span class="wid">' + esc(e.id) + "</span>" +
+        cuStageHtml(e.stage) + '</div><div class="m"><div class="t"><button type="button" class="nv-event-title" data-cu-event="' + esc(e.id) + '">' +
+        cuNewsRich(e.title) + "</button>" + cuAthletesHtml(e) + '</div><div class="j"><span>' + cuNewsRich(e.lead || e.summary) + "</span>" +
+        '<button type="button" class="nv-detail" data-cu-event="' + esc(e.id) + '">查看详情与预警简报 ›</button></div></div>' +
+        '<div class="r"><div class="pcaps">' + e.platforms.map((p) => '<span class="pcap">' + cuPlatformHtml(p) + "</span>").join("") + "</div>" +
+        (e.updatedAt ? '<span class="tm">更新于 ' + esc(cuFullTime(e.updatedAt)) + "</span>" : "") + "</div></article>").join("");
+      return '<section class="nv-section nv-events"><div class="nv-sh"><h2>专项预警事件<span class="nv-count' + (cu.events.length ? " alert" : "") + '">' +
+        cu.events.length + "</span></h2></div>" +
+        (cu.events.length ? '<div class="a-ledger nv-ledger">' + cards + "</div>" : '<div class="nv-empty">暂无专项预警事件</div>') + "</section>";
+    }
+    function cuDialogHtml(e) {
+      const timeline = e.timeline.length ? '<ol class="nv-diff">' + e.timeline.map((n) =>
+        '<li><div class="nv-diff-meta">' + (n.time ? "<time>" + esc(cuFullTime(n.time)) + "</time>" : "") +
+        (n.platform ? cuPlatformHtml(n.platform) : "") + (n.tag ? '<span class="nv-diff-tag">' + cuNewsRich(n.tag) + "</span>" : "") +
+        "</div>" + (n.detail ? "<p>" + cuNewsRich(n.detail) + "</p>" : "") +
+        (n.links.length ? '<div class="nv-diff-links">' + n.links.map(cuEvidenceHtml).join("") + "</div>" : "") + "</li>").join("") + "</ol>" :
+        "<p>暂无时间线</p>";
+      const samples = e.samples.length ? "<h3>开盒样本</h3>" + '<div class="nv-samples">' + e.samples.map((s) =>
+        '<p>' + (s.platform ? cuPlatformHtml(s.platform) + " " : "") + cuNewsRich(s.detail) +
+        (s.time ? " <time>" + esc(cuFullTime(s.time)) + "</time>" : "") +
+        (s.url ? ' <a class="nv-source" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>' : "") + "</p>").join("") + "</div>" : "";
+      return '<div class="nv-dialog-top"><span><b class="wid">' + esc(e.id) + "</b> · " + esc(cuShortName(cuCurrentCampaign())) +
+        '</span><button type="button" data-cu-close autofocus>关闭</button></div>' +
+        '<h2 id="cu-dialog-title">' + cuNewsRich(e.title) + '</h2><div class="nv-dialog-meta">' + cuStageHtml(e.stage) + cuAthletesHtml(e) +
+        e.platforms.map((p) => '<span class="pcap">' + cuPlatformHtml(p) + "</span>").join("") +
+        (e.updatedAt ? "<span>更新于 " + esc(cuFullTime(e.updatedAt)) + "</span>" : "") + "</div>" +
+        '<h3>事件简述</h3><p class="nv-dialog-summary">' + cuNewsRich(e.summary || e.lead) + "</p>" +
+        "<h3>扩散时间线</h3>" + timeline + samples +
+        '<div class="nv-brief-head"><h3>预警简报</h3>' +
+        (e.brief ? '<button type="button" data-cu-copy>复制预警简报</button>' : "") + "</div>" +
+        (e.brief ? '<div class="nv-brief">' + cuNewsRich(e.brief) + "</div>" : "<p>暂无预警简报</p>") +
+        '<p class="nv-copy-status" role="status" aria-live="polite"></p>';
+    }
+    function cuShowDialog(e) {
+      if (!cuAuthorized() || !e || !cuIsSpecial()) return;
+      const host = document.getElementById("cu-special");
+      if (!host) return;
+      let dialog = document.getElementById("cu-dialog");
+      if (!dialog) {
+        dialog = document.createElement("dialog");
+        dialog.id = "cu-dialog";
+        dialog.className = "nv-dialog";
+        dialog.setAttribute("aria-labelledby", "cu-dialog-title");
+        host.appendChild(dialog);
+        dialog.addEventListener("cancel", (ev) => { ev.preventDefault(); cuCloseDialog(); });
+      }
+      cu.detail = e.id;
+      dialog.innerHTML = cuDialogHtml(e);
+      if (!dialog.open) dialog.showModal();
+      cuAlign();
+    }
+    function cuCloseDialog() {
+      const id = cu.detail;
+      cu.detail = "";
+      const dialog = document.getElementById("cu-dialog");
+      if (dialog) {
+        if (dialog.open) dialog.close();
+        dialog.remove();
+      }
+      if (!cuAuthorized()) return;
+      let target = cu.detailTrigger;
+      if (!target || !target.isConnected) {
+        target = Array.from(document.querySelectorAll("#cu-special [data-cu-event]")).find((el) => el.getAttribute("data-cu-event") === id);
+      }
+      cu.detailTrigger = null;
+      if (target && target.isConnected) target.focus({ preventScroll: true });
+    }
+    async function cuCopyBrief(button) {
+      if (!cuAuthorized()) return;
+      const e = cu.events.find((x) => x.id === cu.detail);
+      if (!e || !e.brief) return;
+      const dialog = button.closest("dialog");
+      const text = e.brief;
+      const fallback = () => {
+        if (!cuAuthorized() || !dialog || !dialog.isConnected) throw new Error("closed");
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0";
+        dialog.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } finally { ta.remove(); button.focus({ preventScroll: true }); }
+        if (!ok) throw new Error("copy failed");
+      };
+      try {
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) throw new Error("clipboard unavailable");
+          await navigator.clipboard.writeText(text);
+        } catch (err) { fallback(); }
+        if (!button.isConnected) return;
+        button.textContent = "已复制";
+        const status = dialog.querySelector(".nv-copy-status");
+        if (status) status.textContent = "已复制预警简报";
+      } catch (err) {
+        if (!button.isConnected) return;
+        const status = dialog.querySelector(".nv-copy-status");
+        if (status) status.textContent = "复制失败，请选中简报后手动复制";
+      }
     }
     function cuBodyHtml() {
       const uid = cuUser();
@@ -10547,15 +11051,20 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
       }
       if (cu.phase === "loading" || cu.phase === "idle") return '<div class="cu-empty cu-statebox" role="status">正在加载…</div>';
       if (cu.phase === "error") return '<div class="cu-empty cu-statebox" role="status"><span>专项清单加载失败</span><button type="button" class="sg-retry" data-cu-retry>重新加载</button></div>';
-      if (!cu.roster.length) return '<div class="cu-empty cu-statebox" role="status">专项清单待录入，审定后自动同步</div>';
-      const count = (key, value) => cu.roster.filter((d) => d[key] === value).length;
-      const filters = [["all", "全部", cu.roster.length], ["high", "高风险", count("level", "high")], ["mid", "中风险", count("level", "mid")], ["low", "低风险", count("level", "low")]]
-        .map(([k, t, n]) => '<button type="button" class="cu-f' + (cu.level === k ? " active" : "") + '" data-cu-level="' + k + '" aria-pressed="' + String(cu.level === k) + '">' + t + "（" + n + "）</button>").join("");
+      if (!cu.roster.length && !cu.events.length) return '<div class="cu-empty cu-statebox" role="status">专项清单待录入，审定后自动同步</div>';
+      const filters = [["all", "全部"], ["focus", "重点关注"], ["other", "其余选手"], ["abnormal", "仅看异常"]]
+        .map(([k, t]) => (k === "abnormal" ? '<span class="nv-sep" aria-hidden="true"></span>' : "") +
+          '<button type="button"' + (cu.level === k ? ' class="active"' : "") + ' data-cu-level="' + k + '" aria-pressed="' + String(cu.level === k) + '">' + t + "</button>").join("");
       const sports = Array.from(new Set(cu.roster.map((d) => d.sport).filter(Boolean)));
-      return cuOverview() + '<section class="cu-filter" aria-label="清单筛选"><div class="cu-fg"><span class="cu-flabel">风险级别</span>' + filters + '</div><div class="cu-fg">' +
-        cuSelect("按盯防状态筛选", "state", [["all", "全部状态"], ["active", "仅看苗头及预警"], ["sign", "出现苗头（" + count("state", "sign") + "）"], ["alert", "已转预警（" + count("state", "alert") + "）"], ["calm", "平静盯防（" + count("state", "calm") + "）"]]) +
-        cuSelect("按项目筛选", "sport", [["all", "全部项目"]].concat(sports.map((s) => [s, s + "（" + count("sport", s) + "）"]))) +
-        '</div></section><div id="cu-groups">' + cuGroupsHtml() + "</div>";
+      const select = '<label class="nv-select"><select aria-label="按项目筛选" data-cu-filter="sport"><option value="all">全部项目</option>' +
+        sports.map((s) => '<option value="' + esc(s) + '"' + (cu.sport === s ? " selected" : "") + ">" + esc(s) + "</option>").join("") +
+        "</select>" + cuIcon("down") + "</label>";
+      return '<div class="nv2">' + cuOverview() + cuEventsHtml() +
+        '<section class="nv-section nv-roster"><div class="nv-sh"><h2>涉运动员防网暴清单<span class="nv-count">' + cu.roster.length +
+        ' 人</span></h2><div class="nv-filters" role="group" aria-label="清单筛选">' + filters + select + "</div></div>" +
+        '<div class="nv-table' + (cu.roster.some(cuAbnormal) ? " has-abnormal" : "") + '" role="table" aria-label="涉运动员防网暴清单">' +
+        '<div class="nv-grid nv-head" role="row"><span role="columnheader">运动员</span><span role="columnheader">项目</span><span role="columnheader">关注依据</span></div>' +
+        '<div id="cu-groups">' + cuGroupsHtml() + "</div></div></section></div>";
     }
     function cuAlign() {
       if (typeof window !== "undefined" && window.__alignPlatformMarks) window.__alignPlatformMarks();
@@ -10564,10 +11073,13 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
     function cuPaint() {
       const main = document.querySelector("main.cu-main");
       if (!main || !cuIsSpecial()) return;
+      const previousDialog = document.getElementById("cu-dialog");
+      const dialogScroll = previousDialog ? previousDialog.scrollTop : 0;
+      if (previousDialog && previousDialog.open) previousDialog.close();
       const active = document.activeElement;
       let focusSelector = "";
       if (active && main.contains(active)) {
-        for (const attr of ["data-cu-filter", "data-cu-level", "data-cu-toggle", "data-cu-view", "data-cu-menu"]) {
+        for (const attr of ["data-cu-filter", "data-cu-level", "data-cu-toggle", "data-cu-view", "data-cu-menu", "data-cu-watch"]) {
           if (active.hasAttribute(attr)) {
             focusSelector = "[" + attr + '="' + String(active.getAttribute(attr)).replace(/"/g, "") + '"]';
             break;
@@ -10575,6 +11087,14 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
         }
       }
       main.innerHTML = cuTabsHtml(true) + '<div id="cu-special">' + cuBodyHtml() + "</div>";
+      if (cu.detail && cuAuthorized()) {
+        const ev = cu.events.find((e) => e.id === cu.detail);
+        if (ev) {
+          cuShowDialog(ev);
+          const dialog = document.getElementById("cu-dialog");
+          if (dialog) dialog.scrollTop = dialogScroll;
+        } else cu.detail = "";
+      }
       if (focusSelector) {
         const target = main.querySelector(focusSelector);
         if (target) target.focus({ preventScroll: true });
@@ -10587,6 +11107,7 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
         if (!cuIsSpecial() || !cuUser() || !document.querySelector("main.cu-main")) {
           clearInterval(cu.timer); cu.timer = null; return;
         }
+        cuUpdateProgress();
         if (cu.phase !== "unauthorized" && !(typeof document.hidden !== "undefined" && document.hidden)) {
           cuLoad(cu.activeId || "", true);
         }
@@ -10722,8 +11243,11 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
         if (id !== cu.activeId) {
           cu.activeId = id;
           cu.roster = [];
+          cu.events = [];
+          cu.watch = {};
+          cu.detail = "";
           cu.level = "all"; cu.state = "all"; cu.sport = "all";
-          cu.open = { high: true, mid: true, low: false };
+          cu.open = { abnormal: true, focus: true, other: false };
           cu.phase = "loading";
           cuLoad(id);
         } else if (!cuIsSpecial() || cu.phase === "idle") {
@@ -10752,10 +11276,26 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
         else { cuReset(); cuPaint(); }
         return;
       }
+      if (t.closest("#cu-dialog")) {
+        const dialog = document.getElementById("cu-dialog");
+        if (t.closest("[data-cu-close]")) { cuCloseDialog(); return; }
+        if (t === dialog) {
+          const r = dialog.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cuCloseDialog();
+          return;
+        }
+        const copy = t.closest("[data-cu-copy]");
+        if (copy) { cuCopyBrief(copy); return; }
+        return;
+      }
       const level = t.closest("[data-cu-level]");
       const toggle = t.closest("[data-cu-toggle]");
-      if ((level || toggle) && (!cuUser() || cu.uid !== cuUser())) {
-        cuReset(); cuPaint(); return;
+      const watch = t.closest("[data-cu-watch]");
+      const event = t.closest("[data-cu-event]");
+      const card = t.closest("[data-cu-card]");
+      if (!level && !toggle && !watch && !event && !card) return;
+      if (!cuAuthorized()) {
+        e.preventDefault(); cuReset(); cuPaint(); return;
       }
       if (level) {
         cu.level = level.getAttribute("data-cu-level");
@@ -10765,28 +11305,48 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
       if (toggle) {
         const key = toggle.getAttribute("data-cu-toggle");
         cu.open[key] = !cu.open[key];
-        const group = toggle.closest(".cu-group");
-        const body = group && group.querySelector(".cu-gbody");
-        toggle.setAttribute("aria-expanded", String(cu.open[key]));
-        if (body) body.hidden = !cu.open[key];
-        const label = toggle.querySelector(".cu-toggle");
-        if (label) label.textContent = cu.open[key] ? "收起" : "展开名单";
+        const open = cu.open[key];
+        const group = toggle.closest(".nv-group");
+        const body = group && group.querySelector(".nv-groupbody");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.classList.toggle("closed", !open);
+        const svg = toggle.querySelector("svg");
+        if (svg) svg.classList.toggle("closed", !open);
+        if (body) body.hidden = !open;
+        const label = toggle.querySelector(".nv-expand");
+        if (label) label.textContent = open ? "收起" : "展开";
         cuAlign();
         return;
       }
-      const event = t.closest("[data-cu-event]");
-      if (event) {
-        if (!cuUser()) { e.preventDefault(); cuReset(); cuPaint(); return; }
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
-        cu.returnEvent = event.getAttribute("data-cu-event") || "";
-        cu.returnScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      if (watch) {
+        const d = cu.roster[Number(watch.getAttribute("data-cu-watch"))];
+        if (!d || d.status !== "watching") return;
+        const open = !cu.watch[d.id];
+        cu.watch[d.id] = open;
+        const panel = document.getElementById(watch.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !open;
+        watch.setAttribute("aria-expanded", String(open));
+        const arrow = watch.querySelector("span");
+        if (arrow) arrow.textContent = open ? "▴" : "▾";
+        const row = watch.closest(".nv-row");
+        if (row) row.classList.toggle("expanded", open);
+        cuAlign();
+        return;
+      }
+      if (event || card) {
+        if (!event && t.closest("a, button")) return;
+        if (!event && window.getSelection && String(window.getSelection()).trim()) return;
         e.preventDefault();
-        location.hash = "storm-eye/" + encodeURIComponent(cu.returnEvent);
+        const id = event ? event.getAttribute("data-cu-event") : card.getAttribute("data-cu-card");
+        const ev = cu.events.find((x) => x.id === id);
+        if (!ev) return;
+        cu.detailTrigger = event || card.querySelector("[data-cu-event]");
+        cuShowDialog(ev);
       }
     });
     function cuApplyFilters() {
       const filtered = cu.level !== "all" || cu.state !== "all" || cu.sport !== "all";
-      cu.open = { high: true, mid: true, low: filtered };
+      cu.open = { abnormal: true, focus: true, other: filtered };
       const main = document.querySelector("main.cu-main");
       if (!main) return;
       main.querySelectorAll("[data-cu-level]").forEach((b) => {
@@ -10802,10 +11362,24 @@ main.cu-main.plan-b .cu-toggle{white-space:nowrap}
       const t = e.target;
       if (!t || typeof t.getAttribute !== "function") return;
       const key = t.getAttribute("data-cu-filter");
-      if (key !== "state" && key !== "sport") return;
+      if (key !== "sport") return;
       if (!cuUser() || cu.uid !== cuUser()) { cuReset(); cuPaint(); return; }
       cu[key] = t.value;
       cuApplyFilters();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && cuIsSpecial()) cuUpdateProgress();
+    });
+    if (typeof window.addEventListener === "function") window.addEventListener("hashchange", function () {
+      if (!cuIsSpecial()) {
+        cu.detail = "";
+        cu.detailTrigger = null;
+        const dialog = document.getElementById("cu-dialog");
+        if (dialog) {
+          if (dialog.open) dialog.close();
+          dialog.remove();
+        }
+      }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && cu.menu) {

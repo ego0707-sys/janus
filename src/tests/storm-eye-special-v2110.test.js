@@ -12,35 +12,51 @@ const ROOT = path.join(__dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const SHOTS = process.env.STORM_SPECIAL_SCREENSHOTS || "";
 
-function fixture() {
-  const high = [
-    ["短道速滑", "女子 1500 米", ["微博", "抖音", "小红书", "X"]],
-    ["花样滑冰", "男子单人滑", ["微博", "哔哩哔哩", "小红书"]],
-    ["自由式滑雪", "女子空中技巧", ["抖音", "微博", "小红书"]],
-    ["冰球", "男子冰球", ["哔哩哔哩", "微博", "X"]],
-    ["单板滑雪", "男子坡面障碍技巧", ["抖音", "小红书", "X"]],
+function eventFixture() {
+  return [
+    {
+      campaignId: "changchun-2027", eventId: "CU-01", order: 1, stage: "围攻起势",
+      title: "测试专项事件一", athleteName: "测试选手01", athleteSport: "短道速滑",
+      summary: "测试事件简述：评论区出现集中辱骂。",
+      platforms: ["微博", "抖音", "小红书"], updatedAt: "2027-01-16 20:30",
+      alertBrief: "测试预警简报一\n第二行内容",
+      timeline: [{ time: "2027-01-16 19:10", platform: "微博", detail: "测试时间线内容一",
+        links: [{ platform: "微博", label: "微博原帖", url: "https://weibo.com/test/1" }] }],
+      samples: []
+    },
+    {
+      campaignId: "changchun-2027", eventId: "CU-02", order: 2, stage: "已开盒",
+      title: "测试专项事件二", athleteName: "测试选手23", athleteSport: "冰壶",
+      summary: "测试事件简述二", platforms: ["抖音"], updatedAt: "2027-01-16 21:30",
+      alertBrief: "测试预警简报二",
+      timeline: [{ time: "2027-01-16 21:00", platform: "抖音", detail: "测试时间线内容二", links: [] }],
+      samples: [{ platform: "抖音", detail: "测试脱敏样本", url: "https://www.douyin.com/test/2" }]
+    }
   ];
+}
+
+function fixture() {
   const sports = ["短道速滑", "花样滑冰", "自由式滑雪", "冰球", "单板滑雪", "冰壶", "速度滑冰"];
-  const roster = Array.from({ length: 24 }, (_, i) => {
-    const h = high[i];
-    return {
-      campaignId: "changchun-2027",
-      code: "CU-" + String(i + 1).padStart(2, "0"),
-      order: i,
-      name: "测试选手" + String(i + 1).padStart(2, "0"),
-      sport: h ? h[0] : sports[i % sports.length],
-      discipline: h ? h[1] : "测试分项",
-      riskLevel: i < 5 ? "high" : i < 13 ? "medium" : "low",
-      status: i === 0 ? "alerted" : i === 1 ? "watching" : "calm",
-      triggers: "测试敏感内容 " + (i + 1) + "：关注比赛评论区讨论",
-      responsePlan: "测试预案 " + (i + 1) + "：赛后巡查相关评论",
-      progressNote: i === 1 ? "测试核查进展：已提高巡查频次" : "",
-      platforms: h ? h[2] : ["微博", "抖音", "哔哩哔哩"].slice(0, 2 + (i % 2)),
-      linkedEventId: i === 0 ? "WB-014" : "",
-      linkedEventTitle: "",
-      lastCheckedAt: "2027-01-12 14:30",
-    };
-  });
+  const roster = Array.from({ length: 24 }, (_, i) => ({
+    campaignId: "changchun-2027",
+    code: "ENTRY-" + String(i + 1).padStart(2, "0"),
+    order: i,
+    name: "测试选手" + String(i + 1).padStart(2, "0"),
+    gender: i % 2 === 0 ? "女" : "男",
+    sport: i === 22 ? "冰壶" : sports[i % sports.length],
+    discipline: i % 3 === 0 ? "男子" : i % 3 === 1 ? "女子团体" : "测试分项",
+    tier: i < 9 ? "focus" : "other",
+    basis: "测试关注依据 " + (i + 1),
+    evidenceLinks: [],
+    status: "normal",
+    watchNote: null,
+    linkedEventId: "",
+    lastCheckedAt: "2027-01-12 14:30",
+  }));
+  roster[2].evidenceLinks = [
+    { site: "凤凰网", label: "测试证据报道一", url: "https://example.com/news/1" },
+    { site: "腾讯新闻", label: "测试证据报道二", url: "https://example.com/news/2" },
+  ];
   return {
     ok: true,
     activeCampaignId: "changchun-2027",
@@ -52,25 +68,40 @@ function fixture() {
       active: true,
       order: 0,
       milestones: [
-        { date: "2027-01-10", label: "启动", state: "done" },
-        { date: "2027-01-15", label: "开赛", state: "pending" },
-        { date: "2027-01-25", label: "闭幕", state: "pending" },
-        { date: "2027-01-30", label: "收官", state: "pending" },
+        { date: "01.10", label: "启动", state: "upcoming" },
+        { date: "01.15", label: "开赛", state: "upcoming" },
+        { date: "01.25", label: "闭幕", state: "upcoming" },
+        { date: "01.30", label: "收官", state: "upcoming" },
       ],
     }],
+    events: [],
     roster,
   };
 }
 
-test("v2.11.0 public files contain no static athlete roster", () => {
+test("v2.11.1 public files contain no static athlete roster or special events", () => {
+  // Store fingerprints so regression checks do not publish protected roster text.
+  const crypto = require("node:crypto");
+  const protectedFingerprints = new Set(["9f42e37d8a3117595d23", "24351df8e13e040cdc48", "f75e29c9b98870c68388", "239fddac557bb7a711be", "d55837e2fac8fc893a7b", "a56eed60f07e7216fd8d", "acfb2c6aa1c631f85351", "a82988aeaf693d45e41c", "336e5c5b162d54dec06b", "b71b26bb2c02e140f47e", "bef44f3814f40a518161", "268b4717ac8333947d97", "d99467ec9a2bc87b03ef", "e3d7f95a425e576a50fa", "5c8bf8e89a81d2dd319d", "3a9b881037ee6a5982e4", "87611feb52c4b24e510e", "3f0f95da7a3e84adecc8", "beb878b487519f76a228", "f12998d5749ccfe94a03", "5aee34fcac87f4ef3891"]);
+  const lengths = {"卯": [3], "吕": [3], "宋": [3], "张": [3], "普": [4], "朱": [3], "杨": [3], "格": [4], "次": [4], "江": [4], "玉": [4], "索": [4], "董": [3], "蔡": [3], "贡": [4], "陈": [3], "韩": [2]};
   for (const file of ["index.html", "src/template.html", "src/storm-eye.json"]) {
     const text = read(file);
     const f = fixture();
     for (const token of [
-      "CU-01", "测试选手01", "测试敏感内容", "过往国际赛判罚片段", "评分争议与选手间比较",
-      "家长身份证号", ...f.roster.map((r) => r.name),
+      "CU-01", "测试选手01", "测试关注依据", "测试专项事件", "测试事件简述", "测试预警简报",
+      ...f.roster.map((r) => r.name),
     ]) assert.equal(text.includes(token), false, file + " contains " + token);
-    assert.equal(/"(?:riskLevel|triggers|responsePlan|linkedEventId)"\s*:/.test(text), false, file + " contains roster fields");
+    for (const ch of "卯吕宋张普朱杨格次江玉索董蔡贡陈韩") {
+      let pos = text.indexOf(ch);
+      while (pos !== -1) {
+        for (const len of lengths[ch] || []) {
+          const hash = crypto.createHash("sha256").update(text.slice(pos, pos + len)).digest("hex").slice(0, 20);
+          assert.equal(protectedFingerprints.has(hash), false, file + " contains protected roster data");
+        }
+        pos = text.indexOf(ch, pos + 1);
+      }
+    }
+    assert.equal(/"(?:riskLevel|triggers|responsePlan|linkedEventId|tier|basis|watchNote|eventId)"\s*:/.test(text), false, file + " contains roster fields");
   }
   const html = read("src/template.html");
   const start = html.indexOf("// ===== 风暴眼专项保障 START =====");
@@ -78,10 +109,46 @@ test("v2.11.0 public files contain no static athlete roster", () => {
   assert.ok(start >= 0 && end > start);
   const moduleText = html.slice(start, end);
   assert.equal(/localStorage\s*\./.test(moduleText), false, "protected roster must stay in memory");
-  assert.equal(/[陈林张周韩赵许沈杨刘孙吴郑王]某某/.test(moduleText), false);
+  const banned = ["平静盯防", "底账备查", "易引战点", "处置预案", "盯防平台", "高风险", "中风险", "低风险"];
+  for (const word of banned) assert.equal(moduleText.includes(word), false, "special view contains " + word);
   const storm = JSON.parse(read("src/storm-eye.json"));
   assert.equal("roster" in storm, false);
   assert.equal("campaigns" in storm, false);
+});
+
+test("v2.11.1 progress follows Beijing date boundaries", async () => {
+  const html = read("src/template.html");
+  const vm = require("node:vm");
+  const a = html.indexOf("    function cuProgress(nowMs, campaign)");
+  const b = html.indexOf("    function cuUpdateProgress()");
+  const c = html.indexOf("    function beijingDateISO(ms)");
+  const d = html.indexOf("    function beijingTodayISO()");
+  assert.ok(a >= 0 && b > a && c >= 0 && d > c);
+  const ctx = { Intl, Date, cu: { activeId: "changchun-2027" }, cuCurrentCampaign: () => null, cuText: (v) => v == null ? "" : String(v) };
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(c, d) + html.slice(a, b), ctx);
+  const cases = [
+    ["2026-12-30T12:00:00+08:00", "未启动", [0,0,0,0]],
+    ["2027-01-09T23:59:59+08:00", "未启动", [0,0,0,0]],
+    ["2027-01-10T00:00:00+08:00", "启动", [1,0,0,0]],
+    ["2027-01-14T23:59:59+08:00", "启动", [1,0,0,0]],
+    ["2027-01-15T00:00:00+08:00", "开赛", [1,1,0,0]],
+    ["2027-01-20T00:00:00+08:00", "开赛", [1,1,0,0]],
+    ["2027-01-24T23:59:59+08:00", "开赛", [1,1,0,0]],
+    ["2027-01-25T00:00:00+08:00", "闭幕", [1,1,1,0]],
+    ["2027-01-29T23:59:59+08:00", "闭幕", [1,1,1,0]],
+    ["2027-01-30T00:00:00+08:00", "收官", [1,1,1,1]],
+    ["2027-02-02T00:00:00+08:00", "收官", [1,1,1,1]],
+  ];
+  for (const [time, phase, done] of cases) {
+    const p = ctx.cuProgress(Date.parse(time), { campaignId: "changchun-2027", milestones: [] });
+    assert.equal(p.phase, phase, time);
+    assert.deepEqual(Array.from(p.nodes, (n) => Number(n.done)), done, time);
+  }
+  const mid = ctx.cuProgress(Date.parse("2027-01-20T00:00:00+08:00"), { campaignId: "changchun-2027" });
+  assert.deepEqual(Array.from(mid.nodes.slice(0, 3), (n) => n.segment), [1, .5, 0]);
+  const end = ctx.cuProgress(Date.parse("2027-01-30T00:00:00+08:00"), { campaignId: "changchun-2027" });
+  assert.deepEqual(Array.from(end.nodes.slice(0, 3), (n) => n.segment), [1,1,1]);
 });
 
 async function loadPlaywright() {
@@ -103,7 +170,7 @@ async function loadPlaywright() {
   throw new Error("Playwright is required for storm-eye special browser tests");
 }
 
-test("v2.11.0 storm-eye special: authentication, rendering, filters and navigation", { timeout: 120000 }, async (t) => {
+test("v2.11.1 storm-eye special: authentication, rendering, filters and navigation", { timeout: 120000 }, async (t) => {
   const pw = await loadPlaywright();
   const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff" };
   const server = http.createServer((req, res) => {
@@ -154,7 +221,7 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
                 const result = structuredClone(m.data);
                 if (payload.campaignId && payload.campaignId !== result.activeCampaignId) {
                   result.activeCampaignId = payload.campaignId;
-                  result.roster = [];
+                  result.roster = []; result.events = [];
                 }
                 return { result };
               }
@@ -233,7 +300,7 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
           if (!r.width || !r.height) continue;
           if (r.left < -1 || r.right > width + 1) out.push("outside viewport: " + (el.className.baseVal ?? el.className) + " " + Math.round(r.left) + ".." + Math.round(r.right));
         }
-        for (const row of main.querySelectorAll("[data-cu-entry], .cu-top, .cu-filter, .cu-gh")) {
+        for (const row of main.querySelectorAll("[data-cu-entry], .nv-overview, .nv-sh, .nv-grouph, [data-cu-card], .nv-evidence")) {
           if (!row.getClientRects().length) continue;
           const children = [...row.children].filter((c) => c.getClientRects().length && getComputedStyle(c).display !== "none");
           for (const c of children) {
@@ -258,8 +325,26 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
       await page.screenshot({ path: path.join(SHOTS, name + ".png"), fullPage: true });
     }
 
+    async function reloadMock(page) {
+      await page.evaluate(async () => { await cuLoad(cu.activeId, true); });
+    }
+    async function enableEvents(page) {
+      await page.evaluate((events) => {
+        const m = window.__mock.data;
+        m.events = events;
+        m.roster[0].status = "alerted";
+        m.roster[0].linkedEventId = "CU-01";
+        Object.assign(m.roster[1], { status: "watching", discipline: "", gender: "男",
+          watchNote: { summary: "测试苗头：评论区出现针对该选手的辱骂。", platform: "微博",
+            foundAt: "2027-01-16 19:10", sourceUrl: "https://weibo.com/test/watch" } });
+        m.roster[22].status = "alerted";
+        m.roster[22].linkedEventId = "CU-02";
+      }, eventFixture());
+      await reloadMock(page);
+    }
+
     for (const width of [1440, 390, 320]) {
-      await t.test(width + "px guest, empty and populated states", async () => {
+      await t.test(width + "px guest, empty, roster, events and interactions", async () => {
         const { ctx, page, errors } = await open(width);
         try {
           const actualCount = JSON.parse(read("src/storm-eye.json")).items.length;
@@ -280,7 +365,6 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
           await page.waitForFunction(() => window.__mock.login.length === 1);
           assert.equal(await page.evaluate(() => window.__mock.login[0].provider), "google");
 
-          // OAuth returns to the site root; login must restore the special view.
           await page.evaluate(() => { history.replaceState(null, "", location.pathname); render(); });
           await mode(page, "empty");
           await login(page);
@@ -290,94 +374,209 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
           assert.deepEqual((await calls(page))[0].data, { action: "stormEyeSpecialRoster" });
           assert.equal((await calls(page))[0].name, "steadySeedsApi");
           await layout(page, "empty " + width);
-          await shot(page, width + "-empty");
 
           await mode(page, "full");
           await daily(page);
           await special(page);
-          await page.waitForSelector('.cu-group[data-cu-group="high"]');
+          await page.waitForSelector('[data-cu-group="focus"]');
+          const f = fixture();
           assert.equal(await page.locator("[data-cu-entry]").count(), 24);
-          assert.equal(await page.locator('.cu-group.high [data-cu-entry]').count(), 5);
-          assert.equal(await page.locator('.cu-group.mid [data-cu-entry]').count(), 8);
-          assert.equal(await page.locator('.cu-group.low [data-cu-entry]').count(), 11);
-          assert.equal((await visibleIds(page)).length, 13);
-          assert.equal(await page.locator(".cu-node").count(), 4);
-          assert.match(await page.locator(".cu-title").innerText(), /2027 长春大冬会/);
-          assert.match(await page.locator('[data-cu-stat="total"]').innerText(), /24/);
-          assert.equal(await page.locator('[data-cu-stat="sign"]').innerText(), "1");
-          assert.equal(await page.locator('[data-cu-stat="alert"]').innerText(), "1");
-          assert.match(await page.locator(".cu-group.low .cu-summary").innerText(), /CU-14 至 CU-24/);
+          assert.deepEqual(await page.locator(".nv-stat").allInnerTexts().then(a => a.map(x => x.replace(/\s+/g, " "))), ["专项事件 0", "防网暴清单 24"]);
+          assert.equal(await page.locator(".nv-events").innerText().then(x => x.includes("暂无专项预警事件")), true);
+          assert.deepEqual(await page.locator(".nv-head [role=columnheader]").allTextContents(), ["运动员", "项目", "关注依据"]);
+          assert.deepEqual(await page.locator("[data-cu-level]").allTextContents(), ["全部", "重点关注", "其余选手", "仅看异常"]);
+          assert.equal(await page.locator('[data-cu-filter="sport"] option').first().textContent(), "全部项目");
+          assert.equal(await page.locator('[data-cu-group="focus"] > .nv-grouph').innerText(), "重点关注（9）");
+          assert.equal(await page.locator('[data-cu-group="other"] strong').innerText(), "其余选手（15）");
+          assert.equal(await page.locator('[data-cu-group="abnormal"]').count(), 0);
+          assert.equal((await visibleIds(page)).length, 9);
+          const others = f.roster.filter(r => r.tier === "other");
+          assert.equal((await page.locator('[data-cu-group="other"] .nv-end').innerText()).replace(/\s+/g," "),
+            "涉及 " + new Set(others.map(r => r.sport)).size + " 个大项 · 共 15 人 展开");
+          const rosterText = await page.locator(".nv-roster").innerText();
+          assert.equal(/ENTRY-\d+|CU-\d+|正常|平静盯防|盯防平台|底账备查/.test(rosterText), false);
+          assert.equal(await page.locator(".nv-badge").count(), 0);
+
+          for (const d of f.roster) {
+            const actual = await page.locator('[data-cu-entry="' + d.code + '"] .nv-name').textContent();
+            const expected = d.name + (/[男女]/.test(d.sport + d.discipline) ? "" : "（" + d.gender + "）");
+            assert.equal(actual, expected, d.name);
+          }
+          assert.deepEqual(await page.locator('[data-tier="focus"] .nv-name').first().evaluate(e => [getComputedStyle(e).color,getComputedStyle(e).fontWeight]), ["rgb(139, 30, 30)","600"]);
+          assert.equal(await page.locator(".nv-gender").first().evaluate(e => getComputedStyle(e).color), "rgb(107, 114, 128)");
+
+          const links = page.locator('[data-cu-entry="ENTRY-03"] .nv-proof-link');
+          assert.equal(await links.count(), 2);
+          assert.deepEqual(await links.evaluateAll(els => els.map(e => ({
+            text:e.querySelector(".plat-name").textContent, href:e.getAttribute("href"),
+            target:e.target, rel:e.rel, svg:!!e.querySelector(".plat svg")
+          }))), [
+            {text:"凤凰网",href:"https://example.com/news/1",target:"_blank",rel:"noopener noreferrer",svg:true},
+            {text:"腾讯新闻",href:"https://example.com/news/2",target:"_blank",rel:"noopener noreferrer",svg:true}
+          ]);
           await layout(page, "full " + width);
           await shot(page, width + "-full");
 
-          await page.locator('[data-cu-toggle="low"]').click();
+          await page.locator('[data-cu-toggle="other"]').click();
           assert.equal((await visibleIds(page)).length, 24);
+          assert.deepEqual(await page.locator('[data-tier="other"] .nv-name').first().evaluate(e => [getComputedStyle(e).color,getComputedStyle(e).fontWeight]), ["rgb(31, 58, 82)","600"]);
           await layout(page, "expanded " + width);
-          await shot(page, width + "-expanded");
-          const platformCheck = await page.evaluate(() => {
-            const entries = [...document.querySelectorAll("[data-cu-entry]")];
-            const bad = [];
-            let count = 0;
-            for (const e of entries) {
-              const d = window.__mock.data.roster.find((r) => r.code === e.getAttribute("data-cu-entry"));
-              const marks = [...e.querySelectorAll(".cu-plats .plat")];
-              if (marks.length !== d.platforms.length) bad.push(d.code + " count");
-              marks.forEach((m, i) => {
-                count++;
-                if (!m.querySelector("svg") || m.textContent.trim() !== d.platforms[i]) bad.push(d.code + " mark");
-              });
-            }
-            return { count, bad };
-          });
-          assert.deepEqual(platformCheck.bad, []);
-          assert.ok(platformCheck.count >= 48);
+          await page.locator('[data-cu-toggle="other"]').click();
+          assert.equal((await visibleIds(page)).length, 9);
 
-          await page.locator('[data-cu-toggle="low"]').click();
-          assert.equal((await visibleIds(page)).length, 13);
-          for (const [level, count] of [["high", 5], ["mid", 8], ["low", 11]]) {
-            await page.locator('[data-cu-level="' + level + '"]').click();
-            assert.equal((await visibleIds(page)).length, count);
-            assert.equal(await page.locator(".cu-group:not(." + level + ")").count(), 0);
+          // Drive the displayed timeline without changing the server's stored milestone states.
+          for (const [time, phase, count] of [
+            ["2027-01-09T15:59:59Z","未启动",0],
+            ["2027-01-09T16:00:00Z","启动",1],
+            ["2027-01-14T16:00:00Z","开赛",2],
+            ["2027-01-19T16:00:00Z","开赛",2],
+            ["2027-01-24T16:00:00Z","闭幕",3],
+            ["2027-01-29T16:00:00Z","收官",4]
+          ]) {
+            const actual = await page.evaluate((time) => {
+              const original = Date.now;
+              try {
+                Date.now = () => Date.parse(time);
+                cuUpdateProgress();
+                return { phase:document.querySelector(".nv-timeline").dataset.phase,
+                  done:document.querySelectorAll(".nv-node.done").length,
+                  segments:[...document.querySelectorAll(".nv-node")].map(e=>e.style.getPropertyValue("--seg")) };
+              } finally { Date.now = original; }
+            }, time);
+            assert.equal(actual.phase, phase);
+            assert.equal(actual.done, count);
+            if (time === "2027-01-19T16:00:00Z") assert.equal(actual.segments[1], "50.00%");
+            if (count === 4) assert.deepEqual(actual.segments.slice(0,3), ["100.00%","100.00%","100.00%"]);
           }
-          await page.locator('[data-cu-level="all"]').click();
-          await page.selectOption('[data-cu-filter="state"]', "sign");
-          assert.deepEqual(await visibleIds(page), ["CU-02"]);
-          await page.selectOption('[data-cu-filter="state"]', "active");
-          assert.deepEqual(await visibleIds(page), ["CU-01", "CU-02"]);
-          await page.selectOption('[data-cu-filter="state"]', "all");
-          const f = fixture();
-          const expected = f.roster.filter((r) => r.sport === "冰壶");
+          await page.evaluate(() => cuUpdateProgress());
+
+          await enableEvents(page);
+          assert.equal(await page.locator("[data-cu-card]").count(), 2);
+          assert.equal(await page.locator('[data-cu-group="abnormal"] strong').innerText(), "异常（3）");
+          assert.equal(await page.locator("#cu-groups > section").first().getAttribute("data-cu-group"), "abnormal");
+          assert.equal(await page.locator('[data-cu-group="focus"] strong').innerText(), "重点关注（7）");
+          assert.equal(await page.locator('[data-cu-group="other"] strong').innerText(), "其余选手（14）");
+          assert.equal(await page.locator('[data-cu-stat="events"]').innerText(), "2");
+          const card = page.locator('[data-cu-card="CU-01"]');
+          assert.match(await card.innerText(), /CU-01/);
+          assert.match(await card.innerText(), /围攻起势/);
+          assert.match(await page.locator('[data-cu-card="CU-02"]').innerText(), /已开盒/);
+          assert.equal(await card.locator(".nv-athlete").innerText(), "测试选手01（短道速滑）");
+          assert.equal(await card.locator(".pcaps .plat svg").count(), 3);
+          await page.locator("[data-cu-watch]").click();
+          assert.equal(await page.locator("[data-cu-watch]").getAttribute("aria-expanded"), "true");
+          assert.match(await page.locator("[data-cu-watch]").innerText(), /有苗头\s*▴/);
+          const watch = page.locator(".nv-evidence");
+          assert.equal(await watch.isVisible(), true);
+          assert.match(await watch.innerText(), /测试苗头/);
+          assert.match(await watch.innerText(), /发现于 2027-01-16 19:10/);
+          assert.equal(await watch.locator(".plat svg").count(), 1);
+          assert.equal(await watch.locator("a").getAttribute("href"), "https://weibo.com/test/watch");
+          await layout(page, "events and watch " + width);
+          await shot(page, width + "-events");
+
+          const alignment = await page.evaluate(() => {
+            const canvas = document.createElement("canvas");
+            const c = canvas.getContext("2d");
+            const bad = [];
+            for (const el of document.querySelectorAll("#cu-special .plat")) {
+              if (!el.getClientRects().length) continue;
+              const svg=el.querySelector("svg"), name=el.querySelector(".plat-name:not(.sr-only)");
+              if (!svg || !name || !/[一-龥]/.test(name.textContent)) continue;
+              const cs=getComputedStyle(name);
+              c.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+              const metrics=c.measureText("永");
+              const marker=document.createElement("span");
+              marker.style.cssText="display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline";
+              name.appendChild(marker);
+              const baseline=marker.getBoundingClientRect().bottom;
+              marker.remove();
+              const desired=baseline-(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)/2;
+              const b=svg.getBoundingClientRect();
+              const delta=Math.abs(desired-(b.top+b.bottom)/2);
+              if(delta>1) bad.push(name.textContent+" "+delta.toFixed(2));
+            }
+            return bad;
+          });
+          assert.deepEqual(alignment, [], "platform logo alignment at " + width);
+
+          await page.locator("[data-cu-watch]").click();
+          assert.equal(await watch.isVisible(), false);
+          assert.match(await page.locator("[data-cu-watch]").innerText(), /有苗头\s*▾/);
+
+          await page.locator('[data-cu-level="abnormal"]').click();
+          assert.deepEqual(await visibleIds(page), ["ENTRY-01","ENTRY-02","ENTRY-23"]);
+          await page.locator('[data-cu-level="other"]').click();
+          assert.equal((await visibleIds(page)).length, 15);
+          await page.locator('[data-cu-level="focus"]').click();
+          assert.equal((await visibleIds(page)).length, 9);
+          await page.selectOption('[data-cu-filter="sport"]', "速度滑冰");
+          assert.equal((await visibleIds(page)).length, f.roster.filter(d=>d.tier==="focus"&&d.sport==="速度滑冰").length);
           await page.selectOption('[data-cu-filter="sport"]', "冰壶");
-          assert.deepEqual(await visibleIds(page), expected.map((r) => r.code));
-          await page.locator('[data-cu-level="low"]').click();
-          await page.selectOption('[data-cu-filter="state"]', "calm");
-          assert.deepEqual(await visibleIds(page), expected.filter((r) => r.riskLevel === "low").map((r) => r.code));
-          await page.selectOption('[data-cu-filter="state"]', "alert");
+          assert.equal((await visibleIds(page)).length, f.roster.filter(d=>d.tier==="focus"&&d.sport==="冰壶").length);
+          await page.locator('[data-cu-level="abnormal"]').click();
+          await page.selectOption('[data-cu-filter="sport"]', "速度滑冰");
           assert.equal((await visibleIds(page)).length, 0);
           assert.match(await page.locator("#cu-groups").innerText(), /没有符合筛选条件/);
-          await page.selectOption('[data-cu-filter="state"]', "all");
           await page.selectOption('[data-cu-filter="sport"]', "all");
           await page.locator('[data-cu-level="all"]').click();
 
-          await page.locator('[data-cu-event="WB-014"]').click();
-          await page.waitForSelector("main.wb-detail");
-          assert.equal(await page.evaluate(() => location.hash), "#storm-eye/WB-014");
-          const event = JSON.parse(read("src/storm-eye.json")).items.find((x) => x.id === "WB-014");
-          assert.equal(await page.locator(".dtitle").innerText(), event.title);
-          assert.equal(await page.locator("a.se-back").innerText(), "返回专项");
-          await page.locator("a.se-back").click();
-          await page.waitForSelector("main.cu-main [data-cu-entry]");
+          await page.evaluate(() => {
+            window.__copied = [];
+            Object.defineProperty(navigator, "clipboard", { configurable:true, value:{ writeText: async (text) => { window.__copied.push(text); } } });
+          });
+          const opens = [
+            () => card.locator(".j > span").click(),
+            () => card.locator(".nv-detail").click(),
+            () => card.locator(".nv-event-title").click(),
+            () => page.locator('[data-cu-entry="ENTRY-01"] [data-cu-event]').click()
+          ];
+          for (const action of opens) {
+            await action();
+            const dialog=page.locator("#cu-dialog");
+            assert.equal(await dialog.isVisible(), true);
+            assert.equal(await dialog.locator("h2").innerText(), "测试专项事件一");
+            assert.match(await dialog.innerText(), /测试事件简述/);
+            assert.match(await dialog.innerText(), /扩散时间线/);
+            assert.match(await dialog.innerText(), /测试时间线内容一/);
+            assert.equal((await dialog.innerText()).includes("测试专项事件二"), false);
+            assert.equal(await page.evaluate(() => location.hash), "#storm-eye/special");
+            await dialog.locator("[data-cu-copy]").click();
+            assert.equal(await page.evaluate(() => window.__copied.at(-1)), "测试预警简报一\n第二行内容");
+            const bounds = await dialog.boundingBox();
+            const vp = page.viewportSize();
+            assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= vp.width + 1 && bounds.y + bounds.height <= vp.height + 1);
+            assert.ok(Math.abs(bounds.x + bounds.width / 2 - vp.width / 2) <= 2, "dialog horizontally centered");
+            await page.keyboard.press("Escape");
+            await dialog.waitFor({state:"detached"});
+          }
+          await page.locator('[data-cu-entry="ENTRY-23"] [data-cu-event]').click();
+          assert.equal(await page.locator("#cu-dialog h2").innerText(), "测试专项事件二");
+          await page.evaluate(async () => {
+            window.__mock.data.events[1].summary = "测试轮询更新";
+            await cuLoad(cu.activeId,true);
+          });
+          assert.equal(await page.locator("#cu-dialog").isVisible(), true);
+          await shot(page,width+"-dialog");
+          await page.locator("[data-cu-close]").click();
+
+          const allText=await page.locator("#cu-special").textContent();
+          for(const word of ["平静盯防","底账备查","易引战点","处置预案","盯防平台","高风险","中风险","低风险"])
+            assert.equal(allText.includes(word),false,word);
 
           await daily(page);
           assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll("#se-filters-wrap,#se-results")].map((e) => e.innerHTML)), dailyBefore);
+          assert.equal((await page.locator("main").innerText()).includes("测试专项事件"), false);
 
           await special(page);
           await page.waitForSelector("[data-cu-entry]");
+          await page.locator('[data-cu-card="CU-01"] .nv-detail').click();
           await page.evaluate(async () => { await logout(); });
           await page.waitForSelector(".cu-gate");
-          assert.equal(await page.locator("[data-cu-entry]").count(), 0);
-          assert.equal(await page.evaluate(() => cu.roster.length), 0);
+          assert.equal(await page.locator("[data-cu-entry], [data-cu-card], #cu-dialog").count(), 0);
+          assert.deepEqual(await page.evaluate(() => [cu.roster.length,cu.events.length]), [0,0]);
           assert.equal((await page.locator("body").innerText()).includes("测试选手01"), false);
+          assert.equal((await page.locator("body").innerText()).includes("测试专项事件一"), false);
           assert.deepEqual(errors, []);
         } finally {
           await ctx.close();
@@ -388,22 +587,35 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
     await t.test("campaign switching, authorization failures, escaping and stale responses", async () => {
       const { ctx, page, errors } = await open(1440);
       try {
-        await page.evaluate(() => {
+        await page.evaluate((events) => {
           const m = window.__mock;
           m.data.campaigns.push({ campaignId: "second-event", title: "第二场赛事 · 专项保障", milestones: [] });
+          m.data.events = events.concat([
+            Object.assign({},events[0],{eventId:"WB-014",title:"不应显示的日常事件"}),
+            Object.assign({},events[0],{eventId:"CU-09",campaignId:"second-event",title:"不应显示的其他专项事件"})
+          ]);
+          m.data.roster[0].status="alerted";
+          m.data.roster[0].linkedEventId="CU-01";
           m.data.roster[1].name = '<img src=x onerror="window.__xss=1">';
-          m.data.roster[1].triggers = "关注抖音评论区";
-          m.data.roster[2].linkedEventId = "javascript:alert(1)";
-        });
+          m.data.roster[1].basis = "关注抖音评论区";
+          m.data.roster[2].status="alerted";
+          m.data.roster[2].linkedEventId="javascript:alert(1)";
+          m.data.roster[2].evidenceLinks.push({site:"微博",label:"无效链接",url:"javascript:alert(1)"});
+          m.data.roster[3].basis="";
+          m.data.roster[3].triggers="不应显示的旧推演";
+        },eventFixture());
         await special(page);
         await page.evaluate(async () => { await handleUser({ anonymous: true, uid: "anon" }); });
         assert.equal((await calls(page)).length, 0);
         await login(page);
         await page.waitForSelector("[data-cu-entry]");
         assert.equal(await page.locator("#cu-special img").count(), 0);
-        assert.match(await page.locator('[data-cu-entry="CU-02"]').innerText(), /<img/);
-        assert.equal(await page.locator('[data-cu-entry="CU-02"] .cu-value, [data-cu-entry="CU-02"] .cu-val .plat-inline').count(), 1);
-        assert.equal(await page.locator('[data-cu-entry="CU-03"] [data-cu-event]').count(), 0);
+        assert.match(await page.locator('[data-cu-entry="ENTRY-02"]').innerText(), /<img/);
+        assert.equal(await page.locator('[data-cu-entry="ENTRY-02"] .plat-inline').count(), 1);
+        assert.equal(await page.locator('[data-cu-entry="ENTRY-03"] [data-cu-event]').count(), 0);
+        assert.equal(await page.locator('#cu-special a[href^="javascript:"]').count(), 0);
+        assert.equal(await page.locator("[data-cu-card]").count(), 2);
+        assert.equal((await page.locator("#cu-special").textContent()).includes("不应显示"), false);
 
         await page.locator("#cu-more").click();
         assert.equal(await page.locator("#cu-menu").isVisible(), true);
@@ -411,6 +623,7 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
         await page.locator('[data-cu-campaign="second-event"]').click();
         await page.getByText("专项清单待录入，审定后自动同步").waitFor();
         assert.deepEqual((await calls(page)).at(-1).data, { action: "stormEyeSpecialRoster", campaignId: "second-event" });
+        assert.equal(await page.locator("[data-cu-card]").count(), 0);
         await page.locator("#cu-more").click();
         await page.locator('[data-cu-campaign="changchun-2027"]').click();
         await page.waitForSelector("[data-cu-entry]");
@@ -423,7 +636,7 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
         await mode(page, "unauthorized");
         await page.locator("[data-cu-retry]").click();
         await page.waitForSelector(".cu-gate");
-        assert.equal(await page.locator("[data-cu-entry]").count(), 0);
+        assert.equal(await page.locator("[data-cu-entry], [data-cu-card]").count(), 0);
 
         await page.evaluate(async () => { await logout(); });
         await mode(page, "pending");
@@ -434,8 +647,8 @@ test("v2.11.0 storm-eye special: authentication, rendering, filters and navigati
           window.__mock.resolve({ result: window.__mock.data });
         });
         await page.waitForTimeout(50);
-        assert.equal(await page.locator("[data-cu-entry]").count(), 0);
-        assert.equal(await page.evaluate(() => cu.roster.length), 0);
+        assert.equal(await page.locator("[data-cu-entry], [data-cu-card]").count(), 0);
+        assert.deepEqual(await page.evaluate(() => [cu.roster.length,cu.events.length]), [0,0]);
         assert.equal(await page.locator(".cu-gate").isVisible(), true);
         assert.deepEqual(errors, []);
       } finally {

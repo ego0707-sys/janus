@@ -56,7 +56,7 @@ test("v2.4.2 time filter counts are 11px sans tabular-nums badges", () => {
   }
 });
 
-test("v2.11.0 site version is 2.11.0", () => {
-  assert.equal(read("VERSION").trim(), "2.11.0");
-  assert.match(read("index.html"), /<span class="site-version">v2\.11\.0<\/span>/);
+test("v2.11.1 site version is 2.11.1", () => {
+  assert.equal(read("VERSION").trim(), "2.11.1");
+  assert.match(read("index.html"), /<span class="site-version">v2\.11\.1<\/span>/);
 });
