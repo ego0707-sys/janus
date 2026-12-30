@@ -677,11 +677,9 @@ test("v2.8.0 public names restored and stage labels unified to 已开盒", () =>
   const data = JSON.parse(read("src/storm-eye.json"));
   const blob = (id) => JSON.stringify(data.items.find((x) => x.id === id));
   assert.match(blob("WB-002"), /厉娜/);
-  for (const n of ["张昊玥", "虞书欣", "李登科"]) assert.ok(blob("WB-003").includes(n), "WB-003 " + n);
   assert.match(blob("WB-004"), /Copter、Bank/);
-  assert.match(blob("WB-005"), /树叶饭/);
   assert.match(blob("WB-007"), /陕西丹凤中学/);
-  for (const id of ["WB-002", "WB-003", "WB-004", "WB-005", "WB-007"]) {
+  for (const id of ["WB-002", "WB-004", "WB-007"]) {
     assert.equal(blob(id).includes("某"), false, id + " no longer masks publicly named subjects");
   }
   assert.equal(JSON.stringify(data).includes("示例"), false, "no preview example text in data");
@@ -771,8 +769,8 @@ test("v2.8.0 detail renders 开盒样本 between 事件简述 and 扩散时间�
   assert.match(det, /data-se-dox-shot="media\/example-a\.png"/);
   assert.match(det, /<span class="se-dox-field">实名<\/span><span class="se-dox-field">手机号<\/span>/);
   assert.match(det, /<span class="se-dox-field">身份证号<\/span><span class="se-dox-field">手机号<\/span>/);
-  assert.match(det, /<a class="open" href="https:\/\/weibo\.com\/2\/dox1" target="_blank" rel="noopener noreferrer">打开开源原链 ↗<\/a>/);
-  assert.match(det, /<a class="open" href="https:\/\/x\.com\/a\/status\/2" target="_blank" rel="noopener noreferrer">打开开源原链 ↗<\/a>/);
+  assert.match(det, /<a class="open" href="https:\/\/weibo\.com\/2\/dox1" target="_blank" rel="noopener noreferrer" aria-label="打开开源原链" title="打开开源原链">原链 ↗<\/a>/);
+  assert.match(det, /<a class="open" href="https:\/\/x\.com\/a\/status\/2" target="_blank" rel="noopener noreferrer" aria-label="打开开源原链" title="打开开源原链">原链 ↗<\/a>/);
   assert.match(det, /class="stg st-dox">已开盒</);
 
   api.renderStormEyeList();

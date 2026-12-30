@@ -174,7 +174,7 @@ for (const file of ["src/template.html", "index.html"]) {
       "WB-009-2": "https://example.com/two",
     } });
     await r.tick();
-    assert.match(r.slots()[0].innerHTML, /<a class="open" href="https:\/\/example\.com\/one" target="_blank" rel="noopener noreferrer">打开开源原链 ↗<\/a>/);
+    assert.match(r.slots()[0].innerHTML, /<a class="open" href="https:\/\/example\.com\/one" target="_blank" rel="noopener noreferrer" aria-label="打开开源原链" title="打开开源原链">原链 ↗<\/a>/);
     assert.match(r.slots()[1].innerHTML, /https:\/\/example\.com\/two/);
     r.render();
     assert.equal(r.calls.length, 2, "successful result is cached by event");
@@ -200,7 +200,7 @@ for (const file of ["src/template.html", "index.html"]) {
     await late;
 
     const legacy = r.ctx.api.seDoxxingHtml({ id: "WB-900", doxxing_samples: [{ platform: "X", url: "https://example.com/public" }] });
-    assert.match(legacy, /href="https:\/\/example\.com\/public" target="_blank" rel="noopener noreferrer">打开开源原链 ↗/);
+    assert.match(legacy, /href="https:\/\/example\.com\/public" target="_blank" rel="noopener noreferrer" aria-label="打开开源原链" title="打开开源原链">原链 ↗/);
 
     await r.ctx.api.handleUser({ uid: "anonymous", anonymous: true });
     assert.equal(r.calls.length, 3);

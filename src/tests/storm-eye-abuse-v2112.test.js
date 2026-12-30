@@ -227,7 +227,7 @@ test("v2.11.2 storm-eye detail renders abuse evidence, logos, lightbox and prote
 
   async function show(fields) {
     await page.evaluate((fields) => {
-      const baseItem = structuredClone(STORM_EYE_RAW.items.find((x) => x.id === "WB-021"));
+      const baseItem = structuredClone(STORM_EYE_RAW.items[0]);
       delete baseItem.doxxing_samples;
       delete baseItem.abuse_samples;
       const item = Object.assign(baseItem, { id: "WB-900", stage: "围攻起势" }, fields);
@@ -288,10 +288,10 @@ test("v2.11.2 storm-eye detail renders abuse evidence, logos, lightbox and prote
       }
       assert.equal(await cards.locator(".pcap .plat > svg").count(), 2);
       assert.equal(await cards.nth(0).locator(".se-dox-time").textContent(), "2026-12-30");
-      assert.equal(await cards.nth(0).locator(".se-abuse-note").textContent(), "评论区出现集中辱骂");
-      assert.equal(await cards.nth(0).locator(".se-abuse-note").isVisible(), true);
+      assert.equal(await cards.nth(0).locator(".se-abuse-note").count(), 0);
+      assert.equal(await cards.nth(0).locator(".se-dox-shot").getAttribute("data-se-evidence-note"), "评论区出现集中辱骂");
       const link = cards.nth(0).locator(".se-dox-act a");
-      assert.equal(await link.textContent(), "打开原帖 ↗");
+      assert.equal(await link.textContent(), "原帖 ↗");
       assert.equal(await link.getAttribute("href"), publicAbuse().url);
       assert.equal(await link.getAttribute("target"), "_blank");
       assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
@@ -324,7 +324,7 @@ test("v2.11.2 storm-eye detail renders abuse evidence, logos, lightbox and prote
       await page.evaluate(async () => { await handleUser(null); });
       assert.equal(await cards.nth(1).locator("a").count(), 0);
       assert.equal(await cards.nth(1).locator("[data-se-dox-login]").count(), 1);
-      assert.equal(await cards.nth(0).locator(".se-dox-act a").textContent(), "打开原帖 ↗");
+      assert.equal(await cards.nth(0).locator(".se-dox-act a").textContent(), "原帖 ↗");
       assert.deepEqual(page.__errors, []);
     });
 
@@ -377,9 +377,10 @@ test("v2.11.2 storm-eye detail renders abuse evidence, logos, lightbox and prote
       assert.equal(await section.locator("a").count(), 0);
       assert.equal((await section.innerHTML()).includes("must-not-appear"), false);
       assert.equal(await section.locator("[data-se-dox-login]").count(), 1);
-      assert.equal(await section.locator(".se-abuse-note img").count(), 0);
-      assert.match(await section.locator(".se-abuse-note").nth(3).textContent(), /<img src=x/);
-      assert.equal(await section.locator(".se-abuse-note .plat > svg").count(), 1);
+      assert.equal(await section.locator(".se-abuse-note").count(), 0);
+      assert.equal(await section.locator('img[src="x"]').count(), 0);
+      assert.match(await section.locator(".se-dox-shot").nth(3).getAttribute("data-se-evidence-note"), /<img src=x/);
+      assert.match(await section.locator(".se-dox-shot").nth(3).getAttribute("data-se-evidence-note"), /微博出现辱骂/);
       assert.equal(await section.locator(".se-dox-card").last().locator(".se-dox-act").count(), 0);
       assert.deepEqual(page.__errors, []);
     });
