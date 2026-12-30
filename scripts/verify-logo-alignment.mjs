@@ -401,6 +401,7 @@ async function settleStrict() {
     if (notice) { notice.hidden = true; notice.style.display = "none"; }
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (typeof window.__alignPlatformMarks !== "function") throw new Error("平台图标对齐函数缺失");
+    if (window.__alignStormBadges) window.__alignStormBadges();
     window.__alignPlatformMarks();
     if (window.__alignCountNumbers) window.__alignCountNumbers();
   });
@@ -482,6 +483,149 @@ async function verifyStrict(scope, options = {}) {
   }));
 }
 
+// 风暴眼状态与类别标签：分别检查文字盒和实际文字像素。
+async function verifyStormBadges(scope) {
+  if (scope !== "风暴眼列表" && !scope.startsWith("风暴眼详情 ") && !scope.startsWith("风暴眼四平台 ")) return;
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const badges = await page.evaluate(() => {
+    const out = [];
+    document.querySelectorAll(".wb .stg, .wb .pth, .wb .gtg, .wb .se-alert-lv, .wb .se-dox-flag, .wb .se-dox-field, .se-filters .se-chip").forEach((el) => {
+      if (!el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return;
+      const b = el.getBoundingClientRect();
+      if (!b.width || !b.height || !el.textContent.trim()) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const ranges = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.textContent.trim() || n.parentElement.closest("svg,.sr-only")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        ranges.push(...[...range.getClientRects()].filter((r) => r.width && r.height));
+      }
+      const s = getComputedStyle(el);
+      const item = {
+        text: el.textContent.trim(),
+        stage: el.matches(".stg"),
+        composite: [...el.children].some((c) => !c.matches(".se-badge-text")),
+        box: [b.left + scrollX, b.top + scrollY, b.right + scrollX, b.bottom + scrollY],
+        padding: Math.abs(parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)) + Math.abs(parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)),
+        dx: NaN, dy: NaN,
+      };
+      if (ranges.length) {
+        const left = Math.min(...ranges.map((r) => r.left));
+        const right = Math.max(...ranges.map((r) => r.right));
+        const top = Math.min(...ranges.map((r) => r.top));
+        const bottom = Math.max(...ranges.map((r) => r.bottom));
+        item.dx = (left + right - b.left - b.right) / 2;
+        item.dy = (top + bottom - b.top - b.bottom) / 2;
+      }
+      // 带计数框的筛选按钮：整体居中应包含计数框，数字另查其在计数框内的位置。
+      const counts = [...el.querySelectorAll(":scope > .n")];
+      item.countOffsets = [];
+      if (counts.length && ranges.length) {
+        const left = Math.min(...ranges.map((r) => r.left), ...counts.map((c) => c.getBoundingClientRect().left));
+        const right = Math.max(...ranges.map((r) => r.right), ...counts.map((c) => c.getBoundingClientRect().right));
+        item.dx = (left + right - b.left - b.right) / 2;
+        item.countBoxes = counts.map((c) => {
+          const cb = c.getBoundingClientRect();
+          return [cb.left + scrollX, cb.top + scrollY, cb.right + scrollX, cb.bottom + scrollY];
+        });
+        for (const c of counts) {
+          const cb = c.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(c);
+          const tr = range.getBoundingClientRect();
+          item.countOffsets.push((tr.left + tr.right - cb.left - cb.right) / 2);
+        }
+      }
+      item.index = out.length;
+      el.setAttribute("data-storm-badge-check", String(item.index));
+      out.push(item);
+    });
+    return out;
+  });
+  const stages = badges.filter((b) => b.stage);
+  check(scope, "覆盖状态标签", "围攻起势／已开盒", stages.length ? 0 : NaN, 0);
+  if (scope === "风暴眼列表") {
+    for (const label of ["围攻起势", "已开盒"]) {
+      check(scope, "覆盖状态标签", label, stages.some((b) => b.text === label) ? 0 : NaN, 0);
+    }
+  }
+  let before, after;
+  try {
+    before = await shoot(page);
+    await page.evaluate(() => {
+      const st = document.createElement("style");
+      st.id = "storm-badge-check-hide";
+      st.textContent = "[data-storm-badge-check],[data-storm-badge-check] *{-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important;animation:none!important}";
+      document.head.appendChild(st);
+    });
+    after = await shoot(page);
+  } finally {
+    await page.evaluate(() => {
+      document.getElementById("storm-badge-check-hide")?.remove();
+      document.querySelectorAll("[data-storm-badge-check]").forEach((e) => e.removeAttribute("data-storm-badge-check"));
+    });
+  }
+  if (before.width !== after.width || before.height !== after.height) throw new Error(scope + " 标签截图尺寸不一致");
+  for (const b of badges) {
+    const name = (b.stage ? "状态标签" : "分类标签");
+    check(scope, name + "水平居中", b.text, b.dx, 1);
+    check(scope, name + "垂直居中", b.text, b.dy, 1);
+    check(scope, name + "对称内边距", b.text, b.padding, 0.1);
+    const [l, t, r, bottom] = b.box;
+    const x0 = Math.max(0, Math.ceil((l + 1) * DSF)), x1 = Math.min(before.width, Math.floor((r - 1) * DSF));
+    const y0 = Math.max(0, Math.ceil((t + 1) * DSF)), y1 = Math.min(before.height, Math.floor((bottom - 1) * DSF));
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const i = (before.width * y + x) * 4;
+      const d = Math.abs(before.data[i] - after.data[i]) + Math.abs(before.data[i + 1] - after.data[i + 1]) + Math.abs(before.data[i + 2] - after.data[i + 2]);
+      if (d > 60) {
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+    }
+    const found = Number.isFinite(minX);
+    for (const offset of b.countOffsets || []) check(scope, "筛选计数水平居中", b.text, offset, 1);
+    let pixelDx = found ? (minX + maxX + 1) / 2 / DSF - (l + r) / 2 : NaN;
+    if (b.composite && found) {
+      // 计数框边框颜色很浅，右侧采用计数框边界，左侧采用实际文字像素。
+      const count = b.countBoxes && b.countBoxes[b.countBoxes.length - 1];
+      pixelDx = count ? (minX / DSF + count[2]) / 2 - (l + r) / 2 : NaN;
+    }
+    check(scope, name + "文字像素水平居中", b.text, pixelDx, 1);
+    // 不同汉字的笔画上下边缘略有差异，像素偏差限制为 1.5px。
+    check(scope, name + "文字像素垂直居中", b.text, found ? (minY + maxY + 1) / 2 / DSF - (t + bottom) / 2 : NaN, b.stage ? 1 : 1.5);
+  }
+}
+
+async function verifySerifFonts(scope) {
+  const f = await page.evaluate(async () => {
+    const samples = ["尊界上海围攻", "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "0123456789"];
+    const failures = [];
+    let loaded = 0;
+    for (const weight of [600, 700]) for (const sample of samples) {
+      try {
+        const faces = await document.fonts.load(weight + ' 20px "Noto Serif SC"', sample);
+        if (!faces.length || faces.some((face) => face.status !== "loaded")) failures.push(weight + " " + sample);
+        else loaded++;
+      } catch {
+        failures.push(weight + " " + sample);
+      }
+    }
+    await document.fonts.ready;
+    const wrong = [];
+    document.querySelectorAll(".wb .dtitle, .wb .t a, .row-title, .detail-title, .site-top-a .main-inner > .site-nav a").forEach((el) => {
+      if (!el.checkVisibility()) return;
+      const first = getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/^["']|["']$/g, "");
+      if (first !== "Noto Serif SC") wrong.push(el.textContent.trim().slice(0, 30));
+    });
+    return { failures, loaded, wrong };
+  });
+  check(scope, "思源宋体加载", f.failures.join("；") || "600/700 中文、字母、数字", f.loaded === 6 && !f.failures.length ? 0 : NaN, 0);
+  check(scope, "思源宋体字体栈", f.wrong.join("；") || "标题与导航", f.wrong.length, 0);
+}
+
 async function checkDetailLine(scope) {
   const d = await page.evaluate(() => {
     const v = document.querySelector("main.wb-detail .meta4 .v.pcaps");
@@ -541,12 +685,42 @@ await verifyStrict("稳中向好卡片", { required: { "卡片": ".sg-meta .plat
 
 await visitStrict("#storm-eye");
 await verifyStrict("风暴眼列表", { required: { "列表标签": ".wb .pcaps .pcap", "平台筛选": ".platform-filter" } });
+await verifyStormBadges("风暴眼列表");
+{
+  const columns = await page.evaluate(() => [...document.querySelectorAll(".wb article.a-row[data-se-open]")]
+    .filter((row) => row.checkVisibility())
+    .map((row) => {
+      const col = row.querySelector(":scope > .l");
+      const wid = col?.querySelector(".wid");
+      const stg = col?.querySelector(".stg");
+      const center = (el) => {
+        if (!el || !el.checkVisibility()) return null;
+        const r = el.getBoundingClientRect();
+        return r.width && r.height ? (r.left + r.right) / 2 : null;
+      };
+      return { text: (wid?.textContent || "") + " " + (stg?.textContent || ""), wid: center(wid), stg: center(stg), col: center(col) };
+    }));
+  check("风暴眼列表", "覆盖编号与状态标签", "风暴眼卡片", columns.length ? 0 : NaN, 0);
+  const delta = (a, b) => {
+    if (a === null || b === null) return NaN;
+    const d = a - b;
+    // check() 保留两位小数，避免略超 1px 的偏差被舍入为通过。
+    return Math.abs(d) > 1 && Math.abs(+d.toFixed(2)) <= 1 ? Math.sign(d) * 1.01 : d;
+  };
+  for (const c of columns) {
+    check("风暴眼列表", "编号与状态标签水平居中", c.text, delta(c.wid, c.stg), 1.0);
+    check("风暴眼列表", "编号列内居中", c.text, delta(c.stg, c.col), 1.0);
+    check("风暴眼列表", "跨卡片编号列中线一致", c.text, delta(c.wid, columns[0].wid), 1.0);
+  }
+}
+await verifySerifFonts("风暴眼列表");
 
 const stormIds = await page.evaluate(() => stormEyeItems().map((d) => d.id));
 check("风暴眼", "事件读取", String(stormIds.length), stormIds.length ? 0 : NaN);
 for (const id of stormIds) {
   await visitStrict("#storm-eye/" + encodeURIComponent(id));
   await verifyStrict("风暴眼详情 " + id, { required: { "四格信息栏": ".meta4 .pcaps .pcap" } });
+  await verifyStormBadges("风暴眼详情 " + id);
   await checkDetailLine("风暴眼详情 " + id);
 }
 
@@ -560,6 +734,7 @@ for (const width of [1440, 1024, 390]) {
     renderStormEyeDetail(item.id);
   });
   await verifyStrict("风暴眼四平台 " + width + "px", { required: { "小红书": ".meta4 .plat-wordmark" } });
+  await verifyStormBadges("风暴眼四平台 " + width + "px");
   if (width === 1440) await checkDetailLine("风暴眼四平台 1440px");
   await visitStrict("#impersonation");
   if (width !== 1440) {
