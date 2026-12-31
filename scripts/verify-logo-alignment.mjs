@@ -185,9 +185,27 @@ results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "OS
 
 await open("file://" + path.join(site, "index.html") + "?module=overseas");
 results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "境外态势列表"));
+for (let n = 2; n <= Math.ceil((await page.evaluate(() => filteredClues().length)) / 20); n++) {
+  await page.evaluate((next) => {
+    catalogPagination[catalogPath].page = next;
+    refreshList();
+    window.__alignPlatformMarks && window.__alignPlatformMarks();
+  }, n);
+  await page.waitForTimeout(150);
+  results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "境外态势列表第" + n + "页"));
+}
 
 await open("file://" + path.join(site, "index.html") + "#");
 results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "风险主库列表"));
+for (let n = 2; n <= Math.ceil((await page.evaluate(() => filteredClues().length)) / 20); n++) {
+  await page.evaluate((next) => {
+    catalogPagination[catalogPath].page = next;
+    refreshList();
+    window.__alignPlatformMarks && window.__alignPlatformMarks();
+  }, n);
+  await page.waitForTimeout(150);
+  results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "风险主库列表第" + n + "页"));
+}
 
 await open("file://" + path.join(site, "archive.html"));
 results.push(...judge(await page.evaluate(collect), await shootLegacy(page), "历史存档列表"));
@@ -653,11 +671,69 @@ async function checkDetailLine(scope) {
 
 await page.route(/^https?:\/\//, (route) => route.abort());
 
+async function verifyCatalogPagination(scope) {
+  const d = await page.evaluate(() => {
+    const nav = document.querySelector(".catalog-pagination");
+    if (!nav) return null;
+    const r = nav.getBoundingClientRect();
+    const buttons = [...nav.querySelectorAll("button")].map(b => {
+      const q = b.getBoundingClientRect();
+      return { x:q.x, right:q.right, y:q.y, h:q.height, mid:q.y+q.height/2 };
+    });
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    const ink = (el) => {
+      const node=[...el.childNodes].find(n=>n.nodeType===3 && n.textContent.trim());
+      if(!node)return null;
+      const cs=getComputedStyle(el);
+      ctx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+      const m=ctx.measureText(node.textContent);
+      const range=document.createRange();range.selectNodeContents(node);
+      const box=range.getBoundingClientRect();
+      ctx.font=cs.fontWeight+" "+(parseFloat(cs.fontSize)*10)+"px "+cs.fontFamily;
+      const precise=ctx.measureText(node.textContent);
+      return box.top + m.fontBoundingBoxAscent - (precise.actualBoundingBoxAscent-precise.actualBoundingBoxDescent)/20;
+    };
+    const summary=[...nav.querySelectorAll(".cp-summary > span:not(.cp-sep)")].map(ink);
+    const buttonInk=[...nav.querySelectorAll("button")].map(b=>{
+      const v=ink(b.firstElementChild);
+      const q=b.getBoundingClientRect();
+      return v===null ? NaN : v-(q.y+q.height/2);
+    });
+    return { left:r.left,right:r.right,width:innerWidth,buttons,summary,buttonInk,
+      summaryNumeric:getComputedStyle(nav.querySelector(".cp-num")).fontVariantNumeric,
+      current:nav.querySelectorAll('[aria-current="page"]').length };
+  });
+  check(scope,"分页栏存在", "分页栏",d?0:NaN,0);
+  if(!d)return;
+  const outside=d.buttons.some(b=>b.x<d.left-1||b.right>d.right+1)||d.left< -1||d.right>d.width+1;
+  check(scope,"分页栏无溢出","分页栏",outside?NaN:0,0);
+  check(scope,"分页栏当前页","当前页",d.current===1?0:NaN,0);
+  check(scope,"分页数字等宽","等宽数字",d.summaryNumeric.includes("tabular-nums")?0:NaN,0);
+  const rows=d.buttons.filter(b=>Math.abs(b.y-d.buttons[0].y)<2);
+  check(scope,"分页按钮高度一致","分页按钮",Math.max(...d.buttons.map(b=>Math.abs(b.h-d.buttons[0].h))));
+  check(scope,"分页按钮同行居中","分页按钮",Math.max(...rows.map(b=>Math.abs(b.mid-rows[0].mid))));
+  check(scope,"分页摘要文字居中","分页摘要",Math.max(...d.summary.map(v=>v===null?NaN:Math.abs(v-d.summary[0]))));
+  check(scope,"分页按钮文字居中","分页按钮",Math.max(...d.buttonInk.map(v=>Math.abs(v))));
+}
+
 await visitStrict("#");
 await verifyStrict("风险主库筛选与列表", { required: { "平台筛选": ".platform-filter", "列表": ".row-line .plat" } });
+await verifyCatalogPagination("风险主库第1页");
+for (let n = 2; n <= Math.ceil((await page.evaluate(() => filteredClues().length)) / 20); n++) {
+  await page.evaluate((next) => { catalogPagination[catalogPath].page = next; refreshList(); }, n);
+  await verifyStrict("风险主库第" + n + "页", { required: { "列表": ".row-line .plat" } });
+  await verifyCatalogPagination("风险主库第" + n + "页");
+}
 
 await visitStrict("?module=overseas");
 await verifyStrict("境外态势筛选与列表", { required: { "平台筛选": ".platform-filter", "列表": ".row-line .plat", "小红书": ".plat-wordmark" } });
+await verifyCatalogPagination("境外态势第1页");
+for (let n = 2; n <= Math.ceil((await page.evaluate(() => filteredClues().length)) / 20); n++) {
+  await page.evaluate((next) => { catalogPagination[catalogPath].page = next; refreshList(); }, n);
+  await verifyStrict("境外态势第" + n + "页", { required: { "列表": ".row-line .plat" } });
+  await verifyCatalogPagination("境外态势第" + n + "页");
+}
 
 await visitStrict("#impersonation");
 for (let n = 1; n <= 20; n++) {
@@ -682,6 +758,39 @@ await page.evaluate(() => {
     steadyCardHtml({ id: String(i + 1), title: "排版校验", platform: p, discoveredAt: "2026-12-30 12:00" }, i, names.length)).join("") + "</div>";
 });
 await verifyStrict("稳中向好卡片", { required: { "卡片": ".sg-meta .plat" } });
+await page.evaluate(() => {
+  const panel=document.getElementById("steady-panel");
+  panel.innerHTML='<div class="sg-list">'+[0,1].map(i=>steadyCardHtml({
+    id:String(i+1),title:"排版校验",platform:"抖音",discoveredAt:"2026-12-30 12:00",
+    keywords:i===0
+      ? ["离婚带儿子一般人我还真看不上","离婚带儿子的没人要","都说离婚带儿子的没人要","我离婚带儿子说真的，一般人我还真看不上","都烂尾了","评论区出现大量相似表达","相关视频集中传播"]
+      : ["超长词条".repeat(45),"ABCDEFGHIJKLMNOPQRSTUVWXYZ".repeat(5),"其他词条"]
+  },i,2)).join("")+'</div>'+catalogPaginationHtml(MOD_STEADY,{total:96,page:1,pages:5});
+});
+await verifyCatalogPagination("稳中向好分页");
+{
+ const d=await page.evaluate(()=>{
+   let outside=0,indent=0,align=0,cards=0;
+   for(const root of document.querySelectorAll("#steady-panel .sg-keys")){
+     cards++;
+     const list=root.querySelector(".sg-kws"),label=root.querySelector(".sg-keys-label"),copy=root.querySelector(".sg-copy");
+     const l=list.getBoundingClientRect(),c=copy.getBoundingClientRect(),b=label.getBoundingClientRect();
+     const items=[...list.children].map(e=>({r:e.getBoundingClientRect(),over:e.scrollWidth>e.clientWidth+1}));
+     if(l.right>c.left+1)outside++;
+     let lastY=null;
+     for(const {r,over} of items){
+       if(r.left<l.left-1||r.right>l.right+1||over)outside++;
+       if(lastY===null||Math.abs(r.top-lastY)>1){indent=Math.max(indent,Math.abs(r.left-l.left));lastY=r.top;}
+     }
+     align=Math.max(align,Math.abs((b.top+b.bottom)/2-(items[0].r.top+Math.min(items[0].r.height,37)/2)),Math.abs(c.top-items[0].r.top));
+   }
+   return {cards,outside,indent,align};
+ });
+ check("稳中向好词条块","独立词条块无溢出","词条块",d.cards===2&&!d.outside?0:NaN,0);
+ check("稳中向好词条块","每行左对齐","词条块",d.indent);
+ check("稳中向好词条块","标签与复制按钮对齐首行","词条块",d.align);
+}
+
 
 await visitStrict("#storm-eye");
 await verifyStrict("风暴眼列表", { required: { "列表标签": ".wb .pcaps .pcap", "平台筛选": ".platform-filter" } });

@@ -4412,66 +4412,131 @@
       color: #6B6560;
       word-break: break-word;
     }
+    /* v2.12.0 核心梗词独立词条块与线索列表分页 */
     .sg-keys {
-      margin-top: auto;
-      padding-top: 0;
-      display: flex;
-      align-items: stretch;
-      border: 1px solid rgba(28, 25, 23, .12);
-      background: #F6F2EB;
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      padding-top:14px;
+      border:0;
+      border-top:1px solid #DDE0E4;
+      border-radius:0;
+      background:transparent;
+      font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;
     }
-    .sg-card .sg-keys { margin-top: 16px; }
-    .sg-card:not(.sg-card--no-media) .sg-keys { margin-top: auto; }
+    .sg-card .sg-keys { margin-top:16px; }
+    .sg-card:not(.sg-card--no-media) .sg-keys { margin-top:auto; }
+    .sg-body > .sg-meta:has(+ .sg-keys),
+    .sg-body > .sg-note:has(+ .sg-keys) { margin-bottom:16px; }
     .sg-keys-label {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 12px;
-      font-size: 12.5px;
-      color: #57534E;
-      border-right: 1px solid rgba(28, 25, 23, .12);
-      background: #EFE8E1;
-      white-space: nowrap;
+      flex:0 0 64px;
+      box-sizing:border-box;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      align-self:flex-start;
+      min-height:37px;
+      padding:0;
+      background:transparent;
+      border:0;
+      color:#343A42;
+      font-family:"Noto Serif SC","Noto Serif CJK SC",serif;
+      font-size:14px;
+      font-weight:600;
+      line-height:1.5;
+      letter-spacing:0;
+      white-space:nowrap;
     }
     .sg-kws {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      padding: 7px 12px;
-      gap: 0;
-      min-width: 0;
+      display:flex;
+      flex:1 1 auto;
+      flex-wrap:wrap;
+      align-items:stretch;
+      align-content:flex-start;
+      justify-content:flex-start;
+      gap:8px;
+      min-width:0;
+      margin:0;
+      padding:0;
+      list-style:none;
     }
     .sg-kw {
-      font-family: "Noto Sans Mono CJK SC", ui-monospace, monospace;
-      font-size: 13px;
-      color: #292524;
-      padding: 0 10px;
-      border-right: 1px solid rgba(28, 25, 23, .14);
-      line-height: 1.4;
+      box-sizing:border-box;
+      display:block;
+      flex:0 1 auto;
+      min-width:0;
+      max-width:100%;
+      padding:7px 14px 7px 13px;
+      margin:0;
+      background:#F1F3F5;
+      border:1px solid #D3D8DE;
+      border-left:2px solid #8C7474;
+      border-radius:2px;
+      color:#252A30;
+      font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;
+      font-size:14px;
+      font-weight:400;
+      line-height:1.5;
+      text-align:left;
+      text-indent:0;
+      white-space:normal;
+      overflow-wrap:break-word;
+      text-wrap:pretty;
     }
-    .sg-kw:first-child { padding-left: 0; }
-    .sg-kw:last-child { border-right: 0; }
+    .sg-kw:first-child { padding-left:13px; }
+    .sg-kw:last-child { border-right:1px solid #D3D8DE; }
     .sg-copy {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: .04em;
-      cursor: pointer;
-      line-height: 1;
-      white-space: nowrap;
-      color: #FBF9F4;
-      background: #991B1B;
-      border: 0;
-      padding: 0 16px;
-      min-height: 36px;
-      transition: background .15s ease;
+      flex:0 0 auto;
+      align-self:flex-start;
+      box-sizing:border-box;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      min-height:37px;
+      margin:0 0 0 auto;
+      padding:6px 14px;
+      font-family:inherit;
+      font-size:13px;
+      font-weight:500;
+      letter-spacing:0;
+      cursor:pointer;
+      line-height:1;
+      white-space:nowrap;
+      color:#8B1E1E;
+      background:#fff;
+      border:1px solid #C9CED4;
+      border-radius:2px;
+      transition:background .15s ease;
     }
-    .sg-copy:hover { background: #7F1D1D; }
-    .sg-copy.is-copied { background: #1E5631; }
-    .sg-copy svg { width: 14px; height: 14px; flex: none; }
+    .sg-copy:hover { background:#FBF5F4; border-color:#8B1E1E; color:#8B1E1E; }
+    .sg-copy.is-copied { background:#F0F7F2; border-color:#A8C4AE; color:#1E5631; }
+    .sg-copy svg { width:14px; height:14px; flex:none; }
+    .sg-copy:focus-visible, .catalog-pagination button:focus-visible {
+      outline:2px solid #8B1E1E;
+      outline-offset:2px;
+    }
+    @media (max-width:720px) {
+      .sg-keys {
+        display:grid;
+        grid-template-columns:64px minmax(0,1fr);
+        align-items:center;
+        gap:10px;
+        flex-wrap:wrap;
+      }
+      .sg-keys-label { grid-column:1; grid-row:1; }
+      .sg-copy {
+        grid-column:2;
+        grid-row:1;
+        align-self:center;
+        justify-self:end;
+        width:auto;
+        max-width:100%;
+        min-height:35px;
+        padding:6px 10px;
+      }
+      .sg-kws { grid-column:1 / -1; grid-row:2; width:100%; }
+    }
     .sg-state {
       padding: 40px 24px;
       text-align: center;
@@ -4598,8 +4663,6 @@
       .sg-card { grid-template-columns: minmax(0, 1fr); }
       .sg-media { margin: 14px 14px 0; height: 200px; }
       .sg-body { padding: 14px 16px 16px; }
-      .sg-keys { flex-wrap: wrap; }
-      .sg-copy { width: 100%; justify-content: center; padding: 10px 16px; }
     }
     /* v2.4.2【发现时间】筛选栏：方案 3 刻度标签 */
     .time-filters { align-items: flex-end !important; border-bottom: 1px solid rgba(92, 74, 62, 0.18); }
@@ -6695,6 +6758,110 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       gap: 6px;
     }
     .wb .se-badge-text { display: block; line-height: inherit; }
+    .catalog-pagination {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      margin-top:20px;
+      padding:18px 20px;
+      background:#FBF9F4;
+      border:1px solid rgba(28,25,23,.12);
+      border-radius:2px;
+      box-sizing:border-box;
+      font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;
+    }
+    .catalog-pagination .cp-summary {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      color:#52565C;
+      font-size:14px;
+      line-height:1.5;
+      white-space:nowrap;
+    }
+    .catalog-pagination .cp-num {
+      font-family:"Noto Sans CJK SC",sans-serif;
+      font-variant-numeric:tabular-nums;
+      font-feature-settings:"tnum" 1;
+      font-size:inherit;
+      font-weight:inherit;
+      line-height:inherit;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .catalog-pagination .cp-strong { color:#24272B; font-weight:600; }
+    .catalog-pagination .cp-sep { color:#9A9DA0; margin:0 4px; }
+    .catalog-pagination .cp-controls { display:flex; align-items:center; gap:6px; }
+    .catalog-pagination button {
+      box-sizing:border-box;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:36px;
+      min-width:36px;
+      margin:0;
+      padding:0 8px;
+      border:1px solid #CED2D7;
+      border-radius:2px;
+      background:#fff;
+      color:#34383E;
+      font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;
+      font-size:14px;
+      font-weight:400;
+      line-height:1;
+      font-variant-numeric:tabular-nums;
+      letter-spacing:0;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .catalog-pagination button.cp-step { padding:0 14px; }
+    .catalog-pagination button.cp-prev { margin-right:6px; }
+    .catalog-pagination button.cp-next { margin-left:6px; }
+    .catalog-pagination button[aria-current="page"] {
+      background:#8B1E1E;
+      border-color:#8B1E1E;
+      color:#fff;
+      font-weight:600;
+      cursor:default;
+    }
+    .catalog-pagination button:hover:not(:disabled):not([aria-current="page"]) {
+      border-color:#8B1E1E;
+      color:#8B1E1E;
+    }
+    .catalog-pagination button:disabled {
+      color:#92969C;
+      background:#F3F4F5;
+      border-color:#E0E2E5;
+      cursor:default;
+    }
+    .catalog-pagination .cp-ellipsis {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:24px;
+      height:36px;
+      color:#6F7379;
+    }
+    .catalog-pagination button span,
+    .catalog-pagination .cp-summary > span:not(.cp-sep) {
+      text-box:trim-both cap alphabetic;
+    }
+
+    .catalog-pagination[hidden] { display:none !important; }
+    .catalog-pagination .cp-summary > span { translate:0 var(--cp-ink-y, 0px); }
+    #clue-list, #steady-panel .sg-list { scroll-margin-top:16px; }
+    @media(max-width:760px) {
+      .catalog-pagination { flex-wrap:wrap; padding:12px; gap:12px; }
+      .catalog-pagination .cp-summary { gap:4px; }
+      .catalog-pagination .cp-controls { width:100%; flex-wrap:wrap; justify-content:flex-start; gap:4px; }
+      .catalog-pagination button { height:34px; min-width:32px; padding:0 6px; font-size:13px; }
+      .catalog-pagination button.cp-step { padding:0 9px; }
+      .catalog-pagination button.cp-prev { margin-right:2px; }
+      .catalog-pagination button.cp-next { margin-left:2px; }
+      .catalog-pagination .cp-ellipsis { width:16px; height:34px; }
+    }
   </style>
 </head>
 <body>
@@ -7172,6 +7339,111 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       return hits;
     }
 
+    // ===== v2.12.0 线索列表分页 START =====
+    const CATALOG_PAGE_SIZE = 20;
+    const catalogPagination = {
+      [MOD_MAIN]: { page: 1, signature: null },
+      [MOD_OVER]: { page: 1, signature: null },
+      [MOD_STEADY]: { page: 1, signature: null }
+    };
+    const catalogSavedPlatforms = { [MOD_MAIN]: "all", [MOD_OVER]: "all" };
+    let catalogPlatformModule = null;
+
+    function catalogPageNumbers(current, total) {
+      if (total <= 7) return Array.from({ length: Math.max(0, total) }, (_, i) => i + 1);
+      const wanted = new Set([1, total, current - 1, current, current + 1]);
+      if (current <= 3) [2, 3, 4].forEach(n => wanted.add(n));
+      if (current >= total - 2) [total - 3, total - 2, total - 1].forEach(n => wanted.add(n));
+      const nums = [...wanted].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+      const out = [];
+      nums.forEach((n, i) => {
+        if (i && n - nums[i - 1] > 1) {
+          if (n - nums[i - 1] === 2) out.push(n - 1);
+          else out.push("…");
+        }
+        out.push(n);
+      });
+      return out;
+    }
+
+    function resetCatalogPage(module) {
+      if (catalogPagination[module]) catalogPagination[module].page = 1;
+    }
+
+    function catalogPageSlice(module, rows, signature) {
+      const state = catalogPagination[module];
+      if (signature !== undefined) {
+        if (state.signature !== null && state.signature !== signature) state.page = 1;
+        state.signature = signature;
+      }
+      const total = rows.length;
+      const pages = Math.max(1, Math.ceil(total / CATALOG_PAGE_SIZE));
+      state.page = Math.min(pages, Math.max(1, Math.trunc(Number(state.page) || 1)));
+      const start = (state.page - 1) * CATALOG_PAGE_SIZE;
+      return { page: state.page, pages, total, items: rows.slice(start, start + CATALOG_PAGE_SIZE), visible: total > CATALOG_PAGE_SIZE };
+    }
+
+    function catalogFilterSignature() {
+      return JSON.stringify([query, riskFilter, timeFilter, platformFilter,
+        timeFilter === "custom" ? customStart : "",
+        timeFilter === "custom" ? customEnd : ""]);
+    }
+
+    function rememberCatalogPlatform() {
+      if (catalogPlatformModule === MOD_MAIN || catalogPlatformModule === MOD_OVER) {
+        catalogSavedPlatforms[catalogPlatformModule] = platformFilter;
+      }
+    }
+
+    function selectCatalogPlatformModule(next) {
+      rememberCatalogPlatform();
+      catalogPlatformModule = next;
+      return (next === MOD_MAIN || next === MOD_OVER) ? catalogSavedPlatforms[next] : "all";
+    }
+
+    function catalogPaginationHtml(module, p) {
+      if (!p || p.total <= CATALOG_PAGE_SIZE) return "";
+      const names = { [MOD_MAIN]: "风险主库", [MOD_OVER]: "境外态势", [MOD_STEADY]: "稳中向好" };
+      const button = (text, target, cls) => {
+        const disabled = target < 1 || target > p.pages;
+        const attrs = cls ? "" : ' aria-label="第 ' + target + ' 页"' + (target === p.page ? ' aria-current="page"' : "");
+        return '<button type="button" class="' + cls + '" data-catalog-page="' + target + '" data-pagination-module="' + module + '"' +
+          attrs + (disabled ? " disabled" : "") + '><span' + (cls ? "" : ' class="cp-num"') + '>' + text + '</span></button>';
+      };
+      const numbers = catalogPageNumbers(p.page, p.pages).map(n => n === "…"
+        ? '<span class="cp-ellipsis" aria-hidden="true">…</span>'
+        : button(String(n), n, "")).join("");
+      return '<nav class="catalog-pagination" data-pagination="' + module + '" aria-label="' + names[module] + '列表分页">' +
+        '<div class="cp-summary" aria-live="polite"><span>第</span><span class="cp-num cp-strong">' + p.page +
+        '</span><span>/</span><span class="cp-num">' + p.pages + '</span><span>页</span><span class="cp-sep">·</span>' +
+        '<span>共</span><span class="cp-num cp-strong">' + p.total + '</span><span>条</span></div>' +
+        '<div class="cp-controls">' + button("上一页", p.page - 1, "cp-step cp-prev") + numbers +
+        button("下一页", p.page + 1, "cp-step cp-next") + '</div></nav>';
+    }
+
+    function changeCatalogPage(module, target) {
+      if (module !== catalogPath || !catalogPagination[module]) return false;
+      let rows;
+      if (module === MOD_STEADY) {
+        if (!isSteadyLoggedIn()) return false;
+        rows = steadyFilteredEntries();
+      } else rows = filteredClues();
+      const pages = Math.max(1, Math.ceil(rows.length / CATALOG_PAGE_SIZE));
+      if (!Number.isInteger(target) || target < 1 || target > pages) return false;
+      catalogPagination[module].page = target;
+      if (module === MOD_STEADY) renderSteadyPanel();
+      else refreshList();
+      listPlaceToken++;
+      const top = document.getElementById(module === MOD_STEADY ? "steady-panel" : "clue-list");
+      const list = module === MOD_STEADY && top ? (top.querySelector(".sg-list") || top) : top;
+      if (list) {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        list.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+      return true;
+    }
+    // ===== v2.12.0 线索列表分页 END =====
+
     function filteredClues() {
       const rows = activeClues().filter((c) => matchesRisk(c) && inTimeRange(c) && matchesSearch(c) && matchesPlatform(c));
       return rows.slice().sort((a, b) => {
@@ -7181,8 +7453,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       });
     }
 
-    function listRowsHtml() {
-      const rows = filteredClues();
+    function listRowsHtml(pageRows) {
+      const rows = Array.isArray(pageRows) ? pageRows : filteredClues().slice(0, CATALOG_PAGE_SIZE);
       if (!rows.length) return `<div class="empty">没有匹配的记录</div>`;
       return rows.map((c) => {
         const domestic = isDomesticClue(c);
@@ -7672,6 +7944,9 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function resetSteadyState(keepUid) {
       stopSteadyPolling();
+      resetCatalogPage(MOD_STEADY);
+      catalogPagination[MOD_STEADY].signature = null;
+      Object.assign(steadyFilters, { query: "", risk: "all", platform: "all", time: "all", start: "", end: "", sort: "default" });
       steadyState.items = [];
       steadyState.meta = null;
       steadyState.count = null;
@@ -7854,7 +8129,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const keysHtml = kws.length
         ? '<div class="sg-keys">' +
             '<span class="sg-keys-label">核心梗词</span>' +
-            '<span class="sg-kws">' + kws.map(function (w) { return '<span class="sg-kw">' + esc(w) + '</span>'; }).join("") + '</span>' +
+            '<ol class="sg-kws">' + kws.map(function (w) { return '<li class="sg-kw">' + esc(w) + '</li>'; }).join("") + '</ol>' +
             '<button type="button" class="sg-copy" data-steady-copy="' + index + '">' + STEADY_COPY_SVG + '<span>一键复制检索词</span></button>' +
           '</div>'
         : "";
@@ -7881,6 +8156,46 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       '</article>';
     }
 
+    const steadyFilters = { query: "", risk: "all", platform: "all", time: "all", start: "", end: "", sort: "default" };
+
+    function steadyFilteredEntries() {
+      const f = steadyFilters;
+      const needle = String(f.query || "").trim().toLowerCase();
+      const entries = steadyState.items.map(function (item, index) { return { item: item, index: index }; }).filter(function (entry) {
+        const item = entry.item || {};
+        const domains = Array.isArray(item.domainTags) ? item.domainTags : [];
+        if (f.risk !== "all" && domains.indexOf(f.risk) < 0) return false;
+        const platforms = [item.platform, item.sourcePlatform].concat(Array.isArray(item.domesticPlatforms) ? item.domesticPlatforms : []);
+        if (f.platform !== "all" && platforms.indexOf(f.platform) < 0) return false;
+        if (f.time !== "all") {
+          const date = String(item.discoveredAt || "");
+          const iso = date.match(/^\d{4}-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/);
+          const foundAt = iso ? Number(iso[1]) + "月" + Number(iso[2]) + "日" + (iso[3] ? " " + iso[3] : "") : date;
+          if (!inTimeRange({ foundAt: foundAt }, f.time, f.start, f.end)) return false;
+        }
+        if (needle) {
+          const code = steadyCodeFor(item, entry.index, steadyState.items.length);
+          const blob = [code, item.id, item.title, item.note, item.platform].concat(Array.isArray(item.keywords) ? item.keywords : [], domains).join(" ").toLowerCase();
+          if (!blob.includes(needle)) return false;
+        }
+        return true;
+      });
+      if (f.sort === "oldest") entries.reverse();
+      return entries;
+    }
+
+    function setSteadyFilters(changes) {
+      let changed = false;
+      Object.keys(changes || {}).forEach(function (key) {
+        if (Object.prototype.hasOwnProperty.call(steadyFilters, key) && steadyFilters[key] !== changes[key]) {
+          steadyFilters[key] = changes[key];
+          changed = true;
+        }
+      });
+      if (changed) resetCatalogPage(MOD_STEADY);
+      renderSteadyPanel();
+    }
+
     function renderSteadyPanel() {
       const panel = document.getElementById("steady-panel");
       if (!panel) return;
@@ -7901,12 +8216,15 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       } else if (steadyState.error && !steadyState.loaded) {
         body = '<div class="sg-list"><div class="sg-state sg-state--err"><span>' + esc(steadyState.error) + '</span><button type="button" class="sg-retry" data-steady-retry>重新加载</button></div></div>';
       } else if (!steadyState.items.length) {
+        catalogPagination[MOD_STEADY].page = 1;
+        catalogPagination[MOD_STEADY].signature = JSON.stringify(steadyFilters);
         body = '<div class="sg-list"><div class="sg-state">暂无记录</div></div>';
       } else {
         const total = steadyState.items.length;
-        body = '<div class="sg-list">' + steadyState.items.map(function (it, idx) {
-          return steadyCardHtml(it, idx, total);
-        }).join("") + '</div>';
+        const p = catalogPageSlice(MOD_STEADY, steadyFilteredEntries(), JSON.stringify(steadyFilters));
+        body = '<div class="sg-list">' + (p.items.length ? p.items.map(function (entry) {
+          return steadyCardHtml(entry.item, entry.index, total);
+        }).join("") : '<div class="sg-state">没有匹配的记录</div>') + '</div>' + catalogPaginationHtml(MOD_STEADY, p);
       }
       panel.innerHTML = head + body;
       steadySyncTabAndStatus();
@@ -8254,7 +8572,22 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function refreshList() {
       const list = document.getElementById("clue-list");
-      if (list) list.innerHTML = listRowsHtml();
+      if (list) {
+        const all = filteredClues();
+        const p = catalogPageSlice(catalogPath, all, catalogFilterSignature());
+        if (pendingHighlight) {
+          const hi = all.findIndex(c => c.id === pendingHighlight);
+          if (hi >= 0) {
+            catalogPagination[catalogPath].page = Math.floor(hi / CATALOG_PAGE_SIZE) + 1;
+            Object.assign(p, catalogPageSlice(catalogPath, all));
+          }
+        }
+        list.innerHTML = listRowsHtml(p.items);
+        const previous = list.nextElementSibling;
+        if (previous && previous.classList.contains("catalog-pagination")) previous.remove();
+        const pagination = catalogPaginationHtml(catalogPath, p);
+        if (pagination) list.insertAdjacentHTML("afterend", pagination);
+      }
       syncFilterChrome();
     }
 
@@ -8294,7 +8627,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function setCatalogPath(next) {
       catalogPath = next === MOD_OVER ? MOD_OVER : (next === MOD_STEADY ? MOD_STEADY : MOD_MAIN);
-      platformFilter = "all";
+      platformFilter = selectCatalogPlatformModule(catalogPath);
       const url = new URL(location.href);
       url.searchParams.delete("path");
       if (catalogPath === MOD_OVER || catalogPath === MOD_STEADY) url.searchParams.set("module", catalogPath);
@@ -8376,11 +8709,13 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       });
       input.addEventListener("compositionend", function (e) {
         composing = false;
+        if (query !== e.target.value) resetCatalogPage(catalogPath);
         query = e.target.value;
         refreshList();
       });
       input.addEventListener("input", function (e) {
         if (composing || e.isComposing) return;
+        if (query !== e.target.value) resetCatalogPage(catalogPath);
         query = e.target.value;
         refreshList();
       });
@@ -8474,7 +8809,9 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const btn = e.target.closest("[data-platform-filter]");
         if (!btn) return;
         const next = btn.getAttribute("data-platform-filter") || "all";
-        platformFilter = (next !== "all" && next === platformFilter) ? "all" : next;
+        const nextPlatform = (next !== "all" && next === platformFilter) ? "all" : next;
+        if (nextPlatform !== platformFilter) resetCatalogPage(catalogPath);
+        platformFilter = nextPlatform;
         syncFilterChrome();
         refreshList();
       });
@@ -8579,7 +8916,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function selectTimeFilter(next) {
       if (next === "custom") ensureCustomDates();
-      if (next !== timeFilter) timeFilter = next;
+      if (next !== timeFilter) {
+        timeFilter = next;
+        resetCatalogPage(catalogPath);
+      }
       syncFilterChrome();
       refreshList();
     }
@@ -8796,6 +9136,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const next = btn.getAttribute("data-risk-filter") || "all";
         if (next === riskFilter) return;
         riskFilter = next;
+        resetCatalogPage(catalogPath);
         box.querySelectorAll("[data-risk-filter]").forEach((el) => {
           const on = el.getAttribute("data-risk-filter") === riskFilter;
           el.classList.toggle("is-on", on);
@@ -11924,6 +12265,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const clue = id && findClue(id);
       if (clue && (clueModule(clue) === MOD_MAIN || clueModule(clue) === MOD_OVER)) catalogPath = clueModule(clue);
       else catalogPath = pathFromQuery();
+      if (catalogPlatformModule !== catalogPath) platformFilter = selectCatalogPlatformModule(catalogPath);
       const app = document.getElementById("app");
       if (!clue) {
         document.title = "红孩子";
@@ -16810,6 +17152,12 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
 
     document.addEventListener("click", function (e) {
+      const pageBtn = e.target && e.target.closest ? e.target.closest("[data-catalog-page]") : null;
+      if (pageBtn) {
+        e.preventDefault();
+        if (!pageBtn.disabled) changeCatalogPage(pageBtn.getAttribute("data-pagination-module"), Number(pageBtn.getAttribute("data-catalog-page")));
+        return;
+      }
       if (typeof handleExpandClick === "function" && handleExpandClick(e)) return;
       if (typeof handleShareClick === "function" && handleShareClick(e)) return;
       if (typeof handleSteadyClick === "function" && handleSteadyClick(e)) return;
@@ -17625,7 +17973,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
   <script>
   (function () {
     /* 按当前系统实际字体测量墨迹，修正计数数字与同行文字的位置。 */
-    const groupSelector = ".path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .cu-tabs .cu-tab, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
+    const groupSelector = ".catalog-pagination .cp-summary, .path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .cu-tabs .cu-tab, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
     const countSelector = ".path-tab-count, .time-filter-count, .platform-filter-count, .risk-filter-count, .risk-more-n, .se-chip > .n, .se-sum-n, .cu-count, .imp-page .seg button > .n, .imp-page .status-pills button > .n, .imp-page .obj button > .n, .imp-page .pf > .n";
     const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n";
     const ctx = document.createElement("canvas").getContext("2d");
@@ -17760,6 +18108,24 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
               outer = targetCenter - digitCenter;
             }
             changes.push({ count: count, inner: inner, outer: outer, inside: inside });
+          });
+        });
+        document.querySelectorAll(".catalog-pagination .cp-summary").forEach(function (summary) {
+          if (!summary.getClientRects().length) return;
+          const spans = Array.from(summary.children);
+          const readings = spans.map(function (el) {
+            const node = firstText(el);
+            if (!node) return null;
+            const m = ink(node);
+            if (!m) return null;
+            const previous = parseFloat(el.style.getPropertyValue("--cp-ink-y")) || 0;
+            return { el: el, top: m.top - previous, bottom: m.bottom - previous };
+          }).filter(Boolean);
+          const han = readings.filter(function (r) { return /[\u3400-\u9fff]/.test(r.el.textContent); });
+          if (!han.length) return;
+          const center = han.reduce(function (sum, r) { return sum + (r.top + r.bottom) / 2; }, 0) / han.length;
+          readings.forEach(function (r) {
+            setShift(r.el, "--cp-ink-y", center - (r.top + r.bottom) / 2);
           });
         });
         changes.forEach(function (c) {
