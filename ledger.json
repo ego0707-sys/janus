@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "614400be2fc0c17c",
-  "updatedAt": "2026-12-31 02:50 北京时间",
-  "updatedLabel": "12月31日 02:50",
-  "clueCount": 895,
-  "topId": "OS-041",
+  "revision": "b85d7dcb6c79c5df",
+  "updatedAt": "2026-12-31 13:12 北京时间",
+  "updatedLabel": "12月31日 13:12",
+  "clueCount": 896,
+  "topId": "IR-048",
   "clues": [
+    {
+      "id": "IR-048",
+      "title": "小红书多账号批量复用 AI「Lower class」四宫格图文制造国内外家庭阶层刻板印象对立",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借AI合成素材标签化渲染贫富阶层对立情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5
+    },
     {
       "id": "OS-041",
       "title": "抖音屏蔽设置页实测将现任最高领导人姓名设为永久屏蔽",

@@ -1,12 +1,79 @@
 {
   "meta": {
-    "updatedLabel": "12月31日 02:50",
-    "updatedAt": "2026-12-31 02:50 北京时间",
-    "sourceNote": "含至 12月31日 02:50（北京时间）已立案线索",
-    "clueCount": 895,
-    "revision": "614400be2fc0c17c"
+    "updatedLabel": "12月31日 13:12",
+    "updatedAt": "2026-12-31 13:12 北京时间",
+    "sourceNote": "含至 12月31日 13:12（北京时间）已立案线索",
+    "clueCount": 896,
+    "revision": "b85d7dcb6c79c5df"
   },
   "clues": [
+    {
+      "id": "IR-048",
+      "title": "小红书多账号批量复用 AI「Lower class」四宫格图文制造国内外家庭阶层刻板印象对立",
+      "summary": "近五日小红书十余个账号扎堆发布统一AI四宫格图文，居中标注「Lower class」，套用国内外家庭阶层刻板印象标题集中刷屏。同一套AI合成拼图被反复更换「美国人眼中」「日本人眼中」等外部视角马甲跨账号搬运，搭配贫富对比清单卡放大阶层焦虑。搜索「不同经济阶层家庭差异」综合与最新页均见近二十条近期同质帖，单帖最高逾四千赞，评论区已现换皮造假质疑与贫富差距争论。",
+      "status": "待站内回查",
+      "foundPlatform": "小红书",
+      "foundAt": "12月31日 12:54",
+      "foundAtUncertain": false,
+      "account": "@Tony",
+      "quote": "「Lower class」\n「日本人眼中的中国家庭不同阶级」\n「你们有没有觉得穷人生孩子就是让孩子受苦的」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.xiaohongshu.com/explore/6b3213b400000000040260fc",
+      "lookupPlatform": "小红书",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「Lower class」\n「日本人眼中的中国家庭不同阶级」\n「你们有没有觉得穷人生孩子就是让孩子受苦的」"
+      ],
+      "links": [
+        {
+          "label": "小红书 · 小红书笔记：@碎片精读《中国各阶层刻板印象》（1760赞、348评）（12月29日）",
+          "href": "https://www.xiaohongshu.com/explore/6b3213b400000000040260fc"
+        },
+        {
+          "label": "小红书 · 小红书笔记：@小红薯645029A9《日本人眼中的中国家庭不同阶级》（1179赞、201评）（12月29日）",
+          "href": "https://www.xiaohongshu.com/explore/6b320c85000000001003fd7f"
+        },
+        {
+          "label": "小红书 · 小红书笔记：@大灰狼先生🐺《韩国不同阶级的家庭》（4157赞、260评）（12月26日）",
+          "href": "https://www.xiaohongshu.com/explore/6b2eedf60000000033035c12"
+        },
+        {
+          "label": "小红书 · 小红书笔记：@Tony的日常(想退休版)《六大阶层刻板印象，西雅图版》（12月29日）",
+          "href": "https://www.xiaohongshu.com/explore/6b32f8ee000000003303a000"
+        },
+        {
+          "label": "小红书 · 小红书笔记：@勤劳的存锋《新西兰不同阶层衣食住行》（12月30日）",
+          "href": "https://www.xiaohongshu.com/explore/6b3459450000000034002baa"
+        }
+      ],
+      "domesticDetail": "已核对5条境内原帖链接，其中3条附有单帖实证截图，并附搜索结果页截图；对照线上全部目录与台账逐条去重，未命中已收录旧题。",
+      "history": [
+        {
+          "time": "12月31日 12:54",
+          "text": "境内巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借AI合成素材标签化渲染贫富阶层对立情绪。",
+      "path": "domestic",
+      "foundPlace": "小红书「不同经济阶层家庭差异」综合与最新搜索结果页及原帖页面。",
+      "signal": "多个普通及海外生活账号发布同一套人工智能生成的街景、出租屋、交通工具与餐食四宫格拼图，画面居中标注「Lower class」，并套用国内外家庭阶层刻板印象标题。",
+      "domainTags": [
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借AI合成素材标签化渲染贫富阶层对立情绪"
+      ],
+      "imageCount": 4,
+      "sampleCount": 5,
+      "images": [
+        "r143-ir048-01",
+        "r143-ir048-02",
+        "r143-ir048-03",
+        "r143-ir048-04"
+      ]
+    },
     {
       "id": "OS-041",
       "title": "抖音屏蔽设置页实测将现任最高领导人姓名设为永久屏蔽",
@@ -45888,8 +45955,8 @@
     "RAD-384：资讯／历史转载，不计入原生样本。",
     "RAD-385：公开配图已涂去平台纯数字账号。"
   ],
-  "sample_posts": 1460,
-  "image_count": 1964,
+  "sample_posts": 1465,
+  "image_count": 1968,
   "appeared_count": 0,
   "notes": []
 }
