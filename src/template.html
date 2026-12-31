@@ -5015,6 +5015,21 @@
       font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
       font-size: 19px; font-weight: 700; line-height: 1.45; color: #1C1917;
     }
+    /* 风暴眼列表：右侧平台标多行排布，中间标题两端对齐 */
+    @media (min-width: 801px) {
+      .wb .a-row[data-se-open] {
+        grid-template-columns: 118px minmax(0, 1fr) 240px;
+      }
+      .wb .a-row[data-se-open] .r .pcaps {
+        display: flex; flex-wrap: wrap; justify-content: flex-end;
+        align-content: flex-start; gap: 7px 6px;
+      }
+    }
+    .wb .a-row[data-se-open] > .m { min-width: 0; }
+    .wb .a-row[data-se-open] .t {
+      text-align: justify; text-justify: inter-ideograph;
+      text-align-last: auto; line-break: strict;
+    }
     .a-row .t a { color: inherit; text-decoration: none; }
     .a-row .t a:hover { color: #991B1B; text-decoration: none; }
     .a-row .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }

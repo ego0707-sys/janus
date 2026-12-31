@@ -371,7 +371,9 @@ test("稳中向好 popup uses authoritative SG codes and never exposes internal 
 test("Storm Eye list platform groups wrap toward the timestamp on desktop and mobile", () => {
   for (const file of ["src/template.html", "index.html"]) {
     const text = read(file);
-    assert.match(text, /\.a-row\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*118px minmax\(0, 1fr\) 384px;/);
+    assert.match(text, /@media \(min-width: 801px\)\s*\{\s*\.wb \.a-row\[data-se-open\]\s*\{\s*grid-template-columns:\s*118px minmax\(0, 1fr\) 240px;/);
+    assert.match(text, /\.wb \.a-row\[data-se-open\] \.r \.pcaps\s*\{[^}]*flex-wrap:\s*wrap;[^}]*justify-content:\s*flex-end;[^}]*align-content:\s*flex-start;[^}]*gap:\s*7px 6px;/);
+    assert.match(text, /\.wb \.a-row\[data-se-open\] \.t\s*\{[^}]*text-align:\s*justify;[^}]*text-justify:\s*inter-ideograph;[^}]*text-align-last:\s*auto;[^}]*line-break:\s*strict;/);
     assert.match(text, /\.wb \.a-row \.r \.pcaps\s*\{[^}]*flex-wrap:\s*wrap;[^}]*justify-content:\s*flex-end;[^}]*width:\s*100%;/);
     assert.match(text, /@media \(max-width: 800px\)\s*\{\s*\.wb \.a-row \.r \.pcaps\s*\{\s*justify-content:\s*flex-start;/);
   }
