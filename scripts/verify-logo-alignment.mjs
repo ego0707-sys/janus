@@ -428,8 +428,9 @@ async function settleStrict() {
 async function verifyStrict(scope, options = {}) {
   await settleStrict();
   const data = await page.evaluate(collectStrict);
-  check(scope, "覆盖平台标签", "可见平台标记数 " + data.marks.length,
-    data.marks.length >= (options.min ?? 1) ? 0 : NaN);
+  const textOnlyPlats = await page.evaluate(() => [...document.querySelectorAll(".plat.media-mark")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().width > 0).length);
+  check(scope, "覆盖平台标签", "可见平台标记数 " + data.marks.length + "，纯文字媒体 " + textOnlyPlats,
+    (data.marks.length + textOnlyPlats) >= (options.min ?? 1) ? 0 : NaN);
   for (const [label, selector] of Object.entries(options.required || {})) {
     const n = await page.locator(selector).evaluateAll((els) => els.filter((e) => e.checkVisibility() && e.getBoundingClientRect().width > 0).length);
     check(scope, "覆盖区域", label + " " + n, n > 0 ? 0 : NaN);
@@ -873,16 +874,19 @@ const mediaCheck = await page.evaluate(() => {
   host.innerHTML = ["新浪财经", "新浪网", "新浪", "新浪新闻"].map((n) => plat(n) + decorateText(n + "及腾讯新闻")).join("");
   const bad = [];
   for (const p of PLATFORMS) {
-    if ((p.keys || []).some((k) => ["新浪", "新浪网", "新浪财经", "新浪新闻", "sina"].includes(String(k).toLowerCase()))) bad.push(p.keys[0]);
     if (/<text[\s>]/i.test(p.svg)) bad.push(p.keys[0] + " SVG文字");
   }
-  if (host.querySelector("svg")) bad.push("新浪媒体仍渲染图标");
-  for (const link of [linkLabel("新浪财经报道", "https://finance.sina.com.cn/")]) {
-    if (typeof link === "string" && link.includes("<svg")) bad.push("新浪媒体链接仍渲染图标");
+  const sinaMark = PLATFORMS.find((p) => (p.keys || []).includes("新浪财经"));
+  if (!sinaMark || /<text[\s>]/i.test(sinaMark.svg) || /<image\b/i.test(sinaMark.svg)) bad.push("新浪媒体不是官方矢量眼睛标志");
+  if (!host.querySelector("svg")) bad.push("新浪媒体未渲染官方标志");
+  for (const name of ["澎湃新闻", "网易新闻", "警方通报", "校方通报"]) {
+    const plain = document.createElement("div");
+    plain.innerHTML = plat(name);
+    if (plain.querySelector("svg")) bad.push(name + " 不应渲染图标");
   }
   return bad;
 });
-check("媒体图标", "无图标媒体显示纯文字", mediaCheck.join("、") || "新浪系列", mediaCheck.length ? mediaCheck.length : 0, 0);
+check("媒体图标", "官方标志与纯文字媒体", mediaCheck.join("、") || "新浪系列", mediaCheck.length ? mediaCheck.length : 0, 0);
 if (fs.existsSync(path.join(site, "src", "logo.py"))) {
   const logoSource = fs.readFileSync(path.join(site, "src", "logo.py"), "utf8");
   check("媒体图标", "禁止生成单字图标", "src/logo.py", /(?:cjk_char_svg|latin_char_svg)\s*\(/.test(logoSource) ? 1 : 0, 0);

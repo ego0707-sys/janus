@@ -17,8 +17,11 @@ function platforms() {
 
 test("v2.11.4 media without official icons remain plain text", () => {
   const list = platforms();
+  const sina = list.find((p) => p.keys.includes("新浪财经"));
+  assert.ok(sina, "新浪官方眼睛标志应进入全站注册表");
+  assert.ok(!/<text[\s>]/i.test(sina.svg), "新浪不得使用单字文字图标");
+  assert.ok(!/<image\b/i.test(sina.svg), "新浪应使用官方矢量眼睛标志");
   for (const p of list) {
-    assert.ok(!p.keys.some((k) => ["新浪", "新浪网", "新浪财经", "新浪新闻", "sina"].includes(k)), p.keys.join(","));
     assert.ok(!/<text[\s>]/i.test(p.svg), "no text-generated platform icon: " + p.keys[0]);
   }
   const logo = read("src/logo.py");
@@ -33,7 +36,8 @@ test("v2.11.4 media without official icons remain plain text", () => {
   const ctx = { PLATFORMS: list, esc: (s) => String(s ?? "") };
   vm.createContext(ctx);
   vm.runInContext(["matchPlatform", "isWordmark", "platOne", "plat"].map(fn).join("\n"), ctx);
-  for (const name of ["新浪财经", "新浪网", "新浪新闻"]) assert.equal(ctx.plat(name), name);
+  for (const name of ["新浪财经", "新浪网", "新浪新闻"]) assert.match(ctx.plat(name), /<svg/, name + " 应显示新浪官方眼睛标志");
+  for (const name of ["澎湃新闻", "网易新闻", "警方通报"]) assert.equal(ctx.plat(name), name, name + " 无清晰官方图形标志时保持纯文字");
   for (const name of ["快手", "知乎", "小红书", "抖音"]) assert.match(ctx.plat(name), /<svg/);
 });
 

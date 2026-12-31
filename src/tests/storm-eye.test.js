@@ -399,7 +399,8 @@ test("v2.7.0 storm-eye detail distinguishes social posts from media reports acro
     const mediaMarks = (block.match(/class="plat media-mark"/g) || []).length;
     assert.equal(mediaMarks, expectedMedia, item.id + " media report marks");
     if (expectedMedia > 0) {
-      assert.match(block, /mark-media/, item.id + " renders mark-media");
+      assert.match(block, /media-mark|<svg/, item.id + " renders a media source label");
+      assert.equal(block.includes("mark-media"), false, item.id + " no generic newspaper icon");
     }
   }
   assert.ok(totalSocial > 0, "has social post samples");
