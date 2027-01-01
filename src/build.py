@@ -1489,6 +1489,7 @@ DOMAIN_TAGS = [
     "涉军",
     "涉警",
     "历史虚无主义",
+    "涉文革",
     "未成年人网络保护",
     "性别对立",
     "“饭圈”乱象",
@@ -1582,7 +1583,7 @@ def load_risk_tags() -> tuple[dict[str, list[str]], dict[str, list[str]], dict]:
     if data.get("field") != "domainTags":
         raise SystemExit("risk-tags.json field must be domainTags")
     if list(data.get("values") or []) != DOMAIN_TAGS:
-        raise SystemExit("risk-tags.json values must match the locked 21 names in order")
+        raise SystemExit(f"risk-tags.json values must match the locked {len(DOMAIN_TAGS)} names in order")
     if "人工复核" in DOMAIN_TAGS or "人工复核" in (data.get("values") or []):
         raise SystemExit("人工复核 is a filter/badge label, not a locked domain tag")
     if data.get("untaggedFilter") != "人工复核":
