@@ -194,11 +194,11 @@ function fixtureV20(baseUrl) {
   };
 }
 
-test("v2.15.0 static template and built index have version 2.15.0, zero leaked NJ data, zero old graph code, zero 涉政有害 branch", () => {
-  assert.equal(read("VERSION").trim(), "2.15.0");
+test("v2.15.1 static template and built index have version 2.15.1, zero leaked NJ data, zero old graph code, zero 涉政有害 branch", () => {
+  assert.equal(read("VERSION").trim(), "2.15.1");
   const tpl = read("src/template.html");
   const idx = read("index.html");
-  assert.match(idx, /<span class="site-version">v2\.15\.0<\/span>/);
+  assert.match(idx, /<span class="site-version">v2\.15\.1<\/span>/);
   for (const [name, content] of [["src/template.html", tpl], ["index.html", idx]]) {
     assert.ok(!/\bNJ-\d{3}\b/.test(content), name + " must not embed NJ-xxx records");
     assert.ok(!/\bNJS-\d{3}\b/.test(content), name + " must not embed NJS-xxx records");

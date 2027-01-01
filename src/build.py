@@ -148,6 +148,13 @@ def build_public_clue(raw: dict, clue: dict) -> dict:
             pub["summaryBlocks"] = blocks
     if pub.get("summary"):
         pub["summary"] = strip_pending_status_text(pub["summary"])
+    # foundAt is shown without a year. Keep the full discoveredAt only when the
+    # year is not the legacy 2026, so existing public records stay unchanged and
+    # the page can still sort and filter 2027+ clues across the year boundary.
+    discovered = str(raw.get("discoveredAt") or "").strip()
+    parsed = parse_dt(discovered)
+    if parsed and parsed[0] != LEGACY_YEAR:
+        pub["discoveredAt"] = discovered
     if pub.get("history"):
         cleaned_hist = []
         for h in pub["history"]:
@@ -679,16 +686,24 @@ def build_platforms(tieba_svg, icon_paths, marks):
 
 
 # ---- time formatting (Asia/Taipei / Beijing, already stored as such) ----
-DT = re.compile(r"(?:约\s*)?(?:(\d{4})-)?(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?")
-DT_CN = re.compile(r"(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}):(\d{2}))?")
+DT = re.compile(r"(?:约\s*)?(?:(\d{4})[-/])?(\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?")
+DT_CN = re.compile(r"(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?")
+LEGACY_YEAR = 2026
 
 
-def parse_dt(text: str):
+def parse_dt(text: str, default_year: int | None = None):
+    """Parse a discovery timestamp.
+
+    A 4-digit year in the text (2027-01-01 13:21, 2027/01/01, 2027年1月1日) is kept.
+    Yearless legacy text such as "1月1日 13:21" uses default_year when the caller
+    can infer it from the same clue, otherwise the historical fallback 2026.
+    """
     if not text:
         return None
+    fallback = LEGACY_YEAR if default_year is None else int(default_year)
     m = DT.search(text)
     if m:
-        year = int(m.group(1) or 2026)
+        year = int(m.group(1)) if m.group(1) else fallback
         month, day = int(m.group(2)), int(m.group(3))
         hour = int(m.group(4)) if m.group(4) is not None else None
         minute = int(m.group(5)) if m.group(5) is not None else None
@@ -696,11 +711,38 @@ def parse_dt(text: str):
         return year, month, day, hour, minute, second
     m = DT_CN.search(text)
     if m:
-        month, day = int(m.group(1)), int(m.group(2))
-        hour = int(m.group(3)) if m.group(3) is not None else None
-        minute = int(m.group(4)) if m.group(4) is not None else None
-        return 2026, month, day, hour, minute, None
+        year = int(m.group(1)) if m.group(1) else fallback
+        month, day = int(m.group(2)), int(m.group(3))
+        hour = int(m.group(4)) if m.group(4) is not None else None
+        minute = int(m.group(5)) if m.group(5) is not None else None
+        second = int(m.group(6)) if m.group(6) is not None else None
+        return year, month, day, hour, minute, second
     return None
+
+
+def year_from_clue(clue: dict) -> int | None:
+    """Year carried by the same clue's discoveredAt / date, if any."""
+    if not isinstance(clue, dict):
+        return None
+    for key in ("discoveredAt", "date"):
+        t = parse_dt(str(clue.get(key) or ""))
+        if t:
+            return t[0]
+    return None
+
+
+def clue_discovery_sort_key(clue: dict, raw: dict | None = None) -> tuple:
+    """Sort by the full discovery time, including the year.
+
+    Public foundAt is displayed without a year ("1月1日 13:21"), so sorting on
+    foundAt would treat 2027-01-01 as 2026-01-01 and sink it to the bottom.
+    """
+    raw = raw or {}
+    discovered = str(raw.get("discoveredAt") or clue.get("discoveredAt") or "")
+    t = parse_dt(discovered)
+    if not t:
+        t = parse_dt(str(clue.get("foundAt") or ""), default_year=year_from_clue(raw) or year_from_clue(clue))
+    return to_sort_key(t)
 
 
 def fmt_tuple(t, with_seconds=False):
@@ -885,6 +927,90 @@ def files_for_links(links) -> list[Path]:
                             seen.add(p.resolve())
                             found.append(p)
     return found
+
+
+
+EXPLICIT_MEDIA_RE = re.compile(
+    r"media/([A-Za-z0-9][A-Za-z0-9_.-]*\.(?:jpg|jpeg|png|webp))",
+    re.I,
+)
+
+
+def _explicit_media_texts(raw: dict) -> list[str]:
+    texts: list[str] = []
+    for field in ("images", "evidenceImages", "screenshots", "media"):
+        val = raw.get(field)
+        if isinstance(val, str) and val.strip():
+            texts.append(val)
+        elif isinstance(val, list):
+            for item in val:
+                if isinstance(item, str) and item.strip():
+                    texts.append(item)
+                elif isinstance(item, dict):
+                    for key in ("src", "path", "file", "url", "href", "media"):
+                        if isinstance(item.get(key), str) and item.get(key).strip():
+                            texts.append(item[key])
+    for item in raw.get("pending") or []:
+        if isinstance(item, str):
+            texts.append(item)
+        elif isinstance(item, dict):
+            for key in ("reason", "source", "path", "media", "file"):
+                if isinstance(item.get(key), str):
+                    texts.append(item[key])
+    return texts
+
+
+def explicit_media_names(raw: dict) -> list[str]:
+    names: list[str] = []
+    seen = set()
+    for text in _explicit_media_texts(raw):
+        for m in EXPLICIT_MEDIA_RE.finditer(text):
+            name = m.group(1)
+            if name in seen:
+                continue
+            seen.add(name)
+            names.append(name)
+    return names
+
+
+def _absolute_media_source(raw: dict, name: str) -> Path | None:
+    needle = "/media/" + name
+    for text in _explicit_media_texts(raw):
+        for m in re.finditer(r"(/workspace/\S+)", text):
+            candidate = Path(m.group(1).rstrip("。；，、）)"))
+            if candidate.name == name and candidate.is_file() and needle in str(candidate):
+                return candidate
+    direct = MEDIA / name
+    if direct.is_file():
+        return direct
+    return None
+
+
+def adopt_explicit_media(raw: dict) -> list[str]:
+    """Use explicitly delivered media/<filename> files without resizing or rescanning.
+
+    Returns image keys (filename stem) when at least one explicit file can be
+    resolved. Copies the original bytes into media/ when the delivered file is
+    still outside the site media directory. Returns [] when nothing explicit
+    can be resolved, so the legacy collector remains the fallback.
+    """
+    names = explicit_media_names(raw)
+    if not names:
+        return []
+    keys: list[str] = []
+    for name in names:
+        dest = MEDIA / name
+        source = dest if dest.is_file() else _absolute_media_source(raw, name)
+        if source is None or not source.is_file():
+            continue
+        if source.resolve() != dest.resolve():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(source.read_bytes())
+        suffix = dest.suffix.lower()
+        if suffix not in {".jpg", ".jpeg"}:
+            continue
+        keys.append(dest.stem)
+    return keys
 
 
 def collect_images(clue: dict) -> tuple[list[Path], list[str]]:
@@ -1937,8 +2063,17 @@ def main():
                     keys.append(key)
                     n += 1
         else:
-            paths, notes = collect_images(raw)
-            if paths:
+            explicit_keys = adopt_explicit_media(raw) if not prev_keys else []
+            if explicit_keys:
+                for key in explicit_keys:
+                    images[key] = media_url(key)
+                    keys.append(key)
+                paths = []
+            else:
+                paths, notes = collect_images(raw)
+            if explicit_keys:
+                pass
+            elif paths:
                 for i, p in enumerate(paths, 1):
                     key = f"{raw['id'].lower()}-{i:02d}"
                     dest = MEDIA / f"{key}.jpg"
@@ -2388,7 +2523,11 @@ def main():
         m = re.search(r"(?:RAD|DOM|IR|OS)-(\d+)", cid or "", re.I)
         return int(m.group(1)) if m else 0
 
-    clues.sort(key=lambda c: (to_sort_key(parse_dt(c.get("foundAt") or "")), rad_num(c["id"])), reverse=True)
+    raw_for_sort = {c["id"]: c for c in raw_clues}
+    clues.sort(
+        key=lambda c: (clue_discovery_sort_key(c, raw_for_sort.get(c["id"])), rad_num(c["id"])),
+        reverse=True,
+    )
     warn_risk_points(clues)
     assert_ledger_extends(previous, clues)
 
