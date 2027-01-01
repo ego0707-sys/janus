@@ -70,7 +70,7 @@ function startStaticServer(dir) {
 }
 
 test("v2.16.0 static checks: version, 8-item nav, zero secrecy-banned strings", () => {
-  assert.equal(read("VERSION").trim(), "2.16.0");
+  assert.equal(read("VERSION").trim(), "2.17.0");
   const files = ["src/template.html", "index.html", "archive.html", "src/archive-template.html"];
   // Encoded banned terms so test source itself never contains literal sensitive words
   const banned = [
@@ -89,7 +89,7 @@ test("v2.16.0 static checks: version, 8-item nav, zero secrecy-banned strings", 
     }
   }
   const idx = read("index.html");
-  assert.match(idx, /<span class="site-version">v2\.16\.0<\/span>/);
+  assert.match(idx, /<span class="site-version">v2\.17\.0<\/span>/);
   assert.ok(idx.includes('name: "evolutionApi"') || idx.includes('callFn("evolutionApi"'));
 });
 

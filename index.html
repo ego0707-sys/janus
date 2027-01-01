@@ -6878,175 +6878,316 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .catalog-pagination .cp-ellipsis { width:16px; height:34px; }
     }
 
-    /* ===== v2.14.0 插红旗（三车两员 × 行动煽动，精炼版，仅团队登录后可见） ===== */
-    :root {
-      --nj-ink: #1b2430; --nj-ink2: #3e4c5e; --nj-muted: #6b7280; --nj-line: #d9d3c7; --nj-line2: #c8c0b2;
-      --nj-paper: #fbf9f4; --nj-navy: #1f3450; --nj-red: #9e1b1b; --nj-amber: #8a6230; --nj-slate: #52606f;
-      --nj-serif: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
-      --nj-mono: "Noto Sans Mono CJK SC", "Noto Sans Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    /* ===== v2.17.0 插红旗（方案 A 情报简报流，仅团队登录后可见） ===== */
+    .nj-page.rf {
+      color: #1b2430;
+      padding: 10px 0 40px;
+      font-size: 14px;
+      line-height: 1.55;
     }
-    .nj-page.rf { font-family: var(--nj-serif); color: var(--nj-ink); padding: 8px 0 36px; }
-    .nj-page.rf button, .nj-page.rf select, .nj-page.rf input, .rf-drawer button { font-family: inherit; }
-    .rf-plat { display: inline-flex; align-items: center; flex: 0 0 auto; line-height: 1; }
-    .rf-plat svg { width: 16px; height: 16px; display: block; flex: 0 0 auto; }
-    .rf-plat svg.mark-xhs, .rf-plat svg.mark-wordmark { height: 12px; width: auto; max-width: none; }
-    .rf-dot { color: #b0a89c; padding: 0 1px; }
-    .rf-rid { font-family: var(--nj-mono); font-size: 12px; letter-spacing: .04em; color: #7a746c; font-variant-numeric: tabular-nums; }
+    .nj-page.rf button { font-family: inherit; cursor: pointer; }
+    .rf-flt-wrap {
+      border-top: 1px solid #d5dbe2;
+      border-bottom: 1px solid #c3cbd5;
+      padding: 6px 0;
+    }
+    .rf-flt { display: flex; flex-direction: column; gap: 2px; }
+    .rf-flt-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 36px;
+      flex-wrap: wrap;
+    }
+    .rf-flt-row.is-sub {
+      min-height: 32px;
+      padding-top: 2px;
+      border-top: 1px dashed #e1e6ec;
+    }
+    .rf-flt-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .rf-flt-k {
+      flex: 0 0 34px;
+      font-size: 12.5px;
+      color: #6b7480;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .rf-flt-opts {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 2px;
+      min-width: 0;
+    }
+    .rf-flt-sep {
+      width: 1px;
+      height: 14px;
+      background: #cbd2dc;
+      margin: 0 6px;
+      flex: 0 0 auto;
+    }
+    .rf-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 9px;
+      border: 0;
+      background: none;
+      color: #3e4c5e;
+      font-size: 13.5px;
+      line-height: 28px;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: color .12s ease;
+    }
+    .rf-opt:hover { color: #1b2430; }
+    .rf-opt .rf-n {
+      font-family: "Noto Sans Mono CJK SC", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: #7c8591;
+      margin-left: 1px;
+    }
+    .rf-opt.is-on {
+      color: #1b2430;
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 #9e1b1b;
+      border-radius: 0;
+    }
+    .rf-opt.is-on .rf-n { color: #9e1b1b; }
+    .rf-opt-tac {
+      height: 24px;
+      padding: 0 8px;
+      font-size: 12.5px;
+      line-height: 24px;
+      color: #5b6674;
+    }
+    .rf-opt-tac.is-on {
+      color: #1f3450;
+      font-weight: 600;
+      box-shadow: inset 0 -1.5px 0 #1f3450;
+    }
+    .rf-win {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: #5b6470;
+      white-space: nowrap;
+    }
+    .rf-win b { font-weight: 600; color: #1b2430; margin-right: 4px; }
 
-    /* 早期信号：单行细带（无数据时不渲染） */
-    .rf-sig { display: flex; align-items: center; gap: 22px; min-height: 44px; padding: 8px 16px; background: #f6f3ec; border-radius: 2px; }
-    .rf-sig-k { flex: none; font-size: 12.5px; letter-spacing: .08em; color: #8a8175; white-space: nowrap; }
-    .rf-sig-list { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 0; min-width: 0; flex: 1; }
-    .rf-sig-item { display: inline-flex; align-items: baseline; gap: 7px; border: 0; background: none; padding: 0; cursor: pointer; white-space: nowrap; color: #1b2430; }
-    .rf-sig-word { font-size: 15px; line-height: 22px; font-weight: 600; }
-    .rf-sig-item:hover .rf-sig-word { color: #9e1b1b; }
-    .rf-sig-x { font-size: 12.5px; color: #8a6230; font-variant-numeric: tabular-nums; }
-    .rf-sig-hit { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #9e1b1b; }
-    .rf-sig-hit i { width: 5px; height: 5px; border-radius: 50%; background: #9e1b1b; display: inline-block; }
-    .rf-sig-div { width: 1px; height: 14px; background: #cfc6b6; margin: 0 18px; flex: none; }
-
-    /* 筛选：无框文字切换 + 阶段下拉 + 搜索 */
-    .rf-flt { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 18px; border-bottom: 1px solid #e4ddd2; }
-    .rf-flt.is-top { margin-top: 4px; }
-    .rf-flt-g { display: flex; align-items: flex-end; gap: 26px; min-width: 0; }
-    .rf-flt-t { border: 0; background: none; padding: 0 0 10px; font-size: 14.5px; line-height: 22px; color: #6b7280; cursor: pointer; white-space: nowrap; position: relative; }
-    .rf-flt-t:hover { color: #1b2430; }
-    .rf-flt-t.is-on { color: #1b2430; font-weight: 700; }
-    .rf-flt-t.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #1b2430; }
-    .rf-flt-r { display: flex; align-items: center; gap: 14px; padding-bottom: 7px; flex: none; }
-    .rf-stg-sel select { appearance: none; -webkit-appearance: none; border: 0; background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%2352606f' stroke-width='1.3'/></svg>") no-repeat right 2px center; padding: 0 16px 0 0; font-size: 13.5px; color: #3e4c5e; cursor: pointer; outline: 0; }
-    .rf-srch { display: inline-flex; align-items: center; gap: 6px; height: 30px; width: 210px; padding: 0 0 0 2px; border: 0; border-bottom: 1px solid #d5cfc4; color: #8a8f98; }
-    .rf-srch:focus-within { border-bottom-color: #1f3450; }
-    .rf-srch svg { width: 14px; height: 14px; flex: none; }
-    .rf-srch input { border: 0; outline: 0; background: transparent; width: 100%; min-width: 0; font-size: 13.5px; color: #1b2430; }
-    .rf-srch input::placeholder { color: #9a9388; }
-    .rf-srch-clr { border: 0; background: none; color: #8a8175; font-size: 15px; line-height: 1; padding: 0 2px; cursor: pointer; }
-    .rf-srch-clr:hover { color: #1b2430; }
-
-    /* 高留白横线事件列表 */
-    .rf-list { margin-top: 6px; }
-    .rf-row { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; column-gap: 28px; align-items: center; padding: 24px 4px 24px 0; border-bottom: 1px solid #e7e1d6; cursor: pointer; }
-    .rf-row:hover .rf-row-title { color: #9e1b1b; }
-    .rf-row-l { display: flex; flex-direction: column; gap: 8px; }
-    .rf-row-idline { display: flex; align-items: center; gap: 10px; }
-    .rf-bars { display: inline-flex; gap: 3px; align-items: center; }
-    .rf-bars i { display: block; width: 16px; height: 4px; background: #e3ddd2; border-radius: 1px; }
-    .rf-bars i.done { background: #8d97a3; }
-    .rf-bars i.cur.s1 { background: #6b7280; }
-    .rf-bars i.cur.s2 { background: #1f3450; }
-    .rf-bars i.cur.s3, .rf-bars i.cur.s4 { background: #9e1b1b; }
-    .rf-row-st { font-size: 13px; line-height: 18px; letter-spacing: .01em; }
-    .rf-row-st.s1 { color: #6b7280; }
-    .rf-row-st.s2 { color: #1f3450; }
-    .rf-row-st.s3, .rf-row-st.s4 { color: #9e1b1b; }
-    .rf-row-m { min-width: 0; }
-    .rf-row-title { margin: 0; font-size: 19px; line-height: 28px; font-weight: 700; color: #161a20; letter-spacing: .01em; }
-    .rf-row-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; font-size: 13px; line-height: 20px; color: #7a746c; }
-    .rf-hits { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-    .rf-hits-k { color: #9e1b1b; font-size: 12.5px; }
-    .rf-obj { border: 0; background: none; padding: 0; font: inherit; color: #3e4c5e; cursor: pointer; text-decoration: underline; text-decoration-color: #cfc6b8; text-underline-offset: 3px; }
-    .rf-obj.hit { color: #8d3a32; text-decoration-color: #e0c2bd; }
-    .rf-obj:hover { color: #9e1b1b; }
-    .rf-row-r { display: flex; align-items: center; gap: 14px; padding-left: 12px; }
-    .rf-icons { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .rf-chev { color: #b3aa9d; font-size: 20px; line-height: 1; font-weight: 400; }
-
-    /* 极简单栏事件详情 */
-    .rf-detail { max-width: 880px; margin: 0 auto; padding-top: 2px; }
-    .rf-d-back { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .rf-back { border: 0; background: none; padding: 0; font-size: 13.5px; color: #5c6570; cursor: pointer; }
-    .rf-back:hover { color: #1b2430; }
-    .rf-d-idrow { display: flex; align-items: center; gap: 18px; }
-    .rf-track { list-style: none; display: flex; align-items: center; gap: 0; margin: 0; padding: 0; flex: 1; }
-    .rf-track li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #9aa1a9; white-space: nowrap; }
-    .rf-track li + li { flex: 1; }
-    .rf-track li + li::before { content: ""; flex: 1; height: 1px; background: #e0d9cd; margin: 0 10px 0 4px; }
-    .rf-track i { width: 7px; height: 7px; border-radius: 50%; background: #ddd6c8; flex: none; }
-    .rf-track li.done { color: #3e4c5e; }
-    .rf-track li.done i { background: #8d97a3; }
-    .rf-track li.cur { color: #9e1b1b; font-weight: 700; }
-    .rf-track li.cur i { background: #9e1b1b; }
-    .rf-d-title { margin: 10px 0 0; font-size: 24px; line-height: 34px; font-weight: 700; color: #161a20; }
-    .rf-d-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 8px; font-size: 13.5px; color: #6f675c; }
-    .rf-d-objs { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 13.5px; }
-    .rf-obj-hit { margin-left: 6px; font-size: 12px; color: #9e1b1b; text-decoration: none; display: inline-block; }
-
-    .rf-sec-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .rf-sec-h h2 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; color: #1f3450; letter-spacing: .04em; }
-    .rf-copy { height: 28px; padding: 0 12px; border: 1px solid #1f3450; background: #1f3450; color: #fff; font-size: 12.5px; border-radius: 2px; cursor: pointer; white-space: nowrap; }
-    .rf-copy:hover { background: #16263b; }
-    .rf-brief { margin-top: 18px; padding: 14px 18px 12px; background: #fff; border: 1px solid #e4ddd2; border-radius: 2px; }
-    .rf-brief .rf-sec-h { margin-bottom: 8px; }
-    .rf-brief dl { margin: 0; }
-    .rf-brief dl > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 4px 0; }
-    .rf-brief dt { font-size: 13px; line-height: 22px; color: #8a8175; }
-    .rf-brief dd { margin: 0; font-size: 14.5px; line-height: 22px; color: #1b2430; }
-
-    .rf-tl-sec { margin-top: 22px; }
-    .rf-tl { list-style: none; margin: 0; padding: 0 0 0 2px; }
-    .rf-tl-i { position: relative; padding: 0 0 14px 22px; }
-    .rf-tl-i::before { content: ""; position: absolute; left: 4px; top: 14px; bottom: -2px; width: 1px; background: #e0d9cd; }
-    .rf-tl-i:last-child::before { display: none; }
-    .rf-tl-dot { position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #8d97a3; box-sizing: border-box; }
-    .rf-tl-i.cur .rf-tl-dot { background: #9e1b1b; }
-    .rf-tl-i.todo .rf-tl-dot { background: #fff; border: 1px solid #cfc6b8; }
-    .rf-tl-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 22px; }
-    .rf-tl-name { font-size: 14px; font-weight: 700; color: #1b2430; }
-    .rf-tl-i.cur .rf-tl-name { color: #9e1b1b; }
-    .rf-tl-i.todo .rf-tl-name, .rf-tl-none { color: #9aa1a9; font-weight: 400; font-size: 13.5px; }
-    .rf-tl-time { font-size: 12.5px; color: #8a8175; font-variant-numeric: tabular-nums; }
-    .rf-tl-line .rf-plat svg { width: 15px; height: 15px; }
-    .rf-tl-line .rf-plat svg.mark-xhs, .rf-tl-line .rf-plat svg.mark-wordmark { height: 11px; width: auto; }
-    .rf-tl-fact { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-top: 3px; font-size: 14.5px; line-height: 22px; color: #2a313a; }
-    .rf-tl-acts { display: inline-flex; gap: 14px; flex: none; margin-left: 2px; }
-    .rf-txtbtn { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: #1f3450; text-decoration: none; cursor: pointer; white-space: nowrap; }
-    .rf-txtbtn:hover { text-decoration: underline; }
-
-    .rf-evd { margin-top: 14px; }
-    .rf-evd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .rf-shot { margin: 0; }
-    .rf-shot-btn { display: block; width: 100%; border: 1px solid #e4ddd2; background: #fff; padding: 0; cursor: zoom-in; overflow: hidden; border-radius: 2px; }
-    .rf-shot-btn:hover { border-color: #1f3450; }
-    .rf-shot-btn img { display: block; width: 100%; height: 140px; object-fit: cover; object-position: top left; background: #f8f6f1; }
-    .rf-shot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 6px; font-size: 12px; color: #8a8175; }
-    .rf-shot figcaption > span:first-child { flex: none; white-space: nowrap; }
-    .rf-shot figcaption > span:last-child { text-align: right; min-width: 0; }
-
-    /* Palantir 实体对象卡抽屉 */
-    .rf-mask { position: fixed; inset: 0; background: rgba(27, 36, 48, .28); z-index: 60; }
-    .rf-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 480px; max-width: 100vw; background: #fbf9f4; z-index: 61; padding: 28px 32px 32px; box-shadow: -12px 0 32px rgba(27, 36, 48, .10); overflow: auto; font-family: var(--nj-serif); color: #1b2430; box-sizing: border-box; }
-    .rf-dr-top { display: flex; align-items: center; justify-content: space-between; }
-    .rf-dr-kind { font-size: 12.5px; letter-spacing: .08em; color: #8a8175; }
-    .rf-dr-actions { display: inline-flex; align-items: center; gap: 10px; }
-    .rf-dr-x { width: 28px; height: 28px; border: 0; background: none; font-size: 22px; line-height: 28px; color: #6b7280; cursor: pointer; padding: 0; }
-    .rf-dr-x:hover { color: #1b2430; }
-    .rf-dr-name { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 14px; }
-    .rf-dr-name h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; word-break: break-word; }
-    .rf-hit-tag { font-size: 12px; line-height: 20px; color: #9e1b1b; border: 1px solid #e2b9b3; padding: 0 7px; border-radius: 2px; white-space: nowrap; }
-    .rf-dr-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 13px; color: #7a746c; }
-    .rf-dr-p { margin: 20px 0 0; font-size: 14.5px; line-height: 24px; color: #2a313a; }
-    .rf-dr-sec { margin-top: 26px; }
-    .rf-dr-sec h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; color: #8a8175; font-weight: 600; }
-    .rf-dr-ev { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; border: 0; border-bottom: 1px solid #ebe5da; background: none; padding: 12px 0; text-align: left; cursor: pointer; }
-    .rf-dr-ev:hover .rf-dr-ev-t { color: #9e1b1b; }
-    .rf-dr-ev-l { display: flex; flex-direction: column; gap: 6px; }
-    .rf-dr-ev-m { min-width: 0; }
-    .rf-dr-ev-t { display: block; font-size: 14.5px; line-height: 22px; font-weight: 700; color: #161a20; }
-    .rf-dr-ev-r { display: block; margin-top: 3px; font-size: 12.5px; color: #7a746c; }
-    .rf-trk { list-style: none; margin: 0; padding: 0; }
-    .rf-trk li { display: grid; grid-template-columns: 92px minmax(20px, max-content) minmax(0, 1fr) auto; column-gap: 10px; align-items: start; padding: 11px 0; border-bottom: 1px solid #efeae1; font-size: 13.5px; line-height: 20px; }
-    .rf-trk-time { color: #7a746c; font-variant-numeric: tabular-nums; font-size: 12.5px; padding-top: 1px; white-space: nowrap; }
-    .rf-trk-ico { display: inline-flex; align-items: center; justify-content: flex-start; padding-top: 2px; padding-right: 2px; min-width: 18px; }
-    .rf-trk-ico .rf-plat svg { width: 15px; height: 15px; }
-    .rf-trk-ico .rf-plat svg.mark-xhs, .rf-trk-ico .rf-plat svg.mark-wordmark { height: 11px; width: auto; margin-top: 2px; }
-    .rf-trk-txt { color: #2a313a; min-width: 0; word-break: break-word; }
-    .rf-trk .rf-txtbtn { padding-top: 1px; margin-left: 4px; }
+    /* 情报简报流 */
+    .rf-feed { margin-top: 4px; }
+    .rf-item {
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr);
+      gap: 26px;
+      padding: 22px 0 20px;
+      border-bottom: 1px solid #d8dee6;
+    }
+    .rf-item.is-no-img {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rf-shot {
+      position: relative;
+      display: block;
+      width: 176px;
+      height: 146px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #c6ced8;
+      background: #e9edf2;
+      border-radius: 2px;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    .rf-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .rf-shot-zoom {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid #c6ced8;
+      border-radius: 2px;
+      color: #1b2430;
+      pointer-events: none;
+    }
+    .rf-shot-zoom svg { width: 12px; height: 12px; display: block; }
+    .rf-shot-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 250, 252, .92);
+      border-top: 1px solid #d5dbe2;
+      color: #4b5563;
+      font-size: 11.5px;
+      letter-spacing: .02em;
+      pointer-events: none;
+    }
+    .rf-shot:hover { border-color: #8c99a8; }
+    .rf-main { min-width: 0; display: flex; flex-direction: column; }
+    .rf-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-height: 24px;
+      font-size: 13.5px;
+    }
+    .rf-rid {
+      white-space: nowrap;
+      font-family: "Noto Sans Mono CJK SC", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      letter-spacing: .04em;
+      color: #1b2430;
+      font-weight: 600;
+    }
+    .rf-cat {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 7px;
+      border: 1px solid;
+      border-radius: 2px;
+      font-size: 12px;
+      line-height: 20px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .rf-cat-1 { color: #8f1d1d; border-color: #dcb6b2; background: #fcf4f3; }
+    .rf-cat-2 { color: #8a3d12; border-color: #dec2a8; background: #fcf7f2; }
+    .rf-cat-3 { color: #3f4a6b; border-color: #bfc7d8; background: #f4f6fa; }
+    .rf-cat-4 { color: #2b5964; border-color: #b4cbd0; background: #f2f7f8; }
+    .rf-tac {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      border: 1px solid #d0d7df;
+      border-radius: 2px;
+      background: #f4f6f8;
+      color: #4b5867;
+      font-size: 11.5px;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+    .rf-dot { color: #a7b0bb; user-select: none; }
+    .rf-grp { color: #3e4c5e; white-space: nowrap; }
+    .rf-tm {
+      margin-left: auto;
+      font-family: "Noto Sans Mono CJK SC", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: #6b7480;
+      white-space: nowrap;
+    }
+    .rf-title {
+      margin: 10px 0 6px;
+      font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #1b2430;
+      word-break: break-word;
+    }
+    .rf-sum {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #3e4c5e;
+      max-width: 980px;
+      word-break: break-word;
+    }
+    .rf-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #d5dbe2;
+    }
+    .rf-brief {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .rf-brief-k {
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: #6b7480;
+      letter-spacing: .06em;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+    .rf-brief-t {
+      flex: 0 1 auto;
+      min-width: 0;
+      color: #1b2430;
+      font-size: 13.5px;
+      line-height: 24px;
+      word-break: break-word;
+    }
+    .rf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      line-height: 24px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      text-decoration: none;
+      transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+    }
+    .rf-btn svg { width: 12px; height: 12px; display: block; flex: 0 0 auto; }
+    .rf-btn-copy {
+      border: 1px solid #1f3450;
+      background: #1f3450;
+      color: #ffffff;
+    }
+    .rf-btn-copy:hover { background: #16263b; border-color: #16263b; }
+    .rf-btn-copy.is-done { background: #265947; border-color: #265947; }
+    .rf-btn-open {
+      border: 1px solid #bcc5d0;
+      background: #ffffff;
+      color: #1f3450;
+    }
+    .rf-btn-open:hover { border-color: #1f3450; background: #f4f6f9; }
 
     /* 空状态 / 加载 / 错误 */
-    .rf-empty { padding: 72px 20px; text-align: center; color: #6b7280; }
+    .rf-empty { padding: 68px 20px; text-align: center; color: #6b7480; }
     .rf-empty-t { font-size: 16px; color: #1b2430; font-weight: 700; margin-bottom: 8px; }
-    .rf-empty-s { font-size: 13.5px; color: #7a746c; max-width: 520px; margin: 0 auto; line-height: 22px; }
-    .rf-retry { margin-top: 16px; height: 30px; padding: 0 14px; border: 1px solid #1f3450; background: #1f3450; color: #fbf9f4; border-radius: 2px; font-size: 13px; cursor: pointer; }
+    .rf-empty-s { font-size: 13.5px; color: #6b7480; max-width: 520px; margin: 0 auto; line-height: 22px; }
+    .rf-retry { margin-top: 16px; height: 30px; padding: 0 14px; border: 1px solid #1f3450; background: #1f3450; color: #ffffff; border-radius: 2px; font-size: 13px; cursor: pointer; }
 
     .site-top-a .main-inner > .site-nav.has-nj-nav { flex-wrap: nowrap; }
     .site-top-a .main-inner > .site-nav.has-nj-nav a { white-space: nowrap; flex-shrink: 0; box-sizing: border-box; }
@@ -7055,33 +7196,21 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .site-top-a .main-inner > .site-nav.has-nj-nav { flex: 0 0 calc(100% + 28px); box-sizing: border-box; padding: 0 8px; gap: 0; justify-content: space-between; }
       .site-top-a .main-inner > .site-nav.has-nj-nav a { flex: 0 0 auto; padding: 0 2px; font-size: min(13.5px, 3.25vw); letter-spacing: 0; white-space: nowrap; }
       .site-top-a .main-inner > .site-nav.has-nj-nav a::after { left: 2px; right: 2px; }
-      .nj-page.rf { padding: 4px 0 24px; }
-      .rf-sig { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 10px 12px; }
-      .rf-sig-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
-      .rf-sig-div { display: none; }
-      .rf-sig-item { min-width: 0; flex-wrap: wrap; white-space: normal; text-align: left; gap: 4px 7px; }
-      .rf-sig-word { font-size: 13.5px; }
-      .rf-sig-x { font-size: 12px; }
-      .rf-flt { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 12px; }
-      .rf-flt-g { flex-wrap: wrap; gap: 0 14px; justify-content: flex-start; overflow: visible; padding-bottom: 0; }
-      .rf-flt-t { font-size: 13px; padding-bottom: 8px; }
-      .rf-flt-r { justify-content: space-between; padding: 0 0 8px; }
-      .rf-srch { width: auto; flex: 1; }
-      .rf-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "l r" "m m"; row-gap: 8px; column-gap: 10px; padding: 18px 0; }
-      .rf-row-l { grid-area: l; flex-direction: row; align-items: center; gap: 10px; }
-      .rf-row-m { grid-area: m; }
-      .rf-row-r { grid-area: r; padding-left: 0; gap: 8px; }
-      .rf-row-title { font-size: 17px; line-height: 25px; }
-      .rf-row-meta { font-size: 12.5px; }
-      .rf-detail { max-width: none; }
-      .rf-d-idrow { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .rf-track { width: 100%; flex-wrap: wrap; gap: 6px 10px; }
-      .rf-track li + li { flex: none; }
-      .rf-track li + li::before { display: none; }
-      .rf-d-title { font-size: 20px; line-height: 29px; }
-      .rf-evd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .rf-drawer { width: 100vw; padding: 20px 18px 28px; }
-      .rf-trk li { grid-template-columns: 74px minmax(20px, max-content) minmax(0, 1fr) auto; column-gap: 8px; }
+      .nj-page.rf { padding: 6px 0 28px; }
+      .rf-flt-row { gap: 8px 10px; min-height: 32px; padding: 4px 0; }
+      .rf-flt-group { width: 100%; gap: 8px; }
+      .rf-flt-sep { display: none; }
+      .rf-win { margin-left: 0; font-size: 12px; width: 100%; padding-top: 2px; }
+      .rf-opt { padding: 0 7px; font-size: 13px; height: 26px; line-height: 26px; }
+      .rf-item { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+      .rf-shot { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 210px; }
+      .rf-meta { gap: 6px 8px; font-size: 13px; }
+      .rf-tm { margin-left: 0; width: 100%; font-size: 12px; }
+      .rf-title { font-size: 17px; line-height: 1.45; }
+      .rf-sum { font-size: 14px; line-height: 1.65; }
+      .rf-foot { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .rf-brief { width: 100%; }
+      .rf-btn-open { align-self: flex-start; }
     }
 
     @media (min-width: 801px) and (max-width: 1000px) {
@@ -7387,7 +7516,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.16.0</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.17.0</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -12708,15 +12837,21 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     });
     // ===== 风暴眼专项保障 END =====
 
-    // ===== v2.14.0 插红旗（三车两员 × 行动煽动） START =====
+    // ===== v2.17.0 插红旗（方案 A 情报简报流） START =====
+    const RF_CATEGORIES = ["虚假造谣", "暴力戾气", "摆拍引流", "挑动对立"];
+    const RF_CAT_CLASS = {
+      "虚假造谣": "rf-cat-1",
+      "暴力戾气": "rf-cat-2",
+      "摆拍引流": "rf-cat-3",
+      "挑动对立": "rf-cat-4"
+    };
+    const RF_PLATFORMS = ["抖音", "小红书", "快手", "哔哩哔哩", "微博"];
     const NJ_GROUPS = ["货车司机", "网约车司机", "出租车司机", "外卖配送员", "快递员"];
-    const RF_DEFAULT_STAGES = [
-      { stage: 1, label: "① 苗头倡议" },
-      { stage: 2, label: "② 评论/建群串联" },
-      { stage: 3, label: "③ 明确时间地点" },
-      { stage: 4, label: "④ 线下聚集" }
-    ];
-    const RF_SEARCH_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>';
+    const RF_TACTICS = ["AI合成", "伪造公告", "游戏切片", "批量矩阵", "黑产导流"];
+
+    const RF_ZOOM_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/><path d="M7 5v4M5 7h4"/></svg>';
+    const RF_COPY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg>';
+    const RF_OPEN_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7 9"/><path d="M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/></svg>';
 
     let njAuthResolved = false;
     const njState = {
@@ -12724,14 +12859,12 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       generation: 0,
       phase: "idle",
       unauthorized: false,
-      stages: RF_DEFAULT_STAGES.slice(),
-      earlySignals: [],
-      events: [],
-      entities: [],
-      entityById: Object.create(null),
-      meta: null,
-      filters: { group: "全部", stage: 0, search: "" },
-      drawerEntityId: "",
+      schemaVersion: "3.0",
+      windowLabel: "近 7 天 · 北京时间",
+      updatedAt: "",
+      legacyFallback: false,
+      items: [],
+      filters: { category: "全部", platform: "全部", group: "全部", tactic: "全部" },
       errorMsg: ""
     };
 
@@ -12752,57 +12885,17 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       return /^https?:\/\//i.test(s) ? s : "";
     }
 
-    function rfStageLabel(stageNum) {
-      const n = Math.max(1, Math.min(4, Number(stageNum) || 1));
-      const found = njState.stages.find((s) => Number(s.stage) === n);
-      return found ? found.label : RF_DEFAULT_STAGES[n - 1].label;
-    }
-
-    function rfPlatIcon(name) {
-      const p = matchPlatform(name);
-      if (!p) return '<span class="rf-plat" title="' + esc(String(name || "")) + '">' + esc(String(name || "").slice(0, 2)) + "</span>";
-      return '<span class="rf-plat" title="' + esc(String(name || "")) + '">' + p.svg + "</span>";
-    }
-
-    function rfPlatIcons(list) {
-      const arr = Array.isArray(list) ? list.filter(Boolean) : [];
-      if (!arr.length) return "";
-      return '<span class="rf-icons">' + arr.map(rfPlatIcon).join("") + "</span>";
-    }
-
-    function rfBarsHtml(stageNum) {
-      const st = Math.max(1, Math.min(4, Number(stageNum) || 1));
-      let out = '<span class="rf-bars" aria-hidden="true">';
-      for (let i = 1; i <= 4; i++) {
-        const cls = i < st ? "done" : i === st ? ("cur s" + st) : "";
-        out += '<i class="' + cls + '"></i>';
-      }
-      return out + "</span>";
-    }
-
-    function rfStageTrackHtml(stageNum) {
-      const st = Math.max(1, Math.min(4, Number(stageNum) || 1));
-      return '<ol class="rf-track">' + njState.stages.map((s) => {
-        const n = Number(s.stage);
-        const cls = n < st ? "done" : n === st ? "cur" : "";
-        return '<li class="' + cls + '"><i></i><span>' + esc(s.label) + "</span></li>";
-      }).join("") + "</ol>";
-    }
-
     function njReset(keepUnauth) {
       njState.generation++;
       njState.uid = "";
       njState.phase = keepUnauth ? "unauthorized" : "idle";
       njState.unauthorized = !!keepUnauth;
-      njState.stages = RF_DEFAULT_STAGES.slice();
-      njState.earlySignals = [];
-      njState.events = [];
-      njState.entities = [];
-      njState.entityById = Object.create(null);
-      njState.meta = null;
-      njState.drawerEntityId = "";
+      njState.windowLabel = "近 7 天 · 北京时间";
+      njState.updatedAt = "";
+      njState.legacyFallback = false;
+      njState.items = [];
+      njState.filters = { category: "全部", platform: "全部", group: "全部", tactic: "全部" };
       njState.errorMsg = "";
-      rfRemoveDrawerDom();
     }
 
     function syncNewEmpNav() {
@@ -12875,170 +12968,74 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       }
     }
 
-    function njNormalizeData(res) {
-      const stages = Array.isArray(res && res.stages) && res.stages.length === 4
-        ? res.stages.map((s, idx) => ({
-            stage: Number(s && s.stage) || (idx + 1),
-            label: String((s && s.label) || RF_DEFAULT_STAGES[idx].label).trim()
-          }))
-        : RF_DEFAULT_STAGES.slice();
-      const stageLabelOf = (n) => {
-        const k = Math.max(1, Math.min(4, Number(n) || 1));
-        const hit = stages.find((s) => s.stage === k);
-        return hit ? hit.label : RF_DEFAULT_STAGES[k - 1].label;
+    function rfNormalizeImages(raw) {
+      const out = [];
+      const seen = new Set();
+      const pushImg = (obj) => {
+        if (!obj || typeof obj !== "object") return;
+        const src = njSafeUrl(obj.tempUrl || obj.url || obj.src);
+        if (!src || seen.has(src)) return;
+        seen.add(src);
+        out.push({
+          src,
+          alt: String(obj.alt || obj.caption || "脱敏原图").trim(),
+          caption: String(obj.caption || obj.alt || "").trim()
+        });
       };
+      if (raw && raw.image) pushImg(raw.image);
+      if (raw && Array.isArray(raw.images)) raw.images.forEach(pushImg);
+      return out;
+    }
 
-      const rawEvents = Array.isArray(res && res.events) ? res.events : [];
-      const events = rawEvents
-        .filter((e) => {
-          if (!e || typeof e !== "object" || !e.id) return false;
-          const grp = String(e.group || "").trim();
-          if (!NJ_GROUPS.includes(grp)) return false;
-          const rt = String(e.riskTarget || "").trim();
-          if (rt && rt !== "行动煽动") return false;
-          return true;
-        })
-        .map((e) => {
-          const st = Math.max(1, Math.min(4, Number(e.stage) || 1));
+    function rfFormatTime(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      return /北京时间/.test(s) ? s : (s + " 北京时间");
+    }
+
+    function njNormalizeData(res) {
+      const hasList = !!(res && (Array.isArray(res.items) || Array.isArray(res.samples)));
+      const rawList = Array.isArray(res && res.items)
+        ? res.items
+        : (Array.isArray(res && res.samples) ? res.samples : []);
+      const legacyFallback = !hasList && String((res && res.schemaVersion) || "") !== "3.0";
+
+      const items = rawList
+        .filter((it) => it && typeof it === "object" && String(it.id || "").trim())
+        .map((it) => {
+          const cat = String(it.category || "").trim();
+          const rawTactics = Array.isArray(it.tactics) ? it.tactics : [];
+          const tactics = [];
+          for (const t of rawTactics) {
+            const val = String(t || "").trim();
+            if (RF_TACTICS.includes(val) && !tactics.includes(val)) {
+              tactics.push(val);
+              if (tactics.length >= 2) break;
+            }
+          }
           return {
-            id: String(e.id).trim(),
-            order: Number(e.order) || 0,
-            title: String(e.title || "").trim(),
-            stage: st,
-            stageLabel: String(e.stageLabel || stageLabelOf(st)).trim(),
-            riskTarget: "行动煽动",
-            riskLevel: String(e.riskLevel || "").trim(),
-            group: String(e.group).trim(),
-            cities: Array.isArray(e.cities) ? e.cities.map((c) => String(c || "").trim()).filter(Boolean) : [],
-            platforms: Array.isArray(e.platforms) ? e.platforms.map((p) => String(p || "").trim()).filter(Boolean) : [],
-            slogans: Array.isArray(e.slogans) ? e.slogans.map((s) => String(s || "").trim()).filter(Boolean) : [],
-            firstSeenAt: String(e.firstSeenAt || "").trim(),
-            firstSeenAtMs: Number(e.firstSeenAtMs) || 0,
-            lastActiveAt: String(e.lastActiveAt || e.firstSeenAt || "").trim(),
-            lastActiveAtMs: Number(e.lastActiveAtMs) || Number(e.firstSeenAtMs) || 0,
-            brief: Array.isArray(e.brief) ? e.brief
-              .filter((b) => b && (b.label || b.text))
-              .map((b) => ({ label: String(b.label || "").trim(), text: String(b.text || "").trim() })) : [],
-            timeline: Array.isArray(e.timeline) ? e.timeline
-              .filter((t) => t && typeof t === "object")
-              .map((t) => {
-                const ts = Math.max(1, Math.min(4, Number(t.stage) || 1));
-                return {
-                  stage: ts,
-                  stageLabel: String(t.stageLabel || stageLabelOf(ts)).trim(),
-                  time: String(t.time || "").trim(),
-                  platform: String(t.platform || "").trim(),
-                  detail: String(t.detail || "").trim(),
-                  screenshotFileId: String(t.screenshotFileId || "").trim(),
-                  screenshotTempUrl: njSafeUrl(t.screenshotTempUrl),
-                  sourceUrl: njSafeUrl(t.sourceUrl)
-                };
-              }) : [],
-            screenshots: Array.isArray(e.screenshots) ? e.screenshots
-              .filter((s) => s && njSafeUrl(s.tempUrl))
-              .map((s) => ({
-                fileId: String(s.fileId || "").trim(),
-                tempUrl: njSafeUrl(s.tempUrl),
-                platform: String(s.platform || "").trim(),
-                caption: String(s.caption || "").trim(),
-                stage: Math.max(1, Math.min(4, Number(s.stage) || st)),
-                stageLabel: String(s.stageLabel || stageLabelOf(s.stage || st)).trim()
-              })) : [],
-            sourceLinks: Array.isArray(e.sourceLinks) ? e.sourceLinks
-              .filter((l) => l && njSafeUrl(l.url))
-              .map((l) => ({
-                platform: String(l.platform || "").trim(),
-                accountName: String(l.accountName || "").trim(),
-                kind: String(l.kind || "").trim(),
-                url: njSafeUrl(l.url)
-              })) : [],
-            crossHits: Array.isArray(e.crossHits) ? e.crossHits
-              .filter((h) => h && (h.entityId || h.name))
-              .map((h) => ({
-                entityId: String(h.entityId || "").trim(),
-                type: String(h.type || "").trim(),
-                name: String(h.name || "").trim(),
-                crossEventCount: Number(h.crossEventCount) || 2
-              })) : []
+            id: String(it.id).trim(),
+            category: RF_CATEGORIES.includes(cat) ? cat : "",
+            tactics,
+            platform: String(it.platform || "").trim(),
+            group: String(it.group || "").trim(),
+            discoveredAt: String(it.discoveredAt || it.time || "").trim(),
+            title: String(it.title || "").trim(),
+            summary: String(it.summary || "").trim(),
+            brief: String(it.brief || "").trim(),
+            url: njSafeUrl(it.url || it.sourceUrl),
+            images: rfNormalizeImages(it)
           };
-        });
-
-      const validEventIds = new Set(events.map((e) => e.id));
-
-      const rawSignals = Array.isArray(res && res.earlySignals) ? res.earlySignals : [];
-      const earlySignals = rawSignals
-        .filter((s) => {
-          if (!s || typeof s !== "object" || !String(s.term || "").trim()) return false;
-          const grp = String(s.group || "").trim();
-          if (grp && !NJ_GROUPS.includes(grp)) return false;
-          return true;
         })
-        .map((s) => ({
-          id: String(s.id || "").trim(),
-          term: String(s.term || "").trim(),
-          group: String(s.group || "").trim(),
-          platforms: Array.isArray(s.platforms) ? s.platforms.map((p) => String(p || "").trim()).filter(Boolean) : [],
-          count: Number(s.count) || 0,
-          growthRatio: Number(s.growthRatio) || 0,
-          growthLabel: String(s.growthLabel || (Number(s.growthRatio) > 0 ? ("↑" + Number(s.growthRatio) + "×") : "")).trim(),
-          crossEventCount: Number(s.crossEventCount) || 0,
-          isCrossHit: !!s.isCrossHit || (Number(s.crossEventCount) >= 2),
-          entityId: String(s.entityId || ("slogan:" + String(s.term || "").trim())).trim(),
-          summary: String(s.summary || "").trim(),
-          updatedAt: String(s.updatedAt || "").trim()
-        }));
+        .filter((it) => it.category);
 
-      const rawEntities = Array.isArray(res && res.entities) ? res.entities : [];
-      const entities = rawEntities
-        .filter((en) => en && typeof en === "object" && (en.id || en.name))
-        .map((en) => {
-          const linked = Array.isArray(en.linkedEvents)
-            ? en.linkedEvents
-                .filter((le) => le && le.eventId && (validEventIds.size === 0 || validEventIds.has(String(le.eventId).trim())))
-                .map((le) => {
-                  const st = Math.max(1, Math.min(4, Number(le.stage) || 1));
-                  return {
-                    eventId: String(le.eventId).trim(),
-                    title: String(le.title || "").trim(),
-                    stage: st,
-                    stageLabel: String(le.stageLabel || stageLabelOf(st)).trim(),
-                    group: String(le.group || "").trim(),
-                    relation: String(le.relation || "").trim()
-                  };
-                })
-            : [];
-          const crossCount = Number(en.crossEventCount) || linked.length;
-          return {
-            id: String(en.id || "").trim(),
-            key: String(en.key || "").trim(),
-            type: String(en.type || "").trim(),
-            typeLabel: String(en.typeLabel || (en.type === "slogan" ? "规避暗语" : en.type === "city" ? "重点城市" : "关联账号")).trim(),
-            name: String(en.name || "").trim(),
-            isKey: !!en.isKey,
-            crossEventCount: crossCount,
-            isCrossHit: !!en.isCrossHit || crossCount >= 2,
-            activePlatforms: Array.isArray(en.activePlatforms) ? en.activePlatforms.map((p) => String(p || "").trim()).filter(Boolean) : [],
-            lastActiveAt: String(en.lastActiveAt || "").trim(),
-            summary: String(en.summary || "").trim(),
-            linkedEvents: linked,
-            trajectory: Array.isArray(en.trajectory) ? en.trajectory
-              .filter((t) => t && typeof t === "object")
-              .map((t) => ({
-                time: String(t.time || "").trim(),
-                platform: String(t.platform || "").trim(),
-                detail: String(t.detail || "").trim(),
-                eventId: String(t.eventId || "").trim(),
-                sourceUrl: njSafeUrl(t.sourceUrl)
-              })) : []
-          };
-        });
-
-      const entityById = Object.create(null);
-      for (const en of entities) {
-        if (en.id) entityById[en.id] = en;
-      }
-
-      return { stages, earlySignals, events, entities, entityById, meta: (res && res.meta) || null };
+      return {
+        schemaVersion: String((res && res.schemaVersion) || "3.0"),
+        windowLabel: String((res && res.windowLabel) || "近 7 天 · 北京时间").trim() || "近 7 天 · 北京时间",
+        updatedAt: String((res && res.updatedAt) || "").trim(),
+        legacyFallback,
+        items
+      };
     }
 
     async function njLoad(silent) {
@@ -13057,12 +13054,11 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         if (gen !== njState.generation || !currentUser || String(currentUser.uid || "") !== uid) return;
         if (!res || res.ok !== true) throw new Error((res && res.error) || "load_failed");
         const norm = njNormalizeData(res);
-        njState.stages = norm.stages;
-        njState.earlySignals = norm.earlySignals;
-        njState.events = norm.events;
-        njState.entities = norm.entities;
-        njState.entityById = norm.entityById;
-        njState.meta = norm.meta;
+        njState.schemaVersion = norm.schemaVersion;
+        njState.windowLabel = norm.windowLabel;
+        njState.updatedAt = norm.updatedAt;
+        njState.legacyFallback = norm.legacyFallback;
+        njState.items = norm.items;
         njState.phase = "ready";
         if (newEmpPath()) njRender();
       } catch (err) {
@@ -13079,394 +13075,174 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       }
     }
 
-    function rfFindEntity(entityId) {
-      if (!entityId) return null;
-      if (njState.entityById[entityId]) return njState.entityById[entityId];
-      const byName = njState.entities.find((en) => en.name === entityId || en.key === entityId);
-      if (byName) return byName;
-      const sig = njState.earlySignals.find((s) => s.entityId === entityId || s.term === entityId);
-      if (sig) {
-        return {
-          id: sig.entityId || ("slogan:" + sig.term),
-          key: sig.term,
-          type: "slogan",
-          typeLabel: "规避暗语",
-          name: sig.term,
-          isKey: false,
-          crossEventCount: sig.crossEventCount || 0,
-          isCrossHit: !!sig.isCrossHit,
-          activePlatforms: sig.platforms || [],
-          lastActiveAt: sig.updatedAt || "",
-          summary: sig.summary || ("近期在" + (sig.group || "三车两员") + "群体中出现频次上升" + (sig.growthLabel ? "（" + sig.growthLabel + "）" : "") + "。"),
-          linkedEvents: [],
-          trajectory: []
-        };
-      }
-      return null;
-    }
-
-    function rfEventEntities(ev) {
-      const seen = new Set();
-      const list = [];
-      for (const en of njState.entities) {
-        if (en.linkedEvents.some((le) => le.eventId === ev.id)) {
-          seen.add(en.id);
-          list.push(en);
-        }
-      }
-      for (const h of ev.crossHits) {
-        const eid = h.entityId || "";
-        if (eid && seen.has(eid)) continue;
-        const found = rfFindEntity(eid || h.name);
-        if (found && !seen.has(found.id)) {
-          seen.add(found.id);
-          list.push(found);
-        } else if (!found) {
-          list.push({
-            id: eid || h.name,
-            type: h.type || "account",
-            name: h.name,
-            isCrossHit: true,
-            crossEventCount: h.crossEventCount || 2
-          });
-        }
-      }
-      return list;
-    }
-
-    function rfEntityDisplayName(en) {
-      const n = String((en && en.name) || "").trim();
-      if (en && en.type === "slogan" && n && !/^[“"「]/.test(n)) return "“" + n + "”";
-      return n;
-    }
-
-    function rfFilteredEvents() {
-      const grp = njState.filters.group;
-      const stg = Number(njState.filters.stage) || 0;
-      const q = String(njState.filters.search || "").trim().toLowerCase();
-      return njState.events.filter((ev) => {
-        if (grp && grp !== "全部" && ev.group !== grp) return false;
-        if (stg && ev.stage !== stg) return false;
-        if (q) {
-          const linkedNames = rfEventEntities(ev).map((en) => en.name + " " + en.key).join(" ");
-          const hay = [
-            ev.id, ev.title, ev.group, ev.stageLabel,
-            ev.cities.join(" "), ev.slogans.join(" "), ev.platforms.join(" "),
-            ev.crossHits.map((h) => h.name).join(" "),
-            linkedNames
-          ].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+    function rfFilteredItems() {
+      const f = njState.filters;
+      return njState.items.filter((it) => {
+        if (f.category !== "全部" && it.category !== f.category) return false;
+        if (f.platform !== "全部" && it.platform !== f.platform) return false;
+        if (f.group !== "全部" && it.group !== f.group) return false;
+        if (f.tactic !== "全部" && !it.tactics.includes(f.tactic)) return false;
         return true;
       });
     }
 
-    function rfEarlySignalsHtml() {
-      if (!njState.earlySignals.length) return "";
-      const items = njState.earlySignals.map((s) =>
-        '<button type="button" class="rf-sig-item" data-rf-entity="' + esc(s.entityId) + '">'
-        + '<span class="rf-sig-word">“' + esc(s.term) + "”</span>"
-        + (s.growthLabel ? '<span class="rf-sig-x">' + esc(s.growthLabel) + "</span>" : "")
-        + (s.isCrossHit ? '<span class="rf-sig-hit"><i></i>撞库</span>' : "")
-        + "</button>"
-      ).join('<span class="rf-sig-div" aria-hidden="true"></span>');
-      return '<div class="rf-sig" aria-label="早期信号预警">'
-        + '<span class="rf-sig-k">早期信号</span>'
-        + '<div class="rf-sig-list">' + items + "</div>"
-        + "</div>";
+    function rfFilterBarHtml() {
+      const f = njState.filters;
+      const allItems = njState.items;
+      const catCounts = Object.create(null);
+      RF_CATEGORIES.forEach((c) => { catCounts[c] = 0; });
+      const tacCounts = Object.create(null);
+      RF_TACTICS.forEach((t) => { tacCounts[t] = 0; });
+      allItems.forEach((it) => {
+        if (it.category && catCounts[it.category] != null) catCounts[it.category]++;
+        it.tactics.forEach((t) => { if (tacCounts[t] != null) tacCounts[t]++; });
+      });
+
+      const catOpts = [
+        '<button type="button" class="rf-opt' + (f.category === "全部" ? " is-on" : "") + '" data-rf-cat="全部">全部<span class="rf-n">' + allItems.length + "</span></button>"
+      ].concat(RF_CATEGORIES.map((c) => {
+        return '<button type="button" class="rf-opt' + (f.category === c ? " is-on" : "") + '" data-rf-cat="' + esc(c) + '">' + esc(c) + '<span class="rf-n">' + catCounts[c] + "</span></button>";
+      })).join("");
+
+      const platOpts = [
+        '<button type="button" class="rf-opt' + (f.platform === "全部" ? " is-on" : "") + '" data-rf-platform="全部">全部平台</button>'
+      ].concat(RF_PLATFORMS.map((p) => {
+        return '<button type="button" class="rf-opt' + (f.platform === p ? " is-on" : "") + '" data-rf-platform="' + esc(p) + '">' + platOne(p) + "</button>";
+      })).join("");
+
+      const grpOpts = [
+        '<button type="button" class="rf-opt' + (f.group === "全部" ? " is-on" : "") + '" data-rf-group="全部">全部</button>'
+      ].concat(NJ_GROUPS.map((g) => {
+        return '<button type="button" class="rf-opt' + (f.group === g ? " is-on" : "") + '" data-rf-group="' + esc(g) + '">' + esc(g) + "</button>";
+      })).join("");
+
+      const tacOpts = [
+        '<button type="button" class="rf-opt rf-opt-tac' + (f.tactic === "全部" ? " is-on" : "") + '" data-rf-tactic="全部">全部</button>'
+      ].concat(RF_TACTICS.map((t) => {
+        const cnt = tacCounts[t] > 0 ? '<span class="rf-n">' + tacCounts[t] + "</span>" : "";
+        return '<button type="button" class="rf-opt rf-opt-tac' + (f.tactic === t ? " is-on" : "") + '" data-rf-tactic="' + esc(t) + '">' + esc(t) + cnt + "</button>";
+      })).join("");
+
+      return '<section class="rf-flt-wrap" aria-label="筛选条件"><div class="rf-flt">'
+        + '<div class="rf-flt-row">'
+        + '<span class="rf-flt-k">分类</span>'
+        + '<div class="rf-flt-opts" role="group" aria-label="主分类筛选">' + catOpts + "</div>"
+        + '<span class="rf-win">' + esc(njState.windowLabel) + "</span>"
+        + "</div>"
+        + '<div class="rf-flt-row">'
+        + '<div class="rf-flt-group"><span class="rf-flt-k">平台</span><div class="rf-flt-opts" role="group" aria-label="平台筛选">' + platOpts + "</div></div>"
+        + '<span class="rf-flt-sep" aria-hidden="true"></span>'
+        + '<div class="rf-flt-group"><span class="rf-flt-k">群体</span><div class="rf-flt-opts" role="group" aria-label="群体筛选">' + grpOpts + "</div></div>"
+        + "</div>"
+        + '<div class="rf-flt-row is-sub">'
+        + '<span class="rf-flt-k">手法</span>'
+        + '<div class="rf-flt-opts" role="group" aria-label="手法副标签筛选">' + tacOpts + "</div>"
+        + "</div>"
+        + "</div></section>";
     }
 
-    function rfFiltersHtml() {
-      const hasSig = njState.earlySignals.length > 0;
-      const tabs = ["全部"].concat(NJ_GROUPS).map((g) => {
-        const on = njState.filters.group === g ? " is-on" : "";
-        return '<button type="button" class="rf-flt-t' + on + '" data-rf-group="' + esc(g) + '">' + esc(g) + "</button>";
-      }).join("");
-      const stageOpts = '<option value="0"' + (!njState.filters.stage ? " selected" : "") + '>全部阶段</option>'
-        + njState.stages.map((s) => '<option value="' + s.stage + '"' + (Number(njState.filters.stage) === s.stage ? " selected" : "") + '>' + esc(s.label) + "</option>").join("");
-      const q = njState.filters.search || "";
-      return '<div class="rf-flt' + (hasSig ? "" : " is-top") + '">'
-        + '<div class="rf-flt-g" role="tablist" aria-label="群体筛选">' + tabs + "</div>"
-        + '<div class="rf-flt-r">'
-        + '<label class="rf-stg-sel"><span class="visually-hidden">阶段筛选</span><select data-rf-stage aria-label="阶段筛选">' + stageOpts + "</select></label>"
-        + '<label class="rf-srch">' + RF_SEARCH_SVG
-        + '<input type="search" data-rf-search placeholder="搜索标题、城市、账号、暗语" aria-label="搜索标题、编号、城市、账号或暗语" autocomplete="off" spellcheck="false" value="' + esc(q) + '">'
-        + (q ? '<button type="button" class="rf-srch-clr" data-rf-search-clear aria-label="清空搜索">×</button>' : "")
-        + "</label>"
-        + "</div></div>";
+    function rfItemHtml(it) {
+      const hasImg = it.images.length > 0;
+      const firstImg = hasImg ? it.images[0] : null;
+      const shotHtml = hasImg
+        ? '<button type="button" class="rf-shot" data-rf-shot-id="' + esc(it.id) + '" aria-label="放大查看 ' + esc(it.id) + ' 脱敏原图">'
+          + '<img src="' + esc(firstImg.src) + '" alt="' + esc(firstImg.alt || (it.id + " 脱敏原图")) + '" loading="lazy">'
+          + '<span class="rf-shot-zoom" aria-hidden="true">' + RF_ZOOM_SVG + "</span>"
+          + '<span class="rf-shot-cap">脱敏原图 · 点击放大</span>'
+          + "</button>"
+        : "";
+
+      const catCls = RF_CAT_CLASS[it.category] || "rf-cat-1";
+      const tacticsHtml = it.tactics.map((t) => '<span class="rf-tac">' + esc(t) + "</span>").join("");
+      const platHtml = it.platform ? '<span class="rf-dot" aria-hidden="true">·</span>' + platOne(it.platform) : "";
+      const grpHtml = it.group ? '<span class="rf-dot" aria-hidden="true">·</span><span class="rf-grp">' + esc(it.group) + "</span>" : "";
+      const timeText = rfFormatTime(it.discoveredAt);
+      const timeHtml = timeText ? '<time class="rf-tm">' + esc(timeText) + "</time>" : "";
+
+      const briefHtml = it.brief
+        ? '<div class="rf-brief">'
+          + '<span class="rf-brief-k">一句话简报</span>'
+          + '<span class="rf-brief-t">' + esc(it.brief) + "</span>"
+          + '<button type="button" class="rf-btn rf-btn-copy" data-rf-copy-id="' + esc(it.id) + '">' + RF_COPY_SVG + "<span>复制简报</span></button>"
+          + "</div>"
+        : '<div class="rf-brief"></div>';
+
+      const openHtml = it.url
+        ? '<a class="rf-btn rf-btn-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><span>打开原帖</span>' + RF_OPEN_SVG + "</a>"
+        : "";
+
+      return '<article class="rf-item' + (hasImg ? "" : " is-no-img") + '" data-rf-item-id="' + esc(it.id) + '">'
+        + shotHtml
+        + '<div class="rf-main">'
+        + '<div class="rf-meta">'
+        + '<span class="rf-rid">' + esc(it.id) + "</span>"
+        + '<span class="rf-cat ' + catCls + '">' + esc(it.category) + "</span>"
+        + tacticsHtml
+        + platHtml
+        + grpHtml
+        + timeHtml
+        + "</div>"
+        + '<h2 class="rf-title">' + esc(it.title) + "</h2>"
+        + (it.summary ? '<p class="rf-sum">' + esc(it.summary) + "</p>" : "")
+        + '<div class="rf-foot">' + briefHtml + openHtml + "</div>"
+        + "</div>"
+        + "</article>";
     }
 
-    function rfOverviewBodyHtml() {
-      if (njState.phase === "idle" || njState.phase === "loading") {
-        return rfFiltersHtml() + '<div class="rf-empty"><div class="rf-empty-t">正在加载插红旗监测数据</div></div>';
+    function rfBodyHtml() {
+      if (njState.phase === "loading" || njState.phase === "idle") {
+        return '<div class="rf-empty"><div class="rf-empty-t">正在加载受控简报</div><div class="rf-empty-s">正在同步近 7 天样本数据，请稍候。</div></div>';
       }
       if (njState.phase === "error") {
-        return rfFiltersHtml()
-          + '<div class="rf-empty"><div class="rf-empty-t">' + esc(njState.errorMsg || "数据加载失败") + "</div>"
-          + '<button type="button" class="rf-retry" data-nj-retry>重试</button></div>';
-      }
-      if (njState.events.length === 0) {
-        return rfEarlySignalsHtml() + rfFiltersHtml()
-          + '<div class="rf-empty">'
-          + '<div class="rf-empty-t">当前暂无行动煽动监测线索</div>'
-          + '<div class="rf-empty-s">监测口径限定为三车两员（货车司机、网约车司机、出租车司机、外卖配送员、快递员）行动煽动线索。</div>'
-          + "</div>";
-      }
-      const list = rfFilteredEvents();
-      if (list.length === 0) {
-        return rfEarlySignalsHtml() + rfFiltersHtml()
-          + '<div class="rf-empty">'
-          + '<div class="rf-empty-t">当前筛选条件下暂无匹配线索</div>'
-          + '<button type="button" class="rf-retry" data-rf-reset>重置筛选</button>'
-          + "</div>";
-      }
-      const rows = list.map((ev) => {
-        const hitHtml = ev.crossHits.length
-          ? '<span class="rf-dot">·</span><span class="rf-hits"><span class="rf-hits-k">撞库</span>'
-            + ev.crossHits.map((h) => {
-                const label = h.type === "slogan" && !/^[“"「]/.test(h.name) ? ("“" + h.name + "”") : h.name;
-                return '<button type="button" class="rf-obj hit" data-rf-entity="' + esc(h.entityId || h.name) + '">' + esc(label) + "</button>";
-              }).join("")
-            + "</span>"
-          : "";
-        const metaParts = [
-          '<span>' + esc(ev.group) + "</span>",
-          ev.cities.length ? ('<span>' + esc(ev.cities.join("、")) + "</span>") : "",
-          ev.lastActiveAt ? ('<span>最近活跃 ' + esc(ev.lastActiveAt) + "</span>") : ""
-        ].filter(Boolean).join('<span class="rf-dot">·</span>');
-        return '<article class="rf-row" data-rf-event="' + esc(ev.id) + '" tabindex="0">'
-          + '<div class="rf-row-l">'
-          + '<div class="rf-row-idline"><span class="rf-rid">' + esc(ev.id) + "</span>" + rfBarsHtml(ev.stage) + "</div>"
-          + '<div class="rf-row-st s' + ev.stage + '">' + esc(ev.stageLabel || rfStageLabel(ev.stage)) + "</div>"
-          + "</div>"
-          + '<div class="rf-row-m">'
-          + '<h2 class="rf-row-title">' + esc(ev.title) + "</h2>"
-          + '<div class="rf-row-meta">' + metaParts + hitHtml + "</div>"
-          + "</div>"
-          + '<div class="rf-row-r">' + rfPlatIcons(ev.platforms) + '<span class="rf-chev" aria-hidden="true">›</span></div>'
-          + "</article>";
-      }).join("");
-      return rfEarlySignalsHtml() + rfFiltersHtml() + '<div class="rf-list">' + rows + "</div>";
-    }
-
-    function rfBuildBriefCopyText(ev) {
-      const lines = [
-        "【插红旗｜行动煽动上报简报】",
-        "编号：" + ev.id + "｜当前阶段：" + (ev.stageLabel || rfStageLabel(ev.stage)),
-        "标题：" + ev.title,
-        "群体：" + ev.group + (ev.cities.length ? ("｜地区：" + ev.cities.join("、")) : "") + (ev.lastActiveAt ? ("｜最近活跃：" + ev.lastActiveAt) : "")
-      ];
-      for (const b of ev.brief) {
-        lines.push((b.label ? b.label + "：" : "") + b.text);
-      }
-      if (ev.sourceLinks.length) {
-        lines.push("原帖参考：" + ev.sourceLinks.map((l) => (l.platform ? "[" + l.platform + "] " : "") + l.url).join("；"));
-      }
-      return lines.join("\n");
-    }
-
-    function rfBuildEntityCopyText(en) {
-      const lines = [
-        "【插红旗｜核心实体研判】",
-        en.typeLabel + "：" + en.name + (en.isCrossHit ? ("（跨事件撞库 · " + en.crossEventCount + "起）") : ""),
-        (en.activePlatforms.length ? ("活跃平台：" + en.activePlatforms.join("、")) : "") + (en.lastActiveAt ? ("｜最近活跃：" + en.lastActiveAt) : "")
-      ].filter(Boolean);
-      if (en.summary) lines.push("研判：" + en.summary);
-      if (en.linkedEvents.length) {
-        lines.push("关联事件：" + en.linkedEvents.map((le) => le.eventId + " " + le.title + "（" + le.stageLabel + "）").join("；"));
-      }
-      return lines.join("\n");
-    }
-
-    function rfDetailBodyHtml(ev) {
-      const objs = rfEventEntities(ev);
-      const objsHtml = objs.length
-        ? '<div class="rf-d-objs">' + objs.map((en) =>
-            '<button type="button" class="rf-obj' + (en.isCrossHit ? " hit" : "") + '" data-rf-entity="' + esc(en.id) + '">'
-            + esc(rfEntityDisplayName(en))
-            + (en.isCrossHit ? '<span class="rf-obj-hit">跨事件撞库</span>' : "")
-            + "</button>"
-          ).join("") + "</div>"
-        : "";
-
-      const metaParts = [
-        '<span>' + esc(ev.group) + "</span>",
-        ev.cities.length ? ('<span>' + esc(ev.cities.join("、")) + "</span>") : "",
-        ev.lastActiveAt ? ('<span>最近活跃 ' + esc(ev.lastActiveAt) + "</span>") : "",
-        ev.platforms.length ? rfPlatIcons(ev.platforms) : ""
-      ].filter(Boolean).join('<span class="rf-dot">·</span>');
-
-      const briefRows = ev.brief.length
-        ? ev.brief.map((b) => "<div><dt>" + esc(b.label || "要点") + "</dt><dd>" + esc(b.text) + "</dd></div>").join("")
-        : '<div><dt>态势</dt><dd>' + esc(ev.title) + "</dd></div>";
-
-      let tlHtml = "";
-      for (let s = 1; s <= 4; s++) {
-        const sLabel = rfStageLabel(s);
-        const items = ev.timeline.filter((t) => t.stage === s);
-        if (!items.length) {
-          if (s > ev.stage) {
-            tlHtml += '<li class="rf-tl-i todo"><i class="rf-tl-dot"></i><div class="rf-tl-line">'
-              + '<span class="rf-tl-name">' + esc(sLabel) + "</span>"
-              + '<span class="rf-tl-none">暂未监测到实证</span>'
-              + "</div></li>";
-          } else {
-            const cls = s === ev.stage ? "cur" : "done";
-            tlHtml += '<li class="rf-tl-i ' + cls + '"><i class="rf-tl-dot"></i><div class="rf-tl-line">'
-              + '<span class="rf-tl-name">' + esc(sLabel) + "</span>"
-              + '<span class="rf-tl-none">已进入该阶段</span>'
-              + "</div></li>";
-          }
-          continue;
-        }
-        const cls = s === ev.stage ? "cur" : "done";
-        for (const it of items) {
-          const shotUrl = it.screenshotTempUrl || (ev.screenshots.find((sh) => sh.stage === s) || {}).tempUrl || "";
-          const shotCap = (it.platform ? it.platform + " · " : "") + sLabel;
-          const acts = [];
-          if (shotUrl) {
-            acts.push('<button type="button" class="rf-txtbtn" data-rf-shot-url="' + esc(shotUrl) + '" data-rf-shot-cap="' + esc(shotCap) + '" data-rf-event-id="' + esc(ev.id) + '">查看截图</button>');
-          }
-          if (it.sourceUrl) {
-            acts.push('<a class="rf-txtbtn" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer">打开原帖</a>');
-          }
-          tlHtml += '<li class="rf-tl-i ' + cls + '"><i class="rf-tl-dot"></i>'
-            + '<div class="rf-tl-line">'
-            + '<span class="rf-tl-name">' + esc(sLabel) + "</span>"
-            + (it.time ? '<span class="rf-tl-time">' + esc(it.time) + "</span>" : "")
-            + (it.platform ? rfPlatIcon(it.platform) : "")
-            + "</div>"
-            + '<div class="rf-tl-fact"><span>' + esc(it.detail) + "</span>"
-            + (acts.length ? '<span class="rf-tl-acts">' + acts.join("") + "</span>" : "")
-            + "</div></li>";
-        }
+        return '<div class="rf-empty"><div class="rf-empty-t">加载失败</div><div class="rf-empty-s">' + esc(njState.errorMsg || "请稍后重试。") + '</div><button type="button" class="rf-retry" data-rf-retry>重新加载</button></div>';
       }
 
-      const evdHtml = ev.screenshots.length
-        ? '<section class="rf-evd"><div class="rf-sec-h"><h2>一手脱敏证据（' + ev.screenshots.length + ' 张）</h2></div>'
-          + '<div class="rf-evd-grid">'
-          + ev.screenshots.map((sh, idx) =>
-              '<figure class="rf-shot">'
-              + '<button type="button" class="rf-shot-btn" data-rf-shot-idx="' + idx + '" data-rf-event-id="' + esc(ev.id) + '">'
-              + '<img src="' + esc(sh.tempUrl) + '" alt="' + esc(sh.caption || sh.stageLabel || "脱敏证据") + '" loading="lazy">'
-              + "</button>"
-              + "<figcaption><span>" + esc(sh.stageLabel || rfStageLabel(sh.stage)) + "</span><span>" + esc(sh.caption || sh.platform || "脱敏原图") + "</span></figcaption>"
-              + "</figure>"
-            ).join("")
-          + "</div></section>"
-        : "";
+      const fltHtml = rfFilterBarHtml();
 
-      return '<div class="rf-detail">'
-        + '<div class="rf-d-back"><button type="button" class="rf-back" data-rf-back>← 返回行动事件</button></div>'
-        + '<div class="rf-d-idrow"><span class="rf-rid">' + esc(ev.id) + "</span>" + rfStageTrackHtml(ev.stage) + "</div>"
-        + '<h1 class="rf-d-title">' + esc(ev.title) + "</h1>"
-        + '<div class="rf-d-meta">' + metaParts + "</div>"
-        + objsHtml
-        + '<section class="rf-brief"><div class="rf-sec-h"><h2>汇总上报简报</h2>'
-        + '<button type="button" class="rf-copy" data-rf-copy-brief="' + esc(ev.id) + '">复制上报简报</button></div>'
-        + "<dl>" + briefRows + "</dl></section>"
-        + '<section class="rf-tl-sec"><div class="rf-sec-h"><h2>四阶升级时间线</h2></div>'
-        + '<ol class="rf-tl">' + tlHtml + "</ol></section>"
-        + evdHtml
-        + "</div>";
-    }
-
-    function rfRemoveDrawerDom() {
-      const oldMask = document.getElementById("rf-drawer-mask");
-      if (oldMask) oldMask.remove();
-      const oldDrawer = document.getElementById("rf-drawer");
-      if (oldDrawer) oldDrawer.remove();
-    }
-
-    function rfRenderDrawer() {
-      rfRemoveDrawerDom();
-      if (!njState.drawerEntityId || !isNewEmpLoggedIn() || !newEmpPath()) return;
-      const en = rfFindEntity(njState.drawerEntityId);
-      if (!en) {
-        njState.drawerEntityId = "";
-        return;
+      if (njState.legacyFallback) {
+        return fltHtml + '<div class="rf-empty"><div class="rf-empty-t">数据更新中，暂无简报样本</div><div class="rf-empty-s">后台简报流切换完成后将自动展示最新样本。</div></div>';
       }
-      const linkedHtml = en.linkedEvents.length
-        ? '<section class="rf-dr-sec"><h3>关联事件（' + en.linkedEvents.length + ' 起）</h3>'
-          + en.linkedEvents.map((le) =>
-              '<button type="button" class="rf-dr-ev" data-rf-jump-event="' + esc(le.eventId) + '">'
-              + '<span class="rf-dr-ev-l"><span class="rf-rid">' + esc(le.eventId) + "</span>" + rfBarsHtml(le.stage) + "</span>"
-              + '<span class="rf-dr-ev-m"><span class="rf-dr-ev-t">' + esc(le.title) + "</span>"
-              + (le.relation ? '<span class="rf-dr-ev-r">' + esc(le.relation) + "</span>" : "")
-              + '</span><span class="rf-chev" aria-hidden="true">›</span></button>'
-            ).join("")
-          + "</section>"
-        : "";
-      const trkHtml = en.trajectory.length
-        ? '<section class="rf-dr-sec"><h3>演进轨迹</h3><ol class="rf-trk">'
-          + en.trajectory.map((t) =>
-              '<li><span class="rf-trk-time">' + esc(t.time) + "</span>"
-              + '<span class="rf-trk-ico">' + (t.platform ? rfPlatIcon(t.platform) : "") + "</span>"
-              + '<span class="rf-trk-txt">' + esc(t.detail) + "</span>"
-              + (t.sourceUrl ? '<a class="rf-txtbtn" href="' + esc(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">打开原帖</a>' : '<span></span>')
-              + "</li>"
-            ).join("")
-          + "</ol></section>"
-        : "";
+      if (!njState.items.length) {
+        return fltHtml + '<div class="rf-empty"><div class="rf-empty-t">近 7 天暂无简报样本</div><div class="rf-empty-s">当前时间窗口内尚未入库符合口径的样本。</div></div>';
+      }
 
-      const metaParts = [
-        en.activePlatforms.length ? rfPlatIcons(en.activePlatforms) : "",
-        en.lastActiveAt ? ('<span>最近活跃 ' + esc(en.lastActiveAt) + "</span>") : ""
-      ].filter(Boolean).join('<span class="rf-dot">·</span>');
+      const list = rfFilteredItems();
+      if (!list.length) {
+        return fltHtml + '<div class="rf-empty"><div class="rf-empty-t">无匹配样本</div><div class="rf-empty-s">当前筛选条件下没有对应记录。</div><button type="button" class="rf-retry" data-rf-reset-filters>重置筛选</button></div>';
+      }
 
-      const html = '<div class="rf-mask" id="rf-drawer-mask" data-rf-close-drawer></div>'
-        + '<aside class="rf-drawer" id="rf-drawer" role="dialog" aria-modal="true" aria-label="核心实体对象卡">'
-        + '<div class="rf-dr-top">'
-        + '<span class="rf-dr-kind">' + esc(en.typeLabel) + "</span>"
-        + '<div class="rf-dr-actions">'
-        + '<button type="button" class="rf-copy" data-rf-copy-entity="' + esc(en.id) + '">复制研判</button>'
-        + '<button type="button" class="rf-dr-x" data-rf-close-drawer aria-label="关闭">×</button>'
-        + "</div></div>"
-        + '<div class="rf-dr-name"><h2>' + esc(en.name) + "</h2>"
-        + (en.isCrossHit ? '<span class="rf-hit-tag">跨事件撞库 · ' + esc(String(en.crossEventCount)) + "起</span>" : "")
-        + "</div>"
-        + (metaParts ? '<div class="rf-dr-meta">' + metaParts + "</div>" : "")
-        + (en.summary ? '<p class="rf-dr-p">' + esc(en.summary) + "</p>" : "")
-        + linkedHtml
-        + trkHtml
-        + "</aside>";
-
-      document.body.insertAdjacentHTML("beforeend", html);
+      return fltHtml + '<section class="rf-feed" aria-label="情报简报流">' + list.map(rfItemHtml).join("") + "</section>";
     }
 
     function rfCopyText(text, btn) {
       const done = () => {
         if (!btn) return;
-        const orig = btn.getAttribute("data-orig-label") || btn.textContent;
-        btn.setAttribute("data-orig-label", orig);
-        btn.textContent = "已复制";
-        clearTimeout(btn._rfCopyTimer);
-        btn._rfCopyTimer = setTimeout(() => { btn.textContent = orig; }, 1600);
+        const span = btn.querySelector("span");
+        btn.classList.add("is-done");
+        if (span) span.textContent = "已复制";
+        clearTimeout(btn._rfTimer);
+        btn._rfTimer = setTimeout(() => {
+          btn.classList.remove("is-done");
+          if (span) span.textContent = "复制简报";
+        }, 1800);
       };
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(text).then(done).catch(() => {
-          try {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.cssText = "position:fixed;left:-9999px;top:0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-            done();
-          } catch (e) {}
-        });
-      } else {
+      const fallback = () => {
         try {
           const ta = document.createElement("textarea");
           ta.value = text;
+          ta.setAttribute("readonly", "");
           ta.style.cssText = "position:fixed;left:-9999px;top:0";
           document.body.appendChild(ta);
           ta.select();
           document.execCommand("copy");
           ta.remove();
           done();
-        } catch (e) {}
+        } catch (err) {}
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
       }
     }
 
@@ -13485,7 +13261,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         + siteNavHtml("new-employment");
 
       if (!isNewEmpLoggedIn()) {
-        rfRemoveDrawerDom();
         const gateHtml = '<div class="sg-gate">'
           + '<div class="sg-gate-rule"></div>'
           + '<div class="sg-gate-seal" aria-hidden="true"><span class="sg-stamp-cn">插红旗</span><i class="sg-stamp-rule"></i><span class="sg-stamp-en">RED FLAG</span></div>'
@@ -13501,71 +13276,47 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         return;
       }
 
-      const route = newEmpPath();
-      const detailId = route && route[1] ? route[1] : "";
-      const detailEv = detailId && njState.phase === "ready" ? njState.events.find((e) => e.id === detailId) : null;
-      const bodyHtml = detailEv ? rfDetailBodyHtml(detailEv) : rfOverviewBodyHtml();
-
-      app.innerHTML = chrome + '<main class="nj-page rf" id="nj-page" aria-label="插红旗">' + bodyHtml + "</main>";
+      app.innerHTML = chrome + '<main class="nj-page rf" id="nj-page" aria-label="插红旗">' + rfBodyHtml() + "</main>";
       syncNewEmpNav();
       syncOverlays();
+      if (typeof window.__alignPlatformMarks === "function") window.__alignPlatformMarks();
 
       if (njState.phase === "idle") {
         njLoad(false);
-        return;
       }
-      if (njState.drawerEntityId) rfRenderDrawer();
     }
 
     document.addEventListener("click", function (ev) {
       const navLink = ev.target.closest("[data-nav-new-employment]");
       if (navLink) {
         ev.preventDefault();
-        njState.drawerEntityId = "";
-        rfRemoveDrawerDom();
         if (location.hash === "#new-employment") render();
         else location.hash = "new-employment";
         return;
       }
 
-      const closeDr = ev.target.closest("[data-rf-close-drawer]");
-      if (closeDr) {
-        njState.drawerEntityId = "";
-        rfRemoveDrawerDom();
-        return;
-      }
+      const page = document.getElementById("nj-page");
+      if (!page || !page.contains(ev.target)) return;
 
-      const jumpEv = ev.target.closest("[data-rf-jump-event]");
-      if (jumpEv && isNewEmpLoggedIn()) {
-        const eid = jumpEv.getAttribute("data-rf-jump-event");
-        njState.drawerEntityId = "";
-        rfRemoveDrawerDom();
-        if (eid) location.hash = "new-employment/" + encodeURIComponent(eid);
-        return;
-      }
-
-      const copyEnt = ev.target.closest("[data-rf-copy-entity]");
-      if (copyEnt && isNewEmpLoggedIn()) {
-        const en = rfFindEntity(copyEnt.getAttribute("data-rf-copy-entity"));
-        if (en) rfCopyText(rfBuildEntityCopyText(en), copyEnt);
-        return;
-      }
-
-      if (!document.getElementById("nj-page")) return;
-
-      if (ev.target.closest("[data-nj-login]")) {
-        ev.preventDefault();
+      const loginBtn = ev.target.closest("[data-nj-login]");
+      if (loginBtn) {
         njRememberLogin();
-        startGoogleLogin();
+        if (typeof signInWithGoogle === "function") signInWithGoogle();
         return;
       }
       if (!isNewEmpLoggedIn()) return;
 
-      const entBtn = ev.target.closest("[data-rf-entity]");
-      if (entBtn) {
-        ev.stopPropagation();
-        njState.drawerEntityId = entBtn.getAttribute("data-rf-entity") || "";
-        rfRenderDrawer();
+      const catBtn = ev.target.closest("[data-rf-cat]");
+      if (catBtn) {
+        njState.filters.category = catBtn.getAttribute("data-rf-cat") || "全部";
+        njRender();
+        return;
+      }
+
+      const platBtn = ev.target.closest("[data-rf-platform]");
+      if (platBtn) {
+        njState.filters.platform = platBtn.getAttribute("data-rf-platform") || "全部";
+        njRender();
         return;
       }
 
@@ -13576,123 +13327,49 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         return;
       }
 
-      if (ev.target.closest("[data-rf-search-clear]")) {
-        njState.filters.search = "";
-        njRender();
-        const inp = document.querySelector("[data-rf-search]");
-        if (inp) inp.focus();
-        return;
-      }
-
-      if (ev.target.closest("[data-rf-reset]")) {
-        njState.filters = { group: "全部", stage: 0, search: "" };
+      const tacBtn = ev.target.closest("[data-rf-tactic]");
+      if (tacBtn) {
+        const val = tacBtn.getAttribute("data-rf-tactic") || "全部";
+        njState.filters.tactic = (val !== "全部" && njState.filters.tactic === val) ? "全部" : val;
         njRender();
         return;
       }
 
-      if (ev.target.closest("[data-nj-retry]")) {
+      if (ev.target.closest("[data-rf-reset-filters]")) {
+        njState.filters = { category: "全部", platform: "全部", group: "全部", tactic: "全部" };
+        njRender();
+        return;
+      }
+
+      if (ev.target.closest("[data-rf-retry]")) {
         njLoad(false);
         return;
       }
 
-      if (ev.target.closest("[data-rf-back]")) {
-        location.hash = "new-employment";
+      const copyBtn = ev.target.closest("[data-rf-copy-id]");
+      if (copyBtn) {
+        const id = copyBtn.getAttribute("data-rf-copy-id") || "";
+        const item = njState.items.find((x) => x.id === id);
+        if (item && item.brief) rfCopyText(item.brief, copyBtn);
         return;
       }
 
-      const copyBrief = ev.target.closest("[data-rf-copy-brief]");
-      if (copyBrief) {
-        const evObj = njState.events.find((e) => e.id === copyBrief.getAttribute("data-rf-copy-brief"));
-        if (evObj) rfCopyText(rfBuildBriefCopyText(evObj), copyBrief);
-        return;
-      }
-
-      const shotIdxBtn = ev.target.closest("[data-rf-shot-idx]");
-      if (shotIdxBtn && typeof window.openLightboxGallery === "function") {
-        const idx = parseInt(shotIdxBtn.getAttribute("data-rf-shot-idx"), 10) || 0;
-        const evId = shotIdxBtn.getAttribute("data-rf-event-id");
-        const evObj = njState.events.find((e) => e.id === evId);
-        const shots = evObj ? evObj.screenshots : [];
-        if (shots.length) {
-          window.openLightboxGallery(
-            shots.map((s) => ({ src: s.tempUrl, alt: s.caption || "脱敏证据截图", caption: (s.stageLabel ? s.stageLabel + " · " : "") + (s.caption || s.platform || "") })),
-            Math.max(0, Math.min(idx, shots.length - 1)),
-            "一手脱敏证据"
-          );
+      const shotBtn = ev.target.closest("[data-rf-shot-id]");
+      if (shotBtn && typeof window.openLightboxGallery === "function") {
+        const id = shotBtn.getAttribute("data-rf-shot-id") || "";
+        const item = njState.items.find((x) => x.id === id);
+        if (item && item.images.length) {
+          const gallery = item.images.map((im) => ({
+            src: im.src,
+            alt: im.alt || (item.id + " 脱敏原图"),
+            caption: im.caption || (item.id + " · " + item.title)
+          }));
+          window.openLightboxGallery(gallery, 0, item.id + " · 脱敏原图");
         }
         return;
       }
-
-      const shotUrlBtn = ev.target.closest("[data-rf-shot-url]");
-      if (shotUrlBtn && typeof window.openLightboxGallery === "function") {
-        const url = shotUrlBtn.getAttribute("data-rf-shot-url");
-        const cap = shotUrlBtn.getAttribute("data-rf-shot-cap") || "脱敏证据截图";
-        const evId = shotUrlBtn.getAttribute("data-rf-event-id");
-        const evObj = njState.events.find((e) => e.id === evId);
-        if (evObj && evObj.screenshots.length) {
-          const foundIdx = evObj.screenshots.findIndex((s) => s.tempUrl === url);
-          if (foundIdx >= 0) {
-            window.openLightboxGallery(
-              evObj.screenshots.map((s) => ({ src: s.tempUrl, alt: s.caption || "脱敏证据截图", caption: (s.stageLabel ? s.stageLabel + " · " : "") + (s.caption || s.platform || "") })),
-              foundIdx,
-              "一手脱敏证据"
-            );
-            return;
-          }
-        }
-        if (url) {
-          window.openLightboxGallery([{ src: url, alt: cap, caption: cap }], 0, "一手脱敏证据");
-        }
-        return;
-      }
-
-      const row = ev.target.closest("[data-rf-event]");
-      if (row) {
-        const eid = row.getAttribute("data-rf-event");
-        if (eid) location.hash = "new-employment/" + encodeURIComponent(eid);
-      }
     });
-
-    document.addEventListener("change", function (ev) {
-      if (!ev.target || !ev.target.matches || !ev.target.matches("[data-rf-stage]")) return;
-      njState.filters.stage = Number(ev.target.value) || 0;
-      njRender();
-    });
-
-    document.addEventListener("input", function (ev) {
-      if (!ev.target || !ev.target.matches || !ev.target.matches("[data-rf-search]")) return;
-      if (ev.isComposing) return;
-      njState.filters.search = ev.target.value || "";
-      const pos = ev.target.selectionStart;
-      njRender();
-      const inp = document.querySelector("[data-rf-search]");
-      if (inp) {
-        inp.focus();
-        if (typeof pos === "number") try { inp.setSelectionRange(pos, pos); } catch (e) {}
-      }
-    });
-
-    document.addEventListener("compositionend", function (ev) {
-      if (!ev.target || !ev.target.matches || !ev.target.matches("[data-rf-search]")) return;
-      njState.filters.search = ev.target.value || "";
-      njRender();
-      const inp = document.querySelector("[data-rf-search]");
-      if (inp) inp.focus();
-    });
-
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && njState.drawerEntityId) {
-        njState.drawerEntityId = "";
-        rfRemoveDrawerDom();
-        return;
-      }
-      if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.matches && ev.target.matches(".rf-row[data-rf-event]")) {
-        ev.preventDefault();
-        const eid = ev.target.getAttribute("data-rf-event");
-        if (eid) location.hash = "new-employment/" + encodeURIComponent(eid);
-      }
-    });
-    // ===== v2.14.0 插红旗（三车两员 × 行动煽动） END =====
+    // ===== v2.17.0 插红旗（方案 A 情报简报流） END =====
 
 
     // ===== v2.16.0 RSI 与 Intake 受控模块 START =====
