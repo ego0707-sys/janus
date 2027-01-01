@@ -1,11 +1,38 @@
 {
   "schema": 1,
-  "revision": "4dd9c20a852f5c23",
-  "updatedAt": "2027-01-01 13:30 北京时间",
-  "updatedLabel": "1月1日 13:30",
-  "clueCount": 897,
-  "topId": "OS-042",
+  "revision": "74234a4c2877b88a",
+  "updatedAt": "2027-01-02 02:30 北京时间",
+  "updatedLabel": "1月2日 02:30",
+  "clueCount": 899,
+  "topId": "IR-050",
   "clues": [
+    {
+      "id": "IR-050",
+      "title": "抖音多账号批量搬运二创「AI 复活轻生男童向家长道歉」图文集中爆发，挑动代际极端情绪",
+      "domainTags": [
+        "未成年人网络保护",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借人工智能二次消费未成年人悲剧，挑动极端负面情绪"
+      ],
+      "imageCount": 5,
+      "sampleCount": 5
+    },
+    {
+      "id": "IR-049",
+      "title": "抖音多账号借 AI 批量仿造民政局《离婚登记申请受理回执单》与《离婚证》图文刷屏",
+      "domainTags": [
+        "AI应用乱象",
+        "网络谣言和虚假信息"
+      ],
+      "riskPoints": [
+        "滥用生成式人工智能仿造国家法定证件与政务文书"
+      ],
+      "imageCount": 5,
+      "sampleCount": 4
+    },
     {
       "id": "OS-042",
       "title": "抖音体育采访评论区借演员「黄轩」二级代称跨界影射文革人物王洪文",
