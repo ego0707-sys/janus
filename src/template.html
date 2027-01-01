@@ -7100,6 +7100,254 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .site-top-a .archive-link { padding-left: 0; padding-right: 0; }
     }
 
+
+    /* ===== v2.16.0 8 项主导航平板与移动端适配 ===== */
+    .site-top-a .main-inner > .site-nav a { white-space: nowrap; flex: 0 0 auto; }
+    @media (max-width: 1160px) and (min-width: 801px) {
+      .site-top-a .main-inner > .brand { margin-right: 16px; }
+      .site-top-a .main-inner > .site-nav { gap: 2px; }
+      .site-top-a .main-inner > .site-nav a { padding: 2px 9px 0; font-size: 14.5px; }
+      .site-top-a .main-inner > .site-nav a::after { left: 9px; right: 9px; }
+    }
+    @media (max-width: 800px) {
+      .site-top-a .main-inner > .site-nav {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 8px 0 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: visible !important;
+      }
+      .site-top-a .main-inner > .site-nav a {
+        justify-content: center;
+        height: 36px;
+        padding: 0 4px !important;
+        font-size: 13.5px !important;
+        letter-spacing: 0 !important;
+        white-space: nowrap;
+      }
+      .site-top-a .main-inner > .site-nav a::after { left: 18px; right: 18px; }
+    }
+
+    /* ===== v2.16.0 RSI 与 Intake 受控模块 ===== */
+    .rsi-num { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .rsi-page { padding: 24px 0 64px; min-height: calc(100vh - 220px); }
+    .rsi-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #E0D9CC; flex-wrap: wrap; }
+    .rsi-meta { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-size: 13.5px; color: #5f584f; }
+    .rsi-meta b { color: #1b2430; font-weight: 600; }
+    .rsi-meta .sep { color: #c4bbb0; }
+    .rsi-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rsi-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 34px; padding: 0 14px; border-radius: 3px; border: 1px solid #D3CBBF;
+      background: #FBF9F4; color: #1b2430; font-size: 13.5px; font-weight: 500; line-height: 1;
+      cursor: pointer; transition: background .15s ease, border-color .15s ease; white-space: nowrap;
+    }
+    .rsi-btn:hover { background: #EFEAE0; border-color: #BFAEA0; text-decoration: none; }
+    .rsi-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .rsi-btn-primary { background: #9E1B1B; border-color: #9E1B1B; color: #fff; }
+    .rsi-btn-primary:hover { background: #841616; border-color: #841616; color: #fff; }
+    .rsi-btn-sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+    .rsi-btn .rsi-cnt {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px;
+      padding: 0 5px; border-radius: 9px; background: #9E1B1B; color: #fff;
+      font-size: 11px; font-weight: 600; line-height: 1;
+    }
+
+    .rsi-panel { background: #FBF9F4; border: 1px solid #E0D9CC; border-radius: 3px; margin-top: 18px; }
+    .rsi-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px 12px; border-bottom: 1px solid #E5DFD3; flex-wrap: wrap; }
+    .rsi-sec-title { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 700; letter-spacing: .03em; color: #1b2430; }
+    .rsi-sec-title::before { content: ""; width: 3px; height: 16px; background: #9E1B1B; display: block; flex: 0 0 3px; }
+    .rsi-sec-note { font-size: 12.5px; color: #7a736a; }
+
+    /* 趋势图 */
+    .rsi-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rsi-legend button {
+      display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 10px;
+      border: 1px solid transparent; border-radius: 3px; background: transparent;
+      font-size: 13px; color: #3e4c5e; cursor: pointer;
+    }
+    .rsi-legend button .sw { width: 18px; height: 0; border-top: 2px solid currentColor; display: inline-block; }
+    .rsi-legend button[data-rsi-series="hitRate"] .sw { color: #9E1B1B; }
+    .rsi-legend button[data-rsi-series="crossTransfers"] .sw { color: #1f3450; border-top-style: dashed; }
+    .rsi-legend button[data-rsi-series="activeQueries"] .sw { color: #8a6230; border-top-style: dotted; border-top-width: 3px; }
+    .rsi-legend button[aria-pressed="false"] { opacity: .38; }
+    .rsi-legend button:hover { background: #EFEAE0; }
+    .rsi-chart-wrap { padding: 10px 20px 10px; }
+    .rsi-chart-wrap svg { display: block; width: 100%; height: auto; }
+    .rsi-ms-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 20px 12px; }
+    .rsi-ms-pill {
+      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+      border: 1px solid #D8D0C2; border-radius: 2px; background: #F6F3EC; color: #3e4c5e;
+      font-size: 12.5px; cursor: pointer;
+    }
+    .rsi-ms-pill.is-on { border-color: #9E1B1B; background: #FBF4F2; color: #9E1B1B; font-weight: 600; }
+    .rsi-ms-detail {
+      display: flex; align-items: baseline; gap: 12px; margin: 0 20px 16px; padding: 10px 14px;
+      background: #F6F3EC; border-left: 2px solid #9E1B1B; font-size: 13.5px; color: #2b2722; flex-wrap: wrap;
+    }
+    .rsi-ms-detail .d { color: #6b6560; flex: none; }
+    .rsi-ms-detail .t { font-weight: 700; flex: none; color: #1b2430; }
+    .rsi-ms-detail .x { color: #4b463f; }
+
+    /* 跨板块流转 */
+    .rsi-flow-body { padding: 12px 20px 16px; }
+    .rsi-flow-table { width: 100%; border-collapse: collapse; }
+    .rsi-flow-table th { text-align: left; font-weight: 600; font-size: 12.5px; color: #6b6560; padding: 0 12px 8px; border-bottom: 1px solid #E5DFD3; white-space: nowrap; }
+    .rsi-flow-table td { padding: 9px 12px; border-bottom: 1px solid #F0EBE1; font-size: 13.5px; vertical-align: middle; color: #1b2430; }
+    .rsi-flow-table tr:last-child td { border-bottom: 0; }
+    .rsi-flow-table .n, .rsi-flow-table th.n { text-align: right; }
+    .rsi-flow-pair { display: grid; grid-template-columns: 6.5em 140px 6.5em; width: max-content; align-items: center; gap: 10px; }
+    .rsi-flow-line { position: relative; height: 1px; background: #B7AFA2; display: block; }
+    .rsi-flow-line::after { content: ""; position: absolute; right: -1px; top: -3.5px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid #7a736a; }
+    .rsi-flow-list { display: none; margin: 0; padding: 0; }
+    .rsi-flow-foot { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+    /* 模块卡片网格 */
+    .rsi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 16px 20px 20px; }
+    .rsi-card {
+      display: flex; flex-direction: column; text-align: left; padding: 15px 16px 13px;
+      border: 1px solid #E0D9CC; border-radius: 3px; background: #FFFEFB; cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; min-width: 0;
+    }
+    .rsi-card:hover { border-color: #BFAEA0; background: #FDFBF7; }
+    .rsi-card.is-open { border-color: #9E1B1B; box-shadow: inset 0 2px 0 #9E1B1B; background: #FFFDFB; }
+    .rsi-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+    .rsi-card-name { font-size: 16px; font-weight: 700; color: #1b2430; }
+    .rsi-card-code { font-size: 11.5px; color: #8a8175; font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+    .rsi-card-sum { margin-top: 6px; font-size: 12.5px; color: #6b6560; line-height: 1.45; min-height: 18px; }
+    .rsi-card-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #F0EBE1; width: 100%; }
+    .rsi-metric .v { display: block; font-size: 18px; font-weight: 600; line-height: 1.15; color: #1b2430; }
+    .rsi-metric .k { display: block; margin-top: 3px; font-size: 11.5px; color: #7a736a; white-space: nowrap; }
+    .rsi-card-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 12px; color: #8a8175; }
+    .rsi-card-foot .more { color: #1f3450; font-weight: 500; }
+
+    /* 模块详情展开区 */
+    .rsi-detail { margin: 0 20px 20px; border: 1px solid #D8CFC0; border-top: 2px solid #9E1B1B; background: #FFFEFB; border-radius: 2px; }
+    .rsi-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 18px; border-bottom: 1px solid #E5DFD3; }
+    .rsi-detail-title { font-size: 17px; font-weight: 700; letter-spacing: .02em; color: #1b2430; }
+    .rsi-detail-title small { margin-left: 10px; font-size: 12px; font-weight: 400; color: #8a8175; font-family: ui-monospace, Menlo, monospace; }
+    .rsi-detail-cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; }
+    .rsi-detail-col { padding: 14px 18px 18px; min-width: 0; }
+    .rsi-detail-col + .rsi-detail-col { border-left: 1px solid #EAE4D8; }
+    .rsi-col-title { font-size: 13.5px; font-weight: 700; color: #3e4c5e; letter-spacing: .03em; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .rsi-col-title span { font-weight: 400; color: #8a8175; font-size: 12px; }
+    .rsi-rec { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid #F0EBE1; font-size: 13px; line-height: 1.5; }
+    .rsi-rec:first-of-type { border-top: 0; }
+    .rsi-rec .t { color: #7a736a; font-size: 12px; padding-top: 1px; white-space: nowrap; }
+    .rsi-rec .b { color: #2b2722; min-width: 0; word-break: break-word; }
+    .rsi-rec .sub { display: block; color: #6b6560; font-size: 12px; margin-top: 2px; }
+    .rsi-tag { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 2px; font-size: 11.5px; line-height: 1; border: 1px solid #D8D0C2; background: #EFEAE0; color: #5f584f; white-space: nowrap; }
+    .rsi-tag.up { background: #F6EDEA; color: #9E1B1B; border-color: #E4C9C2; }
+    .rsi-tag.down { background: #EEF0F2; color: #3e4c5e; border-color: #D5DAE0; }
+    .rsi-tag.pending { background: #FBF4E6; border-color: #E3D2AE; color: #7a5520; }
+    .rsi-tag.approved { background: #EDF5EF; border-color: #C5DFCC; color: #235c35; }
+    .rsi-tag.revoked { background: #F6EDEA; border-color: #E4C9C2; color: #9E1B1B; }
+    .rsi-empty { color: #8a8175; font-size: 13px; padding: 8px 0; }
+
+    /* 权限拦截页 */
+    .rsi-gate-wrap { min-height: calc(100vh - 220px); display: flex; align-items: flex-start; justify-content: center; padding: 72px 16px 60px; }
+    .rsi-gate { width: 440px; max-width: 100%; background: #FBF9F4; border: 1px solid #E0D9CC; border-top: 2px solid #9E1B1B; border-radius: 3px; padding: 34px 34px 30px; }
+    .rsi-gate h1 { font-size: 23px; font-weight: 700; letter-spacing: .04em; text-align: center; color: #1b2430; margin: 0; }
+    .rsi-gate .rsi-gate-sub { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: #6b6560; }
+    .rsi-gate label { display: block; margin-top: 22px; font-size: 13px; color: #5f584f; }
+    .rsi-gate textarea { display: block; width: 100%; margin-top: 6px; height: 84px; resize: none; border: 1px solid #D8D0C2; border-radius: 3px; background: #FFFEFB; padding: 9px 11px; font-size: 14px; line-height: 1.5; color: #1b2430; }
+    .rsi-gate .rsi-btn { width: 100%; height: 40px; margin-top: 16px; font-size: 14.5px; }
+    .rsi-gate .rsi-gate-state { margin-top: 22px; padding: 14px 16px; background: #F6F3EC; border: 1px solid #E5DFD3; text-align: center; border-radius: 2px; }
+    .rsi-gate .rsi-gate-state b { display: block; font-size: 15px; color: #1b2430; }
+    .rsi-gate .rsi-gate-state span { display: block; margin-top: 4px; font-size: 12.5px; color: #6b6560; }
+    .rsi-gate-err { margin-top: 12px; font-size: 13px; color: #9E1B1B; text-align: center; }
+
+    /* 审批抽屉 */
+    .rsi-drawer-mask { position: fixed; left: 0; right: 0; bottom: 0; top: var(--rsi-header-h, 124px); background: rgba(27,36,48,.18); z-index: 40; }
+    .rsi-drawer { position: fixed; top: var(--rsi-header-h, 124px); right: 0; bottom: 0; width: 430px; max-width: 100vw; background: #FBF9F4; border-left: 1px solid #D8D0C2; box-shadow: -8px 0 24px rgba(27,36,48,.09); z-index: 41; display: flex; flex-direction: column; }
+    .rsi-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 14px; border-bottom: 1px solid #E5DFD3; }
+    .rsi-drawer-title { font-size: 18px; font-weight: 700; color: #1b2430; }
+    .rsi-drawer-tabs { display: flex; gap: 18px; padding: 0 22px; border-bottom: 1px solid #E5DFD3; }
+    .rsi-drawer-tabs button { border: 0; background: none; padding: 11px 0 9px; font-size: 13.5px; color: #6b6560; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .rsi-drawer-tabs button.is-on { color: #1b2430; font-weight: 700; border-bottom-color: #9E1B1B; }
+    .rsi-drawer-body { overflow: auto; padding: 4px 22px 24px; flex: 1; }
+    .rsi-req { padding: 14px 0; border-bottom: 1px solid #EAE4D8; }
+    .rsi-req-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rsi-req-name { font-size: 14.5px; font-weight: 700; color: #1b2430; }
+    .rsi-req-mail { font-size: 12px; color: #6b6560; margin-top: 2px; }
+    .rsi-req-reason { margin-top: 8px; font-size: 13.5px; color: #2b2722; }
+    .rsi-req-time { margin-top: 4px; font-size: 12px; color: #8a8175; }
+    .rsi-req-actions { margin-top: 10px; display: flex; gap: 8px; }
+
+    /* Intake 录入页 */
+    .rsi-intake-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid #E0D9CC; flex-wrap: wrap; }
+    .rsi-intake-title { display: flex; align-items: baseline; gap: 12px; }
+    .rsi-intake-title h1 { margin: 0; font-size: 22px; font-weight: 700; color: #1b2430; letter-spacing: .02em; }
+    .rsi-intake-title span { font-size: 12.5px; color: #9E1B1B; }
+    .rsi-form { padding: 18px 22px 20px; }
+    .rsi-f-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; align-items: start; padding: 12px 0; border-top: 1px solid #F0EBE1; }
+    .rsi-f-row:first-child { border-top: 0; padding-top: 2px; }
+    .rsi-f-label { font-size: 13.5px; color: #3e4c5e; padding-top: 7px; font-weight: 600; }
+    .rsi-f-label .opt { display: block; font-weight: 400; font-size: 12px; color: #8a8175; margin-top: 2px; }
+    .rsi-radios { display: flex; gap: 10px; flex-wrap: wrap; }
+    .rsi-radio { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 1px solid #D8D0C2; border-radius: 3px; background: #FFFEFB; font-size: 13.5px; cursor: pointer; }
+    .rsi-radio input { accent-color: #9E1B1B; margin: 0; }
+    .rsi-radio.is-on { border-color: #9E1B1B; background: #FBF6F3; font-weight: 600; }
+    .rsi-inp, .rsi-ta { width: 100%; border: 1px solid #D8D0C2; border-radius: 3px; background: #FFFEFB; padding: 8px 11px; font-size: 13.5px; line-height: 1.5; color: #1b2430; box-sizing: border-box; }
+    .rsi-ta { height: 90px; resize: vertical; display: block; }
+    .rsi-inp + .rsi-inp, .rsi-ta + .rsi-inp { margin-top: 8px; }
+    .rsi-drop { margin-top: 8px; border: 1px dashed #C8C0B2; border-radius: 3px; background: #F8F5EE; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #5f584f; flex-wrap: wrap; }
+    .rsi-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .rsi-thumb-item { position: relative; width: 64px; height: 64px; border: 1px solid #D8D0C2; border-radius: 2px; overflow: hidden; background: #EFEAE0; }
+    .rsi-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rsi-thumb-rm { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border: 0; border-radius: 50%; background: rgba(27,36,48,.75); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
+    .rsi-hint { margin-top: 6px; font-size: 12px; color: #8a8175; }
+    .rsi-dates { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rsi-dates .rsi-inp { width: 190px; }
+    .rsi-f-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #F0EBE1; }
+    .rsi-tbl { width: 100%; border-collapse: collapse; }
+    .rsi-tbl th { text-align: left; font-weight: 600; font-size: 12.5px; color: #6b6560; background: #F6F3EC; padding: 9px 14px; border-bottom: 1px solid #E5DFD3; white-space: nowrap; }
+    .rsi-tbl td { padding: 12px 14px; border-bottom: 1px solid #EAE4D8; vertical-align: top; font-size: 13px; color: #1b2430; }
+    .rsi-tbl tr:last-child td { border-bottom: 0; }
+    .rsi-ftype { display: inline-flex; align-items: center; height: 21px; padding: 0 7px; border-radius: 2px; font-size: 12px; line-height: 1; white-space: nowrap; border: 1px solid #D8D0C2; font-weight: 600; }
+    .rsi-ftype.alpha { background: #F6EDEA; border-color: #E4C9C2; color: #9E1B1B; }
+    .rsi-ftype.field { background: #EEF1F5; border-color: #D2D9E2; color: #1f3450; }
+    .rsi-ops { display: flex; gap: 6px; white-space: nowrap; }
+
+    @media (max-width: 1120px) {
+      .rsi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rsi-detail-cols { grid-template-columns: minmax(0, 1fr); }
+      .rsi-detail-col + .rsi-detail-col { border-left: 0; border-top: 1px solid #EAE4D8; }
+    }
+    @media (max-width: 800px) {
+      .rsi-page { padding: 16px 0 48px; }
+      .rsi-sec-head { padding: 12px 14px 10px; }
+      .rsi-chart-wrap { padding: 6px 8px 8px; }
+      .rsi-ms-pills { padding: 0 14px 10px; }
+      .rsi-ms-detail { margin: 0 14px 14px; }
+      .rsi-grid { grid-template-columns: minmax(0, 1fr); padding: 12px 14px 14px; gap: 10px; }
+      .rsi-detail { margin: 0 14px 14px; }
+      .rsi-flow-body { padding: 10px 14px 12px; }
+      .rsi-flow-table { display: none; }
+      .rsi-flow-list { display: block; }
+      .rsi-flow-list li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #F0EBE1; font-size: 13px; }
+      .rsi-flow-list li:first-child { border-top: 0; }
+      .rsi-drawer-mask, .rsi-drawer { top: 0; }
+      .rsi-drawer { width: 100vw; }
+      .rsi-gate-wrap { padding: 36px 0 40px; }
+      .rsi-gate { padding: 26px 20px 24px; }
+      .rsi-f-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .rsi-f-label { padding-top: 0; }
+      .rsi-dates .rsi-inp { width: 100%; }
+      .rsi-form { padding: 14px; }
+      .rsi-tbl, .rsi-tbl tbody, .rsi-tbl tr, .rsi-tbl td { display: block; width: 100%; }
+      .rsi-tbl thead { display: none; }
+      .rsi-tbl tr { padding: 10px 14px; border-bottom: 1px solid #EAE4D8; }
+      .rsi-tbl td { padding: 4px 0; border: 0; }
+      .rsi-tbl td::before { content: attr(data-k); display: inline-block; width: 76px; color: #7a736a; font-size: 12px; vertical-align: top; }
+    }
+
   </style>
 </head>
 <body>
@@ -13446,6 +13694,1089 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     });
     // ===== v2.14.0 插红旗（三车两员 × 行动煽动） END =====
 
+
+    // ===== v2.16.0 RSI 与 Intake 受控模块 START =====
+    const RSI_RETURN_KEY = "janus_post_login_rsi";
+    const rsiState = {
+      phase: "idle", // idle | loading | ready | error
+      authenticated: false,
+      authorized: false,
+      requestStatus: "none",
+      requestedAt: "",
+      isAdmin: false,
+      redactedForViewer: false,
+      updatedAt: "",
+      stats: null,
+      timeline: [],
+      modules: [],
+      crossLinks: [],
+      recentEvents: [],
+      errorMsg: "",
+      selectedModuleId: "",
+      selectedMilestoneIdx: 0,
+      series: { hitRate: true, crossTransfers: true, activeQueries: true },
+      showAllLinks: false,
+      drawerOpen: false,
+      drawerTab: "pending",
+      requestsLoaded: false,
+      requestsLoading: false,
+      requests: [],
+      feedsLoaded: false,
+      feedsLoading: false,
+      feeds: [],
+      form: {
+        feedType: "alpha",
+        text: "",
+        url: "",
+        validFrom: "",
+        validUntil: "",
+        redactedDirection: "",
+        images: [],
+        uploading: false,
+        submitting: false,
+        msg: "",
+        err: "",
+      },
+      gateSubmitting: false,
+      gateErr: "",
+    };
+
+    function rsiPath() {
+      const raw = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+      if (raw === "rsi" || raw.startsWith("rsi/")) return { view: "rsi", parts: raw.split("/").filter(Boolean) };
+      if (raw === "intake" || raw.startsWith("intake/")) return { view: "intake", parts: raw.split("/").filter(Boolean) };
+      return null;
+    }
+
+    function isRsiLoggedIn() {
+      return !!(currentUser && !currentUser.anonymous);
+    }
+
+    function rsiReset() {
+      rsiState.phase = "idle";
+      rsiState.authenticated = false;
+      rsiState.authorized = false;
+      rsiState.requestStatus = "none";
+      rsiState.requestedAt = "";
+      rsiState.isAdmin = false;
+      rsiState.redactedForViewer = false;
+      rsiState.updatedAt = "";
+      rsiState.stats = null;
+      rsiState.timeline = [];
+      rsiState.modules = [];
+      rsiState.crossLinks = [];
+      rsiState.recentEvents = [];
+      rsiState.errorMsg = "";
+      rsiState.selectedModuleId = "";
+      rsiState.selectedMilestoneIdx = 0;
+      rsiState.showAllLinks = false;
+      rsiState.drawerOpen = false;
+      rsiState.requestsLoaded = false;
+      rsiState.requestsLoading = false;
+      rsiState.requests = [];
+      rsiState.feedsLoaded = false;
+      rsiState.feedsLoading = false;
+      rsiState.feeds = [];
+      rsiState.gateSubmitting = false;
+      rsiState.gateErr = "";
+      rsiRemoveDrawerDom();
+    }
+
+    function rsiRemoveDrawerDom() {
+      const oldMask = document.getElementById("rsi-drawer-mask");
+      const oldDrawer = document.getElementById("rsi-drawer");
+      if (oldMask) oldMask.remove();
+      if (oldDrawer) oldDrawer.remove();
+    }
+
+    function rsiHeaderHeight() {
+      const top = document.querySelector(".site-top-a");
+      return top ? Math.round(top.getBoundingClientRect().height) : 124;
+    }
+
+    function syncRsiNav() {
+      const app = document.getElementById("app");
+      if (!app) return;
+      const nav = app.querySelector(".site-top-a .main-inner > .site-nav") || app.querySelector(":scope > nav.site-nav");
+      if (!nav) return;
+      let link = nav.querySelector(":scope > a[data-nav-rsi]");
+      const nj = nav.querySelector(":scope > a[data-nav-new-employment]");
+      if (!link && nj) {
+        link = document.createElement("a");
+        link.setAttribute("href", "#rsi");
+        link.setAttribute("data-nav-rsi", "");
+        link.textContent = "RSI";
+        nj.insertAdjacentElement("afterend", link);
+      }
+      if (link) {
+        const cls = rsiPath() ? "is-on" : "";
+        if (link.className !== cls) link.className = cls;
+      }
+    }
+
+    function rsiLogout() {
+      try { sessionStorage.removeItem(RSI_RETURN_KEY); } catch (err) {}
+      rsiReset();
+      syncRsiNav();
+      if (rsiPath()) render();
+    }
+
+    function rsiRememberLogin() {
+      try {
+        sessionStorage.removeItem(RSI_RETURN_KEY);
+        if (rsiPath()) {
+          sessionStorage.removeItem(SE_DOX_RETURN_KEY);
+          sessionStorage.removeItem(STEADY_POST_LOGIN_KEY);
+          sessionStorage.removeItem(CU_RETURN_KEY);
+          sessionStorage.removeItem(NJ_RETURN_KEY);
+          sessionStorage.setItem(RSI_RETURN_KEY, location.hash || "#rsi");
+        }
+      } catch (err) {}
+    }
+
+    function rsiRestoreLoginReturn() {
+      try {
+        const ret = sessionStorage.getItem(RSI_RETURN_KEY);
+        if (ret) {
+          sessionStorage.removeItem(RSI_RETURN_KEY);
+          if (location.hash !== ret) location.hash = ret.replace(/^#/, "");
+        }
+      } catch (err) {}
+    }
+
+    function rsiAuthChanged(user) {
+      rsiReset();
+      if (user && !user.anonymous) rsiRestoreLoginReturn();
+      if (rsiPath()) render();
+    }
+
+    async function rsiLoadDashboard(force) {
+      if (!isRsiLoggedIn()) {
+        rsiState.phase = "ready";
+        rsiState.authenticated = false;
+        rsiState.authorized = false;
+        rsiState.requestStatus = "none";
+        rsiState.isAdmin = false;
+        if (rsiPath()) rsiRender();
+        return;
+      }
+      if (rsiState.phase === "loading" && !force) return;
+      rsiState.phase = "loading";
+      rsiState.errorMsg = "";
+      if (rsiPath()) rsiRender();
+      try {
+        const res = await callFn("evolutionApi", { action: "getDashboard" });
+        rsiState.phase = "ready";
+        rsiState.authenticated = !!res.authenticated;
+        rsiState.authorized = !!res.authorized;
+        rsiState.requestStatus = res.requestStatus || "none";
+        rsiState.requestedAt = res.requestedAt || "";
+        rsiState.isAdmin = res.isAdmin === true;
+        rsiState.redactedForViewer = !!res.redactedForViewer;
+        rsiState.updatedAt = res.updatedAt || "";
+        rsiState.stats = res.stats || null;
+        rsiState.timeline = Array.isArray(res.timeline) ? res.timeline : [];
+        rsiState.modules = Array.isArray(res.modules) ? res.modules : [];
+        rsiState.crossLinks = Array.isArray(res.crossLinks) ? res.crossLinks : [];
+        rsiState.recentEvents = Array.isArray(res.recentEvents) ? res.recentEvents : [];
+        rsiFilterRestrictedData();
+        if (rsiState.isAdmin && !rsiState.requestsLoaded) rsiLoadRequests(false);
+        const p = rsiPath();
+        if (p && p.view === "intake" && rsiState.isAdmin && !rsiState.feedsLoaded) rsiLoadFeeds(false);
+      } catch (err) {
+        rsiState.phase = "error";
+        rsiState.errorMsg = "暂时无法获取数据，请稍后重试。";
+      }
+      if (rsiPath()) rsiRender();
+    }
+
+    async function rsiLoadRequests(force) {
+      if (!rsiState.isAdmin || (rsiState.requestsLoading && !force)) return;
+      rsiState.requestsLoading = true;
+      try {
+        const res = await callFn("evolutionApi", { action: "listAccessRequests" });
+        rsiState.requests = Array.isArray(res.requests) ? res.requests : [];
+        rsiState.requestsLoaded = true;
+      } catch (err) {
+      } finally {
+        rsiState.requestsLoading = false;
+      }
+      if (rsiPath()) {
+        rsiRender();
+        if (rsiState.drawerOpen) rsiRenderDrawer();
+      }
+    }
+
+    async function rsiLoadFeeds(force) {
+      if (!rsiState.isAdmin || (rsiState.feedsLoading && !force)) return;
+      rsiState.feedsLoading = true;
+      try {
+        const res = await callFn("evolutionApi", { action: "listPrivateFeeds", limit: 100 });
+        rsiState.feeds = Array.isArray(res.feeds) ? res.feeds : [];
+        rsiState.feedsLoaded = true;
+      } catch (err) {
+      } finally {
+        rsiState.feedsLoading = false;
+      }
+      const p = rsiPath();
+      if (p && p.view === "intake") rsiRender();
+    }
+
+    function rsiPct(v) {
+      if (v == null || !Number.isFinite(Number(v))) return "—";
+      const n = Number(v);
+      return (n <= 1 ? (n * 100).toFixed(1) : n.toFixed(1)).replace(/\.0$/, "") + "%";
+    }
+
+    function rsiShortDate(s) {
+      if (!s) return "—";
+      const str = String(s);
+      const m = str.match(/(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?/);
+      return m ? (m[2] ? m[1] + " " + m[2] : m[1]) : str.slice(0, 16);
+    }
+
+    function rsiIsRestrictedModule(m) {
+      return !!m && (m.id === "private_feeder" || m.code === "private_feeder" || m.name === "Intake");
+    }
+
+    function rsiModuleCode(m) {
+      return rsiIsRestrictedModule(m) ? "INTAKE" : (m.code || m.id);
+    }
+
+    function rsiFilterRestrictedData() {
+      if (rsiState.isAdmin === true) return;
+      const hiddenIds = new Set(["private_feeder", "Intake", "INTAKE"]);
+      const hiddenModules = rsiState.modules.filter(rsiIsRestrictedModule);
+      for (const m of hiddenModules) {
+        for (const v of [m.id, m.code, m.name]) if (v) hiddenIds.add(String(v));
+      }
+      const hidden = (v) => v != null && (hiddenIds.has(String(v)) || /private_feeder|intake/i.test(String(v)));
+      const hiddenLink = (l) => {
+        if (!l) return false;
+        if (typeof l === "string") return hidden(l);
+        return [l.id, l.from, l.to, l.fromModule, l.toModule, l.fromName, l.toName, l.target, l.targetModule, l.module, l.moduleId, l.sourceModule].some(hidden) ||
+          [l.label, l.summary, l.text, l.sub, l.term, l.reason].some((v) => typeof v === "string" && hidden(v));
+      };
+      const strip = (items) => Array.isArray(items) ? items.filter((x) => !hiddenLink(x)) : [];
+      const cleanHiddenMap = (obj) => {
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return obj;
+        return Object.fromEntries(Object.entries(obj).filter(([k]) => !hidden(k)));
+      };
+      const cleanEvents = (events) => strip(events).map((e) => {
+        if (!e || typeof e !== "object") return e;
+        const out = Object.assign({}, e);
+        if (Array.isArray(e.milestones)) out.milestones = strip(e.milestones);
+        if (Array.isArray(e.modulesRegistered)) out.modulesRegistered = e.modulesRegistered.filter((x) => !hidden(x));
+        if (e.moduleEntryCounts) out.moduleEntryCounts = cleanHiddenMap(e.moduleEntryCounts);
+        if (e.moduleTermCounts) out.moduleTermCounts = cleanHiddenMap(e.moduleTermCounts);
+        return out;
+      });
+
+      rsiState.modules = rsiState.modules.filter((m) => !rsiIsRestrictedModule(m)).map((m) => {
+        const out = Object.assign({}, m);
+        const transfers = Array.isArray(m.transfers) ? m.transfers : [];
+        const removed = transfers.filter(hiddenLink);
+        out.transfers = transfers.filter((x) => !hiddenLink(x));
+        for (const k of ["logs", "weightChanges", "topTerms"]) {
+          if (Array.isArray(m[k])) out[k] = cleanEvents(m[k]);
+        }
+        if (m.summary && typeof m.summary === "object") {
+          const sm = Object.assign({}, m.summary);
+          if (hidden(sm.text)) sm.text = "";
+          if (sm.edgeCount != null) {
+            let removedEdges = removed.filter((x) => x && typeof x === "object" && (x.recordType === "edge" || ((x.from || x.fromModule) && (x.to || x.toModule)))).length;
+            if (!removedEdges && !transfers.length) {
+              removedEdges = (rsiState.crossLinks || []).filter((l) => hiddenLink(l) && (l.from === m.id || l.to === m.id)).length;
+            }
+            sm.edgeCount = Math.max(0, Number(sm.edgeCount) - removedEdges);
+          }
+          out.summary = sm;
+        }
+        return out;
+      });
+      rsiState.crossLinks = strip(rsiState.crossLinks);
+      rsiState.timeline = (rsiState.timeline || []).map((pt) => {
+        const out = Object.assign({}, pt);
+        if (Array.isArray(pt.milestones)) out.milestones = strip(pt.milestones);
+        if (hidden(pt.label)) out.label = out.milestones && out.milestones.length ? (out.milestones[0].label || "") : "";
+        return out;
+      });
+      rsiState.recentEvents = cleanEvents(rsiState.recentEvents);
+      if (rsiState.stats) {
+        const st = Object.assign({}, rsiState.stats);
+        st.totalModules = rsiState.modules.length;
+        st.totalEdges = rsiState.crossLinks.length;
+        for (const m of hiddenModules) {
+          const n = Number(m.summary && m.summary.termCount) || 0;
+          if (st.totalTerms != null && n) st.totalTerms = Math.max(0, Number(st.totalTerms) - n);
+        }
+        rsiState.stats = st;
+      }
+      if (!rsiState.modules.some((m) => m.id === rsiState.selectedModuleId)) rsiState.selectedModuleId = "";
+    }
+
+    function rsiModuleName(id) {
+      const m = rsiState.modules.find((x) => x.id === id);
+      return m ? m.name : id;
+    }
+
+    function rsiMilestoneTag(type) {
+      if (type === "bootstrap_init") return "基线冷启动";
+      if (type === "module_registered") return "注册新模块";
+      if (type === "feed_ingested") return "新信源入库";
+      if (type === "cross_transfer") return "跨板块分流";
+      if (type === "weight_updated") return "权重更新";
+      return "节点更新";
+    }
+
+    function rsiTermKindLabel(kind) {
+      if (kind === "search_term") return "检索词";
+      if (kind === "quote") return "原句";
+      if (kind === "tag" || kind === "domain_tag") return "领域标签";
+      if (kind === "account") return "账号";
+      return kind || "词路";
+    }
+
+    function rsiCategoryLabel(cat) {
+      if (cat === "catalog") return "公开板块";
+      if (cat === "intake") return "采集通道";
+      if (cat === "feeder") return "定向入口";
+      return cat || "注册模块";
+    }
+
+    function rsiGateHtml() {
+      const loggedIn = isRsiLoggedIn();
+      let body = "";
+      if (!loggedIn) {
+        body = '<button type="button" class="rsi-btn rsi-btn-primary" data-rsi-login>' + STEADY_GOOGLE_SVG + '使用 Google 登录</button>';
+      } else if (rsiState.requestStatus === "pending") {
+        body = '<div class="rsi-gate-state"><b>等待审批</b><span>'
+          + (rsiState.requestedAt ? '已于 ' + esc(rsiShortDate(rsiState.requestedAt)) + ' 提交申请' : '申请已提交，审批通过后即可查看')
+          + '</span></div>';
+      } else {
+        body = '<label for="rsi-req-reason">申请说明（选填）</label>'
+          + '<textarea id="rsi-req-reason" placeholder="简要说明使用场景或所属小组"></textarea>'
+          + '<button type="button" class="rsi-btn rsi-btn-primary" data-rsi-submit-request' + (rsiState.gateSubmitting ? " disabled" : "") + '>'
+          + (rsiState.gateSubmitting ? "正在提交..." : "提交申请") + '</button>'
+          + (rsiState.gateErr ? '<div class="rsi-gate-err">' + esc(rsiState.gateErr) + '</div>' : "");
+      }
+      return '<div class="rsi-gate-wrap"><section class="rsi-gate" aria-label="受限访问">'
+        + '<h1>受限访问</h1>'
+        + '<p class="rsi-gate-sub">需管理员审批</p>'
+        + body
+        + '</section></div>';
+    }
+
+    function rsiTrendSvgHtml() {
+      const pts = rsiState.timeline || [];
+      if (!pts.length) return '<div class="rsi-empty">暂无进化时间轴记录</div>';
+      const W = 960, H = 220, padL = 48, padR = 48, padT = 26, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xOf = (i) => pts.length === 1 ? padL + plotW / 2 : padL + (i / (pts.length - 1)) * plotW;
+
+      const hrVals = pts.map((p) => (p.hitRate != null && Number.isFinite(Number(p.hitRate))) ? Number(p.hitRate) : null);
+      const ctVals = pts.map((p) => Number(p.crossTransfers) || 0);
+      const aqVals = pts.map((p) => Number(p.activeQueries) || 0);
+      const maxCt = Math.max(10, ...ctVals);
+      const maxAq = Math.max(10, ...aqVals);
+
+      const yPct = (v) => padT + plotH - Math.max(0, Math.min(1, v)) * plotH;
+      const yCt = (v) => padT + plotH - (v / maxCt) * plotH;
+      const yAq = (v) => padT + plotH - (v / maxAq) * plotH;
+
+      let grid = "";
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const pctLbl = (100 - g * 25) + "%";
+        grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#ECE6DA" stroke-width="1"/>'
+          + '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#8a8175">' + pctLbl + '</text>';
+      }
+
+      const pathFor = (vals, yFn) => {
+        const segs = [];
+        vals.forEach((v, i) => {
+          if (v == null) return;
+          segs.push((segs.length ? "L" : "M") + xOf(i).toFixed(1) + "," + yFn(v).toFixed(1));
+        });
+        return segs.join(" ");
+      };
+
+      let lines = "";
+      if (rsiState.series.activeQueries) {
+        const d = pathFor(aqVals, yAq);
+        if (pts.length > 1) lines += '<path d="' + d + '" fill="none" stroke="#8a6230" stroke-width="2" stroke-dasharray="3 4"/>';
+        aqVals.forEach((v, i) => {
+          lines += '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yAq(v).toFixed(1) + '" r="3.5" fill="#8a6230"/>';
+        });
+      }
+      if (rsiState.series.crossTransfers) {
+        const d = pathFor(ctVals, yCt);
+        if (pts.length > 1) lines += '<path d="' + d + '" fill="none" stroke="#1f3450" stroke-width="2" stroke-dasharray="6 4"/>';
+        ctVals.forEach((v, i) => {
+          lines += '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yCt(v).toFixed(1) + '" r="3.5" fill="#1f3450"/>';
+        });
+      }
+      if (rsiState.series.hitRate) {
+        const validHr = hrVals.filter((v) => v != null);
+        if (validHr.length > 1) {
+          lines += '<path d="' + pathFor(hrVals, yPct) + '" fill="none" stroke="#9E1B1B" stroke-width="2.2"/>';
+        }
+        hrVals.forEach((v, i) => {
+          if (v == null) return;
+          lines += '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yPct(v).toFixed(1) + '" r="4" fill="#9E1B1B"/>';
+        });
+      }
+
+      let xLabels = "";
+      pts.forEach((p, i) => {
+        const x = xOf(i).toFixed(1);
+        const shortLbl = (p.date || ("R" + (i + 1))).slice(0, 10);
+        xLabels += '<text x="' + x + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11.5" fill="#6b6560">' + esc(shortLbl) + '</text>';
+      });
+
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="系统进化趋势图">'
+        + grid + lines + xLabels
+        + '<text x="' + (W - padR + 8) + '" y="' + (padT + 4) + '" font-size="11" fill="#8a6230">' + maxAq + '</text>'
+        + '<text x="' + (W - padR + 8) + '" y="' + (padT + plotH + 4) + '" font-size="11" fill="#8a8175">0</text>'
+        + '</svg>';
+    }
+
+    function rsiMilestonesHtml() {
+      const list = [];
+      (rsiState.timeline || []).forEach((pt, idx) => {
+        const ms = Array.isArray(pt.milestones) && pt.milestones.length ? pt.milestones : [{ type: "event", label: pt.label || "" }];
+        ms.forEach((m) => {
+          list.push({ date: pt.date || "", type: m.type || "event", label: m.label || pt.label || "", activeQueries: pt.activeQueries, crossTransfers: pt.crossTransfers, idx });
+        });
+      });
+      if (!list.length) return "";
+      const selIdx = Math.min(rsiState.selectedMilestoneIdx, list.length - 1);
+      const cur = list[selIdx];
+      const pills = list.map((m, i) => '<button type="button" class="rsi-ms-pill' + (i === selIdx ? " is-on" : "") + '" data-rsi-ms="' + i + '">'
+        + '<span class="rsi-num">' + esc(m.date) + '</span>'
+        + '<span>' + esc(rsiMilestoneTag(m.type)) + '</span></button>').join("");
+      return '<div class="rsi-ms-pills">' + pills + '</div>'
+        + '<div class="rsi-ms-detail">'
+        + '<span class="d rsi-num">' + esc(cur.date) + '</span>'
+        + '<span class="t">' + esc(rsiMilestoneTag(cur.type)) + '</span>'
+        + '<span class="x">' + esc(cur.label) + '</span>'
+        + '</div>';
+    }
+
+    function rsiCrossLinksHtml() {
+      const links = (rsiState.crossLinks || []).slice();
+      links.sort((a, b) => {
+        const ac = Number(a.count) || Number(a.runs) || 0;
+        const bc = Number(b.count) || Number(b.runs) || 0;
+        if (bc !== ac) return bc - ac;
+        return (Number(b.weight) || 0) - (Number(a.weight) || 0);
+      });
+      const activeCount = links.filter((l) => (Number(l.count) || Number(l.runs) || 0) > 0).length;
+      const limit = rsiState.showAllLinks ? links.length : Math.min(8, links.length);
+      const shown = links.slice(0, limit);
+      const note = links.length
+        ? ('共 ' + links.length + ' 条跨板块通道 · 当前活跃转化 ' + activeCount + ' 条')
+        : "暂无跨板块流转记录";
+
+      if (!shown.length) {
+        return '<section class="rsi-panel"><div class="rsi-sec-head"><div class="rsi-sec-title">跨板块流转</div><div class="rsi-sec-note">' + note + '</div></div><div class="rsi-flow-body"><div class="rsi-empty">暂无跨板块流转数据</div></div></section>';
+      }
+
+      const rows = shown.map((l) => {
+        const fromName = rsiModuleName(l.from);
+        const toName = rsiModuleName(l.to);
+        const cnt = Number(l.count) || Number(l.runs) || 0;
+        const stLabel = l.status === "baseline" ? "基线连通" : (l.status === "active" ? "活跃" : esc(l.status || "—"));
+        return '<tr>'
+          + '<td><div class="rsi-flow-pair"><span>' + esc(fromName) + '</span><i class="rsi-flow-line"></i><span>' + esc(toName) + '</span></div></td>'
+          + '<td class="n rsi-num">' + (l.weight != null ? Number(l.weight).toFixed(2) : "—") + '</td>'
+          + '<td class="n rsi-num">' + cnt + '</td>'
+          + '<td class="n rsi-num">' + (cnt > 0 ? rsiPct(l.conversionRate) : "—") + '</td>'
+          + '<td class="n"><span class="rsi-tag">' + stLabel + '</span></td>'
+          + '</tr>';
+      }).join("");
+
+      const mobItems = shown.map((l) => {
+        const cnt = Number(l.count) || Number(l.runs) || 0;
+        return '<li><span>' + esc(rsiModuleName(l.from)) + ' → ' + esc(rsiModuleName(l.to)) + '</span>'
+          + '<span class="rsi-num">权重 ' + (l.weight != null ? Number(l.weight).toFixed(2) : "—") + ' · ' + cnt + ' 次</span></li>';
+      }).join("");
+
+      const moreBtn = links.length > 8
+        ? '<div class="rsi-flow-foot"><button type="button" class="rsi-btn rsi-btn-sm" data-rsi-toggle-links>'
+          + (rsiState.showAllLinks ? "收起至前 8 条" : ("展开全部 " + links.length + " 条通道")) + '</button></div>'
+        : "";
+
+      return '<section class="rsi-panel" aria-label="跨板块流转">'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">跨板块流转</div><div class="rsi-sec-note rsi-num">' + note + '</div></div>'
+        + '<div class="rsi-flow-body">'
+        + '<table class="rsi-flow-table"><thead><tr><th>流转方向</th><th class="n">当前权重</th><th class="n">转化次数</th><th class="n">转化率</th><th class="n">状态</th></tr></thead><tbody>' + rows + '</tbody></table>'
+        + '<ul class="rsi-flow-list">' + mobItems + '</ul>'
+        + moreBtn
+        + '</div></section>';
+    }
+
+    function rsiModuleCardHtml(m) {
+      const sm = m.summary || {};
+      const open = rsiState.selectedModuleId === m.id;
+      const m1Val = sm.hitRate7d != null ? rsiPct(sm.hitRate7d) : (sm.entryCount != null ? sm.entryCount : 0);
+      const m1Lbl = sm.hitRate7d != null ? "近 7 日命中率" : "已收录条目";
+      const m2Val = sm.conversions7d != null ? sm.conversions7d : (sm.edgeCount != null ? sm.edgeCount : (m.transfers || []).length);
+      const m2Lbl = sm.conversions7d != null ? "有效转化" : "跨板块连线";
+      const m3Val = sm.activeQueries != null ? sm.activeQueries : (sm.termCount != null ? sm.termCount : 0);
+      const sumText = sm.text || (rsiCategoryLabel(m.category) + (m.status === "standby" ? " · 待命" : " · 运行中"));
+      return '<button type="button" class="rsi-card' + (open ? " is-open" : "") + '" data-rsi-mod="' + esc(m.id) + '" aria-expanded="' + (open ? "true" : "false") + '">'
+        + '<span class="rsi-card-top"><span class="rsi-card-name">' + esc(m.name) + '</span><span class="rsi-card-code">' + esc(rsiModuleCode(m)) + '</span></span>'
+        + '<span class="rsi-card-sum">' + esc(sumText) + '</span>'
+        + '<span class="rsi-card-metrics">'
+        + '<span class="rsi-metric"><span class="v rsi-num">' + esc(m1Val) + '</span><span class="k">' + m1Lbl + '</span></span>'
+        + '<span class="rsi-metric"><span class="v rsi-num">' + esc(m2Val) + '</span><span class="k">' + m2Lbl + '</span></span>'
+        + '<span class="rsi-metric"><span class="v rsi-num">' + esc(m3Val) + '</span><span class="k">活跃词路</span></span>'
+        + '</span>'
+        + '<span class="rsi-card-foot"><span>' + esc(m.status === "standby" ? "待命" : "已接入") + '</span><span class="more">' + (open ? "收起" : "查看记录") + '</span></span>'
+        + '</button>';
+    }
+
+    function rsiModuleDetailHtml(m) {
+      if (!m) return "";
+      const topTerms = Array.isArray(m.topTerms) ? m.topTerms : [];
+      const wc = Array.isArray(m.weightChanges) ? m.weightChanges : [];
+      const tr = Array.isArray(m.transfers) ? m.transfers : [];
+      const logs = Array.isArray(m.logs) ? m.logs : [];
+      const relatedEvents = (rsiState.recentEvents || []).filter((e) => e.module === m.id || (Array.isArray(e.modulesRegistered) && e.modulesRegistered.includes(m.id)));
+
+      const col1Items = wc.length
+        ? wc.map((r) => '<div class="rsi-rec"><span class="t rsi-num">' + esc(rsiShortDate(r.at)) + '</span><span class="b"><span class="rsi-tag ' + (Number(r.delta) >= 0 ? "up" : "down") + '">' + (Number(r.delta) >= 0 ? "升权" : "降权") + '</span> ' + esc(r.term || r.label || "") + (r.reason ? '<span class="sub">' + esc(r.reason) + '</span>' : "") + '</span></div>').join("")
+        : (topTerms.length
+          ? topTerms.map((t) => '<div class="rsi-rec"><span class="t"><span class="rsi-tag">' + esc(rsiTermKindLabel(t.kind)) + '</span></span><span class="b">' + esc(t.term) + '<span class="sub rsi-num">权重 ' + (t.weight != null ? Number(t.weight).toFixed(2) : "—") + ' · 频次 ' + (t.frequency || 0) + '</span></span></div>').join("")
+          : '<p class="rsi-empty">暂无词路记录</p>');
+
+      const sortedTr = tr.slice().sort((a, b) => ((Number(b.count) || Number(b.runs) || 0) - (Number(a.count) || Number(a.runs) || 0)) || ((Number(b.weight) || 0) - (Number(a.weight) || 0))).slice(0, 10);
+      const col2Items = sortedTr.length
+        ? sortedTr.map((r) => {
+            const isOut = r.from === m.id;
+            const peer = isOut ? rsiModuleName(r.to || r.toModule || "") : rsiModuleName(r.from || r.fromModule || "");
+            const dirTxt = isOut ? ("转往 " + peer) : ("来自 " + peer);
+            const cnt = Number(r.count) || Number(r.runs) || 0;
+            return '<div class="rsi-rec"><span class="t rsi-num">' + (r.lastAt ? esc(rsiShortDate(r.lastAt)) : (isOut ? "出向" : "入向")) + '</span><span class="b">' + esc(dirTxt) + '<span class="sub rsi-num">权重 ' + (r.weight != null ? Number(r.weight).toFixed(2) : "—") + ' · 转化 ' + cnt + ' 次</span></span></div>';
+          }).join("")
+        : '<p class="rsi-empty">暂无跨板块去向</p>';
+
+      const logRows = logs.length
+        ? logs.map((r) => '<div class="rsi-rec"><span class="t rsi-num">' + esc(rsiShortDate(r.at)) + '</span><span class="b">' + esc(r.text || r.summary || r.label || "") + (r.sub ? '<span class="sub">' + esc(r.sub) + '</span>' : "") + '</span></div>').join("")
+        : (relatedEvents.length
+          ? relatedEvents.map((e) => '<div class="rsi-rec"><span class="t rsi-num">' + esc(rsiShortDate(e.at)) + '</span><span class="b">' + esc(e.summary || e.label || "") + '</span></div>').join("")
+          : '<p class="rsi-empty">暂无流转日志</p>');
+
+      return '<section class="rsi-detail" aria-label="' + esc(m.name) + '详细记录">'
+        + '<div class="rsi-detail-head"><div class="rsi-detail-title">' + esc(m.name) + '<small>' + esc(rsiModuleCode(m)) + '</small></div>'
+        + '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-close-detail>收起</button></div>'
+        + '<div class="rsi-detail-cols">'
+        + '<div class="rsi-detail-col"><div class="rsi-col-title">' + (wc.length ? "词路升降权记录" : "高频词路") + '<span class="rsi-num">' + (wc.length || topTerms.length) + ' 条</span></div>' + col1Items + '</div>'
+        + '<div class="rsi-detail-col"><div class="rsi-col-title">跨板块转化去向<span class="rsi-num">' + tr.length + ' 条</span></div>' + col2Items + '</div>'
+        + '<div class="rsi-detail-col"><div class="rsi-col-title">流转与进化日志<span class="rsi-num">' + (logs.length || relatedEvents.length) + ' 条</span></div>' + logRows + '</div>'
+        + '</div></section>';
+    }
+
+    function rsiOverviewHtml() {
+      const stats = rsiState.stats || {};
+      const modCnt = rsiState.isAdmin === true && stats.totalModules != null ? stats.totalModules : rsiState.modules.length;
+      const termCnt = stats.totalTerms != null ? stats.totalTerms : rsiState.modules.reduce((acc, m) => acc + ((m.summary && m.summary.termCount) || 0), 0);
+      const edgeCnt = rsiState.isAdmin === true && stats.totalEdges != null ? stats.totalEdges : rsiState.crossLinks.length;
+      const latestAt = rsiState.updatedAt || (rsiState.recentEvents[0] && rsiState.recentEvents[0].at) || "";
+      const pendingCnt = rsiState.requests.filter((r) => r.status === "pending").length;
+
+      const adminActions = rsiState.isAdmin
+        ? '<div class="rsi-actions">'
+          + '<button type="button" class="rsi-btn" data-rsi-open-drawer>权限审批' + (pendingCnt > 0 ? '<span class="rsi-cnt rsi-num">' + pendingCnt + '</span>' : "") + '</button>'
+          + '<a href="#intake" class="rsi-btn rsi-btn-primary" data-rsi-open-intake>Intake</a>'
+          + '</div>'
+        : "";
+
+      const selectedMod = rsiState.modules.find((m) => m.id === rsiState.selectedModuleId) || null;
+      const gridHtml = rsiState.modules.length
+        ? '<div class="rsi-grid">' + rsiState.modules.map(rsiModuleCardHtml).join("") + '</div>'
+        : '<div class="rsi-flow-body"><div class="rsi-empty">暂无已注册模块</div></div>';
+
+      return '<div class="rsi-page">'
+        + '<div class="rsi-bar">'
+        + '<div class="rsi-meta">'
+        + '<span>已注册模块 <b class="rsi-num">' + modCnt + '</b></span><span class="sep">·</span>'
+        + '<span>词路总计 <b class="rsi-num">' + termCnt + '</b></span><span class="sep">·</span>'
+        + '<span>跨板块连线 <b class="rsi-num">' + edgeCnt + '</b></span>'
+        + (latestAt ? '<span class="sep">·</span><span>更新于 <span class="rsi-num">' + esc(rsiShortDate(latestAt)) + '</span></span>' : "")
+        + '</div>'
+        + adminActions
+        + '</div>'
+        + '<section class="rsi-panel" aria-label="宏观进化趋势">'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">宏观进化趋势</div>'
+        + '<div class="rsi-legend">'
+        + '<button type="button" data-rsi-series="hitRate" aria-pressed="' + (rsiState.series.hitRate ? "true" : "false") + '"><i class="sw"></i>高浓度命中率</button>'
+        + '<button type="button" data-rsi-series="crossTransfers" aria-pressed="' + (rsiState.series.crossTransfers ? "true" : "false") + '"><i class="sw"></i>跨板块转化数</button>'
+        + '<button type="button" data-rsi-series="activeQueries" aria-pressed="' + (rsiState.series.activeQueries ? "true" : "false") + '"><i class="sw"></i>活跃词路数</button>'
+        + '</div></div>'
+        + '<div class="rsi-chart-wrap">' + rsiTrendSvgHtml() + '</div>'
+        + rsiMilestonesHtml()
+        + '</section>'
+        + rsiCrossLinksHtml()
+        + '<section class="rsi-panel" aria-label="模块实时演化">'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">模块卡片</div><div class="rsi-sec-note">按后台注册表自动同步 · 点击展开记录</div></div>'
+        + gridHtml
+        + rsiModuleDetailHtml(selectedMod)
+        + '</section>'
+        + '</div>';
+    }
+
+    function rsiRenderDrawer() {
+      rsiRemoveDrawerDom();
+      if (!rsiState.drawerOpen || !rsiState.isAdmin) return;
+      const h = rsiHeaderHeight();
+      document.documentElement.style.setProperty("--rsi-header-h", h + "px");
+      const mask = document.createElement("div");
+      mask.id = "rsi-drawer-mask";
+      mask.className = "rsi-drawer-mask";
+      mask.setAttribute("data-rsi-close-drawer", "");
+
+      const pending = rsiState.requests.filter((r) => r.status === "pending");
+      const list = rsiState.drawerTab === "pending" ? pending : rsiState.requests;
+      const stText = (s) => s === "pending" ? "待审批" : (s === "approved" ? "已通过" : (s === "revoked" ? "已收回" : s));
+
+      const items = list.length ? list.map((r) => {
+        const actions = r.status === "pending"
+          ? '<button type="button" class="rsi-btn rsi-btn-primary rsi-btn-sm" data-rsi-review="' + esc(r.requestId) + '" data-decision="approved">通过</button>'
+            + '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-review="' + esc(r.requestId) + '" data-decision="revoked">拒绝</button>'
+          : (r.status === "approved"
+            ? '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-review="' + esc(r.requestId) + '" data-decision="revoked">收回权限</button>'
+            : '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-review="' + esc(r.requestId) + '" data-decision="approved">重新通过</button>');
+        return '<div class="rsi-req">'
+          + '<div class="rsi-req-top"><div><div class="rsi-req-name">' + esc(r.displayName || r.uid || "未命名成员") + '</div>'
+          + (r.email ? '<div class="rsi-req-mail">' + esc(r.email) + '</div>' : "") + '</div>'
+          + '<span class="rsi-tag ' + esc(r.status) + '">' + esc(stText(r.status)) + '</span></div>'
+          + (r.reason ? '<div class="rsi-req-reason">' + esc(r.reason) + '</div>' : "")
+          + '<div class="rsi-req-time rsi-num">申请时间：' + esc(rsiShortDate(r.requestedAt)) + '</div>'
+          + '<div class="rsi-req-actions">' + actions + '</div>'
+          + '</div>';
+      }).join("") : '<p class="rsi-empty">' + (rsiState.drawerTab === "pending" ? "当前没有待审批申请" : "暂无审批记录") + '</p>';
+
+      const drawer = document.createElement("aside");
+      drawer.id = "rsi-drawer";
+      drawer.className = "rsi-drawer";
+      drawer.setAttribute("aria-label", "权限审批");
+      drawer.innerHTML = '<div class="rsi-drawer-head"><div class="rsi-drawer-title">权限审批</div>'
+        + '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-close-drawer>关闭</button></div>'
+        + '<div class="rsi-drawer-tabs">'
+        + '<button type="button" class="' + (rsiState.drawerTab === "pending" ? "is-on" : "") + '" data-rsi-drawer-tab="pending">待审批（' + pending.length + '）</button>'
+        + '<button type="button" class="' + (rsiState.drawerTab === "all" ? "is-on" : "") + '" data-rsi-drawer-tab="all">全部记录（' + rsiState.requests.length + '）</button>'
+        + '</div>'
+        + '<div class="rsi-drawer-body">' + items + '</div>';
+
+      document.body.appendChild(mask);
+      document.body.appendChild(drawer);
+    }
+
+    function rsiIntakeHtml() {
+      const f = rsiState.form;
+      const thumbs = (f.images || []).map((img, i) => '<div class="rsi-thumb-item">'
+        + '<img src="' + esc(img.tempUrl || img.previewUrl || "") + '" alt="' + esc(img.name || "截图") + '">'
+        + '<button type="button" class="rsi-thumb-rm" data-rsi-rm-img="' + i + '" aria-label="移除">×</button>'
+        + '</div>').join("");
+
+      const feedRows = rsiState.feeds.length ? rsiState.feeds.map((item) => {
+        const ft = item.feedType === "field" ? "field" : "alpha";
+        const ftLabel = ft === "alpha" ? "Alpha" : "Field";
+        const stMap = { active: "生效中", expired: "已过期", archived: "已归档" };
+        const stLabel = stMap[item.status] || item.status || "生效中";
+        const targets = Array.isArray(item.parsedTargets) && item.parsedTargets.length
+          ? item.parsedTargets.map((t) => esc(typeof t === "string" ? t : (t.label || t.direction || JSON.stringify(t)))).join("、")
+          : (item.redactedDirection ? esc(item.redactedDirection) : "待系统拆解");
+        const imgs = Array.isArray(item.images) && item.images.length
+          ? '<div class="rsi-thumbs">' + item.images.map((im) => im.tempUrl ? '<a href="' + esc(im.tempUrl) + '" target="_blank" rel="noopener" class="rsi-thumb-item"><img src="' + esc(im.tempUrl) + '" alt=""></a>' : "").join("") + '</div>'
+          : "";
+        const win = (item.validFrom || item.validUntil)
+          ? esc((item.validFrom || "即时") + " 至 " + (item.validUntil || "长期"))
+          : "未限";
+        const toggleNext = item.status === "archived" ? "active" : "archived";
+        const toggleLbl = item.status === "archived" ? "恢复" : "归档";
+        return '<tr>'
+          + '<td data-k="类型"><span class="rsi-ftype ' + ft + '">' + ftLabel + '</span></td>'
+          + '<td data-k="内容">' + esc(item.text || "") + (item.url ? '<div><a href="' + esc(item.url) + '" target="_blank" rel="noopener" style="color:#1f3450;font-size:12px;">' + esc(item.url) + '</a></div>' : "") + imgs + '</td>'
+          + '<td data-k="方向">' + targets + '</td>'
+          + '<td data-k="时间窗" class="rsi-num">' + win + '</td>'
+          + '<td data-k="状态"><span class="rsi-tag">' + esc(stLabel) + '</span></td>'
+          + '<td data-k="操作"><div class="rsi-ops">'
+          + '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-feed-status="' + esc(item.id) + '" data-next="' + toggleNext + '">' + toggleLbl + '</button>'
+          + '<button type="button" class="rsi-btn rsi-btn-sm" data-rsi-feed-delete="' + esc(item.id) + '">删除</button>'
+          + '</div></td></tr>';
+      }).join("") : '<tr><td colspan="6"><div class="rsi-empty">暂无已录入记录</div></td></tr>';
+
+      return '<div class="rsi-page">'
+        + '<div class="rsi-intake-head">'
+        + '<div class="rsi-intake-title"><h1>Intake</h1><span>仅管理员可见</span></div>'
+        + '<a href="#rsi" class="rsi-btn" data-rsi-back>返回 RSI</a>'
+        + '</div>'
+        + '<section class="rsi-panel" aria-label="新增录入">'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">新增信源</div></div>'
+        + '<form class="rsi-form" id="rsi-intake-form">'
+        + '<div class="rsi-f-row"><div class="rsi-f-label">类型</div><div class="rsi-radios">'
+        + '<label class="rsi-radio' + (f.feedType === "alpha" ? " is-on" : "") + '"><input type="radio" name="feedType" value="alpha"' + (f.feedType === "alpha" ? " checked" : "") + '> Alpha</label>'
+        + '<label class="rsi-radio' + (f.feedType === "field" ? " is-on" : "") + '"><input type="radio" name="feedType" value="field"' + (f.feedType === "field" ? " checked" : "") + '> Field</label>'
+        + '</div></div>'
+        + '<div class="rsi-f-row"><div class="rsi-f-label">内容与链接</div><div>'
+        + '<textarea class="rsi-ta" id="rsi-feed-text" placeholder="粘贴正文要点、关键词或监测方向">' + esc(f.text) + '</textarea>'
+        + '<input type="url" class="rsi-inp" id="rsi-feed-url" placeholder="相关链接（选填）" value="' + esc(f.url) + '">'
+        + '</div></div>'
+        + '<div class="rsi-f-row"><div class="rsi-f-label">截图<span class="opt">选填 · ≤ 4MB</span></div><div>'
+        + '<div class="rsi-drop"><span>支持 jpg、png、webp、gif，单张不超过 4MB</span>'
+        + '<label class="rsi-btn rsi-btn-sm">' + (f.uploading ? "上传中..." : "选择截图") + '<input type="file" id="rsi-feed-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden' + (f.uploading ? " disabled" : "") + '></label></div>'
+        + (thumbs ? '<div class="rsi-thumbs">' + thumbs + '</div>' : "")
+        + '</div></div>'
+        + '<div class="rsi-f-row"><div class="rsi-f-label">有效时间窗<span class="opt">选填</span></div><div class="rsi-dates">'
+        + '<input type="date" class="rsi-inp" id="rsi-feed-from" value="' + esc(f.validFrom) + '"><span>至</span><input type="date" class="rsi-inp" id="rsi-feed-until" value="' + esc(f.validUntil) + '">'
+        + '</div></div>'
+        + '<div class="rsi-f-row"><div class="rsi-f-label">对外摘要<span class="opt">选填</span></div><div>'
+        + '<input type="text" class="rsi-inp" id="rsi-feed-redacted" placeholder="例如：重点关注近期某领域异常动向" value="' + esc(f.redactedDirection) + '">'
+        + '<div class="rsi-hint">仅 Alpha 类型对外自动替换为摘要</div>'
+        + '</div></div>'
+        + '<div class="rsi-f-actions">'
+        + (f.err ? '<span style="color:#9E1B1B;font-size:13px;">' + esc(f.err) + '</span>' : "")
+        + (f.msg ? '<span style="color:#235c35;font-size:13px;">' + esc(f.msg) + '</span>' : "")
+        + '<button type="submit" class="rsi-btn rsi-btn-primary"' + (f.submitting || f.uploading ? " disabled" : "") + '>' + (f.submitting ? "正在提交..." : "提交") + '</button>'
+        + '</div></form></section>'
+        + '<section class="rsi-panel" aria-label="已录入记录">'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">已录入记录</div><div class="rsi-sec-note rsi-num">共 ' + rsiState.feeds.length + ' 条</div></div>'
+        + '<table class="rsi-tbl"><thead><tr><th>类型</th><th>内容</th><th>拆解方向</th><th>有效时间窗</th><th>状态</th><th>操作</th></tr></thead><tbody>' + feedRows + '</tbody></table>'
+        + '</section></div>';
+    }
+
+    function rsiRender() {
+      const app = document.getElementById("app");
+      if (!app) return;
+      const route = rsiPath();
+      if (!route) return;
+      const countText = "共 " + pathCount(MOD_MAIN) + " 组线索";
+      const chrome = '<header class="mast">'
+        + brandHtml()
+        + '<div class="mast-end">'
+        + '<div class="updated"><b>' + countText + '</b>上次更新 ' + esc(META.updatedLabel) + "</div>"
+        + (typeof archiveLinkHtml === "function" ? archiveLinkHtml() : "")
+        + '<div id="account-slot">' + accountHtml() + "</div>"
+        + "</div></header>"
+        + siteNavHtml("rsi");
+
+      if (!isRsiLoggedIn()) {
+        rsiRemoveDrawerDom();
+        document.title = "RSI — 红孩子";
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI">' + rsiGateHtml() + "</main>";
+        syncRsiNav();
+        syncOverlays();
+        return;
+      }
+
+      if (rsiState.phase === "idle") {
+        document.title = "RSI — 红孩子";
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI"><div class="rsi-page"><div class="rsi-empty">正在验证访问权限...</div></div></main>';
+        syncRsiNav();
+        syncOverlays();
+        rsiLoadDashboard(false);
+        return;
+      }
+
+      if (rsiState.phase === "loading") {
+        document.title = "RSI — 红孩子";
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI"><div class="rsi-page"><div class="rsi-empty">正在加载数据...</div></div></main>';
+        syncRsiNav();
+        syncOverlays();
+        return;
+      }
+
+      if (rsiState.phase === "error") {
+        document.title = "RSI — 红孩子";
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI"><div class="rsi-page"><div class="rsi-empty">' + esc(rsiState.errorMsg) + ' <button type="button" class="rsi-btn rsi-btn-sm" data-rsi-retry>重试</button></div></div></main>';
+        syncRsiNav();
+        syncOverlays();
+        return;
+      }
+
+      if (!rsiState.authorized) {
+        rsiRemoveDrawerDom();
+        document.title = "RSI — 红孩子";
+        if (route.view === "intake") {
+          try { history.replaceState(null, "", "#rsi"); } catch (err) {}
+        }
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI">' + rsiGateHtml() + "</main>";
+        syncRsiNav();
+        syncOverlays();
+        return;
+      }
+
+      if (route.view === "intake") {
+        if (!rsiState.isAdmin) {
+          rsiRemoveDrawerDom();
+          try { history.replaceState(null, "", "#rsi"); } catch (err) {}
+          document.title = "RSI — 红孩子";
+          app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI">' + rsiOverviewHtml() + "</main>";
+          syncRsiNav();
+          syncOverlays();
+          return;
+        }
+        rsiRemoveDrawerDom();
+        document.title = "Intake — 红孩子";
+        if (!rsiState.feedsLoaded && !rsiState.feedsLoading) rsiLoadFeeds(false);
+        app.innerHTML = chrome + '<main id="rsi-main" aria-label="Intake">' + rsiIntakeHtml() + "</main>";
+        syncRsiNav();
+        syncOverlays();
+        return;
+      }
+
+      document.title = "RSI — 红孩子";
+      app.innerHTML = chrome + '<main id="rsi-main" aria-label="RSI">' + rsiOverviewHtml() + "</main>";
+      syncRsiNav();
+      syncOverlays();
+      if (rsiState.drawerOpen && rsiState.isAdmin) rsiRenderDrawer();
+    }
+
+    document.addEventListener("click", async function (ev) {
+      const navLink = ev.target.closest("[data-nav-rsi]");
+      if (navLink) {
+        ev.preventDefault();
+        rsiState.drawerOpen = false;
+        rsiRemoveDrawerDom();
+        if (location.hash === "#rsi") render();
+        else location.hash = "rsi";
+        return;
+      }
+      if (ev.target.closest("[data-rsi-login]")) {
+        rsiRememberLogin();
+        if (typeof openLogin === "function") openLogin();
+        else if (typeof login === "function") login();
+        return;
+      }
+      if (ev.target.closest("[data-rsi-retry]")) {
+        rsiLoadDashboard(true);
+        return;
+      }
+      if (ev.target.closest("[data-rsi-submit-request]")) {
+        const ta = document.getElementById("rsi-req-reason");
+        const reason = ta ? ta.value.trim() : "";
+        rsiState.gateSubmitting = true;
+        rsiState.gateErr = "";
+        rsiRender();
+        try {
+          const res = await callFn("evolutionApi", {
+            action: "requestAccess",
+            reason,
+            displayName: (currentUser && (currentUser.nickName || currentUser.name || currentUser.email)) || "",
+            email: (currentUser && currentUser.email) || "",
+          });
+          rsiState.requestStatus = res.requestStatus || "pending";
+          rsiState.requestedAt = new Date().toISOString();
+        } catch (err) {
+          rsiState.gateErr = "提交失败，请稍后重试。";
+        } finally {
+          rsiState.gateSubmitting = false;
+        }
+        rsiRender();
+        return;
+      }
+      const seriesBtn = ev.target.closest("[data-rsi-series]");
+      if (seriesBtn) {
+        const k = seriesBtn.getAttribute("data-rsi-series");
+        rsiState.series[k] = !rsiState.series[k];
+        rsiRender();
+        return;
+      }
+      const msBtn = ev.target.closest("[data-rsi-ms]");
+      if (msBtn) {
+        rsiState.selectedMilestoneIdx = Number(msBtn.getAttribute("data-rsi-ms")) || 0;
+        rsiRender();
+        return;
+      }
+      if (ev.target.closest("[data-rsi-toggle-links]")) {
+        rsiState.showAllLinks = !rsiState.showAllLinks;
+        rsiRender();
+        return;
+      }
+      const modBtn = ev.target.closest("[data-rsi-mod]");
+      if (modBtn) {
+        const mid = modBtn.getAttribute("data-rsi-mod");
+        rsiState.selectedModuleId = rsiState.selectedModuleId === mid ? "" : mid;
+        rsiRender();
+        return;
+      }
+      if (ev.target.closest("[data-rsi-close-detail]")) {
+        rsiState.selectedModuleId = "";
+        rsiRender();
+        return;
+      }
+      if (ev.target.closest("[data-rsi-open-drawer]")) {
+        if (!rsiState.isAdmin) return;
+        rsiState.drawerOpen = true;
+        rsiRenderDrawer();
+        rsiLoadRequests(true);
+        return;
+      }
+      if (ev.target.closest("[data-rsi-close-drawer]")) {
+        rsiState.drawerOpen = false;
+        rsiRemoveDrawerDom();
+        return;
+      }
+      const tabBtn = ev.target.closest("[data-rsi-drawer-tab]");
+      if (tabBtn) {
+        rsiState.drawerTab = tabBtn.getAttribute("data-rsi-drawer-tab") || "pending";
+        rsiRenderDrawer();
+        return;
+      }
+      const revBtn = ev.target.closest("[data-rsi-review]");
+      if (revBtn) {
+        if (!rsiState.isAdmin) return;
+        const requestId = revBtn.getAttribute("data-rsi-review");
+        const decision = revBtn.getAttribute("data-decision");
+        revBtn.disabled = true;
+        try {
+          await callFn("evolutionApi", { action: "reviewAccessRequest", requestId, decision });
+          await rsiLoadRequests(true);
+        } catch (err) {
+          revBtn.disabled = false;
+        }
+        return;
+      }
+      const rmImg = ev.target.closest("[data-rsi-rm-img]");
+      if (rmImg) {
+        const idx = Number(rmImg.getAttribute("data-rsi-rm-img"));
+        rsiState.form.images.splice(idx, 1);
+        rsiRender();
+        return;
+      }
+      const stBtn = ev.target.closest("[data-rsi-feed-status]");
+      if (stBtn) {
+        if (!rsiState.isAdmin) return;
+        const feedId = stBtn.getAttribute("data-rsi-feed-status");
+        const status = stBtn.getAttribute("data-next");
+        stBtn.disabled = true;
+        try {
+          await callFn("evolutionApi", { action: "updatePrivateFeedStatus", feedId, status });
+          await rsiLoadFeeds(true);
+        } catch (err) {
+          stBtn.disabled = false;
+        }
+        return;
+      }
+      const delBtn = ev.target.closest("[data-rsi-feed-delete]");
+      if (delBtn) {
+        if (!rsiState.isAdmin) return;
+        const feedId = delBtn.getAttribute("data-rsi-feed-delete");
+        delBtn.disabled = true;
+        try {
+          await callFn("evolutionApi", { action: "deletePrivateFeed", feedId });
+          await rsiLoadFeeds(true);
+        } catch (err) {
+          delBtn.disabled = false;
+        }
+        return;
+      }
+    });
+
+    document.addEventListener("change", async function (ev) {
+      if (ev.target && ev.target.name === "feedType" && ev.target.closest("#rsi-intake-form")) {
+        rsiState.form.feedType = ev.target.value === "field" ? "field" : "alpha";
+        rsiRender();
+        return;
+      }
+      if (ev.target && ev.target.id === "rsi-feed-file") {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file || !rsiState.isAdmin) return;
+        if (file.size > 4 * 1024 * 1024) {
+          rsiState.form.err = "单张截图不能超过 4MB。";
+          rsiRender();
+          return;
+        }
+        rsiState.form.uploading = true;
+        rsiState.form.err = "";
+        rsiRender();
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const s = String(reader.result || "");
+              const comma = s.indexOf(",");
+              resolve(comma >= 0 ? s.slice(comma + 1) : s);
+            };
+            reader.onerror = () => reject(new Error("read"));
+            reader.readAsDataURL(file);
+          });
+          const res = await callFn("evolutionApi", {
+            action: "uploadPrivateFeedImage",
+            fileName: file.name,
+            mimeType: file.type || "image/png",
+            base64,
+          });
+          rsiState.form.images.push({
+            fileID: res.fileID,
+            name: res.name || file.name,
+            mime: res.mime || file.type,
+            size: res.size || file.size,
+            tempUrl: res.tempUrl || "",
+          });
+        } catch (err) {
+          rsiState.form.err = "截图上传失败，请检查格式或稍后重试。";
+        } finally {
+          rsiState.form.uploading = false;
+        }
+        rsiRender();
+      }
+    });
+
+    document.addEventListener("input", function (ev) {
+      if (!ev.target || !ev.target.closest("#rsi-intake-form")) return;
+      if (ev.target.id === "rsi-feed-text") rsiState.form.text = ev.target.value;
+      if (ev.target.id === "rsi-feed-url") rsiState.form.url = ev.target.value;
+      if (ev.target.id === "rsi-feed-from") rsiState.form.validFrom = ev.target.value;
+      if (ev.target.id === "rsi-feed-until") rsiState.form.validUntil = ev.target.value;
+      if (ev.target.id === "rsi-feed-redacted") rsiState.form.redactedDirection = ev.target.value;
+    });
+
+    document.addEventListener("submit", async function (ev) {
+      if (!ev.target || ev.target.id !== "rsi-intake-form") return;
+      ev.preventDefault();
+      if (!rsiState.isAdmin) return;
+      const text = (rsiState.form.text || "").trim();
+      if (!text) {
+        rsiState.form.err = "请填写信源内容。";
+        rsiRender();
+        return;
+      }
+      rsiState.form.submitting = true;
+      rsiState.form.err = "";
+      rsiState.form.msg = "";
+      rsiRender();
+      try {
+        await callFn("evolutionApi", {
+          action: "submitPrivateFeed",
+          feedType: rsiState.form.feedType === "field" ? "field" : "alpha",
+          text,
+          url: (rsiState.form.url || "").trim() || undefined,
+          validFrom: rsiState.form.validFrom || undefined,
+          validUntil: rsiState.form.validUntil || undefined,
+          redactedDirection: (rsiState.form.redactedDirection || "").trim() || undefined,
+          images: rsiState.form.images.map((im) => ({ fileID: im.fileID, name: im.name, mime: im.mime, size: im.size })),
+        });
+        rsiState.form.text = "";
+        rsiState.form.url = "";
+        rsiState.form.validFrom = "";
+        rsiState.form.validUntil = "";
+        rsiState.form.redactedDirection = "";
+        rsiState.form.images = [];
+        rsiState.form.msg = "已录入。";
+        await rsiLoadFeeds(true);
+      } catch (err) {
+        rsiState.form.err = "提交失败，请稍后重试。";
+      } finally {
+        rsiState.form.submitting = false;
+      }
+      rsiRender();
+    });
+    // ===== v2.16.0 RSI 与 Intake 受控模块 END =====
+
     function render() {
       if (!expandPath()) expandUI.leave();
       const topics = typeof topicPath === "function" ? topicPath() : null;
@@ -13476,6 +14807,11 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const nj = newEmpPath();
       if (nj) {
         njRender();
+        return;
+      }
+      const rsi = rsiPath();
+      if (rsi) {
+        rsiRender();
         return;
       }
       const id = currentId();
@@ -14578,6 +15914,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         seRefreshDoxLinks();
         if (typeof cuAuthChanged === "function") cuAuthChanged();
         if (typeof njAuthChanged === "function") njAuthChanged(null);
+        if (typeof rsiAuthChanged === "function") rsiAuthChanged(null);
         stopNotices();
         resetSteadyState(false);
         inboxOpen = false;
@@ -14599,6 +15936,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         seDoxAuthChanged(user);
         if (typeof cuAuthChanged === "function") cuAuthChanged();
         if (typeof njAuthChanged === "function") njAuthChanged(user);
+        if (typeof rsiAuthChanged === "function") rsiAuthChanged(user);
         steadyState.unauthorized = false;
         if (wantSteady && catalogPath !== MOD_STEADY && !location.hash) setCatalogPath(MOD_STEADY);
         else if (catalogPath === MOD_STEADY && !steadyState.loaded && !steadyState.loading) loadSteadyList(true);
@@ -14612,6 +15950,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       seDoxAuthChanged(user);
       if (typeof cuAuthChanged === "function") cuAuthChanged();
       if (typeof njAuthChanged === "function") njAuthChanged(user);
+        if (typeof rsiAuthChanged === "function") rsiAuthChanged(user);
       steadyState.unauthorized = false;
       startSteadyPolling(user.uid);
       if (expandPath()) renderExpand();
@@ -14791,6 +16130,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       seRefreshDoxLinks();
       if (typeof cuLogout === "function") cuLogout();
       if (typeof njLogout === "function") njLogout();
+      if (typeof rsiLogout === "function") rsiLogout();
       try { sessionStorage.removeItem(SE_DOX_RETURN_KEY); } catch (err) {}
       expandUI.setUser("");
       inboxOpen = false;
@@ -14821,7 +16161,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const impOn = active === "impersonation" ? " is-on" : "";
       const stormOn = active === "storm-eye" ? " is-on" : "";
       const njOn = active === "new-employment" ? " is-on" : "";
-      return `<nav class="site-nav has-nj-nav" aria-label="栏目">
+      const rsiOn = active === "rsi" ? " is-on" : "";
+      return `<nav class="site-nav has-nj-nav has-rsi-nav" aria-label="栏目">
         <a href="#" data-nav-catalog class="${catOn.trim()}">线索目录</a>
         <a href="#share" data-nav-share class="${shareOn.trim()}">经验分享</a>
         <a href="#expand" data-nav-expand class="${expandOn.trim()}">线索扩线</a>
@@ -14829,6 +16170,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         <a href="#impersonation" data-nav-impersonation class="${impOn.trim()}">仿冒专区</a>
         <a href="#storm-eye" data-nav-storm-eye class="${stormOn.trim()}">风暴眼</a>
         <a href="#new-employment" data-nav-new-employment class="${njOn.trim()}">插红旗</a>
+        <a href="#rsi" data-nav-rsi class="${rsiOn.trim()}">RSI</a>
       </nav>`;
     }
 

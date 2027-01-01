@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const STATUS = "2134168863105228979";
 
 const OS042 = {
-  id: "OS-042",
+  id: "OS-9999",
   module: "overseas",
   title: "模拟 2027 年境外态势线索",
   dekBrief: "用于回归跨年排序与显式配图的模拟条目。",
@@ -25,8 +25,8 @@ const OS042 = {
   domainTags: ["涉政", "涉文革"],
   riskPoints: ["模拟回归风险点"],
   status: "境外态势",
-  discoveredAt: "2027-01-01 13:21",
-  lastUpdated: "2027-01-01 13:21 北京时间",
+  discoveredAt: "2027-01-02 13:21",
+  lastUpdated: "2027-01-02 13:21 北京时间",
   sourcePlatform: "X",
   reviewPlatforms: ["抖音"],
   foundPlace: "境外平台公开帖。",
@@ -52,9 +52,9 @@ const OS042 = {
   ],
   pending: [
     {
-      reason: "公开站配图路径（请构建脚本收录）： media/r145-os042-01.jpg 。源尺寸，未缩小。",
+      reason: "公开站配图路径（请构建脚本收录）： media/r9999-os9999-01.jpg 。源尺寸，未缩小。",
       source: "境外帖所附截图",
-      collectedAt: "2027-01-01 13:21 北京时间",
+      collectedAt: "2027-01-02 13:21 北京时间",
       kind: "境外帖所附截图",
     },
   ],
@@ -174,13 +174,13 @@ function readJsonConst(html, name) {
 function injectOs042(dir, pendingReason) {
   const rawPath = path.join(dir, "src/clues-raw.json");
   const raw = JSON.parse(fs.readFileSync(rawPath, "utf8"));
-  assert.equal(raw.clues.some((c) => c.id === "OS-042"), false);
+  assert.equal(raw.clues.some((c) => c.id === "OS-9999"), false);
   const copy = JSON.parse(JSON.stringify(OS042));
   if (pendingReason) {
     copy.pending = [{
       reason: pendingReason,
       source: "境外帖所附截图",
-      collectedAt: "2027-01-01 13:21 北京时间",
+      collectedAt: "2027-01-02 13:21 北京时间",
       kind: "境外帖所附截图",
     }];
   }
@@ -189,7 +189,7 @@ function injectOs042(dir, pendingReason) {
 
   const tagsPath = path.join(dir, "src/risk-tags.json");
   const tags = JSON.parse(fs.readFileSync(tagsPath, "utf8"));
-  tags.tags["OS-042"] = {
+  tags.tags["OS-9999"] = {
     domainTags: ["涉政", "涉文革"],
     riskPoints: ["模拟回归风险点"],
   };
@@ -224,18 +224,19 @@ test("v2.15.1 unchanged catalog rebuild keeps 896 clues, images, update.json and
   assert.equal(sha256(path.join(dir, "update.json")), before.update);
   assert.equal(sha256(path.join(dir, "archive.html")), before.archive);
   const afterClues = JSON.parse(fs.readFileSync(path.join(dir, "src/clues.json"), "utf8")).clues;
-  assert.equal(afterClues.length, 896);
+  const rawCount = JSON.parse(fs.readFileSync(path.join(dir, "src/clues-raw.json"), "utf8")).clues.length;
+  assert.equal(afterClues.length, rawCount);
   assert.deepEqual(afterClues.map((c) => c.id), beforeClues.map((c) => c.id));
   assert.deepEqual(afterClues.map((c) => c.images), beforeClues.map((c) => c.images));
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  assert.equal(html.includes("OS-042"), false);
+  assert.equal(html.includes("OS-9999"), false);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("v2.15.1 simulated 2027 OS-042 sorts first and keeps explicit HD media", async (t) => {
+test("v2.15.1 simulated 2027 OS-9999 sorts first and keeps explicit HD media", async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "janus-v2151-os042-"));
   copyRepo(dir);
-  const mediaFile = path.join(dir, "media", "r145-os042-01.jpg");
+  const mediaFile = path.join(dir, "media", "r9999-os9999-01.jpg");
   injectOs042(dir, "公开站配图路径（请构建脚本收录）： " + mediaFile + " 。源尺寸，未缩小。");
   writeJpeg(mediaFile, 1080, 2412, [20, 40, 80]);
   const beforeBytes = fs.readFileSync(mediaFile);
@@ -251,30 +252,31 @@ test("v2.15.1 simulated 2027 OS-042 sorts first and keeps explicit HD media", as
   assert.equal(built.status, 0, (built.stdout || "") + (built.stderr || ""));
 
   const clues = JSON.parse(fs.readFileSync(path.join(dir, "src/clues.json"), "utf8")).clues;
-  assert.equal(clues.length, 897);
+  const baseCount = JSON.parse(fs.readFileSync(path.join(ROOT, "src/clues-raw.json"), "utf8")).clues.length;
+  assert.equal(clues.length, baseCount + 1);
   const overseas = clues.filter((c) => String(c.id).startsWith("OS-"));
-  assert.equal(overseas[0].id, "OS-042", "OS-042 should be first overseas clue, got " + overseas.map((c) => c.id).slice(0, 3).join(","));
-  assert.equal(overseas[1].id, "OS-041");
-  assert.notEqual(overseas[overseas.length - 1].id, "OS-042");
-  const os042 = clues.find((c) => c.id === "OS-042");
-  assert.deepEqual(os042.images, ["r145-os042-01"]);
-  assert.equal(os042.foundAt, "1月1日 13:21");
+  assert.equal(overseas[0].id, "OS-9999", "OS-9999 should be first overseas clue, got " + overseas.map((c) => c.id).slice(0, 3).join(","));
+  assert.equal(overseas[1].id, "OS-042");
+  assert.notEqual(overseas[overseas.length - 1].id, "OS-9999");
+  const os042 = clues.find((c) => c.id === "OS-9999");
+  assert.deepEqual(os042.images, ["r9999-os9999-01"]);
+  assert.equal(os042.foundAt, "1月2日 13:21");
 
   const update = JSON.parse(fs.readFileSync(path.join(dir, "update.json"), "utf8"));
-  assert.equal(update.modules.overseas.latestId, "OS-042");
-  assert.equal(update.modules.overseas.count, 42);
+  assert.equal(update.modules.overseas.latestId, "OS-9999");
+  assert.equal(update.modules.overseas.count, overseas.length);
 
-  const generated = fs.readdirSync(path.join(dir, "media")).filter((n) => /^os-042-/.test(n));
+  const generated = fs.readdirSync(path.join(dir, "media")).filter((n) => /^os-9999-/.test(n));
   assert.deepEqual(generated, []);
   assert.equal(Buffer.compare(beforeBytes, fs.readFileSync(mediaFile)), 0);
   assert.deepEqual(jpegSize(mediaFile), { width: 1080, height: 2412 });
 
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  assert.equal(html.includes("media/r145-os042-01.jpg"), true);
-  assert.equal(/os-042-0[123]/.test(html), false);
+  assert.equal(html.includes("media/r9999-os9999-01.jpg"), true);
+  assert.equal(/os-9999-0[123]/.test(html), false);
   const publicClues = readJsonConst(html, "CLUES");
-  const pub = publicClues.find((c) => c.id === "OS-042");
-  assert.equal(pub.discoveredAt, "2027-01-01 13:21");
+  const pub = publicClues.find((c) => c.id === "OS-9999");
+  assert.equal(pub.discoveredAt, "2027-01-02 13:21");
   const old = publicClues.find((c) => c.id === "OS-041");
   assert.equal(Object.prototype.hasOwnProperty.call(old, "discoveredAt"), false);
 
@@ -288,17 +290,17 @@ test("v2.15.1 simulated 2027 OS-042 sorts first and keeps explicit HD media", as
     const browser = await pw.chromium.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
     try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
-      await page.clock.install({ time: new Date("2027-01-01T14:00:00+08:00") });
+      await page.clock.install({ time: new Date("2027-01-02T14:00:00+08:00") });
       await page.goto("http://127.0.0.1:" + port + "/?module=overseas", { waitUntil: "domcontentloaded" });
       await page.waitForSelector(".row-id");
       const ids = await page.locator(".row-id").allTextContents();
-      assert.equal(ids[0].trim(), "OS-042", "rendered overseas first id " + ids.slice(0, 4).join(","));
+      assert.equal(ids[0].trim(), "OS-9999", "rendered overseas first id " + ids.slice(0, 4).join(","));
       const today = page.locator("button.time-filter", { hasText: "今日" }).first();
       assert.ok(await today.count(), "今日 filter missing");
       await today.click();
       await page.waitForTimeout(300);
       const todayIds = await page.locator(".row-id").allTextContents();
-      assert.equal(todayIds.map((s) => s.trim()).includes("OS-042"), true, "今日 filter dropped 2027 clue: " + todayIds.join(","));
+      assert.equal(todayIds.map((s) => s.trim()).includes("OS-9999"), true, "今日 filter dropped 2027 clue: " + todayIds.join(","));
     } finally {
       await browser.close();
       server.close();
@@ -311,17 +313,17 @@ test("v2.15.1 simulated 2027 OS-042 sorts first and keeps explicit HD media", as
 test("v2.15.1 relative media/ path is kept and link thumbnails are not mixed in", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "janus-v2151-rel-"));
   copyRepo(dir);
-  injectOs042(dir, "公开站配图路径（请构建脚本收录）： media/r145-os042-01.jpg 。源尺寸，未缩小。");
-  const mediaFile = path.join(dir, "media", "r145-os042-01.jpg");
+  injectOs042(dir, "公开站配图路径（请构建脚本收录）： media/r9999-os9999-01.jpg 。源尺寸，未缩小。");
+  const mediaFile = path.join(dir, "media", "r9999-os9999-01.jpg");
   writeJpeg(mediaFile, 1080, 2412, [20, 40, 80]);
   const before = fs.readFileSync(mediaFile);
   const patrol = fs.mkdtempSync(path.join(os.tmpdir(), "janus-v2151-patrol-rel-"));
   seedPatrol(patrol);
   const built = runBuild(dir, [], { JANUS_PATROL: patrol });
   assert.equal(built.status, 0, (built.stdout || "") + (built.stderr || ""));
-  const os042 = JSON.parse(fs.readFileSync(path.join(dir, "src/clues.json"), "utf8")).clues.find((c) => c.id === "OS-042");
-  assert.deepEqual(os042.images, ["r145-os042-01"]);
-  assert.deepEqual(fs.readdirSync(path.join(dir, "media")).filter((n) => /^os-042-/.test(n)), []);
+  const os042 = JSON.parse(fs.readFileSync(path.join(dir, "src/clues.json"), "utf8")).clues.find((c) => c.id === "OS-9999");
+  assert.deepEqual(os042.images, ["r9999-os9999-01"]);
+  assert.deepEqual(fs.readdirSync(path.join(dir, "media")).filter((n) => /^os-9999-/.test(n)), []);
   assert.equal(Buffer.compare(before, fs.readFileSync(mediaFile)), 0);
   assert.deepEqual(jpegSize(mediaFile), { width: 1080, height: 2412 });
   fs.rmSync(dir, { recursive: true, force: true });

@@ -447,6 +447,39 @@
     .site-top-a .logout-link, .site-top-a .login-link { border-color: rgba(251, 246, 234, 0.6) !important; background: transparent !important; color: #FFF9EE !important; border-radius: 2px !important; font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", ui-monospace, monospace; }
     .site-top-a .logout-link:hover, .site-top-a .login-link:hover { background: #FBF6EA !important; border-color: #FBF6EA !important; color: #991B1B !important; }
   
+
+    /* ===== v2.16.0 8 项导航平板与移动端适配 ===== */
+    .site-top-a .main-inner > .site-nav a { white-space: nowrap; flex: 0 0 auto; }
+    @media (max-width: 1160px) and (min-width: 801px) {
+      .site-top-a .main-inner > .brand { margin-right: 16px; }
+      .site-top-a .main-inner > .site-nav { gap: 2px; }
+      .site-top-a .main-inner > .site-nav a { padding: 2px 9px 0; font-size: 14.5px; }
+      .site-top-a .main-inner > .site-nav a::after { left: 9px; right: 9px; }
+    }
+    @media (max-width: 800px) {
+      .site-top-a .main-inner > .site-nav {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 8px 0 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: visible !important;
+      }
+      .site-top-a .main-inner > .site-nav a {
+        justify-content: center;
+        height: 36px;
+        padding: 0 4px !important;
+        font-size: 13.5px !important;
+        letter-spacing: 0 !important;
+        white-space: nowrap;
+      }
+      .site-top-a .main-inner > .site-nav a::after { left: 18px; right: 18px; }
+    }
 </style>
 </head>
 <body>
@@ -613,6 +646,8 @@
               '<a href="index.html#topics">专题监测</a>' +
               '<a href="index.html#impersonation">仿冒专区</a>' +
               '<a href="index.html#storm-eye">风暴眼</a>' +
+              '<a href="index.html#new-employment">插红旗</a>' +
+              '<a href="index.html#rsi">RSI</a>' +
             '</nav>' +
           '</div></header>' +
         '</div>' +
