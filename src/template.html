@@ -7324,18 +7324,75 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     .rsi-ms-detail .t { font-weight: 700; flex: none; color: #1b2430; }
     .rsi-ms-detail .x { color: #4b463f; }
 
-    /* 跨板块流转 */
-    .rsi-flow-body { padding: 12px 20px 16px; }
-    .rsi-flow-table { width: 100%; border-collapse: collapse; }
-    .rsi-flow-table th { text-align: left; font-weight: 600; font-size: 12.5px; color: #6b6560; padding: 0 12px 8px; border-bottom: 1px solid #E5DFD3; white-space: nowrap; }
-    .rsi-flow-table td { padding: 9px 12px; border-bottom: 1px solid #F0EBE1; font-size: 13.5px; vertical-align: middle; color: #1b2430; }
-    .rsi-flow-table tr:last-child td { border-bottom: 0; }
-    .rsi-flow-table .n, .rsi-flow-table th.n { text-align: right; }
-    .rsi-flow-pair { display: grid; grid-template-columns: 6.5em 140px 6.5em; width: max-content; align-items: center; gap: 10px; }
-    .rsi-flow-line { position: relative; height: 1px; background: #B7AFA2; display: block; }
-    .rsi-flow-line::after { content: ""; position: absolute; right: -1px; top: -3.5px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid #7a736a; }
-    .rsi-flow-list { display: none; margin: 0; padding: 0; }
-    .rsi-flow-foot { margin-top: 10px; display: flex; justify-content: flex-end; }
+    /* 跨板块流转（v2.16.1 动态流转谱系树 + 高转化组合打法榜） */
+    .rsi-flow-body { padding: 16px 20px 20px; }
+    .rsi-flow-block + .rsi-flow-block { margin-top: 20px; padding-top: 18px; border-top: 1px solid #E5DFD3; }
+    .rsi-sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .rsi-sub-title { font-size: 14px; font-weight: 700; color: #1b2430; letter-spacing: .02em; }
+    .rsi-sub-meta { font-size: 12px; color: #7a736a; }
+    .rsi-flow-empty { padding: 18px 16px; border: 1px dashed #D8D0C2; border-radius: 2px; background: #F7F4ED; color: #6b6560; font-size: 13.5px; text-align: center; line-height: 1.55; }
+
+    /* 流转谱系树 */
+    .rsi-ft-list { display: flex; flex-direction: column; gap: 12px; }
+    .rsi-ft-card { border: 1px solid #DFD8CB; border-radius: 3px; background: #FFFEFB; overflow: hidden; }
+    .rsi-ft-head {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 16px; border: 0; background: #F8F5EE; color: #1b2430; text-align: left; cursor: pointer; flex-wrap: wrap;
+    }
+    .rsi-ft-head:hover { background: #F2EDE3; }
+    .rsi-ft-head[aria-expanded="true"] { border-bottom: 1px solid #E8E1D5; }
+    .rsi-ft-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 300px; flex-wrap: wrap; }
+    .rsi-ft-root {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 2px;
+      background: #1f3450; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; flex: none;
+    }
+    .rsi-ft-root.is-signal { background: #475569; }
+    .rsi-ft-title { font-size: 14px; font-weight: 600; color: #1b2430; line-height: 1.45; min-width: 0; word-break: break-word; }
+    .rsi-ft-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #6b6560; flex: none; }
+    .rsi-ft-stat { padding: 2px 7px; border-radius: 2px; background: #EFEAE0; color: #3e4c5e; font-weight: 500; white-space: nowrap; }
+    .rsi-ft-id { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #7a736a; }
+    .rsi-ft-toggle { color: #1f3450; font-weight: 600; white-space: nowrap; }
+    .rsi-ft-body { padding: 14px 16px 14px 18px; background: #FFFEFB; }
+    .rsi-tree, .rsi-tree ul { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px solid #CFC7BA; }
+    .rsi-tree { margin-left: 8px; }
+    .rsi-tree ul { margin-top: 8px; margin-left: 16px; }
+    .rsi-tree-item { position: relative; }
+    .rsi-tree-item + .rsi-tree-item { margin-top: 9px; }
+    .rsi-tree-item::before { content: ""; position: absolute; left: -16px; top: 15px; width: 14px; height: 1px; background: #CFC7BA; }
+    .rsi-tree-node { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border: 1px solid #E8E2D7; border-radius: 2px; background: #FCFBF8; }
+    .rsi-tree-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; line-height: 1.4; }
+    .rsi-tree-dot { width: 7px; height: 7px; border-radius: 50%; background: #8a8175; flex: none; }
+    .rsi-tree-dot.st-admitted { background: #1e6b43; }
+    .rsi-tree-dot.st-in_progress { background: #1f3450; }
+    .rsi-tree-dot.st-pending { background: #8a6230; }
+    .rsi-tree-dot.st-rejected { background: #9E1B1B; }
+    .rsi-tree-mod { font-size: 13.5px; font-weight: 700; color: #1b2430; }
+    .rsi-st-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 2px; font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap; }
+    .rsi-st-badge.st-admitted { background: #E8F3EC; color: #1e6b43; border: 1px solid #C5DFCE; }
+    .rsi-st-badge.st-in_progress { background: #EBF0F6; color: #1f3450; border: 1px solid #C8D5E4; }
+    .rsi-st-badge.st-pending { background: #F5EFE4; color: #7a5727; border: 1px solid #E0D2B8; }
+    .rsi-st-badge.st-rejected { background: #FBECEB; color: #9E1B1B; border: 1px solid #E8C5C3; }
+    .rsi-tree-credit { font-size: 12px; color: #3e4c5e; background: #F2EEE6; padding: 1px 7px; border-radius: 2px; white-space: nowrap; }
+    .rsi-tree-clue { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #1f3450; background: #EEF2F7; border: 1px solid #D5DFEA; padding: 1px 6px; border-radius: 2px; white-space: nowrap; }
+    .rsi-tree-ts { font-size: 11.5px; color: #8a8175; margin-left: auto; white-space: nowrap; }
+    .rsi-tree-reason { font-size: 12.5px; color: #5f584f; line-height: 1.5; padding-left: 15px; word-break: break-word; }
+
+    /* 高转化组合打法榜 */
+    .rsi-path-table { width: 100%; border-collapse: collapse; }
+    .rsi-path-table th { text-align: left; font-weight: 600; font-size: 12px; color: #6b6560; padding: 0 10px 8px; border-bottom: 1px solid #E5DFD3; white-space: nowrap; }
+    .rsi-path-table td { padding: 10px 10px; border-bottom: 1px solid #F0EBE1; font-size: 13px; vertical-align: middle; color: #1b2430; }
+    .rsi-path-table tr:last-child td { border-bottom: 0; }
+    .rsi-path-table .n, .rsi-path-table th.n { text-align: right; white-space: nowrap; }
+    .rsi-path-rank { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #8a8175; width: 32px; }
+    .rsi-path-hops { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.5; }
+    .rsi-path-hop { display: inline-block; padding: 1px 7px; border: 1px solid #DFD8CB; border-radius: 2px; background: #F8F5EE; font-size: 12.5px; font-weight: 500; color: #1b2430; white-space: nowrap; }
+    .rsi-path-arr { color: #9b9286; font-size: 12px; }
+    .rsi-path-sub { display: block; font-size: 11px; color: #7a736a; margin-top: 2px; }
+    .rsi-path-st { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 2px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .rsi-path-st.st-promoted { background: #E8F3EC; color: #1e6b43; border: 1px solid #C5DFCE; }
+    .rsi-path-st.st-active { background: #EBF0F6; color: #1f3450; border: 1px solid #C8D5E4; }
+    .rsi-path-st.st-demoted { background: #F4F1EC; color: #6b6560; border: 1px solid #DDD6CA; }
+    .rsi-path-mob { display: none; margin: 0; padding: 0; list-style: none; }
 
     /* 模块卡片网格 */
     .rsi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 16px 20px 20px; }
@@ -7457,11 +7514,17 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .rsi-ms-detail { margin: 0 14px 14px; }
       .rsi-grid { grid-template-columns: minmax(0, 1fr); padding: 12px 14px 14px; gap: 10px; }
       .rsi-detail { margin: 0 14px 14px; }
-      .rsi-flow-body { padding: 10px 14px 12px; }
-      .rsi-flow-table { display: none; }
-      .rsi-flow-list { display: block; }
-      .rsi-flow-list li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #F0EBE1; font-size: 13px; }
-      .rsi-flow-list li:first-child { border-top: 0; }
+      .rsi-flow-body { padding: 12px 14px 14px; }
+      .rsi-ft-head { padding: 10px 12px; }
+      .rsi-ft-body { padding: 10px 10px 12px 12px; }
+      .rsi-tree { margin-left: 4px; padding-left: 12px; }
+      .rsi-tree ul { margin-left: 10px; padding-left: 12px; }
+      .rsi-tree-item::before { left: -12px; width: 10px; }
+      .rsi-tree-ts { margin-left: 0; }
+      .rsi-path-table { display: none; }
+      .rsi-path-mob { display: flex; flex-direction: column; gap: 10px; }
+      .rsi-path-mob li { padding: 10px 12px; border: 1px solid #E5DFD3; border-radius: 2px; background: #FFFEFB; }
+      .rsi-path-mob-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 7px; border-top: 1px solid #F0EBE1; font-size: 12px; color: #5f584f; }
       .rsi-drawer-mask, .rsi-drawer { top: 0; }
       .rsi-drawer { width: 100vw; }
       .rsi-gate-wrap { padding: 36px 0 40px; }
@@ -13386,13 +13449,15 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       stats: null,
       timeline: [],
       modules: [],
+      flows: [],
+      topPaths: [],
       crossLinks: [],
       recentEvents: [],
       errorMsg: "",
       selectedModuleId: "",
       selectedMilestoneIdx: 0,
       series: { hitRate: true, crossTransfers: true, activeQueries: true },
-      showAllLinks: false,
+      flowOpenMap: {},
       drawerOpen: false,
       drawerTab: "pending",
       requestsLoaded: false,
@@ -13441,12 +13506,14 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       rsiState.stats = null;
       rsiState.timeline = [];
       rsiState.modules = [];
+      rsiState.flows = [];
+      rsiState.topPaths = [];
       rsiState.crossLinks = [];
       rsiState.recentEvents = [];
       rsiState.errorMsg = "";
       rsiState.selectedModuleId = "";
       rsiState.selectedMilestoneIdx = 0;
-      rsiState.showAllLinks = false;
+      rsiState.flowOpenMap = {};
       rsiState.drawerOpen = false;
       rsiState.requestsLoaded = false;
       rsiState.requestsLoading = false;
@@ -13554,6 +13621,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         rsiState.stats = res.stats || null;
         rsiState.timeline = Array.isArray(res.timeline) ? res.timeline : [];
         rsiState.modules = Array.isArray(res.modules) ? res.modules : [];
+        rsiState.flows = Array.isArray(res.flows) ? res.flows : [];
+        rsiState.topPaths = Array.isArray(res.topPaths) ? res.topPaths : [];
         rsiState.crossLinks = Array.isArray(res.crossLinks) ? res.crossLinks : [];
         rsiState.recentEvents = Array.isArray(res.recentEvents) ? res.recentEvents : [];
         rsiFilterRestrictedData();
@@ -13672,6 +13741,45 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         return out;
       });
       rsiState.crossLinks = strip(rsiState.crossLinks);
+      rsiState.flows = (rsiState.flows || []).map((fl) => {
+        if (!fl || typeof fl !== "object") return null;
+        const out = Object.assign({}, fl);
+        const isAlpha = String(out.sensitivity || "").toLowerCase() === "alpha";
+        if (isAlpha || hidden(out.title)) {
+          out.title = (out.redactedTitle && !hidden(out.redactedTitle)) ? out.redactedTitle : "高优定向任务流转（已脱敏）";
+        }
+        if (hidden(out.rootModule) || hidden(out.rootLabel)) {
+          out.rootModule = null;
+          out.rootLabel = "内部高优信号";
+        }
+        const rawNodes = Array.isArray(fl.nodes) ? fl.nodes : [];
+        const droppedIds = new Set();
+        for (const n of rawNodes) {
+          if (n && hidden(n.moduleId)) droppedIds.add(n.nodeId);
+        }
+        out.nodes = rawNodes.filter((n) => n && !hidden(n.moduleId)).map((n) => {
+          const cp = Object.assign({}, n);
+          if (cp.parentNodeId && droppedIds.has(cp.parentNodeId)) cp.parentNodeId = null;
+          if (isAlpha || hidden(cp.reason)) cp.reason = "";
+          return cp;
+        });
+        return out;
+      }).filter(Boolean);
+      rsiState.topPaths = (rsiState.topPaths || []).map((p) => {
+        if (!p || typeof p !== "object") return null;
+        const out = Object.assign({}, p);
+        if (Array.isArray(p.hops)) {
+          out.hops = p.hops.filter((h) => !hidden(h));
+        }
+        if (typeof out.pathSignature === "string" && hidden(out.pathSignature)) {
+          out.pathSignature = out.pathSignature
+            .split(/\s*→\s*/)
+            .filter((seg) => !hidden(seg))
+            .join(" → ");
+        }
+        if ((!out.hops || !out.hops.length) && !out.pathSignature) return null;
+        return out;
+      }).filter(Boolean);
       rsiState.timeline = (rsiState.timeline || []).map((pt) => {
         const out = Object.assign({}, pt);
         if (Array.isArray(pt.milestones)) out.milestones = strip(pt.milestones);
@@ -13683,6 +13791,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const st = Object.assign({}, rsiState.stats);
         st.totalModules = rsiState.modules.length;
         st.totalEdges = rsiState.crossLinks.length;
+        st.totalFlows = rsiState.flows.length;
+        st.totalTopPaths = rsiState.topPaths.length;
         for (const m of hiddenModules) {
           const n = Number(m.summary && m.summary.termCount) || 0;
           if (st.totalTerms != null && n) st.totalTerms = Math.max(0, Number(st.totalTerms) - n);
@@ -13840,56 +13950,242 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         + '</div>';
     }
 
-    function rsiCrossLinksHtml() {
-      const links = (rsiState.crossLinks || []).slice();
-      links.sort((a, b) => {
-        const ac = Number(a.count) || Number(a.runs) || 0;
-        const bc = Number(b.count) || Number(b.runs) || 0;
-        if (bc !== ac) return bc - ac;
-        return (Number(b.weight) || 0) - (Number(a.weight) || 0);
-      });
-      const activeCount = links.filter((l) => (Number(l.count) || Number(l.runs) || 0) > 0).length;
-      const limit = rsiState.showAllLinks ? links.length : Math.min(8, links.length);
-      const shown = links.slice(0, limit);
-      const note = links.length
-        ? ('共 ' + links.length + ' 条跨板块通道 · 当前活跃转化 ' + activeCount + ' 条')
-        : "暂无跨板块流转记录";
+    function rsiIsSourceOnlyModule(id) {
+      if (!id) return false;
+      if (id === "private_feeder" || id === "Intake") return true;
+      const m = rsiState.modules.find((x) => x.id === id);
+      return !!(m && m.flowRole === "source_only");
+    }
 
-      if (!shown.length) {
-        return '<section class="rsi-panel"><div class="rsi-sec-head"><div class="rsi-sec-title">跨板块流转</div><div class="rsi-sec-note">' + note + '</div></div><div class="rsi-flow-body"><div class="rsi-empty">暂无跨板块流转数据</div></div></section>';
+    function rsiFlowStatusLabel(st) {
+      if (st === "pending") return "待处理";
+      if (st === "in_progress") return "进行中";
+      if (st === "admitted") return "已入库";
+      if (st === "rejected") return "已淘汰";
+      return st || "进行中";
+    }
+
+    function rsiFlowStatusClass(st) {
+      if (st === "pending" || st === "in_progress" || st === "admitted" || st === "rejected") return "st-" + st;
+      return "st-in_progress";
+    }
+
+    function rsiPathStatusLabel(st) {
+      if (st === "promoted") return "晋升";
+      if (st === "active") return "活跃";
+      if (st === "demoted") return "降权";
+      return st || "活跃";
+    }
+
+    function rsiPathStatusClass(st) {
+      if (st === "promoted" || st === "active" || st === "demoted") return "st-" + st;
+      return "st-active";
+    }
+
+    function rsiFlowTreeCardHtml(flow, idx) {
+      const flowId = String(flow.flowId || ("FLOW-" + (idx + 1)));
+      const open = Object.prototype.hasOwnProperty.call(rsiState.flowOpenMap, flowId)
+        ? !!rsiState.flowOpenMap[flowId]
+        : idx < 3;
+      const isSignalRoot = !flow.rootModule;
+      const rootName = flow.rootModule
+        ? (rsiState.modules.some((m) => m.id === flow.rootModule) ? rsiModuleName(flow.rootModule) : (flow.rootLabel || flow.rootModule))
+        : (flow.rootLabel || "内部高优信号");
+
+      // 过滤 source_only（如 Intake / private_feeder）作为下游目标节点，确保绝不出现指向 Intake 的连线
+      const rawNodes = (Array.isArray(flow.nodes) ? flow.nodes : []).filter((n) => n && !rsiIsSourceOnlyModule(n.moduleId));
+      const byId = new Map();
+      for (const n of rawNodes) byId.set(n.nodeId, n);
+      const childrenMap = new Map();
+      const topNodes = [];
+      for (const n of rawNodes) {
+        const pid = n.parentNodeId;
+        if (pid && byId.has(pid) && pid !== n.nodeId) {
+          if (!childrenMap.has(pid)) childrenMap.set(pid, []);
+          childrenMap.get(pid).push(n);
+        } else {
+          topNodes.push(n);
+        }
       }
 
-      const rows = shown.map((l) => {
-        const fromName = rsiModuleName(l.from);
-        const toName = rsiModuleName(l.to);
-        const cnt = Number(l.count) || Number(l.runs) || 0;
-        const stLabel = l.status === "baseline" ? "基线连通" : (l.status === "active" ? "活跃" : esc(l.status || "—"));
-        return '<tr>'
-          + '<td><div class="rsi-flow-pair"><span>' + esc(fromName) + '</span><i class="rsi-flow-line"></i><span>' + esc(toName) + '</span></div></td>'
-          + '<td class="n rsi-num">' + (l.weight != null ? Number(l.weight).toFixed(2) : "—") + '</td>'
-          + '<td class="n rsi-num">' + cnt + '</td>'
-          + '<td class="n rsi-num">' + (cnt > 0 ? rsiPct(l.conversionRate) : "—") + '</td>'
-          + '<td class="n"><span class="rsi-tag">' + stLabel + '</span></td>'
-          + '</tr>';
-      }).join("");
+      // 计算最大深度（跳数）与最大单层扇出
+      let maxDepth = 0;
+      let maxFanout = topNodes.length;
+      const measure = (list, depth, seen) => {
+        if (list.length > maxFanout) maxFanout = list.length;
+        for (const n of list) {
+          if (seen.has(n.nodeId)) continue;
+          if (depth > maxDepth) maxDepth = depth;
+          const nextSeen = new Set(seen);
+          nextSeen.add(n.nodeId);
+          const ch = childrenMap.get(n.nodeId) || [];
+          if (ch.length) measure(ch, depth + 1, nextSeen);
+        }
+      };
+      measure(topNodes, 1, new Set());
 
-      const mobItems = shown.map((l) => {
-        const cnt = Number(l.count) || Number(l.runs) || 0;
-        return '<li><span>' + esc(rsiModuleName(l.from)) + ' → ' + esc(rsiModuleName(l.to)) + '</span>'
-          + '<span class="rsi-num">权重 ' + (l.weight != null ? Number(l.weight).toFixed(2) : "—") + ' · ' + cnt + ' 次</span></li>';
-      }).join("");
+      const summaryParts = [];
+      if (maxFanout > 1) summaryParts.push("1→" + maxFanout + " 扇出");
+      summaryParts.push(rawNodes.length + " 节点");
+      if (maxDepth > 1) summaryParts.push(maxDepth + " 跳接力");
+      const statText = summaryParts.join(" · ");
 
-      const moreBtn = links.length > 8
-        ? '<div class="rsi-flow-foot"><button type="button" class="rsi-btn rsi-btn-sm" data-rsi-toggle-links>'
-          + (rsiState.showAllLinks ? "收起至前 8 条" : ("展开全部 " + links.length + " 条通道")) + '</button></div>'
+      const renderBranch = (list, seen, isRootList) => {
+        if (!list.length) return "";
+        const items = list.map((n) => {
+          if (seen.has(n.nodeId)) return "";
+          const nextSeen = new Set(seen);
+          nextSeen.add(n.nodeId);
+          const stCls = rsiFlowStatusClass(n.status);
+          const stLbl = rsiFlowStatusLabel(n.status);
+          const modName = rsiModuleName(n.moduleId);
+          const creditHtml = n.processCredit != null && Number.isFinite(Number(n.processCredit))
+            ? '<span class="rsi-tree-credit rsi-num">过程归因 ' + esc(rsiPct(n.processCredit)) + '</span>'
+            : "";
+          const clueHtml = n.outcomeClueId
+            ? '<span class="rsi-tree-clue rsi-num">' + esc(n.outcomeClueId) + '</span>'
+            : "";
+          const tsHtml = n.timestamp
+            ? '<span class="rsi-tree-ts rsi-num">' + esc(rsiShortDate(n.timestamp)) + '</span>'
+            : "";
+          const reasonHtml = n.reason
+            ? '<div class="rsi-tree-reason">' + esc(n.reason) + '</div>'
+            : "";
+          const ch = childrenMap.get(n.nodeId) || [];
+          const subHtml = ch.length ? renderBranch(ch, nextSeen, false) : "";
+          return '<li class="rsi-tree-item" data-rsi-node-id="' + esc(n.nodeId) + '" data-rsi-node-mod="' + esc(n.moduleId) + '">'
+            + '<div class="rsi-tree-node">'
+            + '<div class="rsi-tree-row">'
+            + '<i class="rsi-tree-dot ' + stCls + '" aria-hidden="true"></i>'
+            + '<span class="rsi-tree-mod">' + esc(modName) + '</span>'
+            + '<span class="rsi-st-badge ' + stCls + '">' + esc(stLbl) + '</span>'
+            + creditHtml
+            + clueHtml
+            + tsHtml
+            + '</div>'
+            + reasonHtml
+            + '</div>'
+            + subHtml
+            + '</li>';
+        }).join("");
+        return '<ul class="' + (isRootList ? "rsi-tree" : "rsi-tree-sub") + '">' + items + '</ul>';
+      };
+
+      const bodyHtml = open
+        ? '<div class="rsi-ft-body">'
+          + (topNodes.length ? renderBranch(topNodes, new Set(), true) : '<div class="rsi-empty">暂无子节点记录</div>')
+          + '</div>'
         : "";
 
+      return '<article class="rsi-ft-card" data-rsi-flow-card="' + esc(flowId) + '">'
+        + '<button type="button" class="rsi-ft-head" data-rsi-toggle-flow="' + esc(flowId) + '" aria-expanded="' + (open ? "true" : "false") + '">'
+        + '<span class="rsi-ft-main">'
+        + '<span class="rsi-ft-root' + (isSignalRoot ? " is-signal" : "") + '">' + esc(rootName) + '</span>'
+        + '<span class="rsi-ft-title">' + esc(flow.title || "未命名流转信号") + '</span>'
+        + '</span>'
+        + '<span class="rsi-ft-meta">'
+        + '<span class="rsi-ft-stat rsi-num">' + esc(statText) + '</span>'
+        + '<span class="rsi-ft-id rsi-num">' + esc(flowId) + '</span>'
+        + (flow.createdAt ? '<span class="rsi-num">' + esc(rsiShortDate(flow.createdAt)) + '</span>' : "")
+        + '<span class="rsi-ft-toggle">' + (open ? "收起" : "展开") + '</span>'
+        + '</span>'
+        + '</button>'
+        + bodyHtml
+        + '</article>';
+    }
+
+    function rsiPathHopsLabels(p) {
+      const rawHops = Array.isArray(p.hops) ? p.hops : [];
+      if (rawHops.length) {
+        // 绝不把 source_only 模块渲染在非起点位置
+        const cleaned = rawHops.filter((h, i) => i === 0 || !rsiIsSourceOnlyModule(h));
+        if (cleaned.length) return cleaned.map((h) => rsiModuleName(h));
+      }
+      if (typeof p.pathSignature === "string" && p.pathSignature.trim()) {
+        return p.pathSignature.split(/\s*→\s*/).map((s) => s.trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function rsiCrossLinksHtml() {
+      const flows = Array.isArray(rsiState.flows) ? rsiState.flows : [];
+      const topPaths = Array.isArray(rsiState.topPaths) ? rsiState.topPaths : [];
+
+      const headNote = (flows.length || topPaths.length)
+        ? (flows.length + " 条流转谱系 · " + topPaths.length + " 条高转化组合")
+        : "当前 0 条流转";
+
+      const flowsBody = flows.length
+        ? '<div class="rsi-ft-list">' + flows.map((fl, i) => rsiFlowTreeCardHtml(fl, i)).join("") + '</div>'
+        : '<div class="rsi-flow-empty" data-rsi-flows-empty>等待首轮真实流转（支持一料并行扇出多板块与任意多跳接力）</div>';
+
+      let pathsBody = "";
+      if (!topPaths.length) {
+        pathsBody = '<div class="rsi-flow-empty" data-rsi-paths-empty>将在首轮复盘后自动汇总高转化组合</div>';
+      } else {
+        const rows = topPaths.map((p, idx) => {
+          const labels = rsiPathHopsLabels(p);
+          const hopsHtml = labels.length
+            ? labels.map((lbl) => '<span class="rsi-path-hop">' + esc(lbl) + '</span>').join('<span class="rsi-path-arr" aria-hidden="true">→</span>')
+            : esc(p.pathSignature || "—");
+          const runs = p.runs != null ? Number(p.runs) : 0;
+          const hits = p.admittedHits != null ? Number(p.admittedHits) : 0;
+          const conv = p.conversionRate != null ? rsiPct(p.conversionRate) : "—";
+          const weightTxt = p.weight != null && Number.isFinite(Number(p.weight)) ? Number(p.weight).toFixed(2) : "—";
+          const avgCreditTxt = p.avgProcessCredit != null && Number.isFinite(Number(p.avgProcessCredit))
+            ? ('<span class="rsi-path-sub rsi-num">均归因 ' + esc(rsiPct(p.avgProcessCredit)) + '</span>')
+            : "";
+          const stCls = rsiPathStatusClass(p.status);
+          const stLbl = rsiPathStatusLabel(p.status);
+          const rank = String(idx + 1).padStart(2, "0");
+          return '<tr data-rsi-path-id="' + esc(p.id || ("PATH-" + rank)) + '">'
+            + '<td class="rsi-path-rank rsi-num">' + rank + '</td>'
+            + '<td><div class="rsi-path-hops">' + hopsHtml + '</div></td>'
+            + '<td class="n rsi-num">' + runs + '</td>'
+            + '<td class="n rsi-num">' + hits + '</td>'
+            + '<td class="n rsi-num">' + esc(conv) + '</td>'
+            + '<td class="n rsi-num">' + esc(weightTxt) + avgCreditTxt + '</td>'
+            + '<td class="n"><span class="rsi-path-st ' + stCls + '">' + esc(stLbl) + '</span></td>'
+            + '</tr>';
+        }).join("");
+
+        const mobItems = topPaths.map((p, idx) => {
+          const labels = rsiPathHopsLabels(p);
+          const hopsHtml = labels.length
+            ? labels.map((lbl) => '<span class="rsi-path-hop">' + esc(lbl) + '</span>').join('<span class="rsi-path-arr" aria-hidden="true">→</span>')
+            : esc(p.pathSignature || "—");
+          const runs = p.runs != null ? Number(p.runs) : 0;
+          const hits = p.admittedHits != null ? Number(p.admittedHits) : 0;
+          const conv = p.conversionRate != null ? rsiPct(p.conversionRate) : "—";
+          const weightTxt = p.weight != null && Number.isFinite(Number(p.weight)) ? Number(p.weight).toFixed(2) : "—";
+          const avgTxt = p.avgProcessCredit != null ? (" · 均归因 " + rsiPct(p.avgProcessCredit)) : "";
+          const stCls = rsiPathStatusClass(p.status);
+          const stLbl = rsiPathStatusLabel(p.status);
+          return '<li>'
+            + '<div class="rsi-path-hops">' + hopsHtml + '</div>'
+            + '<div class="rsi-path-mob-meta rsi-num">'
+            + '<span>实战 ' + runs + ' · 命中 ' + hits + ' · 转化 ' + esc(conv) + ' · 权重 ' + esc(weightTxt) + esc(avgTxt) + '</span>'
+            + '<span class="rsi-path-st ' + stCls + '">' + esc(stLbl) + '</span>'
+            + '</div></li>';
+        }).join("");
+
+        pathsBody = '<table class="rsi-path-table"><thead><tr>'
+          + '<th>#</th><th>组合路径</th><th class="n">实战次数</th><th class="n">过审命中</th><th class="n">转化率</th><th class="n">过程贡献权重</th><th class="n">状态</th>'
+          + '</tr></thead><tbody>' + rows + '</tbody></table>'
+          + '<ul class="rsi-path-mob">' + mobItems + '</ul>';
+      }
+
       return '<section class="rsi-panel" aria-label="跨板块流转">'
-        + '<div class="rsi-sec-head"><div class="rsi-sec-title">跨板块流转</div><div class="rsi-sec-note rsi-num">' + note + '</div></div>'
+        + '<div class="rsi-sec-head"><div class="rsi-sec-title">跨板块流转</div><div class="rsi-sec-note rsi-num">' + esc(headNote) + '</div></div>'
         + '<div class="rsi-flow-body">'
-        + '<table class="rsi-flow-table"><thead><tr><th>流转方向</th><th class="n">当前权重</th><th class="n">转化次数</th><th class="n">转化率</th><th class="n">状态</th></tr></thead><tbody>' + rows + '</tbody></table>'
-        + '<ul class="rsi-flow-list">' + mobItems + '</ul>'
-        + moreBtn
+        + '<div class="rsi-flow-block" data-rsi-flow-trees>'
+        + '<div class="rsi-sub-head"><span class="rsi-sub-title">真实流转谱系树</span><span class="rsi-sub-meta rsi-num">' + (flows.length ? (flows.length + " 条真实记录") : "暂无记录") + '</span></div>'
+        + flowsBody
+        + '</div>'
+        + '<div class="rsi-flow-block" data-rsi-top-paths>'
+        + '<div class="rsi-sub-head"><span class="rsi-sub-title">高转化组合打法榜</span><span class="rsi-sub-meta rsi-num">' + (topPaths.length ? (topPaths.length + " 条组合 · 按权重排序") : "待复盘汇总") + '</span></div>'
+        + pathsBody
+        + '</div>'
         + '</div></section>';
     }
 
@@ -13959,7 +14255,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const stats = rsiState.stats || {};
       const modCnt = rsiState.isAdmin === true && stats.totalModules != null ? stats.totalModules : rsiState.modules.length;
       const termCnt = stats.totalTerms != null ? stats.totalTerms : rsiState.modules.reduce((acc, m) => acc + ((m.summary && m.summary.termCount) || 0), 0);
-      const edgeCnt = rsiState.isAdmin === true && stats.totalEdges != null ? stats.totalEdges : rsiState.crossLinks.length;
+      const flowCnt = rsiState.isAdmin === true && stats.totalFlows != null ? stats.totalFlows : rsiState.flows.length;
       const latestAt = rsiState.updatedAt || (rsiState.recentEvents[0] && rsiState.recentEvents[0].at) || "";
       const pendingCnt = rsiState.requests.filter((r) => r.status === "pending").length;
 
@@ -13980,7 +14276,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         + '<div class="rsi-meta">'
         + '<span>已注册模块 <b class="rsi-num">' + modCnt + '</b></span><span class="sep">·</span>'
         + '<span>词路总计 <b class="rsi-num">' + termCnt + '</b></span><span class="sep">·</span>'
-        + '<span>跨板块连线 <b class="rsi-num">' + edgeCnt + '</b></span>'
+        + '<span>跨板块流转 <b class="rsi-num">' + flowCnt + '</b></span>'
         + (latestAt ? '<span class="sep">·</span><span>更新于 <span class="rsi-num">' + esc(rsiShortDate(latestAt)) + '</span></span>' : "")
         + '</div>'
         + adminActions
@@ -14268,8 +14564,11 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         rsiRender();
         return;
       }
-      if (ev.target.closest("[data-rsi-toggle-links]")) {
-        rsiState.showAllLinks = !rsiState.showAllLinks;
+      const flowToggleBtn = ev.target.closest("[data-rsi-toggle-flow]");
+      if (flowToggleBtn) {
+        const fid = flowToggleBtn.getAttribute("data-rsi-toggle-flow");
+        const currentlyExpanded = flowToggleBtn.getAttribute("aria-expanded") === "true";
+        rsiState.flowOpenMap[fid] = !currentlyExpanded;
         rsiRender();
         return;
       }
