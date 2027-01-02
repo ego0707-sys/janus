@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "8822b99a5a0ac0ae",
-  "updatedAt": "2027-01-02 09:26 北京时间",
-  "updatedLabel": "1月2日 09:26",
-  "clueCount": 902,
-  "topId": "IR-051",
+  "revision": "c4261afed70210d0",
+  "updatedAt": "2027-01-02 17:17 北京时间",
+  "updatedLabel": "1月2日 17:17",
+  "clueCount": 903,
+  "topId": "IR-052",
   "clues": [
+    {
+      "id": "IR-052",
+      "title": "抖音多类欠薪视频评论区传播游戏化暗语，美化极端讨薪行为并鼓动跨省模仿",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借娱乐化隐语美化极端报复行为，煽动以暴制暴情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 3
+    },
     {
       "id": "IR-051",
       "title": "抖音多账号批量套用「AI客厅争执写实场景照」模板摆拍婆媳与离婚矛盾刷屏",
