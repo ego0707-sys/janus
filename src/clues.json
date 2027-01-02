@@ -1,12 +1,61 @@
 {
   "meta": {
-    "updatedLabel": "1月2日 17:17",
-    "updatedAt": "2027-01-02 17:17 北京时间",
-    "sourceNote": "含至 1月2日 17:17（北京时间）已立案线索",
-    "clueCount": 903,
-    "revision": "c4261afed70210d0"
+    "updatedLabel": "1月2日 23:35",
+    "updatedAt": "2027-01-02 23:35 北京时间",
+    "sourceNote": "含至 1月2日 23:35（北京时间）已立案线索",
+    "clueCount": 904,
+    "revision": "0342da752029ae81"
   },
   "clues": [
+    {
+      "id": "OS-045",
+      "title": "Reddit转发抖音豪宅视频截图，弹幕与评论借历史运动隐语，煽动阶层对立",
+      "summary": "境外平台转发抖音豪宅视频截图，弹幕与评论区出现「打土豪分田地」等言论，并有人提及封锁交通要道、阻止他人离开。网友借「活动返场」等隐语，暗示重启历史政治运动，并以自愿引路的说法接龙，将财富不满引向针对富裕人群的敌意。相关截图于十二月三十日在Reddit出现，来源为境外单帖转发的抖音画面；境内是否形成大面积跟风尚未核实，需持续关注。",
+      "status": "待站内回查",
+      "foundPlatform": "Reddit",
+      "foundAt": "1月2日 23:22",
+      "foundAtUncertain": false,
+      "account": "r/LOOK_CHINA",
+      "quote": "「你看我带不带路就完了」\n「活动返场先占机场，再攻码头，一个也别走」\n「老活动什么时候返场啊」\n「打土豪分田地」",
+      "postLabel": "打开原帖",
+      "postUrl": "https://www.reddit.com/r/LOOK_CHINA/comments/1yx89k9/",
+      "lookupPlatform": "抖音",
+      "domestic": "待站内回查",
+      "quotes": [
+        "「你看我带不带路就完了」\n「活动返场先占机场，再攻码头，一个也别走」\n「老活动什么时候返场啊」\n「打土豪分田地」"
+      ],
+      "links": [
+        {
+          "label": "Reddit · 境外原帖（Reddit）（12月30日 19:46）",
+          "href": "https://www.reddit.com/r/LOOK_CHINA/comments/1yx89k9/"
+        }
+      ],
+      "domesticDetail": "已目视核对境外原帖链接与抖音视频页、弹幕及评论区截图，并对照线上全部目录与台账逐条硬去重，未命中已收录旧题。境内跟风规模尚未核实。",
+      "history": [
+        {
+          "time": "1月2日 23:35",
+          "text": "境外巡查发现并收录。"
+        }
+      ],
+      "imageNote": "",
+      "nature": "借历史运动隐语煽动阶层仇恨，宣扬极端报复情绪。",
+      "foundPlace": "Reddit 公开帖所附抖音视频页、弹幕及评论区截图。",
+      "signal": "境外平台转发抖音豪宅视频的弹幕与评论截图，留言借历史政治运动隐语，表达针对富裕人群的敌意。",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借历史运动隐语煽动阶层仇恨，宣扬极端报复情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1,
+      "images": [
+        "rad-r150-os045-01",
+        "rad-r150-os045-02",
+        "rad-r150-os045-03"
+      ]
+    },
     {
       "id": "IR-052",
       "title": "抖音多类欠薪视频评论区传播游戏化暗语，美化极端讨薪行为并鼓动跨省模仿",
@@ -46356,8 +46405,8 @@
     "RAD-384：资讯／历史转载，不计入原生样本。",
     "RAD-385：公开配图已涂去平台纯数字账号。"
   ],
-  "sample_posts": 1484,
-  "image_count": 1989,
+  "sample_posts": 1485,
+  "image_count": 1992,
   "appeared_count": 0,
   "notes": []
 }

@@ -1,11 +1,24 @@
 {
   "schema": 1,
-  "revision": "c4261afed70210d0",
-  "updatedAt": "2027-01-02 17:17 北京时间",
-  "updatedLabel": "1月2日 17:17",
-  "clueCount": 903,
-  "topId": "IR-052",
+  "revision": "0342da752029ae81",
+  "updatedAt": "2027-01-02 23:35 北京时间",
+  "updatedLabel": "1月2日 23:35",
+  "clueCount": 904,
+  "topId": "OS-045",
   "clues": [
+    {
+      "id": "OS-045",
+      "title": "Reddit转发抖音豪宅视频截图，弹幕与评论借历史运动隐语，煽动阶层对立",
+      "domainTags": [
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借历史运动隐语煽动阶层仇恨，宣扬极端报复情绪"
+      ],
+      "imageCount": 3,
+      "sampleCount": 1
+    },
     {
       "id": "IR-052",
       "title": "抖音多类欠薪视频评论区传播游戏化暗语，美化极端讨薪行为并鼓动跨省模仿",
