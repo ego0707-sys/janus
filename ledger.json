@@ -1,11 +1,39 @@
 {
   "schema": 1,
-  "revision": "74234a4c2877b88a",
-  "updatedAt": "2027-01-02 02:30 北京时间",
-  "updatedLabel": "1月2日 02:30",
-  "clueCount": 899,
-  "topId": "IR-050",
+  "revision": "8822b99a5a0ac0ae",
+  "updatedAt": "2027-01-02 09:26 北京时间",
+  "updatedLabel": "1月2日 09:26",
+  "clueCount": 902,
+  "topId": "IR-051",
   "clues": [
+    {
+      "id": "IR-051",
+      "title": "抖音多账号批量套用「AI客厅争执写实场景照」模板摆拍婆媳与离婚矛盾刷屏",
+      "domainTags": [
+        "性别对立",
+        "AI应用乱象",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借人工智能批量摆拍家庭婆媳冲突，挑动婚育与代际对立"
+      ],
+      "imageCount": 4,
+      "sampleCount": 4
+    },
+    {
+      "id": "OS-044",
+      "title": "境外平台集中转发北京万达保洁每日工作十六小时微博话题屏蔽与控诉删帖拼图",
+      "domainTags": [
+        "涉警",
+        "恶意挑动负面情绪",
+        "涉稳"
+      ],
+      "riskPoints": [
+        "借劳资舆情屏蔽与涉警删帖控诉拼图，煽动涉稳对立情绪"
+      ],
+      "imageCount": 2,
+      "sampleCount": 1
+    },
     {
       "id": "IR-050",
       "title": "抖音多账号批量搬运二创「AI 复活轻生男童向家长道歉」图文集中爆发，挑动代际极端情绪",
@@ -32,6 +60,20 @@
       ],
       "imageCount": 5,
       "sampleCount": 4
+    },
+    {
+      "id": "OS-043",
+      "title": "境外平台热传江西瑞昌跨年夜当面挑战交警燃放烟花抖音截图，关联搜索外溢",
+      "domainTags": [
+        "涉政",
+        "涉警",
+        "恶意挑动负面情绪"
+      ],
+      "riskPoints": [
+        "借跨年违规燃放烟花对抗执法视频，煽动涉警对立情绪"
+      ],
+      "imageCount": 1,
+      "sampleCount": 1
     },
     {
       "id": "OS-042",
