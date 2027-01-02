@@ -71,7 +71,7 @@ function startStaticServer(dir) {
 }
 
 test("v2.17.1 static checks: version, 8-item nav, zero old pairwise table, zero secrecy-banned strings", () => {
-  assert.equal(read("VERSION").trim(), "2.17.2");
+  assert.equal(read("VERSION").trim(), "2.18.0");
   const files = ["src/template.html", "index.html", "archive.html", "src/archive-template.html"];
   // Encoded banned terms so test source itself never contains literal sensitive words
   const banned = [
@@ -90,7 +90,7 @@ test("v2.17.1 static checks: version, 8-item nav, zero old pairwise table, zero 
     }
   }
   const idx = read("index.html");
-  assert.match(idx, /<span class="site-version">v2\.17\.2<\/span>/);
+  assert.match(idx, /<span class="site-version">v2\.18\.0<\/span>/);
   assert.ok(idx.includes('name: "evolutionApi"') || idx.includes('callFn("evolutionApi"'));
   assert.equal(idx.includes("rsi-flow-table"), false, "index.html must remove legacy pairwise table");
   assert.equal(idx.includes("rsi-flow-pair"), false, "index.html must remove legacy pairwise arrow");

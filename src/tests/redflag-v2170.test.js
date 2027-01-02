@@ -128,11 +128,11 @@ function fixtureV30(baseUrl) {
 }
 
 test("v2.17.0 static checks: version, permanent nav, zero leaked RF/NJ data, zero boundary strip / old graph code", () => {
-  assert.equal(read("VERSION").trim(), "2.17.2");
+  assert.equal(read("VERSION").trim(), "2.18.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
 
-  assert.match(built, /<span class="site-version">v2\.17\.2<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.18\.0<\/span>/);
   assert.match(tpl, /data-nav-new-employment/);
   assert.match(built, /data-nav-new-employment/);
 
@@ -212,9 +212,9 @@ test("v2.17.0 browser E2E: guest gate, empty & legacy fallback, 3.0 feed, 4 cate
     assert.equal(await page.locator('.rf-item[data-rf-item-id="RF-005"].is-no-img').count(), 1);
     assert.equal(await page.locator('.rf-item[data-rf-item-id="RF-005"] .rf-shot').count(), 0);
 
-    // Tactics cap: RF-001 had 3 in payload -> capped at 2; RF-004 had 0 -> 0 badges
-    assert.equal(await page.locator('.rf-item[data-rf-item-id="RF-001"] .rf-tac').count(), 2);
-    assert.equal(await page.locator('.rf-item[data-rf-item-id="RF-004"] .rf-tac').count(), 0);
+    // v8 cards drop tactic badges, summary, brief and zoom caption
+    assert.equal(await page.locator('.rf-tac, .rf-sum, .rf-brief, .rf-shot-zoom, .rf-shot-cap, [data-rf-tactic]').count(), 0);
+    assert.equal(await page.locator('.rf-group-tag').count(), 5);
 
     // Xiaohongshu wordmark: SVG visible, .plat-name has .sr-only (no duplicated visible text)
     assert.equal(await page.locator('[data-rf-platform="小红书"] .plat-wordmark svg.mark-xhs').count(), 1);
@@ -232,16 +232,6 @@ test("v2.17.0 browser E2E: guest gate, empty & legacy fallback, 3.0 feed, 4 cate
     await page.click('[data-rf-cat="挑动对立"]');
     assert.equal(await page.locator(".rf-item").count(), 1);
     await page.click('[data-rf-cat="全部"]');
-    assert.equal(await page.locator(".rf-item").count(), 5);
-
-    // Tactic sub-tag filter (click to filter, click again to toggle off)
-    await page.click('[data-rf-tactic="AI合成"]');
-    assert.equal(await page.locator(".rf-item").count(), 2);
-    await page.click('[data-rf-tactic="AI合成"]');
-    assert.equal(await page.locator(".rf-item").count(), 5);
-    await page.click('[data-rf-tactic="黑产导流"]');
-    assert.equal(await page.locator(".rf-item").count(), 1);
-    await page.click('[data-rf-tactic="全部"]');
     assert.equal(await page.locator(".rf-item").count(), 5);
 
     // Platform filter (5 platforms)
@@ -263,15 +253,8 @@ test("v2.17.0 browser E2E: guest gate, empty & legacy fallback, 3.0 feed, 4 cate
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => !document.getElementById("lightbox").classList.contains("show"));
 
-    // Copy brief button
-    const copyBtn = page.locator('.rf-item[data-rf-item-id="RF-001"] .rf-btn-copy');
-    await copyBtn.click();
-    const copied = await page.evaluate(() => window.__copiedText);
-    assert.equal(copied, payload.items[0].brief);
-    assert.match(await copyBtn.textContent(), /已复制/);
-
     // External link attributes
-    const openLink = page.locator('.rf-item[data-rf-item-id="RF-001"] .rf-btn-open');
+    const openLink = page.locator('.rf-item[data-rf-item-id="RF-001"] .rf-open');
     assert.equal(await openLink.getAttribute("target"), "_blank");
     assert.equal(await openLink.getAttribute("rel"), "noopener noreferrer");
 

@@ -7585,6 +7585,376 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .rsi-tbl td::before { content: attr(data-k); display: inline-block; width: 76px; color: #7a736a; font-size: 12px; vertical-align: top; }
     }
 
+    /* ===== v2.18.0 插红旗 v8 与仿冒专区 / 风暴眼带框数字筛选 ===== */
+    .nj-page.rf .rf-flt-wrap.rf-v8-filter {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(92, 74, 62, .16);
+      border-radius: 0;
+      padding: 0 0 14px;
+      margin: 0 0 18px;
+    }
+    .nj-page.rf .rf-v8-group {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      column-gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+    .nj-page.rf .rf-v8-platforms { width: 100%; }
+    .nj-page.rf .rf-v8-label {
+      display: flex;
+      align-items: center;
+      width: 42px;
+      min-height: 30px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 20px;
+      letter-spacing: .06em;
+      color: #756C62;
+      white-space: nowrap;
+    }
+    .nj-page.rf .rf-v8-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    @media (min-width: 1100px) {
+      .nj-page.rf .rf-v8-fixed {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+        width: 100%;
+      }
+      .nj-page.rf .rf-v8-fixed > .rf-v8-group { flex: 0 0 auto; width: max-content; }
+      .nj-page.rf .rf-v8-fixed .rf-v8-opts { flex-wrap: nowrap; }
+      .nj-page.rf .rf-v8-divider {
+        display: block;
+        flex: 0 0 1px;
+        width: 1px;
+        height: 18px;
+        background: rgba(92, 74, 62, 0.18);
+      }
+    }
+    @media (min-width: 1100px) and (max-width: 1179px) {
+      .nj-page.rf .rf-v8-group { grid-template-columns: 28px minmax(0, 1fr); column-gap: 6px; }
+      .nj-page.rf .rf-v8-label { width: 28px; letter-spacing: 0; }
+      .nj-page.rf .rf-v8-fixed .rf-v8-opts { gap: 4px; }
+    }
+    @media (max-width: 1099px) {
+      .nj-page.rf .rf-v8-fixed { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+      .nj-page.rf .rf-v8-group { width: 100%; align-items: start; }
+      .nj-page.rf .rf-v8-divider { display: none; }
+      .nj-page.rf .rf-v8-label { align-items: flex-start; padding-top: 5px; }
+    }
+    @media (max-width: 760px) {
+      .nj-page.rf .rf-flt-wrap.rf-v8-filter { padding-bottom: 12px; margin-bottom: 14px; }
+      .nj-page.rf .rf-v8-group { grid-template-columns: 30px minmax(0, 1fr); column-gap: 6px; }
+      .nj-page.rf .rf-v8-label { width: 30px; letter-spacing: 0; }
+    }
+
+    .nj-page.rf .rf-opt.platform-filter,
+    .imp-page .seg > button,
+    .imp-page .obj > button,
+    .se-filters .time-filter,
+    .se-filters .se-opts > .se-chip[data-se-category],
+    .se-filters .se-plats > .platform-filter,
+    .cu-tabs > .cu-tab:not(.cu-more) {
+      appearance: none;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center;
+      box-sizing: border-box;
+      height: 30px !important;
+      min-height: 30px;
+      max-height: 30px;
+      margin: 0;
+      padding: 0 9px !important;
+      gap: 6px;
+      border: 1px solid rgba(92, 74, 62, 0.20) !important;
+      border-radius: 3px !important;
+      background: #FBF9F4 !important;
+      color: #44403C !important;
+      box-shadow: none !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      line-height: 1 !important;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nj-page.rf .rf-opt.platform-filter:hover,
+    .imp-page .seg > button:hover,
+    .imp-page .obj > button:hover,
+    .se-filters .time-filter:hover,
+    .se-filters .se-opts > .se-chip[data-se-category]:hover,
+    .se-filters .se-plats > .platform-filter:hover,
+    .cu-tabs > .cu-tab:not(.cu-more):hover {
+      border-color: rgba(139, 30, 30, 0.42) !important;
+      color: #8B1E1E !important;
+      background: #FBF9F4 !important;
+    }
+    .nj-page.rf .rf-opt.platform-filter.is-zero:not(.is-on),
+    .imp-page .seg > button.is-zero:not(.is-on),
+    .imp-page .pf.is-zero:not(.is-on),
+    .se-filters .time-filter.is-zero:not(.is-on),
+    .se-filters .se-opts > .se-chip[data-se-category].is-zero:not(.is-on),
+    .se-filters .se-plats > .platform-filter.is-zero:not(.is-on) {
+      color: #A39A90 !important;
+      border-color: rgba(92, 74, 62, 0.12) !important;
+      background: #FBF9F4 !important;
+    }
+    .nj-page.rf .rf-opt.platform-filter.is-on,
+    .nj-page.rf .rf-opt.platform-filter.is-on:hover,
+    .imp-page .seg > button.is-on,
+    .imp-page .obj > button.is-on,
+    .imp-page .pf.is-on,
+    .se-filters .time-filter.is-on,
+    .se-filters .se-opts > .se-chip[data-se-category].is-on,
+    .se-filters .se-plats > .platform-filter.is-on,
+    .cu-tabs > .cu-tab.active:not(.cu-more) {
+      background: #8B1E1E !important;
+      border-color: #8B1E1E !important;
+      color: #FBF6EA !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+    }
+    .cu-tabs > .cu-tab:not(.cu-more)::before,
+    .cu-tabs > .cu-tab:not(.cu-more)::after,
+    .se-filters .time-filter::before,
+    .se-filters .time-filter::after { content: none !important; display: none !important; }
+    .nj-page.rf .rf-opt.platform-filter.is-on .plat svg,
+    .imp-page .pf.is-on .plat svg,
+    .se-filters .se-plats > .platform-filter.is-on .plat svg { filter: brightness(0) invert(1); }
+    .nj-page.rf .rf-opt.platform-filter.is-on .plat svg.mark-badge,
+    .imp-page .pf.is-on .plat svg.mark-badge,
+    .se-filters .se-plats > .platform-filter.is-on .plat svg.mark-badge { filter: none; }
+
+    .nj-page.rf .rf-opt .rf-n,
+    .imp-page .seg > button > .n,
+    .imp-page .obj > button > .n,
+    .imp-page .pf > .n,
+    .se-filters .time-filter .time-filter-count,
+    .se-filters .se-opts > .se-chip[data-se-category] > .n,
+    .se-filters .se-plats > .platform-filter .platform-filter-count,
+    .cu-tabs > .cu-tab:not(.cu-more) > .cu-count {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      height: 18px !important;
+      min-width: 18px !important;
+      margin: 0 !important;
+      padding: 0 5px !important;
+      border: 1px solid rgba(92, 74, 62, 0.22) !important;
+      border-radius: 2px !important;
+      background: rgba(255, 255, 255, 0.55) !important;
+      color: #7D746C !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      line-height: 1 !important;
+      letter-spacing: 0;
+      font-variant-numeric: lining-nums tabular-nums;
+      position: static !important;
+      transform: none !important;
+    }
+    .nj-page.rf .rf-opt.is-on .rf-n,
+    .imp-page .seg > button.is-on > .n,
+    .imp-page .obj > button.is-on > .n,
+    .imp-page .pf.is-on > .n,
+    .se-filters .time-filter.is-on .time-filter-count,
+    .se-filters .se-opts > .se-chip[data-se-category].is-on > .n,
+    .se-filters .se-plats > .platform-filter.is-on .platform-filter-count,
+    .cu-tabs > .cu-tab.active:not(.cu-more) > .cu-count {
+      color: #FBF6EA !important;
+      font-weight: 600 !important;
+      border-color: rgba(251, 246, 234, 0.45) !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+    .imp-page .seg { flex-wrap: wrap; gap: 6px; }
+    .imp-page .obj { gap: 6px; }
+    .se-filters .time-filters { border-bottom: 0; align-items: center; }
+    .se-filters .time-filters-opts { align-items: center !important; flex-wrap: wrap; gap: 6px !important; }
+    .se-filters .se-opts { gap: 6px; }
+    .cu-tabs.cu-tabs-daily { align-items: center; gap: 6px; }
+    @media (max-width: 800px) {
+      .nj-page.rf .rf-opt.platform-filter,
+      .imp-page .seg > button,
+      .imp-page .obj > button,
+      .se-filters .time-filter,
+      .se-filters .se-opts > .se-chip[data-se-category],
+      .se-filters .se-plats > .platform-filter,
+      .cu-tabs > .cu-tab:not(.cu-more) { padding: 0 8px !important; }
+    }
+
+    .nj-page.rf .rf-feed { display: grid; gap: 10px; margin-top: 0; }
+    .nj-page.rf .rf-item {
+      display: grid;
+      grid-template-columns: 202px minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      background: #FCFBF7;
+      border: 1px solid rgba(65, 57, 47, .13);
+      border-left: 4px solid #B91C1C;
+      border-radius: 2px;
+      box-shadow: 0 1px 1px rgba(40, 32, 24, .025);
+      align-items: stretch;
+    }
+    .nj-page.rf .rf-item.is-no-img { grid-template-columns: minmax(0, 1fr); }
+    .nj-page.rf .rf-media { display: flex; align-items: flex-start; padding: 10px 0 10px 10px; }
+    .nj-page.rf .rf-shot {
+      position: relative;
+      display: block;
+      width: 192px;
+      height: 120px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(24, 23, 21, .10);
+      border-radius: 2px;
+      background: #EFEAE1;
+      overflow: hidden;
+      cursor: zoom-in;
+      flex: 0 0 192px;
+      aspect-ratio: 16 / 10;
+    }
+    .nj-page.rf .rf-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .22s ease;
+    }
+    .nj-page.rf .rf-shot:hover { border-color: rgba(30, 58, 95, .40); }
+    .nj-page.rf .rf-shot:hover img { transform: scale(1.02); }
+    .nj-page.rf .rf-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      padding: 10px 20px 10px 18px;
+    }
+    .nj-page.rf .rf-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 22px;
+      height: 22px;
+      margin: 0;
+      font-size: 12px;
+    }
+    .nj-page.rf .rf-rid {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 22px;
+      letter-spacing: .04em;
+      color: #45413B;
+    }
+    .nj-page.rf .rf-cat {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      padding: 0 8px;
+      background: #FBF0EE;
+      border: 1px solid rgba(140, 29, 24, .28);
+      color: #8C1D18;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+    .nj-page.rf .rf-group-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      height: 22px;
+      padding: 0 8px;
+      color: #1E3A5F;
+      background: #EDF2F8;
+      border: 1px solid rgba(30, 58, 95, 0.28);
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .nj-page.rf .rf-title {
+      margin: 0;
+      font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 28px;
+      letter-spacing: .005em;
+      color: #211E1A;
+      overflow-wrap: anywhere;
+    }
+    .nj-page.rf .rf-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #32363C;
+    }
+    .nj-page.rf .rf-line .rf-dot { display: inline-flex; margin: 0 12px; color: #ACB0B5; }
+    .nj-page.rf .rf-line .rf-tm,
+    .nj-page.rf .rf-line .plat,
+    .nj-page.rf .rf-line .plat-name {
+      margin: 0;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+    }
+    .nj-page.rf .rf-line .rf-tm { white-space: nowrap; }
+    .nj-page.rf .rf-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #8C1D18;
+      font-size: inherit;
+      font-weight: 400;
+      line-height: inherit;
+      text-decoration: none;
+    }
+    .nj-page.rf .rf-open:hover { text-decoration: underline; }
+    .nj-page.rf .rf-open svg { width: 11px; height: 11px; display: block; flex: 0 0 auto; }
+    @media (max-width: 760px) {
+      .nj-page.rf .rf-item { grid-template-columns: minmax(0, 1fr); }
+      .nj-page.rf .rf-media { padding: 10px 10px 0; }
+      .nj-page.rf .rf-shot { width: 100%; height: auto; flex-basis: auto; aspect-ratio: 16 / 10; max-height: none; }
+      .nj-page.rf .rf-main { padding: 10px; justify-content: flex-start; }
+      .nj-page.rf .rf-meta { height: auto; }
+      .nj-page.rf .rf-title { margin-top: 8px; font-size: 18px; line-height: 27px; }
+      .nj-page.rf .rf-line { margin-top: 7px; }
+      .nj-page.rf .rf-line .rf-dot { margin: 0 6px; }
+    }
   </style>
 </head>
 <body>
@@ -13575,9 +13945,17 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
     function rfFormatTime(raw) {
-      const s = String(raw || "").trim();
+      const s = String(raw || "").trim().replace(/\s*北京时间\s*$/, "");
       if (!s) return "";
-      return /北京时间/.test(s) ? s : (s + " 北京时间");
+      const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+      if (iso) {
+        return Number(iso[2]) + "月" + Number(iso[3]) + "日" + (iso[4] ? " " + String(iso[4]).padStart(2, "0") + ":" + iso[5] : "");
+      }
+      const cn = s.match(/^(?:\d{4}年)?(\d{1,2})月(\d{1,2})日(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (cn) {
+        return Number(cn[1]) + "月" + Number(cn[2]) + "日" + (cn[3] ? " " + String(cn[3]).padStart(2, "0") + ":" + cn[4] : "");
+      }
+      return s;
     }
 
     function njNormalizeData(res) {
@@ -13675,105 +14053,88 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       });
     }
 
+    function rfFilterButton(attr, value, labelHtml, count, on, zero) {
+      return '<button type="button" class="rf-opt platform-filter' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" ' + attr + '="' + esc(value) + '" aria-pressed="' + (on ? "true" : "false") + '">'
+        + labelHtml
+        + (typeof count === "number" ? '<span class="rf-n platform-filter-count">' + count + "</span>" : "")
+        + "</button>";
+    }
+
+    function rfDynamicPlatforms(items) {
+      const counts = new Map();
+      for (const it of items) {
+        const name = String(it.platform || "").trim();
+        if (!name) continue;
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      const rank = (name) => {
+        const i = RF_PLATFORMS.indexOf(name);
+        return i < 0 ? RF_PLATFORMS.length : i;
+      };
+      return [...counts.entries()].sort((a, b) => (b[1] - a[1]) || (rank(a[0]) - rank(b[0])) || a[0].localeCompare(b[0], "zh"));
+    }
+
     function rfFilterBarHtml() {
       const f = njState.filters;
       const allItems = njState.items;
       const catCounts = Object.create(null);
       RF_CATEGORIES.forEach((c) => { catCounts[c] = 0; });
-      const tacCounts = Object.create(null);
-      RF_TACTICS.forEach((t) => { tacCounts[t] = 0; });
       allItems.forEach((it) => {
         if (it.category && catCounts[it.category] != null) catCounts[it.category]++;
-        it.tactics.forEach((t) => { if (tacCounts[t] != null) tacCounts[t]++; });
       });
 
-      const catOpts = [
-        '<button type="button" class="rf-opt' + (f.category === "全部" ? " is-on" : "") + '" data-rf-cat="全部">全部<span class="rf-n">' + allItems.length + "</span></button>"
-      ].concat(RF_CATEGORIES.map((c) => {
-        return '<button type="button" class="rf-opt' + (f.category === c ? " is-on" : "") + '" data-rf-cat="' + esc(c) + '">' + esc(c) + '<span class="rf-n">' + catCounts[c] + "</span></button>";
-      })).join("");
+      const catOpts = [rfFilterButton("data-rf-cat", "全部", "全部", allItems.length, f.category === "全部", false)]
+        .concat(RF_CATEGORIES.map((c) => rfFilterButton("data-rf-cat", c, esc(c), catCounts[c], f.category === c, catCounts[c] === 0)))
+        .join("");
 
-      const platOpts = [
-        '<button type="button" class="rf-opt' + (f.platform === "全部" ? " is-on" : "") + '" data-rf-platform="全部">全部平台</button>'
-      ].concat(RF_PLATFORMS.map((p) => {
-        return '<button type="button" class="rf-opt' + (f.platform === p ? " is-on" : "") + '" data-rf-platform="' + esc(p) + '">' + platOne(p) + "</button>";
-      })).join("");
+      const platforms = rfDynamicPlatforms(allItems);
+      if (f.platform !== "全部" && !platforms.some(([name]) => name === f.platform)) f.platform = "全部";
+      const platOpts = [rfFilterButton("data-rf-platform", "全部", "全部平台", allItems.length, f.platform === "全部", false)]
+        .concat(platforms.map(([name, n]) => rfFilterButton("data-rf-platform", name, platOne(name), n, f.platform === name, false)))
+        .join("");
 
-      const grpOpts = [
-        '<button type="button" class="rf-opt' + (f.group === "全部" ? " is-on" : "") + '" data-rf-group="全部">全部</button>'
-      ].concat(NJ_GROUPS.map((g) => {
-        return '<button type="button" class="rf-opt' + (f.group === g ? " is-on" : "") + '" data-rf-group="' + esc(g) + '">' + esc(g) + "</button>";
-      })).join("");
+      const grpOpts = [rfFilterButton("data-rf-group", "全部", "全部", null, f.group === "全部", false)]
+        .concat(NJ_GROUPS.map((g) => rfFilterButton("data-rf-group", g, esc(g), null, f.group === g, false)))
+        .join("");
 
-      const tacOpts = [
-        '<button type="button" class="rf-opt rf-opt-tac' + (f.tactic === "全部" ? " is-on" : "") + '" data-rf-tactic="全部">全部</button>'
-      ].concat(RF_TACTICS.map((t) => {
-        const cnt = tacCounts[t] > 0 ? '<span class="rf-n">' + tacCounts[t] + "</span>" : "";
-        return '<button type="button" class="rf-opt rf-opt-tac' + (f.tactic === t ? " is-on" : "") + '" data-rf-tactic="' + esc(t) + '">' + esc(t) + cnt + "</button>";
-      })).join("");
-
-      return '<section class="rf-flt-wrap" aria-label="筛选条件"><div class="rf-flt">'
-        + '<div class="rf-flt-row">'
-        + '<span class="rf-flt-k">分类</span>'
-        + '<div class="rf-flt-opts" role="group" aria-label="主分类筛选">' + catOpts + "</div>"
-        + '<span class="rf-win">' + esc(njState.windowLabel) + "</span>"
+      return '<section class="rf-flt-wrap rf-v8-filter" aria-label="筛选条件">'
+        + '<div class="rf-v8-fixed">'
+        + '<div class="rf-v8-group rf-v8-categories" role="group" aria-label="分类筛选"><span class="rf-v8-label">分类</span><div class="rf-v8-opts">' + catOpts + "</div></div>"
+        + '<span class="rf-v8-divider" aria-hidden="true"></span>'
+        + '<div class="rf-v8-group rf-v8-groups" role="group" aria-label="群体筛选"><span class="rf-v8-label">群体</span><div class="rf-v8-opts">' + grpOpts + "</div></div>"
         + "</div>"
-        + '<div class="rf-flt-row">'
-        + '<div class="rf-flt-group"><span class="rf-flt-k">平台</span><div class="rf-flt-opts" role="group" aria-label="平台筛选">' + platOpts + "</div></div>"
-        + '<span class="rf-flt-sep" aria-hidden="true"></span>'
-        + '<div class="rf-flt-group"><span class="rf-flt-k">群体</span><div class="rf-flt-opts" role="group" aria-label="群体筛选">' + grpOpts + "</div></div>"
-        + "</div>"
-        + '<div class="rf-flt-row is-sub">'
-        + '<span class="rf-flt-k">手法</span>'
-        + '<div class="rf-flt-opts" role="group" aria-label="手法副标签筛选">' + tacOpts + "</div>"
-        + "</div>"
-        + "</div></section>";
+        + '<div class="rf-v8-group rf-v8-platforms" role="group" aria-label="平台筛选"><span class="rf-v8-label">平台</span><div class="rf-v8-opts">' + platOpts + "</div></div>"
+        + "</section>";
     }
 
     function rfItemHtml(it) {
       const hasImg = it.images.length > 0;
       const firstImg = hasImg ? it.images[0] : null;
       const shotHtml = hasImg
-        ? '<button type="button" class="rf-shot" data-rf-shot-id="' + esc(it.id) + '" aria-label="放大查看 ' + esc(it.id) + ' 脱敏原图">'
+        ? '<div class="rf-media"><button type="button" class="rf-shot" data-rf-shot-id="' + esc(it.id) + '" aria-label="放大查看 ' + esc(it.id) + ' 脱敏原图">'
           + '<img src="' + esc(firstImg.src) + '" alt="' + esc(firstImg.alt || (it.id + " 脱敏原图")) + '" loading="lazy" data-signed-img="redflag" data-signed-id="' + esc(it.id) + '" data-signed-index="0">'
-          + '<span class="rf-shot-zoom" aria-hidden="true">' + RF_ZOOM_SVG + "</span>"
-          + '<span class="rf-shot-cap">脱敏原图 · 点击放大</span>'
-          + "</button>"
+          + "</button></div>"
         : "";
 
-      const catCls = RF_CAT_CLASS[it.category] || "rf-cat-1";
-      const tacticsHtml = it.tactics.map((t) => '<span class="rf-tac">' + esc(t) + "</span>").join("");
-      const platHtml = it.platform ? '<span class="rf-dot" aria-hidden="true">·</span>' + platOne(it.platform) : "";
-      const grpHtml = it.group ? '<span class="rf-dot" aria-hidden="true">·</span><span class="rf-grp">' + esc(it.group) + "</span>" : "";
+      const groupHtml = it.group ? '<span class="rf-group-tag">' + esc(it.group) + "</span>" : "";
       const timeText = rfFormatTime(it.discoveredAt);
-      const timeHtml = timeText ? '<time class="rf-tm">' + esc(timeText) + "</time>" : "";
-
-      const briefHtml = it.brief
-        ? '<div class="rf-brief">'
-          + '<span class="rf-brief-k">一句话简报</span>'
-          + '<span class="rf-brief-t">' + esc(it.brief) + "</span>"
-          + '<button type="button" class="rf-btn rf-btn-copy" data-rf-copy-id="' + esc(it.id) + '">' + RF_COPY_SVG + "<span>复制简报</span></button>"
-          + "</div>"
-        : '<div class="rf-brief"></div>';
-
-      const openHtml = it.url
-        ? '<a class="rf-btn rf-btn-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><span>打开原帖</span>' + RF_OPEN_SVG + "</a>"
-        : "";
+      const parts = [];
+      if (it.platform) parts.push(platOne(it.platform));
+      if (timeText) parts.push('<time class="rf-tm">' + esc(timeText) + "</time>");
+      if (it.url) {
+        parts.push('<a class="rf-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><span>打开原帖</span>' + RF_OPEN_SVG + "</a>");
+      }
+      const lineHtml = parts.join('<span class="rf-dot" aria-hidden="true">·</span>');
 
       return '<article class="rf-item' + (hasImg ? "" : " is-no-img") + '" data-rf-item-id="' + esc(it.id) + '">'
         + shotHtml
         + '<div class="rf-main">'
-        + '<div class="rf-meta">'
-        + '<span class="rf-rid">' + esc(it.id) + "</span>"
-        + '<span class="rf-cat ' + catCls + '">' + esc(it.category) + "</span>"
-        + tacticsHtml
-        + platHtml
-        + grpHtml
-        + timeHtml
+        + '<div class="rf-meta"><span class="rf-rid">' + esc(it.id) + "</span>"
+        + '<span class="rf-cat">' + esc(it.category) + "</span>"
+        + groupHtml
         + "</div>"
         + '<h2 class="rf-title">' + esc(it.title) + "</h2>"
-        + (it.summary ? '<p class="rf-sum">' + esc(it.summary) + "</p>" : "")
-        + '<div class="rf-foot">' + briefHtml + openHtml + "</div>"
+        + (lineHtml ? '<div class="rf-line">' + lineHtml + "</div>" : "")
         + "</div>"
         + "</article>";
     }
@@ -13960,7 +14321,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
               signedId: fresh.id,
               signedIndex: imageIndex
             }));
-            window.openLightboxGallery(gallery, 0, fresh.id + " · 脱敏原图");
+            window.openLightboxGallery(gallery, 0, fresh.id);
           });
         }
         return;
@@ -21068,7 +21429,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     /* 按当前系统实际字体测量墨迹，修正计数数字与同行文字的位置。 */
     const groupSelector = ".catalog-pagination .cp-summary, .path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .cu-tabs .cu-tab, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
     const countSelector = ".path-tab-count, .time-filter-count, .platform-filter-count, .risk-filter-count, .risk-more-n, .se-chip > .n, .se-sum-n, .cu-count, .imp-page .seg button > .n, .imp-page .status-pills button > .n, .imp-page .obj button > .n, .imp-page .pf > .n";
-    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n";
+    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n, .imp-page .seg button > .n, .imp-page .obj button > .n, .imp-page .pf > .n, .cu-tabs .cu-count, .nj-page.rf .rf-n";
     const ctx = document.createElement("canvas").getContext("2d");
     if (!ctx) return;
     let scheduled = false;
