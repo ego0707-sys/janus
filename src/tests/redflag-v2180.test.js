@@ -37,10 +37,10 @@ function startStaticServer() {
 }
 
 test("v2.18.0 static: version, v8 structure, signed lightbox kept, no sample leak", () => {
-  assert.equal(read("VERSION").trim(), "2.19.0");
+  assert.equal(read("VERSION").trim(), "2.20.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
-  assert.match(built, /<span class="site-version">v2\.19\.0<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.20\.0<\/span>/);
   for (const content of [tpl, built]) {
     assert.match(content, /rf-v8-filter/);
     assert.match(content, /rf-v8-divider/);
@@ -71,11 +71,10 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     page.on("pageerror", (e) => errors.push(String(e)));
 
     await page.goto(url + "/#new-employment", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#nj-page .sg-gate");
+    await page.waitForSelector("#nj-page");
     assert.equal((await page.locator("nav.site-nav a[data-nav-new-employment]").textContent()).trim(), "插红旗");
-    assert.equal(await page.locator(".rf-item, .rf-flt-wrap").count(), 0);
+    assert.equal(await page.locator("#nj-page .sg-gate, [data-nj-login]").count(), 0);
     const guestHtml = await page.content();
-    assert.doesNotMatch(guestHtml, /\bRF-\d{3}\b/);
     assert.doesNotMatch(guestHtml, /监管指令|私密喂料台/);
 
     const shot = url + "/media/logos/douyin.svg";
@@ -88,14 +87,11 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
         { id: "RF-103", category: "摆拍引流", platform: "知乎", group: "快递员", discoveredAt: "2026-12-30 14:10", title: "样本丙标题", url: "https://www.zhihu.com/question/1", image: { tempUrl: shot } }
       ]
     };
-    await page.evaluate((p) => {
+    await page.evaluate(async (p) => {
       window.__mockRfPayload = p;
-      callFn = async (name, data) => {
-        if (name === "steadySeedsApi" && data && data.action === "newEmploymentGraph") return window.__mockRfPayload;
-        return { ok: true };
-      };
-      currentUser = { uid: "test-uid-2180", email: "tester@janus.local", anonymous: false };
-      njAuthChanged(currentUser);
+      njFetchPublicGraph = async () => window.__mockRfPayload;
+      currentUser = null;
+      await njLoad(false);
     }, payload);
     await page.waitForSelector(".rf-item");
 

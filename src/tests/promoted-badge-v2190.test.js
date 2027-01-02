@@ -65,13 +65,9 @@ async function rfLoad(page, promoted) {
   if (promoted !== undefined) items[0].promotedId = promoted;
   await page.evaluate(async (items) => {
     const payload = { ok: true, schemaVersion: "3.0", items };
-    callFn = async (name, data) => {
-      if (name === "steadySeedsApi" && data && data.action === "newEmploymentGraph") return payload;
-      return { ok: true, items: [] };
-    };
-    currentUser = { uid: "test-uid-2190", email: "tester@janus.local", anonymous: false };
-    njAuthChanged(currentUser);
-    if (typeof njLoad === "function") await njLoad(true);
+    njFetchPublicGraph = async () => payload;
+    currentUser = null;
+    await njLoad(true);
   }, items);
   await page.waitForFunction(() => document.querySelectorAll(".rf-item").length === 2, null, { timeout: 15000 });
 }
@@ -95,9 +91,8 @@ async function openModule(m, width, errors) {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(url + "/" + m.hash, { waitUntil: "domcontentloaded" });
   if (m.hash === "#new-employment") {
-    await page.waitForSelector("#nj-page .sg-gate");
-    assert.equal(await page.locator(".rf-item, [data-steady-promoted]").count(), 0);
-    assert.doesNotMatch(await page.content(), /\bRF-\d{3}\b/);
+    await page.waitForSelector("#nj-page");
+    assert.equal(await page.locator("#nj-page .sg-gate, [data-nj-login]").count(), 0);
     await rfLoad(page, undefined);
   }
   await page.waitForSelector(m.cards);

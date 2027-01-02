@@ -128,11 +128,11 @@ function fixtureV30(baseUrl) {
 }
 
 test("v2.17.0 static checks: version, permanent nav, zero leaked RF/NJ data, zero boundary strip / old graph code", () => {
-  assert.equal(read("VERSION").trim(), "2.19.0");
+  assert.equal(read("VERSION").trim(), "2.20.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
 
-  assert.match(built, /<span class="site-version">v2\.19\.0<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.20\.0<\/span>/);
   assert.match(tpl, /data-nav-new-employment/);
   assert.match(built, /data-nav-new-employment/);
 
@@ -167,26 +167,23 @@ test("v2.17.0 browser E2E: guest gate, empty & legacy fallback, 3.0 feed, 4 cate
     const pageErrors = [];
     page.on("pageerror", (e) => pageErrors.push(String(e)));
 
-    // 1. Guest mode: nav visible, clicking shows gate, zero sample data
+    // 1. Guest mode: nav visible, no login gate
     await page.goto(url + "/#new-employment", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#nj-page .sg-gate");
+    await page.waitForSelector("#nj-page");
     const navText = await page.locator("nav.site-nav a[data-nav-new-employment]").textContent();
     assert.equal(navText.trim(), "插红旗");
-    assert.equal(await page.locator(".rf-item, .rf-flt-wrap").count(), 0);
-    assert.ok(await page.locator("[data-nj-login]").isVisible());
+    assert.equal(await page.locator("#nj-page .sg-gate, [data-nj-login]").count(), 0);
+    assert.doesNotMatch(await page.locator("#nj-page").innerText(), /此栏目仅对已登录团队成员开放/);
 
     // 2. Logged-in Empty DB state (3.0 with empty items)
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       window.__copiedText = "";
       if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {}, configurable: true });
       navigator.clipboard.writeText = (txt) => { window.__copiedText = String(txt || ""); return Promise.resolve(); };
       window.__mockRfPayload = { ok: true, schemaVersion: "3.0", windowLabel: "近 7 天 · 北京时间", items: [] };
-      callFn = async (name, data) => {
-        if (name === "steadySeedsApi" && data && data.action === "newEmploymentGraph") return window.__mockRfPayload;
-        return { ok: true };
-      };
-      currentUser = { uid: "test-uid-2170", email: "tester@janus.local", anonymous: false };
-      njAuthChanged(currentUser);
+      njFetchPublicGraph = async () => window.__mockRfPayload;
+      currentUser = null;
+      await njLoad(false);
     });
     await page.waitForSelector(".rf-empty-t");
     assert.match(await page.locator(".rf-empty-t").textContent(), /近 7 天暂无简报样本/);
@@ -267,14 +264,15 @@ test("v2.17.0 browser E2E: guest gate, empty & legacy fallback, 3.0 feed, 4 cate
     }));
     assert.ok(mobileOverflow.scrollW <= mobileOverflow.clientW, "390px mobile must not overflow horizontally: " + JSON.stringify(mobileOverflow));
 
-    // Logout clears state and returns to guest gate
+    // Logout keeps the public briefing visible
     await page.evaluate(() => {
       currentUser = null;
       njLogout();
     });
-    await page.waitForSelector("#nj-page .sg-gate");
-    assert.equal(await page.locator(".rf-item").count(), 0);
-    assert.equal(await page.evaluate(() => njState.items.length), 0);
+    await page.waitForSelector(".rf-item");
+    assert.equal(await page.locator("#nj-page .sg-gate, [data-nj-login]").count(), 0);
+    assert.equal(await page.locator(".rf-item").count(), 5);
+    assert.equal(await page.evaluate(() => njState.items.length), 5);
 
     assert.deepEqual(pageErrors, [], "zero uncaught page errors");
   } finally {

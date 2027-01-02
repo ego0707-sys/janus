@@ -53,7 +53,7 @@ function signed(base, file, sign, expireSec) {
 }
 
 test("v2.17.2 static: version, shared signed-url helpers, capture error listener, no inline onerror", () => {
-  assert.equal(read("VERSION").trim(), "2.19.0");
+  assert.equal(read("VERSION").trim(), "2.20.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
   for (const [name, html] of [["src/template.html", tpl], ["index.html", built]]) {
@@ -65,7 +65,7 @@ test("v2.17.2 static: version, shared signed-url helpers, capture error listener
     assert.match(html, /图片暂时无法显示/, name);
     assert.match(html, /重新加载/, name);
     assert.doesNotMatch(html, /<img[^>]+onerror=/i, name + ": no inline onerror");
-    if (name === "index.html") assert.match(html, /<span class="site-version">v2\.19\.0<\/span>/, name);
+    if (name === "index.html") assert.match(html, /<span class="site-version">v2\.20\.0<\/span>/, name);
     else assert.match(html, /<span class="site-version">v__SITE_VERSION__<\/span>/, name);
   }
 });
@@ -280,35 +280,32 @@ test("v2.17.2 browser: signed images load, 403 heals once, repeated failure show
       await page.waitForSelector("#nj-page");
       const bad = signed(url, "/media/favicon-64.png", "expired", expired);
       const good = signed(url, "/media/favicon-64.png", "fresh", future);
-      await page.evaluate(({ bad, good }) => {
+      await page.evaluate(async ({ bad, good }) => {
         window.__rfCalls = 0;
         window.__rfGood = good;
-        callFn = async (name, data) => {
-          if (name === "steadySeedsApi" && data && data.action === "newEmploymentGraph") {
-            window.__rfCalls += 1;
-            const src = window.__rfCalls >= 2 ? window.__rfGood : bad;
-            return {
-              ok: true,
-              schemaVersion: "3.0",
-              windowLabel: "近 7 天 · 北京时间",
-              items: [{
-                id: "RF-001",
-                category: "虚假造谣",
-                tactics: [],
-                platform: "抖音",
-                group: "外卖配送员",
-                discoveredAt: "2027-01-01 09:42",
-                title: "签名图样本",
-                summary: "用于核对受控配图。",
-                brief: "签名图样本。",
-                image: { tempUrl: src, alt: "RF-001 脱敏原图" },
-              }],
-            };
-          }
-          return { ok: true, items: [] };
+        njFetchPublicGraph = async () => {
+          window.__rfCalls += 1;
+          const src = window.__rfCalls >= 2 ? window.__rfGood : bad;
+          return {
+            ok: true,
+            schemaVersion: "3.0",
+            windowLabel: "近 7 天 · 北京时间",
+            items: [{
+              id: "RF-001",
+              category: "虚假造谣",
+              tactics: [],
+              platform: "抖音",
+              group: "外卖配送员",
+              discoveredAt: "2027-01-01 09:42",
+              title: "签名图样本",
+              summary: "用于核对受控配图。",
+              brief: "签名图样本。",
+              image: { tempUrl: src, alt: "RF-001 脱敏原图" },
+            }],
+          };
         };
         currentUser = { uid: "signed-rf-user", email: "tester@janus.local", anonymous: false };
-        njAuthChanged(currentUser);
+        await njLoad(false);
       }, { bad, good });
       await page.waitForFunction(() => {
         const img = document.querySelector("img[data-signed-img='redflag']");
@@ -316,6 +313,57 @@ test("v2.17.2 browser: signed images load, 403 heals once, repeated failure show
       }, null, { timeout: 8000 });
       const rfCalls = await page.evaluate(() => window.__rfCalls);
       assert.equal(rfCalls, 2, "redflag heal refresh once, got " + rfCalls);
+      await context.close();
+    }
+
+    // 5b. 未登录访客：插红旗 403 后经公开只读接口静默恢复
+    {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await context.newPage();
+      await page.route("**/*", (route) => {
+        const reqUrl = route.request().url();
+        if (!reqUrl.startsWith(url)) return route.abort();
+        const u = new URL(reqUrl);
+        if (u.searchParams.get("sign") === "expired") return route.fulfill({ status: 403, contentType: "text/plain", body: "expired" });
+        return route.continue();
+      });
+      await page.goto(url + "/#new-employment", { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("#nj-page");
+      const bad = signed(url, "/media/favicon-64.png", "expired", expired);
+      const good = signed(url, "/media/favicon-64.png", "fresh", future);
+      await page.evaluate(({ bad, good }) => {
+        window.__rfGuestCalls = 0;
+        window.__rfGood = good;
+        currentUser = null;
+        njFetchPublicGraph = async () => {
+          window.__rfGuestCalls += 1;
+          const src = window.__rfGuestCalls >= 2 ? window.__rfGood : bad;
+          return {
+            ok: true,
+            schemaVersion: "3.0",
+            windowLabel: "近 7 天 · 北京时间",
+            items: [{
+              id: "RF-001",
+              category: "虚假造谣",
+              tactics: [],
+              platform: "抖音",
+              group: "外卖配送员",
+              discoveredAt: "2027-01-01 09:42",
+              title: "访客签名图样本",
+              image: { tempUrl: src, alt: "RF-001 脱敏原图" },
+            }],
+          };
+        };
+        return njLoad(false);
+      }, { bad, good });
+      await page.waitForFunction(() => {
+        const img = document.querySelector("img[data-signed-img='redflag']");
+        return img && img.complete && img.naturalWidth > 0 && (img.getAttribute("src") || "").includes("sign=fresh");
+      }, null, { timeout: 8000 });
+      assert.equal(await page.evaluate(() => !currentUser), true);
+      assert.equal(await page.locator("#nj-page .sg-gate").count(), 0);
+      const rfGuestCalls = await page.evaluate(() => window.__rfGuestCalls);
+      assert.equal(rfGuestCalls, 2, "guest redflag heal refresh once, got " + rfGuestCalls);
       await context.close();
     }
 

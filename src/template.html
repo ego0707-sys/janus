@@ -8744,7 +8744,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (module === MOD_STORM) {
         if (!/^#storm-eye\/?$/.test(location.hash || "")) return false;
       } else if (module === MOD_REDFLAG) {
-        if (!isNewEmpLoggedIn()) return false;
+        if (!newEmpPath()) return false;
       } else if (module !== catalogPath) return false;
       let rows;
       if (module === MOD_STEADY) {
@@ -9170,7 +9170,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         loadedAt = signedImageState.steadyLoadedAt;
         urls = signedUrlsOfSteady();
       } else if (scope === "redflag") {
-        if (njState.phase !== "ready" || !isNewEmpLoggedIn()) return false;
+        if (njState.phase !== "ready") return false;
         loadedAt = signedImageState.redflagLoadedAt;
         urls = signedUrlsOfRedflag();
       } else if (scope === "rsi") {
@@ -9370,10 +9370,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
     async function refreshRedflagSigned() {
-      if (!isNewEmpLoggedIn()) return false;
-      const uid = String(currentUser.uid || "");
-      const res = await callFn("steadySeedsApi", { action: "newEmploymentGraph" });
-      if (!currentUser || String(currentUser.uid || "") !== uid) return false;
+      if (njState.phase !== "ready") return false;
+      const gen = njState.generation;
+      const res = await njFetchPublicGraph();
+      if (gen !== njState.generation) return false;
       if (!res || res.ok !== true) return false;
       const norm = njNormalizeData(res);
       njState.schemaVersion = norm.schemaVersion;
@@ -14080,8 +14080,19 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       errorMsg: ""
     };
 
-    function isNewEmpLoggedIn() {
-      return !!(typeof currentUser !== "undefined" && currentUser && !currentUser.anonymous && !njState.unauthorized);
+    const NJ_PUBLIC_GRAPH_URL = "https://janus-d7gifeeqt48ea7361-1545126340.ap-shanghai.app.tcloudbase.com/steadySeedsApi?action=newEmploymentGraph";
+
+    async function njFetchPublicGraph() {
+      const res = await fetch(NJ_PUBLIC_GRAPH_URL, { method: "GET", credentials: "omit", cache: "no-store" });
+      if (!res || !res.ok) throw new Error("public_http_" + (res ? res.status : "failed"));
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (err) {
+        throw new Error("public_bad_json");
+      }
+      if (!data || data.ok !== true) throw new Error((data && data.error) || "load_failed");
+      return data;
     }
 
     function newEmpPath() {
@@ -14135,9 +14146,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function njLogout() {
       try { sessionStorage.removeItem(NJ_RETURN_KEY); } catch (err) {}
-      njReset(true);
       syncNewEmpNav();
-      if (newEmpPath()) render();
+      if (newEmpPath()) njRender();
     }
 
     function njRememberLogin() {
@@ -14154,33 +14164,25 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function njAuthChanged(user) {
       njAuthResolved = true;
-      if (!user || user.anonymous) {
-        njReset(false);
-        syncNewEmpNav();
-        if (newEmpPath()) render();
-        return;
-      }
-      if (njState.uid && njState.uid !== user.uid) njReset(false);
-      njState.unauthorized = false;
       let restored = "";
       try {
         restored = sessionStorage.getItem(NJ_RETURN_KEY) || "";
         sessionStorage.removeItem(NJ_RETURN_KEY);
       } catch (err) {}
-      if (restored && (!location.hash || location.hash === "#") &&
+      if (user && !user.anonymous && restored && (!location.hash || location.hash === "#") &&
           (restored === "#new-employment" || restored.startsWith("#new-employment/"))) {
         history.replaceState(history.state, "", location.pathname + location.search + restored);
         render();
         return;
       }
       syncNewEmpNav();
-      if (newEmpPath()) {
-        if (njState.phase !== "ready" && njState.phase !== "loading") njLoad(false);
-        else {
-          njRender();
-          if (njState.phase === "ready") maybeRefreshSignedScope("redflag");
-        }
+      if (!newEmpPath()) return;
+      if (njState.phase === "idle") {
+        njLoad(false);
+        return;
       }
+      njRender();
+      if (njState.phase === "ready") maybeRefreshSignedScope("redflag");
     }
 
     function rfNormalizeImages(raw) {
@@ -14263,10 +14265,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
     async function njLoad(silent) {
-      if (!isNewEmpLoggedIn()) return;
-      const uid = String(currentUser.uid || "");
-      if (!uid) return;
-      njState.uid = uid;
       const gen = ++njState.generation;
       if (!silent) {
         njState.phase = "loading";
@@ -14274,8 +14272,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         njRender();
       }
       try {
-        const res = await callFn("steadySeedsApi", { action: "newEmploymentGraph" });
-        if (gen !== njState.generation || !currentUser || String(currentUser.uid || "") !== uid) return;
+        const res = await njFetchPublicGraph();
+        if (gen !== njState.generation) return;
         if (!res || res.ok !== true) throw new Error((res && res.error) || "load_failed");
         const norm = njNormalizeData(res);
         njState.schemaVersion = norm.schemaVersion;
@@ -14288,13 +14286,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         if (newEmpPath()) njRender();
         else maybeRefreshSignedScope("redflag");
       } catch (err) {
-        if (gen !== njState.generation || !currentUser || String(currentUser.uid || "") !== uid) return;
-        if (isUnauthorizedErr(err)) {
-          njReset(true);
-          syncNewEmpNav();
-          if (newEmpPath()) render();
-          return;
-        }
+        if (gen !== njState.generation) return;
         njState.phase = "error";
         njState.errorMsg = "数据加载失败，请稍后重试。";
         if (newEmpPath()) njRender();
@@ -14406,7 +14398,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     function rfBodyHtml() {
       if (njState.phase === "loading" || njState.phase === "idle") {
-        return '<div class="rf-empty"><div class="rf-empty-t">正在加载受控简报</div><div class="rf-empty-s">正在同步近 7 天样本数据，请稍候。</div></div>';
+        return '<div class="rf-empty"><div class="rf-empty-t">正在加载简报</div><div class="rf-empty-s">正在同步近 7 天样本数据，请稍候。</div></div>';
       }
       if (njState.phase === "error") {
         return '<div class="rf-empty"><div class="rf-empty-t">加载失败</div><div class="rf-empty-s">' + esc(njState.errorMsg || "请稍后重试。") + '</div><button type="button" class="rf-retry" data-rf-retry>重新加载</button></div>';
@@ -14476,22 +14468,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         + "</div></header>"
         + siteNavHtml("new-employment");
 
-      if (!isNewEmpLoggedIn()) {
-        const gateHtml = '<div class="sg-gate">'
-          + '<div class="sg-gate-rule"></div>'
-          + '<div class="sg-gate-seal" aria-hidden="true"><span class="sg-stamp-cn">插红旗</span><i class="sg-stamp-rule"></i><span class="sg-stamp-en">RED FLAG</span></div>'
-          + '<h2 class="sg-gate-title">插红旗</h2>'
-          + '<p class="sg-gate-copy">此栏目仅对已登录团队成员开放</p>'
-          + '<button type="button" class="sg-gate-btn" data-nj-login>' + STEADY_GOOGLE_SVG + '使用 Google 登录</button>'
-          + '<p class="sg-gate-note">登录后自动返回本栏目</p>'
-          + '<div class="sg-gate-rule"></div>'
-          + "</div>";
-        app.innerHTML = chrome + '<main class="nj-page rf" id="nj-page" aria-label="插红旗"><section class="sg-panel is-guest">' + gateHtml + "</section></main>";
-        syncNewEmpNav();
-        syncOverlays();
-        return;
-      }
-
       app.innerHTML = chrome + '<main class="nj-page rf" id="nj-page" aria-label="插红旗">' + rfBodyHtml() + "</main>";
       syncNewEmpNav();
       syncOverlays();
@@ -14513,14 +14489,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
       const page = document.getElementById("nj-page");
       if (!page || !page.contains(ev.target)) return;
-
-      const loginBtn = ev.target.closest("[data-nj-login]");
-      if (loginBtn) {
-        njRememberLogin();
-        if (typeof signInWithGoogle === "function") signInWithGoogle();
-        return;
-      }
-      if (!isNewEmpLoggedIn()) return;
 
       const catBtn = ev.target.closest("[data-rf-cat]");
       if (catBtn) {

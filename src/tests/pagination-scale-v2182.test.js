@@ -37,7 +37,7 @@ function startStaticServer() {
 }
 
 test("v2.18.2 static: version and per-module page sizes", () => {
-  assert.equal(read("VERSION").trim(), "2.19.0");
+  assert.equal(read("VERSION").trim(), "2.20.0");
   const tpl = read("src/template.html");
   assert.match(tpl, /return module === MOD_REDFLAG \? 15 : CATALOG_PAGE_SIZE;/);
   assert.match(tpl, /const CATALOG_PAGE_SIZE = 20;/);
@@ -75,13 +75,9 @@ function rfItems(n, shot) {
 async function loginRedflag(page, payload) {
   await page.evaluate(async (p) => {
     window.__mockRfPayload = p;
-    callFn = async (name, data) => {
-      if (name === "steadySeedsApi" && data && data.action === "newEmploymentGraph") return window.__mockRfPayload;
-      return { ok: true, items: [] };
-    };
-    currentUser = { uid: "test-uid-2182", email: "tester@janus.local", anonymous: false };
-    njAuthChanged(currentUser);
-    if (typeof njLoad === "function") await njLoad(true);
+    njFetchPublicGraph = async () => window.__mockRfPayload;
+    currentUser = null;
+    await njLoad(true);
   }, payload);
   await page.waitForFunction((n) => document.querySelectorAll(".rf-item").length === Math.min(n, 15) || (n <= 15 && document.querySelectorAll(".rf-item").length === n), payload.items.length, { timeout: 15000 });
 }
@@ -96,10 +92,8 @@ test("v2.18.2 browser: scheme 2, storm and redflag pagination, silent refresh ke
     const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(url + "/#new-employment", { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#nj-page .sg-gate");
-    assert.equal(await page.locator(".catalog-pagination, .rf-item").count(), 0);
-    const guest = await page.content();
-    assert.doesNotMatch(guest, /\bRF-\d{3}\b/);
+    await page.waitForSelector("#nj-page");
+    assert.equal(await page.locator("#nj-page .sg-gate, [data-nj-login]").count(), 0);
 
     const shot = url + "/media/logos/douyin.svg";
     await loginRedflag(page, { ok: true, schemaVersion: "3.0", items: rfItems(5, shot) });
