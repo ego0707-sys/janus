@@ -128,11 +128,11 @@ function fixtureV30(baseUrl) {
 }
 
 test("v2.17.0 static checks: version, permanent nav, zero leaked RF/NJ data, zero boundary strip / old graph code", () => {
-  assert.equal(read("VERSION").trim(), "2.18.2");
+  assert.equal(read("VERSION").trim(), "2.19.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
 
-  assert.match(built, /<span class="site-version">v2\.18\.2<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.19\.0<\/span>/);
   assert.match(tpl, /data-nav-new-employment/);
   assert.match(built, /data-nav-new-employment/);
 

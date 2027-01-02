@@ -37,10 +37,10 @@ function startStaticServer() {
 }
 
 test("v2.18.0 static: version, v8 structure, signed lightbox kept, no sample leak", () => {
-  assert.equal(read("VERSION").trim(), "2.18.2");
+  assert.equal(read("VERSION").trim(), "2.19.0");
   const tpl = read("src/template.html");
   const built = read("index.html");
-  assert.match(built, /<span class="site-version">v2\.18\.2<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.19\.0<\/span>/);
   for (const content of [tpl, built]) {
     assert.match(content, /rf-v8-filter/);
     assert.match(content, /rf-v8-divider/);

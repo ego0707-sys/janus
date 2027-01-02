@@ -8073,6 +8073,89 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     @media (max-width: 560px) {
       #app main.cu-main .nv2 .nv-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    /* 专项卡片：已进主库跳转徽标 */
+    .nj-page.rf .rf-meta > a.sg-badge,
+    .wb .a-row[data-se-open] > .r > a.sg-badge,
+    .imp-page .ledger-row .col-state > a.sg-badge {
+      display: inline-block;
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      font-weight: 400;
+      line-height: 1.47;
+      text-decoration: none;
+    }
+    .nj-page.rf .rf-meta:has(> a.sg-badge) {
+      height: auto;
+      min-height: 26px;
+      justify-content: flex-start;
+    }
+    .nj-page.rf .rf-meta > a.sg-badge { margin-left: auto; }
+    .wb .a-row[data-se-open] > .r:has(> a.sg-badge) {
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .wb .a-row[data-se-open] > .r > a.sg-badge { align-self: flex-end; }
+
+    @media (min-width: 1181px) {
+      .imp-page .ledger:has(.col-state > a.sg-badge) .ledger-head,
+      .imp-page .ledger:has(.col-state > a.sg-badge) .ledger-row {
+        grid-template-columns: 118px 276px minmax(180px, 1fr) 168px 148px;
+      }
+    }
+    @media (min-width: 861px) and (max-width: 1180px) {
+      .imp-page .ledger:has(.col-state > a.sg-badge) .ledger-head,
+      .imp-page .ledger:has(.col-state > a.sg-badge) .ledger-row {
+        grid-template-columns: 104px 256px minmax(160px, 1fr) 156px 148px;
+      }
+    }
+    @media (min-width: 861px) {
+      .imp-page .ledger-row .col-state:has(> a.sg-badge) {
+        align-self: stretch;
+        justify-content: flex-start;
+        align-items: flex-start;
+      }
+    }
+    .imp-page .ledger-row .col-state > a.sg-badge { margin-bottom: 2px; }
+
+    @media (max-width: 800px) {
+      .wb .a-row[data-se-open]:has(> .r > a.sg-badge) { position: relative; }
+      .wb .a-row[data-se-open]:has(> .r > a.sg-badge) > .l {
+        min-height: 26px;
+        padding-right: 154px;
+        flex-wrap: wrap;
+      }
+      .wb .a-row[data-se-open] > .r > a.sg-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+      }
+    }
+    @media (max-width: 860px) {
+      .imp-page .ledger-row:has(.col-state > a.sg-badge) {
+        padding-top: 46px;
+        position: relative;
+      }
+      .imp-page .ledger-row .col-state > a.sg-badge {
+        position: absolute;
+        top: 12px;
+        right: 18px;
+        margin: 0;
+      }
+    }
+    @media (max-width: 640px) {
+      .imp-page .ledger-row:has(.col-state > a.sg-badge) { padding-top: 12px; }
+      .imp-page .ledger-row:has(.col-state > a.sg-badge) > .col-id {
+        justify-content: flex-start;
+        align-items: center;
+        min-height: 26px;
+        padding-right: 154px;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .imp-page .ledger-row .col-state > a.sg-badge { right: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -9772,10 +9855,36 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       return null;
     }
 
+    function promotedBadgeHtml(promotedId) {
+      const pid = promotedId == null ? "" : String(promotedId).trim().toUpperCase();
+      if (!pid) return "";
+      const prefix = /^IR-\d+$/.test(pid) ? "已进主库" : (/^OS-\d+$/.test(pid) ? "已进境外" : "");
+      if (!prefix) return "";
+      return '<a class="sg-badge" href="#' + encodeURIComponent(pid) + '" data-steady-promoted="' + esc(pid) + '">' + prefix + ' · <b>' + esc(pid) + '</b> <span aria-hidden="true">→</span></a>';
+    }
+
     function steadyPromotedHtml(item) {
       const resolved = resolveSteadyPromoted(item);
-      if (!resolved) return "";
-      return '<a class="sg-badge" href="#' + encodeURIComponent(resolved.id) + '" data-steady-promoted="' + esc(resolved.id) + '">' + resolved.prefix + ' · <b>' + esc(resolved.id) + '</b> <span aria-hidden="true">→</span></a>';
+      return resolved ? promotedBadgeHtml(resolved.id) : "";
+    }
+
+    function handlePromotedClick(e) {
+      const prom = e.target && e.target.closest ? e.target.closest("[data-steady-promoted]") : null;
+      if (!prom) return false;
+      e.stopPropagation();
+      e.preventDefault();
+      const pid = prom.getAttribute("data-steady-promoted") || "";
+      const clue = typeof findClue === "function" ? findClue(pid) : null;
+      if (clue) {
+        openClue(clue.id);
+      } else {
+        showSteadyToast("对应条目（" + pid + "）暂未在当前目录中");
+      }
+      return true;
+    }
+
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("click", handlePromotedClick, true);
     }
 
     function steadyPlatformText(item) {
@@ -10212,18 +10321,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         }
         return true;
       }
-      const prom = e.target.closest("[data-steady-promoted]");
-      if (prom) {
-        e.preventDefault();
-        const pid = prom.getAttribute("data-steady-promoted") || "";
-        const clue = typeof findClue === "function" ? findClue(pid) : null;
-        if (clue) {
-          openClue(clue.id);
-        } else {
-          showSteadyToast("对应条目（" + pid + "）暂未在当前目录中");
-        }
-        return true;
-      }
+      if (handlePromotedClick(e)) return true;
       return false;
     }
 
@@ -11409,6 +11507,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
     function impRowHtml(a) {
+      const promoted = a.promotedId ? promotedBadgeHtml(a.promotedId) : "";
       const ev = (a.evidences || [])[0] || {};
       const n = (a.evidences || []).length;
       return `
@@ -11429,7 +11528,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           <div class="ev-thumb">${ev.image ? '<img src="' + esc(ev.image) + '" alt="' + esc(impNick(a)) + ' 的' + esc(impEvidenceShotLabel(a.platform)) + '" loading="lazy" data-imp-shot="' + esc(ev.image) + '" title="点击查看大图" />' : ""}<span class="ev-count">${n} 条证据</span></div>
         </div>
         <div class="col-state">
-          ${impStatusBadge(a, "state")}
+          ${promoted ? promoted + "\n          " : ""}${impStatusBadge(a, "state")}
           <a class="open-link" href="#impersonation/${esc(a.id)}">查看详情</a>
         </div>
       </article>`;
@@ -12709,6 +12808,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       }
       const p = catalogPageSlice(MOD_STORM, rows, JSON.stringify(seFilter));
       const html = p.items.map((d) => {
+        const promoted = d.promotedId ? promotedBadgeHtml(d.promotedId) : "";
         return '<article class="a-row" data-se-open="' + esc(d.id) + '">' +
           '<div class="l"><span class="wid">' + esc(d.id) + "</span>" + seStageBadge(d) + "</div>" +
           '<div class="m">' +
@@ -12716,7 +12816,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             '<div class="tags"><span class="risk-badge gtg">' + esc(d.category) + "</span>" + sePathTag(d) + "</div>" +
             '<p class="j">' + decorateText(seLeadText(d)) + "</p>" +
           "</div>" +
-          '<div class="r"><div class="pcaps">' + sePlatformCaps(d.platforms) + '</div></div>' +
+          '<div class="r">' + promoted + '<div class="pcaps">' + sePlatformCaps(d.platforms) + '</div></div>' +
         "</article>";
       }).join("");
       return '<section class="a-ledger">' + html + "</section>" + catalogPaginationHtml(MOD_STORM, p);
@@ -14147,7 +14247,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             summary: String(it.summary || "").trim(),
             brief: String(it.brief || "").trim(),
             url: njSafeUrl(it.url || it.sourceUrl),
-            images: rfNormalizeImages(it)
+            images: rfNormalizeImages(it),
+            ...(it.promotedId != null && String(it.promotedId).trim() ? { promotedId: it.promotedId } : {})
           };
         })
         .filter((it) => it.category);
@@ -14269,6 +14370,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
 
     function rfItemHtml(it) {
+      const promoted = it.promotedId ? promotedBadgeHtml(it.promotedId) : "";
       const hasImg = it.images.length > 0;
       const firstImg = hasImg ? it.images[0] : null;
       const shotHtml = hasImg
@@ -14294,6 +14396,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         + '<div class="rf-meta"><span class="rf-rid">' + esc(it.id) + "</span>"
         + '<span class="rf-cat">' + esc(it.category) + "</span>"
         + groupHtml
+        + promoted
         + "</div>"
         + '<h2 class="rf-title">' + esc(it.title) + "</h2>"
         + (lineHtml ? '<div class="rf-line">' + lineHtml + "</div>" : "")

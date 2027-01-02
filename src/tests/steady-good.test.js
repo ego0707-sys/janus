@@ -107,7 +107,7 @@ test("v2.4.1 removes 已进正式库 and never renders legacy DOM-/RAD- prefixes
   const normMatch = tpl.match(/function steadyNormTitle\(s\) \{[\s\S]*?\n    \}/);
   const matchFn = tpl.match(/function steadyMatchActiveClueByTitle\(title\) \{[\s\S]*?\n    \}/);
   const resolveMatch = tpl.match(/function resolveSteadyPromoted\(item\) \{[\s\S]*?\n    \}/);
-  const htmlMatch = tpl.match(/function steadyPromotedHtml\(item\) \{[\s\S]*?\n    \}/);
+  const htmlMatch = tpl.match(/function promotedBadgeHtml\(promotedId\) \{[\s\S]*?function steadyPromotedHtml\(item\) \{[\s\S]*?\n    \}/);
   assert.ok(normMatch && matchFn && resolveMatch && htmlMatch, "promoted helpers exist in template");
 
   const ctx = {

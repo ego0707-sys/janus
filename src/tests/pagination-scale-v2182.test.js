@@ -37,7 +37,7 @@ function startStaticServer() {
 }
 
 test("v2.18.2 static: version and per-module page sizes", () => {
-  assert.equal(read("VERSION").trim(), "2.18.2");
+  assert.equal(read("VERSION").trim(), "2.19.0");
   const tpl = read("src/template.html");
   assert.match(tpl, /return module === MOD_REDFLAG \? 15 : CATALOG_PAGE_SIZE;/);
   assert.match(tpl, /const CATALOG_PAGE_SIZE = 20;/);
