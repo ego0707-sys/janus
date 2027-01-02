@@ -53,7 +53,7 @@ function signed(base, file, sign, expireSec) {
 }
 
 test("v2.17.2 static: version, shared signed-url helpers, capture error listener, no inline onerror", () => {
-  assert.equal(read("VERSION").trim(), "2.18.0");
+  assert.equal(read("VERSION").trim(), "2.18.1");
   const tpl = read("src/template.html");
   const built = read("index.html");
   for (const [name, html] of [["src/template.html", tpl], ["index.html", built]]) {
@@ -65,7 +65,7 @@ test("v2.17.2 static: version, shared signed-url helpers, capture error listener
     assert.match(html, /图片暂时无法显示/, name);
     assert.match(html, /重新加载/, name);
     assert.doesNotMatch(html, /<img[^>]+onerror=/i, name + ": no inline onerror");
-    if (name === "index.html") assert.match(html, /<span class="site-version">v2\.18\.0<\/span>/, name);
+    if (name === "index.html") assert.match(html, /<span class="site-version">v2\.18\.1<\/span>/, name);
     else assert.match(html, /<span class="site-version">v__SITE_VERSION__<\/span>/, name);
   }
 });

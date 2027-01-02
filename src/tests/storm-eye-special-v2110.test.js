@@ -384,7 +384,7 @@ test("v2.11.1 storm-eye special: authentication, rendering, filters and navigati
           assert.deepEqual(await page.locator(".nv-stat").allInnerTexts().then(a => a.map(x => x.replace(/\s+/g, " "))), ["专项事件 0", "防网暴清单 24"]);
           assert.equal(await page.locator(".nv-events").innerText().then(x => x.includes("暂无专项预警事件")), true);
           assert.deepEqual(await page.locator(".nv-head [role=columnheader]").allTextContents(), ["运动员", "项目", "关注依据"]);
-          assert.deepEqual(await page.locator("[data-cu-level]").allTextContents(), ["全部", "重点关注", "其余选手", "仅看异常"]);
+          assert.deepEqual(await page.locator("[data-cu-level]").allTextContents(), ["全部24", "重点关注9", "其余选手15", "仅看异常0"]);
           assert.equal(await page.locator('[data-cu-filter="sport"] option').first().textContent(), "全部项目");
           assert.equal(await page.locator('[data-cu-group="focus"] > .nv-grouph').innerText(), "重点关注（9）");
           assert.equal(await page.locator('[data-cu-group="other"] strong').innerText(), "其余选手（15）");
@@ -630,13 +630,50 @@ test("v2.11.1 storm-eye special: authentication, rendering, filters and navigati
 
         await daily(page);
         await mode(page, "error");
-        await page.evaluate(() => { cu.phase = "idle"; });
+        const beforeError = (await calls(page)).length;
+        await page.evaluate(() => {
+          cu.phase = "idle";
+          window.__specialHashChanged = new Promise((resolve) => {
+            window.addEventListener("hashchange", () => resolve(), { once: true });
+          });
+        });
         await special(page);
         await page.locator("[data-cu-retry]").waitFor();
+        const retryNode = await page.locator("[data-cu-retry]").elementHandle();
         await mode(page, "unauthorized");
+        await page.evaluate(async () => {
+          await window.__specialHashChanged;
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+        assert.equal((await calls(page)).length, beforeError + 1, "opening the special page loads it only once");
+        assert.equal(await retryNode.evaluate((node) => node.isConnected), true, "navigation events preserve the retry button");
+        assert.equal(await page.evaluate(() => cu.phase), "error");
+        await retryNode.dispose();
         await page.locator("[data-cu-retry]").click();
+        assert.equal((await calls(page)).length, beforeError + 2, "retry loads the special page again");
         await page.waitForSelector(".cu-gate");
         assert.equal(await page.locator("[data-cu-entry], [data-cu-card]").count(), 0);
+
+        // Browser history must still switch views and standalone hashchange must render.
+        await mode(page, "error");
+        await page.goBack();
+        await page.waitForSelector("#se-results");
+        assert.equal(await page.evaluate(() => location.hash), "#storm-eye");
+        await page.goForward();
+        await page.waitForSelector("main.cu-main");
+        assert.equal(await page.evaluate(() => location.hash), "#storm-eye/special");
+
+        await page.evaluate(() => {
+          cu.phase = "idle";
+          history.replaceState(history.state, "", "#storm-eye");
+          window.dispatchEvent(new HashChangeEvent("hashchange", { newURL: location.href }));
+        });
+        await page.waitForSelector("#se-results");
+        await page.evaluate(() => {
+          history.replaceState(history.state, "", "#storm-eye/special");
+          window.dispatchEvent(new HashChangeEvent("hashchange", { newURL: location.href }));
+        });
+        await page.waitForSelector("main.cu-main .cu-gate, main.cu-main [data-cu-retry]");
 
         await page.evaluate(async () => { await logout(); });
         await mode(page, "pending");

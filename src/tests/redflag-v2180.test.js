@@ -37,10 +37,10 @@ function startStaticServer() {
 }
 
 test("v2.18.0 static: version, v8 structure, signed lightbox kept, no sample leak", () => {
-  assert.equal(read("VERSION").trim(), "2.18.0");
+  assert.equal(read("VERSION").trim(), "2.18.1");
   const tpl = read("src/template.html");
   const built = read("index.html");
-  assert.match(built, /<span class="site-version">v2\.18\.0<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.18\.1<\/span>/);
   for (const content of [tpl, built]) {
     assert.match(content, /rf-v8-filter/);
     assert.match(content, /rf-v8-divider/);
@@ -146,7 +146,60 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     assert.equal(time, "1月1日 09:42");
     assert.doesNotMatch(await card.locator(".rf-line").textContent(), /北京时间|发现于|2027/);
     const shotBox = await card.locator(".rf-shot").boundingBox();
-    assert.ok(Math.abs(shotBox.width - 192) < 1.5 && Math.abs(shotBox.height - 120) < 1.5, JSON.stringify(shotBox));
+    assert.ok(Math.abs(shotBox.width - 360) < 1.5 && Math.abs(shotBox.height - 215) < 1.5, JSON.stringify(shotBox));
+    assert.equal(await card.locator(".rf-rid").evaluate((el) => getComputedStyle(el).color), "rgb(139, 30, 30)");
+    assert.ok(await page.locator("[data-rf-group]").count() > 0);
+    assert.deepEqual(await page.locator("[data-rf-group]").evaluateAll((els) => els.filter((el) => !/^\d+$/.test(el.querySelector(".rf-n")?.textContent || "")).length), 0);
+
+    const cardB = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".rf-item")];
+      return {
+        cards: cards.map((c) => {
+          const r = c.getBoundingClientRect();
+          const shot = c.querySelector(".rf-shot").getBoundingClientRect();
+          const main = c.querySelector(".rf-main");
+          const m = main.getBoundingClientRect();
+          const link = c.querySelector(".rf-open").getBoundingClientRect();
+          const id = c.querySelector(".rf-rid");
+          return {
+            left: r.left, top: r.top, bottom: r.bottom, height: r.height,
+            horizontal: shot.right <= m.left + 1,
+            idColor: getComputedStyle(id).color,
+            linkGap: Math.abs(m.right - parseFloat(getComputedStyle(main).paddingRight) - link.right)
+          };
+        }),
+        groups: Object.fromEntries([...document.querySelectorAll("[data-rf-group]")].map((b) => {
+          const n = b.querySelector(".rf-n");
+          return [b.getAttribute("data-rf-group"), n ? {
+            value: Number(n.textContent),
+            text: n.textContent.trim(),
+            border: getComputedStyle(n).borderTopWidth,
+            height: getComputedStyle(n).height
+          } : null];
+        }))
+      };
+    });
+    assert.equal(cardB.cards.length, 3);
+    cardB.cards.forEach((c, i) => {
+      assert.ok(c.horizontal, "方案 B 图片在左、文字在右");
+      assert.ok(Math.abs(c.height - 245) < 2, "方案 B 卡片高度: " + c.height);
+      assert.equal(c.idColor, "rgb(139, 30, 30)");
+      assert.ok(c.linkGap <= 1, "打开原帖靠右");
+      if (i > 0) {
+        assert.ok(Math.abs(c.left - cardB.cards[0].left) < 1);
+        assert.ok(c.top >= cardB.cards[i - 1].bottom, "方案 B 单列排列");
+      }
+    });
+    const expectedGroups = { "全部": 3, "外卖配送员": 1, "货车司机": 1, "快递员": 1 };
+    for (const [name, value] of Object.entries(expectedGroups)) {
+      assert.ok(cardB.groups[name], name);
+      assert.equal(cardB.groups[name].value, value, name);
+    }
+    for (const [name, count] of Object.entries(cardB.groups)) {
+      assert.ok(count && /^\d+$/.test(count.text), "群体计数: " + name);
+      assert.equal(count.border, "1px", name);
+      assert.equal(count.height, "18px", name);
+    }
 
     await page.click('[data-rf-cat="虚假造谣"]');
     assert.equal(await page.locator(".rf-item").count(), 1);
@@ -159,10 +212,41 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     await page.click('[data-rf-platform="全部"]');
     assert.equal(await page.locator(".rf-item").count(), 3);
 
+    await page.evaluate(() => {
+      const open = window.openLightboxGallery;
+      const prepare = window.prepareSignedLightbox;
+      window.__galleryCalls = [];
+      window.__signedScopes = [];
+      window.openLightboxGallery = function (...args) {
+        window.__galleryCalls.push(JSON.parse(JSON.stringify(args)));
+        return open.apply(this, args);
+      };
+      window.prepareSignedLightbox = function (...args) {
+        window.__signedScopes.push(args[0]);
+        return prepare.apply(this, args);
+      };
+    });
     await page.click('.rf-item[data-rf-item-id="RF-101"] .rf-shot');
     await page.waitForSelector("#lightbox.show");
     assert.equal((await page.locator("#lightbox .lb-id").textContent()).trim(), "RF-101");
     assert.equal(await page.locator("#lightbox [data-lb-zoom]").count() > 0, true);
+    assert.equal(await page.locator("#lightbox .lb-caption:visible").count(), 0);
+    const galleryState = await page.evaluate(() => ({
+      calls: window.__galleryCalls,
+      scopes: window.__signedScopes,
+      captionCount: document.querySelectorAll("#lightbox .lb-caption").length
+    }));
+    assert.equal(galleryState.calls.length, 1);
+    const [galleryItems, , galleryId] = galleryState.calls[0];
+    assert.equal(galleryId, "RF-101");
+    assert.ok(galleryItems.length > 0);
+    for (const image of galleryItems) {
+      assert.equal(Object.prototype.hasOwnProperty.call(image, "caption"), false);
+      assert.equal(image.signedScope, "redflag");
+      assert.equal(image.signedId, "RF-101");
+    }
+    assert.deepEqual(galleryState.scopes, ["redflag"]);
+    assert.equal(galleryState.captionCount, 0);
     await page.keyboard.press("Escape");
 
     await page.goto(url + "/#impersonation", { waitUntil: "domcontentloaded" });
@@ -177,6 +261,47 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     assert.equal(imp.r, "3px");
     assert.equal(imp.nb, "1px");
     assert.equal(imp.nh, "18px");
+
+    const impCounts = await page.evaluate(() => {
+      const inspect = (selector, expected) => {
+        const buttons = [...document.querySelectorAll(selector)];
+        return buttons.map((b) => {
+          const n = b.querySelector(":scope > .n");
+          const cs = getComputedStyle(b);
+          const ns = n ? getComputedStyle(n) : null;
+          return {
+            label: b.innerText.replace(/\s+/g, " ").trim(),
+            value: n ? n.textContent.trim() : null,
+            expected: String(expected(b)),
+            height: cs.height,
+            radius: cs.borderRadius,
+            badgeBorder: ns ? ns.borderTopWidth : null,
+            badgeHeight: ns ? ns.height : null,
+            selected: b.getAttribute("aria-pressed") === "true",
+            background: cs.backgroundColor
+          };
+        });
+      };
+      return {
+        status: inspect(".imp-page [data-imp-status]", (b) => {
+          const k = b.getAttribute("data-imp-status");
+          return k === "all" ? IMPERSONATION.length : IMPERSONATION.filter((a) => a.status === k).length;
+        }),
+        platform: inspect('.imp-page [data-imp-platform="all"]', () => IMPERSONATION.length),
+        target: inspect('.imp-page [data-imp-target="all"]', () => IMPERSONATION.length)
+      };
+    });
+    assert.equal(impCounts.status.length, 5);
+    assert.equal(impCounts.platform.length, 1);
+    assert.equal(impCounts.target.length, 1);
+    for (const c of [...impCounts.status, ...impCounts.platform, ...impCounts.target]) {
+      assert.equal(c.value, c.expected, c.label);
+      assert.equal(c.height, "30px", c.label);
+      assert.equal(c.radius, "3px", c.label);
+      assert.equal(c.badgeBorder, "1px", c.label);
+      assert.equal(c.badgeHeight, "18px", c.label);
+      if (c.selected) assert.equal(c.background, "rgb(139, 30, 30)", c.label);
+    }
 
     await page.goto(url + "/#storm-eye", { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".se-filters .time-filter, .cu-tabs .cu-tab");
@@ -193,6 +318,55 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
       assert.equal(storm.nb, "1px");
       assert.equal(storm.nh, "18px");
     }
+
+    async function checkStormCounts() {
+      const checks = await page.evaluate(() => {
+        const items = stormEyeItems();
+        const out = [];
+        const facets = [
+          ["platform", (x, k) => (x.platforms || []).includes(k)],
+          ["category", (x, k) => x.category === k],
+          ["stage", (x, k) => seDisplayStage(x) === seStageLabel(k)],
+          ["path", (x, k) => x.path === k]
+        ];
+        for (const [facet, matches] of facets) {
+          let buttons = [...document.querySelectorAll(".se-filters [data-se-" + facet + "]")];
+          if (facet === "category") buttons = buttons.filter((b) => b.getAttribute("data-se-category") === "all");
+          else if (facet === "platform") buttons = buttons.filter((b) => b.getAttribute("data-se-platform") !== "all");
+          out.push({ facet, total: buttons.length });
+          for (const b of buttons) {
+            const k = b.getAttribute("data-se-" + facet);
+            const n = b.querySelector(":scope > .n, :scope > .platform-filter-count");
+            out.push({
+              facet,
+              key: k,
+              value: n ? n.textContent.trim() : null,
+              expected: String(items.filter((x) => seMatches(x, facet) && (k === "all" || matches(x, k))).length),
+              border: n ? getComputedStyle(n).borderTopWidth : null,
+              height: n ? getComputedStyle(n).height : null
+            });
+          }
+        }
+        return out;
+      });
+      for (const c of checks) {
+        if ("total" in c) {
+          assert.ok(c.total > 0, "风暴眼筛选存在: " + c.facet);
+        } else {
+          const label = c.facet + ": " + c.key;
+          assert.equal(c.value, c.expected, label);
+          assert.equal(c.border, "1px", label);
+          assert.equal(c.height, "18px", label);
+        }
+      }
+    }
+    await checkStormCounts();
+    await page.locator('[data-se-stage="已开盒"]').click();
+    await checkStormCounts();
+    await page.locator('[data-se-stage="all"]').click();
+    const controlledTabs = await page.locator('.cu-tabs > [data-cu-view="special"]').evaluateAll((els) =>
+      els.map((el) => el.querySelectorAll(".cu-count, .n, .platform-filter-count").length));
+    assert.deepEqual(controlledTabs, [0]);
 
     for (const hash of ["#new-employment", "#impersonation", "#storm-eye"]) {
       await page.setViewportSize({ width: 390, height: 844 });

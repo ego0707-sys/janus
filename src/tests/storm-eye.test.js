@@ -428,7 +428,14 @@ test("v2.7.0 storm-eye de-noises stats/filters, shows hit bar, and renders lead 
   assert.equal(listHtml.includes('<span class="n">0</span>'), false, "zero category badge omitted");
   assert.equal(listHtml.includes('<span class="time-filter-count">0</span>'), false, "zero time badge omitted");
   assert.equal(listHtml.includes('class="se-hit"'), false, "no hit bar when unfiltered");
-  assert.equal((listHtml.match(/platform-filter-count/g) || []).length, 1, "count only on 全部平台");
+  const platformButtons = [...listHtml.matchAll(/<button[^>]*data-se-platform="([^"]*)"[^>]*>([\s\S]*?)<\/button>/g)];
+  assert.ok(platformButtons.length > 1);
+  for (const [, platform, body] of platformButtons) {
+    const expected = platform === "all" ? data.items.length : data.items.filter((item) => (item.platforms || []).includes(platform)).length;
+    const count = body.match(/<span class="platform-filter-count">(\d+)<\/span>/);
+    assert.ok(count, "platform count present: " + platform);
+    assert.equal(Number(count[1]), expected, "platform count: " + platform);
+  }
   // List renders concise lead for active events (strip platform logo markup before matching)
   const listText = listHtml.replace(/<[^>]+>/g, "");
   assert.ok(data.items.length > 0, "has active storm-eye events");

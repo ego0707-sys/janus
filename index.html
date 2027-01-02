@@ -7663,10 +7663,14 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     .nj-page.rf .rf-opt.platform-filter,
     .imp-page .seg > button,
+    .imp-page .status-pills > button,
     .imp-page .obj > button,
     .se-filters .time-filter,
+    .se-filters .se-opts > .se-chip[data-se-stage],
+    .se-filters .se-opts > .se-chip[data-se-path],
     .se-filters .se-opts > .se-chip[data-se-category],
     .se-filters .se-plats > .platform-filter,
+    #app main.cu-main .nv2 .nv-filters button[data-cu-level],
     .cu-tabs > .cu-tab:not(.cu-more) {
       appearance: none;
       display: inline-flex !important;
@@ -7695,10 +7699,14 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
     .nj-page.rf .rf-opt.platform-filter:hover,
     .imp-page .seg > button:hover,
+    .imp-page .status-pills > button:hover,
     .imp-page .obj > button:hover,
     .se-filters .time-filter:hover,
+    .se-filters .se-opts > .se-chip[data-se-stage]:hover,
+    .se-filters .se-opts > .se-chip[data-se-path]:hover,
     .se-filters .se-opts > .se-chip[data-se-category]:hover,
     .se-filters .se-plats > .platform-filter:hover,
+    #app main.cu-main .nv2 .nv-filters button[data-cu-level]:hover,
     .cu-tabs > .cu-tab:not(.cu-more):hover {
       border-color: rgba(139, 30, 30, 0.42) !important;
       color: #8B1E1E !important;
@@ -7708,6 +7716,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     .imp-page .seg > button.is-zero:not(.is-on),
     .imp-page .pf.is-zero:not(.is-on),
     .se-filters .time-filter.is-zero:not(.is-on),
+    .se-filters .se-opts > .se-chip[data-se-stage].is-zero:not(.is-on),
+    .se-filters .se-opts > .se-chip[data-se-path].is-zero:not(.is-on),
     .se-filters .se-opts > .se-chip[data-se-category].is-zero:not(.is-on),
     .se-filters .se-plats > .platform-filter.is-zero:not(.is-on) {
       color: #A39A90 !important;
@@ -7717,11 +7727,15 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     .nj-page.rf .rf-opt.platform-filter.is-on,
     .nj-page.rf .rf-opt.platform-filter.is-on:hover,
     .imp-page .seg > button.is-on,
+    .imp-page .status-pills > button.is-on,
     .imp-page .obj > button.is-on,
     .imp-page .pf.is-on,
     .se-filters .time-filter.is-on,
+    .se-filters .se-opts > .se-chip[data-se-stage].is-on,
+    .se-filters .se-opts > .se-chip[data-se-path].is-on,
     .se-filters .se-opts > .se-chip[data-se-category].is-on,
     .se-filters .se-plats > .platform-filter.is-on,
+    #app main.cu-main .nv2 .nv-filters button[data-cu-level].active,
     .cu-tabs > .cu-tab.active:not(.cu-more) {
       background: #8B1E1E !important;
       border-color: #8B1E1E !important;
@@ -7742,11 +7756,15 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
 
     .nj-page.rf .rf-opt .rf-n,
     .imp-page .seg > button > .n,
+    .imp-page .status-pills > button > .n,
     .imp-page .obj > button > .n,
     .imp-page .pf > .n,
     .se-filters .time-filter .time-filter-count,
+    .se-filters .se-opts > .se-chip[data-se-stage] > .n,
+    .se-filters .se-opts > .se-chip[data-se-path] > .n,
     .se-filters .se-opts > .se-chip[data-se-category] > .n,
     .se-filters .se-plats > .platform-filter .platform-filter-count,
+    #app main.cu-main .nv2 .nv-filters button[data-cu-level] > .cu-count,
     .cu-tabs > .cu-tab:not(.cu-more) > .cu-count {
       display: inline-flex !important;
       align-items: center !important;
@@ -7772,11 +7790,15 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     }
     .nj-page.rf .rf-opt.is-on .rf-n,
     .imp-page .seg > button.is-on > .n,
+    .imp-page .status-pills > button.is-on > .n,
     .imp-page .obj > button.is-on > .n,
     .imp-page .pf.is-on > .n,
     .se-filters .time-filter.is-on .time-filter-count,
+    .se-filters .se-opts > .se-chip[data-se-stage].is-on > .n,
+    .se-filters .se-opts > .se-chip[data-se-path].is-on > .n,
     .se-filters .se-opts > .se-chip[data-se-category].is-on > .n,
     .se-filters .se-plats > .platform-filter.is-on .platform-filter-count,
+    #app main.cu-main .nv2 .nv-filters button[data-cu-level].active > .cu-count,
     .cu-tabs > .cu-tab.active:not(.cu-more) > .cu-count {
       color: #FBF6EA !important;
       font-weight: 600 !important;
@@ -7792,17 +7814,21 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     @media (max-width: 800px) {
       .nj-page.rf .rf-opt.platform-filter,
       .imp-page .seg > button,
+      .imp-page .status-pills > button,
       .imp-page .obj > button,
       .se-filters .time-filter,
+      .se-filters .se-opts > .se-chip[data-se-stage],
+      .se-filters .se-opts > .se-chip[data-se-path],
       .se-filters .se-opts > .se-chip[data-se-category],
       .se-filters .se-plats > .platform-filter,
       .cu-tabs > .cu-tab:not(.cu-more) { padding: 0 8px !important; }
     }
 
-    .nj-page.rf .rf-feed { display: grid; gap: 10px; margin-top: 0; }
+    .nj-page.rf .rf-feed { display: grid; gap: 14px; margin-top: 0; }
     .nj-page.rf .rf-item {
       display: grid;
-      grid-template-columns: 202px minmax(0, 1fr);
+      grid-template-columns: 384px minmax(0, 1fr);
+      min-height: 245px;
       gap: 0;
       padding: 0;
       background: #FCFBF7;
@@ -7813,12 +7839,12 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       align-items: stretch;
     }
     .nj-page.rf .rf-item.is-no-img { grid-template-columns: minmax(0, 1fr); }
-    .nj-page.rf .rf-media { display: flex; align-items: flex-start; padding: 10px 0 10px 10px; }
+    .nj-page.rf .rf-media { display: flex; align-items: center; padding: 14px 0 14px 14px; }
     .nj-page.rf .rf-shot {
       position: relative;
       display: block;
-      width: 192px;
-      height: 120px;
+      width: 360px;
+      height: 215px;
       padding: 0;
       margin: 0;
       border: 1px solid rgba(24, 23, 21, .10);
@@ -7826,8 +7852,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       background: #EFEAE1;
       overflow: hidden;
       cursor: zoom-in;
-      flex: 0 0 192px;
-      aspect-ratio: 16 / 10;
+      flex: 0 0 360px;
+      aspect-ratio: auto;
     }
     .nj-page.rf .rf-shot img {
       display: block;
@@ -7844,7 +7870,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
-      padding: 10px 20px 10px 18px;
+      padding: 18px 22px 18px 22px;
+      gap: 12px;
     }
     .nj-page.rf .rf-meta {
       display: flex;
@@ -7862,10 +7889,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       height: 22px;
       font-family: "IBM Plex Mono", "Noto Sans Mono CJK SC", monospace;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 22px;
       letter-spacing: .04em;
-      color: #45413B;
+      color: #8B1E1E;
     }
     .nj-page.rf .rf-cat {
       display: inline-flex;
@@ -7902,9 +7929,9 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     .nj-page.rf .rf-title {
       margin: 0;
       font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
-      line-height: 28px;
+      line-height: 34px;
       letter-spacing: .005em;
       color: #211E1A;
       overflow-wrap: anywhere;
@@ -7936,6 +7963,9 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     .nj-page.rf .rf-open {
       display: inline-flex;
       align-items: center;
+      margin-left: auto;
+      padding-left: 8px;
+      white-space: nowrap;
       gap: 4px;
       color: #8C1D18;
       font-size: inherit;
@@ -7954,6 +7984,94 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       .nj-page.rf .rf-title { margin-top: 8px; font-size: 18px; line-height: 27px; }
       .nj-page.rf .rf-line { margin-top: 7px; }
       .nj-page.rf .rf-line .rf-dot { margin: 0 6px; }
+      .nj-page.rf .rf-line .rf-tm { width: auto; flex: 0 0 auto; }
+    }
+
+    .nj-page.rf .rf-line { width: 100%; }
+    .nj-page.rf .rf-source { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 0; max-width: 100%; }
+    .imp-page #imp-filter-panel > .filter-row:first-child { flex-wrap: wrap; row-gap: 8px; }
+    @media (min-width: 641px) {
+      .imp-page #imp-filter-panel > .filter-row {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px 10px;
+      }
+      .imp-page #imp-filter-panel > .filter-row > .flabel {
+        min-height: 30px;
+        line-height: 30px;
+      }
+      .imp-page #imp-filter-panel > .filter-row:first-child {
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+      }
+      .imp-page #imp-filter-panel > .filter-row > .seg,
+      .imp-page #imp-filter-panel > .filter-row > .obj {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .imp-page #imp-filter-panel > .imp-search-row {
+        grid-template-columns: 76px minmax(0, 1fr) 300px;
+        align-items: center;
+      }
+      .imp-page #imp-filter-panel > .imp-search-row:has(> .imp-reset-desktop) {
+        grid-template-columns: 76px minmax(0, 1fr) 300px auto;
+      }
+      .imp-page #imp-filter-panel .imp-search-row > .search-mini {
+        width: 100%;
+        min-width: 0;
+        height: 30px;
+        margin: 0;
+      }
+      .imp-page #imp-filter-panel .imp-search-row > .imp-reset-desktop {
+        height: 30px;
+        margin: 0;
+      }
+    }
+    @media (min-width: 641px) and (max-width: 1180px) {
+      .imp-page #imp-filter-panel > .filter-row:first-child {
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+      .imp-page #imp-filter-panel > .filter-row:first-child > .status-pills {
+        grid-column: 2;
+        margin-left: 0;
+      }
+      .imp-page #imp-filter-panel > .imp-search-row,
+      .imp-page #imp-filter-panel > .imp-search-row:has(> .imp-reset-desktop) {
+        grid-template-columns: 76px minmax(0, 1fr) auto;
+      }
+      .imp-page #imp-filter-panel .imp-search-row > .seg { grid-column: 2 / -1; }
+      .imp-page #imp-filter-panel .imp-search-row > .search-mini {
+        grid-column: 2;
+        max-width: 320px;
+        justify-self: end;
+      }
+      .imp-page #imp-filter-panel .imp-search-row:not(:has(> .imp-reset-desktop)) > .search-mini {
+        grid-column: 2 / -1;
+      }
+    }
+    @media (max-width: 640px) {
+      .imp-page .filters:not(.is-open) .filter-row.imp-search-row {
+        display: flex;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .imp-page .filters:not(.is-open) .imp-search-row > .flabel,
+      .imp-page .filters:not(.is-open) .imp-search-row > .seg,
+      .imp-page .filters:not(.is-open) .filter-row:last-child { display: none; }
+      .imp-page .filters:not(.is-open) .imp-search-row > .search-mini { width: 100%; }
+    }
+    @media (min-width: 761px) and (max-width: 1000px) {
+      .nj-page.rf .rf-item { grid-template-columns: 284px minmax(0, 1fr); }
+      .nj-page.rf .rf-shot { width: 270px; height: auto; flex-basis: auto; aspect-ratio: 360 / 215; }
+    }
+    @media (max-width: 760px) {
+      .nj-page.rf .rf-item { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+      .nj-page.rf .rf-main { padding: 10px; gap: 0; }
+    }
+
+    @media (max-width: 560px) {
+      #app main.cu-main .nv2 .nv-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -7994,7 +8112,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.18.0</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.18.1</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -11219,7 +11337,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const n = key === "all" ? IMPERSONATION.length : IMPERSONATION.filter((a) => a.category === key).length;
         return '<button type="button" data-imp-category="' + key + '" class="' + (impFilter.category === key ? "is-on " : "") + (n === 0 ? "is-zero" : "") + '" aria-pressed="' + (impFilter.category === key) + '">' + esc(label) + ' <span class="n">' + n + "</span></button>";
       };
-      const stBtn = (key, label) => '<button type="button" data-imp-status="' + key + '" class="' + (impFilter.status === key ? "is-on" : "") + '" aria-pressed="' + (impFilter.status === key) + '">' + esc(label) + "</button>";
+      const stBtn = (key, label) => {
+        const n = key === "all" ? IMPERSONATION.length : IMPERSONATION.filter((a) => a.status === key).length;
+        return '<button type="button" data-imp-status="' + key + '" class="' + (impFilter.status === key ? "is-on " : "") + (n === 0 ? "is-zero" : "") + '" aria-pressed="' + (impFilter.status === key) + '">' + esc(label) + '<span class="n">' + n + "</span></button>";
+      };
       const pfBtn = (name) => {
         const n = IMPERSONATION.filter((a) => a.platform === name).length;
         return '<button type="button" class="pf ' + (impFilter.platform === name ? "is-on " : "") + (n === 0 ? "is-zero" : "") + '" data-imp-platform="' + esc(name) + '" aria-pressed="' + (impFilter.platform === name) + '">' + platOne(name) + '<span class="n">' + n + "</span></button>";
@@ -11249,18 +11370,18 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             ${IMP_STATUSES.map((s) => stBtn(s[0], s[1])).join("")}
           </div>
         </div>
-        <div class="filter-row">
+        <div class="filter-row imp-search-row">
           <div class="flabel">所在平台</div>
-          <div class="seg"><button type="button" class="pf ${impFilter.platform === "all" ? "is-on" : ""}" data-imp-platform="all" aria-pressed="${impFilter.platform === "all"}">全部平台</button>${IMP_PLATFORMS.map(pfBtn).join("")}</div>
+          <div class="seg"><button type="button" class="pf ${impFilter.platform === "all" ? "is-on" : ""}" data-imp-platform="all" aria-pressed="${impFilter.platform === "all"}">全部平台<span class="n">${IMPERSONATION.length}</span></button>${IMP_PLATFORMS.map(pfBtn).join("")}</div>
+          <input class="search-mini" id="imp-search" type="search" placeholder="搜索账号名、账号 ID、被仿冒对象、编号…" autocomplete="off" value="${esc(impFilter.q)}" />
+          ${activeN ? '<button type="button" class="btn-ghost imp-reset imp-reset-desktop" data-imp-reset>重置筛选</button>' : ""}
         </div>
         <div class="filter-row">
           <div class="flabel">被仿冒对象</div>
           <div class="obj" aria-label="被仿冒对象">
-            <button type="button" data-imp-target="all" class="${impFilter.target === "all" ? "is-on" : ""}" aria-pressed="${impFilter.target === "all"}">全部对象</button>
+            <button type="button" data-imp-target="all" class="${impFilter.target === "all" ? "is-on" : ""}" aria-pressed="${impFilter.target === "all"}">全部对象<span class="n">${IMPERSONATION.length}</span></button>
             ${targets.map((t) => '<button type="button" data-imp-target="' + esc(t[0]) + '" class="' + (impFilter.target === t[0] ? "is-on" : "") + '" aria-pressed="' + (impFilter.target === t[0]) + '">' + esc(t[0]) + ' <span class="n">' + t[1] + "</span></button>").join("")}
           </div>
-          <input class="search-mini" id="imp-search" type="search" placeholder="搜索账号名、账号 ID、被仿冒对象、编号…" autocomplete="off" value="${esc(impFilter.q)}" />
-          ${activeN ? '<button type="button" class="btn-ghost imp-reset imp-reset-desktop" data-imp-reset>重置筛选</button>' : ""}
         </div>
         </div>
       </section>`;
@@ -12449,7 +12570,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const timeHtml = timeOpts.map(([k, label, cnt]) => {
         const on = seFilter.time === k;
         const zero = k !== "all" && k !== "custom" && cnt === 0;
-        const showCnt = cnt > 0 && (k !== "custom" || seFilter.time === "custom");
+        const showCnt = k !== "custom" || (seFilter.time === "custom" && cnt > 0);
         const cntHtml = showCnt ? ('<span class="time-filter-count">' + cnt + "</span>") : "";
         return '<button type="button" class="time-filter' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-time="' + k + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           label + cntHtml + "</button>";
@@ -12462,7 +12583,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const catHtml = catOpts.map(([k, label, cnt]) => {
         const on = seFilter.category === k;
         const zero = k !== "all" && cnt === 0;
-        const cntHtml = (k !== "all" && cnt > 0) ? ('<span class="n">' + cnt + "</span>") : "";
+        const cntHtml = '<span class="n">' + cnt + "</span>";
         return '<button type="button" class="se-chip' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-category="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           esc(label) + cntHtml + "</button>";
       }).join("");
@@ -12470,7 +12591,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const basePlat = items.filter((x) => seMatches(x, "platform"));
       const platNames = sePlatformOrder();
       const allPlatOn = seFilter.platform === "all";
-      const allPlatCount = basePlat.length > 0 ? ('<span class="platform-filter-count">' + basePlat.length + "</span>") : "";
+      const allPlatCount = '<span class="platform-filter-count">' + basePlat.length + "</span>";
       const platBtns = [
         '<button type="button" class="platform-filter' + (allPlatOn ? " is-on" : "") + '" data-se-platform="all" aria-pressed="' + (allPlatOn ? "true" : "false") + '">全部平台' + allPlatCount + "</button>"
       ].concat(platNames.map((name) => {
@@ -12478,17 +12599,23 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const cnt = basePlat.filter((x) => (x.platforms || []).includes(name)).length;
         const zero = cnt === 0;
         return '<button type="button" class="platform-filter' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-platform="' + esc(name) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-          sePlatOne(name) + "</button>";
+          sePlatOne(name) + '<span class="platform-filter-count">' + cnt + "</span></button>";
       })).join("");
 
+      const baseStage = items.filter((x) => seMatches(x, "stage"));
       const stageHtml = [["all", "全部"]].concat(SE_STAGES.map((s) => [s, s])).map(([k, label]) => {
         const on = seFilter.stage === k;
-        return '<button type="button" class="se-chip' + (on ? " is-on" : "") + '" data-se-stage="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+        const cnt = k === "all" ? baseStage.length : baseStage.filter((x) => seDisplayStage(x) === seStageLabel(k)).length;
+        const zero = k !== "all" && cnt === 0;
+        return '<button type="button" class="se-chip' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-stage="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + '<span class="n">' + cnt + "</span></button>";
       }).join("");
 
+      const basePath = items.filter((x) => seMatches(x, "path"));
       const pathHtml = [["all", "全部"]].concat(SE_PATHS.map((p) => [p, p])).map(([k, label]) => {
         const on = seFilter.path === k;
-        return '<button type="button" class="se-chip' + (on ? " is-on" : "") + '" data-se-path="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+        const cnt = k === "all" ? basePath.length : basePath.filter((x) => x.path === k).length;
+        const zero = k !== "all" && cnt === 0;
+        return '<button type="button" class="se-chip' + (on ? " is-on" : "") + (zero ? " is-zero" : "") + '" data-se-path="' + esc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + '<span class="n">' + cnt + "</span></button>";
       }).join("");
 
       const hitBar = seHitBarHtml(items.length, seFiltered().length);
@@ -13438,6 +13565,13 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         if (status) status.textContent = "复制失败，请选中简报后手动复制";
       }
     }
+    function cuLevelCount(k) {
+      return cu.roster.filter((d) => {
+        if (cu.sport !== "all" && d.sport !== cu.sport) return false;
+        if (k === "abnormal") return cuAbnormal(d);
+        return k === "all" || d.tier === k;
+      }).length;
+    }
     function cuBodyHtml() {
       const uid = cuUser();
       if (!uid || cu.uid !== uid || cu.phase === "unauthorized") {
@@ -13455,7 +13589,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (!cu.roster.length && !cu.events.length) return '<div class="cu-empty cu-statebox" role="status">专项清单待录入，审定后自动同步</div>';
       const filters = [["all", "全部"], ["focus", "重点关注"], ["other", "其余选手"], ["abnormal", "仅看异常"]]
         .map(([k, t]) => (k === "abnormal" ? '<span class="nv-sep" aria-hidden="true"></span>' : "") +
-          '<button type="button"' + (cu.level === k ? ' class="active"' : "") + ' data-cu-level="' + k + '" aria-pressed="' + String(cu.level === k) + '">' + t + "</button>").join("");
+          '<button type="button"' + (cu.level === k ? ' class="active"' : "") + ' data-cu-level="' + k + '" aria-pressed="' + String(cu.level === k) + '">' + t + '<span class="cu-count">' + cuLevelCount(k) + "</span></button>").join("");
       const sports = Array.from(new Set(cu.roster.map((d) => d.sport).filter(Boolean)));
       const select = '<label class="nv-select"><select aria-label="按项目筛选" data-cu-filter="sport"><option value="all">全部项目</option>' +
         sports.map((s) => '<option value="' + esc(s) + '"' + (cu.sport === s ? " selected" : "") + ">" + esc(s) + "</option>").join("") +
@@ -13754,6 +13888,8 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const on = b.getAttribute("data-cu-level") === cu.level;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", String(on));
+        const count = b.querySelector(".cu-count");
+        if (count && cuUser() && cu.uid === cuUser()) count.textContent = String(cuLevelCount(b.getAttribute("data-cu-level")));
       });
       const groups = document.getElementById("cu-groups");
       if (groups) groups.innerHTML = cuGroupsHtml();
@@ -14093,8 +14229,11 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         .concat(platforms.map(([name, n]) => rfFilterButton("data-rf-platform", name, platOne(name), n, f.platform === name, false)))
         .join("");
 
-      const grpOpts = [rfFilterButton("data-rf-group", "全部", "全部", null, f.group === "全部", false)]
-        .concat(NJ_GROUPS.map((g) => rfFilterButton("data-rf-group", g, esc(g), null, f.group === g, false)))
+      const grpOpts = [rfFilterButton("data-rf-group", "全部", "全部", allItems.length, f.group === "全部", false)]
+        .concat(NJ_GROUPS.map((g) => {
+          const n = allItems.filter((it) => it.group === g).length;
+          return rfFilterButton("data-rf-group", g, esc(g), n, f.group === g, n === 0);
+        }))
         .join("");
 
       return '<section class="rf-flt-wrap rf-v8-filter" aria-label="筛选条件">'
@@ -14121,10 +14260,11 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const parts = [];
       if (it.platform) parts.push(platOne(it.platform));
       if (timeText) parts.push('<time class="rf-tm">' + esc(timeText) + "</time>");
-      if (it.url) {
-        parts.push('<a class="rf-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><span>打开原帖</span>' + RF_OPEN_SVG + "</a>");
-      }
-      const lineHtml = parts.join('<span class="rf-dot" aria-hidden="true">·</span>');
+      const openHtml = it.url
+        ? '<a class="rf-open" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer"><span>打开原帖</span>' + RF_OPEN_SVG + "</a>"
+        : "";
+      const sourceHtml = parts.length ? '<span class="rf-source">' + parts.join('<span class="rf-dot" aria-hidden="true">·</span>') + "</span>" : "";
+      const lineHtml = sourceHtml + openHtml;
 
       return '<article class="rf-item' + (hasImg ? "" : " is-no-img") + '" data-rf-item-id="' + esc(it.id) + '">'
         + shotHtml
@@ -14316,7 +14456,6 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             const gallery = fresh.images.map((im, imageIndex) => ({
               src: im.src,
               alt: im.alt || (fresh.id + " 脱敏原图"),
-              caption: im.caption || (fresh.id + " · " + fresh.title),
               signedScope: "redflag",
               signedId: fresh.id,
               signedIndex: imageIndex
@@ -20670,12 +20809,24 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (next !== catalogPath) setCatalogPath(next);
     }, true);
 
+    // 同一次哈希导航会先触发 popstate，再触发 hashchange。
+    // 风暴眼只渲染一次，避免重复加载并替换用户正在操作的重试按钮。
+    let stormPopstateRenderedUrl = null;
     window.addEventListener("popstate", function () {
+      stormPopstateRenderedUrl = null;
       catalogPath = pathFromQuery();
+      render();
+      if (stormEyePath()) stormPopstateRenderedUrl = location.href;
+    });
+
+    window.addEventListener("hashchange", function (event) {
+      const renderedUrl = stormPopstateRenderedUrl;
+      stormPopstateRenderedUrl = null;
+      if (renderedUrl !== null && renderedUrl === location.href &&
+          (!event || !event.newURL || event.newURL === location.href)) return;
       render();
     });
 
-    window.addEventListener("hashchange", render);
     render();
 
     (function setupUpdateNotice() {
@@ -21429,7 +21580,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     /* 按当前系统实际字体测量墨迹，修正计数数字与同行文字的位置。 */
     const groupSelector = ".catalog-pagination .cp-summary, .path-tab, .time-filter, .platform-filter, .risk-filter, .risk-more-toggle, .se-chip, .se-panel-sum, .cu-tabs .cu-tab, .imp-page .seg button, .imp-page .status-pills button, .imp-page .obj button, .imp-page .pf";
     const countSelector = ".path-tab-count, .time-filter-count, .platform-filter-count, .risk-filter-count, .risk-more-n, .se-chip > .n, .se-sum-n, .cu-count, .imp-page .seg button > .n, .imp-page .status-pills button > .n, .imp-page .obj button > .n, .imp-page .pf > .n";
-    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n, .imp-page .seg button > .n, .imp-page .obj button > .n, .imp-page .pf > .n, .cu-tabs .cu-count, .nj-page.rf .rf-n";
+    const boxedSelector = ".time-filter-count, .platform-filter-count, .se-chip > .n, .imp-page .seg button > .n, .imp-page .obj button > .n, .imp-page .status-pills button > .n, .imp-page .pf > .n, .cu-tabs .cu-count, #app main.cu-main .nv2 .nv-filters [data-cu-level] > .cu-count, .nj-page.rf .rf-n";
     const ctx = document.createElement("canvas").getContext("2d");
     if (!ctx) return;
     let scheduled = false;

@@ -17,8 +17,8 @@ function platformsOf(html) {
 }
 
 test("v2.17.1 site version is 2.17.1", () => {
-  assert.equal(read("VERSION").trim(), "2.18.0");
-  assert.match(read("index.html"), /<span class="site-version">v2\.18\.0<\/span>/);
+  assert.equal(read("VERSION").trim(), "2.18.1");
+  assert.match(read("index.html"), /<span class="site-version">v2\.18\.1<\/span>/);
 });
 
 test("platform filter bar has no extra 平台 label before 全部平台", () => {
