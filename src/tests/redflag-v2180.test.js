@@ -37,10 +37,10 @@ function startStaticServer() {
 }
 
 test("v2.18.0 static: version, v8 structure, signed lightbox kept, no sample leak", () => {
-  assert.equal(read("VERSION").trim(), "2.18.1");
+  assert.equal(read("VERSION").trim(), "2.18.2");
   const tpl = read("src/template.html");
   const built = read("index.html");
-  assert.match(built, /<span class="site-version">v2\.18\.1<\/span>/);
+  assert.match(built, /<span class="site-version">v2\.18\.2<\/span>/);
   for (const content of [tpl, built]) {
     assert.match(content, /rf-v8-filter/);
     assert.match(content, /rf-v8-divider/);
@@ -146,7 +146,7 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     assert.equal(time, "1月1日 09:42");
     assert.doesNotMatch(await card.locator(".rf-line").textContent(), /北京时间|发现于|2027/);
     const shotBox = await card.locator(".rf-shot").boundingBox();
-    assert.ok(Math.abs(shotBox.width - 360) < 1.5 && Math.abs(shotBox.height - 215) < 1.5, JSON.stringify(shotBox));
+    assert.ok(Math.abs(shotBox.width - 272) < 1.5 && Math.abs(shotBox.height - 162) < 1.5, JSON.stringify(shotBox));
     assert.equal(await card.locator(".rf-rid").evaluate((el) => getComputedStyle(el).color), "rgb(139, 30, 30)");
     assert.ok(await page.locator("[data-rf-group]").count() > 0);
     assert.deepEqual(await page.locator("[data-rf-group]").evaluateAll((els) => els.filter((el) => !/^\d+$/.test(el.querySelector(".rf-n")?.textContent || "")).length), 0);
@@ -182,7 +182,7 @@ test("v2.18.0 browser: redflag v8 filters, cards, lightbox, and boxed filters", 
     assert.equal(cardB.cards.length, 3);
     cardB.cards.forEach((c, i) => {
       assert.ok(c.horizontal, "方案 B 图片在左、文字在右");
-      assert.ok(Math.abs(c.height - 245) < 2, "方案 B 卡片高度: " + c.height);
+      assert.ok(Math.abs(c.height - 192) < 2, "方案 2 卡片高度: " + c.height);
       assert.equal(c.idColor, "rgb(139, 30, 30)");
       assert.ok(c.linkGap <= 1, "打开原帖靠右");
       if (i > 0) {

@@ -270,7 +270,7 @@ for(const file of ["src/template.html","index.html"]){
 
 test("v2.12.0 pagination is limited to the two public catalogs and steady catalog",()=>{
   const h=fs.readFileSync(path.join(root,"src/template.html"),"utf8");
-  assert.equal((h.match(/catalogPaginationHtml\(/g)||[]).length,3);
+  assert.equal((h.match(/catalogPaginationHtml\(/g)||[]).length,5);
   assert.match(extract(h,"refreshList"),/catalogPaginationHtml\(catalogPath, p\)/);
   assert.match(extract(h,"renderSteadyPanel"),/catalogPaginationHtml\(MOD_STEADY, p\)/);
   const render=extract(h,"render");

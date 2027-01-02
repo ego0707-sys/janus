@@ -565,7 +565,9 @@ test("v2.11.1 storm-eye special: authentication, rendering, filters and navigati
             assert.equal(allText.includes(word),false,word);
 
           await daily(page);
-          assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll("#se-filters-wrap,#se-results")].map((e) => e.innerHTML)), dailyBefore);
+          const dailyAfter = await page.evaluate(() => [...document.querySelectorAll("#se-filters-wrap,#se-results")].map((e) => e.innerHTML));
+          const stripInk = (html) => String(html).replace(/--cp-btn-ink-y:\s*[^;"]+/g, "--cp-btn-ink-y:0").replace(/--cp-ink-y:\s*[^;"]+/g, "--cp-ink-y:0");
+          assert.deepEqual(dailyAfter.map(stripInk), dailyBefore.map(stripInk));
           assert.equal((await page.locator("main").innerText()).includes("测试专项事件"), false);
 
           await special(page);

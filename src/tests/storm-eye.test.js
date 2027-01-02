@@ -82,6 +82,9 @@ function loadStormEyeRuntime() {
   const end = html.indexOf("function render() {", start);
   assert.ok(start > 0 && end > start, "built index.html contains storm-eye runtime");
   const slice = html.slice(start, end);
+  const pagStart = html.indexOf("// ===== v2.12.0 线索列表分页 START =====");
+  const pagEnd = html.indexOf("// ===== v2.12.0 线索列表分页 END =====");
+  const pag = "const MOD_MAIN='risk_main';const MOD_OVER='overseas';const MOD_STEADY='steady_good';\n" + (pagStart >= 0 && pagEnd > pagStart ? html.slice(pagStart, pagEnd) : "");
 
   const appEl = { innerHTML: "" };
   const listeners = {};
@@ -123,10 +126,25 @@ function loadStormEyeRuntime() {
   };
   vm.createContext(ctx);
   vm.runInContext(
-    slice + "\nthis.__exports = { seFilter, stormEyeItems, seFiltered, renderStormEyeList, renderStormEyeDetail, seFiltersHtml, seLedgerHtml, seStatsHtml };",
+    pag + "\n" + slice + "\nthis.__exports = { seFilter, stormEyeItems, seFiltered, renderStormEyeList, renderStormEyeDetail, seFiltersHtml, seLedgerHtml, seStatsHtml, catalogPagination };",
     ctx
   );
   return { ctx, appEl, api: ctx.__exports };
+}
+
+function stormLedgerAllPages(api) {
+  const state = api.catalogPagination["storm-eye"];
+  const saved = state.page;
+  let html = "";
+  for (let page = 1; page <= 8; page++) {
+    state.page = page;
+    const chunk = api.seLedgerHtml();
+    html += chunk;
+    if (!chunk.includes('aria-label="第 ' + (page + 1) + ' 页"')) break;
+  }
+  state.page = saved;
+  api.seLedgerHtml();
+  return html;
 }
 
 test("v2.7.0 renders cleanly in both empty state and real populated dataset with 4-row filter controls", () => {
@@ -155,7 +173,7 @@ test("v2.7.0 renders cleanly in both empty state and real populated dataset with
   const realData = JSON.parse(read("src/storm-eye.json"));
   ctx.window.STORM_EYE_DATA = realData;
   api.renderStormEyeList();
-  const hReal = appEl.innerHTML;
+  const hReal = appEl.innerHTML + stormLedgerAllPages(api);
   assert.equal((hReal.match(/<div class="se-row/g) || []).length, 4, "4 filter rows with real data");
   for (const item of realData.items) {
     assert.ok(hReal.includes(item.id), "list includes real item " + item.id);
@@ -420,7 +438,7 @@ test("v2.7.0 storm-eye de-noises stats/filters, shows hit bar, and renders lead 
 
   // Unfiltered list: stat cell 1 is 全部事件, no 0-count badges, no per-platform counts, no hit bar
   api.renderStormEyeList();
-  const listHtml = appEl.innerHTML;
+  const listHtml = appEl.innerHTML + stormLedgerAllPages(api);
   assert.match(listHtml, /class="se-panel-sum"/);
   assert.match(listHtml, /起监测事件/);
   assert.equal(listHtml.includes('<span class="k">全部事件</span>'), false, "standalone stats strip removed");
@@ -703,14 +721,15 @@ test("v2.8.0 public names restored and stage labels unified to 已开盒", () =>
   const { ctx, appEl, api } = loadStormEyeRuntime();
   ctx.window.STORM_EYE_DATA = data;
   api.renderStormEyeList();
-  const list = appEl.innerHTML;
+  const list = appEl.innerHTML + stormLedgerAllPages(api);
   const doxCount = data.items.filter((x) => x.stage === "已开盒" && Array.isArray(x.doxxing_samples) && x.doxxing_samples.length > 0).length;
   assert.match(list, new RegExp('<span class="se-sum-n is-hot">' + doxCount + '</span>'));
   assert.match(list, new RegExp('<span class="se-sum-n">' + data.items.length + '</span>'));
   assert.equal(list.includes("已现开盒"), false, "list shows no legacy 已现开盒 label");
   assert.match(list, /data-se-stage="已开盒"/);
-  const mob = (list.match(/class="stg st-mob">围攻起势</g) || []).length;
-  const doxBadges = (list.match(/class="stg st-dox">已开盒</g) || []).length;
+  const ledgerAll = stormLedgerAllPages(api);
+  const mob = (ledgerAll.match(/class="stg st-mob">围攻起势</g) || []).length;
+  const doxBadges = (ledgerAll.match(/class="stg st-dox">已开盒</g) || []).length;
   assert.equal(mob + doxBadges, data.items.length, "every listed event has a stage badge");
   assert.equal(doxBadges, doxCount);
   for (const item of data.items) {
@@ -934,7 +953,7 @@ test("v2.10.1 detail top row omits duplicate category and stage tags while list 
   ctx.window.STORM_EYE_DATA = realData;
   api.seFilter.time = "all";
 
-  const list = api.seLedgerHtml();
+  const list = stormLedgerAllPages(api);
   for (const item of realData.items) {
     api.renderStormEyeDetail(item.id);
     const det = appEl.innerHTML;
