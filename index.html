@@ -6864,6 +6864,51 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       text-box:trim-both cap alphabetic;
     }
 
+
+    .signed-img-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      box-sizing: border-box;
+      background: #F3F1EC;
+      color: #5C6168;
+      font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .signed-img-reload {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border: 1px solid #CED2D7;
+      border-radius: 2px;
+      background: #fff;
+      color: #34383E;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    img.is-signed-failed { visibility: hidden; }
+    .lightbox .signed-img-fallback {
+      background: rgba(18, 24, 32, .92);
+      color: #D5D8DC;
+    }
+    .lightbox .signed-img-reload {
+      background: transparent;
+      border-color: rgba(255, 255, 255, .35);
+      color: #F4F1EA;
+    }
+    .catalog-pagination button span { translate: 0 var(--cp-btn-ink-y, 0px); }
+
     .catalog-pagination[hidden] { display:none !important; }
     .catalog-pagination .cp-summary > span { translate:0 var(--cp-ink-y, 0px); }
     #clue-list, #steady-panel .sg-list { scroll-margin-top:16px; }
@@ -7579,7 +7624,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     <div class="inbox-list" id="inbox-list"></div>
   </aside>
   <div class="wrap" id="app"></div>
-  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.17.1</span></div></footer>
+  <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span class="site-version">v2.17.2</span></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
     <div class="lb-meta" aria-live="polite"><span class="lb-id"></span><span class="lb-count"></span></div>
     <button type="button" class="lb-close" data-lb-close aria-label="关闭预览"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -8454,6 +8499,510 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     const STEADY_BASELINE_KEY = "janus_steady_baseline_v1";
     const STEADY_POST_LOGIN_KEY = "janus_post_login_module";
 
+
+    // ===== v2.17.2 受控临时签名图自愈 START =====
+    const SIGNED_SOON_MS = 5 * 60 * 1000;
+    const SIGNED_LIGHTBOX_SOON_MS = 2 * 60 * 1000;
+    const SIGNED_MAX_AGE_MS = 35 * 60 * 1000;
+    const SIGNED_ERROR_COOLDOWN_MS = 30 * 1000;
+    const signedImageState = {
+      steadyLoadedAt: 0,
+      redflagLoadedAt: 0,
+      rsiLoadedAt: 0,
+      inflight: null,
+      inflightScope: "",
+      lastErrorRefreshAt: 0,
+      pending: [],
+      delayTimer: 0,
+      tickTimer: 0
+    };
+
+    function parseSignedUrlExpireMs(url) {
+      const s = String(url || "");
+      const q = s.indexOf("?");
+      if (q < 0) return 0;
+      let t = "";
+      try {
+        t = new URLSearchParams(s.slice(q + 1).split("#")[0]).get("t") || "";
+      } catch (err) {
+        return 0;
+      }
+      if (!/^\d{9,13}$/.test(t)) return 0;
+      const n = Number(t);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return n > 1e12 ? n : n * 1000;
+    }
+
+    function isSignedUrlExpiringSoon(url, marginMs) {
+      const margin = typeof marginMs === "number" ? marginMs : SIGNED_SOON_MS;
+      const exp = parseSignedUrlExpireMs(url);
+      if (!exp) return false;
+      return exp - Date.now() <= margin;
+    }
+
+    function signedUrlsOfSteady() {
+      const urls = [];
+      (steadyState.items || []).forEach(function (item) {
+        steadyValidImages(item).forEach(function (img) { urls.push(String(img.tempUrl || "")); });
+      });
+      return urls;
+    }
+
+    function signedUrlsOfRedflag() {
+      const urls = [];
+      (njState.items || []).forEach(function (item) {
+        (item.images || []).forEach(function (img) { urls.push(String(img.src || "")); });
+      });
+      return urls;
+    }
+
+    function signedUrlsOfRsi() {
+      const urls = [];
+      (rsiState.feeds || []).forEach(function (item) {
+        (Array.isArray(item && item.images) ? item.images : []).forEach(function (img) {
+          if (img && img.tempUrl) urls.push(String(img.tempUrl));
+        });
+      });
+      (rsiState.form && Array.isArray(rsiState.form.images) ? rsiState.form.images : []).forEach(function (img) {
+        if (img && img.tempUrl) urls.push(String(img.tempUrl));
+      });
+      return urls;
+    }
+
+    function signedScopeNeedsRefresh(scope, marginMs) {
+      const margin = typeof marginMs === "number" ? marginMs : SIGNED_SOON_MS;
+      let loadedAt = 0;
+      let urls = [];
+      if (scope === "steady") {
+        if (!steadyState.loaded || !isSteadyLoggedIn()) return false;
+        loadedAt = signedImageState.steadyLoadedAt;
+        urls = signedUrlsOfSteady();
+      } else if (scope === "redflag") {
+        if (njState.phase !== "ready" || !isNewEmpLoggedIn()) return false;
+        loadedAt = signedImageState.redflagLoadedAt;
+        urls = signedUrlsOfRedflag();
+      } else if (scope === "rsi") {
+        if (!rsiState.isAdmin || !rsiState.feedsLoaded) return false;
+        loadedAt = signedImageState.rsiLoadedAt;
+        urls = signedUrlsOfRsi();
+      } else {
+        return false;
+      }
+      if (loadedAt && Date.now() - loadedAt >= SIGNED_MAX_AGE_MS) return true;
+      for (let i = 0; i < urls.length; i++) {
+        if (isSignedUrlExpiringSoon(urls[i], margin)) return true;
+      }
+      return false;
+    }
+
+    function signedCssUrl(u) {
+      return String(u || "").replace(/'/g, "%27").replace(/\\/g, "%5C");
+    }
+
+    function clearSignedFallback(img, resetRetry) {
+      if (!img) return;
+      img.classList.remove("is-signed-failed");
+      if (resetRetry) img.removeAttribute("data-signed-retried");
+      const host = img.parentElement;
+      if (!host) return;
+      const fb = host.querySelector(":scope > .signed-img-fallback");
+      if (fb) fb.remove();
+    }
+
+    function showSignedFallback(img) {
+      if (!img || !img.parentElement) return;
+      img.classList.add("is-signed-failed");
+      const host = img.parentElement;
+      if (host.querySelector(":scope > .signed-img-fallback")) return;
+      const fb = document.createElement("div");
+      fb.className = "signed-img-fallback";
+      fb.setAttribute("role", "status");
+      const text = document.createElement("span");
+      text.textContent = "图片暂时无法显示";
+      const btn = document.createElement("span");
+      btn.className = "signed-img-reload";
+      btn.setAttribute("role", "button");
+      btn.setAttribute("tabindex", "0");
+      btn.setAttribute("data-signed-reload", img.getAttribute("data-signed-img") || "");
+      btn.textContent = "重新加载";
+      fb.appendChild(text);
+      fb.appendChild(btn);
+      host.appendChild(fb);
+    }
+
+    function setSignedImgSrc(img, url) {
+      if (!img || !url) return;
+      clearSignedFallback(img);
+      const prev = img.getAttribute("src") || "";
+      if (prev === url) {
+        img.removeAttribute("src");
+      }
+      img.setAttribute("src", url);
+    }
+
+    function applySteadySignedDom() {
+      document.querySelectorAll("#steady-panel [data-steady-img]").forEach(function (btn) {
+        const idx = Number(btn.getAttribute("data-steady-img"));
+        const item = steadyState.items[idx];
+        if (!item) return;
+        const imgs = steadyValidImages(item);
+        if (!imgs.length) return;
+        const url = String(imgs[0].tempUrl || "");
+        if (!url) return;
+        btn.style.setProperty("--sg-bg", "url('" + signedCssUrl(url) + "')");
+        const img = btn.querySelector("img");
+        if (img && (img.getAttribute("src") !== url || img.classList.contains("is-signed-failed"))) {
+          setSignedImgSrc(img, url);
+        }
+      });
+      applyLightboxSignedDom("steady");
+    }
+
+    function applyRedflagSignedDom() {
+      document.querySelectorAll("[data-rf-shot-id]").forEach(function (btn) {
+        const id = btn.getAttribute("data-rf-shot-id") || "";
+        const item = (njState.items || []).find(function (x) { return x && x.id === id; });
+        if (!item || !item.images || !item.images.length) return;
+        const url = String(item.images[0].src || "");
+        const img = btn.querySelector("img");
+        if (img && url && (img.getAttribute("src") !== url || img.classList.contains("is-signed-failed"))) {
+          setSignedImgSrc(img, url);
+        }
+      });
+      applyLightboxSignedDom("redflag");
+    }
+
+    function applyRsiSignedDom() {
+      document.querySelectorAll("img[data-signed-img='rsi']").forEach(function (img) {
+        const url = img.getAttribute("data-signed-url") || "";
+        if (url && (img.getAttribute("src") !== url || img.classList.contains("is-signed-failed"))) {
+          setSignedImgSrc(img, url);
+        }
+      });
+    }
+
+    function lightboxSignedItemUrl(item) {
+      if (!item || !item.signedScope) return "";
+      if (item.signedScope === "steady") {
+        const row = (steadyState.items || []).find(function (x) { return x && String(x.id) === String(item.signedId); });
+        const imgs = steadyValidImages(row);
+        const hit = imgs[item.signedIndex || 0];
+        return hit ? String(hit.tempUrl || "") : "";
+      }
+      if (item.signedScope === "redflag") {
+        const row = (njState.items || []).find(function (x) { return x && x.id === item.signedId; });
+        const hit = row && row.images ? row.images[item.signedIndex || 0] : null;
+        return hit ? String(hit.src || "") : "";
+      }
+      return "";
+    }
+
+    function applyLightboxSignedDom(scope) {
+      const box = document.getElementById("lightbox");
+      if (!box || !box.classList.contains("show")) return;
+      const img = box.querySelector(".lb-stage img") || box.querySelector("img");
+      if (!img || img.getAttribute("data-signed-img") !== "lightbox") return;
+      if (img.getAttribute("data-signed-scope") !== scope) return;
+      const gallery = box.__signedGallery;
+      const index = Number(box.__signedIndex || 0);
+      const item = gallery && gallery[index];
+      const url = lightboxSignedItemUrl(item);
+      if (url) {
+        if (item) item.src = url;
+        if (img.getAttribute("src") !== url || img.classList.contains("is-signed-failed")) setSignedImgSrc(img, url);
+      }
+    }
+
+    function mergeSteadySignedRows(rows) {
+      const next = Array.isArray(rows) ? rows : [];
+      const prev = steadyState.items || [];
+      const same = next.length === prev.length && next.every(function (row, i) {
+        return row && prev[i] && String(row.id) === String(prev[i].id);
+      });
+      if (!same) {
+        steadyState.items = next;
+        steadyState.count = next.length;
+        if (catalogPath === MOD_STEADY) renderSteadyPanel();
+        return;
+      }
+      next.forEach(function (row, i) {
+        const cur = prev[i];
+        const fresh = Array.isArray(row.rawImages) ? row.rawImages : [];
+        const old = Array.isArray(cur.rawImages) ? cur.rawImages : [];
+        if (!old.length && fresh.length) {
+          cur.rawImages = fresh;
+          return;
+        }
+        fresh.forEach(function (img, j) {
+          const nu = img && String(img.tempUrl || "").trim();
+          if (!nu) return;
+          if (old[j]) old[j].tempUrl = nu;
+        });
+      });
+      applySteadySignedDom();
+    }
+
+    function mergeRedflagSignedRows(items) {
+      const next = Array.isArray(items) ? items : [];
+      const prev = njState.items || [];
+      const same = next.length === prev.length && next.every(function (row, i) {
+        return row && prev[i] && row.id === prev[i].id;
+      });
+      if (!same) {
+        njState.items = next;
+        if (newEmpPath()) njRender();
+        return;
+      }
+      next.forEach(function (row, i) {
+        const cur = prev[i];
+        const fresh = row.images || [];
+        (cur.images || []).forEach(function (img, j) {
+          const nu = fresh[j] && String(fresh[j].src || "").trim();
+          if (nu) img.src = nu;
+        });
+      });
+      applyRedflagSignedDom();
+    }
+
+    async function refreshSteadySigned() {
+      if (!currentUser || currentUser.anonymous) return false;
+      const reqUid = currentUser.uid;
+      const res = await callFn("steadySeedsApi", { action: "list" });
+      if (!currentUser || currentUser.uid !== reqUid) return false;
+      const rows = sortSteadyItems(res.items);
+      steadyState.meta = res.meta || steadyState.meta;
+      steadyState.loaded = true;
+      signedImageState.steadyLoadedAt = Date.now();
+      mergeSteadySignedRows(rows);
+      return true;
+    }
+
+    async function refreshRedflagSigned() {
+      if (!isNewEmpLoggedIn()) return false;
+      const uid = String(currentUser.uid || "");
+      const res = await callFn("steadySeedsApi", { action: "newEmploymentGraph" });
+      if (!currentUser || String(currentUser.uid || "") !== uid) return false;
+      if (!res || res.ok !== true) return false;
+      const norm = njNormalizeData(res);
+      njState.schemaVersion = norm.schemaVersion;
+      njState.windowLabel = norm.windowLabel;
+      njState.updatedAt = norm.updatedAt;
+      njState.legacyFallback = norm.legacyFallback;
+      signedImageState.redflagLoadedAt = Date.now();
+      mergeRedflagSignedRows(norm.items);
+      return true;
+    }
+
+    async function refreshRsiSigned() {
+      if (!rsiState.isAdmin) return false;
+      const res = await callFn("evolutionApi", { action: "listPrivateFeeds", limit: 100 });
+      rsiState.feeds = Array.isArray(res.feeds) ? res.feeds : [];
+      rsiState.feedsLoaded = true;
+      signedImageState.rsiLoadedAt = Date.now();
+      const p = rsiPath();
+      if (p && p.view === "intake") rsiRender();
+      return true;
+    }
+
+    function runSignedRefresh(scope) {
+      if (signedImageState.inflight) {
+        if (signedImageState.inflightScope === scope) return signedImageState.inflight;
+        return signedImageState.inflight.then(function () { return runSignedRefresh(scope); }, function () { return runSignedRefresh(scope); });
+      }
+      signedImageState.inflightScope = scope;
+      const job = (async function () {
+        try {
+          if (scope === "steady") return await refreshSteadySigned();
+          if (scope === "redflag") return await refreshRedflagSigned();
+          if (scope === "rsi") return await refreshRsiSigned();
+          return false;
+        } catch (err) {
+          return false;
+        } finally {
+          signedImageState.inflight = null;
+          signedImageState.inflightScope = "";
+        }
+      })();
+      signedImageState.inflight = job;
+      return job;
+    }
+
+    function signedScopeVisible(scope) {
+      if (scope === "steady") return catalogPath === MOD_STEADY && !!document.getElementById("steady-panel");
+      if (scope === "redflag") return !!newEmpPath();
+      if (scope === "rsi") {
+        const p = typeof rsiPath === "function" ? rsiPath() : null;
+        return !!(p && p.view === "intake");
+      }
+      return false;
+    }
+
+    function maybeRefreshSignedScope(scope, marginMs) {
+      if (!signedScopeNeedsRefresh(scope, marginMs)) return Promise.resolve(false);
+      return runSignedRefresh(scope);
+    }
+
+    function maybeRefreshVisibleSignedImages() {
+      ["steady", "redflag", "rsi"].forEach(function (scope) {
+        if (signedScopeVisible(scope)) maybeRefreshSignedScope(scope);
+      });
+    }
+
+    function flushSignedPending(okByScope) {
+      const pending = signedImageState.pending.splice(0, signedImageState.pending.length);
+      pending.forEach(function (img) {
+        if (!img || !img.isConnected) return;
+        const scope = img.getAttribute("data-signed-scope") || img.getAttribute("data-signed-img");
+        const ok = okByScope && okByScope[scope];
+        if (!ok) showSignedFallback(img);
+      });
+    }
+
+    function scheduleSignedErrorRefresh() {
+      if (signedImageState.delayTimer) return;
+      const wait = Math.max(0, SIGNED_ERROR_COOLDOWN_MS - (Date.now() - signedImageState.lastErrorRefreshAt));
+      signedImageState.delayTimer = setTimeout(function () {
+        signedImageState.delayTimer = 0;
+        runSignedErrorRefresh();
+      }, wait);
+    }
+
+    async function runSignedErrorRefresh() {
+      if (!signedImageState.pending.length) return;
+      if (signedImageState.inflight) {
+        try { await signedImageState.inflight; } catch (err) {}
+      }
+      const scopes = [];
+      signedImageState.pending.forEach(function (img) {
+        const scope = img.getAttribute("data-signed-scope") || img.getAttribute("data-signed-img");
+        if (scope && scopes.indexOf(scope) < 0) scopes.push(scope);
+      });
+      signedImageState.lastErrorRefreshAt = Date.now();
+      const okByScope = {};
+      if (!signedImageState.lastHealAt) signedImageState.lastHealAt = {};
+      for (let i = 0; i < scopes.length; i++) {
+        okByScope[scopes[i]] = await runSignedRefresh(scopes[i]);
+        if (okByScope[scopes[i]]) signedImageState.lastHealAt[scopes[i]] = Date.now();
+      }
+      // 刷新后给图片一次重新加载的机会；若再次失败，error 处理会看到已重试标记并显示占位。
+      const pending = signedImageState.pending.splice(0, signedImageState.pending.length);
+      pending.forEach(function (img) {
+        if (!img || !img.isConnected) return;
+        const scope = img.getAttribute("data-signed-scope") || img.getAttribute("data-signed-img");
+        if (!okByScope[scope]) {
+          showSignedFallback(img);
+          return;
+        }
+        if (img.classList.contains("is-signed-failed")) return;
+        const current = img.getAttribute("src") || "";
+        // 若刷新已换成新地址，浏览器会自行加载；若地址未变，强制再请求一次。
+        if (img.getAttribute("data-signed-failed-src") === current) {
+          setSignedImgSrc(img, current);
+        }
+        watchSignedRetry(img);
+      });
+    }
+
+    function watchSignedRetry(img) {
+      setTimeout(function () {
+        if (!img || !img.isConnected) return;
+        if (img.getAttribute("data-signed-retried") !== "1") return;
+        if (img.complete && img.naturalWidth === 0) showSignedFallback(img);
+      }, 1200);
+    }
+
+    function onSignedImageError(img) {
+      if (!img || img.tagName !== "IMG") return;
+      const kind = img.getAttribute("data-signed-img");
+      if (!kind) return;
+      const src = img.getAttribute("src") || "";
+      if (!src) return;
+      if (!parseSignedUrlExpireMs(src) && !/[?&](?:sign|t)=/.test(src)) return;
+      if (img.getAttribute("data-signed-retried") === "1") {
+        showSignedFallback(img);
+        return;
+      }
+      const scopeNow = img.getAttribute("data-signed-scope") || img.getAttribute("data-signed-img");
+      const healedAt = signedImageState.lastHealAt && signedImageState.lastHealAt[scopeNow];
+      if (healedAt && Date.now() - healedAt < SIGNED_ERROR_COOLDOWN_MS) {
+        img.setAttribute("data-signed-retried", "1");
+        showSignedFallback(img);
+        return;
+      }
+      img.setAttribute("data-signed-retried", "1");
+      img.setAttribute("data-signed-failed-src", src);
+      img.classList.add("is-signed-failed");
+      signedImageState.pending.push(img);
+      const since = Date.now() - signedImageState.lastErrorRefreshAt;
+      if (signedImageState.lastErrorRefreshAt && since < SIGNED_ERROR_COOLDOWN_MS && !signedImageState.inflight) {
+        scheduleSignedErrorRefresh();
+        return;
+      }
+      runSignedErrorRefresh();
+    }
+
+    document.addEventListener("error", function (e) {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.getAttribute("data-signed-img")) return;
+      onSignedImageError(img);
+    }, true);
+
+    document.addEventListener("load", function (e) {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.getAttribute("data-signed-img")) return;
+      if (!img.naturalWidth) return;
+      img.removeAttribute("data-signed-retried");
+      img.removeAttribute("data-signed-failed-src");
+      if (img.classList.contains("is-signed-failed")) clearSignedFallback(img, true);
+    }, true);
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-signed-reload]") : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const host = btn.closest(".signed-img-fallback");
+      const img = host && host.parentElement ? host.parentElement.querySelector("img") : null;
+      if (img) {
+        img.removeAttribute("data-signed-retried");
+        img.classList.remove("is-signed-failed");
+      }
+      if (host) host.remove();
+      const scope = (img && (img.getAttribute("data-signed-scope") || img.getAttribute("data-signed-img"))) || btn.getAttribute("data-signed-reload");
+      const realScope = scope === "lightbox" && img ? img.getAttribute("data-signed-scope") : scope;
+      signedImageState.lastErrorRefreshAt = 0;
+      runSignedRefresh(realScope || "steady").then(function (ok) {
+        if (!img) return;
+        if (!ok) showSignedFallback(img);
+      });
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const btn = e.target && e.target.closest ? e.target.closest("[data-signed-reload]") : null;
+      if (!btn) return;
+      e.preventDefault();
+      btn.click();
+    }, true);
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) maybeRefreshVisibleSignedImages();
+    });
+
+    signedImageState.tickTimer = setInterval(function () {
+      if (document.hidden) return;
+      maybeRefreshVisibleSignedImages();
+    }, 60 * 1000);
+
+    async function prepareSignedLightbox(scope, urls) {
+      const list = urls || [];
+      const stale = list.some(function (u) { return isSignedUrlExpiringSoon(u, SIGNED_LIGHTBOX_SOON_MS); }) || signedScopeNeedsRefresh(scope, SIGNED_LIGHTBOX_SOON_MS);
+      if (!stale) return;
+      await runSignedRefresh(scope);
+    }
+    // ===== v2.17.2 受控临时签名图自愈 END =====
+
+
     const steadyState = {
       items: [],
       meta: null,
@@ -8779,7 +9328,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const safeBg = esc(firstUrl.replace(/'/g, "%27"));
         const countBadge = imgs.length > 1 ? '<span class="sg-img-count">1 / ' + imgs.length + '</span>' : "";
         mediaHtml = '<button type="button" class="sg-media" data-steady-img="' + index + '" aria-label="查看大图" style="--sg-bg:url(\'' + safeBg + '\')">' +
-          '<img src="' + esc(firstUrl) + '" alt="" loading="lazy" />' +
+          '<img src="' + esc(firstUrl) + '" alt="" loading="lazy" data-signed-img="steady" data-signed-index="' + index + '" />' +
           countBadge +
           '<span class="sg-zoom">' + STEADY_ZOOM_SVG + '查看大图</span>' +
         '</button>';
@@ -8904,6 +9453,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         steadyState.meta = res.meta || null;
         steadyState.count = rows.length;
         steadyState.loaded = true;
+        if (typeof signedImageState !== "undefined") signedImageState.steadyLoadedAt = Date.now();
         steadyState.loading = false;
         steadyState.error = "";
         if (res.meta) {
@@ -9099,13 +9649,19 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const imgs = steadyValidImages(item);
         if (!imgs.length) return true;
         const code = steadyCodeFor(item, idx, steadyState.items.length);
-        if (typeof window.openLightboxGallery === "function") {
+        const itemId = String(item.id || "");
+        Promise.resolve(prepareSignedLightbox("steady", imgs.map(function (im) { return im.tempUrl; }))).then(function () {
+          const freshItem = steadyState.items.find(function (x) { return x && String(x.id || "") === itemId; }) || steadyState.items[idx];
+          const freshImgs = steadyValidImages(freshItem);
+          if (!freshImgs.length || typeof window.openLightboxGallery !== "function") return;
           window.openLightboxGallery(
-            imgs.map(function (im) { return { src: im.tempUrl, alt: item.title || "" }; }),
+            freshImgs.map(function (im, imageIndex) {
+              return { src: im.tempUrl, alt: (freshItem && freshItem.title) || "", signedScope: "steady", signedId: itemId, signedIndex: imageIndex };
+            }),
             0,
             code
           );
-        }
+        });
         return true;
       }
       const copyBtn = e.target.closest("[data-steady-copy]");
@@ -9282,6 +9838,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       if (catalogPath === MOD_STEADY) {
         renderSteadyPanel();
         if (isSteadyLoggedIn() && !steadyState.loaded && !steadyState.loading) loadSteadyList(false);
+        else if (isSteadyLoggedIn() && steadyState.loaded) maybeRefreshSignedScope("steady");
         syncOverlays();
         window.scrollTo(0, 0);
         return;
@@ -12991,7 +13548,10 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       syncNewEmpNav();
       if (newEmpPath()) {
         if (njState.phase !== "ready" && njState.phase !== "loading") njLoad(false);
-        else njRender();
+        else {
+          njRender();
+          if (njState.phase === "ready") maybeRefreshSignedScope("redflag");
+        }
       }
     }
 
@@ -13087,7 +13647,9 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         njState.legacyFallback = norm.legacyFallback;
         njState.items = norm.items;
         njState.phase = "ready";
+        signedImageState.redflagLoadedAt = Date.now();
         if (newEmpPath()) njRender();
+        else maybeRefreshSignedScope("redflag");
       } catch (err) {
         if (gen !== njState.generation || !currentUser || String(currentUser.uid || "") !== uid) return;
         if (isUnauthorizedErr(err)) {
@@ -13173,7 +13735,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
       const firstImg = hasImg ? it.images[0] : null;
       const shotHtml = hasImg
         ? '<button type="button" class="rf-shot" data-rf-shot-id="' + esc(it.id) + '" aria-label="放大查看 ' + esc(it.id) + ' 脱敏原图">'
-          + '<img src="' + esc(firstImg.src) + '" alt="' + esc(firstImg.alt || (it.id + " 脱敏原图")) + '" loading="lazy">'
+          + '<img src="' + esc(firstImg.src) + '" alt="' + esc(firstImg.alt || (it.id + " 脱敏原图")) + '" loading="lazy" data-signed-img="redflag" data-signed-id="' + esc(it.id) + '" data-signed-index="0">'
           + '<span class="rf-shot-zoom" aria-hidden="true">' + RF_ZOOM_SVG + "</span>"
           + '<span class="rf-shot-cap">脱敏原图 · 点击放大</span>'
           + "</button>"
@@ -13386,12 +13948,20 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const id = shotBtn.getAttribute("data-rf-shot-id") || "";
         const item = njState.items.find((x) => x.id === id);
         if (item && item.images.length) {
-          const gallery = item.images.map((im) => ({
-            src: im.src,
-            alt: im.alt || (item.id + " 脱敏原图"),
-            caption: im.caption || (item.id + " · " + item.title)
-          }));
-          window.openLightboxGallery(gallery, 0, item.id + " · 脱敏原图");
+          const shotId = id;
+          Promise.resolve(prepareSignedLightbox("redflag", item.images.map((im) => im.src))).then(function () {
+            const fresh = njState.items.find((x) => x.id === shotId);
+            if (!fresh || !fresh.images.length || typeof window.openLightboxGallery !== "function") return;
+            const gallery = fresh.images.map((im, imageIndex) => ({
+              src: im.src,
+              alt: im.alt || (fresh.id + " 脱敏原图"),
+              caption: im.caption || (fresh.id + " · " + fresh.title),
+              signedScope: "redflag",
+              signedId: fresh.id,
+              signedIndex: imageIndex
+            }));
+            window.openLightboxGallery(gallery, 0, fresh.id + " · 脱敏原图");
+          });
         }
         return;
       }
@@ -13624,6 +14194,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         const res = await callFn("evolutionApi", { action: "listPrivateFeeds", limit: 100 });
         rsiState.feeds = Array.isArray(res.feeds) ? res.feeds : [];
         rsiState.feedsLoaded = true;
+        signedImageState.rsiLoadedAt = Date.now();
       } catch (err) {
       } finally {
         rsiState.feedsLoading = false;
@@ -14314,7 +14885,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
     function rsiIntakeHtml() {
       const f = rsiState.form;
       const thumbs = (f.images || []).map((img, i) => '<div class="rsi-thumb-item">'
-        + '<img src="' + esc(img.tempUrl || img.previewUrl || "") + '" alt="' + esc(img.name || "截图") + '">'
+        + '<img src="' + esc(img.tempUrl || img.previewUrl || "") + '" alt="' + esc(img.name || "截图") + '"' + (img.tempUrl ? ' data-signed-img="rsi"' : '') + '>'
         + '<button type="button" class="rsi-thumb-rm" data-rsi-rm-img="' + i + '" aria-label="移除">×</button>'
         + '</div>').join("");
 
@@ -14327,7 +14898,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           ? item.parsedTargets.map((t) => esc(typeof t === "string" ? t : (t.label || t.direction || JSON.stringify(t)))).join("、")
           : (item.redactedDirection ? esc(item.redactedDirection) : "待系统拆解");
         const imgs = Array.isArray(item.images) && item.images.length
-          ? '<div class="rsi-thumbs">' + item.images.map((im) => im.tempUrl ? '<a href="' + esc(im.tempUrl) + '" target="_blank" rel="noopener" class="rsi-thumb-item"><img src="' + esc(im.tempUrl) + '" alt=""></a>' : "").join("") + '</div>'
+          ? '<div class="rsi-thumbs">' + item.images.map((im) => im.tempUrl ? '<a href="' + esc(im.tempUrl) + '" target="_blank" rel="noopener" class="rsi-thumb-item"><img src="' + esc(im.tempUrl) + '" alt="" data-signed-img="rsi"></a>' : "").join("") + '</div>'
           : "";
         const win = (item.validFrom || item.validUntil)
           ? esc((item.validFrom || "即时") + " 至 " + (item.validUntil || "长期"))
@@ -14767,6 +15338,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
         if (catalogPath === MOD_STEADY) {
           if (app.querySelector("#steady-panel") && shown === MOD_STEADY) {
             renderSteadyPanel();
+            if (isSteadyLoggedIn() && steadyState.loaded) maybeRefreshSignedScope("steady");
             syncOverlays();
             return;
           }
@@ -14774,6 +15346,7 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           bindIndustry(app);
           renderSteadyPanel();
           if (isSteadyLoggedIn() && !steadyState.loaded && !steadyState.loading) loadSteadyList(false);
+          else if (isSteadyLoggedIn() && steadyState.loaded) maybeRefreshSignedScope("steady");
           syncOverlays();
           listScrollCaptured = false;
           return;
@@ -14903,7 +15476,20 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
           else caption.textContent = note;
           caption.hidden = !note;
         }
+        box.__signedGallery = items;
+        box.__signedIndex = index;
         if (item) {
+          if (item.signedScope) {
+            img.setAttribute("data-signed-img", "lightbox");
+            img.setAttribute("data-signed-scope", item.signedScope);
+          } else {
+            img.removeAttribute("data-signed-img");
+            img.removeAttribute("data-signed-scope");
+          }
+          img.removeAttribute("data-signed-retried");
+          img.classList.remove("is-signed-failed");
+          const oldFallback = img.parentElement && img.parentElement.querySelector(":scope > .signed-img-fallback");
+          if (oldFallback) oldFallback.remove();
           img.src = item.src;
           img.alt = item.alt || "";
         }
@@ -20616,6 +21202,19 @@ dialog.nv-dialog .nv-brief { white-space:pre-line; background:#fff; border:1px s
             }
             changes.push({ count: count, inner: inner, outer: outer, inside: inside });
           });
+        });
+        document.querySelectorAll(".catalog-pagination button").forEach(function (btn) {
+          if (!btn.getClientRects().length) return;
+          const span = btn.querySelector(":scope > span");
+          if (!span) return;
+          const node = firstText(span);
+          if (!node) return;
+          const m = ink(node);
+          if (!m) return;
+          const previous = parseFloat(span.style.getPropertyValue("--cp-btn-ink-y")) || 0;
+          const inkCenter = (m.top + m.bottom) / 2 - previous;
+          const box = btn.getBoundingClientRect();
+          setShift(span, "--cp-btn-ink-y", (box.top + box.bottom) / 2 - inkCenter);
         });
         document.querySelectorAll(".catalog-pagination .cp-summary").forEach(function (summary) {
           if (!summary.getClientRects().length) return;

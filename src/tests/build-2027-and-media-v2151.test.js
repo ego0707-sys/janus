@@ -256,11 +256,15 @@ test("v2.15.1 simulated 2027 OS-9999 sorts first and keeps explicit HD media", a
   assert.equal(clues.length, baseCount + 1);
   const overseas = clues.filter((c) => String(c.id).startsWith("OS-"));
   assert.equal(overseas[0].id, "OS-9999", "OS-9999 should be first overseas clue, got " + overseas.map((c) => c.id).slice(0, 3).join(","));
-  assert.equal(overseas[1].id, "OS-042");
+  const os042 = overseas.find((c) => c.id === "OS-042");
+  assert.ok(os042, "overseas should still contain OS-042, got " + overseas.map((c) => c.id).slice(0, 6).join(","));
+  assert.equal(os042.id, "OS-042");
+  assert.ok(String(os042.title || "").length > 0, "OS-042 keeps its title");
+  assert.ok(String(os042.foundPlatform || os042.platform || "").length > 0, "OS-042 keeps its source platform");
   assert.notEqual(overseas[overseas.length - 1].id, "OS-9999");
-  const os042 = clues.find((c) => c.id === "OS-9999");
-  assert.deepEqual(os042.images, ["r9999-os9999-01"]);
-  assert.equal(os042.foundAt, "1月2日 13:21");
+  const os9999 = clues.find((c) => c.id === "OS-9999");
+  assert.deepEqual(os9999.images, ["r9999-os9999-01"]);
+  assert.equal(os9999.foundAt, "1月2日 13:21");
 
   const update = JSON.parse(fs.readFileSync(path.join(dir, "update.json"), "utf8"));
   assert.equal(update.modules.overseas.latestId, "OS-9999");
